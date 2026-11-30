@@ -1,8 +1,8 @@
 # Terminal-Bench 4.1 acquisition validation
 
 - Source: <https://www.tbench.ai/leaderboard>
-- Evidence: `sha256:e2c19aad415ad6fc06ad88ca278420c3fb7ce4472d355ca9704aabc4075bb6b8`
-- Leaderboard `terminal-bench/terminal-bench` / `4-1-0` ("Terminal-Bench 4.1"), updated 2026-11-20T16:07:10.159Z.
+- Evidence: `sha256:e0187d29490e28e7976b4441d88197f878556deef7d00418a3f1772c4b4ab65f`
+- Leaderboard `terminal-bench/terminal-bench` / `4-1-0` ("Terminal-Bench 4.1"), updated 2026-11-26T08:11:48.111Z.
 - Configurations: 67; distinct models: 54; rendered browser rows: 54.
 - Every row has 330 trials and its resolution rate equals successes / trials.
 - Unresolved catalog identities (9): Copilot Fusion; Ember-1; Gemini 3.1 Pro; GLM-5.3; Hy4 Flash; Hy4 Preview; Inkling Small 2; MiMo V2.6 Pro; Qwen3.8-Max-0902.

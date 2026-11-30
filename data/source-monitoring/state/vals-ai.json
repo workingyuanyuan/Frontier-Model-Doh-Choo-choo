@@ -415,21 +415,21 @@
       "version": null
     }
   ],
-  "checkedAt": "2026-11-26T06:56:34.001Z",
+  "checkedAt": "2026-11-30T00:03:55.138Z",
   "evidence": {
-    "artifactPath": "artifacts/sha256/9c/9c0fd13a12cba11a6c8c718651e0491f0e0170a6d6314568f5c527f09294813b.html",
-    "byteLength": 315880,
+    "artifactPath": "artifacts/sha256/fa/fa8a10ad5c348693dafc18f178874974d7f1e78739d65d91ef3286104f772e8c.html",
+    "byteLength": 316039,
     "finalUrl": "https://www.vals.ai/benchmarks",
-    "id": "sha256:9c0fd13a12cba11a6c8c718651e0491f0e0170a6d6314568f5c527f09294813b",
+    "id": "sha256:fa8a10ad5c348693dafc18f178874974d7f1e78739d65d91ef3286104f772e8c",
     "mediaType": "text/html",
     "metadata": {
       "captureScope": "benchmark directory change detection"
     },
     "method": "DOM",
     "requestUrl": "https://www.vals.ai/benchmarks",
-    "retrievedAt": "2026-11-26T06:56:34.001Z",
+    "retrievedAt": "2026-11-30T00:03:55.138Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:9c0fd13a12cba11a6c8c718651e0491f0e0170a6d6314568f5c527f09294813b",
+    "sha256": "sha256:fa8a10ad5c348693dafc18f178874974d7f1e78739d65d91ef3286104f772e8c",
     "sourceId": "vals-ai"
   },
   "schemaVersion": "source-monitor-state-v1",
@@ -10196,52 +10196,6 @@
         "versions": ["1"]
       },
       {
-        "id": "vcb-1-100-v1-1",
-        "includedRetainedRows": 0,
-        "includedRows": 0,
-        "metrics": ["accuracy:percent:true"],
-        "models": [
-          "anthropic-claude-opus-5-5",
-          "deepseek-deepseek-v4-1-flash-1017",
-          "google-gemini-4-carbon",
-          "google-gemini-4-neon",
-          "minimax-minimax-m3-1-flash",
-          "openai-gpt-6-2-astra",
-          "openai-gpt-6-2-sol",
-          "xai-grok-4-7",
-          "xiaomi-mimo-v2-6-flash"
-        ],
-        "profiles": [
-          "[\"anthropic/claude-opus-5-5\",\"max\",null,\"OpenHands\",null,null,null,null]",
-          "[\"deepseek/deepseek-v4.1-flash-1017\",\"max\",null,\"OpenHands\",null,null,null,null]",
-          "[\"google/cobalt-c-high-1p00\",\"high\",null,\"OpenHands\",null,null,null,null]",
-          "[\"google/gemini-4-carbon\",\"high\",null,\"OpenHands\",null,null,null,null]",
-          "[\"grok/grok-4.7\",\"xhigh\",null,\"OpenHands\",null,null,null,null]",
-          "[\"minimax/MiniMax-M3.1-flash\",\"max\",null,\"OpenHands\",null,null,null,null]",
-          "[\"openai/gpt-6.2-astra\",\"max\",null,\"OpenHands\",null,null,null,null]",
-          "[\"openai/gpt-6.2-sol\",\"max\",null,\"OpenHands\",null,null,null,null]",
-          "[\"xiaomi/mimo-v2.6-flash\",null,null,\"OpenHands\",null,null,null,null]",
-          "[\"xiaomi/mimo-v2.6-pro\",null,null,\"OpenHands\",null,null,null,null]",
-          "[\"zai/glm-5.3\",\"max\",null,\"OpenHands\",null,null,null,null]"
-        ],
-        "rawLabels": [
-          "anthropic/claude-opus-5-5",
-          "deepseek/deepseek-v4.1-flash-1017",
-          "google/cobalt-c-high-1p00",
-          "google/gemini-4-carbon",
-          "grok/grok-4.7",
-          "minimax/MiniMax-M3.1-flash",
-          "openai/gpt-6.2-astra",
-          "openai/gpt-6.2-sol",
-          "xiaomi/mimo-v2.6-flash",
-          "xiaomi/mimo-v2.6-pro",
-          "zai/glm-5.3"
-        ],
-        "rows": 11,
-        "sourceUrls": ["https://www.vals.ai/benchmarks/vcb-1-100-v1-1"],
-        "versions": ["1.1"]
-      },
-      {
         "id": "vibe-code-bench",
         "includedRetainedRows": 0,
         "includedRows": 134,
@@ -10603,9 +10557,55 @@
         "versions": ["1.1"]
       },
       {
-        "id": "vibe-code-v1-1-1",
+        "id": "vibe-code-bench-1-100-v1-1",
         "includedRetainedRows": 0,
-        "includedRows": 0,
+        "includedRows": 10,
+        "metrics": ["accuracy:percent:true"],
+        "models": [
+          "anthropic-claude-opus-5-5",
+          "deepseek-deepseek-v4-1-flash-1017",
+          "google-gemini-4-carbon",
+          "google-gemini-4-neon",
+          "minimax-minimax-m3-1-flash",
+          "openai-gpt-6-2-astra",
+          "openai-gpt-6-2-sol",
+          "xai-grok-4-7",
+          "xiaomi-mimo-v2-6-flash"
+        ],
+        "profiles": [
+          "[\"anthropic/claude-opus-5-5\",\"max\",null,\"OpenHands\",null,null,null,null]",
+          "[\"deepseek/deepseek-v4.1-flash-1017\",\"max\",null,\"OpenHands\",null,null,null,null]",
+          "[\"google/cobalt-c-high-1p00\",\"high\",null,\"OpenHands\",null,null,null,null]",
+          "[\"google/gemini-4-carbon\",\"high\",null,\"OpenHands\",null,null,null,null]",
+          "[\"grok/grok-4.7\",\"xhigh\",null,\"OpenHands\",null,null,null,null]",
+          "[\"minimax/MiniMax-M3.1-flash\",\"max\",null,\"OpenHands\",null,null,null,null]",
+          "[\"openai/gpt-6.2-astra\",\"max\",null,\"OpenHands\",null,null,null,null]",
+          "[\"openai/gpt-6.2-sol\",\"max\",null,\"OpenHands\",null,null,null,null]",
+          "[\"xiaomi/mimo-v2.6-flash\",null,null,\"OpenHands\",null,null,null,null]",
+          "[\"xiaomi/mimo-v2.6-pro\",null,null,\"OpenHands\",null,null,null,null]",
+          "[\"zai/glm-5.3\",\"max\",null,\"OpenHands\",null,null,null,null]"
+        ],
+        "rawLabels": [
+          "anthropic/claude-opus-5-5",
+          "deepseek/deepseek-v4.1-flash-1017",
+          "google/cobalt-c-high-1p00",
+          "google/gemini-4-carbon",
+          "grok/grok-4.7",
+          "minimax/MiniMax-M3.1-flash",
+          "openai/gpt-6.2-astra",
+          "openai/gpt-6.2-sol",
+          "xiaomi/mimo-v2.6-flash",
+          "xiaomi/mimo-v2.6-pro",
+          "zai/glm-5.3"
+        ],
+        "rows": 11,
+        "sourceUrls": ["https://www.vals.ai/benchmarks/vcb-1-100-v1-1"],
+        "versions": ["1.1"]
+      },
+      {
+        "id": "vibe-code-bench-v1-1-1",
+        "includedRetainedRows": 0,
+        "includedRows": 51,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "alibaba-qwen4-max",
@@ -10867,7 +10867,7 @@
         "versions": ["1"]
       }
     ],
-    "observedAt": "2026-11-26T06:56:18.995Z",
+    "observedAt": "2026-11-30T00:03:40.404Z",
     "sourceId": "vals-ai"
   }
 }

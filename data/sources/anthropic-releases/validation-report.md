@@ -42,7 +42,7 @@
 - Matched: 69
 - Vendor preview rows absent from reference: 15
 - Excluded: 41
-- Cursor's live chart now shows CursorBench 4.1 (sha256:fe91a836f509447facb191d9c5c6eb292f913464f4879c927edaf1b1d69f517f, retrieved 2026-11-26T06:58:48.114Z). CursorBench 4.0 rows are cross-checked against the last reviewed 4.0 capture (sha256:b408dbffdabb64f17648ddb4e6b1cae2a0765f8010bd80924a3ae20b853dff8a, retrieved 2026-11-18T04:58:48.889Z).
+- Cursor's live chart now shows CursorBench 4.1 (sha256:bfd7f03c0dc721dc6b952ee4ad4b85d27e90cb51d4c1d553fcbb1c620f9f848c, retrieved 2026-11-30T00:03:58.292Z). CursorBench 4.0 rows are cross-checked against the last reviewed 4.0 capture (sha256:b408dbffdabb64f17648ddb4e6b1cae2a0765f8010bd80924a3ae20b853dff8a, retrieved 2026-11-18T04:58:48.889Z).
 - Per-row references and rounding decisions: [cross-checks.json](cross-checks.json).
 
 <!-- C6-EFFORT-INFERENCE:START -->

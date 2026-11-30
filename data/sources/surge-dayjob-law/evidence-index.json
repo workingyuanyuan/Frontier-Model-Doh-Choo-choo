@@ -11,7 +11,7 @@
     },
     "method": "DOM",
     "requestUrl": "https://surgehq.ai/benchmarks/dayjob-law",
-    "retrievedAt": "2026-11-26T06:58:53.006Z",
+    "retrievedAt": "2026-11-30T00:04:05.345Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:b07a15b258c7064c013a77f45f7268e7d7396ff9dc7142bea578275a07c3d058",
     "sourceId": "surge-dayjob-law"
