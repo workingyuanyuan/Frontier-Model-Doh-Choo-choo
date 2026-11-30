@@ -10,7 +10,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://www.anthropic.com/claude-opus-5-5",
-    "retrievedAt": "2026-11-26T06:58:48.114Z",
+    "retrievedAt": "2026-11-30T00:03:58.292Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:7d3790614f0bbd1980cfd1131434ad47463cf4240cf61985244e249305968fe2",
     "sourceId": "anthropic-releases"
@@ -26,7 +26,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://www.anthropic.com/claude-sonnet-5-5",
-    "retrievedAt": "2026-11-26T06:58:48.114Z",
+    "retrievedAt": "2026-11-30T00:03:58.292Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:ee6259eb5093b13f8c94f2b051f40be1bc9e2e5100bdd744537e34f084de2818",
     "sourceId": "anthropic-releases"
@@ -42,7 +42,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://www.anthropic.com/claude-fable-and-mythos-5-1",
-    "retrievedAt": "2026-11-26T06:58:48.114Z",
+    "retrievedAt": "2026-11-30T00:03:58.292Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:6c7644998844bd1e0ef3237c0c93ce2966c9a84856693ef7f9582e94e8623b54",
     "sourceId": "anthropic-releases"
@@ -58,7 +58,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://www.anthropic.com/news/claude-opus-5",
-    "retrievedAt": "2026-11-26T06:58:48.114Z",
+    "retrievedAt": "2026-11-30T00:03:58.292Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:98158ab02ad1da4180025cf7bbd07d119860a3ede2f7d363feb3e36923b6570a",
     "sourceId": "anthropic-releases"

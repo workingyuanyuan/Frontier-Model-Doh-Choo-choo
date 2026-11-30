@@ -15,7 +15,7 @@
     "route module leaderboard score": "rawScore and normalizedScore for task_completed_correctly",
     "route module version": "benchmarkVersion"
   },
-  "lastVerifiedAt": "2026-11-26T06:56:11.944Z",
+  "lastVerifiedAt": "2026-11-30T00:03:34.450Z",
   "notes": [
     "AutomationBench version 1.0.6; 151 rows and maximum rank 151.",
     "The route module is discovered by the content feature task_completed_correctly; deployment hashes are never hard-coded.",

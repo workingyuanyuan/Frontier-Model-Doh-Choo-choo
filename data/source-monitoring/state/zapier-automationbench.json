@@ -1,6 +1,6 @@
 {
   "catalog": null,
-  "checkedAt": "2026-11-26T06:56:15.163Z",
+  "checkedAt": "2026-11-30T00:03:36.004Z",
   "evidence": null,
   "schemaVersion": "source-monitor-state-v1",
   "snapshot": {
@@ -362,7 +362,7 @@
         "versions": ["1.0.6"]
       }
     ],
-    "observedAt": "2026-11-26T06:56:11.944Z",
+    "observedAt": "2026-11-30T00:03:34.450Z",
     "sourceId": "zapier-automationbench"
   }
 }

@@ -1,47 +1,207 @@
 {
-  "checkedAt": "2026-11-26T07:53:38.411Z",
+  "checkedAt": "2026-11-30T00:04:17.015Z",
   "schemaVersion": "source-change-report-v1",
   "sources": [
     {
-      "checkedAt": "2026-11-26T06:56:17.376Z",
+      "checkedAt": "2026-11-30T00:03:38.747Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-11-26T06:56:16.442Z",
+      "snapshotObservedAt": "2026-11-30T00:03:37.372Z",
       "sourceId": "agents-last-exam"
     },
     {
-      "checkedAt": "2026-11-26T06:58:50.664Z",
+      "checkedAt": "2026-11-30T00:04:00.964Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-11-26T06:58:48.114Z",
+      "snapshotObservedAt": "2026-11-30T00:03:58.292Z",
       "sourceId": "anthropic-releases"
     },
     {
-      "checkedAt": "2026-11-26T06:56:10.555Z",
+      "checkedAt": "2026-11-30T00:03:33.090Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-11-26T06:56:08.272Z",
+      "snapshotObservedAt": "2026-11-30T00:03:30.808Z",
       "sourceId": "arc-prize"
     },
     {
-      "checkedAt": "2026-11-26T07:53:38.411Z",
+      "checkedAt": "2026-11-30T00:02:52.301Z",
       "error": null,
       "findings": [
         {
-          "benchmarkId": "frontierphysics",
-          "detail": "41 rows; 41 included",
-          "kind": "benchmark-materialized"
+          "benchmarkId": "aa-briefcase",
+          "detail": "96 -> 95; missing 1: sk-telecom-a-x-k2",
+          "kind": "models-lost"
+        },
+        {
+          "benchmarkId": "aa-briefcase",
+          "detail": "225 -> 227; missing 1: [\"A.X-K2\",null,\"reasoning\",null,null,null,null,262144]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "aa-lcr",
+          "detail": "86 -> 85; missing 1: sk-telecom-a-x-k2",
+          "kind": "models-lost"
+        },
+        {
+          "benchmarkId": "aa-lcr",
+          "detail": "258 -> 258; missing 1: [\"A.X-K2\",null,\"reasoning\",null,null,null,null,262144]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "aa-omniscience",
+          "detail": "72 -> 71; missing 1: sk-telecom-a-x-k2",
+          "kind": "models-lost"
+        },
+        {
+          "benchmarkId": "aa-omniscience",
+          "detail": "308 -> 312; missing 2: [\"A.X-K2\",null,\"reasoning\",null,null,null,null,262144], [\"A.X-K2\",null,null,null,null,null,null,null]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "artificial-analysis-intelligence-index",
+          "detail": "69 -> 68; missing 1: sk-telecom-a-x-k2",
+          "kind": "models-lost"
+        },
+        {
+          "benchmarkId": "artificial-analysis-intelligence-index",
+          "detail": "144 -> 146; missing 1: [\"A.X-K2\",null,\"reasoning\",null,null,null,null,null]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "critpt",
+          "detail": "88 -> 87; missing 1: sk-telecom-a-x-k2",
+          "kind": "models-lost"
+        },
+        {
+          "benchmarkId": "critpt",
+          "detail": "260 -> 260; missing 1: [\"A.X-K2\",null,\"reasoning\",null,null,null,null,262144]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "frontier-code-2-0",
+          "detail": "70 -> 69; missing 1: sk-telecom-a-x-k2",
+          "kind": "models-lost"
+        },
+        {
+          "benchmarkId": "frontier-code-2-0",
+          "detail": "145 -> 147; missing 1: [\"A.X-K2\",null,\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,262144]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "gdp-pdf",
+          "detail": "94 -> 93; missing 1: sk-telecom-a-x-k2",
+          "kind": "models-lost"
+        },
+        {
+          "benchmarkId": "gdp-pdf",
+          "detail": "220 -> 222; missing 1: [\"A.X-K2\",null,\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,262144]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "gdpval-aa",
+          "detail": "87 -> 86; missing 1: sk-telecom-a-x-k2",
+          "kind": "models-lost"
+        },
+        {
+          "benchmarkId": "gdpval-aa",
+          "detail": "210 -> 211; missing 1: [\"A.X-K2\",null,\"reasoning\",null,null,null,null,262144]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "gpqa-diamond",
+          "detail": "64 -> 63; missing 1: sk-telecom-a-x-k2",
+          "kind": "models-lost"
+        },
+        {
+          "benchmarkId": "gpqa-diamond",
+          "detail": "184 -> 184; missing 1: [\"A.X-K2\",null,\"reasoning\",null,null,null,null,262144]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "hle-diamond",
+          "detail": "74 -> 73; missing 1: sk-telecom-a-x-k2",
+          "kind": "models-lost"
+        },
+        {
+          "benchmarkId": "hle-diamond",
+          "detail": "166 -> 168; missing 1: [\"A.X-K2\",null,\"reasoning\",null,false,null,1,262144]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "humanitys-last-exam",
+          "detail": "86 -> 85; missing 1: sk-telecom-a-x-k2",
+          "kind": "models-lost"
+        },
+        {
+          "benchmarkId": "humanitys-last-exam",
+          "detail": "258 -> 258; missing 1: [\"A.X-K2\",null,\"reasoning\",null,null,null,null,262144]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "scicode",
+          "detail": "81 -> 80; missing 1: sk-telecom-a-x-k2",
+          "kind": "models-lost"
+        },
+        {
+          "benchmarkId": "scicode",
+          "detail": "188 -> 188; missing 1: [\"A.X-K2\",null,\"reasoning\",null,null,null,null,262144]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "tau3-banking",
+          "detail": "60 -> 59; missing 1: sk-telecom-a-x-k2",
+          "kind": "models-lost"
+        },
+        {
+          "benchmarkId": "tau3-banking",
+          "detail": "127 -> 127; missing 1: [\"A.X-K2\",null,\"reasoning\",null,null,null,null,262144]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "terminal-bench-2-1",
+          "detail": "63 -> 62; missing 1: sk-telecom-a-x-k2",
+          "kind": "models-lost"
+        },
+        {
+          "benchmarkId": "terminal-bench-2-1",
+          "detail": "135 -> 135; missing 1: [\"A.X-K2\",null,\"reasoning\",null,null,null,null,262144]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "terminal-bench-4-0",
+          "detail": "94 -> 93; missing 1: sk-telecom-a-x-k2",
+          "kind": "models-lost"
+        },
+        {
+          "benchmarkId": "terminal-bench-4-0",
+          "detail": "220 -> 222; missing 1: [\"A.X-K2\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,262144]",
+          "kind": "profiles-lost"
         },
         {
           "benchmarkId": "terminal-bench-4-1",
-          "detail": "219 rows; 219 included",
-          "kind": "benchmark-materialized"
+          "detail": "94 -> 93; missing 1: sk-telecom-a-x-k2",
+          "kind": "models-lost"
+        },
+        {
+          "benchmarkId": "terminal-bench-4-1",
+          "detail": "219 -> 221; missing 1: [\"A.X-K2\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,262144]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "terminal-bench-science",
+          "detail": "72 -> 71; missing 1: sk-telecom-a-x-k2",
+          "kind": "models-lost"
+        },
+        {
+          "benchmarkId": "terminal-bench-science",
+          "detail": "157 -> 159; missing 1: [\"A.X-K2\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,262144]",
+          "kind": "profiles-lost"
         },
         {
           "benchmarkId": "aa-3d",
@@ -557,7 +717,7 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-11-26T07:52:33.125Z",
+      "snapshotObservedAt": "2026-11-30T00:01:46.204Z",
       "sourceId": "artificial-analysis"
     },
     {
@@ -570,63 +730,57 @@
       "sourceId": "biobasicsbench"
     },
     {
-      "checkedAt": "2026-11-26T06:58:56.152Z",
+      "checkedAt": "2026-11-30T00:04:08.401Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-11-26T06:58:55.273Z",
+      "snapshotObservedAt": "2026-11-30T00:04:07.566Z",
       "sourceId": "cwe-bench"
     },
     {
-      "checkedAt": "2026-11-26T06:58:21.142Z",
+      "checkedAt": "2026-11-30T00:02:57.920Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-11-26T06:58:20.763Z",
+      "snapshotObservedAt": "2026-11-30T00:02:57.652Z",
       "sourceId": "deepswe"
     },
     {
-      "checkedAt": "2026-11-26T06:56:06.646Z",
+      "checkedAt": "2026-11-30T00:03:29.152Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-11-26T06:56:04.585Z",
+      "snapshotObservedAt": "2026-11-30T00:03:27.086Z",
       "sourceId": "epoch-ai"
     },
     {
-      "checkedAt": "2026-11-26T06:58:27.736Z",
+      "checkedAt": "2026-11-30T00:03:05.993Z",
       "error": null,
-      "findings": [
-        {
-          "benchmarkId": "frontier-code-2-0",
-          "detail": "139 -> 144; missing 139: [\"Beam 1.0\",\"high\",null,\"devin-cli\",null,null,null,null], [\"Beam 1.0\",\"low\",null,\"devin-cli\",null,null,null,null], [\"Beam 1.0\",\"max\",null,\"devin-cli\",null,null,null,null], [\"Beam 1.0\",\"medium\",null,\"devin-cli\",null,null,null,null], [\"Beam 1.0\",\"minimal\",null,\"devin-cli\",null,null,null,null], [\"Beam 1.0\",\"xhigh\",null,\"devin-cli\",null,null,null,null], [\"Claude Fable 5.1\",\"high\",null,\"claude-code\",null,null,null,null], [\"Claude Fable 5.1\",\"low\",null,\"claude-code\",null,null,null,null], [\"Claude Fable 5.1\",\"max\",null,\"claude-code\",null,null,null,null], [\"Claude Fable 5.1\",\"medium\",null,\"claude-code\",null,null,null,null], [\"Claude Fable 5.1\",\"xhigh\",null,\"claude-code\",null,null,null,null], [\"Claude Fable 5.2\",\"high\",null,\"claude-code\",null,null,null,null], [\"Claude Fable 5.2\",\"low\",null,\"claude-code\",null,null,null,null], [\"Claude Fable 5.2\",\"max\",null,\"claude-code\",null,null,null,null], [\"Claude Fable 5.2\",\"medium\",null,\"claude-code\",null,null,null,null], [\"Claude Fable 5.2\",\"xhigh\",null,\"claude-code\",null,null,null,null], [\"Claude Haiku 5.5\",\"high\",null,\"claude-code\",null,null,null,null], [\"Claude Haiku 5.5\",\"low\",null,\"claude-code\",null,null,null,null], [\"Claude Haiku 5.5\",\"max\",null,\"claude-code\",null,null,null,null], [\"Claude Haiku 5.5\",\"medium\",null,\"claude-code\",null,null,null,null], [\"Claude Haiku 5.5\",\"xhigh\",null,\"claude-code\",null,null,null,null], [\"Claude Opus 4.8\",\"high\",null,\"claude-code\",null,null,null,null], [\"Claude Opus 4.8\",\"low\",null,\"claude-code\",null,null,null,null], [\"Claude Opus 4.8\",\"max\",null,\"claude-code\",null,null,null,null], [\"Claude Opus 4.8\",\"medium\",null,\"claude-code\",null,null,null,null], [\"Claude Opus 4.8\",\"xhigh\",null,\"claude-code\",null,null,null,null], [\"Claude Opus 5\",\"high\",null,\"claude-code\",null,null,null,null], [\"Claude Opus 5\",\"low\",null,\"claude-code\",null,null,null,null], [\"Claude Opus 5\",\"max\",null,\"claude-code\",null,null,null,null], [\"Claude Opus 5\",\"medium\",null,\"claude-code\",null,null,null,null], [\"Claude Opus 5\",\"xhigh\",null,\"claude-code\",null,null,null,null], [\"Claude Opus 5.5\",\"high\",null,\"claude-code\",null,null,null,null], [\"Claude Opus 5.5\",\"low\",null,\"claude-code\",null,null,null,null], [\"Claude Opus 5.5\",\"max\",null,\"claude-code\",null,null,null,null], [\"Claude Opus 5.5\",\"medium\",null,\"claude-code\",null,null,null,null], [\"Claude Opus 5.5\",\"xhigh\",null,\"claude-code\",null,null,null,null], [\"Claude Sonnet 5.5\",\"high\",null,\"claude-code\",null,null,null,null], [\"Claude Sonnet 5.5\",\"low\",null,\"claude-code\",null,null,null,null], [\"Claude Sonnet 5.5\",\"max\",null,\"claude-code\",null,null,null,null], [\"Claude Sonnet 5.5\",\"medium\",null,\"claude-code\",null,null,null,null], [\"Claude Sonnet 5.5\",\"xhigh\",null,\"claude-code\",null,null,null,null], [\"DeepSeek V4.1 Flash 1017\",\"high\",null,\"devin-cli\",null,null,null,null], [\"DeepSeek V4.1 Flash 1017\",\"low\",null,\"devin-cli\",null,null,null,null], [\"DeepSeek V4.1 Flash 1017\",\"max\",null,\"devin-cli\",null,null,null,null], [\"GLM 5.3 Flash\",\"high\",null,\"devin-cli\",null,null,null,null], [\"GLM 5.3 Flash\",\"low\",null,\"devin-cli\",null,null,null,null], [\"GLM 5.3 Flash\",\"max\",null,\"devin-cli\",null,null,null,null], [\"GLM 5.3\",\"high\",null,\"devin-cli\",null,null,null,null], [\"GLM 5.3\",\"low\",null,\"devin-cli\",null,null,null,null], [\"GLM 5.3\",\"max\",null,\"devin-cli\",null,null,null,null], [\"GPT-5.5\",\"high\",null,\"codex\",null,null,null,null], [\"GPT-5.5\",\"low\",null,\"codex\",null,null,null,null], [\"GPT-5.5\",\"medium\",null,\"codex\",null,null,null,null], [\"GPT-5.5\",\"xhigh\",null,\"codex\",null,null,null,null], [\"GPT-5.6 Sol\",\"high\",null,\"codex\",null,null,null,null], [\"GPT-5.6 Sol\",\"low\",null,\"codex\",null,null,null,null], [\"GPT-5.6 Sol\",\"max\",null,\"codex\",null,null,null,null], [\"GPT-5.6 Sol\",\"medium\",null,\"codex\",null,null,null,null], [\"GPT-5.6 Sol\",\"xhigh\",null,\"codex\",null,null,null,null], [\"GPT-6 Astra\",\"high\",null,\"codex\",null,null,null,null], [\"GPT-6 Astra\",\"low\",null,\"codex\",null,null,null,null], [\"GPT-6 Astra\",\"max\",null,\"codex\",null,null,null,null], [\"GPT-6 Astra\",\"medium\",null,\"codex\",null,null,null,null], [\"GPT-6 Astra\",\"xhigh\",null,\"codex\",null,null,null,null], [\"GPT-6 Luna\",\"high\",null,\"codex\",null,null,null,null], [\"GPT-6 Luna\",\"low\",null,\"codex\",null,null,null,null], [\"GPT-6 Luna\",\"max\",null,\"codex\",null,null,null,null], [\"GPT-6 Luna\",\"medium\",null,\"codex\",null,null,null,null], [\"GPT-6 Luna\",\"xhigh\",null,\"codex\",null,null,null,null], [\"GPT-6 Sol\",\"high\",null,\"codex\",null,null,null,null], [\"GPT-6 Sol\",\"low\",null,\"codex\",null,null,null,null], [\"GPT-6 Sol\",\"max\",null,\"codex\",null,null,null,null], [\"GPT-6 Sol\",\"medium\",null,\"codex\",null,null,null,null], [\"GPT-6 Sol\",\"xhigh\",null,\"codex\",null,null,null,null], [\"GPT-6.1 Sol\",\"high\",null,\"codex\",null,null,null,null], [\"GPT-6.1 Sol\",\"low\",null,\"codex\",null,null,null,null], [\"GPT-6.1 Sol\",\"max\",null,\"codex\",null,null,null,null], [\"GPT-6.1 Sol\",\"medium\",null,\"codex\",null,null,null,null], [\"GPT-6.1 Sol\",\"xhigh\",null,\"codex\",null,null,null,null], [\"GPT-6.2 Astra\",\"high\",null,\"codex\",null,null,null,null], [\"GPT-6.2 Astra\",\"low\",null,\"codex\",null,null,null,null], [\"GPT-6.2 Astra\",\"max\",null,\"codex\",null,null,null,null], [\"GPT-6.2 Astra\",\"medium\",null,\"codex\",null,null,null,null], [\"GPT-6.2 Astra\",\"xhigh\",null,\"codex\",null,null,null,null], [\"GPT-6.2 Sol\",\"high\",null,\"codex\",null,null,null,null], [\"GPT-6.2 Sol\",\"low\",null,\"codex\",null,null,null,null], [\"GPT-6.2 Sol\",\"max\",null,\"codex\",null,null,null,null], [\"GPT-6.2 Sol\",\"medium\",null,\"codex\",null,null,null,null], [\"GPT-6.2 Sol\",\"xhigh\",null,\"codex\",null,null,null,null], [\"Gemini 4 Argon\",\"high\",null,\"devin-cli\",null,null,null,null], [\"Gemini 4 Argon\",\"low\",null,\"devin-cli\",null,null,null,null], [\"Gemini 4 Argon\",\"medium\",null,\"devin-cli\",null,null,null,null], [\"Gemini 4 Carbon\",\"high\",null,\"antigravity-cli\",null,null,null,null], [\"Gemini 4 Carbon\",\"low\",null,\"antigravity-cli\",null,null,null,null], [\"Gemini 4 Carbon\",\"medium\",null,\"antigravity-cli\",null,null,null,null], [\"Gemini 4 Hydrogen\",\"high\",null,\"antigravity-cli\",null,null,null,null], [\"Gemini 4 Hydrogen\",\"low\",null,\"antigravity-cli\",null,null,null,null], [\"Gemini 4 Hydrogen\",\"medium\",null,\"antigravity-cli\",null,null,null,null], [\"Gemini 4 Hydrogen\",\"xhigh\",null,\"antigravity-cli\",null,null,null,null], [\"Gemini 4 Neon\",\"high\",null,\"antigravity-cli\",null,null,null,null], [\"Gemini 4 Neon\",\"low\",null,\"antigravity-cli\",null,null,null,null], [\"Gemini 4 Neon\",\"medium\",null,\"antigravity-cli\",null,null,null,null], [\"Gemini 4 Neon\",\"xhigh\",null,\"antigravity-cli\",null,null,null,null], [\"Grok 4.7\",\"high\",null,\"grok-build\",null,null,null,null], [\"Grok 4.7\",\"low\",null,\"grok-build\",null,null,null,null], [\"Grok 4.7\",\"medium\",null,\"grok-build\",null,null,null,null], [\"Grok 4.7\",\"xhigh\",null,\"grok-build\",null,null,null,null], [\"Inkling 2 Small\",\"high\",null,\"devin-cli\",null,null,null,null], [\"Inkling 2 Small\",\"low\",null,\"devin-cli\",null,null,null,null], [\"Inkling 2 Small\",\"max\",null,\"devin-cli\",null,null,null,null], [\"Inkling 2 Small\",\"medium\",null,\"devin-cli\",null,null,null,null], [\"Inkling 2 Small\",\"non-reasoning\",null,\"devin-cli\",null,null,null,null], [\"Inkling 2 Small\",\"xhigh\",null,\"devin-cli\",null,null,null,null], [\"Inkling Small\",\"high\",null,\"devin-cli\",null,null,null,null], [\"Inkling Small\",\"max\",null,\"devin-cli\",null,null,null,null], [\"Kimi K3\",\"high\",null,\"devin-cli\",null,null,null,null], [\"Kimi K3\",\"low\",null,\"devin-cli\",null,null,null,null], [\"Kimi K3\",\"max\",null,\"devin-cli\",null,null,null,null], [\"Kimi K3.1 Pro\",\"high\",null,\"devin-cli\",null,null,null,null], [\"Kimi K3.1 Pro\",\"low\",null,\"devin-cli\",null,null,null,null], [\"Kimi K3.1 Pro\",\"max\",null,\"devin-cli\",null,null,null,null], [\"Mistral Large 4\",\"high\",null,\"vibe\",null,null,null,null], [\"Mistral Large 4\",\"low\",null,\"vibe\",null,null,null,null], [\"Mistral Large 4\",\"medium\",null,\"vibe\",null,null,null,null], [\"Muse Spark Open\",\"high\",null,\"devin-cli\",null,null,null,null], [\"Muse Spark Open\",\"low\",null,\"devin-cli\",null,null,null,null], [\"Muse Spark Open\",\"medium\",null,\"devin-cli\",null,null,null,null], [\"Muse Spark Open\",\"xhigh\",null,\"devin-cli\",null,null,null,null], [\"Muse Wonder 1.0\",\"high\",null,\"muse\",null,null,null,null], [\"Muse Wonder 1.0\",\"low\",null,\"muse\",null,null,null,null], [\"Muse Wonder 1.0\",\"medium\",null,\"muse\",null,null,null,null], [\"Muse Wonder 1.0\",\"xhigh\",null,\"muse\",null,null,null,null], [\"SWE-1.6\",null,null,\"devin-cli-swe1\",null,null,null,null], [\"SWE-1.7\",null,null,\"devin-cli-swe1\",null,null,null,null], [\"SWE-2 Flash\",\"low\",null,\"devin\",null,null,null,null], [\"SWE-2 Flash\",\"max\",null,\"devin\",null,null,null,null], [\"SWE-2\",\"high\",null,\"devin\",null,null,null,null], [\"SWE-2\",\"max\",null,\"devin\",null,null,null,null], [\"SWE-2\",\"medium\",null,\"devin\",null,null,null,null]",
-          "kind": "profiles-lost"
-        }
-      ],
+      "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-11-26T06:58:27.396Z",
+      "snapshotObservedAt": "2026-11-30T00:03:05.697Z",
       "sourceId": "frontier-code"
     },
     {
-      "checkedAt": "2026-11-26T06:56:03.225Z",
+      "checkedAt": "2026-11-30T00:03:10.708Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-11-26T06:55:59.963Z",
+      "snapshotObservedAt": "2026-11-30T00:03:07.281Z",
       "sourceId": "frontier-swe"
     },
     {
-      "checkedAt": "2026-11-26T06:59:04.576Z",
+      "checkedAt": "2026-11-30T00:04:17.015Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-11-26T06:59:01.540Z",
+      "snapshotObservedAt": "2026-11-30T00:04:13.759Z",
       "sourceId": "gbench"
     },
     {
@@ -639,25 +793,25 @@
       "sourceId": "google-releases"
     },
     {
-      "checkedAt": "2026-11-26T06:58:19.420Z",
+      "checkedAt": "2026-11-30T00:02:56.274Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-11-26T06:58:17.260Z",
+      "snapshotObservedAt": "2026-11-30T00:02:54.787Z",
       "sourceId": "livebench"
     },
     {
-      "checkedAt": "2026-11-26T06:58:24.087Z",
+      "checkedAt": "2026-11-30T00:03:01.068Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-11-26T06:58:22.376Z",
+      "snapshotObservedAt": "2026-11-30T00:02:59.192Z",
       "sourceId": "maxxbench"
     },
     {
-      "checkedAt": "2026-11-26T06:58:50.664Z",
+      "checkedAt": "2026-11-30T00:04:00.964Z",
       "error": null,
       "findings": [],
       "inventory": [],
@@ -666,16 +820,16 @@
       "sourceId": "openai-releases"
     },
     {
-      "checkedAt": "2026-11-26T06:58:26.046Z",
+      "checkedAt": "2026-11-30T00:03:03.274Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-11-26T06:58:25.294Z",
+      "snapshotObservedAt": "2026-11-30T00:03:02.350Z",
       "sourceId": "scale-swe-atlas"
     },
     {
-      "checkedAt": "2026-11-26T06:58:29.705Z",
+      "checkedAt": "2026-11-30T00:03:12.343Z",
       "error": null,
       "findings": [
         {
@@ -832,11 +986,11 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-11-26T06:58:29.354Z",
+      "snapshotObservedAt": "2026-11-30T00:03:11.970Z",
       "sourceId": "surge-chartography"
     },
     {
-      "checkedAt": "2026-11-26T06:58:32.167Z",
+      "checkedAt": "2026-11-30T00:03:14.311Z",
       "error": null,
       "findings": [
         {
@@ -993,11 +1147,11 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-11-26T06:58:31.742Z",
+      "snapshotObservedAt": "2026-11-30T00:03:14.003Z",
       "sourceId": "surge-complex-constraints"
     },
     {
-      "checkedAt": "2026-11-26T06:58:34.369Z",
+      "checkedAt": "2026-11-30T00:03:16.222Z",
       "error": null,
       "findings": [
         {
@@ -1154,11 +1308,11 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-11-26T06:58:33.999Z",
+      "snapshotObservedAt": "2026-11-30T00:03:15.829Z",
       "sourceId": "surge-corecraft"
     },
     {
-      "checkedAt": "2026-11-26T06:58:39.116Z",
+      "checkedAt": "2026-11-30T00:03:20.281Z",
       "error": null,
       "findings": [
         {
@@ -1315,11 +1469,11 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-11-26T06:58:38.672Z",
+      "snapshotObservedAt": "2026-11-30T00:03:19.858Z",
       "sourceId": "surge-dayjob-finance"
     },
     {
-      "checkedAt": "2026-11-26T06:58:41.223Z",
+      "checkedAt": "2026-11-30T00:03:22.097Z",
       "error": null,
       "findings": [
         {
@@ -1476,11 +1630,11 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-11-26T06:58:40.949Z",
+      "snapshotObservedAt": "2026-11-30T00:03:21.830Z",
       "sourceId": "surge-dayjob-healthcare"
     },
     {
-      "checkedAt": "2026-11-26T06:58:53.416Z",
+      "checkedAt": "2026-11-30T00:04:05.774Z",
       "error": null,
       "findings": [
         {
@@ -1637,11 +1791,11 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-11-26T06:58:53.006Z",
+      "snapshotObservedAt": "2026-11-30T00:04:05.345Z",
       "sourceId": "surge-dayjob-law"
     },
     {
-      "checkedAt": "2026-11-26T06:58:43.602Z",
+      "checkedAt": "2026-11-30T00:03:23.801Z",
       "error": null,
       "findings": [
         {
@@ -1798,11 +1952,11 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-11-26T06:58:43.255Z",
+      "snapshotObservedAt": "2026-11-30T00:03:23.531Z",
       "sourceId": "surge-dayjob-tax"
     },
     {
-      "checkedAt": "2026-11-26T06:58:45.864Z",
+      "checkedAt": "2026-11-30T00:03:25.522Z",
       "error": null,
       "findings": [
         {
@@ -1959,11 +2113,11 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-11-26T06:58:45.540Z",
+      "snapshotObservedAt": "2026-11-30T00:03:25.288Z",
       "sourceId": "surge-gdp-xlsx"
     },
     {
-      "checkedAt": "2026-11-26T06:58:36.644Z",
+      "checkedAt": "2026-11-30T00:03:18.165Z",
       "error": null,
       "findings": [
         {
@@ -2120,37 +2274,22 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-11-26T06:58:36.338Z",
+      "snapshotObservedAt": "2026-11-30T00:03:17.741Z",
       "sourceId": "surge-riemann"
     },
     {
-      "checkedAt": "2026-11-26T06:58:59.996Z",
+      "checkedAt": "2026-11-30T00:04:12.440Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-11-26T06:58:57.715Z",
+      "snapshotObservedAt": "2026-11-30T00:04:09.746Z",
       "sourceId": "terminal-bench"
     },
     {
-      "checkedAt": "2026-11-26T06:56:34.001Z",
+      "checkedAt": "2026-11-30T00:03:55.138Z",
       "error": null,
       "findings": [
-        {
-          "benchmarkId": "vibe-code-v1-1-1",
-          "detail": "51 rows; 0 included",
-          "kind": "benchmark-materialized"
-        },
-        {
-          "benchmarkId": "swarm_speed",
-          "detail": "https://www.vals.ai/benchmarks/swarm_speed",
-          "kind": "catalog-added"
-        },
-        {
-          "benchmarkId": "vibe-code-v1-1-1",
-          "detail": "https://www.vals.ai/benchmarks/vibe-code-v1-1-1",
-          "kind": "catalog-added"
-        },
         {
           "benchmarkId": "aime",
           "detail": "https://www.vals.ai/benchmarks/aime",
@@ -2324,16 +2463,6 @@
         {
           "benchmarkId": "vcb-1-100",
           "detail": "https://www.vals.ai/benchmarks/vcb-1-100",
-          "kind": "captured-not-scored"
-        },
-        {
-          "benchmarkId": "vcb-1-100-v1-1",
-          "detail": "https://www.vals.ai/benchmarks/vcb-1-100-v1-1",
-          "kind": "captured-not-scored"
-        },
-        {
-          "benchmarkId": "vibe-code-v1-1-1",
-          "detail": "https://www.vals.ai/benchmarks/vibe-code-v1-1-1",
           "kind": "captured-not-scored"
         },
         {
@@ -2984,11 +3113,11 @@
           "version": null
         },
         {
-          "benchmarkId": "vcb-1-100-v1-1",
+          "benchmarkId": "vibe-code-bench-1-100-v1-1",
           "captureRegistered": true,
           "id": "vcb-1-100-v1-1",
           "reason": null,
-          "status": "captured-not-scored",
+          "status": "scored",
           "title": "Vibe Code Bench 1-100 v1.1",
           "url": "https://www.vals.ai/benchmarks/vcb-1-100-v1-1",
           "version": "v1.1"
@@ -3004,11 +3133,11 @@
           "version": "v1.1"
         },
         {
-          "benchmarkId": "vibe-code-v1-1-1",
+          "benchmarkId": "vibe-code-bench-v1-1-1",
           "captureRegistered": true,
           "id": "vibe-code-v1-1-1",
           "reason": null,
-          "status": "captured-not-scored",
+          "status": "scored",
           "title": "Vibe Code Bench v1.1.1",
           "url": "https://www.vals.ai/benchmarks/vibe-code-v1-1-1",
           "version": "v1.1.1"
@@ -3035,7 +3164,7 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-11-26T06:56:18.995Z",
+      "snapshotObservedAt": "2026-11-30T00:03:40.404Z",
       "sourceId": "vals-ai"
     },
     {
@@ -3048,12 +3177,12 @@
       "sourceId": "xai-releases"
     },
     {
-      "checkedAt": "2026-11-26T06:56:15.163Z",
+      "checkedAt": "2026-11-30T00:03:36.004Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-11-26T06:56:11.944Z",
+      "snapshotObservedAt": "2026-11-30T00:03:34.450Z",
       "sourceId": "zapier-automationbench"
     }
   ]

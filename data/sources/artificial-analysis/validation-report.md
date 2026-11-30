@@ -8,23 +8,23 @@
 
 | Check | Count |
 |---|---:|
-| Unique profile rows across all captured page payloads | 306 |
-| Unique profile rows in evaluation-page payloads | 140 |
-| Unique profile rows in model-detail payloads | 306 |
+| Unique profile rows across all captured page payloads | 403 |
+| Unique profile rows in evaluation-page payloads | 141 |
+| Unique profile rows in model-detail payloads | 403 |
 | Profile rows in the /models payload | 28 |
-| Eligible profile rows (2025-08-17 cutoff, including deprecated) | 295 |
-| Generated CandidateResults | 3726 |
-| Intelligence Index candidates (EXCLUDED) | 144 |
-| GDPval-AA normalized candidates | 210 |
+| Eligible profile rows (2025-08-17 cutoff, including deprecated) | 297 |
+| Generated CandidateResults | 3749 |
+| Intelligence Index candidates (EXCLUDED) | 146 |
+| GDPval-AA normalized candidates | 211 |
 | Canonically unresolved candidates | 527 |
-| MEASURED_TASK cost rows | 134 |
-| API_STANDARDIZED token-price rows | 262 |
+| MEASURED_TASK cost rows | 137 |
+| API_STANDARDIZED token-price rows | 265 |
 
 ## Page composition finding
 
 - The rendered `/models` catalog total is checked separately by the refresh command; its RSC payload exposes 28 selected profile rows in this capture.
-- The evaluation-page payload union exposes 140 profiles. `/evaluations/gdpval-aa` carries 0 `gdpvalNormalized` values, so normalized GDPval-AA is read from the model-detail payload that actually carries the field.
-- The model-detail payload union exposes 306 profiles and is the source for Intelligence Index, normalized GDPval-AA, task cost, and token-price fields when present.
+- The evaluation-page payload union exposes 141 profiles. `/evaluations/gdpval-aa` carries 0 `gdpvalNormalized` values, so normalized GDPval-AA is read from the model-detail payload that actually carries the field.
+- The model-detail payload union exposes 403 profiles and is the source for Intelligence Index, normalized GDPval-AA, task cost, and token-price fields when present.
 - Missing Index, score, or cost remains absent; it is not estimated or filled with zero.
 
 ## API cross-validation
@@ -45,12 +45,12 @@ Integrated for scoring on 2026-10-28 (user decision: AA v5 additions are scored)
 
 | Evaluation page | Field | Benchmark ID | Candidates | Canonically resolved |
 |---|---|---|---:|---:|
-| `terminalbench-4-0` | `terminalBench40` | `terminal-bench-4-0` | 220 | 201 |
-| `terminalbench-4-1` | `terminalBench41` | `terminal-bench-4-1` | 219 | 201 |
-| `hle-diamond` | `hleDiamond` | `hle-diamond` | 166 | 153 |
-| `terminal-bench-science` | `terminalBenchScience` | `terminal-bench-science` | 157 | 151 |
-| `critpt-v2` | `critptAgentic` | `critpt-v2` | 71 | 68 |
-| `frontiercode-2-0` | `frontierCode20` | `frontier-code-2-0` | 145 | 141 |
+| `terminalbench-4-0` | `terminalBench40` | `terminal-bench-4-0` | 222 | 203 |
+| `terminalbench-4-1` | `terminalBench41` | `terminal-bench-4-1` | 221 | 203 |
+| `hle-diamond` | `hleDiamond` | `hle-diamond` | 168 | 155 |
+| `terminal-bench-science` | `terminalBenchScience` | `terminal-bench-science` | 159 | 153 |
+| `critpt-v2` | `critptAgentic` | `critpt-v2` | 72 | 69 |
+| `frontiercode-2-0` | `frontierCode20` | `frontier-code-2-0` | 147 | 143 |
 
 - `frontier-code-2-0` is shared with the organizer source `frontier-code` (Cognition). AA rows are INDEPENDENT/PARTIAL_SOURCE, so the ORGANIZER row wins every overlapping profile; AA rows only fill profiles Cognition did not run.
 - `terminal-bench-4-1` is shared with the organizer source `terminal-bench`. AA rows are INDEPENDENT/PARTIAL_SOURCE, so the ORGANIZER row wins every overlapping profile; AA rows only fill profiles the organizer did not run.
@@ -64,11 +64,11 @@ Integrated for scoring on 2026-10-28 (user decision: AA v5 additions are scored)
 
 ## AA-Briefcase leaderboard join
 
-- `/evaluations/aa-briefcase` leaderboard rows (display name and internal UUID, no slug): 291.
-- Joined to exactly one captured profile row with the identical `name` and release day: 228.
-- Rubric rows read from the leaderboard because no captured row of the profile carries `briefcaseBreakdown.rubricPassRate`: 114 (a-x-k2, claude-fable-5-1-high, claude-fable-5-1-low, claude-fable-5-1-medium, claude-fable-5-2-high, claude-fable-5-2-low, claude-fable-5-2-medium, claude-fable-5-2-xhigh, claude-haiku-5-5-high, claude-haiku-5-5-low, claude-haiku-5-5-medium, claude-haiku-5-5-xhigh, claude-opus-4-7-non-reasoning, claude-opus-5-5-high, claude-opus-5-5-low, claude-opus-5-5-medium, claude-opus-5-5-xhigh, claude-opus-5-low, claude-opus-5-medium, claude-sonnet-5-5-high, claude-sonnet-5-5-low, claude-sonnet-5-5-medium, claude-sonnet-5-5-xhigh, claude-sonnet-5-high, claude-sonnet-5-low, claude-sonnet-5-medium, claude-sonnet-5-xhigh, deepseek-v4-1-flash-1017-high, deepseek-v4-1-flash-1017-non-reasoning, deepseek-v4-1-flash-non-reasoning, deepseek-v4-flash-0420-high, deepseek-v4-pro-high, deepseek-v4-pro-non-reasoning, gemini-3-5-flash-medium, gemini-3-8-flash-low, gemini-4-carbon-low, gemini-4-hydrogen-high, gemini-4-hydrogen-low, gemini-4-hydrogen-medium, gemma-4-e4b, glm-5-3-low, gpt-5-5-high, gpt-5-6-luna-high, gpt-5-6-luna-low, gpt-5-6-luna-medium, gpt-5-6-luna-non-reasoning, gpt-5-6-luna-xhigh, gpt-5-6-sol-high, gpt-5-6-sol-low, gpt-5-6-sol-medium, gpt-5-6-sol-non-reasoning, gpt-5-6-terra-high, gpt-5-6-terra-low, gpt-5-6-terra-medium, gpt-5-6-terra-non-reasoning, gpt-5-6-terra-xhigh, gpt-6-1-sol-high, gpt-6-1-sol-medium, gpt-6-1-sol-xhigh, gpt-6-1-terra-high, gpt-6-1-terra-low, gpt-6-1-terra-medium, gpt-6-1-terra-non-reasoning, gpt-6-1-terra-xhigh, gpt-6-2-astra-high, gpt-6-2-astra-low, gpt-6-2-astra-medium, gpt-6-2-astra-xhigh, gpt-6-2-sol-high, gpt-6-2-sol-low, gpt-6-2-sol-medium, gpt-6-2-sol-xhigh, gpt-6-astra-low, gpt-6-luna-high, gpt-6-luna-low, gpt-6-luna-medium, gpt-6-luna-non-reasoning, gpt-6-luna-xhigh, gpt-6-sol-high, gpt-6-sol-low, gpt-6-sol-medium, gpt-6-sol-non-reasoning, gpt-6-sol-xhigh, granite-4-2-30b, granite-4-2-8b, grok-4-3-non-reasoning, grok-4-6-low, grok-4-6-medium, grok-4-7-high, grok-4-7-low, hypernova-60b, inkling, inkling-high, inkling-small-high, k2-horizon-32b, k2-horizon-7b, k2-horizon-mova-36b-a4b, kimi-k3-low, ling-3-0-flash-vl, mimo-v2-6-flash, mistral-large-4-medium, mistral-medium-3-5, mistral-small-4, muse-ember-xhigh, muse-glimmer, nanbeige4-3-33b, nemotron-3-5-bolt-74b-a9b, nemotron-3-5-lightning, north-mini-code, qwen3-5-9b, qwen3-8-27b-low, qwen3-8-27b-medium, qwen3-8-27b-non-reasoning, solar-pro4).
+- `/evaluations/aa-briefcase` leaderboard rows (display name and internal UUID, no slug): 295.
+- Joined to exactly one captured profile row with the identical `name` and release day: 229.
+- Rubric rows read from the leaderboard because no captured row of the profile carries `briefcaseBreakdown.rubricPassRate`: 115 (claude-fable-5-1-high, claude-fable-5-1-low, claude-fable-5-1-medium, claude-fable-5-2-high, claude-fable-5-2-low, claude-fable-5-2-medium, claude-fable-5-2-xhigh, claude-haiku-5-5-high, claude-haiku-5-5-low, claude-haiku-5-5-medium, claude-haiku-5-5-xhigh, claude-opus-4-7-non-reasoning, claude-opus-5-5-high, claude-opus-5-5-low, claude-opus-5-5-medium, claude-opus-5-5-xhigh, claude-opus-5-low, claude-opus-5-medium, claude-sonnet-5-5-high, claude-sonnet-5-5-low, claude-sonnet-5-5-medium, claude-sonnet-5-5-xhigh, claude-sonnet-5-high, claude-sonnet-5-low, claude-sonnet-5-medium, claude-sonnet-5-xhigh, deepseek-v4-1-flash-1017-high, deepseek-v4-1-flash-1017-non-reasoning, deepseek-v4-1-flash-non-reasoning, deepseek-v4-flash-0420-high, deepseek-v4-pro-high, deepseek-v4-pro-non-reasoning, gemini-3-5-flash-medium, gemini-3-8-flash-low, gemini-4-carbon-low, gemini-4-hydrogen-high, gemini-4-hydrogen-low, gemini-4-hydrogen-medium, gemma-4-26b-a4b, gemma-4-e4b, glm-5-3-low, gpt-5-5-high, gpt-5-6-luna-high, gpt-5-6-luna-low, gpt-5-6-luna-medium, gpt-5-6-luna-non-reasoning, gpt-5-6-luna-xhigh, gpt-5-6-sol-high, gpt-5-6-sol-low, gpt-5-6-sol-medium, gpt-5-6-sol-non-reasoning, gpt-5-6-terra-high, gpt-5-6-terra-low, gpt-5-6-terra-medium, gpt-5-6-terra-non-reasoning, gpt-5-6-terra-xhigh, gpt-6-1-sol-high, gpt-6-1-sol-medium, gpt-6-1-sol-xhigh, gpt-6-1-terra-high, gpt-6-1-terra-low, gpt-6-1-terra-medium, gpt-6-1-terra-non-reasoning, gpt-6-1-terra-xhigh, gpt-6-2-astra-high, gpt-6-2-astra-low, gpt-6-2-astra-medium, gpt-6-2-astra-xhigh, gpt-6-2-sol-high, gpt-6-2-sol-low, gpt-6-2-sol-medium, gpt-6-2-sol-xhigh, gpt-6-astra-low, gpt-6-luna-high, gpt-6-luna-low, gpt-6-luna-medium, gpt-6-luna-non-reasoning, gpt-6-luna-xhigh, gpt-6-sol-high, gpt-6-sol-low, gpt-6-sol-medium, gpt-6-sol-non-reasoning, gpt-6-sol-xhigh, granite-4-2-30b, granite-4-2-8b, grok-4-3-non-reasoning, grok-4-6-low, grok-4-6-medium, grok-4-7-high, grok-4-7-low, hypernova-60b, inkling, inkling-high, inkling-small-high, k2-horizon-32b, k2-horizon-7b, k2-horizon-mova-36b-a4b, kimi-k3-low, ling-3-0-flash-vl, mimo-v2-6-flash, mistral-large-4-medium, mistral-medium-3-5, mistral-small-4, muse-ember-xhigh, muse-glimmer, nanbeige4-3-33b, nemotron-3-5-bolt-74b-a9b, nemotron-3-5-lightning, north-mini-code, quasar-1-2-358b, qwen3-5-9b, qwen3-8-27b-low, qwen3-8-27b-medium, qwen3-8-27b-non-reasoning, solar-pro4).
 - Profile-row rubric and leaderboard rubric disagree: 0. The profile-row value is kept.
-- Not joined: 63 names match no captured profile (no identity is inferred); 0 ambiguous; 0 release-day mismatches or missing release days.
+- Not joined: 66 names match no captured profile (no identity is inferred); 0 ambiguous; 0 release-day mismatches or missing release days.
 
 <!-- C6-EFFORT-INFERENCE:START -->
 ## C6 effort inference — PENDING USER REVIEW
@@ -95,27 +95,27 @@ This tagged section is generated deterministically for `artificial-analysis`. Ra
 | Beam 1.0 | `artificial-analysis:terminal-bench-4-0:reflection-beam` | — | `max` | frontier-code | frontier-code:frontier-code-2-0:beam-1-0-max |
 | Beam 1.0 | `artificial-analysis:terminal-bench-4-1:reflection-beam` | — | `max` | frontier-code | frontier-code:frontier-code-2-0:beam-1-0-max |
 | Beam 1.0 | `artificial-analysis:terminal-bench-science:reflection-beam` | — | `max` | frontier-code | frontier-code:frontier-code-2-0:beam-1-0-max |
-| Gemini 3.1 Flash-Lite | `artificial-analysis:aa-briefcase:gemini-3-1-flash-lite-preview` | — | `high` | epoch-ai | epoch-ai:aime:google-gemini-3-1-flash-lite-default-epoch-inspect-row-144 |
-| Gemini 3.1 Flash-Lite | `artificial-analysis:aa-lcr:gemini-3-1-flash-lite-preview` | — | `high` | epoch-ai | epoch-ai:aime:google-gemini-3-1-flash-lite-default-epoch-inspect-row-144 |
-| Gemini 3.1 Flash-Lite | `artificial-analysis:aa-omniscience:gemini-3-1-flash-lite-preview` | — | `high` | epoch-ai | epoch-ai:aime:google-gemini-3-1-flash-lite-default-epoch-inspect-row-144 |
-| Gemini 3.1 Flash-Lite | `artificial-analysis:aa-omniscience:gemini-3-1-flash-lite-preview:index` | — | `high` | epoch-ai | epoch-ai:aime:google-gemini-3-1-flash-lite-default-epoch-inspect-row-144 |
-| Gemini 3.1 Flash-Lite | `artificial-analysis:apex-agents:gemini-3-1-flash-lite-preview` | — | `high` | epoch-ai | epoch-ai:aime:google-gemini-3-1-flash-lite-default-epoch-inspect-row-144 |
-| Gemini 3.1 Flash-Lite | `artificial-analysis:critpt-v2:gemini-3-1-flash-lite-preview` | — | `high` | epoch-ai | epoch-ai:aime:google-gemini-3-1-flash-lite-default-epoch-inspect-row-144 |
-| Gemini 3.1 Flash-Lite | `artificial-analysis:critpt:gemini-3-1-flash-lite-preview` | — | `high` | epoch-ai | epoch-ai:aime:google-gemini-3-1-flash-lite-default-epoch-inspect-row-144 |
-| Gemini 3.1 Flash-Lite | `artificial-analysis:frontier-code-2-0:gemini-3-1-flash-lite-preview` | — | `high` | epoch-ai | epoch-ai:aime:google-gemini-3-1-flash-lite-default-epoch-inspect-row-144 |
-| Gemini 3.1 Flash-Lite | `artificial-analysis:gdp-pdf:gemini-3-1-flash-lite-preview` | — | `high` | epoch-ai | epoch-ai:aime:google-gemini-3-1-flash-lite-default-epoch-inspect-row-144 |
-| Gemini 3.1 Flash-Lite | `artificial-analysis:gdpval-aa:gemini-3-1-flash-lite-preview` | — | `high` | epoch-ai | epoch-ai:aime:google-gemini-3-1-flash-lite-default-epoch-inspect-row-144 |
-| Gemini 3.1 Flash-Lite | `artificial-analysis:google-gemini-3-1-flash-lite-aa-index:intelligence-index-v5-0-2` | — | `high` | epoch-ai | epoch-ai:aime:google-gemini-3-1-flash-lite-default-epoch-inspect-row-144 |
-| Gemini 3.1 Flash-Lite | `artificial-analysis:gpqa-diamond:gemini-3-1-flash-lite-preview` | — | `high` | epoch-ai | epoch-ai:aime:google-gemini-3-1-flash-lite-default-epoch-inspect-row-144 |
-| Gemini 3.1 Flash-Lite | `artificial-analysis:hle-diamond:gemini-3-1-flash-lite-preview` | — | `high` | epoch-ai | epoch-ai:aime:google-gemini-3-1-flash-lite-default-epoch-inspect-row-144 |
-| Gemini 3.1 Flash-Lite | `artificial-analysis:humanitys-last-exam:gemini-3-1-flash-lite-preview` | — | `high` | epoch-ai | epoch-ai:aime:google-gemini-3-1-flash-lite-default-epoch-inspect-row-144 |
-| Gemini 3.1 Flash-Lite | `artificial-analysis:ifbench:gemini-3-1-flash-lite-preview` | — | `high` | epoch-ai | epoch-ai:aime:google-gemini-3-1-flash-lite-default-epoch-inspect-row-144 |
-| Gemini 3.1 Flash-Lite | `artificial-analysis:scicode:gemini-3-1-flash-lite-preview` | — | `high` | epoch-ai | epoch-ai:aime:google-gemini-3-1-flash-lite-default-epoch-inspect-row-144 |
-| Gemini 3.1 Flash-Lite | `artificial-analysis:tau3-banking:gemini-3-1-flash-lite-preview` | — | `high` | epoch-ai | epoch-ai:aime:google-gemini-3-1-flash-lite-default-epoch-inspect-row-144 |
-| Gemini 3.1 Flash-Lite | `artificial-analysis:terminal-bench-2-1:gemini-3-1-flash-lite-preview` | — | `high` | epoch-ai | epoch-ai:aime:google-gemini-3-1-flash-lite-default-epoch-inspect-row-144 |
-| Gemini 3.1 Flash-Lite | `artificial-analysis:terminal-bench-4-0:gemini-3-1-flash-lite-preview` | — | `high` | epoch-ai | epoch-ai:aime:google-gemini-3-1-flash-lite-default-epoch-inspect-row-144 |
-| Gemini 3.1 Flash-Lite | `artificial-analysis:terminal-bench-4-1:gemini-3-1-flash-lite-preview` | — | `high` | epoch-ai | epoch-ai:aime:google-gemini-3-1-flash-lite-default-epoch-inspect-row-144 |
-| Gemini 3.1 Flash-Lite | `artificial-analysis:terminal-bench-science:gemini-3-1-flash-lite-preview` | — | `high` | epoch-ai | epoch-ai:aime:google-gemini-3-1-flash-lite-default-epoch-inspect-row-144 |
+| Gemini 3.1 Flash-Lite | `artificial-analysis:aa-briefcase:gemini-3-1-flash-lite-preview` | — | `high` | epoch-ai | epoch-ai:aime:google-gemini-3-1-flash-lite-default-epoch-inspect-row-145 |
+| Gemini 3.1 Flash-Lite | `artificial-analysis:aa-lcr:gemini-3-1-flash-lite-preview` | — | `high` | epoch-ai | epoch-ai:aime:google-gemini-3-1-flash-lite-default-epoch-inspect-row-145 |
+| Gemini 3.1 Flash-Lite | `artificial-analysis:aa-omniscience:gemini-3-1-flash-lite-preview` | — | `high` | epoch-ai | epoch-ai:aime:google-gemini-3-1-flash-lite-default-epoch-inspect-row-145 |
+| Gemini 3.1 Flash-Lite | `artificial-analysis:aa-omniscience:gemini-3-1-flash-lite-preview:index` | — | `high` | epoch-ai | epoch-ai:aime:google-gemini-3-1-flash-lite-default-epoch-inspect-row-145 |
+| Gemini 3.1 Flash-Lite | `artificial-analysis:apex-agents:gemini-3-1-flash-lite-preview` | — | `high` | epoch-ai | epoch-ai:aime:google-gemini-3-1-flash-lite-default-epoch-inspect-row-145 |
+| Gemini 3.1 Flash-Lite | `artificial-analysis:critpt-v2:gemini-3-1-flash-lite-preview` | — | `high` | epoch-ai | epoch-ai:aime:google-gemini-3-1-flash-lite-default-epoch-inspect-row-145 |
+| Gemini 3.1 Flash-Lite | `artificial-analysis:critpt:gemini-3-1-flash-lite-preview` | — | `high` | epoch-ai | epoch-ai:aime:google-gemini-3-1-flash-lite-default-epoch-inspect-row-145 |
+| Gemini 3.1 Flash-Lite | `artificial-analysis:frontier-code-2-0:gemini-3-1-flash-lite-preview` | — | `high` | epoch-ai | epoch-ai:aime:google-gemini-3-1-flash-lite-default-epoch-inspect-row-145 |
+| Gemini 3.1 Flash-Lite | `artificial-analysis:gdp-pdf:gemini-3-1-flash-lite-preview` | — | `high` | epoch-ai | epoch-ai:aime:google-gemini-3-1-flash-lite-default-epoch-inspect-row-145 |
+| Gemini 3.1 Flash-Lite | `artificial-analysis:gdpval-aa:gemini-3-1-flash-lite-preview` | — | `high` | epoch-ai | epoch-ai:aime:google-gemini-3-1-flash-lite-default-epoch-inspect-row-145 |
+| Gemini 3.1 Flash-Lite | `artificial-analysis:google-gemini-3-1-flash-lite-aa-index:intelligence-index-v5-0-2` | — | `high` | epoch-ai | epoch-ai:aime:google-gemini-3-1-flash-lite-default-epoch-inspect-row-145 |
+| Gemini 3.1 Flash-Lite | `artificial-analysis:gpqa-diamond:gemini-3-1-flash-lite-preview` | — | `high` | epoch-ai | epoch-ai:aime:google-gemini-3-1-flash-lite-default-epoch-inspect-row-145 |
+| Gemini 3.1 Flash-Lite | `artificial-analysis:hle-diamond:gemini-3-1-flash-lite-preview` | — | `high` | epoch-ai | epoch-ai:aime:google-gemini-3-1-flash-lite-default-epoch-inspect-row-145 |
+| Gemini 3.1 Flash-Lite | `artificial-analysis:humanitys-last-exam:gemini-3-1-flash-lite-preview` | — | `high` | epoch-ai | epoch-ai:aime:google-gemini-3-1-flash-lite-default-epoch-inspect-row-145 |
+| Gemini 3.1 Flash-Lite | `artificial-analysis:ifbench:gemini-3-1-flash-lite-preview` | — | `high` | epoch-ai | epoch-ai:aime:google-gemini-3-1-flash-lite-default-epoch-inspect-row-145 |
+| Gemini 3.1 Flash-Lite | `artificial-analysis:scicode:gemini-3-1-flash-lite-preview` | — | `high` | epoch-ai | epoch-ai:aime:google-gemini-3-1-flash-lite-default-epoch-inspect-row-145 |
+| Gemini 3.1 Flash-Lite | `artificial-analysis:tau3-banking:gemini-3-1-flash-lite-preview` | — | `high` | epoch-ai | epoch-ai:aime:google-gemini-3-1-flash-lite-default-epoch-inspect-row-145 |
+| Gemini 3.1 Flash-Lite | `artificial-analysis:terminal-bench-2-1:gemini-3-1-flash-lite-preview` | — | `high` | epoch-ai | epoch-ai:aime:google-gemini-3-1-flash-lite-default-epoch-inspect-row-145 |
+| Gemini 3.1 Flash-Lite | `artificial-analysis:terminal-bench-4-0:gemini-3-1-flash-lite-preview` | — | `high` | epoch-ai | epoch-ai:aime:google-gemini-3-1-flash-lite-default-epoch-inspect-row-145 |
+| Gemini 3.1 Flash-Lite | `artificial-analysis:terminal-bench-4-1:gemini-3-1-flash-lite-preview` | — | `high` | epoch-ai | epoch-ai:aime:google-gemini-3-1-flash-lite-default-epoch-inspect-row-145 |
+| Gemini 3.1 Flash-Lite | `artificial-analysis:terminal-bench-science:gemini-3-1-flash-lite-preview` | — | `high` | epoch-ai | epoch-ai:aime:google-gemini-3-1-flash-lite-default-epoch-inspect-row-145 |
 | Gemini 3.1 Pro Preview | `artificial-analysis:aa-briefcase:gemini-3-1-pro-preview` | — | `high` | deepswe | deepswe-1-1:mini-swe-agent-gemini-3-1-pro-preview-high |
 | Gemini 3.1 Pro Preview | `artificial-analysis:aa-lcr:gemini-3-1-pro-preview` | — | `high` | deepswe | deepswe-1-1:mini-swe-agent-gemini-3-1-pro-preview-high |
 | Gemini 3.1 Pro Preview | `artificial-analysis:apex-agents:gemini-3-1-pro-preview` | — | `high` | deepswe | deepswe-1-1:mini-swe-agent-gemini-3-1-pro-preview-high |
@@ -150,6 +150,25 @@ This tagged section is generated deterministically for `artificial-analysis`. Ra
 | Gemini 3.5 Flash-Lite | `artificial-analysis:terminal-bench-4-0:gemini-3-5-flash-lite` | — | `high` | arc-prize | arc-prize:arc-agi-2:gemini-3-5-flash-lite-high:arc-agi-2-v2-semi-private |
 | Gemini 3.5 Flash-Lite | `artificial-analysis:terminal-bench-4-1:gemini-3-5-flash-lite` | — | `high` | arc-prize | arc-prize:arc-agi-2:gemini-3-5-flash-lite-high:arc-agi-2-v2-semi-private |
 | Gemini 3.5 Flash-Lite | `artificial-analysis:terminal-bench-science:gemini-3-5-flash-lite` | — | `high` | arc-prize | arc-prize:arc-agi-2:gemini-3-5-flash-lite-high:arc-agi-2-v2-semi-private |
+| Gemma 4 26B A4B (Reasoning) | `artificial-analysis:aa-briefcase:gemma-4-26b-a4b` | — | `low` | epoch-ai | epoch-ai:aime:google-gemma-4-26b-a4b-default-epoch-inspect-row-63 |
+| Gemma 4 26B A4B (Reasoning) | `artificial-analysis:aa-lcr:gemma-4-26b-a4b` | — | `low` | epoch-ai | epoch-ai:aime:google-gemma-4-26b-a4b-default-epoch-inspect-row-63 |
+| Gemma 4 26B A4B (Reasoning) | `artificial-analysis:aa-omniscience:gemma-4-26b-a4b` | — | `low` | epoch-ai | epoch-ai:aime:google-gemma-4-26b-a4b-default-epoch-inspect-row-63 |
+| Gemma 4 26B A4B (Reasoning) | `artificial-analysis:aa-omniscience:gemma-4-26b-a4b:index` | — | `low` | epoch-ai | epoch-ai:aime:google-gemma-4-26b-a4b-default-epoch-inspect-row-63 |
+| Gemma 4 26B A4B (Reasoning) | `artificial-analysis:critpt:gemma-4-26b-a4b` | — | `low` | epoch-ai | epoch-ai:aime:google-gemma-4-26b-a4b-default-epoch-inspect-row-63 |
+| Gemma 4 26B A4B (Reasoning) | `artificial-analysis:frontier-code-2-0:gemma-4-26b-a4b` | — | `low` | epoch-ai | epoch-ai:aime:google-gemma-4-26b-a4b-default-epoch-inspect-row-63 |
+| Gemma 4 26B A4B (Reasoning) | `artificial-analysis:gdp-pdf:gemma-4-26b-a4b` | — | `low` | epoch-ai | epoch-ai:aime:google-gemma-4-26b-a4b-default-epoch-inspect-row-63 |
+| Gemma 4 26B A4B (Reasoning) | `artificial-analysis:gdpval-aa:gemma-4-26b-a4b` | — | `low` | epoch-ai | epoch-ai:aime:google-gemma-4-26b-a4b-default-epoch-inspect-row-63 |
+| Gemma 4 26B A4B (Reasoning) | `artificial-analysis:google-gemma-4-26b-a4b-aa-index:intelligence-index-v5-0-2` | — | `low` | epoch-ai | epoch-ai:aime:google-gemma-4-26b-a4b-default-epoch-inspect-row-63 |
+| Gemma 4 26B A4B (Reasoning) | `artificial-analysis:gpqa-diamond:gemma-4-26b-a4b` | — | `low` | epoch-ai | epoch-ai:aime:google-gemma-4-26b-a4b-default-epoch-inspect-row-63 |
+| Gemma 4 26B A4B (Reasoning) | `artificial-analysis:hle-diamond:gemma-4-26b-a4b` | — | `low` | epoch-ai | epoch-ai:aime:google-gemma-4-26b-a4b-default-epoch-inspect-row-63 |
+| Gemma 4 26B A4B (Reasoning) | `artificial-analysis:humanitys-last-exam:gemma-4-26b-a4b` | — | `low` | epoch-ai | epoch-ai:aime:google-gemma-4-26b-a4b-default-epoch-inspect-row-63 |
+| Gemma 4 26B A4B (Reasoning) | `artificial-analysis:ifbench:gemma-4-26b-a4b` | — | `low` | epoch-ai | epoch-ai:aime:google-gemma-4-26b-a4b-default-epoch-inspect-row-63 |
+| Gemma 4 26B A4B (Reasoning) | `artificial-analysis:scicode:gemma-4-26b-a4b` | — | `low` | epoch-ai | epoch-ai:aime:google-gemma-4-26b-a4b-default-epoch-inspect-row-63 |
+| Gemma 4 26B A4B (Reasoning) | `artificial-analysis:tau3-banking:gemma-4-26b-a4b` | — | `low` | epoch-ai | epoch-ai:aime:google-gemma-4-26b-a4b-default-epoch-inspect-row-63 |
+| Gemma 4 26B A4B (Reasoning) | `artificial-analysis:terminal-bench-2-1:gemma-4-26b-a4b` | — | `low` | epoch-ai | epoch-ai:aime:google-gemma-4-26b-a4b-default-epoch-inspect-row-63 |
+| Gemma 4 26B A4B (Reasoning) | `artificial-analysis:terminal-bench-4-0:gemma-4-26b-a4b` | — | `low` | epoch-ai | epoch-ai:aime:google-gemma-4-26b-a4b-default-epoch-inspect-row-63 |
+| Gemma 4 26B A4B (Reasoning) | `artificial-analysis:terminal-bench-4-1:gemma-4-26b-a4b` | — | `low` | epoch-ai | epoch-ai:aime:google-gemma-4-26b-a4b-default-epoch-inspect-row-63 |
+| Gemma 4 26B A4B (Reasoning) | `artificial-analysis:terminal-bench-science:gemma-4-26b-a4b` | — | `low` | epoch-ai | epoch-ai:aime:google-gemma-4-26b-a4b-default-epoch-inspect-row-63 |
 | Gemma 4 31B (Reasoning) | `artificial-analysis:aa-briefcase:gemma-4-31b` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:gemma-4-31b |
 | Gemma 4 31B (Reasoning) | `artificial-analysis:aa-lcr:gemma-4-31b` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:gemma-4-31b |
 | Gemma 4 31B (Reasoning) | `artificial-analysis:aa-omniscience:gemma-4-31b` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:gemma-4-31b |
@@ -232,24 +251,24 @@ This tagged section is generated deterministically for `artificial-analysis`. Ra
 | Inkling Small | `artificial-analysis:terminal-bench-4-1:inkling-small` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-small-xhigh:arc-agi-2-v2-semi-private |
 | Inkling Small | `artificial-analysis:terminal-bench-science:inkling-small` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-small-xhigh:arc-agi-2-v2-semi-private |
 | Inkling Small | `artificial-analysis:thinking-machines-inkling-small-aa-index:intelligence-index-v5-0-2` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-small-xhigh:arc-agi-2-v2-semi-private |
-| Kimi K3.1 Pro | `artificial-analysis:aa-briefcase:kimi-k3-1-pro` | — | `max` | epoch-ai | epoch-ai:aime:moonshot-kimi-k3-1-pro-max-epoch-inspect-row-6 |
-| Kimi K3.1 Pro | `artificial-analysis:aa-lcr:kimi-k3-1-pro` | — | `max` | epoch-ai | epoch-ai:aime:moonshot-kimi-k3-1-pro-max-epoch-inspect-row-6 |
-| Kimi K3.1 Pro | `artificial-analysis:aa-omniscience:kimi-k3-1-pro` | — | `max` | epoch-ai | epoch-ai:aime:moonshot-kimi-k3-1-pro-max-epoch-inspect-row-6 |
-| Kimi K3.1 Pro | `artificial-analysis:aa-omniscience:kimi-k3-1-pro:index` | — | `max` | epoch-ai | epoch-ai:aime:moonshot-kimi-k3-1-pro-max-epoch-inspect-row-6 |
-| Kimi K3.1 Pro | `artificial-analysis:critpt-v2:kimi-k3-1-pro` | — | `max` | epoch-ai | epoch-ai:aime:moonshot-kimi-k3-1-pro-max-epoch-inspect-row-6 |
-| Kimi K3.1 Pro | `artificial-analysis:critpt:kimi-k3-1-pro` | — | `max` | epoch-ai | epoch-ai:aime:moonshot-kimi-k3-1-pro-max-epoch-inspect-row-6 |
-| Kimi K3.1 Pro | `artificial-analysis:frontier-code-2-0:kimi-k3-1-pro` | — | `max` | epoch-ai | epoch-ai:aime:moonshot-kimi-k3-1-pro-max-epoch-inspect-row-6 |
-| Kimi K3.1 Pro | `artificial-analysis:frontierphysics:kimi-k3-1-pro` | — | `max` | epoch-ai | epoch-ai:aime:moonshot-kimi-k3-1-pro-max-epoch-inspect-row-6 |
-| Kimi K3.1 Pro | `artificial-analysis:gdp-pdf:kimi-k3-1-pro` | — | `max` | epoch-ai | epoch-ai:aime:moonshot-kimi-k3-1-pro-max-epoch-inspect-row-6 |
-| Kimi K3.1 Pro | `artificial-analysis:gdpval-aa:kimi-k3-1-pro` | — | `max` | epoch-ai | epoch-ai:aime:moonshot-kimi-k3-1-pro-max-epoch-inspect-row-6 |
-| Kimi K3.1 Pro | `artificial-analysis:hle-diamond:kimi-k3-1-pro` | — | `max` | epoch-ai | epoch-ai:aime:moonshot-kimi-k3-1-pro-max-epoch-inspect-row-6 |
-| Kimi K3.1 Pro | `artificial-analysis:humanitys-last-exam:kimi-k3-1-pro` | — | `max` | epoch-ai | epoch-ai:aime:moonshot-kimi-k3-1-pro-max-epoch-inspect-row-6 |
-| Kimi K3.1 Pro | `artificial-analysis:mka:kimi-k3-1-pro` | — | `max` | epoch-ai | epoch-ai:aime:moonshot-kimi-k3-1-pro-max-epoch-inspect-row-6 |
-| Kimi K3.1 Pro | `artificial-analysis:moonshot-kimi-k3-1-pro-aa-index:intelligence-index-v5-0-2` | — | `max` | epoch-ai | epoch-ai:aime:moonshot-kimi-k3-1-pro-max-epoch-inspect-row-6 |
-| Kimi K3.1 Pro | `artificial-analysis:scicode:kimi-k3-1-pro` | — | `max` | epoch-ai | epoch-ai:aime:moonshot-kimi-k3-1-pro-max-epoch-inspect-row-6 |
-| Kimi K3.1 Pro | `artificial-analysis:terminal-bench-4-0:kimi-k3-1-pro` | — | `max` | epoch-ai | epoch-ai:aime:moonshot-kimi-k3-1-pro-max-epoch-inspect-row-6 |
-| Kimi K3.1 Pro | `artificial-analysis:terminal-bench-4-1:kimi-k3-1-pro` | — | `max` | epoch-ai | epoch-ai:aime:moonshot-kimi-k3-1-pro-max-epoch-inspect-row-6 |
-| Kimi K3.1 Pro | `artificial-analysis:terminal-bench-science:kimi-k3-1-pro` | — | `max` | epoch-ai | epoch-ai:aime:moonshot-kimi-k3-1-pro-max-epoch-inspect-row-6 |
+| Kimi K3.1 Pro | `artificial-analysis:aa-briefcase:kimi-k3-1-pro` | — | `max` | epoch-ai | epoch-ai:aime:moonshot-kimi-k3-1-pro-max-epoch-inspect-row-7 |
+| Kimi K3.1 Pro | `artificial-analysis:aa-lcr:kimi-k3-1-pro` | — | `max` | epoch-ai | epoch-ai:aime:moonshot-kimi-k3-1-pro-max-epoch-inspect-row-7 |
+| Kimi K3.1 Pro | `artificial-analysis:aa-omniscience:kimi-k3-1-pro` | — | `max` | epoch-ai | epoch-ai:aime:moonshot-kimi-k3-1-pro-max-epoch-inspect-row-7 |
+| Kimi K3.1 Pro | `artificial-analysis:aa-omniscience:kimi-k3-1-pro:index` | — | `max` | epoch-ai | epoch-ai:aime:moonshot-kimi-k3-1-pro-max-epoch-inspect-row-7 |
+| Kimi K3.1 Pro | `artificial-analysis:critpt-v2:kimi-k3-1-pro` | — | `max` | epoch-ai | epoch-ai:aime:moonshot-kimi-k3-1-pro-max-epoch-inspect-row-7 |
+| Kimi K3.1 Pro | `artificial-analysis:critpt:kimi-k3-1-pro` | — | `max` | epoch-ai | epoch-ai:aime:moonshot-kimi-k3-1-pro-max-epoch-inspect-row-7 |
+| Kimi K3.1 Pro | `artificial-analysis:frontier-code-2-0:kimi-k3-1-pro` | — | `max` | epoch-ai | epoch-ai:aime:moonshot-kimi-k3-1-pro-max-epoch-inspect-row-7 |
+| Kimi K3.1 Pro | `artificial-analysis:frontierphysics:kimi-k3-1-pro` | — | `max` | epoch-ai | epoch-ai:aime:moonshot-kimi-k3-1-pro-max-epoch-inspect-row-7 |
+| Kimi K3.1 Pro | `artificial-analysis:gdp-pdf:kimi-k3-1-pro` | — | `max` | epoch-ai | epoch-ai:aime:moonshot-kimi-k3-1-pro-max-epoch-inspect-row-7 |
+| Kimi K3.1 Pro | `artificial-analysis:gdpval-aa:kimi-k3-1-pro` | — | `max` | epoch-ai | epoch-ai:aime:moonshot-kimi-k3-1-pro-max-epoch-inspect-row-7 |
+| Kimi K3.1 Pro | `artificial-analysis:hle-diamond:kimi-k3-1-pro` | — | `max` | epoch-ai | epoch-ai:aime:moonshot-kimi-k3-1-pro-max-epoch-inspect-row-7 |
+| Kimi K3.1 Pro | `artificial-analysis:humanitys-last-exam:kimi-k3-1-pro` | — | `max` | epoch-ai | epoch-ai:aime:moonshot-kimi-k3-1-pro-max-epoch-inspect-row-7 |
+| Kimi K3.1 Pro | `artificial-analysis:mka:kimi-k3-1-pro` | — | `max` | epoch-ai | epoch-ai:aime:moonshot-kimi-k3-1-pro-max-epoch-inspect-row-7 |
+| Kimi K3.1 Pro | `artificial-analysis:moonshot-kimi-k3-1-pro-aa-index:intelligence-index-v5-0-2` | — | `max` | epoch-ai | epoch-ai:aime:moonshot-kimi-k3-1-pro-max-epoch-inspect-row-7 |
+| Kimi K3.1 Pro | `artificial-analysis:scicode:kimi-k3-1-pro` | — | `max` | epoch-ai | epoch-ai:aime:moonshot-kimi-k3-1-pro-max-epoch-inspect-row-7 |
+| Kimi K3.1 Pro | `artificial-analysis:terminal-bench-4-0:kimi-k3-1-pro` | — | `max` | epoch-ai | epoch-ai:aime:moonshot-kimi-k3-1-pro-max-epoch-inspect-row-7 |
+| Kimi K3.1 Pro | `artificial-analysis:terminal-bench-4-1:kimi-k3-1-pro` | — | `max` | epoch-ai | epoch-ai:aime:moonshot-kimi-k3-1-pro-max-epoch-inspect-row-7 |
+| Kimi K3.1 Pro | `artificial-analysis:terminal-bench-science:kimi-k3-1-pro` | — | `max` | epoch-ai | epoch-ai:aime:moonshot-kimi-k3-1-pro-max-epoch-inspect-row-7 |
 | MiniMax-M3 | `artificial-analysis:aa-briefcase:minimax-m3` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:minimax-m3-mini-swe-agent-max |
 | MiniMax-M3 | `artificial-analysis:aa-lcr:minimax-m3` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:minimax-m3-mini-swe-agent-max |
 | MiniMax-M3 | `artificial-analysis:aa-omniscience:minimax-m3` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:minimax-m3-mini-swe-agent-max |
@@ -287,22 +306,22 @@ This tagged section is generated deterministically for `artificial-analysis`. Ra
 | MiniMax-M3.1-Flash | `artificial-analysis:terminal-bench-4-0:minimax-m3-1-flash` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:minimax-m3-1-flash |
 | MiniMax-M3.1-Flash | `artificial-analysis:terminal-bench-4-1:minimax-m3-1-flash` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:minimax-m3-1-flash |
 | MiniMax-M3.1-Flash | `artificial-analysis:terminal-bench-science:minimax-m3-1-flash` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:minimax-m3-1-flash |
-| Mistral Large 4 Preview | `artificial-analysis:aa-briefcase:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-20 |
-| Mistral Large 4 Preview | `artificial-analysis:aa-lcr:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-20 |
-| Mistral Large 4 Preview | `artificial-analysis:aa-omniscience:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-20 |
-| Mistral Large 4 Preview | `artificial-analysis:aa-omniscience:mistral-large-4-preview:index` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-20 |
-| Mistral Large 4 Preview | `artificial-analysis:critpt-v2:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-20 |
-| Mistral Large 4 Preview | `artificial-analysis:critpt:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-20 |
-| Mistral Large 4 Preview | `artificial-analysis:frontier-code-2-0:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-20 |
-| Mistral Large 4 Preview | `artificial-analysis:gdp-pdf:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-20 |
-| Mistral Large 4 Preview | `artificial-analysis:gdpval-aa:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-20 |
-| Mistral Large 4 Preview | `artificial-analysis:hle-diamond:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-20 |
-| Mistral Large 4 Preview | `artificial-analysis:humanitys-last-exam:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-20 |
-| Mistral Large 4 Preview | `artificial-analysis:mistral-mistral-large-4-preview-aa-index:intelligence-index-v5-0-2` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-20 |
-| Mistral Large 4 Preview | `artificial-analysis:scicode:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-20 |
-| Mistral Large 4 Preview | `artificial-analysis:terminal-bench-4-0:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-20 |
-| Mistral Large 4 Preview | `artificial-analysis:terminal-bench-4-1:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-20 |
-| Mistral Large 4 Preview | `artificial-analysis:terminal-bench-science:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-20 |
+| Mistral Large 4 Preview | `artificial-analysis:aa-briefcase:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-21 |
+| Mistral Large 4 Preview | `artificial-analysis:aa-lcr:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-21 |
+| Mistral Large 4 Preview | `artificial-analysis:aa-omniscience:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-21 |
+| Mistral Large 4 Preview | `artificial-analysis:aa-omniscience:mistral-large-4-preview:index` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-21 |
+| Mistral Large 4 Preview | `artificial-analysis:critpt-v2:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-21 |
+| Mistral Large 4 Preview | `artificial-analysis:critpt:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-21 |
+| Mistral Large 4 Preview | `artificial-analysis:frontier-code-2-0:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-21 |
+| Mistral Large 4 Preview | `artificial-analysis:gdp-pdf:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-21 |
+| Mistral Large 4 Preview | `artificial-analysis:gdpval-aa:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-21 |
+| Mistral Large 4 Preview | `artificial-analysis:hle-diamond:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-21 |
+| Mistral Large 4 Preview | `artificial-analysis:humanitys-last-exam:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-21 |
+| Mistral Large 4 Preview | `artificial-analysis:mistral-mistral-large-4-preview-aa-index:intelligence-index-v5-0-2` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-21 |
+| Mistral Large 4 Preview | `artificial-analysis:scicode:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-21 |
+| Mistral Large 4 Preview | `artificial-analysis:terminal-bench-4-0:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-21 |
+| Mistral Large 4 Preview | `artificial-analysis:terminal-bench-4-1:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-21 |
+| Mistral Large 4 Preview | `artificial-analysis:terminal-bench-science:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-21 |
 | Mistral Medium 3.5 | `artificial-analysis:aa-briefcase:mistral-medium-3-5` | — | `high` | vals-ai | vals-ai:code-migration:mistralai-mistral-medium-3-5 |
 | Mistral Medium 3.5 | `artificial-analysis:aa-lcr:mistral-medium-3-5` | — | `high` | vals-ai | vals-ai:code-migration:mistralai-mistral-medium-3-5 |
 | Mistral Medium 3.5 | `artificial-analysis:aa-omniscience:mistral-medium-3-5` | — | `high` | vals-ai | vals-ai:code-migration:mistralai-mistral-medium-3-5 |
@@ -411,20 +430,20 @@ This tagged section is generated deterministically for `artificial-analysis`. Ra
 | Qwen3.8-Flash-Next | `artificial-analysis:terminal-bench-4-0:qwen3-8-flash-next` | — | `xhigh` | maxxbench | maxxbench:maxxbench:qwen-xhigh |
 | Qwen3.8-Flash-Next | `artificial-analysis:terminal-bench-4-1:qwen3-8-flash-next` | — | `xhigh` | maxxbench | maxxbench:maxxbench:qwen-xhigh |
 | Qwen3.8-Flash-Next | `artificial-analysis:terminal-bench-science:qwen3-8-flash-next` | — | `xhigh` | maxxbench | maxxbench:maxxbench:qwen-xhigh |
-| Qwen4 Max | `artificial-analysis:aa-briefcase:qwen4-max` | — | `xhigh` | epoch-ai | epoch-ai:aime:alibaba-qwen4-max-xhigh-epoch-inspect-row-1 |
-| Qwen4 Max | `artificial-analysis:aa-omniscience:qwen4-max` | — | `xhigh` | epoch-ai | epoch-ai:aime:alibaba-qwen4-max-xhigh-epoch-inspect-row-1 |
-| Qwen4 Max | `artificial-analysis:aa-omniscience:qwen4-max:index` | — | `xhigh` | epoch-ai | epoch-ai:aime:alibaba-qwen4-max-xhigh-epoch-inspect-row-1 |
-| Qwen4 Max | `artificial-analysis:alibaba-qwen4-max-aa-index:intelligence-index-v5-0-2` | — | `xhigh` | epoch-ai | epoch-ai:aime:alibaba-qwen4-max-xhigh-epoch-inspect-row-1 |
-| Qwen4 Max | `artificial-analysis:apex-agents:qwen4-max` | — | `xhigh` | epoch-ai | epoch-ai:aime:alibaba-qwen4-max-xhigh-epoch-inspect-row-1 |
-| Qwen4 Max | `artificial-analysis:critpt-v2:qwen4-max` | — | `xhigh` | epoch-ai | epoch-ai:aime:alibaba-qwen4-max-xhigh-epoch-inspect-row-1 |
-| Qwen4 Max | `artificial-analysis:frontier-code-2-0:qwen4-max` | — | `xhigh` | epoch-ai | epoch-ai:aime:alibaba-qwen4-max-xhigh-epoch-inspect-row-1 |
-| Qwen4 Max | `artificial-analysis:frontierphysics:qwen4-max` | — | `xhigh` | epoch-ai | epoch-ai:aime:alibaba-qwen4-max-xhigh-epoch-inspect-row-1 |
-| Qwen4 Max | `artificial-analysis:gdp-pdf:qwen4-max` | — | `xhigh` | epoch-ai | epoch-ai:aime:alibaba-qwen4-max-xhigh-epoch-inspect-row-1 |
-| Qwen4 Max | `artificial-analysis:gdpval-aa:qwen4-max` | — | `xhigh` | epoch-ai | epoch-ai:aime:alibaba-qwen4-max-xhigh-epoch-inspect-row-1 |
-| Qwen4 Max | `artificial-analysis:hle-diamond:qwen4-max` | — | `xhigh` | epoch-ai | epoch-ai:aime:alibaba-qwen4-max-xhigh-epoch-inspect-row-1 |
-| Qwen4 Max | `artificial-analysis:terminal-bench-4-0:qwen4-max` | — | `xhigh` | epoch-ai | epoch-ai:aime:alibaba-qwen4-max-xhigh-epoch-inspect-row-1 |
-| Qwen4 Max | `artificial-analysis:terminal-bench-4-1:qwen4-max` | — | `xhigh` | epoch-ai | epoch-ai:aime:alibaba-qwen4-max-xhigh-epoch-inspect-row-1 |
-| Qwen4 Max | `artificial-analysis:terminal-bench-science:qwen4-max` | — | `xhigh` | epoch-ai | epoch-ai:aime:alibaba-qwen4-max-xhigh-epoch-inspect-row-1 |
+| Qwen4 Max | `artificial-analysis:aa-briefcase:qwen4-max` | — | `xhigh` | epoch-ai | epoch-ai:aime:alibaba-qwen4-max-xhigh-epoch-inspect-row-2 |
+| Qwen4 Max | `artificial-analysis:aa-omniscience:qwen4-max` | — | `xhigh` | epoch-ai | epoch-ai:aime:alibaba-qwen4-max-xhigh-epoch-inspect-row-2 |
+| Qwen4 Max | `artificial-analysis:aa-omniscience:qwen4-max:index` | — | `xhigh` | epoch-ai | epoch-ai:aime:alibaba-qwen4-max-xhigh-epoch-inspect-row-2 |
+| Qwen4 Max | `artificial-analysis:alibaba-qwen4-max-aa-index:intelligence-index-v5-0-2` | — | `xhigh` | epoch-ai | epoch-ai:aime:alibaba-qwen4-max-xhigh-epoch-inspect-row-2 |
+| Qwen4 Max | `artificial-analysis:apex-agents:qwen4-max` | — | `xhigh` | epoch-ai | epoch-ai:aime:alibaba-qwen4-max-xhigh-epoch-inspect-row-2 |
+| Qwen4 Max | `artificial-analysis:critpt-v2:qwen4-max` | — | `xhigh` | epoch-ai | epoch-ai:aime:alibaba-qwen4-max-xhigh-epoch-inspect-row-2 |
+| Qwen4 Max | `artificial-analysis:frontier-code-2-0:qwen4-max` | — | `xhigh` | epoch-ai | epoch-ai:aime:alibaba-qwen4-max-xhigh-epoch-inspect-row-2 |
+| Qwen4 Max | `artificial-analysis:frontierphysics:qwen4-max` | — | `xhigh` | epoch-ai | epoch-ai:aime:alibaba-qwen4-max-xhigh-epoch-inspect-row-2 |
+| Qwen4 Max | `artificial-analysis:gdp-pdf:qwen4-max` | — | `xhigh` | epoch-ai | epoch-ai:aime:alibaba-qwen4-max-xhigh-epoch-inspect-row-2 |
+| Qwen4 Max | `artificial-analysis:gdpval-aa:qwen4-max` | — | `xhigh` | epoch-ai | epoch-ai:aime:alibaba-qwen4-max-xhigh-epoch-inspect-row-2 |
+| Qwen4 Max | `artificial-analysis:hle-diamond:qwen4-max` | — | `xhigh` | epoch-ai | epoch-ai:aime:alibaba-qwen4-max-xhigh-epoch-inspect-row-2 |
+| Qwen4 Max | `artificial-analysis:terminal-bench-4-0:qwen4-max` | — | `xhigh` | epoch-ai | epoch-ai:aime:alibaba-qwen4-max-xhigh-epoch-inspect-row-2 |
+| Qwen4 Max | `artificial-analysis:terminal-bench-4-1:qwen4-max` | — | `xhigh` | epoch-ai | epoch-ai:aime:alibaba-qwen4-max-xhigh-epoch-inspect-row-2 |
+| Qwen4 Max | `artificial-analysis:terminal-bench-science:qwen4-max` | — | `xhigh` | epoch-ai | epoch-ai:aime:alibaba-qwen4-max-xhigh-epoch-inspect-row-2 |
 | Tencent Hy4 | `artificial-analysis:aa-briefcase:tencent-hy4` | — | `high` | agents-last-exam | agents-last-exam:agents-last-exam:claude-code-hy4-reasoning-high:1-1 |
 | Tencent Hy4 | `artificial-analysis:aa-omniscience:tencent-hy4` | — | `high` | agents-last-exam | agents-last-exam:agents-last-exam:claude-code-hy4-reasoning-high:1-1 |
 | Tencent Hy4 | `artificial-analysis:aa-omniscience:tencent-hy4:index` | — | `high` | agents-last-exam | agents-last-exam:agents-last-exam:claude-code-hy4-reasoning-high:1-1 |
@@ -442,24 +461,6 @@ This tagged section is generated deterministically for `artificial-analysis`. Ra
 
 | Model | Target candidate | Raw effort | Product effort | Basis source | Basis candidate |
 |---|---|---|---|---|---|
-| A.X-K2 | `artificial-analysis:aa-briefcase:a-x-k2` | — | `default` | — | — |
-| A.X-K2 | `artificial-analysis:aa-lcr:a-x-k2` | — | `default` | — | — |
-| A.X-K2 | `artificial-analysis:aa-omniscience:a-x-k2` | — | `default` | — | — |
-| A.X-K2 | `artificial-analysis:aa-omniscience:a-x-k2:index` | — | `default` | — | — |
-| A.X-K2 | `artificial-analysis:critpt:a-x-k2` | — | `default` | — | — |
-| A.X-K2 | `artificial-analysis:frontier-code-2-0:a-x-k2` | — | `default` | — | — |
-| A.X-K2 | `artificial-analysis:gdp-pdf:a-x-k2` | — | `default` | — | — |
-| A.X-K2 | `artificial-analysis:gdpval-aa:a-x-k2` | — | `default` | — | — |
-| A.X-K2 | `artificial-analysis:gpqa-diamond:a-x-k2` | — | `default` | — | — |
-| A.X-K2 | `artificial-analysis:hle-diamond:a-x-k2` | — | `default` | — | — |
-| A.X-K2 | `artificial-analysis:humanitys-last-exam:a-x-k2` | — | `default` | — | — |
-| A.X-K2 | `artificial-analysis:scicode:a-x-k2` | — | `default` | — | — |
-| A.X-K2 | `artificial-analysis:sk-telecom-a-x-k2-aa-index:intelligence-index-v5-0-2` | — | `default` | — | — |
-| A.X-K2 | `artificial-analysis:tau3-banking:a-x-k2` | — | `default` | — | — |
-| A.X-K2 | `artificial-analysis:terminal-bench-2-1:a-x-k2` | — | `default` | — | — |
-| A.X-K2 | `artificial-analysis:terminal-bench-4-0:a-x-k2` | — | `default` | — | — |
-| A.X-K2 | `artificial-analysis:terminal-bench-4-1:a-x-k2` | — | `default` | — | — |
-| A.X-K2 | `artificial-analysis:terminal-bench-science:a-x-k2` | — | `default` | — | — |
 | Agnes 2.5 Pro Theta | `artificial-analysis:aa-briefcase:agnes-2-5-pro-theta` | — | `default` | — | — |
 | Agnes 2.5 Pro Theta | `artificial-analysis:aa-lcr:agnes-2-5-pro-theta` | — | `default` | — | — |
 | Agnes 2.5 Pro Theta | `artificial-analysis:aa-omniscience:agnes-2-5-pro-theta` | — | `default` | — | — |
@@ -496,6 +497,18 @@ This tagged section is generated deterministically for `artificial-analysis`. Ra
 | Apodex 1.1 | `artificial-analysis:terminal-bench-4-0:apodex-1-1` | — | `default` | — | — |
 | Apodex 1.1 | `artificial-analysis:terminal-bench-4-1:apodex-1-1` | — | `default` | — | — |
 | Apodex 1.1 | `artificial-analysis:terminal-bench-science:apodex-1-1` | — | `default` | — | — |
+| ERNIE 5.5 Flash Preview | `artificial-analysis:aa-briefcase:ernie-5-5-flash` | — | `default` | — | — |
+| ERNIE 5.5 Flash Preview | `artificial-analysis:aa-omniscience:ernie-5-5-flash` | — | `default` | — | — |
+| ERNIE 5.5 Flash Preview | `artificial-analysis:aa-omniscience:ernie-5-5-flash:index` | — | `default` | — | — |
+| ERNIE 5.5 Flash Preview | `artificial-analysis:baidu-ernie-5-5-flash-preview-aa-index:intelligence-index-v5-0-2` | — | `default` | — | — |
+| ERNIE 5.5 Flash Preview | `artificial-analysis:critpt-v2:ernie-5-5-flash` | — | `default` | — | — |
+| ERNIE 5.5 Flash Preview | `artificial-analysis:frontier-code-2-0:ernie-5-5-flash` | — | `default` | — | — |
+| ERNIE 5.5 Flash Preview | `artificial-analysis:gdp-pdf:ernie-5-5-flash` | — | `default` | — | — |
+| ERNIE 5.5 Flash Preview | `artificial-analysis:gdpval-aa:ernie-5-5-flash` | — | `default` | — | — |
+| ERNIE 5.5 Flash Preview | `artificial-analysis:hle-diamond:ernie-5-5-flash` | — | `default` | — | — |
+| ERNIE 5.5 Flash Preview | `artificial-analysis:terminal-bench-4-0:ernie-5-5-flash` | — | `default` | — | — |
+| ERNIE 5.5 Flash Preview | `artificial-analysis:terminal-bench-4-1:ernie-5-5-flash` | — | `default` | — | — |
+| ERNIE 5.5 Flash Preview | `artificial-analysis:terminal-bench-science:ernie-5-5-flash` | — | `default` | — | — |
 | Gemma 4 E4B (Reasoning) | `artificial-analysis:aa-briefcase:gemma-4-e4b` | — | `default` | — | — |
 | Gemma 4 E4B (Reasoning) | `artificial-analysis:aa-lcr:gemma-4-e4b` | — | `default` | — | — |
 | Gemma 4 E4B (Reasoning) | `artificial-analysis:aa-omniscience:gemma-4-e4b` | — | `default` | — | — |

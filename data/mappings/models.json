@@ -1167,6 +1167,33 @@
       "profilePricing": {}
     },
     {
+      "modelId": "google-gemma-4-26b-a4b",
+      "providerId": "google",
+      "displayName": "Gemma 4 26B A4B",
+      "aliases": ["Gemma 4 26B A4B IT", "google/gemma-4-26B-A4B-it"],
+      "releaseDate": "2026-04-02",
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
+      "modelId": "baidu-ernie-5-5-flash-preview",
+      "providerId": "baidu",
+      "displayName": "ERNIE 5.5 Flash Preview",
+      "aliases": ["ERNIE-5.5-Flash-Preview", "baidu/ERNIE-5.5-Flash-Preview"],
+      "releaseDate": "2026-11-11",
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
+      "modelId": "multiverse-quasar-1-2-358b",
+      "providerId": "multiverse-computing",
+      "displayName": "Quasar 1.2 358B",
+      "aliases": ["quasar-1-2-358b"],
+      "releaseDate": "2026-10-07",
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
       "modelId": "xiaomi-mimo-v2-6-flash",
       "providerId": "xiaomi",
       "displayName": "MiMo V2.6 Flash",

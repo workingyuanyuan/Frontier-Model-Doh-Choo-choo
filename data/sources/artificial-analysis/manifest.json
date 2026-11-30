@@ -40,14 +40,14 @@
     "named model/profile": "model.rawName and profile.effort",
     "stated score": "rawScore"
   },
-  "lastVerifiedAt": "2026-11-26T07:52:33.125Z",
+  "lastVerifiedAt": "2026-11-30T00:01:46.204Z",
   "notes": [
     "Evaluation pages are unioned by profile slug; current active and previously discovered detail pages are re-fetched to obtain intelligenceIndexCostPerTask and token prices. Deleted and release-date filters still apply; deprecated models are included.",
     "The API response is used only for overlap validation. Credentials are never written to artifacts or ProductVersion.",
     "`$undefined` and null are both treated as missing values.",
-    "Capture observed 306 unique profiles, 295 active profiles, 134 task-cost rows, and 262 token-price rows.",
-    "Materialized 144 Intelligence Index candidates (all EXCLUDED) and 210 GDPval-AA normalized candidates.",
-    "AA-Briefcase rubric rows: 225 observed in this capture; 0 retained unchanged from the previous snapshot because the profile is still listed but neither its profile row nor the AA-Briefcase leaderboard (joined by exact name) exposes rubricPassRate (original score, observedAt and Evidence kept; not re-observed)."
+    "Capture observed 403 unique profiles, 297 active profiles, 137 task-cost rows, and 265 token-price rows.",
+    "Materialized 146 Intelligence Index candidates (all EXCLUDED) and 211 GDPval-AA normalized candidates.",
+    "AA-Briefcase rubric rows: 227 observed in this capture; 0 retained unchanged from the previous snapshot because the profile is still listed but neither its profile row nor the AA-Briefcase leaderboard (joined by exact name) exposes rubricPassRate (original score, observedAt and Evidence kept; not re-observed)."
   ],
   "role": "ORGANIZER",
   "schemaVersion": "source-manifest-v1",

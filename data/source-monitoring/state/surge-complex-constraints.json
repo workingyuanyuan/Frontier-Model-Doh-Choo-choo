@@ -85,7 +85,7 @@
       "version": null
     }
   ],
-  "checkedAt": "2026-11-26T06:58:32.167Z",
+  "checkedAt": "2026-11-30T00:03:14.311Z",
   "evidence": {
     "artifactPath": "artifacts/sha256/ab/ab5c94e805d125fadb6f322ec7e01cfb435735d7c2fc44193346db405ca326b7.html",
     "byteLength": 1125064,
@@ -97,7 +97,7 @@
     },
     "method": "DOM",
     "requestUrl": "https://surgehq.ai/benchmarks",
-    "retrievedAt": "2026-11-26T06:58:32.167Z",
+    "retrievedAt": "2026-11-30T00:03:14.311Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:ab5c94e805d125fadb6f322ec7e01cfb435735d7c2fc44193346db405ca326b7",
     "sourceId": "surge-complex-constraints"
@@ -285,7 +285,7 @@
         "versions": ["(unknown)", "v1.1"]
       }
     ],
-    "observedAt": "2026-11-26T06:58:31.742Z",
+    "observedAt": "2026-11-30T00:03:14.003Z",
     "sourceId": "surge-complex-constraints"
   }
 }
