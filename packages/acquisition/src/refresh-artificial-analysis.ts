@@ -390,7 +390,7 @@ const main = async () => {
     materialized.candidates,
     baseline.previousCandidates,
     materialized.activeProfileKeys,
-    artificialAnalysisIdentity,
+    artificialAnalysisIdentity(materialized.activeProfileEfforts),
   );
   const result = { ...materialized, candidates: briefcase.candidates };
   const baselineEvidence = new Map(

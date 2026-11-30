@@ -38,6 +38,18 @@ describe('materializer utilities', () => {
       resolveModel('Gemini 3.8 Flash (medium)', 'artificial-analysis')
         .profileId,
     ).toBe('google-gemini-3-8-flash-medium-aa-index');
+    // A tier the source states outside the name fills only a bare name.
+    expect(
+      resolveModel('Gemini 3.8 Flash', 'artificial-analysis', 'high').profileId,
+    ).toBe('google-gemini-3-8-flash-high-aa-index');
+    expect(
+      resolveModel('Gemini 3.8 Flash (medium)', 'artificial-analysis', 'high')
+        .profileId,
+    ).toBe('google-gemini-3-8-flash-medium-aa-index');
+    // A reviewed exact mapping of a bare name takes the tier the same way.
+    expect(
+      resolveModel('Gemini 3.5 Flash', 'artificial-analysis', 'low').profileId,
+    ).toBe('google-gemini-3-5-flash-low-aa-index');
     expect(resolveCatalogModel('Claude Fable 5').canonicalModelId).toBe(
       'anthropic-claude-fable-5',
     );

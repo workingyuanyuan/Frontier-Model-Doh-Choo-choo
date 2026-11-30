@@ -440,9 +440,15 @@ export function currentBuildCanonicalId(key: string): string | null {
   return CURRENT_BUILD_ALIASES[slugify(key)] ?? null;
 }
 
+/**
+ * `fieldEffort` is the tier the source states outside the display name (AA's
+ * row `effort` field). It enters the profile ID only when the name states no
+ * tier, the same precedence the AA materializer gives the row's effort.
+ */
 export function resolveModel(
   rawName: string,
   sourceId: 'epoch-ai' | 'artificial-analysis',
+  fieldEffort: string | null = null,
 ) {
   loadModelsCatalog();
   if (!modelsCatalog) {
@@ -456,9 +462,18 @@ export function resolveModel(
   >;
   const exact = mappings[rawName];
   if (exact) {
+    // A reviewed bare name keeps its profile ID, with the source-stated tier
+    // inserted before the source suffix as the alias path below does.
+    const suffix = sourceId === 'epoch-ai' ? 'epoch-inspect' : 'aa-index';
+    const tiered =
+      fieldEffort !== null &&
+      parseEffort(rawName) === null &&
+      exact.profileId.endsWith(`-${suffix}`)
+        ? `${exact.profileId.slice(0, -suffix.length)}${fieldEffort}-${suffix}`
+        : exact.profileId;
     return {
       canonicalModelId: exact.canonicalModelId,
-      profileId: exact.profileId,
+      profileId: tiered,
       rawName,
     };
   }
@@ -470,7 +485,7 @@ export function resolveModel(
   const dated =
     currentBuildCanonicalId(rawName) ?? currentBuildCanonicalId(clean);
   if (dated !== null) {
-    const datedEffort = parseEffort(rawName);
+    const datedEffort = parseEffort(rawName) ?? fieldEffort;
     const datedSuffix = sourceId === 'epoch-ai' ? 'epoch-inspect' : 'aa-index';
     return {
       canonicalModelId: dated,
@@ -482,7 +497,7 @@ export function resolveModel(
     modelAliasIndex.get(slugify(rawName)) ??
     modelAliasIndex.get(slugify(clean));
   if (model) {
-    const effort = parseEffort(rawName);
+    const effort = parseEffort(rawName) ?? fieldEffort;
     const suffix = sourceId === 'epoch-ai' ? 'epoch-inspect' : 'aa-index';
     const effortPart = effort
       ? `-${effort}`
