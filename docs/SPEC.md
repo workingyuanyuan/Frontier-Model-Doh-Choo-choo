@@ -225,6 +225,7 @@ non-reasoning  <  low  <  medium  <  high  <  xhigh  <  max
 歸檔規則，依序套用：
 
 1. **來源明示檔位** → 直接採用。
+   - Artificial Analysis 的列另有 `effort` 欄位（物件，例如 `{"slug":"high","label":"high","level":40}`），表示 AA 測試該 profile 時的檔位；同列的 `release.defaultEffort`（頁面「Default effort」）是廠商預設值，不採用。名稱括號已有檔位時以名稱為準，`effort` 欄位只在名稱沒有檔位時採用。理由：`(Non-reasoning, High)` 的欄位是 `high`，依本節單軸規則仍是 `non-reasoning`；`(Minimal)` 的欄位是 `minimal`，依下一條歸為 `low`。2026-11-30 擷取中，名稱與欄位都有檔位的 185 組，除這兩種情況共 4 組外全部一致。
 2. **來源名稱自報配置** → 依名稱歸檔，不需推測。
    - `(Non-reasoning)` → `non-reasoning`
    - `(minimal)` → `low`。Artificial Analysis 對 Gemini 3.5 Flash 用 `minimal`，對 Gemini 3.7 Flash 用 `low`，是同一檔的兩種寫法。
