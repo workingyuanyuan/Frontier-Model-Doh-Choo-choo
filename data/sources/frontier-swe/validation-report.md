@@ -42,7 +42,7 @@ This tagged section is generated deterministically for `frontier-swe`. Raw `prof
 | Muse Spark 1.2 | `frontier-swe:frontier-swe-v2:muse-spark-1-2-proximus` | — | `xhigh` | artificial-analysis | artificial-analysis:aa-briefcase:muse-spark-1-2 |
 | Muse Spark 1.3 | `frontier-swe:frontier-swe-v2:muse-spark-1-3-proximus` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:muse-spark-1-3 |
 | Muse Wonder | `frontier-swe:frontier-swe-v2:muse-wonder-proximus` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:muse-wonder |
-| Qwen3.8-Max | `frontier-swe:frontier-swe-v2:qwen3-8-max-proximus` | — | `xhigh` | deepswe | deepswe-1-1:mini-swe-agent-qwen3-8-max-xhigh |
+| Qwen3.8-Max | `frontier-swe:frontier-swe-v2:qwen3-8-max-proximus` | — | `xhigh` | artificial-analysis | artificial-analysis:aa-briefcase:qwen3-8-max |
 
 ### Unlabelled rows assigned the outside-the-ladder default
 

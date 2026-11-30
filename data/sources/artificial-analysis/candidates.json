@@ -2830,7 +2830,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -2881,7 +2881,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -3034,7 +3034,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -8593,7 +8593,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -8848,7 +8848,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "max",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -9409,7 +9409,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "max",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -9613,7 +9613,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 256000,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -10480,7 +10480,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -11245,7 +11245,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "xhigh",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -11347,7 +11347,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "xhigh",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -14917,7 +14917,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 1000000,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -15070,7 +15070,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 1000000,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -20935,7 +20935,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -21241,7 +21241,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "max",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -21904,7 +21904,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 1000000,
-      "effort": null,
+      "effort": "max",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -22006,7 +22006,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 256000,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -22720,7 +22720,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -24148,7 +24148,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 983616,
-      "effort": null,
+      "effort": "xhigh",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -24556,7 +24556,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 128000,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -24658,7 +24658,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 262144,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -28058,7 +28058,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 1024000,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -28109,7 +28109,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": null,
@@ -28155,7 +28155,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 1000000,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -28206,7 +28206,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": null,
@@ -28252,7 +28252,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 1000000,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -28303,7 +28303,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": null,
@@ -35721,7 +35721,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 524288,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -35772,7 +35772,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": null,
@@ -36012,7 +36012,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 1000000,
-      "effort": null,
+      "effort": "max",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -36063,7 +36063,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "max",
       "harness": null,
       "quantization": null,
       "thinking": null,
@@ -36645,7 +36645,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 1000000,
-      "effort": null,
+      "effort": "max",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -36696,7 +36696,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "max",
       "harness": null,
       "quantization": null,
       "thinking": null,
@@ -37079,7 +37079,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 256000,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -37130,7 +37130,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": null,
@@ -38340,7 +38340,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 1000000,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -38391,7 +38391,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": null,
@@ -39310,7 +39310,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 983616,
-      "effort": null,
+      "effort": "xhigh",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -39361,7 +39361,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "xhigh",
       "harness": null,
       "quantization": null,
       "thinking": null,
@@ -39407,7 +39407,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 983616,
-      "effort": null,
+      "effort": "xhigh",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -39458,7 +39458,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "xhigh",
       "harness": null,
       "quantization": null,
       "thinking": null,
@@ -40198,7 +40198,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "xhigh",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -40249,7 +40249,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "xhigh",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -41881,7 +41881,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 1000000,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -42952,7 +42952,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "xhigh",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -43003,7 +43003,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "xhigh",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -43054,7 +43054,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -43207,7 +43207,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -43870,7 +43870,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "high",
       "harness": "Artificial Analysis Stirrup",
       "quantization": null,
       "thinking": "reasoning",
@@ -43921,7 +43921,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "high",
       "harness": "Artificial Analysis Stirrup",
       "quantization": null,
       "thinking": "reasoning",
@@ -43972,7 +43972,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "high",
       "harness": "Artificial Analysis Stirrup",
       "quantization": null,
       "thinking": "reasoning",
@@ -45706,7 +45706,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "high",
       "harness": "Artificial Analysis Stirrup",
       "quantization": null,
       "thinking": "reasoning",
@@ -45808,7 +45808,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "max",
       "harness": "Artificial Analysis Stirrup",
       "quantization": null,
       "thinking": "reasoning",
@@ -46063,7 +46063,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "max",
       "harness": "Artificial Analysis Stirrup",
       "quantization": null,
       "thinking": "reasoning",
@@ -46522,7 +46522,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "high",
       "harness": "Artificial Analysis Stirrup",
       "quantization": null,
       "thinking": "reasoning",
@@ -46726,7 +46726,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "xhigh",
       "harness": "Artificial Analysis Stirrup",
       "quantization": null,
       "thinking": "reasoning",
@@ -46777,7 +46777,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "xhigh",
       "harness": "Artificial Analysis Stirrup",
       "quantization": null,
       "thinking": "reasoning",
@@ -50296,7 +50296,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 1000000,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -50449,7 +50449,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 1000000,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -56365,7 +56365,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -56671,7 +56671,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "max",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -57283,7 +57283,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 1000000,
-      "effort": null,
+      "effort": "max",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -57487,7 +57487,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 256000,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -58201,7 +58201,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -59629,7 +59629,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 983616,
-      "effort": null,
+      "effort": "xhigh",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -60037,7 +60037,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 128000,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -60139,7 +60139,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 262144,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -62332,7 +62332,7 @@
     "profile": {
       "attempts": 3,
       "contextWindowTokens": 1024000,
-      "effort": null,
+      "effort": "high",
       "harness": "Artificial Analysis Stirrup",
       "quantization": null,
       "thinking": "reasoning",
@@ -62383,7 +62383,7 @@
     "profile": {
       "attempts": 3,
       "contextWindowTokens": 1000000,
-      "effort": null,
+      "effort": "high",
       "harness": "Artificial Analysis Stirrup",
       "quantization": null,
       "thinking": "reasoning",
@@ -62434,7 +62434,7 @@
     "profile": {
       "attempts": 3,
       "contextWindowTokens": 1000000,
-      "effort": null,
+      "effort": "high",
       "harness": "Artificial Analysis Stirrup",
       "quantization": null,
       "thinking": "reasoning",
@@ -65953,7 +65953,7 @@
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "high",
       "harness": "Artificial Analysis Stirrup",
       "quantization": null,
       "thinking": "reasoning",
@@ -66106,7 +66106,7 @@
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "max",
       "harness": "Artificial Analysis Stirrup",
       "quantization": null,
       "thinking": "reasoning",
@@ -66463,7 +66463,7 @@
     "profile": {
       "attempts": 3,
       "contextWindowTokens": 1000000,
-      "effort": null,
+      "effort": "max",
       "harness": "Artificial Analysis Stirrup",
       "quantization": null,
       "thinking": "reasoning",
@@ -66667,7 +66667,7 @@
     "profile": {
       "attempts": 3,
       "contextWindowTokens": 256000,
-      "effort": null,
+      "effort": "high",
       "harness": "Artificial Analysis Stirrup",
       "quantization": null,
       "thinking": "reasoning",
@@ -67279,7 +67279,7 @@
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "high",
       "harness": "Artificial Analysis Stirrup",
       "quantization": null,
       "thinking": "reasoning",
@@ -67738,7 +67738,7 @@
     "profile": {
       "attempts": 3,
       "contextWindowTokens": 983616,
-      "effort": null,
+      "effort": "xhigh",
       "harness": "Artificial Analysis Stirrup",
       "quantization": null,
       "thinking": "reasoning",
@@ -67789,7 +67789,7 @@
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "xhigh",
       "harness": "Artificial Analysis Stirrup",
       "quantization": null,
       "thinking": "reasoning",
@@ -69625,7 +69625,7 @@
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "max",
       "harness": "Artificial Analysis Stirrup",
       "quantization": null,
       "thinking": "reasoning",
@@ -69982,7 +69982,7 @@
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "high",
       "harness": "Artificial Analysis Stirrup",
       "quantization": null,
       "thinking": "reasoning",
@@ -70033,7 +70033,7 @@
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "xhigh",
       "harness": "Artificial Analysis Stirrup",
       "quantization": null,
       "thinking": "reasoning",
@@ -72838,7 +72838,7 @@
     "profile": {
       "attempts": 5,
       "contextWindowTokens": 1024000,
-      "effort": null,
+      "effort": "high",
       "harness": "Artificial Analysis GDP.pdf",
       "quantization": null,
       "thinking": "reasoning",
@@ -72889,7 +72889,7 @@
     "profile": {
       "attempts": 5,
       "contextWindowTokens": 1000000,
-      "effort": null,
+      "effort": "high",
       "harness": "Artificial Analysis GDP.pdf",
       "quantization": null,
       "thinking": "reasoning",
@@ -73042,7 +73042,7 @@
     "profile": {
       "attempts": 5,
       "contextWindowTokens": 1000000,
-      "effort": null,
+      "effort": "high",
       "harness": "Artificial Analysis GDP.pdf",
       "quantization": null,
       "thinking": "reasoning",
@@ -78499,7 +78499,7 @@
     "profile": {
       "attempts": 5,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "high",
       "harness": "Artificial Analysis GDP.pdf",
       "quantization": null,
       "thinking": "reasoning",
@@ -78754,7 +78754,7 @@
     "profile": {
       "attempts": 5,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "max",
       "harness": "Artificial Analysis GDP.pdf",
       "quantization": null,
       "thinking": "reasoning",
@@ -79315,7 +79315,7 @@
     "profile": {
       "attempts": 5,
       "contextWindowTokens": 1000000,
-      "effort": null,
+      "effort": "max",
       "harness": "Artificial Analysis GDP.pdf",
       "quantization": null,
       "thinking": "reasoning",
@@ -79519,7 +79519,7 @@
     "profile": {
       "attempts": 5,
       "contextWindowTokens": 256000,
-      "effort": null,
+      "effort": "high",
       "harness": "Artificial Analysis GDP.pdf",
       "quantization": null,
       "thinking": "reasoning",
@@ -80335,7 +80335,7 @@
     "profile": {
       "attempts": 5,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "high",
       "harness": "Artificial Analysis GDP.pdf",
       "quantization": null,
       "thinking": "reasoning",
@@ -81100,7 +81100,7 @@
     "profile": {
       "attempts": 5,
       "contextWindowTokens": 983616,
-      "effort": null,
+      "effort": "xhigh",
       "harness": "Artificial Analysis GDP.pdf",
       "quantization": null,
       "thinking": "reasoning",
@@ -81202,7 +81202,7 @@
     "profile": {
       "attempts": 5,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "xhigh",
       "harness": "Artificial Analysis GDP.pdf",
       "quantization": null,
       "thinking": "reasoning",
@@ -84313,7 +84313,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 1024000,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -84364,7 +84364,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 1000000,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -84517,7 +84517,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 1000000,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -89260,7 +89260,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 524288,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -89515,7 +89515,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 1000000,
-      "effort": null,
+      "effort": "max",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -90025,7 +90025,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 1000000,
-      "effort": null,
+      "effort": "max",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -90127,7 +90127,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 256000,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -90790,7 +90790,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 1000000,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -91810,7 +91810,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 983616,
-      "effort": null,
+      "effort": "xhigh",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -91963,7 +91963,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 983616,
-      "effort": null,
+      "effort": "xhigh",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -92116,7 +92116,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 262144,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -92320,7 +92320,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -92371,7 +92371,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -95125,7 +95125,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 1000000,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -95278,7 +95278,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 1000000,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -99613,7 +99613,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -100327,7 +100327,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 256000,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -102265,7 +102265,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "xhigh",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -102622,7 +102622,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 128000,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -102724,7 +102724,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 262144,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -104662,7 +104662,7 @@
     "profile": {
       "attempts": 1,
       "contextWindowTokens": 1024000,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -104713,7 +104713,7 @@
     "profile": {
       "attempts": 1,
       "contextWindowTokens": 1000000,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -104815,7 +104815,7 @@
     "profile": {
       "attempts": 1,
       "contextWindowTokens": 1000000,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -108793,7 +108793,7 @@
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -108997,7 +108997,7 @@
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "max",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -109456,7 +109456,7 @@
     "profile": {
       "attempts": 1,
       "contextWindowTokens": 1000000,
-      "effort": null,
+      "effort": "max",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -109660,7 +109660,7 @@
     "profile": {
       "attempts": 1,
       "contextWindowTokens": 256000,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -110323,7 +110323,7 @@
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -111037,7 +111037,7 @@
     "profile": {
       "attempts": 1,
       "contextWindowTokens": 983616,
-      "effort": null,
+      "effort": "xhigh",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -111088,7 +111088,7 @@
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "xhigh",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -114658,7 +114658,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 1000000,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -114811,7 +114811,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 1000000,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -120676,7 +120676,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -120982,7 +120982,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "max",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -121645,7 +121645,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 1000000,
-      "effort": null,
+      "effort": "max",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -121747,7 +121747,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 256000,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -122461,7 +122461,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -123889,7 +123889,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 983616,
-      "effort": null,
+      "effort": "xhigh",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -124297,7 +124297,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 128000,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -124399,7 +124399,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 262144,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -125419,7 +125419,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -128632,7 +128632,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 256000,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -130162,7 +130162,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 128000,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -130213,7 +130213,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 262144,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -130315,7 +130315,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -131998,7 +131998,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "max",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -132253,7 +132253,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -133324,7 +133324,7 @@
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "max",
       "harness": "Artificial Analysis Stirrup",
       "quantization": null,
       "thinking": "reasoning",
@@ -133426,7 +133426,7 @@
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "max",
       "harness": "Artificial Analysis Stirrup",
       "quantization": null,
       "thinking": "reasoning",
@@ -133579,7 +133579,7 @@
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "xhigh",
       "harness": "Artificial Analysis Stirrup",
       "quantization": null,
       "thinking": "reasoning",
@@ -133834,7 +133834,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "max",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -134089,7 +134089,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -138679,7 +138679,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 1000000,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -138832,7 +138832,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 1000000,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -143116,7 +143116,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -143371,7 +143371,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "max",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -143881,7 +143881,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 1000000,
-      "effort": null,
+      "effort": "max",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -143983,7 +143983,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 256000,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -144595,7 +144595,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -145309,7 +145309,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 983616,
-      "effort": null,
+      "effort": "xhigh",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -145513,7 +145513,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 262144,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -146890,7 +146890,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 1000000,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -147043,7 +147043,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 1000000,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -150154,7 +150154,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -150715,7 +150715,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 256000,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -151888,7 +151888,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "xhigh",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -152092,7 +152092,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 262144,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -153469,7 +153469,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 1000000,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -153622,7 +153622,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 1000000,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -156733,7 +156733,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -157294,7 +157294,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 256000,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -158824,7 +158824,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "xhigh",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -159028,7 +159028,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 262144,
-      "effort": null,
+      "effort": "high",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -161782,7 +161782,7 @@
     "profile": {
       "attempts": 3,
       "contextWindowTokens": 1024000,
-      "effort": null,
+      "effort": "high",
       "harness": "mini-swe-agent",
       "quantization": null,
       "thinking": "reasoning",
@@ -161833,7 +161833,7 @@
     "profile": {
       "attempts": 3,
       "contextWindowTokens": 1000000,
-      "effort": null,
+      "effort": "high",
       "harness": "mini-swe-agent",
       "quantization": null,
       "thinking": "reasoning",
@@ -161986,7 +161986,7 @@
     "profile": {
       "attempts": 3,
       "contextWindowTokens": 1000000,
-      "effort": null,
+      "effort": "high",
       "harness": "mini-swe-agent",
       "quantization": null,
       "thinking": "reasoning",
@@ -167443,7 +167443,7 @@
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "high",
       "harness": "mini-swe-agent",
       "quantization": null,
       "thinking": "reasoning",
@@ -167698,7 +167698,7 @@
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "max",
       "harness": "mini-swe-agent",
       "quantization": null,
       "thinking": "reasoning",
@@ -168259,7 +168259,7 @@
     "profile": {
       "attempts": 3,
       "contextWindowTokens": 1000000,
-      "effort": null,
+      "effort": "max",
       "harness": "mini-swe-agent",
       "quantization": null,
       "thinking": "reasoning",
@@ -168463,7 +168463,7 @@
     "profile": {
       "attempts": 3,
       "contextWindowTokens": 256000,
-      "effort": null,
+      "effort": "high",
       "harness": "mini-swe-agent",
       "quantization": null,
       "thinking": "reasoning",
@@ -169279,7 +169279,7 @@
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "high",
       "harness": "mini-swe-agent",
       "quantization": null,
       "thinking": "reasoning",
@@ -170044,7 +170044,7 @@
     "profile": {
       "attempts": 3,
       "contextWindowTokens": 983616,
-      "effort": null,
+      "effort": "xhigh",
       "harness": "mini-swe-agent",
       "quantization": null,
       "thinking": "reasoning",
@@ -170146,7 +170146,7 @@
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "xhigh",
       "harness": "mini-swe-agent",
       "quantization": null,
       "thinking": "reasoning",
@@ -173104,7 +173104,7 @@
     "profile": {
       "attempts": 3,
       "contextWindowTokens": 1024000,
-      "effort": null,
+      "effort": "high",
       "harness": "mini-swe-agent",
       "quantization": null,
       "thinking": "reasoning",
@@ -173155,7 +173155,7 @@
     "profile": {
       "attempts": 3,
       "contextWindowTokens": 1000000,
-      "effort": null,
+      "effort": "high",
       "harness": "mini-swe-agent",
       "quantization": null,
       "thinking": "reasoning",
@@ -173308,7 +173308,7 @@
     "profile": {
       "attempts": 3,
       "contextWindowTokens": 1000000,
-      "effort": null,
+      "effort": "high",
       "harness": "mini-swe-agent",
       "quantization": null,
       "thinking": "reasoning",
@@ -178765,7 +178765,7 @@
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "high",
       "harness": "mini-swe-agent",
       "quantization": null,
       "thinking": "reasoning",
@@ -179020,7 +179020,7 @@
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "max",
       "harness": "mini-swe-agent",
       "quantization": null,
       "thinking": "reasoning",
@@ -179530,7 +179530,7 @@
     "profile": {
       "attempts": 3,
       "contextWindowTokens": 1000000,
-      "effort": null,
+      "effort": "max",
       "harness": "mini-swe-agent",
       "quantization": null,
       "thinking": "reasoning",
@@ -179734,7 +179734,7 @@
     "profile": {
       "attempts": 3,
       "contextWindowTokens": 256000,
-      "effort": null,
+      "effort": "high",
       "harness": "mini-swe-agent",
       "quantization": null,
       "thinking": "reasoning",
@@ -180550,7 +180550,7 @@
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "high",
       "harness": "mini-swe-agent",
       "quantization": null,
       "thinking": "reasoning",
@@ -181315,7 +181315,7 @@
     "profile": {
       "attempts": 3,
       "contextWindowTokens": 983616,
-      "effort": null,
+      "effort": "xhigh",
       "harness": "mini-swe-agent",
       "quantization": null,
       "thinking": "reasoning",
@@ -181417,7 +181417,7 @@
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "xhigh",
       "harness": "mini-swe-agent",
       "quantization": null,
       "thinking": "reasoning",
@@ -183508,7 +183508,7 @@
     "profile": {
       "attempts": 3,
       "contextWindowTokens": 1024000,
-      "effort": null,
+      "effort": "high",
       "harness": "mini-swe-agent",
       "quantization": null,
       "thinking": "reasoning",
@@ -183559,7 +183559,7 @@
     "profile": {
       "attempts": 3,
       "contextWindowTokens": 1000000,
-      "effort": null,
+      "effort": "high",
       "harness": "mini-swe-agent",
       "quantization": null,
       "thinking": "reasoning",
@@ -183610,7 +183610,7 @@
     "profile": {
       "attempts": 3,
       "contextWindowTokens": 1000000,
-      "effort": null,
+      "effort": "high",
       "harness": "mini-swe-agent",
       "quantization": null,
       "thinking": "reasoning",
@@ -187588,7 +187588,7 @@
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "high",
       "harness": "mini-swe-agent",
       "quantization": null,
       "thinking": "reasoning",
@@ -187792,7 +187792,7 @@
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "max",
       "harness": "mini-swe-agent",
       "quantization": null,
       "thinking": "reasoning",
@@ -188149,7 +188149,7 @@
     "profile": {
       "attempts": 3,
       "contextWindowTokens": 1000000,
-      "effort": null,
+      "effort": "max",
       "harness": "mini-swe-agent",
       "quantization": null,
       "thinking": "reasoning",
@@ -188353,7 +188353,7 @@
     "profile": {
       "attempts": 3,
       "contextWindowTokens": 256000,
-      "effort": null,
+      "effort": "high",
       "harness": "mini-swe-agent",
       "quantization": null,
       "thinking": "reasoning",
@@ -189016,7 +189016,7 @@
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "high",
       "harness": "mini-swe-agent",
       "quantization": null,
       "thinking": "reasoning",
@@ -189475,7 +189475,7 @@
     "profile": {
       "attempts": 3,
       "contextWindowTokens": 983616,
-      "effort": null,
+      "effort": "xhigh",
       "harness": "mini-swe-agent",
       "quantization": null,
       "thinking": "reasoning",
@@ -189526,7 +189526,7 @@
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "xhigh",
       "harness": "mini-swe-agent",
       "quantization": null,
       "thinking": "reasoning",

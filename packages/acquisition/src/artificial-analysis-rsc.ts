@@ -185,9 +185,12 @@ const OWN_FIELD_PAGES = new Map<string, readonly string[]>([
   ['terminalbench-4-1', ['terminalBench41']],
   ['frontierphysics', ['frontierphysics']],
 ]);
-const OWN_FIELD_PAGE_NUMERIC_KEYS = new Set([
+// Kept although numeric or object-valued: the context window, and the
+// `effort` object, which states the row's tier rather than a score.
+const OWN_FIELD_PAGE_KEPT_KEYS = new Set([
   'context_window_tokens',
   'contextWindowTokens',
+  'effort',
 ]);
 
 const projectOwnFieldRow = (
@@ -210,7 +213,7 @@ const projectOwnFieldRow = (
   ]);
   const projected: ArtificialAnalysisRow = {};
   for (const [key, value] of Object.entries(row)) {
-    if (ownFields.includes(key) || OWN_FIELD_PAGE_NUMERIC_KEYS.has(key)) {
+    if (ownFields.includes(key) || OWN_FIELD_PAGE_KEPT_KEYS.has(key)) {
       projected[key] = value;
       continue;
     }
@@ -1173,15 +1176,29 @@ const newestBuildRows = (
   return kept;
 };
 
+/**
+ * The tier AA states in the row's own `effort` field: a plain string, or the
+ * object AA rows carry, e.g. `{"slug":"high","label":"high","level":40}`.
+ */
+const rowFieldEffort = (row: ArtificialAnalysisRow): string | null => {
+  const value = readRowField(row, ['effort']);
+  if (typeof value === 'string') return normalizeSourceEffort(value);
+  const slug = asRecord(value)?.slug;
+  return typeof slug === 'string' ? normalizeSourceEffort(slug) : null;
+};
+
+/**
+ * The display-name parenthetical wins over the `effort` field: AA lists
+ * `Claude Opus 4.7 (Non-reasoning, High)` with effort slug `high`, and per
+ * SPEC §4.4 the non-reasoning mode decides; `(Minimal)` stays `low`. The field
+ * fills the tier only when the name states none, e.g. `ERNIE 5.5 Flash
+ * Preview` with slug `high`.
+ */
 const modelIdentity = (row: ArtificialAnalysisRow) => {
   const rawName = readRowField(row, ['name', 'shortName']);
   if (typeof rawName !== 'string' || rawName.length === 0) return null;
   const resolved = resolveModel(rawName, 'artificial-analysis');
-  const effortValue = readRowField(row, ['effort']);
-  const effort =
-    typeof effortValue === 'string'
-      ? normalizeSourceEffort(effortValue)
-      : parseEffort(rawName);
+  const effort = parseEffort(rawName) ?? rowFieldEffort(row);
   return { rawName, resolved, effort };
 };
 

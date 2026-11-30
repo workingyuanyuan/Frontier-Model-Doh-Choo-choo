@@ -78,6 +78,60 @@ describe('Artificial Analysis RSC parser', () => {
     });
   });
 
+  it.each([
+    ['mka', 'mkaClimbWsr'],
+    ['terminalbench-4-1', 'terminalBench41'],
+  ])(
+    'takes the effort field on %s only when the display name states no tier',
+    (page, field) => {
+      const effort = { slug: 'high', label: 'high', level: 40 };
+      const result = materializeArtificialAnalysisRsc([
+        {
+          kind: 'evaluation',
+          slug: page,
+          sourceUrl: `https://artificialanalysis.ai/evaluations/${page}`,
+          evidenceId,
+          retrievedAt: '2026-11-30T00:00:00.000Z',
+          rows: [
+            {
+              slug: 'plain',
+              name: 'Synthetic Model',
+              releaseDate: '2026-11-01',
+              effort,
+              [field]: 0.5,
+            },
+            {
+              slug: 'non-reasoning',
+              name: 'Synthetic Model (Non-reasoning, High)',
+              releaseDate: '2026-11-01',
+              effort,
+              [field]: 0.3,
+            },
+            {
+              slug: 'string-field',
+              name: 'Synthetic Model (High)',
+              releaseDate: '2026-11-01',
+              effort: 'medium',
+              [field]: 0.4,
+            },
+          ],
+        },
+      ]);
+      expect(
+        Object.fromEntries(
+          result.candidates.map(({ model, profile }) => [
+            model.rawName,
+            profile.effort,
+          ]),
+        ),
+      ).toEqual({
+        'Synthetic Model': 'high',
+        'Synthetic Model (Non-reasoning, High)': 'non-reasoning',
+        'Synthetic Model (High)': 'high',
+      });
+    },
+  );
+
   it('materializes deprecated generation baselines with versioned scores and costs', () => {
     const result = materializeArtificialAnalysisRsc([
       {
