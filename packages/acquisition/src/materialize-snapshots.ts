@@ -766,7 +766,7 @@ function rebuildSnapshots(
                   )
                 : [],
               result.activeProfileKeys,
-              artificialAnalysisIdentity,
+              artificialAnalysisIdentity(result.activeProfileEfforts),
             ).candidates;
             materializedCosts = result.costs;
             customReportText = result.validationReport;

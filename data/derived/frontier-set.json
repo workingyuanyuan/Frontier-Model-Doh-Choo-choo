@@ -904,13 +904,13 @@
         "modelId": "moonshot-kimi-k3-1-pro",
         "profileId": "moonshot-kimi-k3-1-pro-max",
         "score": 46.553633775429,
-        "resultId": "artificial-analysis:moonshot-kimi-k3-1-pro-aa-index:intelligence-index-v5-0-2",
+        "resultId": "artificial-analysis:moonshot-kimi-k3-1-pro-max-aa-index:intelligence-index-v5-0-2",
         "evidenceIds": [
           "sha256:c103341e627f78aaf613336ae1ce2f7228c20b113781c71ab4a1880c9052cd52"
         ],
         "aaWinningProfileId": "moonshot-kimi-k3-1-pro-max",
         "representativeScore": 46.553633775429,
-        "representativeResultId": "artificial-analysis:moonshot-kimi-k3-1-pro-aa-index:intelligence-index-v5-0-2",
+        "representativeResultId": "artificial-analysis:moonshot-kimi-k3-1-pro-max-aa-index:intelligence-index-v5-0-2",
         "candidateProfiles": [
           {
             "profileId": "moonshot-kimi-k3-1-pro-max",
@@ -1040,13 +1040,13 @@
         "modelId": "alibaba-qwen4-max",
         "profileId": "alibaba-qwen4-max-xhigh",
         "score": 42.7904442277464,
-        "resultId": "artificial-analysis:alibaba-qwen4-max-aa-index:intelligence-index-v5-0-2",
+        "resultId": "artificial-analysis:alibaba-qwen4-max-xhigh-aa-index:intelligence-index-v5-0-2",
         "evidenceIds": [
           "sha256:126535a10e82920a8af11e84d49dc3d32ee96460cda7312ad00fd51748ced254"
         ],
         "aaWinningProfileId": "alibaba-qwen4-max-xhigh",
         "representativeScore": 42.7904442277464,
-        "representativeResultId": "artificial-analysis:alibaba-qwen4-max-aa-index:intelligence-index-v5-0-2",
+        "representativeResultId": "artificial-analysis:alibaba-qwen4-max-xhigh-aa-index:intelligence-index-v5-0-2",
         "candidateProfiles": [
           {
             "profileId": "alibaba-qwen4-max-xhigh",

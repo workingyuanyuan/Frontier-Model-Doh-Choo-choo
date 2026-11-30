@@ -2822,7 +2822,7 @@
     },
     "model": {
       "canonicalModelId": "baidu-ernie-5-5-flash-preview",
-      "profileId": "baidu-ernie-5-5-flash-preview-aa-index",
+      "profileId": "baidu-ernie-5-5-flash-preview-high-aa-index",
       "rawName": "ERNIE 5.5 Flash Preview"
     },
     "normalizedScore": 46.06060606060606,
@@ -2873,7 +2873,7 @@
     },
     "model": {
       "canonicalModelId": "google-gemini-3-1-flash-lite",
-      "profileId": "google-gemini-3-1-flash-lite-aa-index",
+      "profileId": "google-gemini-3-1-flash-lite-high-aa-index",
       "rawName": "Gemini 3.1 Flash-Lite"
     },
     "normalizedScore": 6.332992849846783,
@@ -3026,7 +3026,7 @@
     },
     "model": {
       "canonicalModelId": "google-gemini-3-5-flash-lite",
-      "profileId": "google-gemini-3-5-flash-lite-aa-index",
+      "profileId": "google-gemini-3-5-flash-lite-high-aa-index",
       "rawName": "Gemini 3.5 Flash-Lite"
     },
     "normalizedScore": 14.84848484848485,
@@ -8585,7 +8585,7 @@
     },
     "model": {
       "canonicalModelId": "ifm-k2-horizon-375b-a23b",
-      "profileId": "ifm-k2-horizon-375b-a23b-aa-index",
+      "profileId": "ifm-k2-horizon-375b-a23b-high-aa-index",
       "rawName": "K2 Horizon 375B A23B"
     },
     "normalizedScore": 41.64926931106472,
@@ -8840,7 +8840,7 @@
     },
     "model": {
       "canonicalModelId": "moonshot-kimi-k3-1-pro",
-      "profileId": "moonshot-kimi-k3-1-pro-aa-index",
+      "profileId": "moonshot-kimi-k3-1-pro-max-aa-index",
       "rawName": "Kimi K3.1 Pro"
     },
     "normalizedScore": 50.40404040404041,
@@ -9401,7 +9401,7 @@
     },
     "model": {
       "canonicalModelId": "minimax-minimax-m3-1-flash",
-      "profileId": "minimax-minimax-m3-1-flash-aa-index",
+      "profileId": "minimax-minimax-m3-1-flash-max-aa-index",
       "rawName": "MiniMax-M3.1-Flash"
     },
     "normalizedScore": 47.80388151174668,
@@ -9605,7 +9605,7 @@
     },
     "model": {
       "canonicalModelId": "mistral-mistral-medium-3-5",
-      "profileId": "mistral-mistral-medium-3-5-aa-index",
+      "profileId": "mistral-mistral-medium-3-5-high-aa-index",
       "rawName": "Mistral Medium 3.5"
     },
     "normalizedScore": 12.424242424242424,
@@ -10472,7 +10472,7 @@
     },
     "model": {
       "canonicalModelId": "nvidia-nemotron-3-5-super-vl",
-      "profileId": "nvidia-nemotron-3-5-super-vl-aa-index",
+      "profileId": "nvidia-nemotron-3-5-super-vl-high-aa-index",
       "rawName": "Nemotron 3.5 Super VL"
     },
     "normalizedScore": 26.86868686868687,
@@ -11237,7 +11237,7 @@
     },
     "model": {
       "canonicalModelId": "alibaba-qwen3-8-max",
-      "profileId": "alibaba-qwen3-8-max-aa-index",
+      "profileId": "alibaba-qwen3-8-max-xhigh-aa-index",
       "rawName": "Qwen3.8 Max (0902)"
     },
     "normalizedScore": 57.95574288724974,
@@ -11339,7 +11339,7 @@
     },
     "model": {
       "canonicalModelId": "alibaba-qwen4-max",
-      "profileId": "alibaba-qwen4-max-aa-index",
+      "profileId": "alibaba-qwen4-max-xhigh-aa-index",
       "rawName": "Qwen4 Max"
     },
     "normalizedScore": 53.013278855975486,
@@ -14909,7 +14909,7 @@
     },
     "model": {
       "canonicalModelId": "google-gemini-3-1-flash-lite",
-      "profileId": "google-gemini-3-1-flash-lite-aa-index",
+      "profileId": "google-gemini-3-1-flash-lite-high-aa-index",
       "rawName": "Gemini 3.1 Flash-Lite"
     },
     "normalizedScore": 74.3333333333333,
@@ -15062,7 +15062,7 @@
     },
     "model": {
       "canonicalModelId": "google-gemini-3-5-flash-lite",
-      "profileId": "google-gemini-3-5-flash-lite-aa-index",
+      "profileId": "google-gemini-3-5-flash-lite-high-aa-index",
       "rawName": "Gemini 3.5 Flash-Lite"
     },
     "normalizedScore": 76,
@@ -20927,7 +20927,7 @@
     },
     "model": {
       "canonicalModelId": "ifm-k2-horizon-375b-a23b",
-      "profileId": "ifm-k2-horizon-375b-a23b-aa-index",
+      "profileId": "ifm-k2-horizon-375b-a23b-high-aa-index",
       "rawName": "K2 Horizon 375B A23B"
     },
     "normalizedScore": 80,
@@ -21233,7 +21233,7 @@
     },
     "model": {
       "canonicalModelId": "moonshot-kimi-k3-1-pro",
-      "profileId": "moonshot-kimi-k3-1-pro-aa-index",
+      "profileId": "moonshot-kimi-k3-1-pro-max-aa-index",
       "rawName": "Kimi K3.1 Pro"
     },
     "normalizedScore": 86.3333333333333,
@@ -21896,7 +21896,7 @@
     },
     "model": {
       "canonicalModelId": "minimax-minimax-m3-1-flash",
-      "profileId": "minimax-minimax-m3-1-flash-aa-index",
+      "profileId": "minimax-minimax-m3-1-flash-max-aa-index",
       "rawName": "MiniMax-M3.1-Flash"
     },
     "normalizedScore": 79.6666666666667,
@@ -21998,7 +21998,7 @@
     },
     "model": {
       "canonicalModelId": "mistral-mistral-medium-3-5",
-      "profileId": "mistral-mistral-medium-3-5-aa-index",
+      "profileId": "mistral-mistral-medium-3-5-high-aa-index",
       "rawName": "Mistral Medium 3.5"
     },
     "normalizedScore": 69.3333333333333,
@@ -22712,7 +22712,7 @@
     },
     "model": {
       "canonicalModelId": "nvidia-nemotron-3-5-super-vl",
-      "profileId": "nvidia-nemotron-3-5-super-vl-aa-index",
+      "profileId": "nvidia-nemotron-3-5-super-vl-high-aa-index",
       "rawName": "Nemotron 3.5 Super VL"
     },
     "normalizedScore": 69,
@@ -24140,7 +24140,7 @@
     },
     "model": {
       "canonicalModelId": "alibaba-qwen3-8-max",
-      "profileId": "alibaba-qwen3-8-max-aa-index",
+      "profileId": "alibaba-qwen3-8-max-xhigh-aa-index",
       "rawName": "Qwen3.8 Max (0902)"
     },
     "normalizedScore": 80.3333333333333,
@@ -28050,7 +28050,7 @@
     },
     "model": {
       "canonicalModelId": "baidu-ernie-5-5-flash-preview",
-      "profileId": "baidu-ernie-5-5-flash-preview-aa-index",
+      "profileId": "baidu-ernie-5-5-flash-preview-high-aa-index",
       "rawName": "ERNIE 5.5 Flash Preview"
     },
     "normalizedScore": 34.03333333333333,
@@ -28101,7 +28101,7 @@
     },
     "model": {
       "canonicalModelId": "baidu-ernie-5-5-flash-preview",
-      "profileId": "baidu-ernie-5-5-flash-preview-aa-index",
+      "profileId": "baidu-ernie-5-5-flash-preview-high-aa-index",
       "rawName": "ERNIE 5.5 Flash Preview"
     },
     "normalizedScore": null,
@@ -28147,7 +28147,7 @@
     },
     "model": {
       "canonicalModelId": "google-gemini-3-1-flash-lite",
-      "profileId": "google-gemini-3-1-flash-lite-aa-index",
+      "profileId": "google-gemini-3-1-flash-lite-high-aa-index",
       "rawName": "Gemini 3.1 Flash-Lite"
     },
     "normalizedScore": 31.7,
@@ -28198,7 +28198,7 @@
     },
     "model": {
       "canonicalModelId": "google-gemini-3-1-flash-lite",
-      "profileId": "google-gemini-3-1-flash-lite-aa-index",
+      "profileId": "google-gemini-3-1-flash-lite-high-aa-index",
       "rawName": "Gemini 3.1 Flash-Lite"
     },
     "normalizedScore": null,
@@ -28244,7 +28244,7 @@
     },
     "model": {
       "canonicalModelId": "google-gemini-3-5-flash-lite",
-      "profileId": "google-gemini-3-5-flash-lite-aa-index",
+      "profileId": "google-gemini-3-5-flash-lite-high-aa-index",
       "rawName": "Gemini 3.5 Flash-Lite"
     },
     "normalizedScore": 26.5,
@@ -28295,7 +28295,7 @@
     },
     "model": {
       "canonicalModelId": "google-gemini-3-5-flash-lite",
-      "profileId": "google-gemini-3-5-flash-lite-aa-index",
+      "profileId": "google-gemini-3-5-flash-lite-high-aa-index",
       "rawName": "Gemini 3.5 Flash-Lite"
     },
     "normalizedScore": null,
@@ -35713,7 +35713,7 @@
     },
     "model": {
       "canonicalModelId": "ifm-k2-horizon-375b-a23b",
-      "profileId": "ifm-k2-horizon-375b-a23b-aa-index",
+      "profileId": "ifm-k2-horizon-375b-a23b-high-aa-index",
       "rawName": "K2 Horizon 375B A23B"
     },
     "normalizedScore": 18.633333333333333,
@@ -35764,7 +35764,7 @@
     },
     "model": {
       "canonicalModelId": "ifm-k2-horizon-375b-a23b",
-      "profileId": "ifm-k2-horizon-375b-a23b-aa-index",
+      "profileId": "ifm-k2-horizon-375b-a23b-high-aa-index",
       "rawName": "K2 Horizon 375B A23B"
     },
     "normalizedScore": null,
@@ -36004,7 +36004,7 @@
     },
     "model": {
       "canonicalModelId": "moonshot-kimi-k3-1-pro",
-      "profileId": "moonshot-kimi-k3-1-pro-aa-index",
+      "profileId": "moonshot-kimi-k3-1-pro-max-aa-index",
       "rawName": "Kimi K3.1 Pro"
     },
     "normalizedScore": 48.93333333333334,
@@ -36055,7 +36055,7 @@
     },
     "model": {
       "canonicalModelId": "moonshot-kimi-k3-1-pro",
-      "profileId": "moonshot-kimi-k3-1-pro-aa-index",
+      "profileId": "moonshot-kimi-k3-1-pro-max-aa-index",
       "rawName": "Kimi K3.1 Pro"
     },
     "normalizedScore": null,
@@ -36637,7 +36637,7 @@
     },
     "model": {
       "canonicalModelId": "minimax-minimax-m3-1-flash",
-      "profileId": "minimax-minimax-m3-1-flash-aa-index",
+      "profileId": "minimax-minimax-m3-1-flash-max-aa-index",
       "rawName": "MiniMax-M3.1-Flash"
     },
     "normalizedScore": 45.06666666666666,
@@ -36688,7 +36688,7 @@
     },
     "model": {
       "canonicalModelId": "minimax-minimax-m3-1-flash",
-      "profileId": "minimax-minimax-m3-1-flash-aa-index",
+      "profileId": "minimax-minimax-m3-1-flash-max-aa-index",
       "rawName": "MiniMax-M3.1-Flash"
     },
     "normalizedScore": null,
@@ -37071,7 +37071,7 @@
     },
     "model": {
       "canonicalModelId": "mistral-mistral-medium-3-5",
-      "profileId": "mistral-mistral-medium-3-5-aa-index",
+      "profileId": "mistral-mistral-medium-3-5-high-aa-index",
       "rawName": "Mistral Medium 3.5"
     },
     "normalizedScore": 23.033333333333335,
@@ -37122,7 +37122,7 @@
     },
     "model": {
       "canonicalModelId": "mistral-mistral-medium-3-5",
-      "profileId": "mistral-mistral-medium-3-5-aa-index",
+      "profileId": "mistral-mistral-medium-3-5-high-aa-index",
       "rawName": "Mistral Medium 3.5"
     },
     "normalizedScore": null,
@@ -38332,7 +38332,7 @@
     },
     "model": {
       "canonicalModelId": "nvidia-nemotron-3-5-super-vl",
-      "profileId": "nvidia-nemotron-3-5-super-vl-aa-index",
+      "profileId": "nvidia-nemotron-3-5-super-vl-high-aa-index",
       "rawName": "Nemotron 3.5 Super VL"
     },
     "normalizedScore": 21.166666666666668,
@@ -38383,7 +38383,7 @@
     },
     "model": {
       "canonicalModelId": "nvidia-nemotron-3-5-super-vl",
-      "profileId": "nvidia-nemotron-3-5-super-vl-aa-index",
+      "profileId": "nvidia-nemotron-3-5-super-vl-high-aa-index",
       "rawName": "Nemotron 3.5 Super VL"
     },
     "normalizedScore": null,
@@ -39302,7 +39302,7 @@
     },
     "model": {
       "canonicalModelId": "alibaba-qwen3-8-max",
-      "profileId": "alibaba-qwen3-8-max-aa-index",
+      "profileId": "alibaba-qwen3-8-max-xhigh-aa-index",
       "rawName": "Qwen3.8 Max (0902)"
     },
     "normalizedScore": 29.533333333333335,
@@ -39353,7 +39353,7 @@
     },
     "model": {
       "canonicalModelId": "alibaba-qwen3-8-max",
-      "profileId": "alibaba-qwen3-8-max-aa-index",
+      "profileId": "alibaba-qwen3-8-max-xhigh-aa-index",
       "rawName": "Qwen3.8 Max (0902)"
     },
     "normalizedScore": null,
@@ -39399,7 +39399,7 @@
     },
     "model": {
       "canonicalModelId": "alibaba-qwen4-max",
-      "profileId": "alibaba-qwen4-max-aa-index",
+      "profileId": "alibaba-qwen4-max-xhigh-aa-index",
       "rawName": "Qwen4 Max"
     },
     "normalizedScore": 43.7,
@@ -39450,7 +39450,7 @@
     },
     "model": {
       "canonicalModelId": "alibaba-qwen4-max",
-      "profileId": "alibaba-qwen4-max-aa-index",
+      "profileId": "alibaba-qwen4-max-xhigh-aa-index",
       "rawName": "Qwen4 Max"
     },
     "normalizedScore": null,
@@ -40180,7 +40180,7 @@
       "sha256:5e294f167dafa6efdc5b59598de31d90164d8252d4316116ceaa812d87fbcfd3"
     ],
     "exclusionReason": "External composite is used for frontier selection and display only; including it would double-count constituent benchmarks.",
-    "id": "artificial-analysis:alibaba-qwen3-8-max-aa-index:intelligence-index-v5-0-2",
+    "id": "artificial-analysis:alibaba-qwen3-8-max-xhigh-aa-index:intelligence-index-v5-0-2",
     "inclusion": "EXCLUDED",
     "metric": {
       "higherIsBetter": true,
@@ -40190,7 +40190,7 @@
     },
     "model": {
       "canonicalModelId": "alibaba-qwen3-8-max",
-      "profileId": "alibaba-qwen3-8-max-aa-index",
+      "profileId": "alibaba-qwen3-8-max-xhigh-aa-index",
       "rawName": "Qwen3.8 Max (0902)"
     },
     "normalizedScore": null,
@@ -40231,7 +40231,7 @@
       "sha256:126535a10e82920a8af11e84d49dc3d32ee96460cda7312ad00fd51748ced254"
     ],
     "exclusionReason": "External composite is used for frontier selection and display only; including it would double-count constituent benchmarks.",
-    "id": "artificial-analysis:alibaba-qwen4-max-aa-index:intelligence-index-v5-0-2",
+    "id": "artificial-analysis:alibaba-qwen4-max-xhigh-aa-index:intelligence-index-v5-0-2",
     "inclusion": "EXCLUDED",
     "metric": {
       "higherIsBetter": true,
@@ -40241,7 +40241,7 @@
     },
     "model": {
       "canonicalModelId": "alibaba-qwen4-max",
-      "profileId": "alibaba-qwen4-max-aa-index",
+      "profileId": "alibaba-qwen4-max-xhigh-aa-index",
       "rawName": "Qwen4 Max"
     },
     "normalizedScore": null,
@@ -41873,7 +41873,7 @@
     },
     "model": {
       "canonicalModelId": "google-gemini-3-1-flash-lite",
-      "profileId": "google-gemini-3-1-flash-lite-aa-index",
+      "profileId": "google-gemini-3-1-flash-lite-high-aa-index",
       "rawName": "Gemini 3.1 Flash-Lite"
     },
     "normalizedScore": 12.168141592920401,
@@ -42944,7 +42944,7 @@
     },
     "model": {
       "canonicalModelId": "alibaba-qwen3-8-max",
-      "profileId": "alibaba-qwen3-8-max-aa-index",
+      "profileId": "alibaba-qwen3-8-max-xhigh-aa-index",
       "rawName": "Qwen3.8 Max (0902)"
     },
     "normalizedScore": 42.4041297935103,
@@ -42995,7 +42995,7 @@
     },
     "model": {
       "canonicalModelId": "alibaba-qwen4-max",
-      "profileId": "alibaba-qwen4-max-aa-index",
+      "profileId": "alibaba-qwen4-max-xhigh-aa-index",
       "rawName": "Qwen4 Max"
     },
     "normalizedScore": 59.1445427728614,
@@ -43189,7 +43189,7 @@
       "sha256:cc6ad879fbb61f1781c6063061667e0b6df46c50d52bd5c0fbf873f8eb55abe2"
     ],
     "exclusionReason": "External composite is used for frontier selection and display only; including it would double-count constituent benchmarks.",
-    "id": "artificial-analysis:baidu-ernie-5-5-flash-preview-aa-index:intelligence-index-v5-0-2",
+    "id": "artificial-analysis:baidu-ernie-5-5-flash-preview-high-aa-index:intelligence-index-v5-0-2",
     "inclusion": "EXCLUDED",
     "metric": {
       "higherIsBetter": true,
@@ -43199,7 +43199,7 @@
     },
     "model": {
       "canonicalModelId": "baidu-ernie-5-5-flash-preview",
-      "profileId": "baidu-ernie-5-5-flash-preview-aa-index",
+      "profileId": "baidu-ernie-5-5-flash-preview-high-aa-index",
       "rawName": "ERNIE 5.5 Flash Preview"
     },
     "normalizedScore": null,
@@ -43862,7 +43862,7 @@
     },
     "model": {
       "canonicalModelId": "baidu-ernie-5-5-flash-preview",
-      "profileId": "baidu-ernie-5-5-flash-preview-aa-index",
+      "profileId": "baidu-ernie-5-5-flash-preview-high-aa-index",
       "rawName": "ERNIE 5.5 Flash Preview"
     },
     "normalizedScore": 57.714285714285694,
@@ -43913,7 +43913,7 @@
     },
     "model": {
       "canonicalModelId": "google-gemini-3-1-flash-lite",
-      "profileId": "google-gemini-3-1-flash-lite-aa-index",
+      "profileId": "google-gemini-3-1-flash-lite-high-aa-index",
       "rawName": "Gemini 3.1 Flash-Lite"
     },
     "normalizedScore": 12,
@@ -43964,7 +43964,7 @@
     },
     "model": {
       "canonicalModelId": "google-gemini-3-5-flash-lite",
-      "profileId": "google-gemini-3-5-flash-lite-aa-index",
+      "profileId": "google-gemini-3-5-flash-lite-high-aa-index",
       "rawName": "Gemini 3.5 Flash-Lite"
     },
     "normalizedScore": 16,
@@ -45698,7 +45698,7 @@
     },
     "model": {
       "canonicalModelId": "ifm-k2-horizon-375b-a23b",
-      "profileId": "ifm-k2-horizon-375b-a23b-aa-index",
+      "profileId": "ifm-k2-horizon-375b-a23b-high-aa-index",
       "rawName": "K2 Horizon 375B A23B"
     },
     "normalizedScore": 30,
@@ -45800,7 +45800,7 @@
     },
     "model": {
       "canonicalModelId": "moonshot-kimi-k3-1-pro",
-      "profileId": "moonshot-kimi-k3-1-pro-aa-index",
+      "profileId": "moonshot-kimi-k3-1-pro-max-aa-index",
       "rawName": "Kimi K3.1 Pro"
     },
     "normalizedScore": 70.5714285714286,
@@ -46055,7 +46055,7 @@
     },
     "model": {
       "canonicalModelId": "minimax-minimax-m3-1-flash",
-      "profileId": "minimax-minimax-m3-1-flash-aa-index",
+      "profileId": "minimax-minimax-m3-1-flash-max-aa-index",
       "rawName": "MiniMax-M3.1-Flash"
     },
     "normalizedScore": 51.4285714285714,
@@ -46514,7 +46514,7 @@
     },
     "model": {
       "canonicalModelId": "nvidia-nemotron-3-5-super-vl",
-      "profileId": "nvidia-nemotron-3-5-super-vl-aa-index",
+      "profileId": "nvidia-nemotron-3-5-super-vl-high-aa-index",
       "rawName": "Nemotron 3.5 Super VL"
     },
     "normalizedScore": 36.8571428571429,
@@ -46718,7 +46718,7 @@
     },
     "model": {
       "canonicalModelId": "alibaba-qwen3-8-max",
-      "profileId": "alibaba-qwen3-8-max-aa-index",
+      "profileId": "alibaba-qwen3-8-max-xhigh-aa-index",
       "rawName": "Qwen3.8 Max (0902)"
     },
     "normalizedScore": 51.4285714285714,
@@ -46769,7 +46769,7 @@
     },
     "model": {
       "canonicalModelId": "alibaba-qwen4-max",
-      "profileId": "alibaba-qwen4-max-aa-index",
+      "profileId": "alibaba-qwen4-max-xhigh-aa-index",
       "rawName": "Qwen4 Max"
     },
     "normalizedScore": 66,
@@ -50288,7 +50288,7 @@
     },
     "model": {
       "canonicalModelId": "google-gemini-3-1-flash-lite",
-      "profileId": "google-gemini-3-1-flash-lite-aa-index",
+      "profileId": "google-gemini-3-1-flash-lite-high-aa-index",
       "rawName": "Gemini 3.1 Flash-Lite"
     },
     "normalizedScore": 1.1428571428571401,
@@ -50441,7 +50441,7 @@
     },
     "model": {
       "canonicalModelId": "google-gemini-3-5-flash-lite",
-      "profileId": "google-gemini-3-5-flash-lite-aa-index",
+      "profileId": "google-gemini-3-5-flash-lite-high-aa-index",
       "rawName": "Gemini 3.5 Flash-Lite"
     },
     "normalizedScore": 0,
@@ -56357,7 +56357,7 @@
     },
     "model": {
       "canonicalModelId": "ifm-k2-horizon-375b-a23b",
-      "profileId": "ifm-k2-horizon-375b-a23b-aa-index",
+      "profileId": "ifm-k2-horizon-375b-a23b-high-aa-index",
       "rawName": "K2 Horizon 375B A23B"
     },
     "normalizedScore": 4.57142857142857,
@@ -56663,7 +56663,7 @@
     },
     "model": {
       "canonicalModelId": "moonshot-kimi-k3-1-pro",
-      "profileId": "moonshot-kimi-k3-1-pro-aa-index",
+      "profileId": "moonshot-kimi-k3-1-pro-max-aa-index",
       "rawName": "Kimi K3.1 Pro"
     },
     "normalizedScore": 24.571428571428598,
@@ -57275,7 +57275,7 @@
     },
     "model": {
       "canonicalModelId": "minimax-minimax-m3-1-flash",
-      "profileId": "minimax-minimax-m3-1-flash-aa-index",
+      "profileId": "minimax-minimax-m3-1-flash-max-aa-index",
       "rawName": "MiniMax-M3.1-Flash"
     },
     "normalizedScore": 22.2857142857143,
@@ -57479,7 +57479,7 @@
     },
     "model": {
       "canonicalModelId": "mistral-mistral-medium-3-5",
-      "profileId": "mistral-mistral-medium-3-5-aa-index",
+      "profileId": "mistral-mistral-medium-3-5-high-aa-index",
       "rawName": "Mistral Medium 3.5"
     },
     "normalizedScore": 0,
@@ -58193,7 +58193,7 @@
     },
     "model": {
       "canonicalModelId": "nvidia-nemotron-3-5-super-vl",
-      "profileId": "nvidia-nemotron-3-5-super-vl-aa-index",
+      "profileId": "nvidia-nemotron-3-5-super-vl-high-aa-index",
       "rawName": "Nemotron 3.5 Super VL"
     },
     "normalizedScore": 10.5714285714286,
@@ -59621,7 +59621,7 @@
     },
     "model": {
       "canonicalModelId": "alibaba-qwen3-8-max",
-      "profileId": "alibaba-qwen3-8-max-aa-index",
+      "profileId": "alibaba-qwen3-8-max-xhigh-aa-index",
       "rawName": "Qwen3.8 Max (0902)"
     },
     "normalizedScore": 17.714285714285698,
@@ -62324,7 +62324,7 @@
     },
     "model": {
       "canonicalModelId": "baidu-ernie-5-5-flash-preview",
-      "profileId": "baidu-ernie-5-5-flash-preview-aa-index",
+      "profileId": "baidu-ernie-5-5-flash-preview-high-aa-index",
       "rawName": "ERNIE 5.5 Flash Preview"
     },
     "normalizedScore": 22.609090909090902,
@@ -62375,7 +62375,7 @@
     },
     "model": {
       "canonicalModelId": "google-gemini-3-1-flash-lite",
-      "profileId": "google-gemini-3-1-flash-lite-aa-index",
+      "profileId": "google-gemini-3-1-flash-lite-high-aa-index",
       "rawName": "Gemini 3.1 Flash-Lite"
     },
     "normalizedScore": 0.6259090909090911,
@@ -62426,7 +62426,7 @@
     },
     "model": {
       "canonicalModelId": "google-gemini-3-5-flash-lite",
-      "profileId": "google-gemini-3-5-flash-lite-aa-index",
+      "profileId": "google-gemini-3-5-flash-lite-high-aa-index",
       "rawName": "Gemini 3.5 Flash-Lite"
     },
     "normalizedScore": 6.02982323232323,
@@ -65945,7 +65945,7 @@
     },
     "model": {
       "canonicalModelId": "ifm-k2-horizon-375b-a23b",
-      "profileId": "ifm-k2-horizon-375b-a23b-aa-index",
+      "profileId": "ifm-k2-horizon-375b-a23b-high-aa-index",
       "rawName": "K2 Horizon 375B A23B"
     },
     "normalizedScore": 11.644166666666699,
@@ -66098,7 +66098,7 @@
     },
     "model": {
       "canonicalModelId": "moonshot-kimi-k3-1-pro",
-      "profileId": "moonshot-kimi-k3-1-pro-aa-index",
+      "profileId": "moonshot-kimi-k3-1-pro-max-aa-index",
       "rawName": "Kimi K3.1 Pro"
     },
     "normalizedScore": 25.4519444444444,
@@ -66455,7 +66455,7 @@
     },
     "model": {
       "canonicalModelId": "minimax-minimax-m3-1-flash",
-      "profileId": "minimax-minimax-m3-1-flash-aa-index",
+      "profileId": "minimax-minimax-m3-1-flash-max-aa-index",
       "rawName": "MiniMax-M3.1-Flash"
     },
     "normalizedScore": 20.821818181818198,
@@ -66659,7 +66659,7 @@
     },
     "model": {
       "canonicalModelId": "mistral-mistral-medium-3-5",
-      "profileId": "mistral-mistral-medium-3-5-aa-index",
+      "profileId": "mistral-mistral-medium-3-5-high-aa-index",
       "rawName": "Mistral Medium 3.5"
     },
     "normalizedScore": 1.76893939393939,
@@ -67271,7 +67271,7 @@
     },
     "model": {
       "canonicalModelId": "nvidia-nemotron-3-5-super-vl",
-      "profileId": "nvidia-nemotron-3-5-super-vl-aa-index",
+      "profileId": "nvidia-nemotron-3-5-super-vl-high-aa-index",
       "rawName": "Nemotron 3.5 Super VL"
     },
     "normalizedScore": 6.10914141414141,
@@ -67730,7 +67730,7 @@
     },
     "model": {
       "canonicalModelId": "alibaba-qwen3-8-max",
-      "profileId": "alibaba-qwen3-8-max-aa-index",
+      "profileId": "alibaba-qwen3-8-max-xhigh-aa-index",
       "rawName": "Qwen3.8 Max (0902)"
     },
     "normalizedScore": 23.6340909090909,
@@ -67781,7 +67781,7 @@
     },
     "model": {
       "canonicalModelId": "alibaba-qwen4-max",
-      "profileId": "alibaba-qwen4-max-aa-index",
+      "profileId": "alibaba-qwen4-max-xhigh-aa-index",
       "rawName": "Qwen4 Max"
     },
     "normalizedScore": 26.4534595959596,
@@ -69617,7 +69617,7 @@
     },
     "model": {
       "canonicalModelId": "moonshot-kimi-k3-1-pro",
-      "profileId": "moonshot-kimi-k3-1-pro-aa-index",
+      "profileId": "moonshot-kimi-k3-1-pro-max-aa-index",
       "rawName": "Kimi K3.1 Pro"
     },
     "normalizedScore": 4.996654363530588,
@@ -69974,7 +69974,7 @@
     },
     "model": {
       "canonicalModelId": "nvidia-nemotron-3-5-super-vl",
-      "profileId": "nvidia-nemotron-3-5-super-vl-aa-index",
+      "profileId": "nvidia-nemotron-3-5-super-vl-high-aa-index",
       "rawName": "Nemotron 3.5 Super VL"
     },
     "normalizedScore": 0,
@@ -70025,7 +70025,7 @@
     },
     "model": {
       "canonicalModelId": "alibaba-qwen4-max",
-      "profileId": "alibaba-qwen4-max-aa-index",
+      "profileId": "alibaba-qwen4-max-xhigh-aa-index",
       "rawName": "Qwen4 Max"
     },
     "normalizedScore": 2.5366512345679015,
@@ -72830,7 +72830,7 @@
     },
     "model": {
       "canonicalModelId": "baidu-ernie-5-5-flash-preview",
-      "profileId": "baidu-ernie-5-5-flash-preview-aa-index",
+      "profileId": "baidu-ernie-5-5-flash-preview-high-aa-index",
       "rawName": "ERNIE 5.5 Flash Preview"
     },
     "normalizedScore": 9.2,
@@ -72881,7 +72881,7 @@
     },
     "model": {
       "canonicalModelId": "google-gemini-3-1-flash-lite",
-      "profileId": "google-gemini-3-1-flash-lite-aa-index",
+      "profileId": "google-gemini-3-1-flash-lite-high-aa-index",
       "rawName": "Gemini 3.1 Flash-Lite"
     },
     "normalizedScore": 7.8,
@@ -73034,7 +73034,7 @@
     },
     "model": {
       "canonicalModelId": "google-gemini-3-5-flash-lite",
-      "profileId": "google-gemini-3-5-flash-lite-aa-index",
+      "profileId": "google-gemini-3-5-flash-lite-high-aa-index",
       "rawName": "Gemini 3.5 Flash-Lite"
     },
     "normalizedScore": 13.600000000000001,
@@ -78491,7 +78491,7 @@
     },
     "model": {
       "canonicalModelId": "ifm-k2-horizon-375b-a23b",
-      "profileId": "ifm-k2-horizon-375b-a23b-aa-index",
+      "profileId": "ifm-k2-horizon-375b-a23b-high-aa-index",
       "rawName": "K2 Horizon 375B A23B"
     },
     "normalizedScore": 7.3999999999999995,
@@ -78746,7 +78746,7 @@
     },
     "model": {
       "canonicalModelId": "moonshot-kimi-k3-1-pro",
-      "profileId": "moonshot-kimi-k3-1-pro-aa-index",
+      "profileId": "moonshot-kimi-k3-1-pro-max-aa-index",
       "rawName": "Kimi K3.1 Pro"
     },
     "normalizedScore": 31.4,
@@ -79307,7 +79307,7 @@
     },
     "model": {
       "canonicalModelId": "minimax-minimax-m3-1-flash",
-      "profileId": "minimax-minimax-m3-1-flash-aa-index",
+      "profileId": "minimax-minimax-m3-1-flash-max-aa-index",
       "rawName": "MiniMax-M3.1-Flash"
     },
     "normalizedScore": 20.8,
@@ -79511,7 +79511,7 @@
     },
     "model": {
       "canonicalModelId": "mistral-mistral-medium-3-5",
-      "profileId": "mistral-mistral-medium-3-5-aa-index",
+      "profileId": "mistral-mistral-medium-3-5-high-aa-index",
       "rawName": "Mistral Medium 3.5"
     },
     "normalizedScore": 2.8000000000000003,
@@ -80327,7 +80327,7 @@
     },
     "model": {
       "canonicalModelId": "nvidia-nemotron-3-5-super-vl",
-      "profileId": "nvidia-nemotron-3-5-super-vl-aa-index",
+      "profileId": "nvidia-nemotron-3-5-super-vl-high-aa-index",
       "rawName": "Nemotron 3.5 Super VL"
     },
     "normalizedScore": 8,
@@ -81092,7 +81092,7 @@
     },
     "model": {
       "canonicalModelId": "alibaba-qwen3-8-max",
-      "profileId": "alibaba-qwen3-8-max-aa-index",
+      "profileId": "alibaba-qwen3-8-max-xhigh-aa-index",
       "rawName": "Qwen3.8 Max (0902)"
     },
     "normalizedScore": 22.8,
@@ -81194,7 +81194,7 @@
     },
     "model": {
       "canonicalModelId": "alibaba-qwen4-max",
-      "profileId": "alibaba-qwen4-max-aa-index",
+      "profileId": "alibaba-qwen4-max-xhigh-aa-index",
       "rawName": "Qwen4 Max"
     },
     "normalizedScore": 26.200000000000003,
@@ -84305,7 +84305,7 @@
     },
     "model": {
       "canonicalModelId": "baidu-ernie-5-5-flash-preview",
-      "profileId": "baidu-ernie-5-5-flash-preview-aa-index",
+      "profileId": "baidu-ernie-5-5-flash-preview-high-aa-index",
       "rawName": "ERNIE 5.5 Flash Preview"
     },
     "normalizedScore": 59.346,
@@ -84356,7 +84356,7 @@
     },
     "model": {
       "canonicalModelId": "google-gemini-3-1-flash-lite",
-      "profileId": "google-gemini-3-1-flash-lite-aa-index",
+      "profileId": "google-gemini-3-1-flash-lite-high-aa-index",
       "rawName": "Gemini 3.1 Flash-Lite"
     },
     "normalizedScore": 0,
@@ -84509,7 +84509,7 @@
     },
     "model": {
       "canonicalModelId": "google-gemini-3-5-flash-lite",
-      "profileId": "google-gemini-3-5-flash-lite-aa-index",
+      "profileId": "google-gemini-3-5-flash-lite-high-aa-index",
       "rawName": "Gemini 3.5 Flash-Lite"
     },
     "normalizedScore": 24.731,
@@ -89252,7 +89252,7 @@
     },
     "model": {
       "canonicalModelId": "ifm-k2-horizon-375b-a23b",
-      "profileId": "ifm-k2-horizon-375b-a23b-aa-index",
+      "profileId": "ifm-k2-horizon-375b-a23b-high-aa-index",
       "rawName": "K2 Horizon 375B A23B"
     },
     "normalizedScore": 43.19149999999999,
@@ -89507,7 +89507,7 @@
     },
     "model": {
       "canonicalModelId": "moonshot-kimi-k3-1-pro",
-      "profileId": "moonshot-kimi-k3-1-pro-aa-index",
+      "profileId": "moonshot-kimi-k3-1-pro-max-aa-index",
       "rawName": "Kimi K3.1 Pro"
     },
     "normalizedScore": 67.90700000000001,
@@ -90017,7 +90017,7 @@
     },
     "model": {
       "canonicalModelId": "minimax-minimax-m3-1-flash",
-      "profileId": "minimax-minimax-m3-1-flash-aa-index",
+      "profileId": "minimax-minimax-m3-1-flash-max-aa-index",
       "rawName": "MiniMax-M3.1-Flash"
     },
     "normalizedScore": 48.3205,
@@ -90119,7 +90119,7 @@
     },
     "model": {
       "canonicalModelId": "mistral-mistral-medium-3-5",
-      "profileId": "mistral-mistral-medium-3-5-aa-index",
+      "profileId": "mistral-mistral-medium-3-5-high-aa-index",
       "rawName": "Mistral Medium 3.5"
     },
     "normalizedScore": 13.427499999999998,
@@ -90782,7 +90782,7 @@
     },
     "model": {
       "canonicalModelId": "nvidia-nemotron-3-5-super-vl",
-      "profileId": "nvidia-nemotron-3-5-super-vl-aa-index",
+      "profileId": "nvidia-nemotron-3-5-super-vl-high-aa-index",
       "rawName": "Nemotron 3.5 Super VL"
     },
     "normalizedScore": 33.1205,
@@ -91802,7 +91802,7 @@
     },
     "model": {
       "canonicalModelId": "alibaba-qwen3-8-max",
-      "profileId": "alibaba-qwen3-8-max-aa-index",
+      "profileId": "alibaba-qwen3-8-max-xhigh-aa-index",
       "rawName": "Qwen3.8 Max (0902)"
     },
     "normalizedScore": 58.72999999999999,
@@ -91955,7 +91955,7 @@
     },
     "model": {
       "canonicalModelId": "alibaba-qwen4-max",
-      "profileId": "alibaba-qwen4-max-aa-index",
+      "profileId": "alibaba-qwen4-max-xhigh-aa-index",
       "rawName": "Qwen4 Max"
     },
     "normalizedScore": 65.3245,
@@ -92302,7 +92302,7 @@
       "sha256:be042eea0a003b81e5838bac163d577b306fac72b88c76e0f9bafb4c441bd978"
     ],
     "exclusionReason": "External composite is used for frontier selection and display only; including it would double-count constituent benchmarks.",
-    "id": "artificial-analysis:google-gemini-3-1-flash-lite-aa-index:intelligence-index-v5-0-2",
+    "id": "artificial-analysis:google-gemini-3-1-flash-lite-high-aa-index:intelligence-index-v5-0-2",
     "inclusion": "EXCLUDED",
     "metric": {
       "higherIsBetter": true,
@@ -92312,7 +92312,7 @@
     },
     "model": {
       "canonicalModelId": "google-gemini-3-1-flash-lite",
-      "profileId": "google-gemini-3-1-flash-lite-aa-index",
+      "profileId": "google-gemini-3-1-flash-lite-high-aa-index",
       "rawName": "Gemini 3.1 Flash-Lite"
     },
     "normalizedScore": null,
@@ -92353,7 +92353,7 @@
       "sha256:f1769cd91d30d7aed22bec460ca8cabf0eb9f47cff73da996e6d4849b8ceaa9b"
     ],
     "exclusionReason": "External composite is used for frontier selection and display only; including it would double-count constituent benchmarks.",
-    "id": "artificial-analysis:google-gemini-3-5-flash-lite-aa-index:intelligence-index-v5-0-2",
+    "id": "artificial-analysis:google-gemini-3-5-flash-lite-high-aa-index:intelligence-index-v5-0-2",
     "inclusion": "EXCLUDED",
     "metric": {
       "higherIsBetter": true,
@@ -92363,7 +92363,7 @@
     },
     "model": {
       "canonicalModelId": "google-gemini-3-5-flash-lite",
-      "profileId": "google-gemini-3-5-flash-lite-aa-index",
+      "profileId": "google-gemini-3-5-flash-lite-high-aa-index",
       "rawName": "Gemini 3.5 Flash-Lite"
     },
     "normalizedScore": null,
@@ -95117,7 +95117,7 @@
     },
     "model": {
       "canonicalModelId": "google-gemini-3-1-flash-lite",
-      "profileId": "google-gemini-3-1-flash-lite-aa-index",
+      "profileId": "google-gemini-3-1-flash-lite-high-aa-index",
       "rawName": "Gemini 3.1 Flash-Lite"
     },
     "normalizedScore": 82.2222222222222,
@@ -95270,7 +95270,7 @@
     },
     "model": {
       "canonicalModelId": "google-gemini-3-5-flash-lite",
-      "profileId": "google-gemini-3-5-flash-lite-aa-index",
+      "profileId": "google-gemini-3-5-flash-lite-high-aa-index",
       "rawName": "Gemini 3.5 Flash-Lite"
     },
     "normalizedScore": 83.8383838383838,
@@ -99605,7 +99605,7 @@
     },
     "model": {
       "canonicalModelId": "ifm-k2-horizon-375b-a23b",
-      "profileId": "ifm-k2-horizon-375b-a23b-aa-index",
+      "profileId": "ifm-k2-horizon-375b-a23b-high-aa-index",
       "rawName": "K2 Horizon 375B A23B"
     },
     "normalizedScore": 87.27272727272731,
@@ -100319,7 +100319,7 @@
     },
     "model": {
       "canonicalModelId": "mistral-mistral-medium-3-5",
-      "profileId": "mistral-mistral-medium-3-5-aa-index",
+      "profileId": "mistral-mistral-medium-3-5-high-aa-index",
       "rawName": "Mistral Medium 3.5"
     },
     "normalizedScore": 74.8484848484849,
@@ -102257,7 +102257,7 @@
     },
     "model": {
       "canonicalModelId": "alibaba-qwen3-8-max",
-      "profileId": "alibaba-qwen3-8-max-aa-index",
+      "profileId": "alibaba-qwen3-8-max-xhigh-aa-index",
       "rawName": "Qwen3.8 Max (0902)"
     },
     "normalizedScore": 92.82828282828281,
@@ -104654,7 +104654,7 @@
     },
     "model": {
       "canonicalModelId": "baidu-ernie-5-5-flash-preview",
-      "profileId": "baidu-ernie-5-5-flash-preview-aa-index",
+      "profileId": "baidu-ernie-5-5-flash-preview-high-aa-index",
       "rawName": "ERNIE 5.5 Flash Preview"
     },
     "normalizedScore": 22.5,
@@ -104705,7 +104705,7 @@
     },
     "model": {
       "canonicalModelId": "google-gemini-3-1-flash-lite",
-      "profileId": "google-gemini-3-1-flash-lite-aa-index",
+      "profileId": "google-gemini-3-1-flash-lite-high-aa-index",
       "rawName": "Gemini 3.1 Flash-Lite"
     },
     "normalizedScore": 9,
@@ -104807,7 +104807,7 @@
     },
     "model": {
       "canonicalModelId": "google-gemini-3-5-flash-lite",
-      "profileId": "google-gemini-3-5-flash-lite-aa-index",
+      "profileId": "google-gemini-3-5-flash-lite-high-aa-index",
       "rawName": "Gemini 3.5 Flash-Lite"
     },
     "normalizedScore": 9.9,
@@ -108785,7 +108785,7 @@
     },
     "model": {
       "canonicalModelId": "ifm-k2-horizon-375b-a23b",
-      "profileId": "ifm-k2-horizon-375b-a23b-aa-index",
+      "profileId": "ifm-k2-horizon-375b-a23b-high-aa-index",
       "rawName": "K2 Horizon 375B A23B"
     },
     "normalizedScore": 10.2,
@@ -108989,7 +108989,7 @@
     },
     "model": {
       "canonicalModelId": "moonshot-kimi-k3-1-pro",
-      "profileId": "moonshot-kimi-k3-1-pro-aa-index",
+      "profileId": "moonshot-kimi-k3-1-pro-max-aa-index",
       "rawName": "Kimi K3.1 Pro"
     },
     "normalizedScore": 37.3,
@@ -109448,7 +109448,7 @@
     },
     "model": {
       "canonicalModelId": "minimax-minimax-m3-1-flash",
-      "profileId": "minimax-minimax-m3-1-flash-aa-index",
+      "profileId": "minimax-minimax-m3-1-flash-max-aa-index",
       "rawName": "MiniMax-M3.1-Flash"
     },
     "normalizedScore": 28.1,
@@ -109652,7 +109652,7 @@
     },
     "model": {
       "canonicalModelId": "mistral-mistral-medium-3-5",
-      "profileId": "mistral-mistral-medium-3-5-aa-index",
+      "profileId": "mistral-mistral-medium-3-5-high-aa-index",
       "rawName": "Mistral Medium 3.5"
     },
     "normalizedScore": 4.7,
@@ -110315,7 +110315,7 @@
     },
     "model": {
       "canonicalModelId": "nvidia-nemotron-3-5-super-vl",
-      "profileId": "nvidia-nemotron-3-5-super-vl-aa-index",
+      "profileId": "nvidia-nemotron-3-5-super-vl-high-aa-index",
       "rawName": "Nemotron 3.5 Super VL"
     },
     "normalizedScore": 8.799999999999999,
@@ -111029,7 +111029,7 @@
     },
     "model": {
       "canonicalModelId": "alibaba-qwen3-8-max",
-      "profileId": "alibaba-qwen3-8-max-aa-index",
+      "profileId": "alibaba-qwen3-8-max-xhigh-aa-index",
       "rawName": "Qwen3.8 Max (0902)"
     },
     "normalizedScore": 24,
@@ -111080,7 +111080,7 @@
     },
     "model": {
       "canonicalModelId": "alibaba-qwen4-max",
-      "profileId": "alibaba-qwen4-max-aa-index",
+      "profileId": "alibaba-qwen4-max-xhigh-aa-index",
       "rawName": "Qwen4 Max"
     },
     "normalizedScore": 44.9,
@@ -114650,7 +114650,7 @@
     },
     "model": {
       "canonicalModelId": "google-gemini-3-1-flash-lite",
-      "profileId": "google-gemini-3-1-flash-lite-aa-index",
+      "profileId": "google-gemini-3-1-flash-lite-high-aa-index",
       "rawName": "Gemini 3.1 Flash-Lite"
     },
     "normalizedScore": 17.191844300278,
@@ -114803,7 +114803,7 @@
     },
     "model": {
       "canonicalModelId": "google-gemini-3-5-flash-lite",
-      "profileId": "google-gemini-3-5-flash-lite-aa-index",
+      "profileId": "google-gemini-3-5-flash-lite-high-aa-index",
       "rawName": "Gemini 3.5 Flash-Lite"
     },
     "normalizedScore": 18.813716404077798,
@@ -120668,7 +120668,7 @@
     },
     "model": {
       "canonicalModelId": "ifm-k2-horizon-375b-a23b",
-      "profileId": "ifm-k2-horizon-375b-a23b-aa-index",
+      "profileId": "ifm-k2-horizon-375b-a23b-high-aa-index",
       "rawName": "K2 Horizon 375B A23B"
     },
     "normalizedScore": 31.974050046339197,
@@ -120974,7 +120974,7 @@
     },
     "model": {
       "canonicalModelId": "moonshot-kimi-k3-1-pro",
-      "profileId": "moonshot-kimi-k3-1-pro-aa-index",
+      "profileId": "moonshot-kimi-k3-1-pro-max-aa-index",
       "rawName": "Kimi K3.1 Pro"
     },
     "normalizedScore": 52.4559777571826,
@@ -121637,7 +121637,7 @@
     },
     "model": {
       "canonicalModelId": "minimax-minimax-m3-1-flash",
-      "profileId": "minimax-minimax-m3-1-flash-aa-index",
+      "profileId": "minimax-minimax-m3-1-flash-max-aa-index",
       "rawName": "MiniMax-M3.1-Flash"
     },
     "normalizedScore": 47.9610750695088,
@@ -121739,7 +121739,7 @@
     },
     "model": {
       "canonicalModelId": "mistral-mistral-medium-3-5",
-      "profileId": "mistral-mistral-medium-3-5-aa-index",
+      "profileId": "mistral-mistral-medium-3-5-high-aa-index",
       "rawName": "Mistral Medium 3.5"
     },
     "normalizedScore": 13.7627432808156,
@@ -122453,7 +122453,7 @@
     },
     "model": {
       "canonicalModelId": "nvidia-nemotron-3-5-super-vl",
-      "profileId": "nvidia-nemotron-3-5-super-vl-aa-index",
+      "profileId": "nvidia-nemotron-3-5-super-vl-high-aa-index",
       "rawName": "Nemotron 3.5 Super VL"
     },
     "normalizedScore": 30.722891566265098,
@@ -123881,7 +123881,7 @@
     },
     "model": {
       "canonicalModelId": "alibaba-qwen3-8-max",
-      "profileId": "alibaba-qwen3-8-max-aa-index",
+      "profileId": "alibaba-qwen3-8-max-xhigh-aa-index",
       "rawName": "Qwen3.8 Max (0902)"
     },
     "normalizedScore": 43.0954587581094,
@@ -125411,7 +125411,7 @@
     },
     "model": {
       "canonicalModelId": "google-gemini-3-1-flash-lite",
-      "profileId": "google-gemini-3-1-flash-lite-aa-index",
+      "profileId": "google-gemini-3-1-flash-lite-high-aa-index",
       "rawName": "Gemini 3.1 Flash-Lite"
     },
     "normalizedScore": 77.2108843537415,
@@ -128624,7 +128624,7 @@
     },
     "model": {
       "canonicalModelId": "mistral-mistral-medium-3-5",
-      "profileId": "mistral-mistral-medium-3-5-aa-index",
+      "profileId": "mistral-mistral-medium-3-5-high-aa-index",
       "rawName": "Mistral Medium 3.5"
     },
     "normalizedScore": 68.7755102040816,
@@ -130297,7 +130297,7 @@
       "sha256:44e12b6700fa1acd765973aa8f0a3cbeb0304ec9dc9138ad847e5ac6d900751c"
     ],
     "exclusionReason": "External composite is used for frontier selection and display only; including it would double-count constituent benchmarks.",
-    "id": "artificial-analysis:ifm-k2-horizon-375b-a23b-aa-index:intelligence-index-v5-0-2",
+    "id": "artificial-analysis:ifm-k2-horizon-375b-a23b-high-aa-index:intelligence-index-v5-0-2",
     "inclusion": "EXCLUDED",
     "metric": {
       "higherIsBetter": true,
@@ -130307,7 +130307,7 @@
     },
     "model": {
       "canonicalModelId": "ifm-k2-horizon-375b-a23b",
-      "profileId": "ifm-k2-horizon-375b-a23b-aa-index",
+      "profileId": "ifm-k2-horizon-375b-a23b-high-aa-index",
       "rawName": "K2 Horizon 375B A23B"
     },
     "normalizedScore": null,
@@ -131980,7 +131980,7 @@
       "sha256:fe558b7f6efaf72313e4eb8417237d8c63149073c49463ee3bc4930f2fbf16dd"
     ],
     "exclusionReason": "External composite is used for frontier selection and display only; including it would double-count constituent benchmarks.",
-    "id": "artificial-analysis:minimax-minimax-m3-1-flash-aa-index:intelligence-index-v5-0-2",
+    "id": "artificial-analysis:minimax-minimax-m3-1-flash-max-aa-index:intelligence-index-v5-0-2",
     "inclusion": "EXCLUDED",
     "metric": {
       "higherIsBetter": true,
@@ -131990,7 +131990,7 @@
     },
     "model": {
       "canonicalModelId": "minimax-minimax-m3-1-flash",
-      "profileId": "minimax-minimax-m3-1-flash-aa-index",
+      "profileId": "minimax-minimax-m3-1-flash-max-aa-index",
       "rawName": "MiniMax-M3.1-Flash"
     },
     "normalizedScore": null,
@@ -132235,7 +132235,7 @@
       "sha256:2dc7c9a390de2f55f634ab6db00862f56094ef2b95801710fa251181b6d2c361"
     ],
     "exclusionReason": "External composite is used for frontier selection and display only; including it would double-count constituent benchmarks.",
-    "id": "artificial-analysis:mistral-mistral-medium-3-5-aa-index:intelligence-index-v5-0-2",
+    "id": "artificial-analysis:mistral-mistral-medium-3-5-high-aa-index:intelligence-index-v5-0-2",
     "inclusion": "EXCLUDED",
     "metric": {
       "higherIsBetter": true,
@@ -132245,7 +132245,7 @@
     },
     "model": {
       "canonicalModelId": "mistral-mistral-medium-3-5",
-      "profileId": "mistral-mistral-medium-3-5-aa-index",
+      "profileId": "mistral-mistral-medium-3-5-high-aa-index",
       "rawName": "Mistral Medium 3.5"
     },
     "normalizedScore": null,
@@ -133316,7 +133316,7 @@
     },
     "model": {
       "canonicalModelId": "moonshot-kimi-k3-1-pro",
-      "profileId": "moonshot-kimi-k3-1-pro-aa-index",
+      "profileId": "moonshot-kimi-k3-1-pro-max-aa-index",
       "rawName": "Kimi K3.1 Pro"
     },
     "normalizedScore": 43.85918815467604,
@@ -133418,7 +133418,7 @@
     },
     "model": {
       "canonicalModelId": "minimax-minimax-m3-1-flash",
-      "profileId": "minimax-minimax-m3-1-flash-aa-index",
+      "profileId": "minimax-minimax-m3-1-flash-max-aa-index",
       "rawName": "MiniMax-M3.1-Flash"
     },
     "normalizedScore": 33.48055740278589,
@@ -133571,7 +133571,7 @@
     },
     "model": {
       "canonicalModelId": "alibaba-qwen3-8-max",
-      "profileId": "alibaba-qwen3-8-max-aa-index",
+      "profileId": "alibaba-qwen3-8-max-xhigh-aa-index",
       "rawName": "Qwen3.8 Max (0902)"
     },
     "normalizedScore": 37.433449360906394,
@@ -133816,7 +133816,7 @@
       "sha256:c103341e627f78aaf613336ae1ce2f7228c20b113781c71ab4a1880c9052cd52"
     ],
     "exclusionReason": "External composite is used for frontier selection and display only; including it would double-count constituent benchmarks.",
-    "id": "artificial-analysis:moonshot-kimi-k3-1-pro-aa-index:intelligence-index-v5-0-2",
+    "id": "artificial-analysis:moonshot-kimi-k3-1-pro-max-aa-index:intelligence-index-v5-0-2",
     "inclusion": "EXCLUDED",
     "metric": {
       "higherIsBetter": true,
@@ -133826,7 +133826,7 @@
     },
     "model": {
       "canonicalModelId": "moonshot-kimi-k3-1-pro",
-      "profileId": "moonshot-kimi-k3-1-pro-aa-index",
+      "profileId": "moonshot-kimi-k3-1-pro-max-aa-index",
       "rawName": "Kimi K3.1 Pro"
     },
     "normalizedScore": null,
@@ -134071,7 +134071,7 @@
       "sha256:69b25689b6a0cfd486f7719e464fc11c1397f3dd7eed91c1743117373daf326d"
     ],
     "exclusionReason": "External composite is used for frontier selection and display only; including it would double-count constituent benchmarks.",
-    "id": "artificial-analysis:nvidia-nemotron-3-5-super-vl-aa-index:intelligence-index-v5-0-2",
+    "id": "artificial-analysis:nvidia-nemotron-3-5-super-vl-high-aa-index:intelligence-index-v5-0-2",
     "inclusion": "EXCLUDED",
     "metric": {
       "higherIsBetter": true,
@@ -134081,7 +134081,7 @@
     },
     "model": {
       "canonicalModelId": "nvidia-nemotron-3-5-super-vl",
-      "profileId": "nvidia-nemotron-3-5-super-vl-aa-index",
+      "profileId": "nvidia-nemotron-3-5-super-vl-high-aa-index",
       "rawName": "Nemotron 3.5 Super VL"
     },
     "normalizedScore": null,
@@ -138671,7 +138671,7 @@
     },
     "model": {
       "canonicalModelId": "google-gemini-3-1-flash-lite",
-      "profileId": "google-gemini-3-1-flash-lite-aa-index",
+      "profileId": "google-gemini-3-1-flash-lite-high-aa-index",
       "rawName": "Gemini 3.1 Flash-Lite"
     },
     "normalizedScore": 43.4027777777778,
@@ -138824,7 +138824,7 @@
     },
     "model": {
       "canonicalModelId": "google-gemini-3-5-flash-lite",
-      "profileId": "google-gemini-3-5-flash-lite-aa-index",
+      "profileId": "google-gemini-3-5-flash-lite-high-aa-index",
       "rawName": "Gemini 3.5 Flash-Lite"
     },
     "normalizedScore": 41.3194444444444,
@@ -143108,7 +143108,7 @@
     },
     "model": {
       "canonicalModelId": "ifm-k2-horizon-375b-a23b",
-      "profileId": "ifm-k2-horizon-375b-a23b-aa-index",
+      "profileId": "ifm-k2-horizon-375b-a23b-high-aa-index",
       "rawName": "K2 Horizon 375B A23B"
     },
     "normalizedScore": 42.939814814814795,
@@ -143363,7 +143363,7 @@
     },
     "model": {
       "canonicalModelId": "moonshot-kimi-k3-1-pro",
-      "profileId": "moonshot-kimi-k3-1-pro-aa-index",
+      "profileId": "moonshot-kimi-k3-1-pro-max-aa-index",
       "rawName": "Kimi K3.1 Pro"
     },
     "normalizedScore": 60.76388888888889,
@@ -143873,7 +143873,7 @@
     },
     "model": {
       "canonicalModelId": "minimax-minimax-m3-1-flash",
-      "profileId": "minimax-minimax-m3-1-flash-aa-index",
+      "profileId": "minimax-minimax-m3-1-flash-max-aa-index",
       "rawName": "MiniMax-M3.1-Flash"
     },
     "normalizedScore": 53.3564814814815,
@@ -143975,7 +143975,7 @@
     },
     "model": {
       "canonicalModelId": "mistral-mistral-medium-3-5",
-      "profileId": "mistral-mistral-medium-3-5-aa-index",
+      "profileId": "mistral-mistral-medium-3-5-high-aa-index",
       "rawName": "Mistral Medium 3.5"
     },
     "normalizedScore": 40.162037037037,
@@ -144587,7 +144587,7 @@
     },
     "model": {
       "canonicalModelId": "nvidia-nemotron-3-5-super-vl",
-      "profileId": "nvidia-nemotron-3-5-super-vl-aa-index",
+      "profileId": "nvidia-nemotron-3-5-super-vl-high-aa-index",
       "rawName": "Nemotron 3.5 Super VL"
     },
     "normalizedScore": 47.8009259259259,
@@ -145301,7 +145301,7 @@
     },
     "model": {
       "canonicalModelId": "alibaba-qwen3-8-max",
-      "profileId": "alibaba-qwen3-8-max-aa-index",
+      "profileId": "alibaba-qwen3-8-max-xhigh-aa-index",
       "rawName": "Qwen3.8 Max (0902)"
     },
     "normalizedScore": 52.0833333333333,
@@ -146882,7 +146882,7 @@
     },
     "model": {
       "canonicalModelId": "google-gemini-3-1-flash-lite",
-      "profileId": "google-gemini-3-1-flash-lite-aa-index",
+      "profileId": "google-gemini-3-1-flash-lite-high-aa-index",
       "rawName": "Gemini 3.1 Flash-Lite"
     },
     "normalizedScore": 9.69072164948454,
@@ -147035,7 +147035,7 @@
     },
     "model": {
       "canonicalModelId": "google-gemini-3-5-flash-lite",
-      "profileId": "google-gemini-3-5-flash-lite-aa-index",
+      "profileId": "google-gemini-3-5-flash-lite-high-aa-index",
       "rawName": "Gemini 3.5 Flash-Lite"
     },
     "normalizedScore": 17.5257731958763,
@@ -150146,7 +150146,7 @@
     },
     "model": {
       "canonicalModelId": "ifm-k2-horizon-375b-a23b",
-      "profileId": "ifm-k2-horizon-375b-a23b-aa-index",
+      "profileId": "ifm-k2-horizon-375b-a23b-high-aa-index",
       "rawName": "K2 Horizon 375B A23B"
     },
     "normalizedScore": 34.226804123711304,
@@ -150707,7 +150707,7 @@
     },
     "model": {
       "canonicalModelId": "mistral-mistral-medium-3-5",
-      "profileId": "mistral-mistral-medium-3-5-aa-index",
+      "profileId": "mistral-mistral-medium-3-5-high-aa-index",
       "rawName": "Mistral Medium 3.5"
     },
     "normalizedScore": 15.051546391752598,
@@ -151880,7 +151880,7 @@
     },
     "model": {
       "canonicalModelId": "alibaba-qwen3-8-max",
-      "profileId": "alibaba-qwen3-8-max-aa-index",
+      "profileId": "alibaba-qwen3-8-max-xhigh-aa-index",
       "rawName": "Qwen3.8 Max (0902)"
     },
     "normalizedScore": 47.835051546391796,
@@ -153461,7 +153461,7 @@
     },
     "model": {
       "canonicalModelId": "google-gemini-3-1-flash-lite",
-      "profileId": "google-gemini-3-1-flash-lite-aa-index",
+      "profileId": "google-gemini-3-1-flash-lite-high-aa-index",
       "rawName": "Gemini 3.1 Flash-Lite"
     },
     "normalizedScore": 31.0861423220974,
@@ -153614,7 +153614,7 @@
     },
     "model": {
       "canonicalModelId": "google-gemini-3-5-flash-lite",
-      "profileId": "google-gemini-3-5-flash-lite-aa-index",
+      "profileId": "google-gemini-3-5-flash-lite-high-aa-index",
       "rawName": "Gemini 3.5 Flash-Lite"
     },
     "normalizedScore": 53.558052434456904,
@@ -156725,7 +156725,7 @@
     },
     "model": {
       "canonicalModelId": "ifm-k2-horizon-375b-a23b",
-      "profileId": "ifm-k2-horizon-375b-a23b-aa-index",
+      "profileId": "ifm-k2-horizon-375b-a23b-high-aa-index",
       "rawName": "K2 Horizon 375B A23B"
     },
     "normalizedScore": 71.91011235955061,
@@ -157286,7 +157286,7 @@
     },
     "model": {
       "canonicalModelId": "mistral-mistral-medium-3-5",
-      "profileId": "mistral-mistral-medium-3-5-aa-index",
+      "profileId": "mistral-mistral-medium-3-5-high-aa-index",
       "rawName": "Mistral Medium 3.5"
     },
     "normalizedScore": 50.561797752809,
@@ -158816,7 +158816,7 @@
     },
     "model": {
       "canonicalModelId": "alibaba-qwen3-8-max",
-      "profileId": "alibaba-qwen3-8-max-aa-index",
+      "profileId": "alibaba-qwen3-8-max-xhigh-aa-index",
       "rawName": "Qwen3.8 Max (0902)"
     },
     "normalizedScore": 88.7640449438202,
@@ -161774,7 +161774,7 @@
     },
     "model": {
       "canonicalModelId": "baidu-ernie-5-5-flash-preview",
-      "profileId": "baidu-ernie-5-5-flash-preview-aa-index",
+      "profileId": "baidu-ernie-5-5-flash-preview-high-aa-index",
       "rawName": "ERNIE 5.5 Flash Preview"
     },
     "normalizedScore": 30.303030303030297,
@@ -161825,7 +161825,7 @@
     },
     "model": {
       "canonicalModelId": "google-gemini-3-1-flash-lite",
-      "profileId": "google-gemini-3-1-flash-lite-aa-index",
+      "profileId": "google-gemini-3-1-flash-lite-high-aa-index",
       "rawName": "Gemini 3.1 Flash-Lite"
     },
     "normalizedScore": 0.505050505050505,
@@ -161978,7 +161978,7 @@
     },
     "model": {
       "canonicalModelId": "google-gemini-3-5-flash-lite",
-      "profileId": "google-gemini-3-5-flash-lite-aa-index",
+      "profileId": "google-gemini-3-5-flash-lite-high-aa-index",
       "rawName": "Gemini 3.5 Flash-Lite"
     },
     "normalizedScore": 1.01010101010101,
@@ -167435,7 +167435,7 @@
     },
     "model": {
       "canonicalModelId": "ifm-k2-horizon-375b-a23b",
-      "profileId": "ifm-k2-horizon-375b-a23b-aa-index",
+      "profileId": "ifm-k2-horizon-375b-a23b-high-aa-index",
       "rawName": "K2 Horizon 375B A23B"
     },
     "normalizedScore": 1.51515151515152,
@@ -167690,7 +167690,7 @@
     },
     "model": {
       "canonicalModelId": "moonshot-kimi-k3-1-pro",
-      "profileId": "moonshot-kimi-k3-1-pro-aa-index",
+      "profileId": "moonshot-kimi-k3-1-pro-max-aa-index",
       "rawName": "Kimi K3.1 Pro"
     },
     "normalizedScore": 67.1717171717172,
@@ -168251,7 +168251,7 @@
     },
     "model": {
       "canonicalModelId": "minimax-minimax-m3-1-flash",
-      "profileId": "minimax-minimax-m3-1-flash-aa-index",
+      "profileId": "minimax-minimax-m3-1-flash-max-aa-index",
       "rawName": "MiniMax-M3.1-Flash"
     },
     "normalizedScore": 25.7575757575758,
@@ -168455,7 +168455,7 @@
     },
     "model": {
       "canonicalModelId": "mistral-mistral-medium-3-5",
-      "profileId": "mistral-mistral-medium-3-5-aa-index",
+      "profileId": "mistral-mistral-medium-3-5-high-aa-index",
       "rawName": "Mistral Medium 3.5"
     },
     "normalizedScore": 0,
@@ -169271,7 +169271,7 @@
     },
     "model": {
       "canonicalModelId": "nvidia-nemotron-3-5-super-vl",
-      "profileId": "nvidia-nemotron-3-5-super-vl-aa-index",
+      "profileId": "nvidia-nemotron-3-5-super-vl-high-aa-index",
       "rawName": "Nemotron 3.5 Super VL"
     },
     "normalizedScore": 0,
@@ -170036,7 +170036,7 @@
     },
     "model": {
       "canonicalModelId": "alibaba-qwen3-8-max",
-      "profileId": "alibaba-qwen3-8-max-aa-index",
+      "profileId": "alibaba-qwen3-8-max-xhigh-aa-index",
       "rawName": "Qwen3.8 Max (0902)"
     },
     "normalizedScore": 38.8888888888889,
@@ -170138,7 +170138,7 @@
     },
     "model": {
       "canonicalModelId": "alibaba-qwen4-max",
-      "profileId": "alibaba-qwen4-max-aa-index",
+      "profileId": "alibaba-qwen4-max-xhigh-aa-index",
       "rawName": "Qwen4 Max"
     },
     "normalizedScore": 48.4848484848485,
@@ -173096,7 +173096,7 @@
     },
     "model": {
       "canonicalModelId": "baidu-ernie-5-5-flash-preview",
-      "profileId": "baidu-ernie-5-5-flash-preview-aa-index",
+      "profileId": "baidu-ernie-5-5-flash-preview-high-aa-index",
       "rawName": "ERNIE 5.5 Flash Preview"
     },
     "normalizedScore": 30.303030303030297,
@@ -173147,7 +173147,7 @@
     },
     "model": {
       "canonicalModelId": "google-gemini-3-1-flash-lite",
-      "profileId": "google-gemini-3-1-flash-lite-aa-index",
+      "profileId": "google-gemini-3-1-flash-lite-high-aa-index",
       "rawName": "Gemini 3.1 Flash-Lite"
     },
     "normalizedScore": 0.505050505050505,
@@ -173300,7 +173300,7 @@
     },
     "model": {
       "canonicalModelId": "google-gemini-3-5-flash-lite",
-      "profileId": "google-gemini-3-5-flash-lite-aa-index",
+      "profileId": "google-gemini-3-5-flash-lite-high-aa-index",
       "rawName": "Gemini 3.5 Flash-Lite"
     },
     "normalizedScore": 1.01010101010101,
@@ -178757,7 +178757,7 @@
     },
     "model": {
       "canonicalModelId": "ifm-k2-horizon-375b-a23b",
-      "profileId": "ifm-k2-horizon-375b-a23b-aa-index",
+      "profileId": "ifm-k2-horizon-375b-a23b-high-aa-index",
       "rawName": "K2 Horizon 375B A23B"
     },
     "normalizedScore": 1.51515151515152,
@@ -179012,7 +179012,7 @@
     },
     "model": {
       "canonicalModelId": "moonshot-kimi-k3-1-pro",
-      "profileId": "moonshot-kimi-k3-1-pro-aa-index",
+      "profileId": "moonshot-kimi-k3-1-pro-max-aa-index",
       "rawName": "Kimi K3.1 Pro"
     },
     "normalizedScore": 68.1818181818182,
@@ -179522,7 +179522,7 @@
     },
     "model": {
       "canonicalModelId": "minimax-minimax-m3-1-flash",
-      "profileId": "minimax-minimax-m3-1-flash-aa-index",
+      "profileId": "minimax-minimax-m3-1-flash-max-aa-index",
       "rawName": "MiniMax-M3.1-Flash"
     },
     "normalizedScore": 25.7575757575758,
@@ -179726,7 +179726,7 @@
     },
     "model": {
       "canonicalModelId": "mistral-mistral-medium-3-5",
-      "profileId": "mistral-mistral-medium-3-5-aa-index",
+      "profileId": "mistral-mistral-medium-3-5-high-aa-index",
       "rawName": "Mistral Medium 3.5"
     },
     "normalizedScore": 0,
@@ -180542,7 +180542,7 @@
     },
     "model": {
       "canonicalModelId": "nvidia-nemotron-3-5-super-vl",
-      "profileId": "nvidia-nemotron-3-5-super-vl-aa-index",
+      "profileId": "nvidia-nemotron-3-5-super-vl-high-aa-index",
       "rawName": "Nemotron 3.5 Super VL"
     },
     "normalizedScore": 0,
@@ -181307,7 +181307,7 @@
     },
     "model": {
       "canonicalModelId": "alibaba-qwen3-8-max",
-      "profileId": "alibaba-qwen3-8-max-aa-index",
+      "profileId": "alibaba-qwen3-8-max-xhigh-aa-index",
       "rawName": "Qwen3.8 Max (0902)"
     },
     "normalizedScore": 38.8888888888889,
@@ -181409,7 +181409,7 @@
     },
     "model": {
       "canonicalModelId": "alibaba-qwen4-max",
-      "profileId": "alibaba-qwen4-max-aa-index",
+      "profileId": "alibaba-qwen4-max-xhigh-aa-index",
       "rawName": "Qwen4 Max"
     },
     "normalizedScore": 47.474747474747495,
@@ -183500,7 +183500,7 @@
     },
     "model": {
       "canonicalModelId": "baidu-ernie-5-5-flash-preview",
-      "profileId": "baidu-ernie-5-5-flash-preview-aa-index",
+      "profileId": "baidu-ernie-5-5-flash-preview-high-aa-index",
       "rawName": "ERNIE 5.5 Flash Preview"
     },
     "normalizedScore": 13.3333333333333,
@@ -183551,7 +183551,7 @@
     },
     "model": {
       "canonicalModelId": "google-gemini-3-1-flash-lite",
-      "profileId": "google-gemini-3-1-flash-lite-aa-index",
+      "profileId": "google-gemini-3-1-flash-lite-high-aa-index",
       "rawName": "Gemini 3.1 Flash-Lite"
     },
     "normalizedScore": 0,
@@ -183602,7 +183602,7 @@
     },
     "model": {
       "canonicalModelId": "google-gemini-3-5-flash-lite",
-      "profileId": "google-gemini-3-5-flash-lite-aa-index",
+      "profileId": "google-gemini-3-5-flash-lite-high-aa-index",
       "rawName": "Gemini 3.5 Flash-Lite"
     },
     "normalizedScore": 0,
@@ -187580,7 +187580,7 @@
     },
     "model": {
       "canonicalModelId": "ifm-k2-horizon-375b-a23b",
-      "profileId": "ifm-k2-horizon-375b-a23b-aa-index",
+      "profileId": "ifm-k2-horizon-375b-a23b-high-aa-index",
       "rawName": "K2 Horizon 375B A23B"
     },
     "normalizedScore": 0,
@@ -187784,7 +187784,7 @@
     },
     "model": {
       "canonicalModelId": "moonshot-kimi-k3-1-pro",
-      "profileId": "moonshot-kimi-k3-1-pro-aa-index",
+      "profileId": "moonshot-kimi-k3-1-pro-max-aa-index",
       "rawName": "Kimi K3.1 Pro"
     },
     "normalizedScore": 34.285714285714306,
@@ -188141,7 +188141,7 @@
     },
     "model": {
       "canonicalModelId": "minimax-minimax-m3-1-flash",
-      "profileId": "minimax-minimax-m3-1-flash-aa-index",
+      "profileId": "minimax-minimax-m3-1-flash-max-aa-index",
       "rawName": "MiniMax-M3.1-Flash"
     },
     "normalizedScore": 3.33333333333333,
@@ -188345,7 +188345,7 @@
     },
     "model": {
       "canonicalModelId": "mistral-mistral-medium-3-5",
-      "profileId": "mistral-mistral-medium-3-5-aa-index",
+      "profileId": "mistral-mistral-medium-3-5-high-aa-index",
       "rawName": "Mistral Medium 3.5"
     },
     "normalizedScore": 0,
@@ -189008,7 +189008,7 @@
     },
     "model": {
       "canonicalModelId": "nvidia-nemotron-3-5-super-vl",
-      "profileId": "nvidia-nemotron-3-5-super-vl-aa-index",
+      "profileId": "nvidia-nemotron-3-5-super-vl-high-aa-index",
       "rawName": "Nemotron 3.5 Super VL"
     },
     "normalizedScore": 0,
@@ -189467,7 +189467,7 @@
     },
     "model": {
       "canonicalModelId": "alibaba-qwen3-8-max",
-      "profileId": "alibaba-qwen3-8-max-aa-index",
+      "profileId": "alibaba-qwen3-8-max-xhigh-aa-index",
       "rawName": "Qwen3.8 Max (0902)"
     },
     "normalizedScore": 11.9047619047619,
@@ -189518,7 +189518,7 @@
     },
     "model": {
       "canonicalModelId": "alibaba-qwen4-max",
-      "profileId": "alibaba-qwen4-max-aa-index",
+      "profileId": "alibaba-qwen4-max-xhigh-aa-index",
       "rawName": "Qwen4 Max"
     },
     "normalizedScore": 23.3333333333333,

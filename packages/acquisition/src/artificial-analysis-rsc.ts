@@ -16,6 +16,7 @@ import {
   stripTrailingConfiguration,
   withCurrentIdentity,
   type CurrentIdentity,
+  type ModelIdentity,
 } from './materializer-utils.js';
 
 export const ARTIFICIAL_ANALYSIS_EVALUATION_SLUGS = [
@@ -124,6 +125,9 @@ export interface ArtificialAnalysisMaterializeResult {
   activeRows: number;
   /** Slugified row keys of the eligible profiles, as used in candidate IDs. */
   activeProfileKeys: string[];
+  /** The effort each eligible profile gets in this capture (name tier, else
+   * the slug's effort field; null when AA states neither). */
+  activeProfileEfforts: ReadonlyMap<string, string | null>;
   intelligenceIndexRows: number;
   gdpvalRows: number;
   taskCostRows: number;
@@ -1179,12 +1183,13 @@ const newestBuildRows = (
 /**
  * The tier AA states in the row's own `effort` field: a plain string, or the
  * object AA rows carry, e.g. `{"slug":"high","label":"high","level":40}`.
+ * `minimal` is `low`, as it is in a display name (SPEC §4.4).
  */
 const rowFieldEffort = (row: ArtificialAnalysisRow): string | null => {
   const value = readRowField(row, ['effort']);
-  if (typeof value === 'string') return normalizeSourceEffort(value);
-  const slug = asRecord(value)?.slug;
-  return typeof slug === 'string' ? normalizeSourceEffort(slug) : null;
+  const slug = typeof value === 'string' ? value : asRecord(value)?.slug;
+  const effort = typeof slug === 'string' ? normalizeSourceEffort(slug) : null;
+  return effort === 'minimal' ? 'low' : effort;
 };
 
 /**
@@ -1192,13 +1197,15 @@ const rowFieldEffort = (row: ArtificialAnalysisRow): string | null => {
  * `Claude Opus 4.7 (Non-reasoning, High)` with effort slug `high`, and per
  * SPEC §4.4 the non-reasoning mode decides; `(Minimal)` stays `low`. The field
  * fills the tier only when the name states none, e.g. `ERNIE 5.5 Flash
- * Preview` with slug `high`.
+ * Preview` with slug `high`, and then enters the source profile ID the same
+ * way a tier in the name does.
  */
 const modelIdentity = (row: ArtificialAnalysisRow) => {
   const rawName = readRowField(row, ['name', 'shortName']);
   if (typeof rawName !== 'string' || rawName.length === 0) return null;
-  const resolved = resolveModel(rawName, 'artificial-analysis');
-  const effort = parseEffort(rawName) ?? rowFieldEffort(row);
+  const fieldEffort = rowFieldEffort(row);
+  const resolved = resolveModel(rawName, 'artificial-analysis', fieldEffort);
+  const effort = parseEffort(rawName) ?? fieldEffort;
   return { rawName, resolved, effort };
 };
 
@@ -1290,7 +1297,14 @@ const makeIntelligenceIndexCandidate = (
   const key = pageRowKey(row);
   const value = readNumberField(row, INTELLIGENCE_INDEX_ALIASES);
   if (!identity || !key || value === null) return null;
-  const modelPart = identity.resolved.profileId ?? slugify(identity.rawName);
+  // An unresolved bare name carries its field tier, so two slugs sharing the
+  // name with different effort fields stay apart. `--` cannot come out of
+  // slugify, so the result cannot equal another name's slug.
+  const modelPart =
+    identity.resolved.profileId ??
+    (parseEffort(identity.rawName) === null && identity.effort !== null
+      ? `${slugify(identity.rawName)}--${slugify(identity.effort)}`
+      : slugify(identity.rawName));
   const benchmarkVersion = intelligenceIndexVersionFor(observation, row);
   return CandidateResultSchema.parse({
     schemaVersion: 'candidate-result-v1',
@@ -1643,6 +1657,65 @@ const makeCostRecord = (
   return records;
 };
 
+/** The tier a row gets: its name's tier, else its `effort` field. */
+const rowEffort = (row: ArtificialAnalysisRow): string | null => {
+  const name = readRowField(row, ['name', 'shortName']);
+  return (
+    (typeof name === 'string' ? parseEffort(name) : null) ?? rowFieldEffort(row)
+  );
+};
+
+/**
+ * The tiers the rows of one slug give, per build. AA keeps superseded builds
+ * under the current slug (DeepSeek V4 Pro), told apart by release day, so a
+ * row only shares a tier with rows of its own release day; a row without one
+ * shares with every row. Each returned list holds the distinct tiers the
+ * matching observation's build gives (more than one contradicts AA).
+ */
+const buildEfforts = (observations: readonly RowObservation[]): string[][] => {
+  const rows = observations.map(({ row }) => ({
+    day: releaseDay(row),
+    effort: rowEffort(row),
+  }));
+  const byDay = new Map<string | null, Set<string>>();
+  for (const { day, effort } of rows) {
+    if (effort === null) continue;
+    const efforts = byDay.get(day) ?? new Set<string>();
+    efforts.add(effort);
+    byDay.set(day, efforts);
+  }
+  const undated = byDay.get(null) ?? new Set<string>();
+  const all = new Set([...byDay.values()].flatMap((efforts) => [...efforts]));
+  return rows.map(({ day }) =>
+    [
+      ...(day === null
+        ? all
+        : new Set([...(byDay.get(day) ?? []), ...undated])),
+    ].toSorted(),
+  );
+};
+
+/**
+ * A slug's build is one AA profile, so it has one tier. A row that states
+ * none (no tier in its name, no `effort` field) takes the tier the other rows
+ * of its build give; otherwise a score read from one page and a cost read
+ * from another could land on different efforts. A build whose rows give
+ * different tiers is left as captured here; `materializeArtificialAnalysisRsc`
+ * stops on it when the profile is eligible.
+ */
+const withSlugEffort = (observations: RowObservation[]): RowObservation[] => {
+  const efforts = buildEfforts(observations);
+  return observations.map((observation, index) => {
+    const build = efforts[index]!;
+    if (rowEffort(observation.row) !== null || build.length !== 1)
+      return observation;
+    const row = { ...observation.row, effort: build[0] };
+    const metadata = ROW_VERSION_METADATA.get(observation.row);
+    if (metadata) ROW_VERSION_METADATA.set(row, metadata);
+    return { ...observation, row };
+  });
+};
+
 const uniqueRows = (pages: readonly ArtificialAnalysisPage[]) => {
   const rows = new Map<string, RowObservation[]>();
   for (const page of pages) {
@@ -1656,6 +1729,8 @@ const uniqueRows = (pages: readonly ArtificialAnalysisPage[]) => {
       rows.set(key, observations);
     }
   }
+  for (const [key, observations] of rows)
+    rows.set(key, withSlugEffort(observations));
   return rows;
 };
 
@@ -1818,6 +1893,15 @@ export const materializeArtificialAnalysisRsc = (
       (hasScore(observations) || hasIntelligenceIndex(observations))
     );
   });
+  for (const [key, observations] of activeEntries) {
+    const conflict = buildEfforts(observations).find(
+      (efforts) => efforts.length > 1,
+    );
+    if (conflict)
+      throw new Error(
+        `Artificial Analysis slug ${key} states conflicting efforts: ${conflict.join(', ')}`,
+      );
+  }
 
   const candidates: CandidateResult[] = [];
   const candidateIds = new Set<string>();
@@ -2160,6 +2244,12 @@ export const materializeArtificialAnalysisRsc = (
     pageRows,
     activeRows,
     activeProfileKeys: activeEntries.map(([key]) => slugify(key)).toSorted(),
+    activeProfileEfforts: new Map(
+      activeEntries.map(([key, observations]) => [
+        slugify(key),
+        modelIdentity(chooseObservation(observations)!.row)?.effort ?? null,
+      ]),
+    ),
     intelligenceIndexRows,
     gdpvalRows,
     taskCostRows,
@@ -2314,21 +2404,47 @@ export const currentArtificialAnalysisCapture = (
   };
 };
 
-/** Identity the materializer gives a row's raw name under the current
- * catalog. The effort stays as captured: it came from the row's own `effort`
- * field when AA published one, which a stored row no longer carries. */
-export const artificialAnalysisIdentity = ({
-  model,
-  profile,
-}: Pick<CandidateResult, 'model' | 'profile'>): CurrentIdentity => {
-  const { canonicalModelId, profileId } = resolveModel(
-    model.rawName,
-    SOURCE_ID,
-  );
-  return { canonicalModelId, profileId, effort: profile.effort };
-};
-
 const BRIEFCASE_ID_PREFIX = `${SOURCE_ID}:aa-briefcase:`;
+
+/**
+ * Identity the materializer gives a stored AA-Briefcase row today. A stored
+ * row no longer carries AA's `effort` field. When its name states no tier,
+ * its stored effort is kept: the score was measured at that tier, even if AA
+ * has since relabelled the slug. Only a row stored with null effort, captured
+ * before the field was read, takes the tier the same slug gets in the current
+ * capture (`efforts`, from `activeProfileEfforts`), so it meets a current row
+ * of the same profile under the same effort.
+ */
+export const artificialAnalysisIdentity =
+  (
+    efforts: ReadonlyMap<string, string | null>,
+    resolve: (rawName: string, fieldEffort: string | null) => ModelIdentity = (
+      rawName,
+      fieldEffort,
+    ) => resolveModel(rawName, SOURCE_ID, fieldEffort),
+  ) =>
+  ({
+    id,
+    model,
+    profile,
+  }: Pick<CandidateResult, 'id' | 'model' | 'profile'>): CurrentIdentity => {
+    const slug = id.startsWith(BRIEFCASE_ID_PREFIX)
+      ? id.slice(BRIEFCASE_ID_PREFIX.length)
+      : null;
+    const nameEffort = parseEffort(model.rawName);
+    // A stored `minimal` predates the `minimal` = `low` rule for the field.
+    const stored = profile.effort === 'minimal' ? 'low' : profile.effort;
+    const fieldEffort =
+      nameEffort === null
+        ? (stored ?? (slug === null ? null : efforts.get(slug)) ?? null)
+        : null;
+    const { canonicalModelId, profileId } = resolve(model.rawName, fieldEffort);
+    return {
+      canonicalModelId,
+      profileId,
+      effort: nameEffort ?? fieldEffort,
+    };
+  };
 
 /**
  * Carry forward AA-Briefcase rubric rows the source stopped exposing.

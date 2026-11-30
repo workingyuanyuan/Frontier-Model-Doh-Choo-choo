@@ -19,6 +19,7 @@ import {
   isArtificialAnalysisValuePresent,
   materializeArtificialAnalysisRsc,
   retainArtificialAnalysisBriefcaseRows,
+  artificialAnalysisIdentity,
   capturedPageReferences,
   currentArtificialAnalysisCapture,
   readCapturedPageReferences,
@@ -131,6 +132,191 @@ describe('Artificial Analysis RSC parser', () => {
       });
     },
   );
+
+  it('keeps Intelligence Index rows of two slugs sharing a bare name apart by their effort fields', () => {
+    const result = materializeArtificialAnalysisRsc([
+      {
+        kind: 'evaluation',
+        slug: 'artificial-analysis-intelligence-index',
+        sourceUrl:
+          'https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index',
+        evidenceId,
+        retrievedAt: '2026-11-30T00:00:00.000Z',
+        rows: ['high', 'low'].map((effort) => ({
+          slug: `synthetic-${effort}`,
+          name: 'Synthetic Model',
+          releaseDate: '2026-11-01',
+          effort: { slug: effort, label: effort, level: 0 },
+          intelligenceIndex: effort === 'high' ? 50 : 40,
+        })),
+      },
+    ]);
+    expect(
+      result.candidates
+        .filter(({ metric }) => metric.id === 'index-score')
+        .map(({ id, profile, rawScore }) => [id, profile.effort, rawScore])
+        .toSorted(),
+    ).toEqual([
+      [
+        'artificial-analysis:synthetic-model--high:intelligence-index-unversioned',
+        'high',
+        50,
+      ],
+      [
+        'artificial-analysis:synthetic-model--low:intelligence-index-unversioned',
+        'low',
+        40,
+      ],
+    ]);
+  });
+
+  it('gives every row of a slug the effort any page states for it', () => {
+    const row = {
+      slug: 'plain',
+      name: 'Synthetic Model',
+      releaseDate: '2026-11-01',
+    };
+    const pages = (detailEffort: unknown, scoreEffort = 'high') =>
+      [
+        {
+          kind: 'evaluation' as const,
+          slug: 'mka',
+          sourceUrl: 'https://artificialanalysis.ai/evaluations/mka',
+          evidenceId,
+          retrievedAt: '2026-11-30T00:00:00.000Z',
+          rows: [{ ...row, mkaClimbWsr: 0.5, effort: scoreEffort }],
+        },
+        {
+          kind: 'model-detail' as const,
+          slug: 'plain',
+          sourceUrl: 'https://artificialanalysis.ai/models/plain',
+          evidenceId,
+          retrievedAt: '2026-11-30T00:00:00.000Z',
+          rows: [
+            {
+              ...row,
+              effort: detailEffort,
+              intelligenceIndexCostPerTask: { cost: { total: 1 } },
+            },
+          ],
+        },
+      ] as const;
+    const result = materializeArtificialAnalysisRsc([...pages(undefined)]);
+    expect(
+      [...result.candidates, ...result.costs].map(
+        ({ profile }) => profile.effort,
+      ),
+    ).toEqual(['high', 'high']);
+    expect(() =>
+      materializeArtificialAnalysisRsc([...pages({ slug: 'low' })]),
+    ).toThrow(
+      'Artificial Analysis slug plain states conflicting efforts: high, low',
+    );
+    // `minimal` is `low`, and fields cannot conflict where every name states
+    // the tier: the name decides those rows.
+    expect(
+      materializeArtificialAnalysisRsc([
+        ...pages({ slug: 'minimal' }, 'low'),
+      ]).candidates.map(({ profile }) => profile.effort),
+    ).toEqual(['low']);
+    const named = materializeArtificialAnalysisRsc(
+      pages({ slug: 'low' }).map((page) => ({
+        ...page,
+        rows: page.rows.map((row) => ({
+          ...row,
+          name: 'Synthetic Model (Non-reasoning, High)',
+        })),
+      })),
+    );
+    expect(named.candidates.map(({ profile }) => profile.effort)).toEqual([
+      'non-reasoning',
+    ]);
+    expect(named.activeProfileEfforts.get('plain')).toBe('non-reasoning');
+    // A bare row takes the tier the slug's named row gets, not its raw field.
+    const mixed = materializeArtificialAnalysisRsc(
+      pages(undefined).map((page) =>
+        page.kind === 'evaluation'
+          ? {
+              ...page,
+              rows: page.rows.map((row) => ({
+                ...row,
+                name: 'Synthetic Model (Non-reasoning, High)',
+              })),
+            }
+          : page,
+      ),
+    );
+    expect(
+      [...mixed.candidates, ...mixed.costs].map(
+        ({ profile }) => profile.effort,
+      ),
+    ).toEqual(['non-reasoning', 'non-reasoning']);
+    // Another build kept under the same slug (another release day) lends its
+    // tier to nothing and does not contradict the current build.
+    const builds = materializeArtificialAnalysisRsc([
+      {
+        ...pages(undefined)[1],
+        rows: [{ ...row, releaseDate: '2026-11-01', intelligenceIndex: 50 }],
+      },
+      {
+        ...pages(undefined)[0],
+        rows: [{ ...row, releaseDate: '2026-04-01', effort: 'low' }],
+      },
+    ]);
+    expect(
+      builds.candidates
+        .filter(({ metric }) => metric.id === 'index-score')
+        .map(({ profile }) => profile.effort),
+    ).toEqual([null]);
+    // A contradiction on a profile that is not eligible does not stop the run.
+    expect(
+      materializeArtificialAnalysisRsc(
+        pages({ slug: 'low' }).map((page) => ({
+          ...page,
+          rows: page.rows.map((row) => ({ ...row, deleted: true })),
+        })),
+      ).candidates,
+    ).toEqual([]);
+  });
+
+  it("keeps a row's version metadata when another page supplies its effort", () => {
+    const row = {
+      model_creator_id: 'creator',
+      slug: 'plain',
+      name: 'Synthetic Model',
+      release_date: '2026-11-01',
+      intelligenceIndex: 50,
+    };
+    const html = `Artificial Analysis Intelligence Index v4.2 includes GDPval-AA v2.<script>self.__next_f.push([1,${JSON.stringify(`21:${JSON.stringify([row])}`)}])</script>`;
+    const rows = extractArtificialAnalysisRscRows(html);
+    expect(rows).toHaveLength(1);
+    const result = materializeArtificialAnalysisRsc([
+      {
+        kind: 'models',
+        slug: 'models',
+        sourceUrl: 'https://artificialanalysis.ai/models',
+        evidenceId,
+        retrievedAt: '2026-11-30T00:00:00.000Z',
+        rows,
+      },
+      {
+        kind: 'evaluation',
+        slug: 'mka',
+        sourceUrl: 'https://artificialanalysis.ai/evaluations/mka',
+        evidenceId,
+        retrievedAt: '2026-11-30T00:00:00.000Z',
+        rows: [{ ...row, intelligenceIndex: undefined, effort: 'high' }],
+      },
+    ]);
+    expect(
+      result.candidates
+        .filter(({ metric }) => metric.id === 'index-score')
+        .map(({ benchmarkVersion, profile }) => [
+          benchmarkVersion,
+          profile.effort,
+        ]),
+    ).toEqual([['v4.2', 'high']]);
+  });
 
   it('materializes deprecated generation baselines with versioned scores and costs', () => {
     const result = materializeArtificialAnalysisRsc([
@@ -1456,6 +1642,84 @@ describe('AA-Briefcase retention', () => {
     ]);
     expect(result.reresolved).toEqual([
       `${low.id}: unresolved -> model-c, profile ${low.model.profileId ?? 'null'} -> model-c-low`,
+    ]);
+  });
+
+  it('gives a stored null-effort row the effort its slug states today, so a current row of that profile covers it', () => {
+    const covered = CandidateResultSchema.parse({
+      ...current,
+      model: {
+        ...current.model,
+        canonicalModelId: 'model-e',
+        profileId: 'model-e-high',
+      },
+      profile: { ...current.profile, effort: 'high' },
+    });
+    const stale = CandidateResultSchema.parse({
+      ...previous('gpt-6-sol-low', 0.3),
+      model: { rawName: 'Bare Name', canonicalModelId: null, profileId: null },
+      profile: { ...current.profile, effort: null },
+    });
+    const resolve = (rawName: string, fieldEffort: string | null) => ({
+      canonicalModelId: 'model-e',
+      profileId: `model-e-${fieldEffort ?? 'none'}`,
+    });
+    const retain = (effort: string | null) =>
+      retainArtificialAnalysisBriefcaseRows(
+        [covered],
+        [stale],
+        capture.activeProfileKeys,
+        artificialAnalysisIdentity(
+          new Map([['gpt-6-sol-low', effort]]),
+          resolve,
+        ),
+      ).retained;
+    expect(retain('high')).toEqual([]);
+    // A tier stored with the score stays, even if AA has relabelled the slug.
+    const storedLow = CandidateResultSchema.parse({
+      ...stale,
+      profile: { ...stale.profile, effort: 'low' },
+    });
+    expect(
+      retainArtificialAnalysisBriefcaseRows(
+        [covered],
+        [storedLow],
+        capture.activeProfileKeys,
+        artificialAnalysisIdentity(
+          new Map([['gpt-6-sol-low', 'high']]),
+          resolve,
+        ),
+      ).retained.map(({ model, profile }) => [model.profileId, profile.effort]),
+    ).toEqual([['model-e-low', 'low']]);
+    // A stored `minimal` is `low`, so the current `low` row covers it.
+    expect(
+      retainArtificialAnalysisBriefcaseRows(
+        [
+          CandidateResultSchema.parse({
+            ...covered,
+            profile: { ...covered.profile, effort: 'low' },
+          }),
+        ],
+        [
+          CandidateResultSchema.parse({
+            ...stale,
+            profile: { ...stale.profile, effort: 'minimal' },
+          }),
+        ],
+        capture.activeProfileKeys,
+        artificialAnalysisIdentity(new Map(), resolve),
+      ).retained,
+    ).toEqual([]);
+    expect(retain('low')).toEqual([
+      {
+        ...stale,
+        model: {
+          ...stale.model,
+          canonicalModelId: 'model-e',
+          profileId: 'model-e-low',
+        },
+        profile: { ...stale.profile, effort: 'low' },
+      },
     ]);
   });
 
