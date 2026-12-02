@@ -21,13 +21,14 @@
     "v1_1.harness[model]": "frontier-code-1-1 profile.harness",
     "v1_1.models[]": "frontier-code-1-1 model.rawName"
   },
-  "lastVerifiedAt": "2026-11-30T00:03:05.697Z",
+  "lastVerifiedAt": "2026-12-02T12:40:28.911Z",
   "notes": [
     "FrontierCode 1.1 and 2.0 are different benchmarks; neither replaces the other.",
     "2.0: 36 visible models and 144 Main configurations; rendered Best 36 and All 144 rows; JSON-LD Top 10 matches the export 10/10 and the rendered Top 10. Hidden export models not materialized: none.",
     "2.0: 144 mean rollout costs are INCLUDED; the cost chart pairs Frontier Code costs with frontier-code-2-0 (user decision 2026-10-28).",
     "1.1: 141 cost records keep their IDs but are EXCLUDED as superseded, so 1.1 and 2.0 costs are never blended.",
     "1.1: 45 export models and 134 Main configurations; 7 rows preserved from the previous snapshot (GPT-6.1 Terra, Mistral Large 4 (Preview)).",
+    "1.1: the export returned HTTP 404 on 2026-12-02T12:40:28.911Z, so it is gone upstream; the latest saved capture sha256:9306c93c1029981c8e5bd3e1cf6d18d4d669690622e92b88f23d939e9abb8070 (retrieved 2026-11-30T00:03:05.697Z) is reused and all 141 rows and 141 costs are retained with their original observedAt and Evidence.",
     "Extended data is retained in the raw artifact but not materialized.",
     "Exact identities only; unresolved models and non-policy efforts remain null."
   ],

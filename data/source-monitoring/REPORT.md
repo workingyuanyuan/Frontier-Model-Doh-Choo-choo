@@ -180,13 +180,13 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## frontier-code
 
-- Checked: 2026-11-30T00:03:05.993Z
-- Stored score snapshot: 2026-11-30T00:03:05.697Z
+- Checked: 2026-12-02T12:40:31.518Z
+- Stored score snapshot: 2026-12-02T12:40:28.911Z
 - Scope: snapshot-only
 
-| Finding | Benchmark | Detail                                           |
-| ------- | --------- | ------------------------------------------------ |
-| None    | —         | No differences detected within the stated scope. |
+| Finding                 | Benchmark         | Detail                                                                                                 |
+| ----------------------- | ----------------- | ------------------------------------------------------------------------------------------------------ |
+| retained-rows-increased | frontier-code-1-1 | 7 -\> 141 included rows carried forward from earlier observations (0 of 141 observed in this snapshot) |
 
 ## frontier-swe
 

@@ -1,6 +1,10 @@
+import { createHash } from 'node:crypto';
+
 import { describe, expect, it } from 'vitest';
 
+import { HttpStatusError } from './source-processing.js';
 import {
+  acquireFrontierCode11Export,
   assertFrontierCode11Unchanged,
   FRONTIER_CODE_1_1_COST_SUPERSEDED_REASON,
   FRONTIER_CODE_2_0_DATA_URL,
@@ -751,6 +755,51 @@ describe('Frontier Code materializer', () => {
     expect(result.validationReport).toContain(
       'Models removed upstream and preserved unchanged: GPT-5.6 Terra.',
     );
+  });
+
+  it('reuses the latest saved 1.1 capture only when the export is gone (404/410)', async () => {
+    const bytes = new TextEncoder().encode(v11Payload);
+    const capture = (
+      id: string,
+      retrievedAt: string,
+      artifactPath: string,
+    ) => ({
+      id,
+      sha256: `sha256:${createHash('sha256').update(bytes).digest('hex')}`,
+      requestUrl: FRONTIER_CODE_DATA_URL,
+      retrievedAt,
+      artifactPath,
+    });
+    const saved = [
+      capture(evidenceId, observedAt, 'latest.json'),
+      capture(oldEvidenceId, '2026-10-27T00:00:00.000Z', 'old.json'),
+    ];
+    const failWith = (status: number) => () =>
+      Promise.reject(new HttpStatusError(`HTTP ${status}`, status));
+    const read = async (path: string) =>
+      path === 'latest.json' ? bytes : new Uint8Array();
+
+    for (const status of [404, 410]) {
+      const result = await acquireFrontierCode11Export(
+        failWith(status),
+        saved,
+        read,
+      );
+      expect(result.goneStatus).toBe(status);
+      expect(result.evidence).toBe(saved[0]);
+      expect(result.bytes).toBe(bytes);
+    }
+    await expect(
+      acquireFrontierCode11Export(failWith(500), saved, read),
+    ).rejects.toThrow('HTTP 500');
+    await expect(
+      acquireFrontierCode11Export(failWith(404), [], read),
+    ).rejects.toThrow(/no saved FrontierCode 1.1 capture/u);
+    await expect(
+      acquireFrontierCode11Export(failWith(404), saved, async () =>
+        new TextEncoder().encode('tampered'),
+      ),
+    ).rejects.toThrow(/hashes to/u);
   });
 
   it('rejects 1.1 value changes offline and only accepts them online with a hint', () => {
