@@ -2404,6 +2404,35 @@ export const currentArtificialAnalysisCapture = (
   };
 };
 
+/**
+ * Profile slugs the previous snapshot read scores from, taken from its
+ * provenance locators (`model slug=<slug>`). The refresh re-fetches their own
+ * detail pages, because AA's comparison charts on other pages rotate and a
+ * profile that drops out of every chart would otherwise vanish from the
+ * capture while AA still lists it. Fallback keys (names, the literal
+ * `unknown`, UUID row IDs) are skipped.
+ */
+export const previousArtificialAnalysisProfileSlugs = (
+  candidates: readonly CandidateResult[],
+): string[] => {
+  const slugs = new Set<string>();
+  for (const candidate of candidates) {
+    for (const entry of Object.values(candidate.provenance ?? {})) {
+      const slug = /model slug=([^;\s]+)/u.exec(entry?.locator ?? '')?.[1];
+      if (
+        slug !== undefined &&
+        slug !== 'unknown' &&
+        /^[a-z0-9][a-z0-9._-]*$/u.test(slug) &&
+        !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/u.test(
+          slug,
+        )
+      )
+        slugs.add(slug);
+    }
+  }
+  return [...slugs].toSorted();
+};
+
 const BRIEFCASE_ID_PREFIX = `${SOURCE_ID}:aa-briefcase:`;
 
 /**

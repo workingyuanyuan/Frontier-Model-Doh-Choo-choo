@@ -23,6 +23,7 @@ import {
   capturedPageReferences,
   currentArtificialAnalysisCapture,
   readCapturedPageReferences,
+  previousArtificialAnalysisProfileSlugs,
 } from './artificial-analysis-rsc.js';
 
 const evidenceId =
@@ -2025,5 +2026,34 @@ describe('Artificial Analysis current capture', () => {
         () => '',
       ).apiRecord?.id,
     ).toBe('sha256:y');
+  });
+});
+
+describe('Artificial Analysis previous profile slugs', () => {
+  const withLocators = (...locators: string[]) =>
+    ({
+      provenance: Object.fromEntries(
+        locators.map((locator, index) => [
+          `field${index}`,
+          { evidenceId, locator, method: 'NEXT_RSC' },
+        ]),
+      ),
+    }) as unknown as CandidateResult;
+
+  it('collects scored profile slugs from provenance and skips name keys', () => {
+    expect(
+      previousArtificialAnalysisProfileSlugs([
+        withLocators(
+          'model slug=model-b; field=gpqa',
+          'leaderboard row id=1; name="Model A" matched exactly to model slug=model-a; field=rubricPassRate',
+        ),
+        withLocators('model slug=model-b; field=ifbench'),
+        withLocators('model slug=Some Name; field=gpqa', 'page row 3'),
+        withLocators(
+          'model slug=unknown; field=gpqa',
+          'model slug=0f8e2a4c-1b2d-4e6f-8a9b-0c1d2e3f4a5b; field=gpqa',
+        ),
+      ]),
+    ).toEqual(['model-a', 'model-b']);
   });
 });

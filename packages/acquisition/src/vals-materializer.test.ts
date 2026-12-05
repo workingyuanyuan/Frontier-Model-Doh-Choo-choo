@@ -40,6 +40,11 @@ describe('Vals external loader data', () => {
         loader('/_astro/chart_view_vals_router_index.BgxxDMEF.json'),
       ),
     ).toBeNull();
+    expect(
+      extractValsBenchmarkDataUrl(
+        loader('/_astro/chart_view_robo_bench.Dktcpw0t.json'),
+      ),
+    ).toBe('https://www.vals.ai/_astro/chart_view_robo_bench.Dktcpw0t.json');
     expect(() =>
       extractValsBenchmarkDataUrl(
         loader('https://other.test/_astro/chart_view_vals_router_index.a.json'),
@@ -246,6 +251,30 @@ describe('Vals materialization policy', () => {
       role: 'INDEPENDENT',
     });
     expect(APPROVED_VALS_BENCHMARKS['terminal-bench-2']).toBeUndefined();
+  });
+
+  it('keeps the v1.1 ID when Vibe Code Bench v1.1 moves to its versioned slug', () => {
+    const result = materializeVals(
+      [
+        {
+          slug: 'vibe-code-v1-1',
+          html: fixture(),
+          evidenceId,
+          sourceUrl: 'https://www.vals.ai/benchmarks/vibe-code-v1-1',
+        },
+      ],
+      {
+        observedAt: '2026-12-05T00:00:00.000Z',
+        indexEvidenceId: evidenceId,
+        discoveredSlugs: ['vibe-code-v1-1'],
+      },
+    );
+    expect(result.candidates).not.toHaveLength(0);
+    for (const row of result.candidates)
+      expect(row).toMatchObject({
+        benchmarkId: 'vibe-code-bench',
+        inclusion: 'INCLUDED',
+      });
   });
 
   it('maps archived Vibe Code Bench v1.1 and its v1.1.1 revision to separate IDs', () => {

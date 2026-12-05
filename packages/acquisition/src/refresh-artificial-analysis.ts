@@ -23,6 +23,7 @@ import {
   materializeArtificialAnalysisRsc,
   capturedPageReferences,
   retainArtificialAnalysisBriefcaseRows,
+  previousArtificialAnalysisProfileSlugs,
   artificialAnalysisIdentity,
   type ArtificialAnalysisApiPage,
   type ArtificialAnalysisPage,
@@ -360,11 +361,13 @@ const main = async () => {
 
   const allPageRows = pages.flatMap(({ rows }) => rows ?? []);
   // Chart selections rotate when new models launch. Re-fetch previously
-  // discovered detail URLs so a selection change cannot erase known coverage.
+  // discovered detail URLs, and the detail page of every profile the previous
+  // snapshot scored, so a selection change cannot erase known coverage.
   // The materializer still applies the deleted/release-date filter.
   const detailSlugs = [
     ...new Set([
       ...activeDetailSlugs(allPageRows),
+      ...previousArtificialAnalysisProfileSlugs(baseline.previousCandidates),
       ...existingEvidence
         .filter(({ requestUrl }) => requestUrl.startsWith(`${MODELS_URL}/`))
         .map(({ requestUrl }) =>
