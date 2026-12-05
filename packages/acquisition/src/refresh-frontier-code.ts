@@ -21,6 +21,7 @@ import {
   FRONTIER_CODE_2_0_DATA_URL,
   FRONTIER_CODE_DATA_URL,
   FRONTIER_CODE_PAGE_URL,
+  acquireFrontierCode11Export,
   frontierCodeValidationReport,
   assertFrontierCode11Unchanged,
   materializeFrontierCode11,
@@ -176,14 +177,19 @@ async function main() {
       retrievedAt,
       { dataset: 'Main', jsonLdLeaderboardRows: 10, version: '2.0' },
     ),
-    fetchArtifact(
-      root,
-      'frontier-code',
-      FRONTIER_CODE_DATA_URL,
-      'application/json',
-      'EXPORT',
-      retrievedAt,
-      { dataset: 'Main', format: 'official-static-json', version: '1.1' },
+    acquireFrontierCode11Export(
+      () =>
+        fetchArtifact(
+          root,
+          'frontier-code',
+          FRONTIER_CODE_DATA_URL,
+          'application/json',
+          'EXPORT',
+          retrievedAt,
+          { dataset: 'Main', format: 'official-static-json', version: '1.1' },
+        ),
+      previousEvidence,
+      (artifactPath) => readFile(join(root, artifactPath)),
     ),
     fetchArtifact(
       root,
@@ -216,9 +222,14 @@ async function main() {
       `FrontierCode 2.0 JSON-LD/export mismatch: ${v20.topTenMismatches.join('; ')}`,
     );
   }
+  // A retained 1.1 capture keeps the observedAt it was captured with.
+  const v11Retained = v11Data.goneStatus !== null;
   const v11 = materializeFrontierCode11(
     decode(v11Data.bytes),
-    { dataEvidenceId: v11Data.evidence.id, observedAt },
+    {
+      dataEvidenceId: v11Data.evidence.id,
+      observedAt: v11Retained ? v11Data.evidence.retrievedAt : observedAt,
+    },
     { candidates: previousCandidates, costs: previousCosts },
   );
   if (!acceptV11Changes) {
@@ -242,13 +253,16 @@ async function main() {
     return record;
   });
 
-  v11Data.evidence.metadata = {
-    ...v11Data.evidence.metadata,
-    configurationRows: v11.exportConfigurationCount,
-    costRows: v11.exportCostCount,
-    distinctModels: v11.exportModelCount,
-    preservedRows: v11.preservedCandidateIds.length,
-  };
+  // A retained capture's Evidence stays exactly as it was recorded.
+  if (!v11Retained) {
+    v11Data.evidence.metadata = {
+      ...v11Data.evidence.metadata,
+      configurationRows: v11.exportConfigurationCount,
+      costRows: v11.exportCostCount,
+      distinctModels: v11.exportModelCount,
+      preservedRows: v11.preservedCandidateIds.length,
+    };
+  }
   v20Data.evidence.metadata = {
     ...v20Data.evidence.metadata,
     configurationRows: v20.configurationCount,
@@ -326,6 +340,11 @@ async function main() {
       `2.0: ${v20.costs.length} mean rollout costs are INCLUDED; the cost chart pairs Frontier Code costs with frontier-code-2-0 (user decision 2026-10-28).`,
       `1.1: ${v11.costs.length} cost records keep their IDs but are EXCLUDED as superseded, so 1.1 and 2.0 costs are never blended.`,
       `1.1: ${v11.exportModelCount} export models and ${v11.exportConfigurationCount} Main configurations; ${v11.preservedCandidateIds.length} rows preserved from the previous snapshot (${v11.preservedModels.join(', ') || 'none'}).`,
+      ...(v11Retained
+        ? [
+            `1.1: the export returned HTTP ${v11Data.goneStatus} on ${observedAt}, so it is gone upstream; the latest saved capture ${v11Data.evidence.id} (retrieved ${v11Data.evidence.retrievedAt}) is reused and all ${v11.candidates.length} rows and ${v11.costs.length} costs are retained with their original observedAt and Evidence.`,
+          ]
+        : []),
       'Extended data is retained in the raw artifact but not materialized.',
       'Exact identities only; unresolved models and non-policy efforts remain null.',
     ],
@@ -344,6 +363,7 @@ async function main() {
       `${frontierCodeValidationReport({
         v11,
         v11DataEvidenceId: v11Data.evidence.id,
+        v11RetainedFrom: v11Retained ? v11Data.evidence.retrievedAt : null,
         pageEvidenceId: page.evidence.id,
         v20: {
           result: v20,
@@ -425,6 +445,8 @@ async function main() {
         unresolvedModels: v20.unresolvedModels.length,
       },
       v11: {
+        exportGoneStatus: v11Data.goneStatus,
+        retainedEvidence: v11Retained ? v11Data.evidence.id : null,
         exportModels: v11.exportModelCount,
         exportConfigurations: v11.exportConfigurationCount,
         preservedRows: v11.preservedCandidateIds.length,
