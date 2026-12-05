@@ -1,13 +1,13 @@
 {
   "catalog": null,
-  "checkedAt": "2026-11-30T00:03:05.993Z",
+  "checkedAt": "2026-12-02T12:40:31.518Z",
   "evidence": null,
   "schemaVersion": "source-monitor-state-v1",
   "snapshot": {
     "benchmarks": [
       {
         "id": "frontier-code-1-1",
-        "includedRetainedRows": 7,
+        "includedRetainedRows": 141,
         "includedRows": 141,
         "metrics": ["weighted-rubric-score:percent:true"],
         "models": [
@@ -474,7 +474,7 @@
         "versions": ["2.0"]
       }
     ],
-    "observedAt": "2026-11-30T00:03:05.697Z",
+    "observedAt": "2026-12-02T12:40:28.911Z",
     "sourceId": "frontier-code"
   }
 }

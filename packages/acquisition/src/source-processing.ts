@@ -8,6 +8,16 @@ import { acquisitionClient, type AcquisitionResponse } from './safe-network.js';
 
 export class EvidencePersistenceError extends Error {}
 
+/** A capture that reached the server but got a non-2xx answer. */
+export class HttpStatusError extends Error {
+  constructor(
+    message: string,
+    readonly status: number,
+  ) {
+    super(message);
+  }
+}
+
 export const acquireEvidenceResponse = async (
   context: { root: string; sourceId: string; url: string; retrievedAt: string },
   options?: { headers?: Record<string, string> },
@@ -20,8 +30,9 @@ export const acquireEvidenceResponse = async (
     throw error;
   }
   if (!response.ok) {
-    const failure = new Error(
+    const failure = new HttpStatusError(
       `${context.url} returned HTTP ${response.status}`,
+      response.status,
     );
     recordCaptureFailure(context, failure, response.status);
     throw failure;

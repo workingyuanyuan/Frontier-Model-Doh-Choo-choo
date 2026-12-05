@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto';
+
 import {
   CandidateResultSchema,
   CostRecordSchema,
@@ -12,6 +14,7 @@ import {
   withCurrentIdentity,
   type ModelIdentity,
 } from './materializer-utils.js';
+import { HttpStatusError } from './source-processing.js';
 
 /**
  * Cognition publishes FrontierCode 1.1 and FrontierCode 2.0 as different
@@ -766,6 +769,9 @@ export interface FrontierCode20Check {
 export interface FrontierCodeReportInput {
   v11: MaterializeFrontierCode11Result;
   v11DataEvidenceId: string;
+  /** Set when the 1.1 export is gone upstream and its latest saved capture
+   * (retrieved at this time) was reused. */
+  v11RetainedFrom?: string | null;
   pageEvidenceId: string;
   /** Null when the evidence set predates the FrontierCode 2.0 capture. */
   v20: FrontierCode20Check | null;
@@ -812,6 +818,7 @@ const v20Section = (check: FrontierCode20Check | null): string[] => {
 export function frontierCodeValidationReport({
   v11,
   v11DataEvidenceId,
+  v11RetainedFrom = null,
   pageEvidenceId,
   v20,
 }: FrontierCodeReportInput): string {
@@ -842,6 +849,11 @@ export function frontierCodeValidationReport({
     `| Canonically unresolved models | ${v11.unresolvedModels.length} |`,
     '',
     '- The main page no longer renders 1.1; the 1.1 post shows only its launch chart. The `v1_1` export is therefore checked against the previous snapshot instead of a rendered board.',
+    ...(v11RetainedFrom
+      ? [
+          `- The 1.1 export is gone upstream (HTTP 404/410). Its latest saved capture \`${v11DataEvidenceId}\` (retrieved ${v11RetainedFrom}) is reused, so every 1.1 row and cost is retained with its original observedAt and Evidence; a later refresh ingests the export again if it returns.`,
+        ]
+      : []),
     `- Models removed upstream and preserved unchanged: ${list(v11.preservedModels)}.`,
     `- Preserved rows and costs re-resolved against the current effort rule and model catalog (scores, evidence and provenance unchanged): ${list(v11.reresolvedIdentities)}.`,
     `- New export rows: ${list(v11.addedCandidateIds)}.`,
@@ -874,6 +886,58 @@ const latestEvidence = <T extends FrontierCodeEvidenceLike>(
     .toSorted((left, right) =>
       right.retrievedAt.localeCompare(left.retrievedAt),
     )[0] ?? null;
+
+/** Statuses meaning Cognition removed the 1.1 export, not a transient error. */
+const FRONTIER_CODE_1_1_GONE_STATUSES = new Set([404, 410]);
+
+export interface FrontierCode11Export<T> {
+  bytes: Uint8Array;
+  evidence: T;
+  /** HTTP status of the failed request when the export is gone upstream and
+   * its latest saved capture is reused; null for a fresh capture. */
+  goneStatus: number | null;
+}
+
+/**
+ * The 1.1 export, or, once Cognition has removed it (HTTP 404 or 410 only),
+ * its latest saved capture, verified against the recorded SHA-256 (AGENTS.md:
+ * keep existing data when a source removes it). Every other failure, and a
+ * removed export with no saved capture, still aborts the refresh.
+ */
+export async function acquireFrontierCode11Export<
+  T extends FrontierCodeEvidenceLike & { sha256: string },
+>(
+  fetchExport: () => Promise<{ bytes: Uint8Array; evidence: T }>,
+  savedEvidence: readonly T[],
+  readArtifact: (artifactPath: string) => Promise<Uint8Array>,
+): Promise<FrontierCode11Export<T>> {
+  try {
+    return { ...(await fetchExport()), goneStatus: null };
+  } catch (error) {
+    if (
+      !(error instanceof HttpStatusError) ||
+      !FRONTIER_CODE_1_1_GONE_STATUSES.has(error.status)
+    ) {
+      throw error;
+    }
+    const saved = latestEvidence(savedEvidence, FRONTIER_CODE_DATA_URL);
+    if (!saved) {
+      throw new Error(
+        `${error.message}, and no saved FrontierCode 1.1 capture exists to retain`,
+        { cause: error },
+      );
+    }
+    const bytes = await readArtifact(saved.artifactPath);
+    const sha256 = `sha256:${createHash('sha256').update(bytes).digest('hex')}`;
+    if (sha256 !== saved.sha256) {
+      throw new Error(
+        `Saved FrontierCode 1.1 capture ${saved.id} at ${saved.artifactPath} hashes to ${sha256}`,
+        { cause: error },
+      );
+    }
+    return { bytes, evidence: saved, goneStatus: error.status };
+  }
+}
 
 /**
  * Offline rebuild from stored evidence (materialize:snapshots). Uses the
@@ -908,6 +972,12 @@ export function rebuildFrontierCodeFromEvidence(
     previous,
   );
   assertFrontierCode11Unchanged(v11, null);
+  // Each refresh captures the page and the 1.1 export together, so an older
+  // 1.1 capture means the export was gone and its saved capture was reused.
+  const v11RetainedFrom =
+    pageRecord.retrievedAt > v11Record.retrievedAt
+      ? v11Record.retrievedAt
+      : null;
 
   const v20Record = latestEvidence(evidence, FRONTIER_CODE_2_0_DATA_URL);
   let v20: FrontierCode20Check | null = null;
@@ -954,6 +1024,7 @@ export function rebuildFrontierCodeFromEvidence(
     validationReport: frontierCodeValidationReport({
       v11,
       v11DataEvidenceId: v11Record.id,
+      v11RetainedFrom,
       pageEvidenceId: pageRecord.id,
       v20,
     }),

@@ -3,7 +3,7 @@
 - Page (renders FrontierCode 2.0 only since 2026-10-27): <https://cognition.com/frontiercode>
 - FrontierCode 2.0 export: <https://cognition.com/data/frontier-code-2.0/data.json>
 - FrontierCode 1.1 export (no longer rendered): <https://cognition.com/data/frontiercode-leaderboard/data.json>
-- Page/JSON-LD evidence: `sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328`
+- Page/JSON-LD evidence: `sha256:e4ed2352e19fcd1967ef6766d52de9df37fc14aabd186a7b5bf688fb04b24f76`
 - 1.1 export evidence: `sha256:9306c93c1029981c8e5bd3e1cf6d18d4d669690622e92b88f23d939e9abb8070`
 
 FrontierCode 1.1 (`frontier-code-1-1`) and FrontierCode 2.0 (`frontier-code-2-0`) are different benchmarks. Neither replaces the other; their scores are never merged.
@@ -44,6 +44,7 @@ FrontierCode 1.1 (`frontier-code-1-1`) and FrontierCode 2.0 (`frontier-code-2-0`
 | Canonically unresolved models | 8 |
 
 - The main page no longer renders 1.1; the 1.1 post shows only its launch chart. The `v1_1` export is therefore checked against the previous snapshot instead of a rendered board.
+- The 1.1 export is gone upstream (HTTP 404/410). Its latest saved capture `sha256:9306c93c1029981c8e5bd3e1cf6d18d4d669690622e92b88f23d939e9abb8070` (retrieved 2026-11-30T00:03:05.697Z) is reused, so every 1.1 row and cost is retained with its original observedAt and Evidence; a later refresh ingests the export again if it returns.
 - Models removed upstream and preserved unchanged: GPT-6.1 Terra, Mistral Large 4 (Preview).
 - Preserved rows and costs re-resolved against the current effort rule and model catalog (scores, evidence and provenance unchanged): none.
 - New export rows: none.
@@ -55,6 +56,19 @@ FrontierCode 1.1 (`frontier-code-1-1`) and FrontierCode 2.0 (`frontier-code-2-0`
 ## Known documentation conflict
 
 Cognition FrontierCode percentages use the dedicated `frontier-code-1-1` and `frontier-code-2-0` IDs. `frontierswe` belongs to Proximal FrontierSWE, a different organiser scoring model+harness rank and dominance; they are never merged. See `SPEC.md` §4.2.
+
+## Snapshot delta
+
+| Check | Previous | Refreshed | Delta |
+|---|---:|---:|---:|
+| Distinct models | 47 | 47 | +0 |
+| Main configurations | 141 | 141 | +0 |
+| Materialized costs | 285 | 285 | +0 |
+| 2.0 costs | 144 | 144 | +0 |
+| 2.0 models | 36 | 36 | +0 |
+| 2.0 configurations | 144 | 144 | +0 |
+
+Previous content-addressed artifacts remain preserved; this report compares the prior tracked snapshot with the refreshed snapshot.
 
 <!-- C6-EFFORT-INFERENCE:START -->
 ## C6 effort inference — PENDING USER REVIEW
