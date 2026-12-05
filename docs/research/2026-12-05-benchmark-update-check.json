@@ -2,8 +2,8 @@
   "date": "2026-12-05",
   "baselineCommit": "f7f4a186fd92ae478143b7b1624f80d7554092e3",
   "baselineVersion": "sha256:aa9cd7c42bd620aad080a85ff843a6578a9c4f55e7e2137375c4a97b51f4595c",
-  "newVersionId": "sha256:99fcd940885d4b7c69a814bf1f2ccaf515cc094b19017636016c86f7699e6ea6",
-  "releaseRunId": "2026-12-05T10-29-43-046Z",
+  "newVersionId": "sha256:7c9fd9611a4c1ab59a4e88d8fdcb5ec77b7bed58914b229bc39c7a58a4f63be5",
+  "releaseRunId": "2026-12-05T10-56-18-213Z",
   "comparedWithCapture": "2026-12-02",
   "manifestVerification": {
     "vendorUrls": 62,
@@ -572,7 +572,7 @@
       "source": "frontier-code",
       "url": "https://cognition.com/data/frontiercode-leaderboard/data.json",
       "httpStatus": 404,
-      "handling": "source kept on baseline snapshot; retention fix in PR #104"
+      "handling": "after merging PR #104, rerun retains saved 1.1 rows (evidence sha256:9306c93c…, 0 value changes)"
     }
   ],
   "refreshDiff": {
@@ -1118,5 +1118,7 @@
         ]
       }
     ]
-  }
+  },
+  "firstReleaseRunId": "2026-12-05T10-29-43-046Z",
+  "mergedMainDuringRefresh": "888bfd1 (PR #104 FrontierCode 1.1 retention, PR #105 cross-spawn pin)"
 }

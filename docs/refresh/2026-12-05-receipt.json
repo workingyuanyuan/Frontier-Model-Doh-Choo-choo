@@ -1,76 +1,76 @@
 {
   "schemaVersion": "data-release-receipt-v1",
-  "runId": "2026-12-05T10-29-43-046Z",
+  "runId": "2026-12-05T10-56-18-213Z",
   "status": "complete",
   "failedStep": null,
   "error": null,
-  "head": "f7f4a186fd92ae478143b7b1624f80d7554092e3",
-  "startedAt": "2026-12-05T10:29:43.046Z",
-  "finishedAt": "2026-12-05T10:39:41.339Z",
-  "baselineDir": "artifacts/releases/2026-12-05T10-29-43-046Z/baseline",
-  "previousVersionId": "sha256:aa9cd7c42bd620aad080a85ff843a6578a9c4f55e7e2137375c4a97b51f4595c",
-  "versionId": "sha256:99fcd940885d4b7c69a814bf1f2ccaf515cc094b19017636016c86f7699e6ea6",
+  "head": "afed9325702dd737f26957fd6d3d30901595cecb",
+  "startedAt": "2026-12-05T10:56:18.213Z",
+  "finishedAt": "2026-12-05T10:59:21.569Z",
+  "baselineDir": "artifacts/releases/2026-12-05T10-56-18-213Z/baseline",
+  "previousVersionId": "sha256:99fcd940885d4b7c69a814bf1f2ccaf515cc094b19017636016c86f7699e6ea6",
+  "versionId": "sha256:7c9fd9611a4c1ab59a4e88d8fdcb5ec77b7bed58914b229bc39c7a58a4f63be5",
   "basePath": "",
   "steps": [
     {
       "id": "sources",
       "command": null,
       "exitCode": 0,
-      "ms": 227,
+      "ms": 222,
       "log": null
     },
     {
       "id": "evidence",
       "command": "pnpm -s evidence verify",
       "exitCode": 0,
-      "ms": 526074,
-      "log": "artifacts/releases/2026-12-05T10-29-43-046Z/logs/evidence.log"
+      "ms": 110944,
+      "log": "artifacts/releases/2026-12-05T10-56-18-213Z/logs/evidence.log"
     },
     {
       "id": "frontier",
       "command": "pnpm data:generate-frontier-set",
       "exitCode": 0,
-      "ms": 1761,
-      "log": "artifacts/releases/2026-12-05T10-29-43-046Z/logs/frontier.log"
+      "ms": 1727,
+      "log": "artifacts/releases/2026-12-05T10-56-18-213Z/logs/frontier.log"
     },
     {
       "id": "product",
       "command": "pnpm data:build-current",
       "exitCode": 0,
-      "ms": 2525,
-      "log": "artifacts/releases/2026-12-05T10-29-43-046Z/logs/product.log"
+      "ms": 2511,
+      "log": "artifacts/releases/2026-12-05T10-56-18-213Z/logs/product.log"
     },
     {
       "id": "fresh",
       "command": "pnpm data:verify-fresh",
       "exitCode": 0,
-      "ms": 2800,
-      "log": "artifacts/releases/2026-12-05T10-29-43-046Z/logs/fresh.log"
+      "ms": 2792,
+      "log": "artifacts/releases/2026-12-05T10-56-18-213Z/logs/fresh.log"
     },
     {
       "id": "tests",
       "command": "pnpm test",
       "exitCode": 0,
-      "ms": 10290,
-      "log": "artifacts/releases/2026-12-05T10-29-43-046Z/logs/tests.log"
+      "ms": 11468,
+      "log": "artifacts/releases/2026-12-05T10-56-18-213Z/logs/tests.log"
     },
     {
       "id": "site",
       "command": "pnpm --filter @llm-bench/bench build",
       "exitCode": 0,
-      "ms": 22434,
-      "log": "artifacts/releases/2026-12-05T10-29-43-046Z/logs/site.log"
+      "ms": 22236,
+      "log": "artifacts/releases/2026-12-05T10-56-18-213Z/logs/site.log"
     },
     {
       "id": "e2e",
       "command": "pnpm e2e",
       "exitCode": 0,
-      "ms": 31610,
-      "log": "artifacts/releases/2026-12-05T10-29-43-046Z/logs/e2e.log"
+      "ms": 31162,
+      "log": "artifacts/releases/2026-12-05T10-56-18-213Z/logs/e2e.log"
     }
   ],
-  "inputsDigest": "sha256:d54a8244c33cf2403f567ecf8809432d5a7073565710bee7afea348f643e5ecd",
-  "outputsDigest": "sha256:bef3a3c84efec798ca246109da470fc0053fbf05cf3d5d59736c3b0dc8ca5ae1",
-  "implementationDigest": "sha256:1127ae8566666e7f8ae2c82aa0a944f7b1764feabd3d4019092d0dfaffc1b4f1",
-  "exportDigest": "sha256:b1e50a65071cfa1b8da6b6aff4b9d90f5ccbe65157f49b4d9c9d9311da2e990c"
+  "inputsDigest": "sha256:7e7939c229f52c4540f9d6bfc77d8d7945ff4a3fffe6b3f5579b13c8ba026fac",
+  "outputsDigest": "sha256:fa6dafc0c50025406811c0f11d6fe8776382d415d8703786a2e5f08e638eb2e5",
+  "implementationDigest": "sha256:236b05f90dcae29306cee9b6d670666da23d8257e9f8d76661d85b7457a2347c",
+  "exportDigest": "sha256:962522722af9ac6ac7578cccbc17d95366b80f222253c05a74c10cebd9c8f4ce"
 }

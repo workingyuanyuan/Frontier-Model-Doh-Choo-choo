@@ -1,6 +1,6 @@
 # 2026-12-05 檔位推測逐列明細
 
-共 1456 筆：跨來源推測 886 筆，未標示且無可用跨來源依據而採用 default 570 筆。逐列取自各來源 `validation-report.md` 的 C6 標記區段；欄位與依據列另存於 [JSON](2026-12-05-effort-inferences.json)。產品 `versionId`：`sha256:99fcd940885d4b7c69a814bf1f2ccaf515cc094b19017636016c86f7699e6ea6`。
+共 1456 筆：跨來源推測 886 筆，未標示且無可用跨來源依據而採用 default 570 筆。逐列取自各來源 `validation-report.md` 的 C6 標記區段；欄位與依據列另存於 [JSON](2026-12-05-effort-inferences.json)。產品 `versionId`：`sha256:7c9fd9611a4c1ab59a4e88d8fdcb5ec77b7bed58914b229bc39c7a58a4f63be5`。
 
 相對前一份附件（1422 筆）新增 137 筆、移除 103 筆。
 

@@ -1321,7 +1321,7 @@
           "resultId": "frontier-code:frontier-code-2-0:claude-fable-5-2-max",
           "evidenceIds": [
             "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-            "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+            "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
           ]
         },
         {
@@ -1464,7 +1464,7 @@
           "resultId": "frontier-code:frontier-code-2-0:gpt-6-2-astra-max",
           "evidenceIds": [
             "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-            "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+            "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
           ]
         },
         {
@@ -1607,7 +1607,7 @@
           "resultId": "frontier-code:frontier-code-2-0:gemini-4-neon-xhigh",
           "evidenceIds": [
             "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-            "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+            "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
           ]
         },
         {
@@ -1750,7 +1750,7 @@
           "resultId": "frontier-code:frontier-code-2-0:gemini-4-carbon-high",
           "evidenceIds": [
             "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-            "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+            "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
           ]
         },
         {
@@ -1893,7 +1893,7 @@
           "resultId": "frontier-code:frontier-code-2-0:claude-opus-5-5-max",
           "evidenceIds": [
             "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-            "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+            "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
           ]
         },
         {
@@ -2036,7 +2036,7 @@
           "resultId": "frontier-code:frontier-code-2-0:gpt-6-2-sol-max",
           "evidenceIds": [
             "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-            "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+            "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
           ]
         },
         {
@@ -2179,7 +2179,7 @@
           "resultId": "frontier-code:frontier-code-2-0:gpt-6-astra-max",
           "evidenceIds": [
             "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-            "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+            "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
           ]
         },
         {
@@ -2322,7 +2322,7 @@
           "resultId": "frontier-code:frontier-code-2-0:claude-sonnet-5-5-max",
           "evidenceIds": [
             "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-            "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+            "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
           ]
         },
         {
@@ -2464,7 +2464,7 @@
           "resultId": "frontier-code:frontier-code-2-0:gpt-6-1-sol-max",
           "evidenceIds": [
             "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-            "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+            "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
           ]
         },
         {
@@ -2828,7 +2828,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-fable-5-2-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -3093,7 +3093,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-2-astra-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -3387,7 +3387,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-fable-5-2-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -3546,7 +3546,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-2-astra-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -3705,7 +3705,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-neon-xhigh",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -3969,7 +3969,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-fable-5-2-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -4128,7 +4128,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-2-astra-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -4287,7 +4287,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-neon-xhigh",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -4446,7 +4446,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-carbon-high",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -4712,7 +4712,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-fable-5-2-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -4871,7 +4871,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-2-astra-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -5030,7 +5030,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-neon-xhigh",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -5189,7 +5189,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-carbon-high",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -5348,7 +5348,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-opus-5-5-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -5614,7 +5614,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-fable-5-2-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -5765,7 +5765,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-2-astra-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -5916,7 +5916,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-neon-xhigh",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -6067,7 +6067,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-carbon-high",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -6218,7 +6218,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-opus-5-5-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -6369,7 +6369,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-2-sol-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -6626,7 +6626,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-fable-5-2-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -6769,7 +6769,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-2-astra-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -6912,7 +6912,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-neon-xhigh",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -7055,7 +7055,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-carbon-high",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -7198,7 +7198,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-opus-5-5-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -7341,7 +7341,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-2-sol-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -7484,7 +7484,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-astra-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -7735,7 +7735,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-fable-5-2-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -7878,7 +7878,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-2-astra-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -8021,7 +8021,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-neon-xhigh",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -8164,7 +8164,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-carbon-high",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -8307,7 +8307,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-opus-5-5-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -8450,7 +8450,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-2-sol-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -8593,7 +8593,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-astra-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -8736,7 +8736,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-sonnet-5-5-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -8989,7 +8989,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-fable-5-2-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -9132,7 +9132,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-2-astra-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -9275,7 +9275,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-neon-xhigh",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -9418,7 +9418,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-carbon-high",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -9561,7 +9561,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-opus-5-5-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -9704,7 +9704,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-2-sol-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -9847,7 +9847,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-astra-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -9990,7 +9990,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-sonnet-5-5-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -10132,7 +10132,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-1-sol-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -10375,7 +10375,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-fable-5-2-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -10509,7 +10509,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-2-astra-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -10643,7 +10643,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-neon-xhigh",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -10777,7 +10777,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-carbon-high",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -10911,7 +10911,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-opus-5-5-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -11045,7 +11045,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-2-sol-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -11179,7 +11179,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-astra-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -11313,7 +11313,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-sonnet-5-5-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -11447,7 +11447,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-1-sol-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -11581,7 +11581,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-hydrogen-xhigh",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -12081,7 +12081,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-opus-5-5-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -12536,7 +12536,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-sonnet-5-5-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -13226,7 +13226,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-opus-5-5-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -13665,7 +13665,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-sonnet-5-5-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -14103,7 +14103,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-1-sol-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -14771,7 +14771,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-opus-5-5-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -15186,7 +15186,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-astra-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -15601,7 +15601,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-sonnet-5-5-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -16015,7 +16015,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-1-sol-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -16664,7 +16664,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-opus-5-5-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -17063,7 +17063,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-astra-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -17462,7 +17462,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-sonnet-5-5-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -17860,7 +17860,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-1-sol-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -18259,7 +18259,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-fable-5-1-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -18871,7 +18871,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-opus-5-5-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -19244,7 +19244,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-astra-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -19617,7 +19617,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-sonnet-5-5-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -19989,7 +19989,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-1-sol-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -20362,7 +20362,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-argon-high",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -20735,7 +20735,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-fable-5-1-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -21253,7 +21253,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-2-astra-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -21570,7 +21570,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-carbon-high",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -21887,7 +21887,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-opus-5-5-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -22204,7 +22204,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-2-sol-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -22521,7 +22521,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-astra-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -22838,7 +22838,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-sonnet-5-5-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -23154,7 +23154,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-1-sol-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -23648,7 +23648,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-2-astra-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -23957,7 +23957,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-carbon-high",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -24266,7 +24266,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-opus-5-5-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -24575,7 +24575,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-2-sol-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -24884,7 +24884,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-astra-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -25193,7 +25193,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-sonnet-5-5-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -25501,7 +25501,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-1-sol-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -25810,7 +25810,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-argon-high",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -26304,7 +26304,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-2-astra-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -26605,7 +26605,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-carbon-high",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -26906,7 +26906,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-opus-5-5-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -27207,7 +27207,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-2-sol-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -27508,7 +27508,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-astra-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -27809,7 +27809,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-sonnet-5-5-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -28109,7 +28109,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-1-sol-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -28410,7 +28410,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-argon-high",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -28711,7 +28711,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-fable-5-1-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -29177,7 +29177,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-2-astra-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -29461,7 +29461,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-carbon-high",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -29745,7 +29745,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-opus-5-5-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -30029,7 +30029,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-2-sol-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -30313,7 +30313,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-astra-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -30597,7 +30597,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-sonnet-5-5-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -30881,7 +30881,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-1-sol-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -31165,7 +31165,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-argon-high",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -31449,7 +31449,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-fable-5-1-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -31733,7 +31733,7 @@
               "resultId": "frontier-code:frontier-code-2-0:kimi-k3-1-pro-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -32204,7 +32204,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-2-astra-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -32472,7 +32472,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-carbon-high",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -32740,7 +32740,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-opus-5-5-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -33008,7 +33008,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-2-sol-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -33276,7 +33276,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-astra-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -33544,7 +33544,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-sonnet-5-5-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -33812,7 +33812,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-1-sol-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -34080,7 +34080,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-hydrogen-xhigh",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -34348,7 +34348,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-argon-high",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -34616,7 +34616,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-fable-5-1-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -35322,7 +35322,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-2-astra-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -35582,7 +35582,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-carbon-high",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -35842,7 +35842,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-opus-5-5-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -36102,7 +36102,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-2-sol-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -36362,7 +36362,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-astra-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -36622,7 +36622,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-sonnet-5-5-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -36882,7 +36882,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-1-sol-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -37142,7 +37142,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-hydrogen-xhigh",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -37402,7 +37402,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-argon-high",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -37662,7 +37662,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-fable-5-1-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -37922,7 +37922,7 @@
               "resultId": "frontier-code:frontier-code-2-0:kimi-k3-1-pro-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -38607,7 +38607,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-2-astra-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -38843,7 +38843,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-carbon-high",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -39079,7 +39079,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-opus-5-5-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -39315,7 +39315,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-2-sol-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -39551,7 +39551,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-astra-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -39787,7 +39787,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-sonnet-5-5-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -40023,7 +40023,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-1-sol-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -40259,7 +40259,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-hydrogen-xhigh",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -40495,7 +40495,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-argon-high",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -40731,7 +40731,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-fable-5-1-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -40967,7 +40967,7 @@
               "resultId": "frontier-code:frontier-code-2-0:kimi-k3-1-pro-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -41816,7 +41816,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-2-astra-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -42028,7 +42028,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-neon-xhigh",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -42240,7 +42240,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-carbon-high",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -42452,7 +42452,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-opus-5-5-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -42664,7 +42664,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-2-sol-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -42876,7 +42876,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-astra-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -43088,7 +43088,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-sonnet-5-5-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -43300,7 +43300,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-1-sol-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -43512,7 +43512,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-hydrogen-xhigh",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -43935,7 +43935,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-argon-high",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -44147,7 +44147,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-fable-5-1-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -44359,7 +44359,7 @@
               "resultId": "frontier-code:frontier-code-2-0:kimi-k3-1-pro-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -44936,7 +44936,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-2-astra-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -45124,7 +45124,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-neon-xhigh",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -45312,7 +45312,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-carbon-high",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -45500,7 +45500,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-opus-5-5-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -45688,7 +45688,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-2-sol-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -45876,7 +45876,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-astra-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -46064,7 +46064,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-sonnet-5-5-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -46252,7 +46252,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-1-sol-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -46440,7 +46440,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-hydrogen-xhigh",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -46815,7 +46815,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-argon-high",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -47003,7 +47003,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-fable-5-1-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -47191,7 +47191,7 @@
               "resultId": "frontier-code:frontier-code-2-0:kimi-k3-1-pro-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -47898,7 +47898,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-2-astra-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -48054,7 +48054,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-neon-xhigh",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -48210,7 +48210,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-carbon-high",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -48366,7 +48366,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-opus-5-5-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -48522,7 +48522,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-2-sol-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -48678,7 +48678,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-astra-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -48834,7 +48834,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-sonnet-5-5-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -48990,7 +48990,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-1-sol-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -49146,7 +49146,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-hydrogen-xhigh",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -49457,7 +49457,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-argon-high",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -49613,7 +49613,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-fable-5-1-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -49924,7 +49924,7 @@
               "resultId": "frontier-code:frontier-code-2-0:kimi-k3-1-pro-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -50538,7 +50538,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-fable-5-2-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -50664,7 +50664,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-2-astra-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -50790,7 +50790,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-neon-xhigh",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -50916,7 +50916,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-carbon-high",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -51042,7 +51042,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-opus-5-5-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -51168,7 +51168,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-2-sol-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -51294,7 +51294,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-astra-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -51420,7 +51420,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-sonnet-5-5-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -51546,7 +51546,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-1-sol-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -51672,7 +51672,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-hydrogen-xhigh",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -51923,7 +51923,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-argon-high",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -52049,7 +52049,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-fable-5-1-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -52175,7 +52175,7 @@
               "resultId": "frontier-code:frontier-code-2-0:kimi-k3-1-pro-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -52301,7 +52301,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-opus-5-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -52427,7 +52427,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-sol-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -52805,7 +52805,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-fable-5-2-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -52907,7 +52907,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-2-astra-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -53009,7 +53009,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-neon-xhigh",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -53111,7 +53111,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-carbon-high",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -53213,7 +53213,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-opus-5-5-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -53315,7 +53315,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-2-sol-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -53417,7 +53417,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-astra-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -53519,7 +53519,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-sonnet-5-5-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -53621,7 +53621,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-1-sol-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -53723,7 +53723,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-hydrogen-xhigh",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -53926,7 +53926,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-argon-high",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -54028,7 +54028,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-fable-5-1-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -54130,7 +54130,7 @@
               "resultId": "frontier-code:frontier-code-2-0:kimi-k3-1-pro-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -54232,7 +54232,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-opus-5-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -54334,7 +54334,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-sol-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -54764,7 +54764,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-2-astra-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -54850,7 +54850,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-neon-xhigh",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -54936,7 +54936,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-carbon-high",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -55022,7 +55022,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-opus-5-5-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -55108,7 +55108,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-2-sol-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -55194,7 +55194,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-astra-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -55280,7 +55280,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-sonnet-5-5-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -55366,7 +55366,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-1-sol-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -55452,7 +55452,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-hydrogen-xhigh",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -55623,7 +55623,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-argon-high",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -55709,7 +55709,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-fable-5-1-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -55965,7 +55965,7 @@
               "resultId": "frontier-code:frontier-code-2-0:kimi-k3-1-pro-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -56051,7 +56051,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-opus-5-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -56137,7 +56137,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-sol-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -56506,7 +56506,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-fable-5-2-high",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -56584,7 +56584,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-2-astra-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -56662,7 +56662,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-neon-xhigh",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -56740,7 +56740,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-carbon-high",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -56818,7 +56818,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-opus-5-5-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -56896,7 +56896,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-2-sol-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -56974,7 +56974,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-astra-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -57052,7 +57052,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-sonnet-5-5-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -57130,7 +57130,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-1-sol-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -57208,7 +57208,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-hydrogen-xhigh",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -57363,7 +57363,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gemini-4-argon-high",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -57441,7 +57441,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-fable-5-1-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -57673,7 +57673,7 @@
               "resultId": "frontier-code:frontier-code-2-0:kimi-k3-1-pro-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -57751,7 +57751,7 @@
               "resultId": "frontier-code:frontier-code-2-0:claude-opus-5-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {
@@ -57829,7 +57829,7 @@
               "resultId": "frontier-code:frontier-code-2-0:gpt-6-sol-max",
               "evidenceIds": [
                 "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
-                "sha256:d860b7cac2e349a5816e981d39a609743c5f891254ad1f92f39868b0f74fb328"
+                "sha256:fa6270c6e38816500fb2b841f0253438adc5b512238e685e6f98428cc919ea51"
               ]
             },
             {

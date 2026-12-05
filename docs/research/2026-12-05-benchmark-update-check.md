@@ -96,7 +96,7 @@
   - **CWE-bench、Scale SWE Atlas**：各新增一列 Ergo。
   - **ARC Prize**：新增 Kaggle 冠軍列。GPT-6.2 Astra/Sol 的 ARC-AGI-3 成本全部上修；部分舊模型分數重算，例如 GPT-5.6 Luna max 的 ARC-AGI-2 0.5954 → 0.5806。
 - **沒有變化**：DeepSWE、MaxxBench、BioBasicsBench、FrontierSWE、Surge CoreCraft、ALE、GBENCH（112 個模型與前 10 名都不變）與四個廠商發布來源。Zapier 只有發布日期改變。
-- **FrontierCode**：1.1 的 export 仍回 HTTP 404，所以 materializer 停在原快照；2.0 照常核對通過。保留 1.1 資料的修正在 [workingyuanyuan/Frontier-Model-Doh-Choo-choo#104](https://github.com/workingyuanyuan/Frontier-Model-Doh-Choo-choo/pull/104)，目前因 CI 的 `pnpm audit` 失敗而卡住，另由 [workingyuanyuan/Frontier-Model-Doh-Choo-choo#105](https://github.com/workingyuanyuan/Frontier-Model-Doh-Choo-choo/pull/105) 處理。
+- **FrontierCode**：1.1 的 export 仍回 HTTP 404。刷新期間 [workingyuanyuan/Frontier-Model-Doh-Choo-choo#104](https://github.com/workingyuanyuan/Frontier-Model-Doh-Choo-choo/pull/104) 合併到 main，在 export 消失時保留已存的 1.1 列；合併後以新程式重跑，值變動 0。2.0 照常核對通過。
 
 ## 新 benchmark／版本與待查線索
 
