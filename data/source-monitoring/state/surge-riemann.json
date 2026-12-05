@@ -19,6 +19,12 @@
       "version": null
     },
     {
+      "id": "dayjob-accounting",
+      "title": "View DAYJOB: Accounting benchmark",
+      "url": "https://surgehq.ai/benchmarks/dayjob-accounting",
+      "version": null
+    },
+    {
       "id": "dayjob-finance",
       "title": "View DAYJOB: Finance benchmark",
       "url": "https://surgehq.ai/benchmarks/dayjob-finance",
@@ -73,6 +79,12 @@
       "version": null
     },
     {
+      "id": "newtonometry",
+      "title": "View Newtonometry benchmark",
+      "url": "https://surgehq.ai/benchmarks/newtonometry",
+      "version": null
+    },
+    {
       "id": "riemann-bench",
       "title": "View Riemann-bench benchmark",
       "url": "https://surgehq.ai/benchmarks/riemann-bench",
@@ -85,21 +97,21 @@
       "version": null
     }
   ],
-  "checkedAt": "2026-11-30T00:03:18.165Z",
+  "checkedAt": "2026-12-05T10:10:31.774Z",
   "evidence": {
-    "artifactPath": "artifacts/sha256/ab/ab5c94e805d125fadb6f322ec7e01cfb435735d7c2fc44193346db405ca326b7.html",
-    "byteLength": 1125064,
+    "artifactPath": "artifacts/sha256/65/65c82ae7a32e5dc80532b06a90361f00221ec505030ab8147a02e28789d6c0a6.html",
+    "byteLength": 1325364,
     "finalUrl": "https://surgehq.ai/benchmarks",
-    "id": "sha256:ab5c94e805d125fadb6f322ec7e01cfb435735d7c2fc44193346db405ca326b7",
+    "id": "sha256:65c82ae7a32e5dc80532b06a90361f00221ec505030ab8147a02e28789d6c0a6",
     "mediaType": "text/html",
     "metadata": {
       "captureScope": "benchmark directory change detection"
     },
     "method": "DOM",
     "requestUrl": "https://surgehq.ai/benchmarks",
-    "retrievedAt": "2026-11-30T00:03:18.165Z",
+    "retrievedAt": "2026-12-05T10:10:31.774Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:ab5c94e805d125fadb6f322ec7e01cfb435735d7c2fc44193346db405ca326b7",
+    "sha256": "sha256:65c82ae7a32e5dc80532b06a90361f00221ec505030ab8147a02e28789d6c0a6",
     "sourceId": "surge-riemann"
   },
   "schemaVersion": "source-monitor-state-v1",
@@ -108,7 +120,7 @@
       {
         "id": "riemann-bench",
         "includedRetainedRows": 34,
-        "includedRows": 62,
+        "includedRows": 63,
         "metrics": ["pass-rate:percent:true"],
         "models": [
           "alibaba-qwen3-7-max",
@@ -183,6 +195,7 @@
           "[\"DeepSeek V4 Pro (preview) (xHigh reasoning)\",\"xhigh\",\"xHigh reasoning\",null,null,null,null,null]",
           "[\"DeepSeek V4.1 Flash (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,null,null]",
           "[\"DeepSeek V4.1 Flash 1017 (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,null,null]",
+          "[\"Ergo 1.0 (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,null,null]",
           "[\"GLM 5.2 (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,null,null]",
           "[\"GLM 5.3 (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,null,null]",
           "[\"GLM 5.3 Flash (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,null,null]",
@@ -247,6 +260,7 @@
           "DeepSeek V4 Pro (preview) (xHigh reasoning)",
           "DeepSeek V4.1 Flash (Max reasoning)",
           "DeepSeek V4.1 Flash 1017 (Max reasoning)",
+          "Ergo 1.0 (Max reasoning)",
           "GLM 5.2 (Max reasoning)",
           "GLM 5.3 (Max reasoning)",
           "GLM 5.3 Flash (Max reasoning)",
@@ -292,12 +306,12 @@
           "Qwen 3.7 Max (Thinking on)",
           "Qwen 3.8 Max (xHigh reasoning)"
         ],
-        "rows": 62,
+        "rows": 63,
         "sourceUrls": ["https://surgehq.ai/benchmarks/riemann-bench"],
         "versions": ["(unknown)", "v1.1"]
       }
     ],
-    "observedAt": "2026-11-30T00:03:17.741Z",
+    "observedAt": "2026-12-05T10:10:31.544Z",
     "sourceId": "surge-riemann"
   }
 }

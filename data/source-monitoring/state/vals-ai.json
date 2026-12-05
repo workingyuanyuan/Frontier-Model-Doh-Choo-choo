@@ -56,8 +56,14 @@
     },
     {
       "id": "cua_bench",
-      "title": "CUA-bench",
+      "title": "CUA-bench Game",
       "url": "https://www.vals.ai/benchmarks/cua_bench",
+      "version": null
+    },
+    {
+      "id": "cua_work",
+      "title": "CUA-bench Work",
+      "url": "https://www.vals.ai/benchmarks/cua_work",
       "version": null
     },
     {
@@ -391,9 +397,9 @@
       "version": "v1.1"
     },
     {
-      "id": "vibe-code",
+      "id": "vibe-code-v1-1",
       "title": "Vibe Code Bench v1.1",
-      "url": "https://www.vals.ai/benchmarks/vibe-code",
+      "url": "https://www.vals.ai/benchmarks/vibe-code-v1-1",
       "version": "v1.1"
     },
     {
@@ -415,21 +421,21 @@
       "version": null
     }
   ],
-  "checkedAt": "2026-11-30T00:03:55.138Z",
+  "checkedAt": "2026-12-05T10:14:51.740Z",
   "evidence": {
-    "artifactPath": "artifacts/sha256/fa/fa8a10ad5c348693dafc18f178874974d7f1e78739d65d91ef3286104f772e8c.html",
-    "byteLength": 316039,
+    "artifactPath": "artifacts/sha256/35/353449571271865a1ba6c358fcce16eeef3d2b0e121d4b3d4eafd5c3bdc7bd24.html",
+    "byteLength": 327476,
     "finalUrl": "https://www.vals.ai/benchmarks",
-    "id": "sha256:fa8a10ad5c348693dafc18f178874974d7f1e78739d65d91ef3286104f772e8c",
+    "id": "sha256:353449571271865a1ba6c358fcce16eeef3d2b0e121d4b3d4eafd5c3bdc7bd24",
     "mediaType": "text/html",
     "metadata": {
       "captureScope": "benchmark directory change detection"
     },
     "method": "DOM",
     "requestUrl": "https://www.vals.ai/benchmarks",
-    "retrievedAt": "2026-11-30T00:03:55.138Z",
+    "retrievedAt": "2026-12-05T10:14:51.740Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:fa8a10ad5c348693dafc18f178874974d7f1e78739d65d91ef3286104f772e8c",
+    "sha256": "sha256:353449571271865a1ba6c358fcce16eeef3d2b0e121d4b3d4eafd5c3bdc7bd24",
     "sourceId": "vals-ai"
   },
   "schemaVersion": "source-monitor-state-v1",
@@ -806,6 +812,7 @@
           "xiaomi-mimo-v2-6-flash"
         ],
         "profiles": [
+          "[\"amazon/ergo-1.0\",\"max\",null,\"Terminus 2\",null,null,null,null]",
           "[\"anthropic/claude-fable-5-2\",\"high\",null,\"Terminus 2\",null,null,null,null]",
           "[\"anthropic/claude-haiku-5-5\",\"max\",null,\"Terminus 2\",null,null,null,null]",
           "[\"anthropic/claude-opus-5\",\"max\",null,\"Terminus 2\",null,null,null,null]",
@@ -843,6 +850,7 @@
           "[\"xiaomi/mimo-v2.6-flash\",null,null,\"Terminus 2\",null,null,null,null]"
         ],
         "rawLabels": [
+          "amazon/ergo-1.0",
           "anthropic/claude-fable-5-2",
           "anthropic/claude-haiku-5-5",
           "anthropic/claude-opus-5",
@@ -879,7 +887,7 @@
           "thinkingmachines/inkling-mini-1117",
           "xiaomi/mimo-v2.6-flash"
         ],
-        "rows": 35,
+        "rows": 36,
         "sourceUrls": ["https://www.vals.ai/benchmarks/biomysterybench"],
         "versions": ["1"]
       },
@@ -1046,6 +1054,7 @@
           "[\"decision/d1-ultra\",null,null,null,null,null,null,null]",
           "[\"decision/d1.2\",null,null,null,null,null,null,null]",
           "[\"decision/d1.2-ultra\",null,null,null,null,null,null,null]",
+          "[\"decision/d1.3-ultra\",null,null,null,null,null,null,null]",
           "[\"decision/decider-flash-v1.2\",null,null,null,null,null,null,null]",
           "[\"decision/decider-flash-v1.3\",null,null,null,null,null,null,null]",
           "[\"decision/decider-v1.1-27b\",null,null,null,null,null,null,null]",
@@ -1065,6 +1074,7 @@
           "[\"decision/mercury-decide\",null,null,null,null,null,null,null]",
           "[\"decision/microsoft-decision-1\",null,null,null,null,null,null,null]",
           "[\"decision/microsoft-decision-1.1\",null,null,null,null,null,null,null]",
+          "[\"decision/qwen-decision-model\",null,null,null,null,null,null,null]",
           "[\"decision/solar-decide\",null,null,null,null,null,null,null]",
           "[\"decision/solar-decide-flash\",null,null,null,null,null,null,null]",
           "[\"decision/tev1-4b-experimental\",null,null,null,null,null,null,null]",
@@ -1084,6 +1094,7 @@
           "decision/d1-ultra",
           "decision/d1.2",
           "decision/d1.2-ultra",
+          "decision/d1.3-ultra",
           "decision/decider-flash-v1.2",
           "decision/decider-flash-v1.3",
           "decision/decider-v1.1-27b",
@@ -1103,13 +1114,14 @@
           "decision/mercury-decide",
           "decision/microsoft-decision-1",
           "decision/microsoft-decision-1.1",
+          "decision/qwen-decision-model",
           "decision/solar-decide",
           "decision/solar-decide-flash",
           "decision/tev1-4b-experimental",
           "openai/gpt-6-luna",
           "openai/gpt-6.1-sol"
         ],
-        "rows": 36,
+        "rows": 38,
         "sourceUrls": ["https://www.vals.ai/benchmarks/claimbench"],
         "versions": ["1"]
       },
@@ -1390,6 +1402,7 @@
           "[\"meta/muse-wonder\",\"max\",null,null,null,null,null,null]",
           "[\"meta/muse-wonder-full\",\"max\",null,null,null,null,null,null]",
           "[\"minimax/MiniMax-M3\",null,null,null,null,null,null,null]",
+          "[\"minimax/MiniMax-M4\",\"max\",null,null,null,null,null,null]",
           "[\"openai/gpt-6-astra\",\"max\",null,null,null,null,null,null]",
           "[\"openai/gpt-6-luna\",\"max\",null,null,null,null,null,null]",
           "[\"openai/gpt-6.1-sol\",\"max\",null,null,null,null,null,null]",
@@ -1423,6 +1436,7 @@
           "meta/muse-wonder",
           "meta/muse-wonder-full",
           "minimax/MiniMax-M3",
+          "minimax/MiniMax-M4",
           "openai/gpt-6-astra",
           "openai/gpt-6-luna",
           "openai/gpt-6.1-sol",
@@ -1437,7 +1451,7 @@
           "zai/glm-5.3",
           "zai/glm-5.3-flash"
         ],
-        "rows": 31,
+        "rows": 32,
         "sourceUrls": ["https://www.vals.ai/benchmarks/code-migration-v1-1"],
         "versions": ["1.1"]
       },
@@ -1801,6 +1815,42 @@
         ],
         "rows": 9,
         "sourceUrls": ["https://www.vals.ai/benchmarks/cua_bench"],
+        "versions": ["1"]
+      },
+      {
+        "id": "cua-work",
+        "includedRetainedRows": 0,
+        "includedRows": 0,
+        "metrics": ["accuracy:percent:true"],
+        "models": [
+          "alibaba-qwen3-8-max",
+          "anthropic-claude-opus-5-5",
+          "deepseek-deepseek-v4-1-flash-1017",
+          "google-gemini-4-carbon",
+          "google-gemini-4-neon",
+          "moonshot-kimi-k3-1-pro",
+          "openai-gpt-6-2-sol"
+        ],
+        "profiles": [
+          "[\"alibaba/qwen3.8-max\",null,null,\"Vals CUA harness\",null,null,null,null]",
+          "[\"anthropic/claude-opus-5-5\",null,null,\"Vals CUA harness\",null,null,null,null]",
+          "[\"deepseek/deepseek-v4.1-flash-1017\",null,null,\"Vals CUA harness\",null,null,null,null]",
+          "[\"google/cobalt-c-high-1p00\",null,null,\"Vals CUA harness\",null,null,null,null]",
+          "[\"google/gemini-4-carbon\",null,null,\"Vals CUA harness\",null,null,null,null]",
+          "[\"kimi/kimi-k3.1-pro\",null,null,\"Vals CUA harness\",null,null,null,null]",
+          "[\"openai/gpt-6.2-sol\",null,null,\"Vals CUA harness\",null,null,null,null]"
+        ],
+        "rawLabels": [
+          "alibaba/qwen3.8-max",
+          "anthropic/claude-opus-5-5",
+          "deepseek/deepseek-v4.1-flash-1017",
+          "google/cobalt-c-high-1p00",
+          "google/gemini-4-carbon",
+          "kimi/kimi-k3.1-pro",
+          "openai/gpt-6.2-sol"
+        ],
+        "rows": 7,
+        "sourceUrls": ["https://www.vals.ai/benchmarks/cua_work"],
         "versions": ["1"]
       },
       {
@@ -2223,6 +2273,7 @@
           "[\"alibaba/qwen3.8-max\",null,null,null,null,null,null,null]",
           "[\"alibaba/qwen3.8-max-internal\",null,null,null,null,null,null,null]",
           "[\"alibaba/qwen4-max\",\"xhigh\",null,null,null,null,null,null]",
+          "[\"amazon/ergo-1.0\",\"max\",null,null,null,null,null,null]",
           "[\"anthropic/claude-fable-5-1\",\"max\",null,null,null,null,null,null]",
           "[\"anthropic/claude-fable-5-2\",\"high\",null,null,null,null,null,null]",
           "[\"anthropic/claude-haiku-5-5\",\"max\",null,null,null,null,null,null]",
@@ -2247,6 +2298,7 @@
           "[\"meta/muse-wonder-full\",\"max\",null,null,null,null,null,null]",
           "[\"minimax/MiniMax-M3\",null,null,null,null,null,null,null]",
           "[\"minimax/MiniMax-M3.1-flash\",\"max\",null,null,null,null,null,null]",
+          "[\"minimax/MiniMax-M4\",\"max\",null,null,null,null,null,null]",
           "[\"mistralai/mistral-large-4\",\"high\",null,null,null,null,null,null]",
           "[\"mistralai/mistral-large-4-oss\",\"high\",null,null,null,null,null,null]",
           "[\"openai/gpt-6-astra\",\"max\",null,null,null,null,null,null]",
@@ -2273,6 +2325,7 @@
           "alibaba/qwen3.8-max",
           "alibaba/qwen3.8-max-internal",
           "alibaba/qwen4-max",
+          "amazon/ergo-1.0",
           "anthropic/claude-fable-5-1",
           "anthropic/claude-fable-5-2",
           "anthropic/claude-haiku-5-5",
@@ -2297,6 +2350,7 @@
           "meta/muse-wonder-full",
           "minimax/MiniMax-M3",
           "minimax/MiniMax-M3.1-flash",
+          "minimax/MiniMax-M4",
           "mistralai/mistral-large-4",
           "mistralai/mistral-large-4-oss",
           "openai/gpt-6-astra",
@@ -2319,7 +2373,7 @@
           "zai/glm-5.3",
           "zai/glm-5.3-flash"
         ],
-        "rows": 48,
+        "rows": 50,
         "sourceUrls": ["https://www.vals.ai/benchmarks/emb-v1-1"],
         "versions": ["1.1"]
       },
@@ -2368,6 +2422,7 @@
         "profiles": [
           "[\"alibaba/qwen3.8-max-internal\",null,null,null,null,null,null,null]",
           "[\"alibaba/qwen4-max\",\"xhigh\",null,null,null,null,null,null]",
+          "[\"amazon/ergo-1.0\",\"max\",null,null,null,null,null,null]",
           "[\"anthropic/claude-fable-5-2\",\"high\",null,null,null,null,null,null]",
           "[\"anthropic/claude-haiku-5-5\",\"max\",null,null,null,null,null,null]",
           "[\"anthropic/claude-opus-5-5\",\"max\",null,null,null,null,null,null]",
@@ -2391,6 +2446,7 @@
           "[\"meta/muse-wonder-full\",\"max\",null,null,null,null,null,null]",
           "[\"minimax/MiniMax-M3\",null,null,null,null,null,null,null]",
           "[\"minimax/MiniMax-M3.1-flash\",\"max\",null,null,null,null,null,null]",
+          "[\"minimax/MiniMax-M4\",\"max\",null,null,null,null,null,null]",
           "[\"mistralai/mistral-large-4\",\"high\",null,null,null,null,null,null]",
           "[\"mistralai/mistral-large-4-oss\",\"high\",null,null,null,null,null,null]",
           "[\"openai/gpt-6-astra\",\"max\",null,null,null,null,null,null]",
@@ -2416,6 +2472,7 @@
         "rawLabels": [
           "alibaba/qwen3.8-max-internal",
           "alibaba/qwen4-max",
+          "amazon/ergo-1.0",
           "anthropic/claude-fable-5-2",
           "anthropic/claude-haiku-5-5",
           "anthropic/claude-opus-5-5",
@@ -2439,6 +2496,7 @@
           "meta/muse-wonder-full",
           "minimax/MiniMax-M3",
           "minimax/MiniMax-M3.1-flash",
+          "minimax/MiniMax-M4",
           "mistralai/mistral-large-4",
           "mistralai/mistral-large-4-oss",
           "openai/gpt-6-astra",
@@ -2461,7 +2519,7 @@
           "zai/glm-5.3",
           "zai/glm-5.3-flash"
         ],
-        "rows": 46,
+        "rows": 48,
         "sourceUrls": ["https://www.vals.ai/benchmarks/fabv2-1"],
         "versions": ["2.1"]
       },
@@ -2742,6 +2800,7 @@
         "profiles": [
           "[\"alibaba/qwen3.8-max-internal\",null,null,null,null,null,null,null]",
           "[\"alibaba/qwen4-max\",\"xhigh\",null,null,null,null,null,null]",
+          "[\"amazon/ergo-1.0\",\"max\",null,null,null,null,null,null]",
           "[\"anthropic/claude-fable-5-2\",\"high\",null,null,null,null,null,null]",
           "[\"anthropic/claude-haiku-5-5\",\"max\",null,null,null,null,null,null]",
           "[\"anthropic/claude-opus-5-5\",\"max\",null,null,null,null,null,null]",
@@ -2765,6 +2824,7 @@
           "[\"meta/muse-wonder-full\",\"max\",null,null,null,null,null,null]",
           "[\"minimax/MiniMax-M3\",null,null,null,null,null,null,null]",
           "[\"minimax/MiniMax-M3.1-flash\",\"max\",null,null,null,null,null,null]",
+          "[\"minimax/MiniMax-M4\",\"max\",null,null,null,null,null,null]",
           "[\"mistralai/mistral-large-4\",\"high\",null,null,null,null,null,null]",
           "[\"mistralai/mistral-large-4-oss\",\"high\",null,null,null,null,null,null]",
           "[\"openai/gpt-6-astra\",\"max\",null,null,null,null,null,null]",
@@ -2790,6 +2850,7 @@
         "rawLabels": [
           "alibaba/qwen3.8-max-internal",
           "alibaba/qwen4-max",
+          "amazon/ergo-1.0",
           "anthropic/claude-fable-5-2",
           "anthropic/claude-haiku-5-5",
           "anthropic/claude-opus-5-5",
@@ -2813,6 +2874,7 @@
           "meta/muse-wonder-full",
           "minimax/MiniMax-M3",
           "minimax/MiniMax-M3.1-flash",
+          "minimax/MiniMax-M4",
           "mistralai/mistral-large-4",
           "mistralai/mistral-large-4-oss",
           "openai/gpt-6-astra",
@@ -2835,7 +2897,7 @@
           "zai/glm-5.3",
           "zai/glm-5.3-flash"
         ],
-        "rows": 46,
+        "rows": 48,
         "sourceUrls": ["https://www.vals.ai/benchmarks/finance_index"],
         "versions": ["1"]
       },
@@ -3269,7 +3331,7 @@
       {
         "id": "hlab",
         "includedRetainedRows": 0,
-        "includedRows": 44,
+        "includedRows": 46,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "alibaba-qwen4-max",
@@ -3310,6 +3372,7 @@
         "profiles": [
           "[\"alibaba/qwen3.8-max-internal\",null,null,null,null,null,null,null]",
           "[\"alibaba/qwen4-max\",\"xhigh\",null,null,null,null,null,null]",
+          "[\"amazon/ergo-1.0\",\"max\",null,null,null,null,null,null]",
           "[\"anthropic/claude-fable-5-2\",\"high\",null,null,null,null,null,null]",
           "[\"anthropic/claude-haiku-5-5\",\"max\",null,null,null,null,null,null]",
           "[\"anthropic/claude-opus-5-5\",\"max\",null,null,null,null,null,null]",
@@ -3331,6 +3394,7 @@
           "[\"meta/muse-wonder\",\"max\",null,null,null,null,null,null]",
           "[\"meta/muse-wonder-full\",\"max\",null,null,null,null,null,null]",
           "[\"minimax/MiniMax-M3.1-flash\",\"max\",null,null,null,null,null,null]",
+          "[\"minimax/MiniMax-M4\",\"max\",null,null,null,null,null,null]",
           "[\"mistralai/mistral-large-4\",\"high\",null,null,null,null,null,null]",
           "[\"mistralai/mistral-large-4-oss\",\"high\",null,null,null,null,null,null]",
           "[\"openai/gpt-6-astra\",\"max\",null,null,null,null,null,null]",
@@ -3356,6 +3420,7 @@
         "rawLabels": [
           "alibaba/qwen3.8-max-internal",
           "alibaba/qwen4-max",
+          "amazon/ergo-1.0",
           "anthropic/claude-fable-5-2",
           "anthropic/claude-haiku-5-5",
           "anthropic/claude-opus-5-5",
@@ -3377,6 +3442,7 @@
           "meta/muse-wonder",
           "meta/muse-wonder-full",
           "minimax/MiniMax-M3.1-flash",
+          "minimax/MiniMax-M4",
           "mistralai/mistral-large-4",
           "mistralai/mistral-large-4-oss",
           "openai/gpt-6-astra",
@@ -3399,7 +3465,7 @@
           "zai/glm-5.3",
           "zai/glm-5.3-flash"
         ],
-        "rows": 44,
+        "rows": 46,
         "sourceUrls": ["https://www.vals.ai/benchmarks/hlab"],
         "versions": ["1.1"]
       },
@@ -4271,6 +4337,7 @@
         "profiles": [
           "[\"alibaba/qwen3.8-max-internal\",null,null,null,null,null,null,null]",
           "[\"alibaba/qwen4-max\",\"xhigh\",null,null,null,null,null,null]",
+          "[\"amazon/ergo-1.0\",\"max\",null,null,null,null,null,null]",
           "[\"anthropic/claude-fable-5-2\",\"high\",null,null,null,null,null,null]",
           "[\"anthropic/claude-haiku-5-5\",\"max\",null,null,null,null,null,null]",
           "[\"anthropic/claude-opus-5-5\",\"max\",null,null,null,null,null,null]",
@@ -4292,6 +4359,7 @@
           "[\"meta/muse-wonder\",\"max\",null,null,null,null,null,null]",
           "[\"meta/muse-wonder-full\",\"max\",null,null,null,null,null,null]",
           "[\"minimax/MiniMax-M3.1-flash\",\"max\",null,null,null,null,null,null]",
+          "[\"minimax/MiniMax-M4\",\"max\",null,null,null,null,null,null]",
           "[\"mistralai/mistral-large-4\",\"high\",null,null,null,null,null,null]",
           "[\"mistralai/mistral-large-4-oss\",\"high\",null,null,null,null,null,null]",
           "[\"openai/gpt-6-astra\",\"max\",null,null,null,null,null,null]",
@@ -4317,6 +4385,7 @@
         "rawLabels": [
           "alibaba/qwen3.8-max-internal",
           "alibaba/qwen4-max",
+          "amazon/ergo-1.0",
           "anthropic/claude-fable-5-2",
           "anthropic/claude-haiku-5-5",
           "anthropic/claude-opus-5-5",
@@ -4338,6 +4407,7 @@
           "meta/muse-wonder",
           "meta/muse-wonder-full",
           "minimax/MiniMax-M3.1-flash",
+          "minimax/MiniMax-M4",
           "mistralai/mistral-large-4",
           "mistralai/mistral-large-4-oss",
           "openai/gpt-6-astra",
@@ -4360,14 +4430,14 @@
           "zai/glm-5.3",
           "zai/glm-5.3-flash"
         ],
-        "rows": 44,
+        "rows": 46,
         "sourceUrls": ["https://www.vals.ai/benchmarks/legal_index"],
         "versions": ["1"]
       },
       {
         "id": "legal-research",
         "includedRetainedRows": 0,
-        "includedRows": 101,
+        "includedRows": 103,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "alibaba-qwen3-6-plus",
@@ -4450,6 +4520,7 @@
           "[\"alibaba/qwen3.8-max\",null,null,null,null,null,null,null]",
           "[\"alibaba/qwen3.8-max-internal\",null,null,null,null,null,null,null]",
           "[\"alibaba/qwen4-max\",\"xhigh\",null,null,null,null,null,null]",
+          "[\"amazon/ergo-1.0\",\"max\",null,null,null,null,null,null]",
           "[\"ant/ling-3.0-flash-2607\",null,null,null,null,null,null,null]",
           "[\"ant/ling-3.0-flash-af-rc3\",null,null,null,null,null,null,null]",
           "[\"anthropic/claude-fable-5\",\"max\",null,null,null,null,null,null]",
@@ -4506,6 +4577,7 @@
           "[\"minimax/MiniMax-M2.7\",null,null,null,null,null,null,null]",
           "[\"minimax/MiniMax-M3\",null,null,null,null,null,null,null]",
           "[\"minimax/MiniMax-M3.1-flash\",\"max\",null,null,null,null,null,null]",
+          "[\"minimax/MiniMax-M4\",\"max\",null,null,null,null,null,null]",
           "[\"mistralai/mistral-large-4\",\"high\",null,null,null,null,null,null]",
           "[\"mistralai/mistral-large-4-oss\",\"high\",null,null,null,null,null,null]",
           "[\"mistralai/mistral-medium-3.5\",\"high\",null,null,null,null,null,null]",
@@ -4553,6 +4625,7 @@
           "alibaba/qwen3.8-max",
           "alibaba/qwen3.8-max-internal",
           "alibaba/qwen4-max",
+          "amazon/ergo-1.0",
           "ant/ling-3.0-flash-2607",
           "ant/ling-3.0-flash-af-rc3",
           "anthropic/claude-fable-5",
@@ -4609,6 +4682,7 @@
           "minimax/MiniMax-M2.7",
           "minimax/MiniMax-M3",
           "minimax/MiniMax-M3.1-flash",
+          "minimax/MiniMax-M4",
           "mistralai/mistral-large-4",
           "mistralai/mistral-large-4-oss",
           "mistralai/mistral-medium-3.5",
@@ -4648,7 +4722,7 @@
           "zai/glm-5.3-flash",
           "zai/glm-legal"
         ],
-        "rows": 101,
+        "rows": 103,
         "sourceUrls": ["https://www.vals.ai/benchmarks/legal_research"],
         "versions": ["1"]
       },
@@ -6919,6 +6993,7 @@
         ],
         "profiles": [
           "[\"alibaba/qwen3.8-max\",null,null,null,null,null,null,null]",
+          "[\"amazon/ergo-1.0\",\"max\",null,null,null,null,null,null]",
           "[\"anthropic/claude-fable-5-1\",\"max\",null,null,null,null,null,null]",
           "[\"anthropic/claude-fable-5-2\",\"high\",null,null,null,null,null,null]",
           "[\"anthropic/claude-haiku-5-5\",\"max\",null,null,null,null,null,null]",
@@ -6956,6 +7031,7 @@
         ],
         "rawLabels": [
           "alibaba/qwen3.8-max",
+          "amazon/ergo-1.0",
           "anthropic/claude-fable-5-1",
           "anthropic/claude-fable-5-2",
           "anthropic/claude-haiku-5-5",
@@ -6991,7 +7067,7 @@
           "xiaomi/mimo-v2.6-pro",
           "zai/glm-5.3"
         ],
-        "rows": 35,
+        "rows": 36,
         "sourceUrls": ["https://www.vals.ai/benchmarks/mysterymechanism"],
         "versions": ["1"]
       },
@@ -7622,9 +7698,12 @@
         "models": [],
         "profiles": [
           "[\"decision/bison-1\",null,null,\"rctbench\",null,null,null,null]",
+          "[\"decision/classify-1\",null,null,\"rctbench\",null,null,null,null]",
           "[\"decision/clef\",null,null,\"rctbench\",null,null,null,null]",
+          "[\"decision/clef-omni\",null,null,\"rctbench\",null,null,null,null]",
           "[\"decision/d1.2\",null,null,\"rctbench\",null,null,null,null]",
           "[\"decision/d1.2-ultra\",null,null,\"rctbench\",null,null,null,null]",
+          "[\"decision/d1.3-ultra\",null,null,\"rctbench\",null,null,null,null]",
           "[\"decision/decider-flash-v1.2\",null,null,\"rctbench\",null,null,null,null]",
           "[\"decision/decider-flash-v1.3\",null,null,\"rctbench\",null,null,null,null]",
           "[\"decision/decider-v1.2\",null,null,\"rctbench\",null,null,null,null]",
@@ -7636,13 +7715,17 @@
           "[\"decision/gpt-6-luna\",null,null,\"rctbench\",null,null,null,null]",
           "[\"decision/groundhog-1\",null,null,\"rctbench\",null,null,null,null]",
           "[\"decision/jev-1.13.0\",null,null,\"rctbench\",null,null,null,null]",
-          "[\"decision/jev-1.14\",null,null,\"rctbench\",null,null,null,null]"
+          "[\"decision/jev-1.14\",null,null,\"rctbench\",null,null,null,null]",
+          "[\"decision/qwen-decision-model\",null,null,\"rctbench\",null,null,null,null]"
         ],
         "rawLabels": [
           "decision/bison-1",
+          "decision/classify-1",
           "decision/clef",
+          "decision/clef-omni",
           "decision/d1.2",
           "decision/d1.2-ultra",
+          "decision/d1.3-ultra",
           "decision/decider-flash-v1.2",
           "decision/decider-flash-v1.3",
           "decision/decider-v1.2",
@@ -7654,9 +7737,10 @@
           "decision/gpt-6-luna",
           "decision/groundhog-1",
           "decision/jev-1.13.0",
-          "decision/jev-1.14"
+          "decision/jev-1.14",
+          "decision/qwen-decision-model"
         ],
-        "rows": 16,
+        "rows": 20,
         "sourceUrls": ["https://www.vals.ai/benchmarks/rctbench"],
         "versions": ["1"]
       },
@@ -7665,46 +7749,70 @@
         "includedRetainedRows": 0,
         "includedRows": 0,
         "metrics": ["accuracy:percent:true"],
-        "models": [
-          "alibaba-qwen3-8-max",
-          "anthropic-claude-fable-5-1",
-          "anthropic-claude-opus-5-5",
-          "deepseek-deepseek-v4-1-flash-1017",
-          "google-gemini-4-argon",
-          "meta-muse-wonder-full",
-          "moonshot-kimi-k3-1-pro",
-          "openai-gpt-6-1-sol",
-          "openai-gpt-6-2-astra",
-          "openai-gpt-6-astra",
-          "xai-grok-4-7"
-        ],
+        "models": [],
         "profiles": [
-          "[\"alibaba/qwen3.8-max\",\"high\",null,\"qwen-code\",null,null,null,null]",
-          "[\"anthropic/claude-fable-5-1\",\"max\",null,\"claude-code\",null,null,null,null]",
-          "[\"anthropic/claude-opus-5-5\",\"max\",null,\"claude-code\",null,null,null,null]",
-          "[\"deepseek/deepseek-v4.1-flash-1017\",\"max\",null,\"opencode\",null,null,null,null]",
-          "[\"google/gemini-4-argon\",\"high\",null,\"antigravity\",null,null,null,null]",
-          "[\"grok/grok-4.7\",\"xhigh\",null,\"grok-build\",null,null,null,null]",
-          "[\"kimi/kimi-k3.1-pro\",\"max\",null,\"kimi-code\",null,null,null,null]",
-          "[\"meta/muse-wonder-full\",\"max\",null,\"muse-code\",null,null,null,null]",
-          "[\"openai/gpt-6-astra\",\"max\",null,\"codex\",null,null,null,null]",
-          "[\"openai/gpt-6.1-sol\",\"max\",null,\"codex\",null,null,null,null]",
-          "[\"openai/gpt-6.2-astra\",\"max\",null,\"codex\",null,null,null,null]"
+          "[\"alibaba/qwen3.8-max::high\",\"high\",null,\"qwen-code\",null,null,null,null]",
+          "[\"alibaba/qwen3.8-max::low\",\"low\",null,\"qwen-code\",null,null,null,null]",
+          "[\"anthropic/claude-fable-5-1::low\",\"low\",null,\"claude-code\",null,null,null,null]",
+          "[\"anthropic/claude-fable-5-1::max\",\"max\",null,\"claude-code\",null,null,null,null]",
+          "[\"anthropic/claude-fable-5-2::low\",\"low\",null,\"claude-code\",null,null,null,null]",
+          "[\"anthropic/claude-fable-5-2::max\",\"max\",null,\"claude-code\",null,null,null,null]",
+          "[\"anthropic/claude-opus-5-5::low\",\"low\",null,\"claude-code\",null,null,null,null]",
+          "[\"anthropic/claude-opus-5-5::max\",\"max\",null,\"claude-code\",null,null,null,null]",
+          "[\"deepseek/deepseek-v4.1-flash-1017::low\",\"low\",null,\"opencode\",null,null,null,null]",
+          "[\"deepseek/deepseek-v4.1-flash-1017::max\",\"max\",null,\"opencode\",null,null,null,null]",
+          "[\"google/cobalt-c-high-1p00::high\",\"high\",null,\"antigravity\",null,null,null,null]",
+          "[\"google/cobalt-c-high-1p00::low\",\"low\",null,\"antigravity\",null,null,null,null]",
+          "[\"google/gemini-4-argon::high\",\"high\",null,\"antigravity\",null,null,null,null]",
+          "[\"google/gemini-4-argon::low\",\"low\",null,\"antigravity\",null,null,null,null]",
+          "[\"google/gemini-4-carbon::high\",\"high\",null,\"antigravity\",null,null,null,null]",
+          "[\"google/gemini-4-carbon::low\",\"low\",null,\"antigravity\",null,null,null,null]",
+          "[\"google/gemini-4-hydrogen::high\",\"high\",null,\"antigravity\",null,null,null,null]",
+          "[\"google/gemini-4-hydrogen::low\",\"low\",null,\"antigravity\",null,null,null,null]",
+          "[\"grok/grok-4.7::low\",\"low\",null,\"grok-build\",null,null,null,null]",
+          "[\"grok/grok-4.7::xhigh\",\"xhigh\",null,\"grok-build\",null,null,null,null]",
+          "[\"kimi/kimi-k3.1-pro::low\",\"low\",null,\"kimi-code\",null,null,null,null]",
+          "[\"kimi/kimi-k3.1-pro::max\",\"max\",null,\"kimi-code\",null,null,null,null]",
+          "[\"meta/muse-wonder-full::max\",\"max\",null,\"muse-code\",null,null,null,null]",
+          "[\"openai/gpt-6-astra::low\",\"low\",null,\"codex\",null,null,null,null]",
+          "[\"openai/gpt-6-astra::max\",\"max\",null,\"codex\",null,null,null,null]",
+          "[\"openai/gpt-6.1-sol::low\",\"low\",null,\"codex\",null,null,null,null]",
+          "[\"openai/gpt-6.1-sol::max\",\"max\",null,\"codex\",null,null,null,null]",
+          "[\"openai/gpt-6.2-astra::low\",\"low\",null,\"codex\",null,null,null,null]",
+          "[\"openai/gpt-6.2-astra::max\",\"max\",null,\"codex\",null,null,null,null]"
         ],
         "rawLabels": [
-          "alibaba/qwen3.8-max",
-          "anthropic/claude-fable-5-1",
-          "anthropic/claude-opus-5-5",
-          "deepseek/deepseek-v4.1-flash-1017",
-          "google/gemini-4-argon",
-          "grok/grok-4.7",
-          "kimi/kimi-k3.1-pro",
-          "meta/muse-wonder-full",
-          "openai/gpt-6-astra",
-          "openai/gpt-6.1-sol",
-          "openai/gpt-6.2-astra"
+          "alibaba/qwen3.8-max::high",
+          "alibaba/qwen3.8-max::low",
+          "anthropic/claude-fable-5-1::low",
+          "anthropic/claude-fable-5-1::max",
+          "anthropic/claude-fable-5-2::low",
+          "anthropic/claude-fable-5-2::max",
+          "anthropic/claude-opus-5-5::low",
+          "anthropic/claude-opus-5-5::max",
+          "deepseek/deepseek-v4.1-flash-1017::low",
+          "deepseek/deepseek-v4.1-flash-1017::max",
+          "google/cobalt-c-high-1p00::high",
+          "google/cobalt-c-high-1p00::low",
+          "google/gemini-4-argon::high",
+          "google/gemini-4-argon::low",
+          "google/gemini-4-carbon::high",
+          "google/gemini-4-carbon::low",
+          "google/gemini-4-hydrogen::high",
+          "google/gemini-4-hydrogen::low",
+          "grok/grok-4.7::low",
+          "grok/grok-4.7::xhigh",
+          "kimi/kimi-k3.1-pro::low",
+          "kimi/kimi-k3.1-pro::max",
+          "meta/muse-wonder-full::max",
+          "openai/gpt-6-astra::low",
+          "openai/gpt-6-astra::max",
+          "openai/gpt-6.1-sol::low",
+          "openai/gpt-6.1-sol::max",
+          "openai/gpt-6.2-astra::low",
+          "openai/gpt-6.2-astra::max"
         ],
-        "rows": 11,
+        "rows": 29,
         "sourceUrls": ["https://www.vals.ai/benchmarks/robo_bench"],
         "versions": ["1"]
       },
@@ -7839,6 +7947,7 @@
           "xiaomi-mimo-v2-6-flash"
         ],
         "profiles": [
+          "[\"amazon/ergo-1.0\",\"max\",null,null,null,null,null,null]",
           "[\"anthropic/claude-fable-5-2\",\"high\",null,null,null,null,null,null]",
           "[\"anthropic/claude-haiku-5-5\",\"max\",null,null,null,null,null,null]",
           "[\"anthropic/claude-opus-5\",\"max\",null,null,null,null,null,null]",
@@ -7870,6 +7979,7 @@
           "[\"xiaomi/mimo-v2.6-flash\",null,null,null,null,null,null,null]"
         ],
         "rawLabels": [
+          "amazon/ergo-1.0",
           "anthropic/claude-fable-5-2",
           "anthropic/claude-haiku-5-5",
           "anthropic/claude-opus-5",
@@ -7900,7 +8010,7 @@
           "thinkingmachines/inkling-mini-1117",
           "xiaomi/mimo-v2.6-flash"
         ],
-        "rows": 29,
+        "rows": 30,
         "sourceUrls": ["https://www.vals.ai/benchmarks/science_index"],
         "versions": ["1.0"]
       },
@@ -8415,6 +8525,7 @@
           "[\"meta/muse-wonder-full\",\"max\",null,null,null,null,null,null]",
           "[\"meta/muse_spark_1_3_max\",\"max\",null,null,null,null,null,null]",
           "[\"minimax/MiniMax-M3\",null,null,null,null,null,null,null]",
+          "[\"minimax/MiniMax-M4\",\"max\",null,null,null,null,null,null]",
           "[\"mistralai/mistral-large-4\",\"high\",null,null,null,null,null,null]",
           "[\"openai/gpt-6-astra\",\"max\",null,null,null,null,null,null]",
           "[\"openai/gpt-6-luna\",\"max\",null,null,null,null,null,null]",
@@ -8440,6 +8551,7 @@
           "meta/muse-wonder-full",
           "meta/muse_spark_1_3_max",
           "minimax/MiniMax-M3",
+          "minimax/MiniMax-M4",
           "mistralai/mistral-large-4",
           "openai/gpt-6-astra",
           "openai/gpt-6-luna",
@@ -8449,7 +8561,7 @@
           "thinkingmachines/inkling-mini-1117",
           "xiaomi/mimo-v2.6-pro"
         ],
-        "rows": 23,
+        "rows": 24,
         "sourceUrls": ["https://www.vals.ai/benchmarks/swebench-multimodal"],
         "versions": ["1"]
       },
@@ -8535,6 +8647,7 @@
           "[\"alibaba/qwen3.8-max\",null,null,null,null,null,null,null]",
           "[\"alibaba/qwen3.8-max-internal\",null,null,null,null,null,null,null]",
           "[\"alibaba/qwen4-max\",\"xhigh\",null,null,null,null,null,null]",
+          "[\"amazon/ergo-1.0\",\"max\",null,null,null,null,null,null]",
           "[\"ant/ling-3.0-flash-af-rc3\",null,null,null,null,null,null,null]",
           "[\"anthropic/claude-fable-5\",\"max\",null,null,null,null,null,null]",
           "[\"anthropic/claude-fable-5-1\",\"max\",null,null,null,null,null,null]",
@@ -8588,6 +8701,7 @@
           "[\"minimax/MiniMax-M2.7\",null,null,null,null,null,null,null]",
           "[\"minimax/MiniMax-M3\",null,null,null,null,null,null,null]",
           "[\"minimax/MiniMax-M3.1-flash\",\"max\",null,null,null,null,null,null]",
+          "[\"minimax/MiniMax-M4\",\"max\",null,null,null,null,null,null]",
           "[\"mistralai/mistral-large-4\",\"high\",null,null,null,null,null,null]",
           "[\"mistralai/mistral-large-4-oss\",\"high\",null,null,null,null,null,null]",
           "[\"mistralai/mistral-medium-3.5\",\"high\",null,null,null,null,null,null]",
@@ -8628,6 +8742,7 @@
           "alibaba/qwen3.8-max",
           "alibaba/qwen3.8-max-internal",
           "alibaba/qwen4-max",
+          "amazon/ergo-1.0",
           "ant/ling-3.0-flash-af-rc3",
           "anthropic/claude-fable-5",
           "anthropic/claude-fable-5-1",
@@ -8681,6 +8796,7 @@
           "minimax/MiniMax-M2.7",
           "minimax/MiniMax-M3",
           "minimax/MiniMax-M3.1-flash",
+          "minimax/MiniMax-M4",
           "mistralai/mistral-large-4",
           "mistralai/mistral-large-4-oss",
           "mistralai/mistral-medium-3.5",
@@ -8713,7 +8829,7 @@
           "zai/glm-5.3",
           "zai/glm-5.3-flash"
         ],
-        "rows": 91,
+        "rows": 93,
         "sourceUrls": ["https://www.vals.ai/benchmarks/tax_agent_bench"],
         "versions": ["1"]
       },
@@ -9452,7 +9568,7 @@
       {
         "id": "terminal-bench-4-0",
         "includedRetainedRows": 0,
-        "includedRows": 70,
+        "includedRows": 72,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "alibaba-qwen3-8-max",
@@ -9515,6 +9631,7 @@
           "[\"alibaba/qwen3.8-max\",null,null,null,null,null,null,null]",
           "[\"alibaba/qwen3.8-max-internal\",null,null,null,null,null,null,null]",
           "[\"alibaba/qwen4-max\",\"xhigh\",null,null,null,null,null,null]",
+          "[\"amazon/ergo-1.0\",\"max\",null,null,null,null,null,null]",
           "[\"anthropic/claude-fable-5\",\"max\",null,null,null,null,null,null]",
           "[\"anthropic/claude-fable-5-1\",\"max\",null,null,null,null,null,null]",
           "[\"anthropic/claude-fable-5-2\",\"high\",null,null,null,null,null,null]",
@@ -9555,6 +9672,7 @@
           "[\"meta/muse_spark_1_3_max\",\"max\",null,null,null,null,null,null]",
           "[\"minimax/MiniMax-M3\",null,null,null,null,null,null,null]",
           "[\"minimax/MiniMax-M3.1-flash\",\"max\",null,null,null,null,null,null]",
+          "[\"minimax/MiniMax-M4\",\"max\",null,null,null,null,null,null]",
           "[\"mistralai/mistral-large-4\",\"high\",null,null,null,null,null,null]",
           "[\"mistralai/mistral-large-4-oss\",\"high\",null,null,null,null,null,null]",
           "[\"openai/gpt-5.4-mini-2026-03-17\",\"xhigh\",null,null,null,null,null,null]",
@@ -9587,6 +9705,7 @@
           "alibaba/qwen3.8-max",
           "alibaba/qwen3.8-max-internal",
           "alibaba/qwen4-max",
+          "amazon/ergo-1.0",
           "anthropic/claude-fable-5",
           "anthropic/claude-fable-5-1",
           "anthropic/claude-fable-5-2",
@@ -9627,6 +9746,7 @@
           "meta/muse_spark_1_3_max",
           "minimax/MiniMax-M3",
           "minimax/MiniMax-M3.1-flash",
+          "minimax/MiniMax-M4",
           "mistralai/mistral-large-4",
           "mistralai/mistral-large-4-oss",
           "openai/gpt-5.4-mini-2026-03-17",
@@ -9655,7 +9775,7 @@
           "zai/glm-5.3",
           "zai/glm-5.3-flash"
         ],
-        "rows": 70,
+        "rows": 72,
         "sourceUrls": ["https://www.vals.ai/benchmarks/terminal-bench-4"],
         "versions": ["4.0"]
       },
@@ -9709,6 +9829,7 @@
         "profiles": [
           "[\"alibaba/qwen3.8-27b\",\"xhigh\",null,\"Mini-SWE-agent\",null,null,null,null]",
           "[\"alibaba/qwen3.8-max\",null,null,\"Mini-SWE-agent\",null,null,null,null]",
+          "[\"amazon/ergo-1.0\",\"max\",null,\"Mini-SWE-agent\",null,null,null,null]",
           "[\"anthropic/claude-fable-5\",\"max\",null,\"Mini-SWE-agent\",null,null,null,null]",
           "[\"anthropic/claude-fable-5-1\",\"max\",null,\"Mini-SWE-agent\",null,null,null,null]",
           "[\"anthropic/claude-fable-5-2\",\"high\",null,\"Mini-SWE-agent\",null,null,null,null]",
@@ -9738,6 +9859,7 @@
           "[\"meta/muse-wonder-full\",\"max\",null,\"Mini-SWE-agent\",null,null,null,null]",
           "[\"meta/muse_spark_1_3\",\"xhigh\",null,\"Mini-SWE-agent\",null,null,null,null]",
           "[\"meta/muse_spark_1_3_max\",\"max\",null,\"Mini-SWE-agent\",null,null,null,null]",
+          "[\"minimax/MiniMax-M4\",\"max\",null,\"Mini-SWE-agent\",null,null,null,null]",
           "[\"openai/gpt-5.6-luna\",\"max\",null,\"Mini-SWE-agent\",null,null,null,null]",
           "[\"openai/gpt-5.6-sol\",\"max\",null,\"Mini-SWE-agent\",null,null,null,null]",
           "[\"openai/gpt-5.6-terra\",\"max\",null,\"Mini-SWE-agent\",null,null,null,null]",
@@ -9749,7 +9871,6 @@
           "[\"openai/gpt-6.2-sol\",\"max\",null,\"Mini-SWE-agent\",null,null,null,null]",
           "[\"reflection/Beam-1.0\",null,null,\"Mini-SWE-agent\",null,null,null,null]",
           "[\"stepfun/step-5-preview\",null,null,\"Mini-SWE-agent\",null,null,null,null]",
-          "[\"tencent/hy4-preview\",null,null,\"Terminus 2\",null,null,null,null]",
           "[\"thinkingmachines/inkling-2-small\",null,null,\"Mini-SWE-agent\",null,null,null,null]",
           "[\"thinkingmachines/inkling-mini-1117\",null,null,\"Mini-SWE-agent\",null,null,null,null]",
           "[\"xiaomi/mimo-v2.6-flash\",null,null,\"Mini-SWE-agent\",null,null,null,null]",
@@ -9760,6 +9881,7 @@
         "rawLabels": [
           "alibaba/qwen3.8-27b",
           "alibaba/qwen3.8-max",
+          "amazon/ergo-1.0",
           "anthropic/claude-fable-5",
           "anthropic/claude-fable-5-1",
           "anthropic/claude-fable-5-2",
@@ -9789,6 +9911,7 @@
           "meta/muse-wonder-full",
           "meta/muse_spark_1_3",
           "meta/muse_spark_1_3_max",
+          "minimax/MiniMax-M4",
           "openai/gpt-5.6-luna",
           "openai/gpt-5.6-sol",
           "openai/gpt-5.6-terra",
@@ -9800,7 +9923,6 @@
           "openai/gpt-6.2-sol",
           "reflection/Beam-1.0",
           "stepfun/step-5-preview",
-          "tencent/hy4-preview",
           "thinkingmachines/inkling-2-small",
           "thinkingmachines/inkling-mini-1117",
           "xiaomi/mimo-v2.6-flash",
@@ -9808,7 +9930,7 @@
           "zai/glm-5.3",
           "zai/glm-5.3-flash"
         ],
-        "rows": 49,
+        "rows": 50,
         "sourceUrls": ["https://www.vals.ai/benchmarks/terminal-bench-science"],
         "versions": ["0.1"]
       },
@@ -9909,6 +10031,7 @@
         "profiles": [
           "[\"alibaba/qwen3.8-max-internal\",null,null,null,null,null,null,null]",
           "[\"alibaba/qwen4-max\",\"xhigh\",null,null,null,null,null,null]",
+          "[\"amazon/ergo-1.0\",\"max\",null,null,null,null,null,null]",
           "[\"anthropic/claude-fable-5-2\",\"high\",null,null,null,null,null,null]",
           "[\"anthropic/claude-haiku-5-5\",\"max\",null,null,null,null,null,null]",
           "[\"anthropic/claude-opus-5-5\",\"max\",null,null,null,null,null,null]",
@@ -9930,6 +10053,7 @@
           "[\"meta/muse-wonder\",\"max\",null,null,null,null,null,null]",
           "[\"meta/muse-wonder-full\",\"max\",null,null,null,null,null,null]",
           "[\"minimax/MiniMax-M3.1-flash\",\"max\",null,null,null,null,null,null]",
+          "[\"minimax/MiniMax-M4\",\"max\",null,null,null,null,null,null]",
           "[\"mistralai/mistral-large-4-oss\",\"high\",null,null,null,null,null,null]",
           "[\"openai/gpt-6-astra\",\"max\",null,null,null,null,null,null]",
           "[\"openai/gpt-6-luna\",\"max\",null,null,null,null,null,null]",
@@ -9954,6 +10078,7 @@
         "rawLabels": [
           "alibaba/qwen3.8-max-internal",
           "alibaba/qwen4-max",
+          "amazon/ergo-1.0",
           "anthropic/claude-fable-5-2",
           "anthropic/claude-haiku-5-5",
           "anthropic/claude-opus-5-5",
@@ -9975,6 +10100,7 @@
           "meta/muse-wonder",
           "meta/muse-wonder-full",
           "minimax/MiniMax-M3.1-flash",
+          "minimax/MiniMax-M4",
           "mistralai/mistral-large-4-oss",
           "openai/gpt-6-astra",
           "openai/gpt-6-luna",
@@ -9996,7 +10122,7 @@
           "zai/glm-5.3",
           "zai/glm-5.3-flash"
         ],
-        "rows": 43,
+        "rows": 45,
         "sourceUrls": ["https://www.vals.ai/benchmarks/vals_index"],
         "versions": ["2.2"]
       },
@@ -10553,7 +10679,7 @@
           "zai/glm-5.3-flash"
         ],
         "rows": 134,
-        "sourceUrls": ["https://www.vals.ai/benchmarks/vibe-code"],
+        "sourceUrls": ["https://www.vals.ai/benchmarks/vibe-code-v1-1"],
         "versions": ["1.1"]
       },
       {
@@ -10605,7 +10731,7 @@
       {
         "id": "vibe-code-bench-v1-1-1",
         "includedRetainedRows": 0,
-        "includedRows": 51,
+        "includedRows": 53,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "alibaba-qwen4-max",
@@ -10651,6 +10777,7 @@
         "profiles": [
           "[\"alibaba/qwen3.8-max-internal\",null,null,\"OpenHands\",null,null,null,null]",
           "[\"alibaba/qwen4-max\",\"xhigh\",null,\"OpenHands\",null,null,null,null]",
+          "[\"amazon/ergo-1.0\",\"max\",null,\"OpenHands\",null,null,null,null]",
           "[\"anthropic/claude-fable-5\",\"max\",null,\"OpenHands\",null,null,null,null]",
           "[\"anthropic/claude-fable-5-1\",\"max\",null,\"OpenHands\",null,null,null,null]",
           "[\"anthropic/claude-fable-5-2\",\"high\",null,\"OpenHands\",null,null,null,null]",
@@ -10679,6 +10806,7 @@
           "[\"meta/muse_spark_1_3\",\"xhigh\",null,\"OpenHands\",null,null,null,null]",
           "[\"meta/muse_spark_1_3_max\",\"max\",null,\"OpenHands\",null,null,null,null]",
           "[\"minimax/MiniMax-M3.1-flash\",\"max\",null,\"OpenHands\",null,null,null,null]",
+          "[\"minimax/MiniMax-M4\",\"max\",null,\"OpenHands\",null,null,null,null]",
           "[\"mistralai/mistral-large-4-oss\",\"high\",null,\"OpenHands\",null,null,null,null]",
           "[\"openai/gpt-6-astra\",\"max\",null,\"OpenHands\",null,null,null,null]",
           "[\"openai/gpt-6-luna\",\"max\",null,\"OpenHands\",null,null,null,null]",
@@ -10704,6 +10832,7 @@
         "rawLabels": [
           "alibaba/qwen3.8-max-internal",
           "alibaba/qwen4-max",
+          "amazon/ergo-1.0",
           "anthropic/claude-fable-5",
           "anthropic/claude-fable-5-1",
           "anthropic/claude-fable-5-2",
@@ -10732,6 +10861,7 @@
           "meta/muse_spark_1_3",
           "meta/muse_spark_1_3_max",
           "minimax/MiniMax-M3.1-flash",
+          "minimax/MiniMax-M4",
           "mistralai/mistral-large-4-oss",
           "openai/gpt-6-astra",
           "openai/gpt-6-luna",
@@ -10754,7 +10884,7 @@
           "zai/glm-5.3",
           "zai/glm-5.3-flash"
         ],
-        "rows": 51,
+        "rows": 53,
         "sourceUrls": ["https://www.vals.ai/benchmarks/vibe-code-v1-1-1"],
         "versions": ["1.1.1"]
       },
@@ -10867,7 +10997,7 @@
         "versions": ["1"]
       }
     ],
-    "observedAt": "2026-11-30T00:03:40.404Z",
+    "observedAt": "2026-12-05T10:14:44.831Z",
     "sourceId": "vals-ai"
   }
 }

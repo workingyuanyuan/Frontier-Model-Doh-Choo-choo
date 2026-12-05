@@ -4,8 +4,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## agents-last-exam
 
-- Checked: 2026-11-30T00:03:38.747Z
-- Stored score snapshot: 2026-11-30T00:03:37.372Z
+- Checked: 2026-12-05T10:10:51.507Z
+- Stored score snapshot: 2026-12-05T10:10:50.613Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |
@@ -14,8 +14,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## anthropic-releases
 
-- Checked: 2026-11-30T00:04:00.964Z
-- Stored score snapshot: 2026-11-30T00:03:58.292Z
+- Checked: 2026-12-05T10:11:08.800Z
+- Stored score snapshot: 2026-12-05T10:11:06.084Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |
@@ -24,8 +24,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## arc-prize
 
-- Checked: 2026-11-30T00:03:33.090Z
-- Stored score snapshot: 2026-11-30T00:03:30.808Z
+- Checked: 2026-12-05T10:10:45.042Z
+- Stored score snapshot: 2026-12-05T10:10:43.386Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |
@@ -34,64 +34,30 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## artificial-analysis
 
-- Checked: 2026-11-30T00:02:52.301Z
-- Stored score snapshot: 2026-11-30T00:01:46.204Z
+- Checked: 2026-12-05T10:10:06.206Z
+- Stored score snapshot: 2026-12-05T10:08:26.461Z
 - Scope: live-catalog-and-snapshot
 
-| Finding                           | Benchmark                              | Detail                                                                                                                            |
-| --------------------------------- | -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| models-lost                       | aa-briefcase                           | 96 -\> 95; missing 1: sk-telecom-a-x-k2                                                                                           |
-| profiles-lost                     | aa-briefcase                           | 225 -\> 227; missing 1: \["A.X-K2",null,"reasoning",null,null,null,null,262144\]                                                  |
-| models-lost                       | aa-lcr                                 | 86 -\> 85; missing 1: sk-telecom-a-x-k2                                                                                           |
-| profiles-lost                     | aa-lcr                                 | 258 -\> 258; missing 1: \["A.X-K2",null,"reasoning",null,null,null,null,262144\]                                                  |
-| models-lost                       | aa-omniscience                         | 72 -\> 71; missing 1: sk-telecom-a-x-k2                                                                                           |
-| profiles-lost                     | aa-omniscience                         | 308 -\> 312; missing 2: \["A.X-K2",null,"reasoning",null,null,null,null,262144\], \["A.X-K2",null,null,null,null,null,null,null\] |
-| models-lost                       | artificial-analysis-intelligence-index | 69 -\> 68; missing 1: sk-telecom-a-x-k2                                                                                           |
-| profiles-lost                     | artificial-analysis-intelligence-index | 144 -\> 146; missing 1: \["A.X-K2",null,"reasoning",null,null,null,null,null\]                                                    |
-| models-lost                       | critpt                                 | 88 -\> 87; missing 1: sk-telecom-a-x-k2                                                                                           |
-| profiles-lost                     | critpt                                 | 260 -\> 260; missing 1: \["A.X-K2",null,"reasoning",null,null,null,null,262144\]                                                  |
-| models-lost                       | frontier-code-2-0                      | 70 -\> 69; missing 1: sk-telecom-a-x-k2                                                                                           |
-| profiles-lost                     | frontier-code-2-0                      | 145 -\> 147; missing 1: \["A.X-K2",null,"reasoning","Artificial Analysis Stirrup",true,null,3,262144\]                            |
-| models-lost                       | gdp-pdf                                | 94 -\> 93; missing 1: sk-telecom-a-x-k2                                                                                           |
-| profiles-lost                     | gdp-pdf                                | 220 -\> 222; missing 1: \["A.X-K2",null,"reasoning","Artificial Analysis GDP.pdf",null,null,5,262144\]                            |
-| models-lost                       | gdpval-aa                              | 87 -\> 86; missing 1: sk-telecom-a-x-k2                                                                                           |
-| profiles-lost                     | gdpval-aa                              | 210 -\> 211; missing 1: \["A.X-K2",null,"reasoning",null,null,null,null,262144\]                                                  |
-| models-lost                       | gpqa-diamond                           | 64 -\> 63; missing 1: sk-telecom-a-x-k2                                                                                           |
-| profiles-lost                     | gpqa-diamond                           | 184 -\> 184; missing 1: \["A.X-K2",null,"reasoning",null,null,null,null,262144\]                                                  |
-| models-lost                       | hle-diamond                            | 74 -\> 73; missing 1: sk-telecom-a-x-k2                                                                                           |
-| profiles-lost                     | hle-diamond                            | 166 -\> 168; missing 1: \["A.X-K2",null,"reasoning",null,false,null,1,262144\]                                                    |
-| models-lost                       | humanitys-last-exam                    | 86 -\> 85; missing 1: sk-telecom-a-x-k2                                                                                           |
-| profiles-lost                     | humanitys-last-exam                    | 258 -\> 258; missing 1: \["A.X-K2",null,"reasoning",null,null,null,null,262144\]                                                  |
-| models-lost                       | scicode                                | 81 -\> 80; missing 1: sk-telecom-a-x-k2                                                                                           |
-| profiles-lost                     | scicode                                | 188 -\> 188; missing 1: \["A.X-K2",null,"reasoning",null,null,null,null,262144\]                                                  |
-| models-lost                       | tau3-banking                           | 60 -\> 59; missing 1: sk-telecom-a-x-k2                                                                                           |
-| profiles-lost                     | tau3-banking                           | 127 -\> 127; missing 1: \["A.X-K2",null,"reasoning",null,null,null,null,262144\]                                                  |
-| models-lost                       | terminal-bench-2-1                     | 63 -\> 62; missing 1: sk-telecom-a-x-k2                                                                                           |
-| profiles-lost                     | terminal-bench-2-1                     | 135 -\> 135; missing 1: \["A.X-K2",null,"reasoning",null,null,null,null,262144\]                                                  |
-| models-lost                       | terminal-bench-4-0                     | 94 -\> 93; missing 1: sk-telecom-a-x-k2                                                                                           |
-| profiles-lost                     | terminal-bench-4-0                     | 220 -\> 222; missing 1: \["A.X-K2",null,"reasoning","mini-swe-agent",true,null,3,262144\]                                         |
-| models-lost                       | terminal-bench-4-1                     | 94 -\> 93; missing 1: sk-telecom-a-x-k2                                                                                           |
-| profiles-lost                     | terminal-bench-4-1                     | 219 -\> 221; missing 1: \["A.X-K2",null,"reasoning","mini-swe-agent",true,null,3,262144\]                                         |
-| models-lost                       | terminal-bench-science                 | 72 -\> 71; missing 1: sk-telecom-a-x-k2                                                                                           |
-| profiles-lost                     | terminal-bench-science                 | 157 -\> 159; missing 1: \["A.X-K2",null,"reasoning","mini-swe-agent",true,null,3,262144\]                                         |
-| unintegrated                      | aa-3d                                  | https://artificialanalysis.ai/evaluations/aa-3d                                                                                   |
-| unintegrated                      | aa-analyst-agent                       | https://artificialanalysis.ai/evaluations/aa-analyst-agent                                                                        |
-| unintegrated                      | aa-personalitybench                    | https://artificialanalysis.ai/evaluations/aa-personalitybench                                                                     |
-| unintegrated                      | aime-2025                              | https://artificialanalysis.ai/evaluations/aime-2025                                                                               |
-| unintegrated                      | code2video-aa                          | https://artificialanalysis.ai/evaluations/code2video-aa                                                                           |
-| unintegrated                      | enterprise-ops-gym-aa                  | https://artificialanalysis.ai/evaluations/enterprise-ops-gym-aa                                                                   |
-| unintegrated                      | frontiercode                           | https://artificialanalysis.ai/evaluations/frontiercode                                                                            |
-| unintegrated                      | global-mmlu-lite                       | https://artificialanalysis.ai/evaluations/global-mmlu-lite                                                                        |
-| unintegrated                      | harvey-lab-aa                          | https://artificialanalysis.ai/evaluations/harvey-lab-aa                                                                           |
-| unintegrated                      | healthbench                            | https://artificialanalysis.ai/evaluations/healthbench                                                                             |
-| unintegrated                      | itbench-aa                             | https://artificialanalysis.ai/evaluations/itbench-aa                                                                              |
-| unintegrated                      | math-500                               | https://artificialanalysis.ai/evaluations/math-500                                                                                |
-| unintegrated                      | mlcr-aa                                | https://artificialanalysis.ai/evaluations/mlcr-aa                                                                                 |
-| unintegrated                      | mmmu-pro                               | https://artificialanalysis.ai/evaluations/mmmu-pro                                                                                |
-| catalog-snapshot-version-mismatch | omniscience                            | Directory v1.1; stored scores (unknown)                                                                                           |
-| unintegrated                      | tau2-bench                             | https://artificialanalysis.ai/evaluations/tau2-bench                                                                              |
-| unintegrated                      | terminalbench-hard                     | https://artificialanalysis.ai/evaluations/terminalbench-hard                                                                      |
-| unintegrated                      | vials-aa                               | https://artificialanalysis.ai/evaluations/vials-aa                                                                                |
+| Finding                           | Benchmark             | Detail                                                          |
+| --------------------------------- | --------------------- | --------------------------------------------------------------- |
+| unintegrated                      | aa-3d                 | https://artificialanalysis.ai/evaluations/aa-3d                 |
+| unintegrated                      | aa-analyst-agent      | https://artificialanalysis.ai/evaluations/aa-analyst-agent      |
+| unintegrated                      | aa-personalitybench   | https://artificialanalysis.ai/evaluations/aa-personalitybench   |
+| unintegrated                      | aime-2025             | https://artificialanalysis.ai/evaluations/aime-2025             |
+| unintegrated                      | code2video-aa         | https://artificialanalysis.ai/evaluations/code2video-aa         |
+| unintegrated                      | enterprise-ops-gym-aa | https://artificialanalysis.ai/evaluations/enterprise-ops-gym-aa |
+| unintegrated                      | frontiercode          | https://artificialanalysis.ai/evaluations/frontiercode          |
+| unintegrated                      | global-mmlu-lite      | https://artificialanalysis.ai/evaluations/global-mmlu-lite      |
+| unintegrated                      | harvey-lab-aa         | https://artificialanalysis.ai/evaluations/harvey-lab-aa         |
+| unintegrated                      | healthbench           | https://artificialanalysis.ai/evaluations/healthbench           |
+| unintegrated                      | itbench-aa            | https://artificialanalysis.ai/evaluations/itbench-aa            |
+| unintegrated                      | math-500              | https://artificialanalysis.ai/evaluations/math-500              |
+| unintegrated                      | mlcr-aa               | https://artificialanalysis.ai/evaluations/mlcr-aa               |
+| unintegrated                      | mmmu-pro              | https://artificialanalysis.ai/evaluations/mmmu-pro              |
+| catalog-snapshot-version-mismatch | omniscience           | Directory v1.1; stored scores (unknown)                         |
+| unintegrated                      | tau2-bench            | https://artificialanalysis.ai/evaluations/tau2-bench            |
+| unintegrated                      | terminalbench-hard    | https://artificialanalysis.ai/evaluations/terminalbench-hard    |
+| unintegrated                      | vials-aa              | https://artificialanalysis.ai/evaluations/vials-aa              |
 
 | Source catalog entry                                                                                                              | Capture registered | Integration       | Benchmark ID                           | Review note                                                                                                                                                                                                                                                                                          |
 | --------------------------------------------------------------------------------------------------------------------------------- | ------------------ | ----------------- | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -150,8 +116,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## cwe-bench
 
-- Checked: 2026-11-30T00:04:08.401Z
-- Stored score snapshot: 2026-11-30T00:04:07.566Z
+- Checked: 2026-12-05T10:11:15.640Z
+- Stored score snapshot: 2026-12-05T10:11:14.766Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |
@@ -160,8 +126,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## deepswe
 
-- Checked: 2026-11-30T00:02:57.920Z
-- Stored score snapshot: 2026-11-30T00:02:57.652Z
+- Checked: 2026-12-05T10:10:12.053Z
+- Stored score snapshot: 2026-12-05T10:10:11.776Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |
@@ -170,8 +136,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## epoch-ai
 
-- Checked: 2026-11-30T00:03:29.152Z
-- Stored score snapshot: 2026-11-30T00:03:27.086Z
+- Checked: 2026-12-05T10:10:41.789Z
+- Stored score snapshot: 2026-12-05T10:10:40.158Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |
@@ -190,8 +156,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## frontier-swe
 
-- Checked: 2026-11-30T00:03:10.708Z
-- Stored score snapshot: 2026-11-30T00:03:07.281Z
+- Checked: 2026-12-05T10:10:25.211Z
+- Stored score snapshot: 2026-12-05T10:10:20.682Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |
@@ -200,8 +166,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## gbench
 
-- Checked: 2026-11-30T00:04:17.015Z
-- Stored score snapshot: 2026-11-30T00:04:13.759Z
+- Checked: 2026-12-05T10:11:22.483Z
+- Stored score snapshot: 2026-12-05T10:11:20.492Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |
@@ -220,8 +186,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## livebench
 
-- Checked: 2026-11-30T00:02:56.274Z
-- Stored score snapshot: 2026-11-30T00:02:54.787Z
+- Checked: 2026-12-05T10:10:10.402Z
+- Stored score snapshot: 2026-12-05T10:10:08.693Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |
@@ -230,8 +196,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## maxxbench
 
-- Checked: 2026-11-30T00:03:01.068Z
-- Stored score snapshot: 2026-11-30T00:02:59.192Z
+- Checked: 2026-12-05T10:10:14.916Z
+- Stored score snapshot: 2026-12-05T10:10:13.298Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |
@@ -240,7 +206,7 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## openai-releases
 
-- Checked: 2026-11-30T00:04:00.964Z
+- Checked: 2026-12-05T10:11:08.800Z
 - Stored score snapshot: 2026-10-04T04:31:17.114Z
 - Scope: snapshot-only
 
@@ -250,8 +216,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## scale-swe-atlas
 
-- Checked: 2026-11-30T00:03:03.274Z
-- Stored score snapshot: 2026-11-30T00:03:02.350Z
+- Checked: 2026-12-05T10:10:17.105Z
+- Stored score snapshot: 2026-12-05T10:10:16.144Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |
@@ -260,20 +226,25 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## surge-chartography
 
-- Checked: 2026-11-30T00:03:12.343Z
-- Stored score snapshot: 2026-11-30T00:03:11.970Z
+- Checked: 2026-12-05T10:10:26.675Z
+- Stored score snapshot: 2026-12-05T10:10:26.443Z
 - Scope: live-catalog-and-snapshot
 
-| Finding      | Benchmark | Detail                                |
-| ------------ | --------- | ------------------------------------- |
-| unintegrated | gdp-pdf   | https://surgehq.ai/benchmarks/gdp-pdf |
-| unintegrated | sudo-l7   | https://surgehq.ai/benchmarks/sudo-l7 |
+| Finding       | Benchmark         | Detail                                          |
+| ------------- | ----------------- | ----------------------------------------------- |
+| catalog-added | dayjob-accounting | https://surgehq.ai/benchmarks/dayjob-accounting |
+| catalog-added | newtonometry      | https://surgehq.ai/benchmarks/newtonometry      |
+| unintegrated  | dayjob-accounting | https://surgehq.ai/benchmarks/dayjob-accounting |
+| unintegrated  | gdp-pdf           | https://surgehq.ai/benchmarks/gdp-pdf           |
+| unintegrated  | newtonometry      | https://surgehq.ai/benchmarks/newtonometry      |
+| unintegrated  | sudo-l7           | https://surgehq.ai/benchmarks/sudo-l7           |
 
 | Source catalog entry                                                                                        | Capture registered | Integration       | Benchmark ID              | Review note                                                                      |
 | ----------------------------------------------------------------------------------------------------------- | ------------------ | ----------------- | ------------------------- | -------------------------------------------------------------------------------- |
 | [View Antidote: Everyday Edition benchmark](https://surgehq.ai/benchmarks/antidote)                         | no                 | reviewed-deferred | —                         | User decision: prioritize current frontier model coverage; defer this benchmark. |
 | [View Chartography benchmark](https://surgehq.ai/benchmarks/chartography)                                   | yes                | scored            | chartography              |                                                                                  |
 | [View ComplexConstraints benchmark](https://surgehq.ai/benchmarks/complex-constraints)                      | no                 | scored            | complex-constraints       |                                                                                  |
+| [View DAYJOB: Accounting benchmark](https://surgehq.ai/benchmarks/dayjob-accounting)                        | no                 | unintegrated      | —                         |                                                                                  |
 | [View DAYJOB: Finance benchmark](https://surgehq.ai/benchmarks/dayjob-finance)                              | yes                | scored            | dayjob-finance            |                                                                                  |
 | [View DAYJOB: Healthcare benchmark](https://surgehq.ai/benchmarks/dayjob-healthcare)                        | yes                | scored            | dayjob-healthcare         |                                                                                  |
 | [View DAYJOB: Law benchmark](https://surgehq.ai/benchmarks/dayjob-law)                                      | yes                | scored            | dayjob-law                |                                                                                  |
@@ -283,25 +254,31 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 | [View GDP.xlsx benchmark](https://surgehq.ai/benchmarks/gdp-xlsx)                                           | yes                | scored            | gdp-xlsx                  |                                                                                  |
 | [View HANDBOOK.md Agents benchmark](https://surgehq.ai/benchmarks/handbook)                                 | no                 | reviewed-deferred | —                         | User decision: prioritize current frontier model coverage; defer this benchmark. |
 | [View Hemingway-bench benchmark](https://surgehq.ai/benchmarks/hemingway-bench)                             | no                 | reviewed-deferred | —                         | User decision: prioritize current frontier model coverage; defer this benchmark. |
+| [View Newtonometry benchmark](https://surgehq.ai/benchmarks/newtonometry)                                   | no                 | unintegrated      | —                         |                                                                                  |
 | [View Riemann-bench benchmark](https://surgehq.ai/benchmarks/riemann-bench)                                 | yes                | scored            | riemann-bench             |                                                                                  |
 | [View sudo L7 benchmark](https://surgehq.ai/benchmarks/sudo-l7)                                             | no                 | unintegrated      | —                         |                                                                                  |
 
 ## surge-complex-constraints
 
-- Checked: 2026-11-30T00:03:14.311Z
-- Stored score snapshot: 2026-11-30T00:03:14.003Z
+- Checked: 2026-12-05T10:10:28.379Z
+- Stored score snapshot: 2026-12-05T10:10:28.138Z
 - Scope: live-catalog-and-snapshot
 
-| Finding      | Benchmark | Detail                                |
-| ------------ | --------- | ------------------------------------- |
-| unintegrated | gdp-pdf   | https://surgehq.ai/benchmarks/gdp-pdf |
-| unintegrated | sudo-l7   | https://surgehq.ai/benchmarks/sudo-l7 |
+| Finding       | Benchmark         | Detail                                          |
+| ------------- | ----------------- | ----------------------------------------------- |
+| catalog-added | dayjob-accounting | https://surgehq.ai/benchmarks/dayjob-accounting |
+| catalog-added | newtonometry      | https://surgehq.ai/benchmarks/newtonometry      |
+| unintegrated  | dayjob-accounting | https://surgehq.ai/benchmarks/dayjob-accounting |
+| unintegrated  | gdp-pdf           | https://surgehq.ai/benchmarks/gdp-pdf           |
+| unintegrated  | newtonometry      | https://surgehq.ai/benchmarks/newtonometry      |
+| unintegrated  | sudo-l7           | https://surgehq.ai/benchmarks/sudo-l7           |
 
 | Source catalog entry                                                                                        | Capture registered | Integration       | Benchmark ID              | Review note                                                                      |
 | ----------------------------------------------------------------------------------------------------------- | ------------------ | ----------------- | ------------------------- | -------------------------------------------------------------------------------- |
 | [View Antidote: Everyday Edition benchmark](https://surgehq.ai/benchmarks/antidote)                         | no                 | reviewed-deferred | —                         | User decision: prioritize current frontier model coverage; defer this benchmark. |
 | [View Chartography benchmark](https://surgehq.ai/benchmarks/chartography)                                   | yes                | scored            | chartography              |                                                                                  |
 | [View ComplexConstraints benchmark](https://surgehq.ai/benchmarks/complex-constraints)                      | no                 | scored            | complex-constraints       |                                                                                  |
+| [View DAYJOB: Accounting benchmark](https://surgehq.ai/benchmarks/dayjob-accounting)                        | no                 | unintegrated      | —                         |                                                                                  |
 | [View DAYJOB: Finance benchmark](https://surgehq.ai/benchmarks/dayjob-finance)                              | yes                | scored            | dayjob-finance            |                                                                                  |
 | [View DAYJOB: Healthcare benchmark](https://surgehq.ai/benchmarks/dayjob-healthcare)                        | yes                | scored            | dayjob-healthcare         |                                                                                  |
 | [View DAYJOB: Law benchmark](https://surgehq.ai/benchmarks/dayjob-law)                                      | yes                | scored            | dayjob-law                |                                                                                  |
@@ -311,25 +288,31 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 | [View GDP.xlsx benchmark](https://surgehq.ai/benchmarks/gdp-xlsx)                                           | yes                | scored            | gdp-xlsx                  |                                                                                  |
 | [View HANDBOOK.md Agents benchmark](https://surgehq.ai/benchmarks/handbook)                                 | no                 | reviewed-deferred | —                         | User decision: prioritize current frontier model coverage; defer this benchmark. |
 | [View Hemingway-bench benchmark](https://surgehq.ai/benchmarks/hemingway-bench)                             | no                 | reviewed-deferred | —                         | User decision: prioritize current frontier model coverage; defer this benchmark. |
+| [View Newtonometry benchmark](https://surgehq.ai/benchmarks/newtonometry)                                   | no                 | unintegrated      | —                         |                                                                                  |
 | [View Riemann-bench benchmark](https://surgehq.ai/benchmarks/riemann-bench)                                 | yes                | scored            | riemann-bench             |                                                                                  |
 | [View sudo L7 benchmark](https://surgehq.ai/benchmarks/sudo-l7)                                             | no                 | unintegrated      | —                         |                                                                                  |
 
 ## surge-corecraft
 
-- Checked: 2026-11-30T00:03:16.222Z
-- Stored score snapshot: 2026-11-30T00:03:15.829Z
+- Checked: 2026-12-05T10:10:30.088Z
+- Stored score snapshot: 2026-12-05T10:10:29.845Z
 - Scope: live-catalog-and-snapshot
 
-| Finding      | Benchmark | Detail                                |
-| ------------ | --------- | ------------------------------------- |
-| unintegrated | gdp-pdf   | https://surgehq.ai/benchmarks/gdp-pdf |
-| unintegrated | sudo-l7   | https://surgehq.ai/benchmarks/sudo-l7 |
+| Finding       | Benchmark         | Detail                                          |
+| ------------- | ----------------- | ----------------------------------------------- |
+| catalog-added | dayjob-accounting | https://surgehq.ai/benchmarks/dayjob-accounting |
+| catalog-added | newtonometry      | https://surgehq.ai/benchmarks/newtonometry      |
+| unintegrated  | dayjob-accounting | https://surgehq.ai/benchmarks/dayjob-accounting |
+| unintegrated  | gdp-pdf           | https://surgehq.ai/benchmarks/gdp-pdf           |
+| unintegrated  | newtonometry      | https://surgehq.ai/benchmarks/newtonometry      |
+| unintegrated  | sudo-l7           | https://surgehq.ai/benchmarks/sudo-l7           |
 
 | Source catalog entry                                                                                        | Capture registered | Integration       | Benchmark ID              | Review note                                                                      |
 | ----------------------------------------------------------------------------------------------------------- | ------------------ | ----------------- | ------------------------- | -------------------------------------------------------------------------------- |
 | [View Antidote: Everyday Edition benchmark](https://surgehq.ai/benchmarks/antidote)                         | no                 | reviewed-deferred | —                         | User decision: prioritize current frontier model coverage; defer this benchmark. |
 | [View Chartography benchmark](https://surgehq.ai/benchmarks/chartography)                                   | yes                | scored            | chartography              |                                                                                  |
 | [View ComplexConstraints benchmark](https://surgehq.ai/benchmarks/complex-constraints)                      | no                 | scored            | complex-constraints       |                                                                                  |
+| [View DAYJOB: Accounting benchmark](https://surgehq.ai/benchmarks/dayjob-accounting)                        | no                 | unintegrated      | —                         |                                                                                  |
 | [View DAYJOB: Finance benchmark](https://surgehq.ai/benchmarks/dayjob-finance)                              | yes                | scored            | dayjob-finance            |                                                                                  |
 | [View DAYJOB: Healthcare benchmark](https://surgehq.ai/benchmarks/dayjob-healthcare)                        | yes                | scored            | dayjob-healthcare         |                                                                                  |
 | [View DAYJOB: Law benchmark](https://surgehq.ai/benchmarks/dayjob-law)                                      | yes                | scored            | dayjob-law                |                                                                                  |
@@ -339,25 +322,31 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 | [View GDP.xlsx benchmark](https://surgehq.ai/benchmarks/gdp-xlsx)                                           | yes                | scored            | gdp-xlsx                  |                                                                                  |
 | [View HANDBOOK.md Agents benchmark](https://surgehq.ai/benchmarks/handbook)                                 | no                 | reviewed-deferred | —                         | User decision: prioritize current frontier model coverage; defer this benchmark. |
 | [View Hemingway-bench benchmark](https://surgehq.ai/benchmarks/hemingway-bench)                             | no                 | reviewed-deferred | —                         | User decision: prioritize current frontier model coverage; defer this benchmark. |
+| [View Newtonometry benchmark](https://surgehq.ai/benchmarks/newtonometry)                                   | no                 | unintegrated      | —                         |                                                                                  |
 | [View Riemann-bench benchmark](https://surgehq.ai/benchmarks/riemann-bench)                                 | yes                | scored            | riemann-bench             |                                                                                  |
 | [View sudo L7 benchmark](https://surgehq.ai/benchmarks/sudo-l7)                                             | no                 | unintegrated      | —                         |                                                                                  |
 
 ## surge-dayjob-finance
 
-- Checked: 2026-11-30T00:03:20.281Z
-- Stored score snapshot: 2026-11-30T00:03:19.858Z
+- Checked: 2026-12-05T10:10:33.475Z
+- Stored score snapshot: 2026-12-05T10:10:33.221Z
 - Scope: live-catalog-and-snapshot
 
-| Finding      | Benchmark | Detail                                |
-| ------------ | --------- | ------------------------------------- |
-| unintegrated | gdp-pdf   | https://surgehq.ai/benchmarks/gdp-pdf |
-| unintegrated | sudo-l7   | https://surgehq.ai/benchmarks/sudo-l7 |
+| Finding       | Benchmark         | Detail                                          |
+| ------------- | ----------------- | ----------------------------------------------- |
+| catalog-added | dayjob-accounting | https://surgehq.ai/benchmarks/dayjob-accounting |
+| catalog-added | newtonometry      | https://surgehq.ai/benchmarks/newtonometry      |
+| unintegrated  | dayjob-accounting | https://surgehq.ai/benchmarks/dayjob-accounting |
+| unintegrated  | gdp-pdf           | https://surgehq.ai/benchmarks/gdp-pdf           |
+| unintegrated  | newtonometry      | https://surgehq.ai/benchmarks/newtonometry      |
+| unintegrated  | sudo-l7           | https://surgehq.ai/benchmarks/sudo-l7           |
 
 | Source catalog entry                                                                                        | Capture registered | Integration       | Benchmark ID              | Review note                                                                      |
 | ----------------------------------------------------------------------------------------------------------- | ------------------ | ----------------- | ------------------------- | -------------------------------------------------------------------------------- |
 | [View Antidote: Everyday Edition benchmark](https://surgehq.ai/benchmarks/antidote)                         | no                 | reviewed-deferred | —                         | User decision: prioritize current frontier model coverage; defer this benchmark. |
 | [View Chartography benchmark](https://surgehq.ai/benchmarks/chartography)                                   | yes                | scored            | chartography              |                                                                                  |
 | [View ComplexConstraints benchmark](https://surgehq.ai/benchmarks/complex-constraints)                      | no                 | scored            | complex-constraints       |                                                                                  |
+| [View DAYJOB: Accounting benchmark](https://surgehq.ai/benchmarks/dayjob-accounting)                        | no                 | unintegrated      | —                         |                                                                                  |
 | [View DAYJOB: Finance benchmark](https://surgehq.ai/benchmarks/dayjob-finance)                              | yes                | scored            | dayjob-finance            |                                                                                  |
 | [View DAYJOB: Healthcare benchmark](https://surgehq.ai/benchmarks/dayjob-healthcare)                        | yes                | scored            | dayjob-healthcare         |                                                                                  |
 | [View DAYJOB: Law benchmark](https://surgehq.ai/benchmarks/dayjob-law)                                      | yes                | scored            | dayjob-law                |                                                                                  |
@@ -367,25 +356,31 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 | [View GDP.xlsx benchmark](https://surgehq.ai/benchmarks/gdp-xlsx)                                           | yes                | scored            | gdp-xlsx                  |                                                                                  |
 | [View HANDBOOK.md Agents benchmark](https://surgehq.ai/benchmarks/handbook)                                 | no                 | reviewed-deferred | —                         | User decision: prioritize current frontier model coverage; defer this benchmark. |
 | [View Hemingway-bench benchmark](https://surgehq.ai/benchmarks/hemingway-bench)                             | no                 | reviewed-deferred | —                         | User decision: prioritize current frontier model coverage; defer this benchmark. |
+| [View Newtonometry benchmark](https://surgehq.ai/benchmarks/newtonometry)                                   | no                 | unintegrated      | —                         |                                                                                  |
 | [View Riemann-bench benchmark](https://surgehq.ai/benchmarks/riemann-bench)                                 | yes                | scored            | riemann-bench             |                                                                                  |
 | [View sudo L7 benchmark](https://surgehq.ai/benchmarks/sudo-l7)                                             | no                 | unintegrated      | —                         |                                                                                  |
 
 ## surge-dayjob-healthcare
 
-- Checked: 2026-11-30T00:03:22.097Z
-- Stored score snapshot: 2026-11-30T00:03:21.830Z
+- Checked: 2026-12-05T10:10:35.149Z
+- Stored score snapshot: 2026-12-05T10:10:34.900Z
 - Scope: live-catalog-and-snapshot
 
-| Finding      | Benchmark | Detail                                |
-| ------------ | --------- | ------------------------------------- |
-| unintegrated | gdp-pdf   | https://surgehq.ai/benchmarks/gdp-pdf |
-| unintegrated | sudo-l7   | https://surgehq.ai/benchmarks/sudo-l7 |
+| Finding       | Benchmark         | Detail                                          |
+| ------------- | ----------------- | ----------------------------------------------- |
+| catalog-added | dayjob-accounting | https://surgehq.ai/benchmarks/dayjob-accounting |
+| catalog-added | newtonometry      | https://surgehq.ai/benchmarks/newtonometry      |
+| unintegrated  | dayjob-accounting | https://surgehq.ai/benchmarks/dayjob-accounting |
+| unintegrated  | gdp-pdf           | https://surgehq.ai/benchmarks/gdp-pdf           |
+| unintegrated  | newtonometry      | https://surgehq.ai/benchmarks/newtonometry      |
+| unintegrated  | sudo-l7           | https://surgehq.ai/benchmarks/sudo-l7           |
 
 | Source catalog entry                                                                                        | Capture registered | Integration       | Benchmark ID              | Review note                                                                      |
 | ----------------------------------------------------------------------------------------------------------- | ------------------ | ----------------- | ------------------------- | -------------------------------------------------------------------------------- |
 | [View Antidote: Everyday Edition benchmark](https://surgehq.ai/benchmarks/antidote)                         | no                 | reviewed-deferred | —                         | User decision: prioritize current frontier model coverage; defer this benchmark. |
 | [View Chartography benchmark](https://surgehq.ai/benchmarks/chartography)                                   | yes                | scored            | chartography              |                                                                                  |
 | [View ComplexConstraints benchmark](https://surgehq.ai/benchmarks/complex-constraints)                      | no                 | scored            | complex-constraints       |                                                                                  |
+| [View DAYJOB: Accounting benchmark](https://surgehq.ai/benchmarks/dayjob-accounting)                        | no                 | unintegrated      | —                         |                                                                                  |
 | [View DAYJOB: Finance benchmark](https://surgehq.ai/benchmarks/dayjob-finance)                              | yes                | scored            | dayjob-finance            |                                                                                  |
 | [View DAYJOB: Healthcare benchmark](https://surgehq.ai/benchmarks/dayjob-healthcare)                        | yes                | scored            | dayjob-healthcare         |                                                                                  |
 | [View DAYJOB: Law benchmark](https://surgehq.ai/benchmarks/dayjob-law)                                      | yes                | scored            | dayjob-law                |                                                                                  |
@@ -395,25 +390,31 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 | [View GDP.xlsx benchmark](https://surgehq.ai/benchmarks/gdp-xlsx)                                           | yes                | scored            | gdp-xlsx                  |                                                                                  |
 | [View HANDBOOK.md Agents benchmark](https://surgehq.ai/benchmarks/handbook)                                 | no                 | reviewed-deferred | —                         | User decision: prioritize current frontier model coverage; defer this benchmark. |
 | [View Hemingway-bench benchmark](https://surgehq.ai/benchmarks/hemingway-bench)                             | no                 | reviewed-deferred | —                         | User decision: prioritize current frontier model coverage; defer this benchmark. |
+| [View Newtonometry benchmark](https://surgehq.ai/benchmarks/newtonometry)                                   | no                 | unintegrated      | —                         |                                                                                  |
 | [View Riemann-bench benchmark](https://surgehq.ai/benchmarks/riemann-bench)                                 | yes                | scored            | riemann-bench             |                                                                                  |
 | [View sudo L7 benchmark](https://surgehq.ai/benchmarks/sudo-l7)                                             | no                 | unintegrated      | —                         |                                                                                  |
 
 ## surge-dayjob-law
 
-- Checked: 2026-11-30T00:04:05.774Z
-- Stored score snapshot: 2026-11-30T00:04:05.345Z
+- Checked: 2026-12-05T10:11:13.347Z
+- Stored score snapshot: 2026-12-05T10:11:13.105Z
 - Scope: live-catalog-and-snapshot
 
-| Finding      | Benchmark | Detail                                |
-| ------------ | --------- | ------------------------------------- |
-| unintegrated | gdp-pdf   | https://surgehq.ai/benchmarks/gdp-pdf |
-| unintegrated | sudo-l7   | https://surgehq.ai/benchmarks/sudo-l7 |
+| Finding       | Benchmark         | Detail                                          |
+| ------------- | ----------------- | ----------------------------------------------- |
+| catalog-added | dayjob-accounting | https://surgehq.ai/benchmarks/dayjob-accounting |
+| catalog-added | newtonometry      | https://surgehq.ai/benchmarks/newtonometry      |
+| unintegrated  | dayjob-accounting | https://surgehq.ai/benchmarks/dayjob-accounting |
+| unintegrated  | gdp-pdf           | https://surgehq.ai/benchmarks/gdp-pdf           |
+| unintegrated  | newtonometry      | https://surgehq.ai/benchmarks/newtonometry      |
+| unintegrated  | sudo-l7           | https://surgehq.ai/benchmarks/sudo-l7           |
 
 | Source catalog entry                                                                                        | Capture registered | Integration       | Benchmark ID              | Review note                                                                      |
 | ----------------------------------------------------------------------------------------------------------- | ------------------ | ----------------- | ------------------------- | -------------------------------------------------------------------------------- |
 | [View Antidote: Everyday Edition benchmark](https://surgehq.ai/benchmarks/antidote)                         | no                 | reviewed-deferred | —                         | User decision: prioritize current frontier model coverage; defer this benchmark. |
 | [View Chartography benchmark](https://surgehq.ai/benchmarks/chartography)                                   | yes                | scored            | chartography              |                                                                                  |
 | [View ComplexConstraints benchmark](https://surgehq.ai/benchmarks/complex-constraints)                      | no                 | scored            | complex-constraints       |                                                                                  |
+| [View DAYJOB: Accounting benchmark](https://surgehq.ai/benchmarks/dayjob-accounting)                        | no                 | unintegrated      | —                         |                                                                                  |
 | [View DAYJOB: Finance benchmark](https://surgehq.ai/benchmarks/dayjob-finance)                              | yes                | scored            | dayjob-finance            |                                                                                  |
 | [View DAYJOB: Healthcare benchmark](https://surgehq.ai/benchmarks/dayjob-healthcare)                        | yes                | scored            | dayjob-healthcare         |                                                                                  |
 | [View DAYJOB: Law benchmark](https://surgehq.ai/benchmarks/dayjob-law)                                      | yes                | scored            | dayjob-law                |                                                                                  |
@@ -423,25 +424,31 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 | [View GDP.xlsx benchmark](https://surgehq.ai/benchmarks/gdp-xlsx)                                           | yes                | scored            | gdp-xlsx                  |                                                                                  |
 | [View HANDBOOK.md Agents benchmark](https://surgehq.ai/benchmarks/handbook)                                 | no                 | reviewed-deferred | —                         | User decision: prioritize current frontier model coverage; defer this benchmark. |
 | [View Hemingway-bench benchmark](https://surgehq.ai/benchmarks/hemingway-bench)                             | no                 | reviewed-deferred | —                         | User decision: prioritize current frontier model coverage; defer this benchmark. |
+| [View Newtonometry benchmark](https://surgehq.ai/benchmarks/newtonometry)                                   | no                 | unintegrated      | —                         |                                                                                  |
 | [View Riemann-bench benchmark](https://surgehq.ai/benchmarks/riemann-bench)                                 | yes                | scored            | riemann-bench             |                                                                                  |
 | [View sudo L7 benchmark](https://surgehq.ai/benchmarks/sudo-l7)                                             | no                 | unintegrated      | —                         |                                                                                  |
 
 ## surge-dayjob-tax
 
-- Checked: 2026-11-30T00:03:23.801Z
-- Stored score snapshot: 2026-11-30T00:03:23.531Z
+- Checked: 2026-12-05T10:10:36.832Z
+- Stored score snapshot: 2026-12-05T10:10:36.574Z
 - Scope: live-catalog-and-snapshot
 
-| Finding      | Benchmark | Detail                                |
-| ------------ | --------- | ------------------------------------- |
-| unintegrated | gdp-pdf   | https://surgehq.ai/benchmarks/gdp-pdf |
-| unintegrated | sudo-l7   | https://surgehq.ai/benchmarks/sudo-l7 |
+| Finding       | Benchmark         | Detail                                          |
+| ------------- | ----------------- | ----------------------------------------------- |
+| catalog-added | dayjob-accounting | https://surgehq.ai/benchmarks/dayjob-accounting |
+| catalog-added | newtonometry      | https://surgehq.ai/benchmarks/newtonometry      |
+| unintegrated  | dayjob-accounting | https://surgehq.ai/benchmarks/dayjob-accounting |
+| unintegrated  | gdp-pdf           | https://surgehq.ai/benchmarks/gdp-pdf           |
+| unintegrated  | newtonometry      | https://surgehq.ai/benchmarks/newtonometry      |
+| unintegrated  | sudo-l7           | https://surgehq.ai/benchmarks/sudo-l7           |
 
 | Source catalog entry                                                                                        | Capture registered | Integration       | Benchmark ID              | Review note                                                                      |
 | ----------------------------------------------------------------------------------------------------------- | ------------------ | ----------------- | ------------------------- | -------------------------------------------------------------------------------- |
 | [View Antidote: Everyday Edition benchmark](https://surgehq.ai/benchmarks/antidote)                         | no                 | reviewed-deferred | —                         | User decision: prioritize current frontier model coverage; defer this benchmark. |
 | [View Chartography benchmark](https://surgehq.ai/benchmarks/chartography)                                   | yes                | scored            | chartography              |                                                                                  |
 | [View ComplexConstraints benchmark](https://surgehq.ai/benchmarks/complex-constraints)                      | no                 | scored            | complex-constraints       |                                                                                  |
+| [View DAYJOB: Accounting benchmark](https://surgehq.ai/benchmarks/dayjob-accounting)                        | no                 | unintegrated      | —                         |                                                                                  |
 | [View DAYJOB: Finance benchmark](https://surgehq.ai/benchmarks/dayjob-finance)                              | yes                | scored            | dayjob-finance            |                                                                                  |
 | [View DAYJOB: Healthcare benchmark](https://surgehq.ai/benchmarks/dayjob-healthcare)                        | yes                | scored            | dayjob-healthcare         |                                                                                  |
 | [View DAYJOB: Law benchmark](https://surgehq.ai/benchmarks/dayjob-law)                                      | yes                | scored            | dayjob-law                |                                                                                  |
@@ -451,25 +458,31 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 | [View GDP.xlsx benchmark](https://surgehq.ai/benchmarks/gdp-xlsx)                                           | yes                | scored            | gdp-xlsx                  |                                                                                  |
 | [View HANDBOOK.md Agents benchmark](https://surgehq.ai/benchmarks/handbook)                                 | no                 | reviewed-deferred | —                         | User decision: prioritize current frontier model coverage; defer this benchmark. |
 | [View Hemingway-bench benchmark](https://surgehq.ai/benchmarks/hemingway-bench)                             | no                 | reviewed-deferred | —                         | User decision: prioritize current frontier model coverage; defer this benchmark. |
+| [View Newtonometry benchmark](https://surgehq.ai/benchmarks/newtonometry)                                   | no                 | unintegrated      | —                         |                                                                                  |
 | [View Riemann-bench benchmark](https://surgehq.ai/benchmarks/riemann-bench)                                 | yes                | scored            | riemann-bench             |                                                                                  |
 | [View sudo L7 benchmark](https://surgehq.ai/benchmarks/sudo-l7)                                             | no                 | unintegrated      | —                         |                                                                                  |
 
 ## surge-gdp-xlsx
 
-- Checked: 2026-11-30T00:03:25.522Z
-- Stored score snapshot: 2026-11-30T00:03:25.288Z
+- Checked: 2026-12-05T10:10:38.551Z
+- Stored score snapshot: 2026-12-05T10:10:38.293Z
 - Scope: live-catalog-and-snapshot
 
-| Finding      | Benchmark | Detail                                |
-| ------------ | --------- | ------------------------------------- |
-| unintegrated | gdp-pdf   | https://surgehq.ai/benchmarks/gdp-pdf |
-| unintegrated | sudo-l7   | https://surgehq.ai/benchmarks/sudo-l7 |
+| Finding       | Benchmark         | Detail                                          |
+| ------------- | ----------------- | ----------------------------------------------- |
+| catalog-added | dayjob-accounting | https://surgehq.ai/benchmarks/dayjob-accounting |
+| catalog-added | newtonometry      | https://surgehq.ai/benchmarks/newtonometry      |
+| unintegrated  | dayjob-accounting | https://surgehq.ai/benchmarks/dayjob-accounting |
+| unintegrated  | gdp-pdf           | https://surgehq.ai/benchmarks/gdp-pdf           |
+| unintegrated  | newtonometry      | https://surgehq.ai/benchmarks/newtonometry      |
+| unintegrated  | sudo-l7           | https://surgehq.ai/benchmarks/sudo-l7           |
 
 | Source catalog entry                                                                                        | Capture registered | Integration       | Benchmark ID              | Review note                                                                      |
 | ----------------------------------------------------------------------------------------------------------- | ------------------ | ----------------- | ------------------------- | -------------------------------------------------------------------------------- |
 | [View Antidote: Everyday Edition benchmark](https://surgehq.ai/benchmarks/antidote)                         | no                 | reviewed-deferred | —                         | User decision: prioritize current frontier model coverage; defer this benchmark. |
 | [View Chartography benchmark](https://surgehq.ai/benchmarks/chartography)                                   | yes                | scored            | chartography              |                                                                                  |
 | [View ComplexConstraints benchmark](https://surgehq.ai/benchmarks/complex-constraints)                      | no                 | scored            | complex-constraints       |                                                                                  |
+| [View DAYJOB: Accounting benchmark](https://surgehq.ai/benchmarks/dayjob-accounting)                        | no                 | unintegrated      | —                         |                                                                                  |
 | [View DAYJOB: Finance benchmark](https://surgehq.ai/benchmarks/dayjob-finance)                              | yes                | scored            | dayjob-finance            |                                                                                  |
 | [View DAYJOB: Healthcare benchmark](https://surgehq.ai/benchmarks/dayjob-healthcare)                        | yes                | scored            | dayjob-healthcare         |                                                                                  |
 | [View DAYJOB: Law benchmark](https://surgehq.ai/benchmarks/dayjob-law)                                      | yes                | scored            | dayjob-law                |                                                                                  |
@@ -479,25 +492,31 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 | [View GDP.xlsx benchmark](https://surgehq.ai/benchmarks/gdp-xlsx)                                           | yes                | scored            | gdp-xlsx                  |                                                                                  |
 | [View HANDBOOK.md Agents benchmark](https://surgehq.ai/benchmarks/handbook)                                 | no                 | reviewed-deferred | —                         | User decision: prioritize current frontier model coverage; defer this benchmark. |
 | [View Hemingway-bench benchmark](https://surgehq.ai/benchmarks/hemingway-bench)                             | no                 | reviewed-deferred | —                         | User decision: prioritize current frontier model coverage; defer this benchmark. |
+| [View Newtonometry benchmark](https://surgehq.ai/benchmarks/newtonometry)                                   | no                 | unintegrated      | —                         |                                                                                  |
 | [View Riemann-bench benchmark](https://surgehq.ai/benchmarks/riemann-bench)                                 | yes                | scored            | riemann-bench             |                                                                                  |
 | [View sudo L7 benchmark](https://surgehq.ai/benchmarks/sudo-l7)                                             | no                 | unintegrated      | —                         |                                                                                  |
 
 ## surge-riemann
 
-- Checked: 2026-11-30T00:03:18.165Z
-- Stored score snapshot: 2026-11-30T00:03:17.741Z
+- Checked: 2026-12-05T10:10:31.774Z
+- Stored score snapshot: 2026-12-05T10:10:31.544Z
 - Scope: live-catalog-and-snapshot
 
-| Finding      | Benchmark | Detail                                |
-| ------------ | --------- | ------------------------------------- |
-| unintegrated | gdp-pdf   | https://surgehq.ai/benchmarks/gdp-pdf |
-| unintegrated | sudo-l7   | https://surgehq.ai/benchmarks/sudo-l7 |
+| Finding       | Benchmark         | Detail                                          |
+| ------------- | ----------------- | ----------------------------------------------- |
+| catalog-added | dayjob-accounting | https://surgehq.ai/benchmarks/dayjob-accounting |
+| catalog-added | newtonometry      | https://surgehq.ai/benchmarks/newtonometry      |
+| unintegrated  | dayjob-accounting | https://surgehq.ai/benchmarks/dayjob-accounting |
+| unintegrated  | gdp-pdf           | https://surgehq.ai/benchmarks/gdp-pdf           |
+| unintegrated  | newtonometry      | https://surgehq.ai/benchmarks/newtonometry      |
+| unintegrated  | sudo-l7           | https://surgehq.ai/benchmarks/sudo-l7           |
 
 | Source catalog entry                                                                                        | Capture registered | Integration       | Benchmark ID              | Review note                                                                      |
 | ----------------------------------------------------------------------------------------------------------- | ------------------ | ----------------- | ------------------------- | -------------------------------------------------------------------------------- |
 | [View Antidote: Everyday Edition benchmark](https://surgehq.ai/benchmarks/antidote)                         | no                 | reviewed-deferred | —                         | User decision: prioritize current frontier model coverage; defer this benchmark. |
 | [View Chartography benchmark](https://surgehq.ai/benchmarks/chartography)                                   | yes                | scored            | chartography              |                                                                                  |
 | [View ComplexConstraints benchmark](https://surgehq.ai/benchmarks/complex-constraints)                      | no                 | scored            | complex-constraints       |                                                                                  |
+| [View DAYJOB: Accounting benchmark](https://surgehq.ai/benchmarks/dayjob-accounting)                        | no                 | unintegrated      | —                         |                                                                                  |
 | [View DAYJOB: Finance benchmark](https://surgehq.ai/benchmarks/dayjob-finance)                              | yes                | scored            | dayjob-finance            |                                                                                  |
 | [View DAYJOB: Healthcare benchmark](https://surgehq.ai/benchmarks/dayjob-healthcare)                        | yes                | scored            | dayjob-healthcare         |                                                                                  |
 | [View DAYJOB: Law benchmark](https://surgehq.ai/benchmarks/dayjob-law)                                      | yes                | scored            | dayjob-law                |                                                                                  |
@@ -507,13 +526,14 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 | [View GDP.xlsx benchmark](https://surgehq.ai/benchmarks/gdp-xlsx)                                           | yes                | scored            | gdp-xlsx                  |                                                                                  |
 | [View HANDBOOK.md Agents benchmark](https://surgehq.ai/benchmarks/handbook)                                 | no                 | reviewed-deferred | —                         | User decision: prioritize current frontier model coverage; defer this benchmark. |
 | [View Hemingway-bench benchmark](https://surgehq.ai/benchmarks/hemingway-bench)                             | no                 | reviewed-deferred | —                         | User decision: prioritize current frontier model coverage; defer this benchmark. |
+| [View Newtonometry benchmark](https://surgehq.ai/benchmarks/newtonometry)                                   | no                 | unintegrated      | —                         |                                                                                  |
 | [View Riemann-bench benchmark](https://surgehq.ai/benchmarks/riemann-bench)                                 | yes                | scored            | riemann-bench             |                                                                                  |
 | [View sudo L7 benchmark](https://surgehq.ai/benchmarks/sudo-l7)                                             | no                 | unintegrated      | —                         |                                                                                  |
 
 ## terminal-bench
 
-- Checked: 2026-11-30T00:04:12.440Z
-- Stored score snapshot: 2026-11-30T00:04:09.746Z
+- Checked: 2026-12-05T10:11:19.230Z
+- Stored score snapshot: 2026-12-05T10:11:16.881Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |
@@ -522,48 +542,51 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## vals-ai
 
-- Checked: 2026-11-30T00:03:55.138Z
-- Stored score snapshot: 2026-11-30T00:03:40.404Z
+- Checked: 2026-12-05T10:14:51.740Z
+- Stored score snapshot: 2026-12-05T10:14:44.831Z
 - Scope: live-catalog-and-snapshot
 
-| Finding             | Benchmark                | Detail                                                  |
-| ------------------- | ------------------------ | ------------------------------------------------------- |
-| captured-not-scored | aime                     | https://www.vals.ai/benchmarks/aime                     |
-| captured-not-scored | biomysterybench          | https://www.vals.ai/benchmarks/biomysterybench          |
-| captured-not-scored | case_law_v2              | https://www.vals.ai/benchmarks/case_law_v2              |
-| captured-not-scored | claimbench               | https://www.vals.ai/benchmarks/claimbench               |
-| captured-not-scored | code-migration-v1-1      | https://www.vals.ai/benchmarks/code-migration-v1-1      |
-| captured-not-scored | cua_bench                | https://www.vals.ai/benchmarks/cua_bench                |
-| unintegrated        | cyber_offense            | https://www.vals.ai/benchmarks/cyber_offense            |
-| captured-not-scored | emb-v1-1                 | https://www.vals.ai/benchmarks/emb-v1-1                 |
-| captured-not-scored | fabv2-1                  | https://www.vals.ai/benchmarks/fabv2-1                  |
-| captured-not-scored | financial-coaching-bench | https://www.vals.ai/benchmarks/financial-coaching-bench |
-| captured-not-scored | hlab-v1                  | https://www.vals.ai/benchmarks/hlab-v1                  |
-| captured-not-scored | immigration              | https://www.vals.ai/benchmarks/immigration              |
-| unintegrated        | inference_provider       | https://www.vals.ai/benchmarks/inference_provider       |
-| captured-not-scored | math500                  | https://www.vals.ai/benchmarks/math500                  |
-| captured-not-scored | medqa                    | https://www.vals.ai/benchmarks/medqa                    |
-| unintegrated        | mental-health            | https://www.vals.ai/benchmarks/mental-health            |
-| captured-not-scored | mgsm                     | https://www.vals.ai/benchmarks/mgsm                     |
-| captured-not-scored | mmmu                     | https://www.vals.ai/benchmarks/mmmu                     |
-| captured-not-scored | mortgage_tax             | https://www.vals.ai/benchmarks/mortgage_tax             |
-| captured-not-scored | mysterymechanism         | https://www.vals.ai/benchmarks/mysterymechanism         |
-| captured-not-scored | poker_agent              | https://www.vals.ai/benchmarks/poker_agent              |
-| captured-not-scored | public-benefits-bench-v1 | https://www.vals.ai/benchmarks/public-benefits-bench-v1 |
-| captured-not-scored | rctbench                 | https://www.vals.ai/benchmarks/rctbench                 |
-| captured-not-scored | robo_bench               | https://www.vals.ai/benchmarks/robo_bench               |
-| unintegrated        | rsi_index                | https://www.vals.ai/benchmarks/rsi_index                |
-| captured-not-scored | sage                     | https://www.vals.ai/benchmarks/sage                     |
-| captured-not-scored | science_index            | https://www.vals.ai/benchmarks/science_index            |
-| captured-not-scored | srebench                 | https://www.vals.ai/benchmarks/srebench                 |
-| unintegrated        | swarm_speed              | https://www.vals.ai/benchmarks/swarm_speed              |
-| captured-not-scored | swebench-multimodal      | https://www.vals.ai/benchmarks/swebench-multimodal      |
-| captured-not-scored | tax_agent_bench          | https://www.vals.ai/benchmarks/tax_agent_bench          |
-| captured-not-scored | terminal-bench-2         | https://www.vals.ai/benchmarks/terminal-bench-2         |
-| captured-not-scored | terminal-bench-science   | https://www.vals.ai/benchmarks/terminal-bench-science   |
-| unintegrated        | vals_router_index        | https://www.vals.ai/benchmarks/vals_router_index        |
-| captured-not-scored | vcb-1-100                | https://www.vals.ai/benchmarks/vcb-1-100                |
-| captured-not-scored | voice-code-bench         | https://www.vals.ai/benchmarks/voice-code-bench         |
+| Finding                | Benchmark                | Detail                                                      |
+| ---------------------- | ------------------------ | ----------------------------------------------------------- |
+| benchmark-disappeared  | vibe-code-v1-1           | Previously 134 rows; now absent from materialized snapshot. |
+| benchmark-materialized | vibe-code-bench          | 134 rows; 134 included                                      |
+| captured-not-scored    | aime                     | https://www.vals.ai/benchmarks/aime                         |
+| captured-not-scored    | biomysterybench          | https://www.vals.ai/benchmarks/biomysterybench              |
+| captured-not-scored    | case_law_v2              | https://www.vals.ai/benchmarks/case_law_v2                  |
+| captured-not-scored    | claimbench               | https://www.vals.ai/benchmarks/claimbench                   |
+| captured-not-scored    | code-migration-v1-1      | https://www.vals.ai/benchmarks/code-migration-v1-1          |
+| captured-not-scored    | cua_bench                | https://www.vals.ai/benchmarks/cua_bench                    |
+| captured-not-scored    | cua_work                 | https://www.vals.ai/benchmarks/cua_work                     |
+| unintegrated           | cyber_offense            | https://www.vals.ai/benchmarks/cyber_offense                |
+| captured-not-scored    | emb-v1-1                 | https://www.vals.ai/benchmarks/emb-v1-1                     |
+| captured-not-scored    | fabv2-1                  | https://www.vals.ai/benchmarks/fabv2-1                      |
+| captured-not-scored    | financial-coaching-bench | https://www.vals.ai/benchmarks/financial-coaching-bench     |
+| captured-not-scored    | hlab-v1                  | https://www.vals.ai/benchmarks/hlab-v1                      |
+| captured-not-scored    | immigration              | https://www.vals.ai/benchmarks/immigration                  |
+| unintegrated           | inference_provider       | https://www.vals.ai/benchmarks/inference_provider           |
+| captured-not-scored    | math500                  | https://www.vals.ai/benchmarks/math500                      |
+| captured-not-scored    | medqa                    | https://www.vals.ai/benchmarks/medqa                        |
+| unintegrated           | mental-health            | https://www.vals.ai/benchmarks/mental-health                |
+| captured-not-scored    | mgsm                     | https://www.vals.ai/benchmarks/mgsm                         |
+| captured-not-scored    | mmmu                     | https://www.vals.ai/benchmarks/mmmu                         |
+| captured-not-scored    | mortgage_tax             | https://www.vals.ai/benchmarks/mortgage_tax                 |
+| captured-not-scored    | mysterymechanism         | https://www.vals.ai/benchmarks/mysterymechanism             |
+| captured-not-scored    | poker_agent              | https://www.vals.ai/benchmarks/poker_agent                  |
+| captured-not-scored    | public-benefits-bench-v1 | https://www.vals.ai/benchmarks/public-benefits-bench-v1     |
+| captured-not-scored    | rctbench                 | https://www.vals.ai/benchmarks/rctbench                     |
+| captured-not-scored    | robo_bench               | https://www.vals.ai/benchmarks/robo_bench                   |
+| unintegrated           | rsi_index                | https://www.vals.ai/benchmarks/rsi_index                    |
+| captured-not-scored    | sage                     | https://www.vals.ai/benchmarks/sage                         |
+| captured-not-scored    | science_index            | https://www.vals.ai/benchmarks/science_index                |
+| captured-not-scored    | srebench                 | https://www.vals.ai/benchmarks/srebench                     |
+| unintegrated           | swarm_speed              | https://www.vals.ai/benchmarks/swarm_speed                  |
+| captured-not-scored    | swebench-multimodal      | https://www.vals.ai/benchmarks/swebench-multimodal          |
+| captured-not-scored    | tax_agent_bench          | https://www.vals.ai/benchmarks/tax_agent_bench              |
+| captured-not-scored    | terminal-bench-2         | https://www.vals.ai/benchmarks/terminal-bench-2             |
+| captured-not-scored    | terminal-bench-science   | https://www.vals.ai/benchmarks/terminal-bench-science       |
+| unintegrated           | vals_router_index        | https://www.vals.ai/benchmarks/vals_router_index            |
+| captured-not-scored    | vcb-1-100                | https://www.vals.ai/benchmarks/vcb-1-100                    |
+| captured-not-scored    | voice-code-bench         | https://www.vals.ai/benchmarks/voice-code-bench             |
 
 | Source catalog entry                                                                | Capture registered | Integration         | Benchmark ID               | Review note                                                                                                                    |
 | ----------------------------------------------------------------------------------- | ------------------ | ------------------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
@@ -576,7 +599,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 | [Code Migration](https://www.vals.ai/benchmarks/code-migration)                     | yes                | scored              | code-migration             |                                                                                                                                |
 | [Code Migration v1.1](https://www.vals.ai/benchmarks/code-migration-v1-1)           | yes                | captured-not-scored | code-migration-v1-1        |                                                                                                                                |
 | [CorpFin v2](https://www.vals.ai/benchmarks/corp_fin_v2)                            | yes                | scored              | corpfin                    |                                                                                                                                |
-| [CUA-bench](https://www.vals.ai/benchmarks/cua_bench)                               | yes                | captured-not-scored | cua-bench                  |                                                                                                                                |
+| [CUA-bench Game](https://www.vals.ai/benchmarks/cua_bench)                          | yes                | captured-not-scored | cua-bench                  |                                                                                                                                |
+| [CUA-bench Work](https://www.vals.ai/benchmarks/cua_work)                           | yes                | captured-not-scored | cua-work                   |                                                                                                                                |
 | [CyberBench v1.1](https://www.vals.ai/benchmarks/cyber)                             | yes                | scored              | cyber                      |                                                                                                                                |
 | [CyberOffense](https://www.vals.ai/benchmarks/cyber_offense)                        | yes                | unintegrated        | —                          |                                                                                                                                |
 | [Excel Modeling Benchmark](https://www.vals.ai/benchmarks/emb)                      | yes                | scored              | emb                        |                                                                                                                                |
@@ -632,7 +656,7 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 | [Vals Router Index](https://www.vals.ai/benchmarks/vals_router_index)               | yes                | unintegrated        | —                          |                                                                                                                                |
 | [Vibe Code Bench 1-100](https://www.vals.ai/benchmarks/vcb-1-100)                   | yes                | captured-not-scored | vcb-1-100                  |                                                                                                                                |
 | [Vibe Code Bench 1-100 v1.1](https://www.vals.ai/benchmarks/vcb-1-100-v1-1)         | yes                | scored              | vibe-code-bench-1-100-v1-1 |                                                                                                                                |
-| [Vibe Code Bench v1.1](https://www.vals.ai/benchmarks/vibe-code)                    | yes                | scored              | vibe-code-bench            |                                                                                                                                |
+| [Vibe Code Bench v1.1](https://www.vals.ai/benchmarks/vibe-code-v1-1)               | yes                | scored              | vibe-code-bench            |                                                                                                                                |
 | [Vibe Code Bench v1.1.1](https://www.vals.ai/benchmarks/vibe-code-v1-1-1)           | yes                | scored              | vibe-code-bench-v1-1-1     |                                                                                                                                |
 | [VoiceCodeBench](https://www.vals.ai/benchmarks/voice-code-bench)                   | yes                | captured-not-scored | voice-code-bench           |                                                                                                                                |
 | [Vals Web Search Index](https://www.vals.ai/benchmarks/web_search)                  | yes                | reviewed-deferred   | web-search                 | Composite retained separately; excluded from capability scoring by existing policy.                                            |
@@ -649,8 +673,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## zapier-automationbench
 
-- Checked: 2026-11-30T00:03:36.004Z
-- Stored score snapshot: 2026-11-30T00:03:34.450Z
+- Checked: 2026-12-05T10:10:49.284Z
+- Stored score snapshot: 2026-12-05T10:10:46.404Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |

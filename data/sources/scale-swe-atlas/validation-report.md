@@ -1,10 +1,10 @@
 # Scale SWE Atlas acquisition validation
 
 - Source https://scale.com/leaderboard/swe-atlas
-- Observed 2026-11-30T00:03:02.350Z
-- Evidence `sha256:207bd3117f4166d0f91ecf976fa8b02ddfb8a08a4c77bc1051df9a5c3a17dc29`
-- Rendered Overall rows 33; embedded Overall rows 33; candidates 33.
-- Embedded variant populations: {"overall":33,"qna":33,"testwriting":33,"refactoring":33}.
+- Observed 2026-12-05T10:10:16.144Z
+- Evidence `sha256:3065080ee4f5a4bcdf9128b13bf1da348ef6f2124accab7db125048437cf24b4`
+- Rendered Overall rows 34; embedded Overall rows 34; candidates 34.
+- Embedded variant populations: {"overall":34,"qna":34,"testwriting":34,"refactoring":34}.
 - Only Overall contributes one SWE Atlas v1.1 score per model. QnA, Test Writing and Refactoring remain in the raw HTML artifact.
 - Published scores use the 0–100 scale directly. maxScore is chart-axis metadata, not the normalization denominator.
 - The official v1.1 notice describes 284 tasks and reruns with GPT-6.1 Sol as judge (majority of three votes), refined grading and restricted networking. Judge votes are not agent attempts.
@@ -22,6 +22,7 @@
 | Claude Opus 5.5 (Claude Code) max | anthropic-claude-opus-5-5 | max | Claude Code |
 | Claude Sonnet 5.5 (Claude Code) max | anthropic-claude-sonnet-5-5 | max | Claude Code |
 | DeepSeek V4.1 Flash (DeepSeek Harness) max | null | max | DeepSeek Harness |
+| Ergo 1.0 (mini-swe-agent) max | amazon-ergo-1-0 | max | mini-swe-agent |
 | Gemini 3.8 Flash (Antigravity CLI) high | google-gemini-3-8-flash | high | Antigravity CLI |
 | Gemini 4 Argon (Antigravity CLI) high | google-gemini-4-argon | high | Antigravity CLI |
 | Gemini 4 Carbon (Antigravity CLI) high | google-gemini-4-carbon | high | Antigravity CLI |

@@ -1,10 +1,10 @@
 # Surge DAYJOB Law acquisition validation
 
 - Source: <https://surgehq.ai/benchmarks/dayjob-law>
-- Evidence: `sha256:b07a15b258c7064c013a77f45f7268e7d7396ff9dc7142bea578275a07c3d058`
-- Main leaderboard: 25 rows; rendered browser count: 25.
+- Evidence: `sha256:8c0fba70d350813d54269567fea0489a75374e81065df15f91f906985ced1010`
+- Main leaderboard: 29 rows; rendered browser count: 29.
 - Every row contains one numeric score; empty score attributes require the published percent marker. Numeric attributes agree with displayed text; no pagination.
-- Unresolved catalog identities (2): GLM 5.3 (Max reasoning); Hy Hy4 Preview (High reasoning).
+- Unresolved catalog identities (3): GLM 5.3 (Max reasoning); Hy Hy4 (High reasoning); Hy Hy4 Preview (High reasoning).
 
 Scores are the main leaderboard Pass@1 percentages (0–100) at a 95% rubric threshold. Explicit reasoning tiers are retained; Adaptive/Max maps to max, Adaptive/High to high, Minimal reasoning to low, and No reasoning / Thinking off to non-reasoning. Thinking on and Auto reasoning do not declare an effort tier. Fast is a model variant and stays in the identity lookup. Unresolved model variants retain null canonical identity.
 

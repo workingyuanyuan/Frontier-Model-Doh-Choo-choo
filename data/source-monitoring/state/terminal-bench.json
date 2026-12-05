@@ -1,6 +1,6 @@
 {
   "catalog": null,
-  "checkedAt": "2026-11-30T00:04:12.440Z",
+  "checkedAt": "2026-12-05T10:11:19.230Z",
   "evidence": null,
   "schemaVersion": "source-monitor-state-v1",
   "snapshot": {
@@ -8,9 +8,10 @@
       {
         "id": "terminal-bench-4-1",
         "includedRetainedRows": 0,
-        "includedRows": 67,
+        "includedRows": 70,
         "metrics": ["resolution-rate:percent:true"],
         "models": [
+          "alibaba-qwen4-max",
           "anthropic-claude-fable-5",
           "anthropic-claude-fable-5-1",
           "anthropic-claude-fable-5-2",
@@ -58,6 +59,7 @@
           "zai-glm-5-3-flash"
         ],
         "profiles": [
+          "[\"Amazon Ergo 1.0\",\"max\",null,\"mini-swe-agent\",true,null,5,null]",
           "[\"Beam 1.0\",null,null,\"mini-swe-agent\",true,null,5,null]",
           "[\"Copilot Fusion\",\"max\",null,\"GitHub Copilot\",true,null,5,null]",
           "[\"DeepSeek V4 Pro 0813\",\"max\",null,\"Claude Code\",true,null,5,null]",
@@ -70,6 +72,7 @@
           "[\"Fable 5.1\",\"medium\",null,\"Claude Code\",true,null,5,null]",
           "[\"Fable 5.1\",\"xhigh\",null,\"Claude Code\",true,null,5,null]",
           "[\"Fable 5.2\",\"max\",null,\"Claude Code\",true,null,5,null]",
+          "[\"GLM 5.4\",\"max\",null,\"Claude Code\",true,null,5,null]",
           "[\"GLM-5.3\",\"max\",null,\"Claude Code\",true,null,5,null]",
           "[\"GLM-5.3-Flash\",\"max\",null,\"Claude Code\",true,null,5,null]",
           "[\"GLM-5.3-Flash\",null,null,\"Claude Code\",true,null,5,null]",
@@ -123,10 +126,12 @@
           "[\"Opus 5\",\"xhigh\",null,\"Claude Code\",true,null,5,null]",
           "[\"Opus 5.5\",\"max\",null,\"Claude Code\",true,null,5,null]",
           "[\"Qwen3.8-Max-0902\",\"max\",null,\"Claude Code\",true,null,5,null]",
+          "[\"Qwen4 Max\",\"xhigh\",null,\"mini-swe-agent\",true,null,5,null]",
           "[\"Sonnet 5\",\"max\",null,\"Claude Code\",true,null,5,null]",
           "[\"Sonnet 5.5\",\"max\",null,\"Claude Code\",true,null,5,null]"
         ],
         "rawLabels": [
+          "Amazon Ergo 1.0",
           "Beam 1.0",
           "Copilot Fusion",
           "DeepSeek V4 Pro 0813",
@@ -135,6 +140,7 @@
           "Fable 5",
           "Fable 5.1",
           "Fable 5.2",
+          "GLM 5.4",
           "GLM-5.3",
           "GLM-5.3-Flash",
           "GPT-5.4 Mini",
@@ -179,15 +185,16 @@
           "Opus 5",
           "Opus 5.5",
           "Qwen3.8-Max-0902",
+          "Qwen4 Max",
           "Sonnet 5",
           "Sonnet 5.5"
         ],
-        "rows": 67,
+        "rows": 70,
         "sourceUrls": ["https://www.tbench.ai/leaderboard"],
         "versions": ["4.1"]
       }
     ],
-    "observedAt": "2026-11-30T00:04:09.746Z",
+    "observedAt": "2026-12-05T10:11:16.881Z",
     "sourceId": "terminal-bench"
   }
 }

@@ -19,6 +19,12 @@
       "version": null
     },
     {
+      "id": "dayjob-accounting",
+      "title": "View DAYJOB: Accounting benchmark",
+      "url": "https://surgehq.ai/benchmarks/dayjob-accounting",
+      "version": null
+    },
+    {
       "id": "dayjob-finance",
       "title": "View DAYJOB: Finance benchmark",
       "url": "https://surgehq.ai/benchmarks/dayjob-finance",
@@ -73,6 +79,12 @@
       "version": null
     },
     {
+      "id": "newtonometry",
+      "title": "View Newtonometry benchmark",
+      "url": "https://surgehq.ai/benchmarks/newtonometry",
+      "version": null
+    },
+    {
       "id": "riemann-bench",
       "title": "View Riemann-bench benchmark",
       "url": "https://surgehq.ai/benchmarks/riemann-bench",
@@ -85,21 +97,21 @@
       "version": null
     }
   ],
-  "checkedAt": "2026-11-30T00:03:16.222Z",
+  "checkedAt": "2026-12-05T10:10:30.088Z",
   "evidence": {
-    "artifactPath": "artifacts/sha256/ab/ab5c94e805d125fadb6f322ec7e01cfb435735d7c2fc44193346db405ca326b7.html",
-    "byteLength": 1125064,
+    "artifactPath": "artifacts/sha256/65/65c82ae7a32e5dc80532b06a90361f00221ec505030ab8147a02e28789d6c0a6.html",
+    "byteLength": 1325364,
     "finalUrl": "https://surgehq.ai/benchmarks",
-    "id": "sha256:ab5c94e805d125fadb6f322ec7e01cfb435735d7c2fc44193346db405ca326b7",
+    "id": "sha256:65c82ae7a32e5dc80532b06a90361f00221ec505030ab8147a02e28789d6c0a6",
     "mediaType": "text/html",
     "metadata": {
       "captureScope": "benchmark directory change detection"
     },
     "method": "DOM",
     "requestUrl": "https://surgehq.ai/benchmarks",
-    "retrievedAt": "2026-11-30T00:03:16.222Z",
+    "retrievedAt": "2026-12-05T10:10:30.088Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:ab5c94e805d125fadb6f322ec7e01cfb435735d7c2fc44193346db405ca326b7",
+    "sha256": "sha256:65c82ae7a32e5dc80532b06a90361f00221ec505030ab8147a02e28789d6c0a6",
     "sourceId": "surge-corecraft"
   },
   "schemaVersion": "source-monitor-state-v1",
@@ -293,7 +305,7 @@
         "versions": ["(unknown)"]
       }
     ],
-    "observedAt": "2026-11-30T00:03:15.829Z",
+    "observedAt": "2026-12-05T10:10:29.845Z",
     "sourceId": "surge-corecraft"
   }
 }

@@ -1,9 +1,9 @@
 [
   {
-    "artifactPath": "artifacts/sha256/ba/ba7d17014d7a8a006b7c30324dc607e724f5c85fc16fd912eb797d5f0d4f2e00.html",
+    "artifactPath": "artifacts/sha256/40/40b90775e45fb5f1ac016600de9797586049179a2aa9c75bf75fa90fe7bedde1.html",
     "byteLength": 987641,
     "finalUrl": "https://www.frontierswe.com/",
-    "id": "sha256:ba7d17014d7a8a006b7c30324dc607e724f5c85fc16fd912eb797d5f0d4f2e00",
+    "id": "sha256:40b90775e45fb5f1ac016600de9797586049179a2aa9c75bf75fa90fe7bedde1",
     "mediaType": "text/html",
     "metadata": {
       "configurations": 28,
@@ -14,9 +14,9 @@
     },
     "method": "EMBEDDED_JSON",
     "requestUrl": "https://www.frontierswe.com/",
-    "retrievedAt": "2026-11-30T00:03:07.281Z",
+    "retrievedAt": "2026-12-05T10:10:20.682Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:ba7d17014d7a8a006b7c30324dc607e724f5c85fc16fd912eb797d5f0d4f2e00",
+    "sha256": "sha256:40b90775e45fb5f1ac016600de9797586049179a2aa9c75bf75fa90fe7bedde1",
     "sourceId": "frontier-swe"
   }
 ]

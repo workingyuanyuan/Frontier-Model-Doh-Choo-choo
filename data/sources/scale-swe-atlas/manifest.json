@@ -15,7 +15,7 @@
     "variants[overall].entries[].model": "model.rawName",
     "variants[overall].entries[].score": "normalizedScore"
   },
-  "lastVerifiedAt": "2026-11-30T00:03:02.350Z",
+  "lastVerifiedAt": "2026-12-05T10:10:16.144Z",
   "notes": [
     "Overall only, benchmark version v1.1. QnA, Test Writing and Refactoring are preserved in raw evidence.",
     "Exact catalog display names and aliases resolve existing model identities; unresolved identities remain null.",
