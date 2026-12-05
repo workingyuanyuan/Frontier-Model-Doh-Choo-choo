@@ -1,6 +1,6 @@
 {
   "catalog": null,
-  "checkedAt": "2026-11-30T00:02:56.274Z",
+  "checkedAt": "2026-12-05T10:10:10.402Z",
   "evidence": null,
   "schemaVersion": "source-monitor-state-v1",
   "snapshot": {
@@ -8,7 +8,7 @@
       {
         "id": "livebench-browser",
         "includedRetainedRows": 0,
-        "includedRows": 41,
+        "includedRows": 45,
         "metrics": ["suite-score:percent:true"],
         "models": [
           "alibaba-qwen3-8-27b",
@@ -54,6 +54,7 @@
           "[\"claude-opus-5.5\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"claude-sonnet-5.5\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"deepseek-v4.1-flash-1017\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
+          "[\"ergo-1.0\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"gemini-3.8-flash\",\"high\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"gemini-4-argon\",\"high\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"gemini-4-carbon\",\"high\",null,\"LiveBench 2.0\",true,null,1,null]",
@@ -61,6 +62,7 @@
           "[\"gemini-4-neon\",\"xhigh\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"gemma-4-31b\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"glm-5.3-flash\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
+          "[\"glm-5.4\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"gpt-5.6-terra\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"gpt-6-astra\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"gpt-6-luna\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
@@ -77,6 +79,7 @@
           "[\"kimi-k3.1-pro\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"mimo-v2.6-pro\",\"high\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"minimax-m3.1-flash\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
+          "[\"minimax-m4\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"mistral-large-4\",\"high\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"mistral-large-4-0\",\"high\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"muse-spark-1.3\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
@@ -86,6 +89,7 @@
           "[\"nemotron-super-vl-3.5-nvfp4\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"qwen3.8-27b\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"qwen3.8-max\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
+          "[\"qwen4-35b-a3b\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"qwen4-max\",\"xhigh\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"smaug-nemotron-3.5-nvfp4\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"step-5-preview\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]"
@@ -97,6 +101,7 @@
           "claude-opus-5.5",
           "claude-sonnet-5.5",
           "deepseek-v4.1-flash-1017",
+          "ergo-1.0",
           "gemini-3.8-flash",
           "gemini-4-argon",
           "gemini-4-carbon",
@@ -104,6 +109,7 @@
           "gemini-4-neon",
           "gemma-4-31b",
           "glm-5.3-flash",
+          "glm-5.4",
           "gpt-5.6-terra",
           "gpt-6-astra",
           "gpt-6-luna",
@@ -120,6 +126,7 @@
           "kimi-k3.1-pro",
           "mimo-v2.6-pro",
           "minimax-m3.1-flash",
+          "minimax-m4",
           "mistral-large-4",
           "mistral-large-4-0",
           "muse-spark-1.3",
@@ -129,20 +136,21 @@
           "nemotron-super-vl-3.5-nvfp4",
           "qwen3.8-27b",
           "qwen3.8-max",
+          "qwen4-35b-a3b",
           "qwen4-max",
           "smaug-nemotron-3.5-nvfp4",
           "step-5-preview"
         ],
-        "rows": 41,
+        "rows": 45,
         "sourceUrls": [
-          "https://livebench.ai/data/20261106/table.csv?v=1795479051"
+          "https://livebench.ai/data/20261106/table.csv?v=1796428554"
         ],
         "versions": ["2026-11-06"]
       },
       {
         "id": "livebench-coding",
         "includedRetainedRows": 0,
-        "includedRows": 41,
+        "includedRows": 45,
         "metrics": ["suite-score:percent:true"],
         "models": [
           "alibaba-qwen3-8-27b",
@@ -188,6 +196,7 @@
           "[\"claude-opus-5.5\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"claude-sonnet-5.5\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"deepseek-v4.1-flash-1017\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
+          "[\"ergo-1.0\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"gemini-3.8-flash\",\"high\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"gemini-4-argon\",\"high\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"gemini-4-carbon\",\"high\",null,\"LiveBench 2.0\",true,null,1,null]",
@@ -195,6 +204,7 @@
           "[\"gemini-4-neon\",\"xhigh\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"gemma-4-31b\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"glm-5.3-flash\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
+          "[\"glm-5.4\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"gpt-5.6-terra\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"gpt-6-astra\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"gpt-6-luna\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
@@ -211,6 +221,7 @@
           "[\"kimi-k3.1-pro\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"mimo-v2.6-pro\",\"high\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"minimax-m3.1-flash\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
+          "[\"minimax-m4\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"mistral-large-4\",\"high\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"mistral-large-4-0\",\"high\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"muse-spark-1.3\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
@@ -220,6 +231,7 @@
           "[\"nemotron-super-vl-3.5-nvfp4\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"qwen3.8-27b\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"qwen3.8-max\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
+          "[\"qwen4-35b-a3b\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"qwen4-max\",\"xhigh\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"smaug-nemotron-3.5-nvfp4\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"step-5-preview\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]"
@@ -231,6 +243,7 @@
           "claude-opus-5.5",
           "claude-sonnet-5.5",
           "deepseek-v4.1-flash-1017",
+          "ergo-1.0",
           "gemini-3.8-flash",
           "gemini-4-argon",
           "gemini-4-carbon",
@@ -238,6 +251,7 @@
           "gemini-4-neon",
           "gemma-4-31b",
           "glm-5.3-flash",
+          "glm-5.4",
           "gpt-5.6-terra",
           "gpt-6-astra",
           "gpt-6-luna",
@@ -254,6 +268,7 @@
           "kimi-k3.1-pro",
           "mimo-v2.6-pro",
           "minimax-m3.1-flash",
+          "minimax-m4",
           "mistral-large-4",
           "mistral-large-4-0",
           "muse-spark-1.3",
@@ -263,20 +278,21 @@
           "nemotron-super-vl-3.5-nvfp4",
           "qwen3.8-27b",
           "qwen3.8-max",
+          "qwen4-35b-a3b",
           "qwen4-max",
           "smaug-nemotron-3.5-nvfp4",
           "step-5-preview"
         ],
-        "rows": 41,
+        "rows": 45,
         "sourceUrls": [
-          "https://livebench.ai/data/20261106/table.csv?v=1795479051"
+          "https://livebench.ai/data/20261106/table.csv?v=1796428554"
         ],
         "versions": ["2026-11-06"]
       },
       {
         "id": "livebench-data-analysis",
         "includedRetainedRows": 0,
-        "includedRows": 41,
+        "includedRows": 45,
         "metrics": ["suite-score:percent:true"],
         "models": [
           "alibaba-qwen3-8-27b",
@@ -322,6 +338,7 @@
           "[\"claude-opus-5.5\",\"max\",null,\"LiveBench 2.0\",false,null,1,null]",
           "[\"claude-sonnet-5.5\",\"max\",null,\"LiveBench 2.0\",false,null,1,null]",
           "[\"deepseek-v4.1-flash-1017\",\"max\",null,\"LiveBench 2.0\",false,null,1,null]",
+          "[\"ergo-1.0\",\"max\",null,\"LiveBench 2.0\",false,null,1,null]",
           "[\"gemini-3.8-flash\",\"high\",null,\"LiveBench 2.0\",false,null,1,null]",
           "[\"gemini-4-argon\",\"high\",null,\"LiveBench 2.0\",false,null,1,null]",
           "[\"gemini-4-carbon\",\"high\",null,\"LiveBench 2.0\",false,null,1,null]",
@@ -329,6 +346,7 @@
           "[\"gemini-4-neon\",\"xhigh\",null,\"LiveBench 2.0\",false,null,1,null]",
           "[\"gemma-4-31b\",\"max\",null,\"LiveBench 2.0\",false,null,1,null]",
           "[\"glm-5.3-flash\",\"max\",null,\"LiveBench 2.0\",false,null,1,null]",
+          "[\"glm-5.4\",\"max\",null,\"LiveBench 2.0\",false,null,1,null]",
           "[\"gpt-5.6-terra\",\"max\",null,\"LiveBench 2.0\",false,null,1,null]",
           "[\"gpt-6-astra\",\"max\",null,\"LiveBench 2.0\",false,null,1,null]",
           "[\"gpt-6-luna\",\"max\",null,\"LiveBench 2.0\",false,null,1,null]",
@@ -345,6 +363,7 @@
           "[\"kimi-k3.1-pro\",\"max\",null,\"LiveBench 2.0\",false,null,1,null]",
           "[\"mimo-v2.6-pro\",\"high\",null,\"LiveBench 2.0\",false,null,1,null]",
           "[\"minimax-m3.1-flash\",\"max\",null,\"LiveBench 2.0\",false,null,1,null]",
+          "[\"minimax-m4\",\"max\",null,\"LiveBench 2.0\",false,null,1,null]",
           "[\"mistral-large-4\",\"high\",null,\"LiveBench 2.0\",false,null,1,null]",
           "[\"mistral-large-4-0\",\"high\",null,\"LiveBench 2.0\",false,null,1,null]",
           "[\"muse-spark-1.3\",\"max\",null,\"LiveBench 2.0\",false,null,1,null]",
@@ -354,6 +373,7 @@
           "[\"nemotron-super-vl-3.5-nvfp4\",\"max\",null,\"LiveBench 2.0\",false,null,1,null]",
           "[\"qwen3.8-27b\",\"max\",null,\"LiveBench 2.0\",false,null,1,null]",
           "[\"qwen3.8-max\",\"max\",null,\"LiveBench 2.0\",false,null,1,null]",
+          "[\"qwen4-35b-a3b\",\"max\",null,\"LiveBench 2.0\",false,null,1,null]",
           "[\"qwen4-max\",\"xhigh\",null,\"LiveBench 2.0\",false,null,1,null]",
           "[\"smaug-nemotron-3.5-nvfp4\",\"max\",null,\"LiveBench 2.0\",false,null,1,null]",
           "[\"step-5-preview\",\"max\",null,\"LiveBench 2.0\",false,null,1,null]"
@@ -365,6 +385,7 @@
           "claude-opus-5.5",
           "claude-sonnet-5.5",
           "deepseek-v4.1-flash-1017",
+          "ergo-1.0",
           "gemini-3.8-flash",
           "gemini-4-argon",
           "gemini-4-carbon",
@@ -372,6 +393,7 @@
           "gemini-4-neon",
           "gemma-4-31b",
           "glm-5.3-flash",
+          "glm-5.4",
           "gpt-5.6-terra",
           "gpt-6-astra",
           "gpt-6-luna",
@@ -388,6 +410,7 @@
           "kimi-k3.1-pro",
           "mimo-v2.6-pro",
           "minimax-m3.1-flash",
+          "minimax-m4",
           "mistral-large-4",
           "mistral-large-4-0",
           "muse-spark-1.3",
@@ -397,20 +420,21 @@
           "nemotron-super-vl-3.5-nvfp4",
           "qwen3.8-27b",
           "qwen3.8-max",
+          "qwen4-35b-a3b",
           "qwen4-max",
           "smaug-nemotron-3.5-nvfp4",
           "step-5-preview"
         ],
-        "rows": 41,
+        "rows": 45,
         "sourceUrls": [
-          "https://livebench.ai/data/20261106/table.csv?v=1795479051"
+          "https://livebench.ai/data/20261106/table.csv?v=1796428554"
         ],
         "versions": ["2026-11-06"]
       },
       {
         "id": "livebench-design",
         "includedRetainedRows": 0,
-        "includedRows": 41,
+        "includedRows": 45,
         "metrics": ["suite-score:percent:true"],
         "models": [
           "alibaba-qwen3-8-27b",
@@ -456,6 +480,7 @@
           "[\"claude-opus-5.5\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"claude-sonnet-5.5\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"deepseek-v4.1-flash-1017\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
+          "[\"ergo-1.0\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"gemini-3.8-flash\",\"high\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"gemini-4-argon\",\"high\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"gemini-4-carbon\",\"high\",null,\"LiveBench 2.0\",true,null,1,null]",
@@ -463,6 +488,7 @@
           "[\"gemini-4-neon\",\"xhigh\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"gemma-4-31b\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"glm-5.3-flash\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
+          "[\"glm-5.4\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"gpt-5.6-terra\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"gpt-6-astra\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"gpt-6-luna\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
@@ -479,6 +505,7 @@
           "[\"kimi-k3.1-pro\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"mimo-v2.6-pro\",\"high\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"minimax-m3.1-flash\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
+          "[\"minimax-m4\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"mistral-large-4\",\"high\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"mistral-large-4-0\",\"high\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"muse-spark-1.3\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
@@ -488,6 +515,7 @@
           "[\"nemotron-super-vl-3.5-nvfp4\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"qwen3.8-27b\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"qwen3.8-max\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
+          "[\"qwen4-35b-a3b\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"qwen4-max\",\"xhigh\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"smaug-nemotron-3.5-nvfp4\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"step-5-preview\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]"
@@ -499,6 +527,7 @@
           "claude-opus-5.5",
           "claude-sonnet-5.5",
           "deepseek-v4.1-flash-1017",
+          "ergo-1.0",
           "gemini-3.8-flash",
           "gemini-4-argon",
           "gemini-4-carbon",
@@ -506,6 +535,7 @@
           "gemini-4-neon",
           "gemma-4-31b",
           "glm-5.3-flash",
+          "glm-5.4",
           "gpt-5.6-terra",
           "gpt-6-astra",
           "gpt-6-luna",
@@ -522,6 +552,7 @@
           "kimi-k3.1-pro",
           "mimo-v2.6-pro",
           "minimax-m3.1-flash",
+          "minimax-m4",
           "mistral-large-4",
           "mistral-large-4-0",
           "muse-spark-1.3",
@@ -531,13 +562,14 @@
           "nemotron-super-vl-3.5-nvfp4",
           "qwen3.8-27b",
           "qwen3.8-max",
+          "qwen4-35b-a3b",
           "qwen4-max",
           "smaug-nemotron-3.5-nvfp4",
           "step-5-preview"
         ],
-        "rows": 41,
+        "rows": 45,
         "sourceUrls": [
-          "https://livebench.ai/data/20261106/table.csv?v=1795479051"
+          "https://livebench.ai/data/20261106/table.csv?v=1796428554"
         ],
         "versions": ["2026-11-06"]
       },
@@ -755,7 +787,7 @@
         ],
         "rows": 71,
         "sourceUrls": [
-          "https://livebench.ai/v1/table_2026_06_25.csv?v=1795479051"
+          "https://livebench.ai/v1/table_2026_06_25.csv?v=1796428554"
         ],
         "versions": ["2026-06-25"]
       },
@@ -973,14 +1005,14 @@
         ],
         "rows": 71,
         "sourceUrls": [
-          "https://livebench.ai/v1/table_2026_06_25.csv?v=1795479051"
+          "https://livebench.ai/v1/table_2026_06_25.csv?v=1796428554"
         ],
         "versions": ["2026-06-25"]
       },
       {
         "id": "livebench-long-agentic",
         "includedRetainedRows": 0,
-        "includedRows": 41,
+        "includedRows": 45,
         "metrics": ["suite-score:percent:true"],
         "models": [
           "alibaba-qwen3-8-27b",
@@ -1026,6 +1058,7 @@
           "[\"claude-opus-5.5\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"claude-sonnet-5.5\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"deepseek-v4.1-flash-1017\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
+          "[\"ergo-1.0\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"gemini-3.8-flash\",\"high\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"gemini-4-argon\",\"high\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"gemini-4-carbon\",\"high\",null,\"LiveBench 2.0\",true,null,1,null]",
@@ -1033,6 +1066,7 @@
           "[\"gemini-4-neon\",\"xhigh\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"gemma-4-31b\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"glm-5.3-flash\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
+          "[\"glm-5.4\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"gpt-5.6-terra\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"gpt-6-astra\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"gpt-6-luna\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
@@ -1049,6 +1083,7 @@
           "[\"kimi-k3.1-pro\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"mimo-v2.6-pro\",\"high\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"minimax-m3.1-flash\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
+          "[\"minimax-m4\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"mistral-large-4\",\"high\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"mistral-large-4-0\",\"high\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"muse-spark-1.3\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
@@ -1058,6 +1093,7 @@
           "[\"nemotron-super-vl-3.5-nvfp4\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"qwen3.8-27b\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"qwen3.8-max\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
+          "[\"qwen4-35b-a3b\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"qwen4-max\",\"xhigh\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"smaug-nemotron-3.5-nvfp4\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"step-5-preview\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]"
@@ -1069,6 +1105,7 @@
           "claude-opus-5.5",
           "claude-sonnet-5.5",
           "deepseek-v4.1-flash-1017",
+          "ergo-1.0",
           "gemini-3.8-flash",
           "gemini-4-argon",
           "gemini-4-carbon",
@@ -1076,6 +1113,7 @@
           "gemini-4-neon",
           "gemma-4-31b",
           "glm-5.3-flash",
+          "glm-5.4",
           "gpt-5.6-terra",
           "gpt-6-astra",
           "gpt-6-luna",
@@ -1092,6 +1130,7 @@
           "kimi-k3.1-pro",
           "mimo-v2.6-pro",
           "minimax-m3.1-flash",
+          "minimax-m4",
           "mistral-large-4",
           "mistral-large-4-0",
           "muse-spark-1.3",
@@ -1101,13 +1140,14 @@
           "nemotron-super-vl-3.5-nvfp4",
           "qwen3.8-27b",
           "qwen3.8-max",
+          "qwen4-35b-a3b",
           "qwen4-max",
           "smaug-nemotron-3.5-nvfp4",
           "step-5-preview"
         ],
-        "rows": 41,
+        "rows": 45,
         "sourceUrls": [
-          "https://livebench.ai/data/20261106/table.csv?v=1795479051"
+          "https://livebench.ai/data/20261106/table.csv?v=1796428554"
         ],
         "versions": ["2026-11-06"]
       },
@@ -1325,14 +1365,14 @@
         ],
         "rows": 71,
         "sourceUrls": [
-          "https://livebench.ai/v1/table_2026_06_25.csv?v=1795479051"
+          "https://livebench.ai/v1/table_2026_06_25.csv?v=1796428554"
         ],
         "versions": ["2026-06-25"]
       },
       {
         "id": "livebench-reasoning",
         "includedRetainedRows": 0,
-        "includedRows": 41,
+        "includedRows": 45,
         "metrics": [
           "category-average:percent:true",
           "suite-score:percent:true"
@@ -1443,6 +1483,7 @@
           "[\"deepseek-v4-pro-0813\",null,null,null,false,null,1,null]",
           "[\"deepseek-v4.1-flash-1017\",\"max\",null,\"LiveBench 2.0\",false,null,1,null]",
           "[\"deepseek-v4.1-flash-max\",null,null,null,false,null,1,null]",
+          "[\"ergo-1.0\",\"max\",null,\"LiveBench 2.0\",false,null,1,null]",
           "[\"gemini-3.1-pro-preview-high\",\"high\",null,null,false,null,1,null]",
           "[\"gemini-3.5-flash-high\",\"high\",null,null,false,null,1,null]",
           "[\"gemini-3.5-flash-lite-high\",\"high\",null,null,false,null,1,null]",
@@ -1459,6 +1500,7 @@
           "[\"glm-5.3\",null,null,null,false,null,1,null]",
           "[\"glm-5.3-flash\",\"max\",null,\"LiveBench 2.0\",false,null,1,null]",
           "[\"glm-5.3-flash\",null,null,null,false,null,1,null]",
+          "[\"glm-5.4\",\"max\",null,\"LiveBench 2.0\",false,null,1,null]",
           "[\"gpt-5.2-2025-12-11-high\",\"high\",null,null,false,null,1,null]",
           "[\"gpt-5.2-codex\",null,null,null,false,null,1,null]",
           "[\"gpt-5.4-mini-xhigh\",\"xhigh\",null,null,false,null,1,null]",
@@ -1499,6 +1541,7 @@
           "[\"mimo-v2.6-pro\",\"high\",null,\"LiveBench 2.0\",false,null,1,null]",
           "[\"minimax-m3\",null,null,null,false,null,1,null]",
           "[\"minimax-m3.1-flash\",\"max\",null,\"LiveBench 2.0\",false,null,1,null]",
+          "[\"minimax-m4\",\"max\",null,\"LiveBench 2.0\",false,null,1,null]",
           "[\"mistral-large-4\",\"high\",null,\"LiveBench 2.0\",false,null,1,null]",
           "[\"mistral-large-4-0\",\"high\",null,\"LiveBench 2.0\",false,null,1,null]",
           "[\"mistral-large-4-high\",null,null,null,false,null,1,null]",
@@ -1522,6 +1565,7 @@
           "[\"qwen3.8-flash-next\",null,null,null,false,null,1,null]",
           "[\"qwen3.8-max\",\"max\",null,\"LiveBench 2.0\",false,null,1,null]",
           "[\"qwen3.8-max\",null,null,null,false,null,1,null]",
+          "[\"qwen4-35b-a3b\",\"max\",null,\"LiveBench 2.0\",false,null,1,null]",
           "[\"qwen4-max\",\"xhigh\",null,\"LiveBench 2.0\",false,null,1,null]",
           "[\"smaug-agentic\",null,null,null,false,null,1,null]",
           "[\"smaug-flash\",null,null,null,false,null,1,null]",
@@ -1557,6 +1601,7 @@
           "deepseek-v4-pro-0813",
           "deepseek-v4.1-flash-1017",
           "deepseek-v4.1-flash-max",
+          "ergo-1.0",
           "gemini-3.1-pro-preview-high",
           "gemini-3.5-flash-high",
           "gemini-3.5-flash-lite-high",
@@ -1572,6 +1617,7 @@
           "glm-5.2",
           "glm-5.3",
           "glm-5.3-flash",
+          "glm-5.4",
           "gpt-5.2-2025-12-11-high",
           "gpt-5.2-codex",
           "gpt-5.4-mini-xhigh",
@@ -1610,6 +1656,7 @@
           "mimo-v2.6-pro",
           "minimax-m3",
           "minimax-m3.1-flash",
+          "minimax-m4",
           "mistral-large-4",
           "mistral-large-4-0",
           "mistral-large-4-high",
@@ -1631,6 +1678,7 @@
           "qwen3.8-27b",
           "qwen3.8-flash-next",
           "qwen3.8-max",
+          "qwen4-35b-a3b",
           "qwen4-max",
           "smaug-agentic",
           "smaug-flash",
@@ -1638,17 +1686,17 @@
           "smaug-nemotron-3.5-nvfp4",
           "step-5-preview"
         ],
-        "rows": 112,
+        "rows": 116,
         "sourceUrls": [
-          "https://livebench.ai/data/20261106/table.csv?v=1795479051",
-          "https://livebench.ai/v1/table_2026_06_25.csv?v=1795479051"
+          "https://livebench.ai/data/20261106/table.csv?v=1796428554",
+          "https://livebench.ai/v1/table_2026_06_25.csv?v=1796428554"
         ],
         "versions": ["2026-06-25", "2026-11-06"]
       },
       {
         "id": "livebench-research",
         "includedRetainedRows": 0,
-        "includedRows": 41,
+        "includedRows": 45,
         "metrics": ["suite-score:percent:true"],
         "models": [
           "alibaba-qwen3-8-27b",
@@ -1694,6 +1742,7 @@
           "[\"claude-opus-5.5\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"claude-sonnet-5.5\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"deepseek-v4.1-flash-1017\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
+          "[\"ergo-1.0\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"gemini-3.8-flash\",\"high\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"gemini-4-argon\",\"high\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"gemini-4-carbon\",\"high\",null,\"LiveBench 2.0\",true,null,1,null]",
@@ -1701,6 +1750,7 @@
           "[\"gemini-4-neon\",\"xhigh\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"gemma-4-31b\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"glm-5.3-flash\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
+          "[\"glm-5.4\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"gpt-5.6-terra\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"gpt-6-astra\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"gpt-6-luna\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
@@ -1717,6 +1767,7 @@
           "[\"kimi-k3.1-pro\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"mimo-v2.6-pro\",\"high\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"minimax-m3.1-flash\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
+          "[\"minimax-m4\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"mistral-large-4\",\"high\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"mistral-large-4-0\",\"high\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"muse-spark-1.3\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
@@ -1726,6 +1777,7 @@
           "[\"nemotron-super-vl-3.5-nvfp4\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"qwen3.8-27b\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"qwen3.8-max\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
+          "[\"qwen4-35b-a3b\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"qwen4-max\",\"xhigh\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"smaug-nemotron-3.5-nvfp4\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"step-5-preview\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]"
@@ -1737,6 +1789,7 @@
           "claude-opus-5.5",
           "claude-sonnet-5.5",
           "deepseek-v4.1-flash-1017",
+          "ergo-1.0",
           "gemini-3.8-flash",
           "gemini-4-argon",
           "gemini-4-carbon",
@@ -1744,6 +1797,7 @@
           "gemini-4-neon",
           "gemma-4-31b",
           "glm-5.3-flash",
+          "glm-5.4",
           "gpt-5.6-terra",
           "gpt-6-astra",
           "gpt-6-luna",
@@ -1760,6 +1814,7 @@
           "kimi-k3.1-pro",
           "mimo-v2.6-pro",
           "minimax-m3.1-flash",
+          "minimax-m4",
           "mistral-large-4",
           "mistral-large-4-0",
           "muse-spark-1.3",
@@ -1769,18 +1824,19 @@
           "nemotron-super-vl-3.5-nvfp4",
           "qwen3.8-27b",
           "qwen3.8-max",
+          "qwen4-35b-a3b",
           "qwen4-max",
           "smaug-nemotron-3.5-nvfp4",
           "step-5-preview"
         ],
-        "rows": 41,
+        "rows": 45,
         "sourceUrls": [
-          "https://livebench.ai/data/20261106/table.csv?v=1795479051"
+          "https://livebench.ai/data/20261106/table.csv?v=1796428554"
         ],
         "versions": ["2026-11-06"]
       }
     ],
-    "observedAt": "2026-11-30T00:02:54.787Z",
+    "observedAt": "2026-12-05T10:10:08.693Z",
     "sourceId": "livebench"
   }
 }

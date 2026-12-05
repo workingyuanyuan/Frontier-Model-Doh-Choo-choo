@@ -46,6 +46,9 @@ export const APPROVED_VALS_BENCHMARKS: Readonly<
   // v1.1 (archived 2026-11-23) stays mapped so its rows remain evidence; the
   // quality policy excludes it from scoring in favour of v1.1.1.
   'vibe-code': { benchmarkId: 'vibe-code-bench', role: 'ORGANIZER' },
+  // 2026-12 Vals moved the same v1.1 page (same benchmark_view_vibe_code_bench
+  // data) to this slug; it keeps the v1.1 ID.
+  'vibe-code-v1-1': { benchmarkId: 'vibe-code-bench', role: 'ORGANIZER' },
   // v1.1.1 regrades the same v1.1 builds with a stricter grader, so its scores
   // are not comparable with v1.1 and need their own ID.
   'vibe-code-v1-1-1': {
@@ -280,12 +283,15 @@ export function extractValsBenchmarkDataUrl(html: string): string | null {
   if (typeof root.benchmarkViewUrl !== 'string')
     throw new Error('BenchmarkViewLoader has no data URL');
   const url = new URL(root.benchmarkViewUrl, VALS_INDEX_URL);
-  // Router comparison pages (currently vals_router_index) load a chart view of
-  // routers against Vals Index tasks, not per-model BenchmarkView data. The
-  // page is still captured and reported; it contributes no model rows.
+  // The router comparison page (vals_router_index) loads a chart view of
+  // routers against Vals Index tasks, not per-model data. The page is still
+  // captured and reported; it contributes no model rows. Other chart views
+  // (robo_bench since 2026-12) carry ordinary per-model BenchmarkView data.
   if (
     url.origin === 'https://www.vals.ai' &&
-    /^\/_astro\/chart_view_[a-zA-Z0-9_.-]+\.json$/u.test(url.pathname) &&
+    /^\/_astro\/chart_view_vals_router_index\.[a-zA-Z0-9_-]+\.json$/u.test(
+      url.pathname,
+    ) &&
     !url.search &&
     !url.hash
   ) {
@@ -293,7 +299,9 @@ export function extractValsBenchmarkDataUrl(html: string): string | null {
   }
   if (
     url.origin !== 'https://www.vals.ai' ||
-    !/^\/_astro\/benchmark_view_[a-zA-Z0-9_.-]+\.json$/u.test(url.pathname) ||
+    !/^\/_astro\/(?:benchmark|chart)_view_[a-zA-Z0-9_.-]+\.json$/u.test(
+      url.pathname,
+    ) ||
     url.search ||
     url.hash
   ) {

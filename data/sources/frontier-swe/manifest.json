@@ -14,7 +14,7 @@
     "entries.abs.mean[].model": "model.rawName",
     "entries.abs.mean[].overall": "normalizedScore"
   },
-  "lastVerifiedAt": "2026-11-30T00:03:07.281Z",
+  "lastVerifiedAt": "2026-12-05T10:10:20.682Z",
   "notes": [
     "Mean@5 percentage across V2 tasks; benchmark scope is manual profile comparisons.",
     "Source reasoning effort is unpublished and preserved as null."

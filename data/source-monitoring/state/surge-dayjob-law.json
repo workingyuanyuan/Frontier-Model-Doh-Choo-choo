@@ -19,6 +19,12 @@
       "version": null
     },
     {
+      "id": "dayjob-accounting",
+      "title": "View DAYJOB: Accounting benchmark",
+      "url": "https://surgehq.ai/benchmarks/dayjob-accounting",
+      "version": null
+    },
+    {
       "id": "dayjob-finance",
       "title": "View DAYJOB: Finance benchmark",
       "url": "https://surgehq.ai/benchmarks/dayjob-finance",
@@ -73,6 +79,12 @@
       "version": null
     },
     {
+      "id": "newtonometry",
+      "title": "View Newtonometry benchmark",
+      "url": "https://surgehq.ai/benchmarks/newtonometry",
+      "version": null
+    },
+    {
       "id": "riemann-bench",
       "title": "View Riemann-bench benchmark",
       "url": "https://surgehq.ai/benchmarks/riemann-bench",
@@ -85,21 +97,21 @@
       "version": null
     }
   ],
-  "checkedAt": "2026-11-30T00:04:05.774Z",
+  "checkedAt": "2026-12-05T10:11:13.347Z",
   "evidence": {
-    "artifactPath": "artifacts/sha256/ab/ab5c94e805d125fadb6f322ec7e01cfb435735d7c2fc44193346db405ca326b7.html",
-    "byteLength": 1125064,
+    "artifactPath": "artifacts/sha256/65/65c82ae7a32e5dc80532b06a90361f00221ec505030ab8147a02e28789d6c0a6.html",
+    "byteLength": 1325364,
     "finalUrl": "https://surgehq.ai/benchmarks",
-    "id": "sha256:ab5c94e805d125fadb6f322ec7e01cfb435735d7c2fc44193346db405ca326b7",
+    "id": "sha256:65c82ae7a32e5dc80532b06a90361f00221ec505030ab8147a02e28789d6c0a6",
     "mediaType": "text/html",
     "metadata": {
       "captureScope": "benchmark directory change detection"
     },
     "method": "DOM",
     "requestUrl": "https://surgehq.ai/benchmarks",
-    "retrievedAt": "2026-11-30T00:04:05.774Z",
+    "retrievedAt": "2026-12-05T10:11:13.347Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:ab5c94e805d125fadb6f322ec7e01cfb435735d7c2fc44193346db405ca326b7",
+    "sha256": "sha256:65c82ae7a32e5dc80532b06a90361f00221ec505030ab8147a02e28789d6c0a6",
     "sourceId": "surge-dayjob-law"
   },
   "schemaVersion": "source-monitor-state-v1",
@@ -108,7 +120,7 @@
       {
         "id": "dayjob-law",
         "includedRetainedRows": 0,
-        "includedRows": 25,
+        "includedRows": 29,
         "metrics": ["pass-at-1:percent:true"],
         "models": [
           "alibaba-qwen3-8-max",
@@ -123,6 +135,7 @@
           "google-gemini-4-carbon",
           "google-gemini-4-hydrogen",
           "google-gemini-4-neon",
+          "meta-muse-ember",
           "meta-muse-spark-1-3",
           "meta-muse-wonder",
           "mistral-mistral-large-4",
@@ -132,15 +145,18 @@
           "openai-gpt-6-2-astra",
           "openai-gpt-6-2-sol",
           "openai-gpt-6-astra",
+          "reflection-beam-1-0",
           "thinking-machines-inkling",
           "thinking-machines-inkling-2-small"
         ],
         "profiles": [
+          "[\"Beam 1.0 (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
           "[\"Claude Fable 5.1 (Adaptive/Max)\",\"max\",\"Adaptive/Max\",null,null,null,5,null]",
           "[\"Claude Fable 5.2 (Adaptive/Max)\",\"max\",\"Adaptive/Max\",null,null,null,5,null]",
           "[\"Claude Opus 5.5 (Adaptive/Max)\",\"max\",\"Adaptive/Max\",null,null,null,5,null]",
           "[\"Claude Sonnet 5.5 (Adaptive/Max)\",\"max\",\"Adaptive/Max\",null,null,null,5,null]",
           "[\"DeepSeek V4.1 Flash 1017 (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
+          "[\"Ergo 1.0 (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
           "[\"GLM 5.3 (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
           "[\"GPT 6 Astra (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
           "[\"GPT 6.1 Sol (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
@@ -151,23 +167,27 @@
           "[\"Gemini 4 Carbon (High reasoning)\",\"high\",\"High reasoning\",null,null,null,5,null]",
           "[\"Gemini 4 Hydrogen (xHigh reasoning)\",\"xhigh\",\"xHigh reasoning\",null,null,null,5,null]",
           "[\"Gemini 4 Neon (High reasoning)\",\"high\",\"High reasoning\",null,null,null,5,null]",
+          "[\"Hy Hy4 (High reasoning)\",\"high\",\"High reasoning\",null,null,null,5,null]",
           "[\"Hy Hy4 Preview (High reasoning)\",\"high\",\"High reasoning\",null,null,null,5,null]",
           "[\"Inkling (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
           "[\"Inkling 2 Small (xHigh reasoning)\",\"xhigh\",\"xHigh reasoning\",null,null,null,5,null]",
           "[\"Kimi K3 (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
           "[\"Kimi K3.1 Pro (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
           "[\"Mistral Large 4 (High reasoning)\",\"high\",\"High reasoning\",null,null,null,5,null]",
+          "[\"Muse Ember 1.0 (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
           "[\"Muse Spark 1.3 (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
           "[\"Muse Wonder 1.0 (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
           "[\"Qwen 3.8 Max (xHigh reasoning)\",\"xhigh\",\"xHigh reasoning\",null,null,null,5,null]",
           "[\"Qwen 4 Max (xHigh reasoning)\",\"xhigh\",\"xHigh reasoning\",null,null,null,5,null]"
         ],
         "rawLabels": [
+          "Beam 1.0 (Max reasoning)",
           "Claude Fable 5.1 (Adaptive/Max)",
           "Claude Fable 5.2 (Adaptive/Max)",
           "Claude Opus 5.5 (Adaptive/Max)",
           "Claude Sonnet 5.5 (Adaptive/Max)",
           "DeepSeek V4.1 Flash 1017 (Max reasoning)",
+          "Ergo 1.0 (Max reasoning)",
           "GLM 5.3 (Max reasoning)",
           "GPT 6 Astra (Max reasoning)",
           "GPT 6.1 Sol (Max reasoning)",
@@ -178,23 +198,25 @@
           "Gemini 4 Carbon (High reasoning)",
           "Gemini 4 Hydrogen (xHigh reasoning)",
           "Gemini 4 Neon (High reasoning)",
+          "Hy Hy4 (High reasoning)",
           "Hy Hy4 Preview (High reasoning)",
           "Inkling (Max reasoning)",
           "Inkling 2 Small (xHigh reasoning)",
           "Kimi K3 (Max reasoning)",
           "Kimi K3.1 Pro (Max reasoning)",
           "Mistral Large 4 (High reasoning)",
+          "Muse Ember 1.0 (Max reasoning)",
           "Muse Spark 1.3 (Max reasoning)",
           "Muse Wonder 1.0 (Max reasoning)",
           "Qwen 3.8 Max (xHigh reasoning)",
           "Qwen 4 Max (xHigh reasoning)"
         ],
-        "rows": 25,
+        "rows": 29,
         "sourceUrls": ["https://surgehq.ai/benchmarks/dayjob-law"],
         "versions": ["(unknown)"]
       }
     ],
-    "observedAt": "2026-11-30T00:04:05.345Z",
+    "observedAt": "2026-12-05T10:11:13.105Z",
     "sourceId": "surge-dayjob-law"
   }
 }

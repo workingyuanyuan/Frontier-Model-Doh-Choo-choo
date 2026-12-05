@@ -1,9 +1,9 @@
 [
   {
-    "artifactPath": "artifacts/sha256/20/207bd3117f4166d0f91ecf976fa8b02ddfb8a08a4c77bc1051df9a5c3a17dc29.html",
-    "byteLength": 148245,
+    "artifactPath": "artifacts/sha256/30/3065080ee4f5a4bcdf9128b13bf1da348ef6f2124accab7db125048437cf24b4.html",
+    "byteLength": 153436,
     "finalUrl": "https://labs.scale.com/leaderboard/swe-atlas",
-    "id": "sha256:207bd3117f4166d0f91ecf976fa8b02ddfb8a08a4c77bc1051df9a5c3a17dc29",
+    "id": "sha256:3065080ee4f5a4bcdf9128b13bf1da348ef6f2124accab7db125048437cf24b4",
     "mediaType": "text/html",
     "metadata": {
       "captureScope": "complete HTML with Next RSC leaderboard variants",
@@ -62,6 +62,11 @@
           "confidenceInterval_lower": null,
           "confidenceInterval_upper": 5.77,
           "model": "Muse Wonder 1.0 (Muse Code) max"
+        },
+        {
+          "confidenceInterval_lower": null,
+          "confidenceInterval_upper": 5.78,
+          "model": "Ergo 1.0 (mini-swe-agent) max"
         },
         {
           "confidenceInterval_lower": null,
@@ -175,20 +180,20 @@
         }
       ],
       "excludedFromScoring": ["qna", "testwriting", "refactoring"],
-      "materializedOverallRows": 33,
+      "materializedOverallRows": 34,
       "rawVariantCounts": {
-        "overall": 33,
-        "qna": 33,
-        "refactoring": 33,
-        "testwriting": 33
+        "overall": 34,
+        "qna": 34,
+        "refactoring": 34,
+        "testwriting": 34
       },
-      "renderedOverallRows": 33
+      "renderedOverallRows": 34
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://scale.com/leaderboard/swe-atlas",
-    "retrievedAt": "2026-11-30T00:03:02.350Z",
+    "retrievedAt": "2026-12-05T10:10:16.144Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:207bd3117f4166d0f91ecf976fa8b02ddfb8a08a4c77bc1051df9a5c3a17dc29",
+    "sha256": "sha256:3065080ee4f5a4bcdf9128b13bf1da348ef6f2124accab7db125048437cf24b4",
     "sourceId": "scale-swe-atlas"
   }
 ]

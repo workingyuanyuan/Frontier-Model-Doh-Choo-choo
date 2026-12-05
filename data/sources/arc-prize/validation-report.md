@@ -4,43 +4,43 @@
 - Evaluations Export: <https://arcprize.org/media/data/evaluations.json>
 - Models Export: <https://arcprize.org/media/data/models.json>
 - Datasets Export: <https://arcprize.org/media/data/datasets.json>
-- Evaluations evidence: `sha256:f5ed45ed569ab8c7cb693bd63c5fe98005b5c5e231974075aba6c3c86d850bf1`
-- Models evidence: `sha256:c8eb61c9f404de26cfd881036ca982efd0c8f9862f66080a525d556c7fb459ef`
+- Evaluations evidence: `sha256:f82a4d2c04b30472d2e46343c9f185974506fa38a0c9384e55e046c2e8536520`
+- Models evidence: `sha256:2571ff354a1e5c9ce0c7376926d4d8ef1b68eb70254e82102d6bd76c6971365f`
 - Datasets evidence: `sha256:ad1595f5e707a715afe36f49d918c5de085a11246ae53029dfead5ecc17731b6`
-- Page evidence: `sha256:77c43fa26c430b665541dddcf288baae3c09187e8f56c174ab7ec012f5a3f319`
-- Observed at: 2026-11-30T00:03:30.808Z
+- Page evidence: `sha256:5e06852434ee53515ca1117cd086732145090903ddf2854bb5e4effbc768ce6e`
+- Observed at: 2026-12-05T10:10:43.386Z
 
 ## Exact counts
 
 | Check | Count |
 |---|---:|
-| Total evaluation rows (all splits) | 1407 |
-| Total models in models.json | 421 |
+| Total evaluation rows (all splits) | 1409 |
+| Total models in models.json | 423 |
 | Total datasets in datasets.json | 8 |
-| Total v2_Semi_Private evaluations | 327 |
-| Promoted v2_Semi_Private rows (display=true) | 321 |
-| Promoted cost records (USD/task) | 321 |
+| Total v2_Semi_Private evaluations | 328 |
+| Promoted v2_Semi_Private rows (display=true) | 322 |
+| Promoted cost records (USD/task) | 322 |
 | Canonically resolved rows | 197 |
-| Canonically unresolved rows | 124 |
-| Canonically unresolved models | 124 |
+| Canonically unresolved rows | 125 |
+| Canonically unresolved models | 125 |
 | Excluded candidate rows | 8 |
 
 ## CandidateResults per benchmark
 
 | Benchmark | Split Version | Promoted Rows |
 |---|---|---:|
-| `arc-agi-2` | `ARC-AGI-2-v2_Semi_Private` | 321 |
+| `arc-agi-2` | `ARC-AGI-2-v2_Semi_Private` | 322 |
 
 ## Completeness and machine cross-checks
 
-- Model completeness: All 321/321 promoted evaluation rows matched a declared modelId in `models.json`. Missing model IDs: 0.
+- Model completeness: All 322/322 promoted evaluation rows matched a declared modelId in `models.json`. Missing model IDs: 0.
 - Scope restriction: Only `v2_Semi_Private` (ARC-AGI-2) with `display=true` is promoted per user ruling 2026-08-22 (plan D1). Other splits (v1_*, v2_Public_Eval, v2_Private_Eval, v3_*) are preserved in raw content-addressed artifacts and not mixed into `arc-agi-2`.
-- Cost coverage: 321/321 promoted rows carry numeric `costPerTask` (preserved as `AGENT_TASK` / `USD_PER_TASK`).
+- Cost coverage: 322/322 promoted rows carry numeric `costPerTask` (preserved as `AGENT_TASK` / `USD_PER_TASK`).
 - Page evidence captured: `https://arcprize.org/leaderboard` captured with method `DOM` for human spot-check audit.
 
 ## Identity and effort policy
 
-Exact catalog resolution succeeded for 197/321 promoted rows (124 unresolved rows across 124 distinct model names).
+Exact catalog resolution succeeded for 197/322 promoted rows (125 unresolved rows across 125 distinct model names).
 Effort tiers are derived from the model display name trailing parentheticals using the canonical effort policy (`max/xhigh/high/medium/low/non-reasoning`). Reasoning-off indicators (`(None)`, `(Thinking, None)`) are filed as `non-reasoning` per §4.4 rule 2. Non-effort parentheticals such as token budgets (`Thinking 16K`, `120K`) remain null effort without illegal profile IDs.
 
 ## Excluded rows
@@ -190,6 +190,7 @@ Effort tiers are derived from the model display name trailing parentheticals usi
 - Opus 4.5 (Thinking, None)
 - Qwen3-235b-a22b Instruct (25/07)
 - Tiny Recursion Model (TRM)
+- Yi-Chia Chen @ Fields Model
 
 <!-- C6-EFFORT-INFERENCE:START -->
 ## C6 effort inference — PENDING USER REVIEW

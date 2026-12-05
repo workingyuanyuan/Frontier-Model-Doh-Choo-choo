@@ -1,9 +1,9 @@
 [
   {
-    "artifactPath": "artifacts/sha256/74/74544d733b5bac187e31871927b125d7a6bf21928482e57b0949ab438d14de23.js",
+    "artifactPath": "artifacts/sha256/22/22bc63602a0d879134b06a58a9c86dd1fc07086fecdd872bf04ca54bc0a21d1d.js",
     "byteLength": 55381,
-    "finalUrl": "https://framerusercontent.com/sites/4WTSl4BNjd1q9QFEFibC6h/rn52rdZJHt2gbM6e3TQ2IZeI1ZzaI0JhYlYVcNYii8Y.Bkira_ya.mjs",
-    "id": "sha256:74544d733b5bac187e31871927b125d7a6bf21928482e57b0949ab438d14de23",
+    "finalUrl": "https://framerusercontent.com/sites/4WTSl4BNjd1q9QFEFibC6h/rn52rdZJHt2gbM6e3TQ2IZeI1ZzaI0JhYlYVcNYii8Y.3wp_6FW6.mjs",
+    "id": "sha256:22bc63602a0d879134b06a58a9c86dd1fc07086fecdd872bf04ca54bc0a21d1d",
     "mediaType": "text/javascript",
     "metadata": {
       "automationBenchVersion": "1.0.6",
@@ -14,28 +14,28 @@
       "selectedByContentFeature": "task_completed_correctly"
     },
     "method": "EMBEDDED_JSON",
-    "requestUrl": "https://framerusercontent.com/sites/4WTSl4BNjd1q9QFEFibC6h/rn52rdZJHt2gbM6e3TQ2IZeI1ZzaI0JhYlYVcNYii8Y.Bkira_ya.mjs",
-    "retrievedAt": "2026-11-30T00:03:34.450Z",
+    "requestUrl": "https://framerusercontent.com/sites/4WTSl4BNjd1q9QFEFibC6h/rn52rdZJHt2gbM6e3TQ2IZeI1ZzaI0JhYlYVcNYii8Y.3wp_6FW6.mjs",
+    "retrievedAt": "2026-12-05T10:10:46.404Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:74544d733b5bac187e31871927b125d7a6bf21928482e57b0949ab438d14de23",
+    "sha256": "sha256:22bc63602a0d879134b06a58a9c86dd1fc07086fecdd872bf04ca54bc0a21d1d",
     "sourceId": "zapier-automationbench"
   },
   {
-    "artifactPath": "artifacts/sha256/4f/4f7a8325388237297e3f8862f0c0f285949aa3d0caa274a0b3020a96240049e3.html",
-    "byteLength": 174677,
+    "artifactPath": "artifacts/sha256/95/95bc5bbd0cb5014daf08db1246ef3cf29308711aad5e60a74ca5ed0e5e4c81a4.html",
+    "byteLength": 179988,
     "finalUrl": "https://zapier.com/benchmarks",
-    "id": "sha256:4f7a8325388237297e3f8862f0c0f285949aa3d0caa274a0b3020a96240049e3",
+    "id": "sha256:95bc5bbd0cb5014daf08db1246ef3cf29308711aad5e60a74ca5ed0e5e4c81a4",
     "mediaType": "text/html",
     "metadata": {
       "captureScope": "official AutomationBench page and module list",
       "discoveredModuleCount": 10,
-      "selectedModuleUrl": "https://framerusercontent.com/sites/4WTSl4BNjd1q9QFEFibC6h/rn52rdZJHt2gbM6e3TQ2IZeI1ZzaI0JhYlYVcNYii8Y.Bkira_ya.mjs"
+      "selectedModuleUrl": "https://framerusercontent.com/sites/4WTSl4BNjd1q9QFEFibC6h/rn52rdZJHt2gbM6e3TQ2IZeI1ZzaI0JhYlYVcNYii8Y.3wp_6FW6.mjs"
     },
     "method": "DOM",
     "requestUrl": "https://zapier.com/benchmarks",
-    "retrievedAt": "2026-11-30T00:03:34.450Z",
+    "retrievedAt": "2026-12-05T10:10:46.404Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:4f7a8325388237297e3f8862f0c0f285949aa3d0caa274a0b3020a96240049e3",
+    "sha256": "sha256:95bc5bbd0cb5014daf08db1246ef3cf29308711aad5e60a74ca5ed0e5e4c81a4",
     "sourceId": "zapier-automationbench"
   }
 ]

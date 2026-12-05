@@ -1,6 +1,6 @@
 {
   "catalog": null,
-  "checkedAt": "2026-11-30T00:03:33.090Z",
+  "checkedAt": "2026-12-05T10:10:45.042Z",
   "evidence": null,
   "schemaVersion": "source-monitor-state-v1",
   "snapshot": {
@@ -8,7 +8,7 @@
       {
         "id": "arc-agi-2",
         "includedRetainedRows": 0,
-        "includedRows": 313,
+        "includedRows": 314,
         "metrics": ["score:fraction:true"],
         "models": [
           "alibaba-qwen3-8-27b",
@@ -375,6 +375,7 @@
           "[\"Qwen3.8-27B (None)\",\"non-reasoning\",null,null,null,null,null,null]",
           "[\"Qwen3.8-27B (XHigh)\",\"xhigh\",null,null,null,null,null,null]",
           "[\"Tiny Recursion Model (TRM)\",null,null,null,null,null,null,null]",
+          "[\"Yi-Chia Chen @ Fields Model\",null,null,null,null,null,null,null]",
           "[\"o1-mini\",null,null,null,null,null,null,null]",
           "[\"o3 (High)\",\"high\",null,null,null,null,null,null]",
           "[\"o3 (Low)\",\"low\",null,null,null,null,null,null]",
@@ -698,6 +699,7 @@
           "Qwen3.8-27B (None)",
           "Qwen3.8-27B (XHigh)",
           "Tiny Recursion Model (TRM)",
+          "Yi-Chia Chen @ Fields Model",
           "o1-mini",
           "o3 (High)",
           "o3 (Low)",
@@ -711,12 +713,12 @@
           "o4-mini (Low)",
           "o4-mini (Medium)"
         ],
-        "rows": 321,
+        "rows": 322,
         "sourceUrls": ["https://arcprize.org/leaderboard"],
         "versions": ["ARC-AGI-2-v2_Semi_Private"]
       }
     ],
-    "observedAt": "2026-11-30T00:03:30.808Z",
+    "observedAt": "2026-12-05T10:10:43.386Z",
     "sourceId": "arc-prize"
   }
 }

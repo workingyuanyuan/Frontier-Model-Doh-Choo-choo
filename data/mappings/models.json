@@ -1194,6 +1194,60 @@
       "profilePricing": {}
     },
     {
+      "modelId": "amazon-ergo-1-0",
+      "providerId": "amazon",
+      "displayName": "Ergo 1.0",
+      "aliases": [
+        "Amazon Ergo",
+        "Amazon Ergo-1.0",
+        "amazon.ergo-1.0",
+        "Amazon-FMR/Ergo"
+      ],
+      "releaseDate": "2026-12-01",
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
+      "modelId": "stepfun-step-5",
+      "providerId": "stepfun",
+      "displayName": "Step 5",
+      "aliases": ["step-5", "stepfun/step-5"],
+      "releaseDate": "2026-11-30",
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
+      "modelId": "minimax-minimax-m4",
+      "providerId": "minimax",
+      "displayName": "MiniMax M4",
+      "aliases": ["MiniMax-M4", "minimax/minimax-m4"],
+      "releaseDate": "2026-12-04",
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
+      "modelId": "zai-glm-5-4",
+      "providerId": "zai",
+      "displayName": "GLM-5.4",
+      "aliases": ["GLM 5.4", "glm-5.4", "zai/glm-5.4", "z.ai/glm-5.4"],
+      "releaseDate": "2026-11-23",
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
+      "modelId": "alibaba-qwen4-35b-a3b",
+      "providerId": "alibaba",
+      "displayName": "Qwen4-35B-A3B",
+      "aliases": [
+        "Qwen4 35B A3B",
+        "Qwen/Qwen4-35B-A3B",
+        "alibaba/qwen4-35b-a3b"
+      ],
+      "releaseDate": "2026-12-03",
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
       "modelId": "xiaomi-mimo-v2-6-flash",
       "providerId": "xiaomi",
       "displayName": "MiMo V2.6 Flash",

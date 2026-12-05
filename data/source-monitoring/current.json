@@ -1,208 +1,38 @@
 {
-  "checkedAt": "2026-12-02T12:40:31.518Z",
+  "checkedAt": "2026-12-05T10:55:56.976Z",
   "schemaVersion": "source-change-report-v1",
   "sources": [
     {
-      "checkedAt": "2026-11-30T00:03:38.747Z",
+      "checkedAt": "2026-12-05T10:10:51.507Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-11-30T00:03:37.372Z",
+      "snapshotObservedAt": "2026-12-05T10:10:50.613Z",
       "sourceId": "agents-last-exam"
     },
     {
-      "checkedAt": "2026-11-30T00:04:00.964Z",
+      "checkedAt": "2026-12-05T10:11:08.800Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-11-30T00:03:58.292Z",
+      "snapshotObservedAt": "2026-12-05T10:11:06.084Z",
       "sourceId": "anthropic-releases"
     },
     {
-      "checkedAt": "2026-11-30T00:03:33.090Z",
+      "checkedAt": "2026-12-05T10:10:45.042Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-11-30T00:03:30.808Z",
+      "snapshotObservedAt": "2026-12-05T10:10:43.386Z",
       "sourceId": "arc-prize"
     },
     {
-      "checkedAt": "2026-11-30T00:02:52.301Z",
+      "checkedAt": "2026-12-05T10:10:06.206Z",
       "error": null,
       "findings": [
-        {
-          "benchmarkId": "aa-briefcase",
-          "detail": "96 -> 95; missing 1: sk-telecom-a-x-k2",
-          "kind": "models-lost"
-        },
-        {
-          "benchmarkId": "aa-briefcase",
-          "detail": "225 -> 227; missing 1: [\"A.X-K2\",null,\"reasoning\",null,null,null,null,262144]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "aa-lcr",
-          "detail": "86 -> 85; missing 1: sk-telecom-a-x-k2",
-          "kind": "models-lost"
-        },
-        {
-          "benchmarkId": "aa-lcr",
-          "detail": "258 -> 258; missing 1: [\"A.X-K2\",null,\"reasoning\",null,null,null,null,262144]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "aa-omniscience",
-          "detail": "72 -> 71; missing 1: sk-telecom-a-x-k2",
-          "kind": "models-lost"
-        },
-        {
-          "benchmarkId": "aa-omniscience",
-          "detail": "308 -> 312; missing 2: [\"A.X-K2\",null,\"reasoning\",null,null,null,null,262144], [\"A.X-K2\",null,null,null,null,null,null,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "artificial-analysis-intelligence-index",
-          "detail": "69 -> 68; missing 1: sk-telecom-a-x-k2",
-          "kind": "models-lost"
-        },
-        {
-          "benchmarkId": "artificial-analysis-intelligence-index",
-          "detail": "144 -> 146; missing 1: [\"A.X-K2\",null,\"reasoning\",null,null,null,null,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "critpt",
-          "detail": "88 -> 87; missing 1: sk-telecom-a-x-k2",
-          "kind": "models-lost"
-        },
-        {
-          "benchmarkId": "critpt",
-          "detail": "260 -> 260; missing 1: [\"A.X-K2\",null,\"reasoning\",null,null,null,null,262144]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "frontier-code-2-0",
-          "detail": "70 -> 69; missing 1: sk-telecom-a-x-k2",
-          "kind": "models-lost"
-        },
-        {
-          "benchmarkId": "frontier-code-2-0",
-          "detail": "145 -> 147; missing 1: [\"A.X-K2\",null,\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,262144]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "gdp-pdf",
-          "detail": "94 -> 93; missing 1: sk-telecom-a-x-k2",
-          "kind": "models-lost"
-        },
-        {
-          "benchmarkId": "gdp-pdf",
-          "detail": "220 -> 222; missing 1: [\"A.X-K2\",null,\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,262144]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "gdpval-aa",
-          "detail": "87 -> 86; missing 1: sk-telecom-a-x-k2",
-          "kind": "models-lost"
-        },
-        {
-          "benchmarkId": "gdpval-aa",
-          "detail": "210 -> 211; missing 1: [\"A.X-K2\",null,\"reasoning\",null,null,null,null,262144]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "gpqa-diamond",
-          "detail": "64 -> 63; missing 1: sk-telecom-a-x-k2",
-          "kind": "models-lost"
-        },
-        {
-          "benchmarkId": "gpqa-diamond",
-          "detail": "184 -> 184; missing 1: [\"A.X-K2\",null,\"reasoning\",null,null,null,null,262144]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "hle-diamond",
-          "detail": "74 -> 73; missing 1: sk-telecom-a-x-k2",
-          "kind": "models-lost"
-        },
-        {
-          "benchmarkId": "hle-diamond",
-          "detail": "166 -> 168; missing 1: [\"A.X-K2\",null,\"reasoning\",null,false,null,1,262144]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "humanitys-last-exam",
-          "detail": "86 -> 85; missing 1: sk-telecom-a-x-k2",
-          "kind": "models-lost"
-        },
-        {
-          "benchmarkId": "humanitys-last-exam",
-          "detail": "258 -> 258; missing 1: [\"A.X-K2\",null,\"reasoning\",null,null,null,null,262144]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "scicode",
-          "detail": "81 -> 80; missing 1: sk-telecom-a-x-k2",
-          "kind": "models-lost"
-        },
-        {
-          "benchmarkId": "scicode",
-          "detail": "188 -> 188; missing 1: [\"A.X-K2\",null,\"reasoning\",null,null,null,null,262144]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "tau3-banking",
-          "detail": "60 -> 59; missing 1: sk-telecom-a-x-k2",
-          "kind": "models-lost"
-        },
-        {
-          "benchmarkId": "tau3-banking",
-          "detail": "127 -> 127; missing 1: [\"A.X-K2\",null,\"reasoning\",null,null,null,null,262144]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "terminal-bench-2-1",
-          "detail": "63 -> 62; missing 1: sk-telecom-a-x-k2",
-          "kind": "models-lost"
-        },
-        {
-          "benchmarkId": "terminal-bench-2-1",
-          "detail": "135 -> 135; missing 1: [\"A.X-K2\",null,\"reasoning\",null,null,null,null,262144]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "terminal-bench-4-0",
-          "detail": "94 -> 93; missing 1: sk-telecom-a-x-k2",
-          "kind": "models-lost"
-        },
-        {
-          "benchmarkId": "terminal-bench-4-0",
-          "detail": "220 -> 222; missing 1: [\"A.X-K2\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,262144]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "terminal-bench-4-1",
-          "detail": "94 -> 93; missing 1: sk-telecom-a-x-k2",
-          "kind": "models-lost"
-        },
-        {
-          "benchmarkId": "terminal-bench-4-1",
-          "detail": "219 -> 221; missing 1: [\"A.X-K2\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,262144]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "terminal-bench-science",
-          "detail": "72 -> 71; missing 1: sk-telecom-a-x-k2",
-          "kind": "models-lost"
-        },
-        {
-          "benchmarkId": "terminal-bench-science",
-          "detail": "157 -> 159; missing 1: [\"A.X-K2\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,262144]",
-          "kind": "profiles-lost"
-        },
         {
           "benchmarkId": "aa-3d",
           "detail": "https://artificialanalysis.ai/evaluations/aa-3d",
@@ -717,7 +547,7 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-11-30T00:01:46.204Z",
+      "snapshotObservedAt": "2026-12-05T10:08:26.461Z",
       "sourceId": "artificial-analysis"
     },
     {
@@ -730,63 +560,57 @@
       "sourceId": "biobasicsbench"
     },
     {
-      "checkedAt": "2026-11-30T00:04:08.401Z",
+      "checkedAt": "2026-12-05T10:11:15.640Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-11-30T00:04:07.566Z",
+      "snapshotObservedAt": "2026-12-05T10:11:14.766Z",
       "sourceId": "cwe-bench"
     },
     {
-      "checkedAt": "2026-11-30T00:02:57.920Z",
+      "checkedAt": "2026-12-05T10:10:12.053Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-11-30T00:02:57.652Z",
+      "snapshotObservedAt": "2026-12-05T10:10:11.776Z",
       "sourceId": "deepswe"
     },
     {
-      "checkedAt": "2026-11-30T00:03:29.152Z",
+      "checkedAt": "2026-12-05T10:10:41.789Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-11-30T00:03:27.086Z",
+      "snapshotObservedAt": "2026-12-05T10:10:40.158Z",
       "sourceId": "epoch-ai"
     },
     {
-      "checkedAt": "2026-12-02T12:40:31.518Z",
+      "checkedAt": "2026-12-05T10:55:56.976Z",
       "error": null,
-      "findings": [
-        {
-          "benchmarkId": "frontier-code-1-1",
-          "detail": "7 -> 141 included rows carried forward from earlier observations (0 of 141 observed in this snapshot)",
-          "kind": "retained-rows-increased"
-        }
-      ],
+      "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-02T12:40:28.911Z",
+      "snapshotObservedAt": "2026-12-05T10:55:56.578Z",
       "sourceId": "frontier-code"
     },
     {
-      "checkedAt": "2026-11-30T00:03:10.708Z",
+      "checkedAt": "2026-12-05T10:10:25.211Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-11-30T00:03:07.281Z",
+      "snapshotObservedAt": "2026-12-05T10:10:20.682Z",
       "sourceId": "frontier-swe"
     },
     {
-      "checkedAt": "2026-11-30T00:04:17.015Z",
+      "checkedAt": "2026-12-05T10:11:22.483Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-11-30T00:04:13.759Z",
+      "snapshotObservedAt": "2026-12-05T10:11:20.492Z",
       "sourceId": "gbench"
     },
     {
@@ -799,25 +623,25 @@
       "sourceId": "google-releases"
     },
     {
-      "checkedAt": "2026-11-30T00:02:56.274Z",
+      "checkedAt": "2026-12-05T10:10:10.402Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-11-30T00:02:54.787Z",
+      "snapshotObservedAt": "2026-12-05T10:10:08.693Z",
       "sourceId": "livebench"
     },
     {
-      "checkedAt": "2026-11-30T00:03:01.068Z",
+      "checkedAt": "2026-12-05T10:10:14.916Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-11-30T00:02:59.192Z",
+      "snapshotObservedAt": "2026-12-05T10:10:13.298Z",
       "sourceId": "maxxbench"
     },
     {
-      "checkedAt": "2026-11-30T00:04:00.964Z",
+      "checkedAt": "2026-12-05T10:11:08.800Z",
       "error": null,
       "findings": [],
       "inventory": [],
@@ -826,21 +650,41 @@
       "sourceId": "openai-releases"
     },
     {
-      "checkedAt": "2026-11-30T00:03:03.274Z",
+      "checkedAt": "2026-12-05T10:10:17.105Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-11-30T00:03:02.350Z",
+      "snapshotObservedAt": "2026-12-05T10:10:16.144Z",
       "sourceId": "scale-swe-atlas"
     },
     {
-      "checkedAt": "2026-11-30T00:03:12.343Z",
+      "checkedAt": "2026-12-05T10:10:26.675Z",
       "error": null,
       "findings": [
         {
+          "benchmarkId": "dayjob-accounting",
+          "detail": "https://surgehq.ai/benchmarks/dayjob-accounting",
+          "kind": "catalog-added"
+        },
+        {
+          "benchmarkId": "newtonometry",
+          "detail": "https://surgehq.ai/benchmarks/newtonometry",
+          "kind": "catalog-added"
+        },
+        {
+          "benchmarkId": "dayjob-accounting",
+          "detail": "https://surgehq.ai/benchmarks/dayjob-accounting",
+          "kind": "unintegrated"
+        },
+        {
           "benchmarkId": "gdp-pdf",
           "detail": "https://surgehq.ai/benchmarks/gdp-pdf",
+          "kind": "unintegrated"
+        },
+        {
+          "benchmarkId": "newtonometry",
+          "detail": "https://surgehq.ai/benchmarks/newtonometry",
           "kind": "unintegrated"
         },
         {
@@ -878,6 +722,16 @@
           "status": "scored",
           "title": "View ComplexConstraints benchmark",
           "url": "https://surgehq.ai/benchmarks/complex-constraints",
+          "version": null
+        },
+        {
+          "benchmarkId": null,
+          "captureRegistered": false,
+          "id": "dayjob-accounting",
+          "reason": null,
+          "status": "unintegrated",
+          "title": "View DAYJOB: Accounting benchmark",
+          "url": "https://surgehq.ai/benchmarks/dayjob-accounting",
           "version": null
         },
         {
@@ -971,6 +825,16 @@
           "version": null
         },
         {
+          "benchmarkId": null,
+          "captureRegistered": false,
+          "id": "newtonometry",
+          "reason": null,
+          "status": "unintegrated",
+          "title": "View Newtonometry benchmark",
+          "url": "https://surgehq.ai/benchmarks/newtonometry",
+          "version": null
+        },
+        {
           "benchmarkId": "riemann-bench",
           "captureRegistered": true,
           "id": "riemann-bench",
@@ -992,16 +856,36 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-11-30T00:03:11.970Z",
+      "snapshotObservedAt": "2026-12-05T10:10:26.443Z",
       "sourceId": "surge-chartography"
     },
     {
-      "checkedAt": "2026-11-30T00:03:14.311Z",
+      "checkedAt": "2026-12-05T10:10:28.379Z",
       "error": null,
       "findings": [
         {
+          "benchmarkId": "dayjob-accounting",
+          "detail": "https://surgehq.ai/benchmarks/dayjob-accounting",
+          "kind": "catalog-added"
+        },
+        {
+          "benchmarkId": "newtonometry",
+          "detail": "https://surgehq.ai/benchmarks/newtonometry",
+          "kind": "catalog-added"
+        },
+        {
+          "benchmarkId": "dayjob-accounting",
+          "detail": "https://surgehq.ai/benchmarks/dayjob-accounting",
+          "kind": "unintegrated"
+        },
+        {
           "benchmarkId": "gdp-pdf",
           "detail": "https://surgehq.ai/benchmarks/gdp-pdf",
+          "kind": "unintegrated"
+        },
+        {
+          "benchmarkId": "newtonometry",
+          "detail": "https://surgehq.ai/benchmarks/newtonometry",
           "kind": "unintegrated"
         },
         {
@@ -1039,6 +923,16 @@
           "status": "scored",
           "title": "View ComplexConstraints benchmark",
           "url": "https://surgehq.ai/benchmarks/complex-constraints",
+          "version": null
+        },
+        {
+          "benchmarkId": null,
+          "captureRegistered": false,
+          "id": "dayjob-accounting",
+          "reason": null,
+          "status": "unintegrated",
+          "title": "View DAYJOB: Accounting benchmark",
+          "url": "https://surgehq.ai/benchmarks/dayjob-accounting",
           "version": null
         },
         {
@@ -1132,6 +1026,16 @@
           "version": null
         },
         {
+          "benchmarkId": null,
+          "captureRegistered": false,
+          "id": "newtonometry",
+          "reason": null,
+          "status": "unintegrated",
+          "title": "View Newtonometry benchmark",
+          "url": "https://surgehq.ai/benchmarks/newtonometry",
+          "version": null
+        },
+        {
           "benchmarkId": "riemann-bench",
           "captureRegistered": true,
           "id": "riemann-bench",
@@ -1153,16 +1057,36 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-11-30T00:03:14.003Z",
+      "snapshotObservedAt": "2026-12-05T10:10:28.138Z",
       "sourceId": "surge-complex-constraints"
     },
     {
-      "checkedAt": "2026-11-30T00:03:16.222Z",
+      "checkedAt": "2026-12-05T10:10:30.088Z",
       "error": null,
       "findings": [
         {
+          "benchmarkId": "dayjob-accounting",
+          "detail": "https://surgehq.ai/benchmarks/dayjob-accounting",
+          "kind": "catalog-added"
+        },
+        {
+          "benchmarkId": "newtonometry",
+          "detail": "https://surgehq.ai/benchmarks/newtonometry",
+          "kind": "catalog-added"
+        },
+        {
+          "benchmarkId": "dayjob-accounting",
+          "detail": "https://surgehq.ai/benchmarks/dayjob-accounting",
+          "kind": "unintegrated"
+        },
+        {
           "benchmarkId": "gdp-pdf",
           "detail": "https://surgehq.ai/benchmarks/gdp-pdf",
+          "kind": "unintegrated"
+        },
+        {
+          "benchmarkId": "newtonometry",
+          "detail": "https://surgehq.ai/benchmarks/newtonometry",
           "kind": "unintegrated"
         },
         {
@@ -1200,6 +1124,16 @@
           "status": "scored",
           "title": "View ComplexConstraints benchmark",
           "url": "https://surgehq.ai/benchmarks/complex-constraints",
+          "version": null
+        },
+        {
+          "benchmarkId": null,
+          "captureRegistered": false,
+          "id": "dayjob-accounting",
+          "reason": null,
+          "status": "unintegrated",
+          "title": "View DAYJOB: Accounting benchmark",
+          "url": "https://surgehq.ai/benchmarks/dayjob-accounting",
           "version": null
         },
         {
@@ -1293,6 +1227,16 @@
           "version": null
         },
         {
+          "benchmarkId": null,
+          "captureRegistered": false,
+          "id": "newtonometry",
+          "reason": null,
+          "status": "unintegrated",
+          "title": "View Newtonometry benchmark",
+          "url": "https://surgehq.ai/benchmarks/newtonometry",
+          "version": null
+        },
+        {
           "benchmarkId": "riemann-bench",
           "captureRegistered": true,
           "id": "riemann-bench",
@@ -1314,16 +1258,36 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-11-30T00:03:15.829Z",
+      "snapshotObservedAt": "2026-12-05T10:10:29.845Z",
       "sourceId": "surge-corecraft"
     },
     {
-      "checkedAt": "2026-11-30T00:03:20.281Z",
+      "checkedAt": "2026-12-05T10:10:33.475Z",
       "error": null,
       "findings": [
         {
+          "benchmarkId": "dayjob-accounting",
+          "detail": "https://surgehq.ai/benchmarks/dayjob-accounting",
+          "kind": "catalog-added"
+        },
+        {
+          "benchmarkId": "newtonometry",
+          "detail": "https://surgehq.ai/benchmarks/newtonometry",
+          "kind": "catalog-added"
+        },
+        {
+          "benchmarkId": "dayjob-accounting",
+          "detail": "https://surgehq.ai/benchmarks/dayjob-accounting",
+          "kind": "unintegrated"
+        },
+        {
           "benchmarkId": "gdp-pdf",
           "detail": "https://surgehq.ai/benchmarks/gdp-pdf",
+          "kind": "unintegrated"
+        },
+        {
+          "benchmarkId": "newtonometry",
+          "detail": "https://surgehq.ai/benchmarks/newtonometry",
           "kind": "unintegrated"
         },
         {
@@ -1361,6 +1325,16 @@
           "status": "scored",
           "title": "View ComplexConstraints benchmark",
           "url": "https://surgehq.ai/benchmarks/complex-constraints",
+          "version": null
+        },
+        {
+          "benchmarkId": null,
+          "captureRegistered": false,
+          "id": "dayjob-accounting",
+          "reason": null,
+          "status": "unintegrated",
+          "title": "View DAYJOB: Accounting benchmark",
+          "url": "https://surgehq.ai/benchmarks/dayjob-accounting",
           "version": null
         },
         {
@@ -1454,6 +1428,16 @@
           "version": null
         },
         {
+          "benchmarkId": null,
+          "captureRegistered": false,
+          "id": "newtonometry",
+          "reason": null,
+          "status": "unintegrated",
+          "title": "View Newtonometry benchmark",
+          "url": "https://surgehq.ai/benchmarks/newtonometry",
+          "version": null
+        },
+        {
           "benchmarkId": "riemann-bench",
           "captureRegistered": true,
           "id": "riemann-bench",
@@ -1475,16 +1459,36 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-11-30T00:03:19.858Z",
+      "snapshotObservedAt": "2026-12-05T10:10:33.221Z",
       "sourceId": "surge-dayjob-finance"
     },
     {
-      "checkedAt": "2026-11-30T00:03:22.097Z",
+      "checkedAt": "2026-12-05T10:10:35.149Z",
       "error": null,
       "findings": [
         {
+          "benchmarkId": "dayjob-accounting",
+          "detail": "https://surgehq.ai/benchmarks/dayjob-accounting",
+          "kind": "catalog-added"
+        },
+        {
+          "benchmarkId": "newtonometry",
+          "detail": "https://surgehq.ai/benchmarks/newtonometry",
+          "kind": "catalog-added"
+        },
+        {
+          "benchmarkId": "dayjob-accounting",
+          "detail": "https://surgehq.ai/benchmarks/dayjob-accounting",
+          "kind": "unintegrated"
+        },
+        {
           "benchmarkId": "gdp-pdf",
           "detail": "https://surgehq.ai/benchmarks/gdp-pdf",
+          "kind": "unintegrated"
+        },
+        {
+          "benchmarkId": "newtonometry",
+          "detail": "https://surgehq.ai/benchmarks/newtonometry",
           "kind": "unintegrated"
         },
         {
@@ -1522,6 +1526,16 @@
           "status": "scored",
           "title": "View ComplexConstraints benchmark",
           "url": "https://surgehq.ai/benchmarks/complex-constraints",
+          "version": null
+        },
+        {
+          "benchmarkId": null,
+          "captureRegistered": false,
+          "id": "dayjob-accounting",
+          "reason": null,
+          "status": "unintegrated",
+          "title": "View DAYJOB: Accounting benchmark",
+          "url": "https://surgehq.ai/benchmarks/dayjob-accounting",
           "version": null
         },
         {
@@ -1615,6 +1629,16 @@
           "version": null
         },
         {
+          "benchmarkId": null,
+          "captureRegistered": false,
+          "id": "newtonometry",
+          "reason": null,
+          "status": "unintegrated",
+          "title": "View Newtonometry benchmark",
+          "url": "https://surgehq.ai/benchmarks/newtonometry",
+          "version": null
+        },
+        {
           "benchmarkId": "riemann-bench",
           "captureRegistered": true,
           "id": "riemann-bench",
@@ -1636,16 +1660,36 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-11-30T00:03:21.830Z",
+      "snapshotObservedAt": "2026-12-05T10:10:34.900Z",
       "sourceId": "surge-dayjob-healthcare"
     },
     {
-      "checkedAt": "2026-11-30T00:04:05.774Z",
+      "checkedAt": "2026-12-05T10:11:13.347Z",
       "error": null,
       "findings": [
         {
+          "benchmarkId": "dayjob-accounting",
+          "detail": "https://surgehq.ai/benchmarks/dayjob-accounting",
+          "kind": "catalog-added"
+        },
+        {
+          "benchmarkId": "newtonometry",
+          "detail": "https://surgehq.ai/benchmarks/newtonometry",
+          "kind": "catalog-added"
+        },
+        {
+          "benchmarkId": "dayjob-accounting",
+          "detail": "https://surgehq.ai/benchmarks/dayjob-accounting",
+          "kind": "unintegrated"
+        },
+        {
           "benchmarkId": "gdp-pdf",
           "detail": "https://surgehq.ai/benchmarks/gdp-pdf",
+          "kind": "unintegrated"
+        },
+        {
+          "benchmarkId": "newtonometry",
+          "detail": "https://surgehq.ai/benchmarks/newtonometry",
           "kind": "unintegrated"
         },
         {
@@ -1683,6 +1727,16 @@
           "status": "scored",
           "title": "View ComplexConstraints benchmark",
           "url": "https://surgehq.ai/benchmarks/complex-constraints",
+          "version": null
+        },
+        {
+          "benchmarkId": null,
+          "captureRegistered": false,
+          "id": "dayjob-accounting",
+          "reason": null,
+          "status": "unintegrated",
+          "title": "View DAYJOB: Accounting benchmark",
+          "url": "https://surgehq.ai/benchmarks/dayjob-accounting",
           "version": null
         },
         {
@@ -1776,6 +1830,16 @@
           "version": null
         },
         {
+          "benchmarkId": null,
+          "captureRegistered": false,
+          "id": "newtonometry",
+          "reason": null,
+          "status": "unintegrated",
+          "title": "View Newtonometry benchmark",
+          "url": "https://surgehq.ai/benchmarks/newtonometry",
+          "version": null
+        },
+        {
           "benchmarkId": "riemann-bench",
           "captureRegistered": true,
           "id": "riemann-bench",
@@ -1797,16 +1861,36 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-11-30T00:04:05.345Z",
+      "snapshotObservedAt": "2026-12-05T10:11:13.105Z",
       "sourceId": "surge-dayjob-law"
     },
     {
-      "checkedAt": "2026-11-30T00:03:23.801Z",
+      "checkedAt": "2026-12-05T10:10:36.832Z",
       "error": null,
       "findings": [
         {
+          "benchmarkId": "dayjob-accounting",
+          "detail": "https://surgehq.ai/benchmarks/dayjob-accounting",
+          "kind": "catalog-added"
+        },
+        {
+          "benchmarkId": "newtonometry",
+          "detail": "https://surgehq.ai/benchmarks/newtonometry",
+          "kind": "catalog-added"
+        },
+        {
+          "benchmarkId": "dayjob-accounting",
+          "detail": "https://surgehq.ai/benchmarks/dayjob-accounting",
+          "kind": "unintegrated"
+        },
+        {
           "benchmarkId": "gdp-pdf",
           "detail": "https://surgehq.ai/benchmarks/gdp-pdf",
+          "kind": "unintegrated"
+        },
+        {
+          "benchmarkId": "newtonometry",
+          "detail": "https://surgehq.ai/benchmarks/newtonometry",
           "kind": "unintegrated"
         },
         {
@@ -1844,6 +1928,16 @@
           "status": "scored",
           "title": "View ComplexConstraints benchmark",
           "url": "https://surgehq.ai/benchmarks/complex-constraints",
+          "version": null
+        },
+        {
+          "benchmarkId": null,
+          "captureRegistered": false,
+          "id": "dayjob-accounting",
+          "reason": null,
+          "status": "unintegrated",
+          "title": "View DAYJOB: Accounting benchmark",
+          "url": "https://surgehq.ai/benchmarks/dayjob-accounting",
           "version": null
         },
         {
@@ -1937,6 +2031,16 @@
           "version": null
         },
         {
+          "benchmarkId": null,
+          "captureRegistered": false,
+          "id": "newtonometry",
+          "reason": null,
+          "status": "unintegrated",
+          "title": "View Newtonometry benchmark",
+          "url": "https://surgehq.ai/benchmarks/newtonometry",
+          "version": null
+        },
+        {
           "benchmarkId": "riemann-bench",
           "captureRegistered": true,
           "id": "riemann-bench",
@@ -1958,16 +2062,36 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-11-30T00:03:23.531Z",
+      "snapshotObservedAt": "2026-12-05T10:10:36.574Z",
       "sourceId": "surge-dayjob-tax"
     },
     {
-      "checkedAt": "2026-11-30T00:03:25.522Z",
+      "checkedAt": "2026-12-05T10:10:38.551Z",
       "error": null,
       "findings": [
         {
+          "benchmarkId": "dayjob-accounting",
+          "detail": "https://surgehq.ai/benchmarks/dayjob-accounting",
+          "kind": "catalog-added"
+        },
+        {
+          "benchmarkId": "newtonometry",
+          "detail": "https://surgehq.ai/benchmarks/newtonometry",
+          "kind": "catalog-added"
+        },
+        {
+          "benchmarkId": "dayjob-accounting",
+          "detail": "https://surgehq.ai/benchmarks/dayjob-accounting",
+          "kind": "unintegrated"
+        },
+        {
           "benchmarkId": "gdp-pdf",
           "detail": "https://surgehq.ai/benchmarks/gdp-pdf",
+          "kind": "unintegrated"
+        },
+        {
+          "benchmarkId": "newtonometry",
+          "detail": "https://surgehq.ai/benchmarks/newtonometry",
           "kind": "unintegrated"
         },
         {
@@ -2005,6 +2129,16 @@
           "status": "scored",
           "title": "View ComplexConstraints benchmark",
           "url": "https://surgehq.ai/benchmarks/complex-constraints",
+          "version": null
+        },
+        {
+          "benchmarkId": null,
+          "captureRegistered": false,
+          "id": "dayjob-accounting",
+          "reason": null,
+          "status": "unintegrated",
+          "title": "View DAYJOB: Accounting benchmark",
+          "url": "https://surgehq.ai/benchmarks/dayjob-accounting",
           "version": null
         },
         {
@@ -2098,6 +2232,16 @@
           "version": null
         },
         {
+          "benchmarkId": null,
+          "captureRegistered": false,
+          "id": "newtonometry",
+          "reason": null,
+          "status": "unintegrated",
+          "title": "View Newtonometry benchmark",
+          "url": "https://surgehq.ai/benchmarks/newtonometry",
+          "version": null
+        },
+        {
           "benchmarkId": "riemann-bench",
           "captureRegistered": true,
           "id": "riemann-bench",
@@ -2119,16 +2263,36 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-11-30T00:03:25.288Z",
+      "snapshotObservedAt": "2026-12-05T10:10:38.293Z",
       "sourceId": "surge-gdp-xlsx"
     },
     {
-      "checkedAt": "2026-11-30T00:03:18.165Z",
+      "checkedAt": "2026-12-05T10:10:31.774Z",
       "error": null,
       "findings": [
         {
+          "benchmarkId": "dayjob-accounting",
+          "detail": "https://surgehq.ai/benchmarks/dayjob-accounting",
+          "kind": "catalog-added"
+        },
+        {
+          "benchmarkId": "newtonometry",
+          "detail": "https://surgehq.ai/benchmarks/newtonometry",
+          "kind": "catalog-added"
+        },
+        {
+          "benchmarkId": "dayjob-accounting",
+          "detail": "https://surgehq.ai/benchmarks/dayjob-accounting",
+          "kind": "unintegrated"
+        },
+        {
           "benchmarkId": "gdp-pdf",
           "detail": "https://surgehq.ai/benchmarks/gdp-pdf",
+          "kind": "unintegrated"
+        },
+        {
+          "benchmarkId": "newtonometry",
+          "detail": "https://surgehq.ai/benchmarks/newtonometry",
           "kind": "unintegrated"
         },
         {
@@ -2166,6 +2330,16 @@
           "status": "scored",
           "title": "View ComplexConstraints benchmark",
           "url": "https://surgehq.ai/benchmarks/complex-constraints",
+          "version": null
+        },
+        {
+          "benchmarkId": null,
+          "captureRegistered": false,
+          "id": "dayjob-accounting",
+          "reason": null,
+          "status": "unintegrated",
+          "title": "View DAYJOB: Accounting benchmark",
+          "url": "https://surgehq.ai/benchmarks/dayjob-accounting",
           "version": null
         },
         {
@@ -2259,6 +2433,16 @@
           "version": null
         },
         {
+          "benchmarkId": null,
+          "captureRegistered": false,
+          "id": "newtonometry",
+          "reason": null,
+          "status": "unintegrated",
+          "title": "View Newtonometry benchmark",
+          "url": "https://surgehq.ai/benchmarks/newtonometry",
+          "version": null
+        },
+        {
           "benchmarkId": "riemann-bench",
           "captureRegistered": true,
           "id": "riemann-bench",
@@ -2280,22 +2464,32 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-11-30T00:03:17.741Z",
+      "snapshotObservedAt": "2026-12-05T10:10:31.544Z",
       "sourceId": "surge-riemann"
     },
     {
-      "checkedAt": "2026-11-30T00:04:12.440Z",
+      "checkedAt": "2026-12-05T10:11:19.230Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-11-30T00:04:09.746Z",
+      "snapshotObservedAt": "2026-12-05T10:11:16.881Z",
       "sourceId": "terminal-bench"
     },
     {
-      "checkedAt": "2026-11-30T00:03:55.138Z",
+      "checkedAt": "2026-12-05T10:14:51.740Z",
       "error": null,
       "findings": [
+        {
+          "benchmarkId": "vibe-code-v1-1",
+          "detail": "Previously 134 rows; now absent from materialized snapshot.",
+          "kind": "benchmark-disappeared"
+        },
+        {
+          "benchmarkId": "vibe-code-bench",
+          "detail": "134 rows; 134 included",
+          "kind": "benchmark-materialized"
+        },
         {
           "benchmarkId": "aime",
           "detail": "https://www.vals.ai/benchmarks/aime",
@@ -2324,6 +2518,11 @@
         {
           "benchmarkId": "cua_bench",
           "detail": "https://www.vals.ai/benchmarks/cua_bench",
+          "kind": "captured-not-scored"
+        },
+        {
+          "benchmarkId": "cua_work",
+          "detail": "https://www.vals.ai/benchmarks/cua_work",
           "kind": "captured-not-scored"
         },
         {
@@ -2574,8 +2773,18 @@
           "id": "cua_bench",
           "reason": null,
           "status": "captured-not-scored",
-          "title": "CUA-bench",
+          "title": "CUA-bench Game",
           "url": "https://www.vals.ai/benchmarks/cua_bench",
+          "version": null
+        },
+        {
+          "benchmarkId": "cua-work",
+          "captureRegistered": true,
+          "id": "cua_work",
+          "reason": null,
+          "status": "captured-not-scored",
+          "title": "CUA-bench Work",
+          "url": "https://www.vals.ai/benchmarks/cua_work",
           "version": null
         },
         {
@@ -3131,11 +3340,11 @@
         {
           "benchmarkId": "vibe-code-bench",
           "captureRegistered": true,
-          "id": "vibe-code",
+          "id": "vibe-code-v1-1",
           "reason": null,
           "status": "scored",
           "title": "Vibe Code Bench v1.1",
-          "url": "https://www.vals.ai/benchmarks/vibe-code",
+          "url": "https://www.vals.ai/benchmarks/vibe-code-v1-1",
           "version": "v1.1"
         },
         {
@@ -3170,7 +3379,7 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-11-30T00:03:40.404Z",
+      "snapshotObservedAt": "2026-12-05T10:14:44.831Z",
       "sourceId": "vals-ai"
     },
     {
@@ -3183,12 +3392,12 @@
       "sourceId": "xai-releases"
     },
     {
-      "checkedAt": "2026-11-30T00:03:36.004Z",
+      "checkedAt": "2026-12-05T10:10:49.284Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-11-30T00:03:34.450Z",
+      "snapshotObservedAt": "2026-12-05T10:10:46.404Z",
       "sourceId": "zapier-automationbench"
     }
   ]
