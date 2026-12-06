@@ -1,4 +1,5 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { randomUUID } from 'node:crypto';
+import { link, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { extname, join, resolve, sep } from 'node:path';
 
 import {
@@ -86,6 +87,9 @@ export const verifyArtifactRecord = (
   }
 };
 
+const errorCode = (error: unknown): unknown =>
+  error instanceof Error && 'code' in error ? error.code : undefined;
+
 export const writeContentAddressedArtifact = async (
   root: string,
   bytes: Uint8Array,
@@ -97,16 +101,29 @@ export const writeContentAddressedArtifact = async (
   ensureInside(root, path);
   await mkdir(join(root, digest.slice(0, 2)), { recursive: true });
 
-  try {
+  const verifyExisting = async (): Promise<void> => {
     const existing = await readFile(path);
     if (sha256(existing) !== `sha256:${digest}`) {
       throw new Error('existing content-addressed artifact is corrupt');
     }
+  };
+
+  try {
+    await verifyExisting();
   } catch (error) {
-    if (error instanceof Error && 'code' in error && error.code === 'ENOENT') {
-      await writeFile(path, bytes, { flag: 'wx' });
-    } else {
-      throw error;
+    if (errorCode(error) !== 'ENOENT') throw error;
+    // Publish atomically: write a private temp file, then hard-link it into
+    // place. A concurrent writer of the same bytes either wins the link or
+    // gets EEXIST and verifies the complete file the winner published.
+    const temp = `${path}.${process.pid}.${randomUUID()}.tmp`;
+    try {
+      await writeFile(temp, bytes, { flag: 'wx' });
+      await link(temp, path);
+    } catch (linkError) {
+      if (errorCode(linkError) !== 'EEXIST') throw linkError;
+      await verifyExisting();
+    } finally {
+      await rm(temp, { force: true });
     }
   }
 
