@@ -18,7 +18,7 @@ pnpm evidence verify
 
 新 checkout 可僅靠 Git 資料建立查詢環境，原始 bytes 的可用性由 `verify` 明確回報。
 
-`verify` 預設為增量檢查：資料庫旁的 `store.sqlite.verify-cache.json` 記錄上次通過時每個 blob 的檔案簽章（inode、大小、mtime、ctime）與每個 snapshot 資料列（含引用索引）的雜湊。簽章或資料列沒變的項目不再重算 SHA-256、不再解碼，SQLite 改跑 `quick_check`；有變動的項目照常完整檢查。沒有快取、快取格式或 schema 不符、或上次完整檢查已超過 7 天時，自動改跑完整檢查（`integrity_check` 與全部 bytes）。`pnpm evidence verify --full` 強制完整檢查；`restore` 與 `recover` 一律完整檢查。只有通過的檢查會更新快取。完整採集歷史需要完整備份。靜態網站仍可直接從 Git 資料建置。
+`verify` 預設為增量檢查：資料庫旁的 `store.sqlite.verify-cache.json` 記錄上次通過時每個 blob 的檔案簽章（inode、大小、mtime、ctime）、每個 snapshot 的變更計數，以及 SQLite 的 `schema_version`。變更計數由 `snapshots` 與 `snapshot_refs` 上的 trigger 維護：任何 SQL 寫入（包括 sqlite3 CLI 或 Python）都會讓對應 snapshot 的計數加一，計數只能增加、不能刪除或調低，因此增量檢查不必讀取數 GB 的 snapshot 內容就能找出變動。快取也記錄資料庫檔案的裝置與 inode，store 被換成另一個檔案（重新 `init`、還原、複製）時一律完整檢查。增量檢查只重算簽章有變的 blob、只解碼計數有變的 snapshot；SQLite 對 `snapshots`、`snapshot_refs` 以外的表跑 `quick_check` 與外鍵檢查。trigger 遺失或被改動時驗證失敗；trigger 被刪後重建、VACUUM 或還原都會改變 `schema_version`，下一次自動改跑完整檢查。繞過 SQL 的位元損壞、關閉 trigger（例如 sqlite3 的 `.dbconfig enable_trigger off`）後的寫入，以及兩張 snapshot 大表的結構損壞，要等完整檢查才會發現。trigger 的 SQL 文字一字不差地受檢查，改動它必須搭配重建 trigger 的 schema 遷移。沒有快取、快取格式或 schema 不符、或上次完整檢查已超過 7 天時，自動改跑完整檢查（`integrity_check` 與全部 bytes）。`pnpm evidence verify --full` 強制完整檢查；`restore` 與 `recover` 一律完整檢查。只有通過的檢查會更新快取。完整採集歷史需要完整備份。靜態網站仍可直接從 Git 資料建置。
 
 ## 查詢
 

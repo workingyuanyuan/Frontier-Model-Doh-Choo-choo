@@ -70,6 +70,11 @@ const assertExportVersion = () => {
   }
 };
 
+// The data steps run their TypeScript entry points directly: going through
+// `pnpm <script>` adds two pnpm launches and the tsx CLI's own child process,
+// seconds per step. Keep these in step with the package.json scripts.
+const tsx = (entry, ...args) => ['node', '--import', 'tsx', entry, ...args];
+
 const STEPS = [
   {
     id: 'sources',
@@ -82,24 +87,24 @@ const STEPS = [
   {
     id: 'evidence',
     title: 'Verify the evidence store',
-    command: ['pnpm', '-s', 'evidence', 'verify'],
+    command: tsx('packages/acquisition/src/evidence-cli.ts', 'verify'),
   },
   {
     id: 'frontier',
     title: 'Generate the AA frontier set',
-    command: ['pnpm', 'data:generate-frontier-set'],
+    command: tsx('packages/benchmark-data/src/generate-frontier-set.ts', '.'),
     after: assertAuditSelected,
   },
   {
     id: 'product',
     title: 'Build data/product/current.json',
-    command: ['pnpm', 'data:build-current'],
+    command: tsx('packages/benchmark-data/src/cli.ts', 'build-workspace', '.'),
     after: assertAuditSelected,
   },
   {
     id: 'fresh',
     title: 'Confirm the product reproduces from its inputs',
-    command: ['pnpm', 'data:verify-fresh'],
+    command: tsx('packages/benchmark-data/src/cli.ts', 'verify-fresh', '.'),
   },
   {
     // Tests hold no current data values, so a pure refresh must pass unchanged.
