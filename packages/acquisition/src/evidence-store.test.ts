@@ -1,8 +1,10 @@
 import { createHash } from 'node:crypto';
 import {
+  copyFileSync,
   mkdtempSync,
   mkdirSync,
   readFileSync,
+  renameSync,
   rmSync,
   writeFileSync,
   existsSync,
@@ -572,7 +574,7 @@ describe('EvidenceStore', () => {
       mode: 'full',
     });
 
-    // Same text stored as a BLOB still changes the fingerprint.
+    // Same text stored as a BLOB is a write, so the snapshot is checked.
     const sqlite = new DatabaseSync(database.dbPath);
     const retype = (type: string) =>
       sqlite
@@ -596,6 +598,83 @@ describe('EvidenceStore', () => {
     const edited = database.verify(at(FULL_VERIFY_INTERVAL_MS + 8));
     expect(edited.mode).toBe('incremental');
     expect(edited.issues).toContainEqual(
+      expect.objectContaining({ kind: 'corrupt-snapshot' }),
+    );
+  });
+
+  it('cached verify cannot be blinded by resetting change counters', () => {
+    const database = store();
+    const captured = record(database.root);
+    database.recordCapture(captured, { status: 200 });
+    database.importSnapshot('example', files([captured]), { kind: 'git' });
+    const sqlite = new DatabaseSync(database.dbPath);
+    expect(() => sqlite.exec('DELETE FROM snapshot_changes')).toThrow(
+      'snapshot change counters only grow',
+    );
+    expect(() => sqlite.exec('UPDATE snapshot_changes SET n=0')).toThrow(
+      'snapshot change counters only grow',
+    );
+    sqlite.close();
+  });
+
+  it('cached verify does not trust a cache left beside another database', () => {
+    const database = store();
+    const captured = record(database.root);
+    database.recordCapture(captured, { status: 200 });
+    database.importSnapshot('example', files([captured]), { kind: 'git' });
+    const start = Date.parse('2026-11-01T00:00:00.000Z');
+    expect(database.verify({ cache: true, now: start }).ok).toBe(true);
+    const cache = readFileSync(database.verifyCachePath);
+    close(database);
+
+    // Same path, same schema and counters, but a different file.
+    const copy = `${database.dbPath}.copy`;
+    copyFileSync(database.dbPath, copy);
+    renameSync(copy, database.dbPath);
+    writeFileSync(database.verifyCachePath, cache);
+    expect(
+      store(database.root).verify({ cache: true, now: start + 1 }).mode,
+    ).toBe('full');
+  });
+
+  it('cached verify cannot be blinded by dropping the change triggers', () => {
+    const database = store();
+    const captured = record(database.root);
+    database.recordCapture(captured, { status: 200 });
+    const snapshot = database.importSnapshot('example', files([captured]), {
+      kind: 'git',
+    });
+    const start = Date.parse('2026-11-01T00:00:00.000Z');
+    const at = (ms: number) => ({ cache: true, now: start + ms });
+    expect(database.verify(at(0)).ok).toBe(true);
+
+    const sqlite = new DatabaseSync(database.dbPath);
+    const definition = (
+      sqlite
+        .prepare(
+          "SELECT sql FROM sqlite_master WHERE name='snapshots_count_update'",
+        )
+        .get() as { sql: string }
+    ).sql;
+    sqlite.exec('DROP TRIGGER snapshots_count_update');
+    expect(database.verify(at(1)).issues).toContainEqual(
+      expect.objectContaining({ kind: 'sqlite' }),
+    );
+    sqlite.exec(definition);
+    expect(database.verify(at(2)).ok).toBe(true);
+    expect(database.verify(at(3)).mode).toBe('incremental');
+
+    // An edit made while the trigger is gone is not counted, but putting the
+    // trigger back changes the schema, so the next run is full.
+    sqlite.exec('DROP TRIGGER snapshots_count_update');
+    sqlite
+      .prepare('UPDATE snapshots SET files=? WHERE id=?')
+      .run('{}', snapshot);
+    sqlite.exec(definition);
+    sqlite.close();
+    const restored = database.verify(at(4));
+    expect(restored.mode).toBe('full');
+    expect(restored.issues).toContainEqual(
       expect.objectContaining({ kind: 'corrupt-snapshot' }),
     );
   });

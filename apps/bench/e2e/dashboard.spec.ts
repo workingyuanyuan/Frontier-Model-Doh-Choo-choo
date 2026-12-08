@@ -580,19 +580,23 @@ test('allows toggling series visibility in advanced cost chart to rescale axes',
   // meant for screen readers, and splitting it on separators broke as soon as
   // the label text changed. data-series-id is an exact key on both the point
   // and its legend row.
-  const points = page.locator('.advanced-cost-point');
-  const pointCount = await points.count();
+  // Read every point in one round trip: a getAttribute per point costs a
+  // browser round trip each and pushed this test past its timeout under load.
+  const readPoints = () =>
+    page.locator('.advanced-cost-point').evaluateAll((nodes) =>
+      nodes.map((node) => ({
+        seriesId: node.getAttribute('data-series-id') ?? '',
+        cost: parseFloat(node.getAttribute('data-cost-index') ?? ''),
+      })),
+    );
+  const initialPoints = await readPoints();
+  const pointCount = initialPoints.length;
   expect(pointCount).toBeGreaterThan(0);
 
   let maxCost = -1;
   let mostExpensiveSeriesId = '';
 
-  for (let i = 0; i < pointCount; i++) {
-    const point = points.nth(i);
-    const cost = parseFloat(
-      (await point.getAttribute('data-cost-index')) ?? '',
-    );
-    const seriesId = (await point.getAttribute('data-series-id')) ?? '';
+  for (const { seriesId, cost } of initialPoints) {
     if (Number.isFinite(cost) && cost > maxCost) {
       maxCost = cost;
       mostExpensiveSeriesId = seriesId;
@@ -629,19 +633,14 @@ test('allows toggling series visibility in advanced cost chart to rescale axes',
 
   // Assert the hidden series' points are gone, and that nothing which
   // survives is more expensive than the point we removed.
-  const remainingPoints = page.locator('.advanced-cost-point');
-  const remainingCount = await remainingPoints.count();
-  expect(remainingCount).toBeLessThan(pointCount);
   await expect(
     page.locator(
       `.advanced-cost-point[data-series-id="${mostExpensiveSeriesId}"]`,
     ),
   ).toHaveCount(0);
-
-  for (let i = 0; i < remainingCount; i++) {
-    const cost = parseFloat(
-      (await remainingPoints.nth(i).getAttribute('data-cost-index')) ?? '',
-    );
+  const remainingPoints = await readPoints();
+  expect(remainingPoints.length).toBeLessThan(pointCount);
+  for (const { cost } of remainingPoints) {
     expect(cost).toBeLessThanOrEqual(maxCost);
   }
 
@@ -650,35 +649,31 @@ test('allows toggling series visibility in advanced cost chart to rescale axes',
   // that is the scale working as designed, not a missing feature. Hide every
   // series except the one holding the cheapest point; the upper bound then
   // has no choice but to come down.
-  const cheapestSeriesId = await (async () => {
-    let min = Number.POSITIVE_INFINITY;
-    let id = '';
-    const live = page.locator('.advanced-cost-point');
-    for (let i = 0; i < (await live.count()); i++) {
-      const cost = parseFloat(
-        (await live.nth(i).getAttribute('data-cost-index')) ?? '',
-      );
-      if (Number.isFinite(cost) && cost < min) {
-        min = cost;
-        id = (await live.nth(i).getAttribute('data-series-id')) ?? '';
-      }
+  let cheapestSeriesId = '';
+  let minCost = Number.POSITIVE_INFINITY;
+  for (const { seriesId, cost } of remainingPoints) {
+    if (Number.isFinite(cost) && cost < minCost) {
+      minCost = cost;
+      cheapestSeriesId = seriesId;
     }
-    return id;
-  })();
+  }
   expect(cheapestSeriesId).not.toBe('');
 
-  const allCheckboxes = page.locator(
-    '.cost-model-menu-list li input[type="checkbox"]',
-  );
-  for (let i = 0; i < (await allCheckboxes.count()); i++) {
-    const box = allCheckboxes.nth(i);
-    const row = page.locator('.cost-model-menu-list li').nth(i);
-    const seriesId = (await row.getAttribute('data-series-id')) ?? '';
-    const visibleSeriesPoints = page.locator(
-      `.advanced-cost-point[data-series-id="${seriesId}"]`,
+  // Hiding a series never shows another, so the series on screen now are
+  // exactly the ones left to hide.
+  const visibleSeries = new Set(remainingPoints.map((point) => point.seriesId));
+  const rowSeriesIds = await page
+    .locator('.cost-model-menu-list li')
+    .evaluateAll((rows) =>
+      rows.map((row) => row.getAttribute('data-series-id') ?? ''),
     );
-    if (seriesId !== cheapestSeriesId && (await visibleSeriesPoints.count())) {
-      await box.focus();
+  for (const seriesId of rowSeriesIds) {
+    if (seriesId !== cheapestSeriesId && visibleSeries.has(seriesId)) {
+      await page
+        .locator(
+          `.cost-model-menu-list li[data-series-id="${seriesId}"] input[type="checkbox"]`,
+        )
+        .focus();
       await page.keyboard.press('Space');
     }
   }
