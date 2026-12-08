@@ -312,11 +312,13 @@ export {
   ZAPIER_PAGE_URL,
   ZAPIER_ROUTE_FEATURE,
   ZAPIER_SOURCE_ID,
+  ZAPIER_V15_BENCHMARK_ID,
   extractZapierModuleUrls,
   findZapierRouteModule,
   materializeZapier,
   parseZapierCost,
   parseZapierRouteModule,
+  parseZapierV15Board,
 } from './zapier-materializer.js';
 export {
   APPROVED_VALS_BENCHMARKS,

@@ -127,7 +127,8 @@ const BENCHMARK_DISPLAY_NAMES: Record<string, string> = {
   'gdpval-aa': 'GDPval-AA',
   'gdp-pdf': 'GDP.pdf',
   ifbench: 'IFBench',
-  automationbench: 'AutomationBench',
+  automationbench: 'AutomationBench 1.0',
+  'automationbench-1-5': 'AutomationBench 1.5',
   'agents-last-exam': "Agents' Last Exam",
 };
 

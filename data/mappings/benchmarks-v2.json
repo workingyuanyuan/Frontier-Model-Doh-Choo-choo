@@ -441,6 +441,11 @@
       "secondaryDimensions": ["language", "reasoning"]
     },
     {
+      "id": "automationbench-1-5",
+      "primaryDimension": "agentic",
+      "secondaryDimensions": ["language", "reasoning"]
+    },
+    {
       "id": "agents-last-exam",
       "primaryDimension": "agentic",
       "secondaryDimensions": ["reasoning", "knowledge"]

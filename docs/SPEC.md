@@ -685,7 +685,7 @@ OpenAI、Anthropic 發布頁的任務成本依 benchmark 歸入上述群組。�
 | DeepSWE             | `deepswe-1-1`                            | `normalizedScore` | 該來源唯一 benchmark                         |
 | Frontier Code       | `frontier-code-2-0`                      | `normalizedScore` | 2026-10-28 起取代 1.1；只收 2.0 成本         |
 | ARC Prize           | `arc-agi-2`                              | `normalizedScore` | 該來源唯一 benchmark                         |
-| Zapier              | `automationbench`                        | `normalizedScore` | 該來源唯一 benchmark                         |
+| Zapier              | `automationbench`                        | `normalizedScore` | 1.0.6；只收 1.0 成本，1.5 另立 ID 不入圖     |
 | CursorBench         | `cursorbench-4`                          | `normalizedScore` | Anthropic 發布頁的同列分數與美元任務成本     |
 | Agents' Last Exam   | `agents-last-exam`                       | `normalizedScore` | 該來源唯一 benchmark（`avgScore × 100`）     |
 | LiveBench           | **無**                                   | `null`            | 見上方「LiveBench 的成本為何不能與分數配對」 |
@@ -1215,6 +1215,26 @@ Overall Score、排行榜資格／名次或成本圖。原因是 AutomationBench
 - **成本圖一併納入（2026-08-23 使用者裁決）**：`COST_SOURCE_WEIGHTS` 由六個來源各 1/6 改為
   **七個來源各 1/7**，Zapier 加入權重表。進階成本圖於 2026-09-26 使用者裁決納入 Zapier 為第五來源；它要求
   一個 profile 在每個啟用來源上都有可配對的分數與成本。
+
+**2026-12-08 AutomationBench 1.5（代理依 AGENTS.md「benchmark 改版時跟隨新版」決定）**：
+頁面預設顯示 1.5 榜（版本 `1.5.3`，100 題人工審核題目 × 5 次試跑），原 1.0.6 榜改為同頁的
+「1.0 archive」分頁，兩者仍在同一個路由模組。1.5 是新的私有題組，Zapier 明示分數與 1.0
+分開報告、不可比較，因此另設 `automationbench-1-5`：
+
+- 資料形狀：反引號字串八欄陣列 rank、model、pass@1、pass^5、pass@5、Cost / task、Mastery、
+  每題工具呼叫數（欄序與頁面自身的列映射一致）。版本、題數、試跑數取自列前的常數；版本必須是
+  `1.5.x`、試跑數必須是 5，否則刷新失敗。四欄的 1.0 榜版本必須是 `1.0.x`。
+- 指標：headline 為 pass^5（五次皆成功的題目比例），metric id `pass-hat-5`，profile
+  `attempts: 5`。pass@1、pass@5、Mastery 與工具呼叫數只寫入 rawScore locator，不物化。
+- 可見比對：1.5 最大 rank 必須等於解析列數（等於頁面「All」檢視的設定數）；1.0 榜同前。
+  兩榜各自核對列數不得減少。
+- 成本：1.5 的 Cost / task 以 `automationbench-1-5` 寫入 CostRecord，註腳規則沿用上方
+  （`*` 仍是標準牌價）。成本圖的 Zapier 群組仍只配對 `automationbench`（`costBenchmarkId`），
+  改配 1.5 屬使用者決定。
+- `automationbench` 不被取代：1.5 不是 1.0 題目的重新評分，沒有重複計算同一題，因此兩個 ID
+  都計分，比照 `frontier-code-1-1`／`frontier-code-2-0`。
+- 註腳擷取改為逐段：同一字串內以標記開頭的每一段各算一則註腳；同一標記可有多則（1.5 與
+  1.0 各一則），每則都要通過語意檢查。
 
 ### 9.8 Vals AI（期三，2026-08-22 實測）
 
