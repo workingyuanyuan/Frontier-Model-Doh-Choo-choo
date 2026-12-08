@@ -35,7 +35,7 @@
       "dayjob-accounting": "2026-12-08 user decision: score DAYJOB: Accounting Pass@1 at a 95% rubric threshold (50 assignments, five attempts) as dayjob-accounting; primary agentic, secondary reasoning and knowledge, like the other DAYJOB domains."
     },
     "epoch-ai": {
-      "ebr-bench-before-practice": "2026-12-08 user decision: score the live benchmarks.csv task EBR-bench (before practice) (two scored playthroughs, no learning playthroughs; topline share of 21 objectives) as ebr-bench-before-practice; primary reasoning, secondary agentic. The with-practice EBR-bench (ebr_bench.csv) stays unpromoted."
+      "ebr-bench-before-practice": "2026-12-08 user decision: score the live benchmarks.csv task EBR-bench (before practice) (two playthroughs, both scored, no learning playthroughs; per sample the topline score is the share of 21 objectives in the better of the two; mean_score is the mean over Epoch's samples, published with stderr) as ebr-bench-before-practice; primary reasoning, secondary agentic. The with-practice EBR-bench (ebr_bench.csv) stays unpromoted."
     }
   }
 }

@@ -1073,8 +1073,8 @@ Frontier Code 去數渲染後的列數。但那些頁面顯示的「N models eva
   [BENCHMARK_DIMENSION_MAPPING](BENCHMARK_DIMENSION_MAPPING.md#2026-11-22-approved-epoch-benchmark-additions)。
 - **EBR-bench (before practice)（2026-12-08 使用者核准）。** 這是 EBR-bench 的「without practice」
   設定：模型只有 2 次遊玩且兩次都計分，沒有學習用的遊玩；一般的 EBR-bench（`ebr_bench.csv`）則是
-  8 次學習遊玩加 2 次計分遊玩。兩者遊戲、計分（21 個目標的比例，取兩次計分遊玩較佳者）與題材相同，
-  但協定不同，不是同一個 benchmark；`ebr_bench.csv` 仍不 promote。維度見
+  8 次學習遊玩加 2 次計分遊玩。兩者遊戲、計分（每個 sample 取兩次計分遊玩較佳者的 21 個目標比例；
+  採用值是 Epoch 對多次 sample 的 `mean_score`，附 `stderr`）與題材相同，但協定不同，不是同一個 benchmark；`ebr_bench.csv` 仍不 promote。維度見
   [BENCHMARK_DIMENSION_MAPPING](BENCHMARK_DIMENSION_MAPPING.md#2026-12-08-approved-benchmark-additions)。
 - 其他 Epoch 自己跑、但沒有核可 benchmark ID 與維度對應的檔案（例如 `ebr_bench.csv`、`mirrorcode.csv`、
   `spireclimb.csv`）**不 promote**，每次匯入都列在 validation report 的「Epoch-run files not

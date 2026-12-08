@@ -6,6 +6,7 @@ import {
   SourceManifestSchema,
   deterministicJson,
   type CandidateResult,
+  type EvidenceRecord,
 } from '@llm-bench/benchmark-data';
 
 import {
@@ -13,7 +14,10 @@ import {
   EPOCH_ECI_FILES,
   EPOCH_LIVE_TASKS,
   EPOCH_LIVE_URL,
+  epochLiveTaskReport,
   materializeEpoch,
+  retainEpochLiveTaskRows,
+  type EpochLiveTaskCheck,
 } from './epoch-materializer.js';
 import { parseCsv } from './materializer-utils.js';
 import {
@@ -113,6 +117,7 @@ const validationReport = (input: {
   unpromotedFiles: readonly string[];
   candidates: readonly CandidateResult[];
   comparisons: readonly VisibleComparison[];
+  liveTasks: readonly EpochLiveTaskCheck[];
   delta: string;
 }): string => {
   const byBenchmark = new Map<string, number>();
@@ -168,14 +173,11 @@ ${input.comparisons
 
 Tasks published only in \`benchmarks.csv\` (the export lists them with no
 source file) are materialized from that file directly, one row per scored
-model version; a duplicate run for one model version stops the refresh.
+model version; a duplicate run for one model version stops the refresh. A
+task with no scored rows keeps the previous snapshot's rows unchanged, and
+model versions that disappear are listed below against the previous snapshot.
 
-| Live-only task | Benchmark ID | Rows |
-|---|---|---:|
-${EPOCH_LIVE_TASKS.map(
-  (task) =>
-    `| ${task.liveTaskName} | \`${task.benchmarkId}\` | ${input.candidates.filter(({ benchmarkId }) => benchmarkId === task.benchmarkId).length} |`,
-).join('\n')}
+${epochLiveTaskReport(input.liveTasks)}
 
 ## Known unresolved
 
@@ -216,6 +218,9 @@ async function main() {
   );
   const previousReport = await readText(
     join(sourceDirectory, 'validation-report.md'),
+  );
+  const previousEvidence = await readJson<EvidenceRecord[]>(
+    join(sourceDirectory, 'evidence-index.json'),
   );
 
   const [archive, live, page] = await Promise.all([
@@ -282,11 +287,37 @@ async function main() {
     );
   }
 
-  const candidates = materializeEpoch(Buffer.from(archive.bytes), retrievedAt, {
-    evidenceId: archive.record.id,
-    sourceUrl: ZIP_URL,
-    live: { csv: live.text, evidenceId: live.record.id, sourceUrl: LIVE_URL },
+  const liveTasks = retainEpochLiveTaskRows(
+    materializeEpoch(Buffer.from(archive.bytes), retrievedAt, {
+      evidenceId: archive.record.id,
+      sourceUrl: ZIP_URL,
+      live: { csv: live.text, evidenceId: live.record.id, sourceUrl: LIVE_URL },
+    }),
+    previousCandidates,
+  );
+  const candidates = liveTasks.candidates;
+  // Retained live-task rows keep their Evidence, so its record stays indexed.
+  const capturedIds = new Set(
+    [archive.record, live.record, page.record].map(({ id }) => id),
+  );
+  const previousEvidenceById = new Map(
+    previousEvidence.map((record) => [record.id, record]),
+  );
+  const retainedEvidence = [
+    ...new Set(
+      candidates
+        .flatMap(({ evidenceIds }) => evidenceIds)
+        .filter((id) => !capturedIds.has(id)),
+    ),
+  ].map((id) => {
+    const record = previousEvidenceById.get(id);
+    if (!record)
+      throw new Error(`Missing retained Epoch live-task evidence: ${id}`);
+    return record;
   });
+  const retainedTasks = liveTasks.checks.filter(
+    ({ retainedRows }) => retainedRows > 0,
+  );
   const eciRows = candidates.filter(
     ({ benchmarkId }) => benchmarkId === 'epoch-capabilities-index',
   ).length;
@@ -311,6 +342,7 @@ async function main() {
     unpromotedFiles,
     candidates,
     comparisons,
+    liveTasks: liveTasks.checks,
     delta: snapshotDeltaMarkdown([
       {
         label: 'CandidateResults',
@@ -387,6 +419,10 @@ async function main() {
       'FrontierMath v1 files stay as evidence; Epoch marks them superseded by v2, which is scored under frontiermath-v2 and frontiermath-tier-4-v2.',
       'Other Epoch-run files without an approved benchmark ID stay in the raw artifact and are listed in the validation report.',
       'EBR-bench (before practice) has no export file; its rows come from the live benchmarks.csv task of that name (user adoption 2026-12-08). The with-practice EBR-bench file stays unpromoted.',
+      ...retainedTasks.map(
+        ({ liveTaskName, retainedRows }) =>
+          `benchmarks.csv had no scored ${liveTaskName} rows on ${retrievedAt}; the previous snapshot's ${retainedRows} rows are retained unchanged with their original observedAt and Evidence.`,
+      ),
       'Epoch Inspect harness and attempt metadata remain raw Profile provenance and do not create Product Profiles.',
     ],
   });
@@ -394,8 +430,10 @@ async function main() {
   await Promise.all([
     writeMetadataJson(
       join(sourceDirectory, 'evidence-index.json'),
-      [archive.record, live.record, page.record].toSorted((left, right) =>
-        left.requestUrl.localeCompare(right.requestUrl),
+      [archive.record, live.record, page.record, ...retainedEvidence].toSorted(
+        (left, right) =>
+          left.requestUrl.localeCompare(right.requestUrl) ||
+          left.id.localeCompare(right.id),
       ),
     ),
     writeFile(

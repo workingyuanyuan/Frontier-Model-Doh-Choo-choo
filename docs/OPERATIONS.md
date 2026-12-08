@@ -241,7 +241,7 @@ LiveBench 需核對兩個畫面：`--visual-profile-count` 是 2.0 主榜（`htt
 
 Epoch 同時支援歷史 `epoch_capabilities_index.csv` 與目前 `epoch_capabilities_index/eci_scores.csv`；目前格式必須有 `model_metadata.csv` 對照 direct benchmark run version。family-level ECI 的日期是模型日期，不是檔位或 benchmark 版本；未宣告版本保存 null，綜合指數保持 EXCLUDED。
 
-EBR-bench (before practice) 沒有 export 檔，`materialize:epoch` 直接從同次擷取的 `benchmarks.csv` 物化該 task（`EPOCH_LIVE_TASKS`）。同一 model version 有兩筆、或 task 沒有任何有分數的列時，刷新會失敗；前者要先確認 Epoch 是否重跑，後者通常是改名。
+EBR-bench (before practice) 沒有 export 檔，`materialize:epoch` 直接從同次擷取的 `benchmarks.csv` 物化該 task（`EPOCH_LIVE_TASKS`）。同一 model version 有兩筆時刷新會失敗（錯誤訊息寫出 task 與 model version），要先確認 Epoch 是否重跑。task 沒有任何有分數的列（通常是改名或下架）時不會失敗：依「來源移除 benchmark 時保留既有資料」，前一份快照的該 benchmark 列原樣保留（ID、分數、`observedAt`、Evidence 不變，Evidence 記錄留在 evidence index；只依目前目錄重新解析 canonical model 與 profile ID），其他 Epoch benchmark 照常刷新；validation report 寫出 WARNING、manifest notes 記錄保留列數，需確認 Epoch 是否改名。validation report 的 live-only task 表另列出與前一份快照相比的列數，以及本次不再出現而被移除的 model version（只揭露、不阻擋）。離線重建（`materialize:snapshots`）以已存快照為基準套用同一規則。
 
 刷新完成後逐站檢查：
 
