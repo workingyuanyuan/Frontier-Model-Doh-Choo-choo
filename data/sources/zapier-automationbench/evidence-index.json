@@ -1,41 +1,44 @@
 [
   {
-    "artifactPath": "artifacts/sha256/22/22bc63602a0d879134b06a58a9c86dd1fc07086fecdd872bf04ca54bc0a21d1d.js",
-    "byteLength": 55381,
-    "finalUrl": "https://framerusercontent.com/sites/4WTSl4BNjd1q9QFEFibC6h/rn52rdZJHt2gbM6e3TQ2IZeI1ZzaI0JhYlYVcNYii8Y.3wp_6FW6.mjs",
-    "id": "sha256:22bc63602a0d879134b06a58a9c86dd1fc07086fecdd872bf04ca54bc0a21d1d",
+    "artifactPath": "artifacts/sha256/4d/4d1cf4961a3c75d8d032312dea913eae029100d0731cf5088e608ac71b718b9e.js",
+    "byteLength": 136566,
+    "finalUrl": "https://framerusercontent.com/sites/4WTSl4BNjd1q9QFEFibC6h/MNsf504AbrREP6SvJr34fgVxXDRwbazdBMGdg53E1is.bR16yzuO.mjs",
+    "id": "sha256:4d1cf4961a3c75d8d032312dea913eae029100d0731cf5088e608ac71b718b9e",
     "mediaType": "text/javascript",
     "metadata": {
+      "automationBench15MaximumRank": 115,
+      "automationBench15ParsedRows": 115,
+      "automationBench15Version": "1.5.3",
       "automationBenchVersion": "1.0.6",
       "captureScope": "Framer route module containing AutomationBench table",
-      "costRecords": 150,
+      "costRecords": 265,
       "maximumRank": 151,
       "parsedRows": 151,
       "selectedByContentFeature": "task_completed_correctly"
     },
     "method": "EMBEDDED_JSON",
-    "requestUrl": "https://framerusercontent.com/sites/4WTSl4BNjd1q9QFEFibC6h/rn52rdZJHt2gbM6e3TQ2IZeI1ZzaI0JhYlYVcNYii8Y.3wp_6FW6.mjs",
-    "retrievedAt": "2026-12-05T10:10:46.404Z",
+    "requestUrl": "https://framerusercontent.com/sites/4WTSl4BNjd1q9QFEFibC6h/MNsf504AbrREP6SvJr34fgVxXDRwbazdBMGdg53E1is.bR16yzuO.mjs",
+    "retrievedAt": "2026-12-08T14:53:49.515Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:22bc63602a0d879134b06a58a9c86dd1fc07086fecdd872bf04ca54bc0a21d1d",
+    "sha256": "sha256:4d1cf4961a3c75d8d032312dea913eae029100d0731cf5088e608ac71b718b9e",
     "sourceId": "zapier-automationbench"
   },
   {
-    "artifactPath": "artifacts/sha256/95/95bc5bbd0cb5014daf08db1246ef3cf29308711aad5e60a74ca5ed0e5e4c81a4.html",
-    "byteLength": 179988,
+    "artifactPath": "artifacts/sha256/8a/8a758a9239f00e3e0bdb1d7918ca701fcfc021302617d6085d4eb4e1abd2de9c.html",
+    "byteLength": 258882,
     "finalUrl": "https://zapier.com/benchmarks",
-    "id": "sha256:95bc5bbd0cb5014daf08db1246ef3cf29308711aad5e60a74ca5ed0e5e4c81a4",
+    "id": "sha256:8a758a9239f00e3e0bdb1d7918ca701fcfc021302617d6085d4eb4e1abd2de9c",
     "mediaType": "text/html",
     "metadata": {
       "captureScope": "official AutomationBench page and module list",
       "discoveredModuleCount": 10,
-      "selectedModuleUrl": "https://framerusercontent.com/sites/4WTSl4BNjd1q9QFEFibC6h/rn52rdZJHt2gbM6e3TQ2IZeI1ZzaI0JhYlYVcNYii8Y.3wp_6FW6.mjs"
+      "selectedModuleUrl": "https://framerusercontent.com/sites/4WTSl4BNjd1q9QFEFibC6h/MNsf504AbrREP6SvJr34fgVxXDRwbazdBMGdg53E1is.bR16yzuO.mjs"
     },
     "method": "DOM",
     "requestUrl": "https://zapier.com/benchmarks",
-    "retrievedAt": "2026-12-05T10:10:46.404Z",
+    "retrievedAt": "2026-12-08T14:53:49.515Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:95bc5bbd0cb5014daf08db1246ef3cf29308711aad5e60a74ca5ed0e5e4c81a4",
+    "sha256": "sha256:8a758a9239f00e3e0bdb1d7918ca701fcfc021302617d6085d4eb4e1abd2de9c",
     "sourceId": "zapier-automationbench"
   }
 ]

@@ -7,7 +7,12 @@ import {
   normalizeProductEffort,
 } from '@llm-bench/benchmark-data';
 
-import { decodeVersionSuffix, materializeEpoch } from './epoch-materializer.js';
+import {
+  decodeVersionSuffix,
+  epochLiveTaskReport,
+  materializeEpoch,
+  retainEpochLiveTaskRows,
+} from './epoch-materializer.js';
 
 const topDistinctRows = (
   candidates: ReturnType<typeof materializeEpoch>,
@@ -163,6 +168,111 @@ describe('Epoch AI materializer', () => {
       ['frontiermath-tier-4-v2', 'Tier 4 v2', 25],
     ]);
     expect(new Set(rows.map(({ id }) => id)).size).toBe(rows.length);
+  });
+
+  it('materializes live-only tasks from benchmarks.csv and stops on duplicate runs', () => {
+    const header = 'task,model,mean_score,started_at';
+    const live = (rows: string) => ({
+      csv: `${header}\n${rows}`,
+      evidenceId: `sha256:${'b'.repeat(64)}`,
+    });
+    const rows = materializeEpoch(modernArchive(), '2026-12-08T00:00:00Z', {
+      live: live(
+        'EBR-bench (before practice),gpt-6-astra_max,0.6857,2026-08-30T15:40:42.000Z\nEBR-bench,gpt-6-astra_max,0.76,2026-08-30T15:38:49.000Z\n',
+      ),
+    });
+    CandidateResultSchema.array().parse(rows);
+    const ebr = rows.filter(
+      ({ benchmarkId }) => benchmarkId === 'ebr-bench-before-practice',
+    );
+    expect(ebr).toHaveLength(1);
+    expect(ebr[0]).toMatchObject({
+      id: 'epoch-ai:ebr-bench-before-practice:gpt-6-astra-max',
+      sourceRole: 'ORGANIZER',
+      sourceUrl: 'https://epoch.ai/data/benchmarks.csv',
+      normalizedScore: 68.57,
+      model: { canonicalModelId: 'openai-gpt-6-astra' },
+      profile: { effort: 'max', attempts: null },
+      metric: { id: 'topline-score', unit: 'percent' },
+    });
+    expect(() =>
+      materializeEpoch(modernArchive(), '2026-12-08T00:00:00Z', {
+        live: live(
+          'EBR-bench (before practice),gpt-6-astra_max,0.6,\nEBR-bench (before practice),gpt-6-astra_max,0.7,\n',
+        ),
+      }),
+    ).toThrow(
+      'has more than one EBR-bench (before practice) run for gpt-6-astra_max',
+    );
+  });
+
+  it('retains a live-only task with no scored rows and reports lost versions', () => {
+    const live = (rows: string) => ({
+      csv: `task,model,mean_score,started_at\n${rows}`,
+      evidenceId: `sha256:${'c'.repeat(64)}`,
+    });
+    const isEbr = ({ benchmarkId }: { benchmarkId: string }) =>
+      benchmarkId === 'ebr-bench-before-practice';
+    const [kept] = materializeEpoch(modernArchive(), '2026-12-01T00:00:00Z', {
+      live: live('EBR-bench (before practice),gpt-6-astra_max,0.5,\n'),
+    }).filter(isEbr);
+    // A second previous row, for a model version Epoch has since dropped.
+    const dropped = {
+      ...kept!,
+      id: 'epoch-ai:ebr-bench-before-practice:gpt-6-astra-high',
+      provenance: {
+        ...kept!.provenance,
+        rawScore: {
+          ...kept!.provenance.rawScore!,
+          locator:
+            'benchmarks.csv[task="EBR-bench (before practice)"][model="gpt-6-astra_high"].mean_score',
+        },
+      },
+    };
+    const previous = [kept!, dropped];
+
+    // The task renamed upstream: no scored rows. The other benchmarks still
+    // materialize, and the previous rows come back unchanged.
+    const renamed = materializeEpoch(modernArchive(), '2026-12-08T00:00:00Z', {
+      live: live('EBR-bench (renamed),gpt-6-astra_max,0.7,\n'),
+    });
+    expect(renamed.some(isEbr)).toBe(false);
+    expect(renamed.length).toBeGreaterThan(0);
+    const retained = retainEpochLiveTaskRows(renamed, previous);
+    expect(retained.candidates.filter((row) => !isEbr(row))).toEqual(renamed);
+    expect(retained.candidates.filter(isEbr)).toEqual(previous);
+    expect(retained.checks).toEqual([
+      expect.objectContaining({
+        previousRows: 2,
+        currentRows: 0,
+        retainedRows: 2,
+        removedVersions: [],
+      }),
+    ]);
+    expect(epochLiveTaskReport(retained.checks)).toContain(
+      'WARNING: `benchmarks.csv` has no scored EBR-bench (before practice) rows',
+    );
+    // Re-running against the retained snapshot (offline replay) is stable.
+    expect(
+      retainEpochLiveTaskRows(renamed, retained.candidates).candidates,
+    ).toEqual(retained.candidates);
+
+    // The task still scores one version: no retention, the lost one is named.
+    const current = materializeEpoch(modernArchive(), '2026-12-08T00:00:00Z', {
+      live: live('EBR-bench (before practice),gpt-6-astra_max,0.6,\n'),
+    });
+    const partial = retainEpochLiveTaskRows(current, previous);
+    expect(partial.candidates).toEqual(current);
+    expect(partial.checks[0]).toMatchObject({
+      previousRows: 2,
+      currentRows: 1,
+      retainedRows: 0,
+      removedVersions: ['gpt-6-astra_high'],
+    });
+    expect(epochLiveTaskReport(partial.checks)).toContain(
+      '| EBR-bench (before practice) | `ebr-bench-before-practice` | 2 | 1 | 0 | 1 |',
+    );
+    expect(epochLiveTaskReport(partial.checks)).toContain('`gpt-6-astra_high`');
   });
 
   it('rejects modern exports without metadata or required ECI columns', () => {

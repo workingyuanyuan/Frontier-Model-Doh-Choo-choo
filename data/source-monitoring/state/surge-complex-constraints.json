@@ -97,21 +97,21 @@
       "version": null
     }
   ],
-  "checkedAt": "2026-12-05T10:10:28.379Z",
+  "checkedAt": "2026-12-08T14:53:05.892Z",
   "evidence": {
-    "artifactPath": "artifacts/sha256/65/65c82ae7a32e5dc80532b06a90361f00221ec505030ab8147a02e28789d6c0a6.html",
-    "byteLength": 1325364,
+    "artifactPath": "artifacts/sha256/d2/d2b4013b265e17ab47f919b743d21133ddd5dfa37ede5536cc5e64c6f7f0c45f.html",
+    "byteLength": 1336104,
     "finalUrl": "https://surgehq.ai/benchmarks",
-    "id": "sha256:65c82ae7a32e5dc80532b06a90361f00221ec505030ab8147a02e28789d6c0a6",
+    "id": "sha256:d2b4013b265e17ab47f919b743d21133ddd5dfa37ede5536cc5e64c6f7f0c45f",
     "mediaType": "text/html",
     "metadata": {
       "captureScope": "benchmark directory change detection"
     },
     "method": "DOM",
     "requestUrl": "https://surgehq.ai/benchmarks",
-    "retrievedAt": "2026-12-05T10:10:28.379Z",
+    "retrievedAt": "2026-12-08T14:53:05.892Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:65c82ae7a32e5dc80532b06a90361f00221ec505030ab8147a02e28789d6c0a6",
+    "sha256": "sha256:d2b4013b265e17ab47f919b743d21133ddd5dfa37ede5536cc5e64c6f7f0c45f",
     "sourceId": "surge-complex-constraints"
   },
   "schemaVersion": "source-monitor-state-v1",
@@ -120,12 +120,13 @@
       {
         "id": "complex-constraints",
         "includedRetainedRows": 34,
-        "includedRows": 61,
+        "includedRows": 63,
         "metrics": ["pass-at-1:percent:true"],
         "models": [
           "alibaba-qwen3-7-max",
           "alibaba-qwen3-8-max",
           "alibaba-qwen4-max",
+          "amazon-ergo-1-0",
           "anthropic-claude-fable-5",
           "anthropic-claude-fable-5-1",
           "anthropic-claude-fable-5-2",
@@ -161,14 +162,17 @@
           "openai-gpt-6-2-sol",
           "openai-gpt-6-astra",
           "openai-gpt-6-sol",
+          "reflection-beam-1-0",
           "thinking-machines-inkling-2-small",
           "xai-grok-4-5",
           "xai-grok-4-6",
           "xai-grok-4-7",
           "zai-glm-5-2",
-          "zai-glm-5-3-flash"
+          "zai-glm-5-3-flash",
+          "zai-glm-5-4"
         ],
         "profiles": [
+          "[\"Beam 1.0 (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,null,null]",
           "[\"Claude Fable 5 (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,null,null]",
           "[\"Claude Fable 5.1 (Adaptive/Max)\",\"max\",\"Adaptive/Max\",null,null,null,null,null]",
           "[\"Claude Fable 5.2 (Adaptive/Max)\",\"max\",\"Adaptive/Max\",null,null,null,null,null]",
@@ -185,6 +189,7 @@
           "[\"GLM 5.2 (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,null,null]",
           "[\"GLM 5.3 (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,null,null]",
           "[\"GLM 5.3 Flash (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,null,null]",
+          "[\"GLM 5.4 (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,null,null]",
           "[\"GPT 5.4 (xHigh reasoning)\",\"xhigh\",\"xHigh reasoning\",null,null,null,null,null]",
           "[\"GPT 5.5 (xHigh reasoning)\",\"xhigh\",\"xHigh reasoning\",null,null,null,null,null]",
           "[\"GPT 5.6 Sol (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,null,null]",
@@ -232,6 +237,7 @@
           "[\"Qwen 4 Max (xHigh reasoning)\",\"xhigh\",\"xHigh reasoning\",null,null,null,null,null]"
         ],
         "rawLabels": [
+          "Beam 1.0 (Max reasoning)",
           "Claude Fable 5 (Max reasoning)",
           "Claude Fable 5.1 (Adaptive/Max)",
           "Claude Fable 5.2 (Adaptive/Max)",
@@ -248,6 +254,7 @@
           "GLM 5.2 (Max reasoning)",
           "GLM 5.3 (Max reasoning)",
           "GLM 5.3 Flash (Max reasoning)",
+          "GLM 5.4 (Max reasoning)",
           "GPT 5.4 (xHigh reasoning)",
           "GPT 5.5 (xHigh reasoning)",
           "GPT 5.6 Sol (Max reasoning)",
@@ -294,12 +301,12 @@
           "Qwen 3.8 Max (xHigh reasoning)",
           "Qwen 4 Max (xHigh reasoning)"
         ],
-        "rows": 61,
+        "rows": 63,
         "sourceUrls": ["https://surgehq.ai/benchmarks/complex-constraints"],
         "versions": ["(unknown)", "v1.1"]
       }
     ],
-    "observedAt": "2026-12-05T10:10:28.138Z",
+    "observedAt": "2026-12-08T14:53:05.326Z",
     "sourceId": "surge-complex-constraints"
   }
 }

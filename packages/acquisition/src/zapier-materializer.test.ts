@@ -11,6 +11,7 @@ import {
   materializeZapier,
   parseZapierCost,
   parseZapierRouteModule,
+  parseZapierV15Board,
 } from './zapier-materializer.js';
 
 const fixture = (name: string): string =>
@@ -19,6 +20,7 @@ const fixture = (name: string): string =>
 const pageFixture = fixture('zapier-benchmarks-page.html');
 const routeFixture = fixture('zapier-route-module.mjs');
 const latestRouteFixture = fixture('zapier-route-module-latest.mjs');
+const v15RouteFixture = fixture('zapier-route-module-v15.mjs');
 const mockContext = {
   moduleEvidenceId: `sha256:${'a'.repeat(64)}`,
   pageEvidenceId: `sha256:${'b'.repeat(64)}`,
@@ -164,12 +166,13 @@ describe('Zapier AutomationBench module parser', () => {
         ),
       ),
     ).toThrow(/pricing footnote is missing/iu);
+    // A second starred note is accepted only if it, too, states list pricing.
     expect(() =>
       parseZapierRouteModule(
         latestRouteFixture +
           '\nconst secondNote = `*Another promotional note`;',
       ),
-    ).toThrow(/Multiple Zapier/iu);
+    ).toThrow(/unsupported semantics/iu);
   });
 });
 
@@ -403,5 +406,96 @@ describe('Zapier AutomationBench materializer', () => {
     expect(opus.model.profileId).toBe('anthropic-claude-opus-5-5-max');
     expect(opus.inclusion).toBe('INCLUDED');
     expect(opus.exclusionReason).toBeNull();
+  });
+});
+
+describe('Zapier AutomationBench 1.5 board', () => {
+  it('reads both boards and keeps 1.5 pass^5 under its own benchmark ID', () => {
+    const v1 = materializeZapier(routeFixture, mockContext);
+    expect(v1.v15).toBeNull();
+
+    const result = materializeZapier(v15RouteFixture, mockContext);
+    expect(result).toMatchObject({ version: '1.0.6', rowCount: 5 });
+    expect(result.v15).toMatchObject({
+      benchmarkId: 'automationbench-1-5',
+      version: '1.5.3',
+      tasks: 100,
+      trials: 5,
+      rowCount: 3,
+      maxRank: 3,
+      costRecordsCount: 3,
+    });
+
+    const byBoard = (benchmarkId: string) =>
+      result.candidates.filter((row) => row.benchmarkId === benchmarkId);
+    expect(byBoard('automationbench')).toHaveLength(5);
+    expect(byBoard('automationbench-1-5')).toHaveLength(3);
+    expect(
+      byBoard('automationbench').every(
+        ({ benchmarkVersion }) => benchmarkVersion === '1.0.6',
+      ),
+    ).toBe(true);
+
+    const neon = byBoard('automationbench-1-5').find(
+      ({ model }) => model.rawName === 'Gemini 4 Neon (XHigh)',
+    )!;
+    expect(neon).toMatchObject({
+      benchmarkVersion: '1.5.3',
+      metric: { id: 'pass-hat-5', name: 'pass^5' },
+      rawScore: 71,
+      normalizedScore: 71,
+      profile: { effort: 'xhigh', attempts: 5 },
+      inclusion: 'INCLUDED',
+    });
+    expect(neon.id).toBe(
+      'zapier-automationbench:automationbench-1-5:gemini-4-neon-xhigh-rank-1:1-5-3',
+    );
+    // Diagnostics stay evidence only.
+    expect(neon.provenance.rawScore?.locator).toContain('Mastery "26.38%"');
+    expect(neon.provenance.rawScore?.locator).toContain('pass@1 "79.40%"');
+
+    const v15Costs = result.costs.filter(
+      ({ benchmarkId }) => benchmarkId === 'automationbench-1-5',
+    );
+    expect(v15Costs.map(({ cost }) => cost).toSorted()).toEqual([
+      0.52, 0.62, 2.15,
+    ]);
+    expect(
+      v15Costs.every(({ id }) =>
+        id.startsWith(
+          'zapier-automationbench:cost-per-task:automationbench-1-5:',
+        ),
+      ),
+    ).toBe(true);
+  });
+
+  it('accepts one footnote paragraph per tab and several markers per paragraph', () => {
+    const parsed = parseZapierRouteModule(v15RouteFixture);
+    expect(parsed.promoNote).toContain('ranked at standard list price');
+    expect(parsed.promoNote).toContain('ranked at list price');
+    expect(parsed.deepseekPricingNote).toBe(
+      '‡DeepSeek V4 Flash at Fireworks rates ($0.04 cached).',
+    );
+    expect(parsed.dedicatedDeploymentNote).toBe(
+      '†Dedicated-deployment pricing.',
+    );
+    expect(parsed.provisionalNote).toBe(
+      '§Initial launch-version Opus 5.5 results.',
+    );
+    expect(parsed.fallbackNote).toBeNull();
+  });
+
+  it('fails closed on an unreviewed version line or trial count', () => {
+    expect(() =>
+      parseZapierV15Board(v15RouteFixture.replace('`1.5.3`', '`1.6.0`')),
+    ).toThrow(/not the reviewed 1\.5 line/iu);
+    expect(() =>
+      parseZapierV15Board(
+        v15RouteFixture.replace('v15Trials = 5', 'v15Trials = 3'),
+      ),
+    ).toThrow(/reviewed headline is pass\^5/iu);
+    expect(() =>
+      parseZapierRouteModule(v15RouteFixture.replace('`1.0.6`', '`1.5.3`')),
+    ).toThrow(/not the reviewed 1\.0 line/iu);
   });
 });

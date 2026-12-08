@@ -1,0 +1,74 @@
+[
+  {
+    "artifactPath": "artifacts/sha256/d0/d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866.html",
+    "byteLength": 113698,
+    "finalUrl": "https://labs.scale.com/leaderboard/rsi-bench",
+    "id": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+    "mediaType": "text/html",
+    "metadata": {
+      "captureScope": "complete HTML with Next RSC leaderboard entries",
+      "confidenceIntervals": [
+        {
+          "confidenceInterval_upper": 1.9,
+          "model": "GPT-6.2 Astra (codex) max"
+        },
+        {
+          "confidenceInterval_upper": 1.7,
+          "model": "Claude Fable 5.2 (claude-code) max"
+        },
+        {
+          "confidenceInterval_upper": 0.7,
+          "model": "Claude Opus 5.5 (claude-code) max"
+        },
+        {
+          "confidenceInterval_upper": 0.9,
+          "model": "Claude Sonnet 5.5 (claude-code) max"
+        },
+        {
+          "confidenceInterval_upper": 1.3,
+          "model": "GPT-6 Astra (codex) max"
+        },
+        {
+          "confidenceInterval_upper": 1.5,
+          "model": "GPT-6.1 Sol (codex) max"
+        },
+        {
+          "confidenceInterval_upper": 2,
+          "model": "Gemini 4 Carbon (antigravity-sdk) high"
+        },
+        {
+          "confidenceInterval_upper": 1.1,
+          "model": "Muse Wonder (muse-code) xhigh"
+        },
+        {
+          "confidenceInterval_upper": 1.3,
+          "model": "GLM-5.3 (terminus-2) max"
+        },
+        {
+          "confidenceInterval_upper": 1.6,
+          "model": "Kimi K3 (terminus-2) max"
+        },
+        {
+          "confidenceInterval_upper": 1.9,
+          "model": "Qwen3.8-Max (terminus-2) max"
+        },
+        {
+          "confidenceInterval_upper": 1.2,
+          "model": "DeepSeek V4.1 Flash (terminus-2) max"
+        },
+        {
+          "confidenceInterval_upper": 2,
+          "model": "Grok 4.7 (grok-build) xhigh"
+        }
+      ],
+      "materializedRows": 13,
+      "renderedRows": 13
+    },
+    "method": "NEXT_RSC",
+    "requestUrl": "https://labs.scale.com/leaderboard/rsi-bench",
+    "retrievedAt": "2026-12-08T14:55:33.905Z",
+    "schemaVersion": "evidence-record-v1",
+    "sha256": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+    "sourceId": "scale-rsi-bench"
+  }
+]

@@ -1,6 +1,6 @@
 {
   "catalog": null,
-  "checkedAt": "2026-12-05T10:10:51.507Z",
+  "checkedAt": "2026-12-08T14:53:58.385Z",
   "evidence": null,
   "schemaVersion": "source-monitor-state-v1",
   "snapshot": {
@@ -97,7 +97,7 @@
         "versions": ["1.1"]
       }
     ],
-    "observedAt": "2026-12-05T10:10:50.613Z",
+    "observedAt": "2026-12-08T14:53:56.855Z",
     "sourceId": "agents-last-exam"
   }
 }

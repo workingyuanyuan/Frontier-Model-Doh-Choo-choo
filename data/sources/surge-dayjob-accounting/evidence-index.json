@@ -1,0 +1,19 @@
+[
+  {
+    "artifactPath": "artifacts/sha256/9f/9f4492aa2dd379a3c2c27eb6eaf0f899267a95dc0557cdb865a77afd403fa468.html",
+    "byteLength": 1016370,
+    "finalUrl": "https://surgehq.ai/benchmarks/dayjob-accounting",
+    "id": "sha256:9f4492aa2dd379a3c2c27eb6eaf0f899267a95dc0557cdb865a77afd403fa468",
+    "mediaType": "text/html",
+    "metadata": {
+      "renderedRows": 23,
+      "scope": "main leaderboard"
+    },
+    "method": "DOM",
+    "requestUrl": "https://surgehq.ai/benchmarks/dayjob-accounting",
+    "retrievedAt": "2026-12-08T14:55:40.376Z",
+    "schemaVersion": "evidence-record-v1",
+    "sha256": "sha256:9f4492aa2dd379a3c2c27eb6eaf0f899267a95dc0557cdb865a77afd403fa468",
+    "sourceId": "surge-dayjob-accounting"
+  }
+]

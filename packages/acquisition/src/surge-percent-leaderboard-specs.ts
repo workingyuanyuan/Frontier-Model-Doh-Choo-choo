@@ -102,6 +102,30 @@ export const SURGE_PERCENT_LEADERBOARDS = {
       'The DAYJOB family harness uses Harbor and OpenHands SDK, with Claude Opus 4.8 grading; exact current per-row tools and harness for Law remain unconfirmed and null. Benchmark version and leaderboard publication date are unpublished.',
     ],
   },
+  'surge-dayjob-accounting': {
+    sourceId: 'surge-dayjob-accounting',
+    benchmarkId: 'dayjob-accounting',
+    pageUrl: 'https://surgehq.ai/benchmarks/dayjob-accounting',
+    pageTitle: 'DAYJOB: Accounting',
+    label: 'DAYJOB Accounting',
+    displayName: 'Surge AI DAYJOB Accounting',
+    attempts: 5,
+    metric: {
+      id: 'pass-at-1',
+      name: 'Pass@1',
+    },
+    scoreSummary: 'Pass@1 percentages (0–100) at a 95% rubric threshold',
+    reportParagraphs: [
+      'Like DAYJOB: Tax and Law, and unlike the Finance and Healthcare leaderboards, which display mean reward, the official DAYJOB: Accounting announcement reports pass@1 at a 95% rubric threshold: an attempt passes when it satisfies at least 95% of the assignment grading criteria, which assess calculations, supporting evidence, consequential issues and the completed deliverable. The benchmark contains 50 assignments across nine areas of accounting practice and 1,302 workspace files. The dataset card states five attempts per task in the published configuration, so attempts is 5.',
+      'The public DAYJOB-accounting dataset holds 2 sample tasks in Harbor format; the full 50-task set is available by request to Surge. The DAYJOB repository documents the family harness, but neither it nor the Accounting announcement establishes exact tools or harness metadata for each current Accounting row, so those profile fields remain null. Benchmark version, context windows and leaderboard publication dates are unpublished and remain null.',
+      '- Methodology: <https://surgehq.ai/blog/dayjob-accounting> (published 2026-12-03), <https://huggingface.co/datasets/surgeai/DAYJOB-accounting> and <https://github.com/surge-ai/dayjob>. The blog publication date is not the leaderboard publication date.',
+    ],
+    manifestNotes: [
+      'Main leaderboard Pass@1 percentages at a 95% rubric threshold over 50 accounting assignments (1,302 workspace files). Only 2 sample tasks are public; full benchmark access is by request.',
+      'Official methodology: https://surgehq.ai/blog/dayjob-accounting (2026-12-03) and https://huggingface.co/datasets/surgeai/DAYJOB-accounting. An attempt passes when it satisfies at least 95% of the assignment grading criteria; the score is the share of passing attempts. Five attempts per task: the dataset card lists 5 attempts per task in the published configuration.',
+      'Exact current per-row tools and harness for Accounting remain unconfirmed and null. Benchmark version and leaderboard publication date are unpublished.',
+    ],
+  },
   'surge-corecraft': {
     sourceId: 'surge-corecraft',
     benchmarkId: 'enterprisebench-corecraft',

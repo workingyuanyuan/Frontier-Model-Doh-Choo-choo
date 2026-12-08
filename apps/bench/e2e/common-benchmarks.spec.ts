@@ -42,7 +42,7 @@ const sourceBenchmarks: [
   ['gdp-xlsx', 'GDP.xlsx'],
   ['riemann-bench', 'Riemann-bench'],
   ['frontier-swe-v2', 'FrontierSWE V2'],
-  ['automationbench', 'AutomationBench'],
+  ['automationbench', 'AutomationBench 1.0'],
   [
     'deepswe-1-1',
     'DeepSWE 1.1',

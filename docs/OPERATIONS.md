@@ -108,6 +108,7 @@ pnpm --filter @llm-bench/acquisition materialize:livebench -- --visual-profile-c
 pnpm --filter @llm-bench/acquisition materialize:deepswe -- --visual-model-count=<count>
 pnpm --filter @llm-bench/acquisition materialize:maxxbench -- --visual-row-count=<count>
 pnpm --filter @llm-bench/acquisition materialize:scale-swe-atlas -- --visual-row-count=<Overall count>
+pnpm --filter @llm-bench/acquisition materialize:scale-rsi-bench -- --visual-row-count=<count>
 pnpm --filter @llm-bench/acquisition materialize:gbench -- --visual-row-count=<Agentic Coding rows>
 pnpm --filter @llm-bench/acquisition materialize:biobasicsbench
 pnpm --filter @llm-bench/acquisition materialize:frontier-code -- --v2-visual-row-count=<Best rows> --v2-visual-all-row-count=<All rows> --v2-visual-top-ten-matched [--v2-hidden-model=<name> ...] [--v1-1-accept-value-changes]
@@ -120,6 +121,7 @@ pnpm --filter @llm-bench/acquisition materialize:dayjob-finance -- --visual-row-
 pnpm --filter @llm-bench/acquisition materialize:dayjob-healthcare -- --visual-row-count=<count>
 pnpm --filter @llm-bench/acquisition materialize:dayjob-tax -- --visual-row-count=<count>
 pnpm --filter @llm-bench/acquisition materialize:dayjob-law -- --visual-row-count=<count>
+pnpm --filter @llm-bench/acquisition materialize:dayjob-accounting -- --visual-row-count=<count>
 pnpm --filter @llm-bench/acquisition materialize:cwe-bench -- --visual-row-count=<count>
 pnpm --filter @llm-bench/acquisition materialize:terminal-bench -- --visual-model-count=<count>
 pnpm --filter @llm-bench/acquisition materialize:gdp-xlsx -- --visual-row-count=<count>
@@ -133,11 +135,15 @@ pnpm --filter @llm-bench/acquisition materialize:effort-reports
 
 ComplexConstraints／Riemann-bench 刷新會保留當期榜單移除的既有列及其原始 Evidence，並將新列的明示版本寫入 `benchmarkVersion`。預設以工作區前一份快照為基準；若本次中途物化已覆蓋前一份快照，可加 `--baseline-directory=artifacts/research/<日期>-benchmark-check/import-baseline/sources/<source-id>` 指向本任務匯入前保存的來源目錄。保留列與當期可見列數分開記錄，保留列不算新版重測；方法見 [資料方法](DATA_METHODOLOGY.md#擷取與刷新)。
 
+Zapier（`materialize:zapier`，無畫面列數旗標）自 2026-12-08 從同一路由模組匯入兩個榜：預設「1.5」分頁的 AutomationBench 1.5（`automationbench-1-5`，pass^5）與「1.0 archive」分頁的 1.0.6（`automationbench`）。各榜以最大 rank 等於解析列數核對，兩榜列數各自不得減少；模組沒有 1.5 榜、1.5 版本不是 `1.5.x` 或試跑數不是 5 時刷新失敗。執行後以瀏覽器核對 1.5 分頁「All」的設定數等於 validation report 的 1.5 列數，archive 分頁註記的結果數等於 1.0 列數。方法見 [SPEC §9.7](SPEC.md#97-zapier-automationbench期三2026-08-22-實測)。
+
 CWE-bench 以瀏覽器核對 Combined 檢視的列數後傳入 `--visual-row-count`。Terminal-Bench 的表格每個模型只顯示最佳一列，擷取器讀取 flight data 內完整的榜單查詢（含所有 effort），所以傳入的是畫面列數 `--visual-model-count`，與不重複模型數比對。
 
 MaxxBench 先以瀏覽器核對預設榜單可見列數，再傳入 `--visual-row-count`；擷取器會核對可見列、嵌入資料及每次試跑。2026-11-14 起頁面以 `completionData`（cost、output tokens、agent steps 三條通過試跑累積曲線）取代 `trials`：每條曲線須涵蓋恰好 `passed` 次通過試跑、題數等於 `taskCount`、解題數以 1／重複次數遞增；失敗試跑的成本與題目 ID 不再公開，平均成本只能以「通過試跑成本總和 ≤ 平均成本 × attempts」作下界核對，並須與畫面上的兩位小數成本一致。舊 artifact 含 `trials` 時仍使用完整的逐次核對。BioBasicsBench 使用已審閱的官方頁面瀏覽器 DOM／RSC 圖表摘錄，命令只離線物化該摘錄；更新前需重新擷取並審核完整圖表及官方文字表格，保留實際擷取時間，不能把摘錄當成原始 HTTP bytes。
 
 SWE Atlas 刷新先以瀏覽器核對預設 Overall 榜的可見列數，再傳入 `--visual-row-count`。擷取器以完整 HTML 的 Next RSC `overall` 分頁物化 `swe-atlas` v1.1，保留原始百分比分數；QnA、Test Writing、Refactoring 保存於原始 artifact。信賴區間欄位保存在 Evidence metadata 與 provenance，未公布的 confidence level、缺少的下界及未明示的 effort 保持缺值。2026-11-21 起標籤格式為「模型 (harness) 檔位」（例如 `Claude Opus 5.5 (Claude Code) max`）：完整標籤若已精確對到 catalog 就不拆分，否則拆出模型名稱、harness 與檔位，模型名稱只以 catalog 的精確名稱／alias 對應既有身分。
+
+RSI Bench 刷新先以瀏覽器核對 [榜單](https://labs.scale.com/leaderboard/rsi-bench) 的可見列數，再傳入 `--visual-row-count`。擷取器以 Next RSC 的唯一 `entries` 清單物化 `rsi-bench`，標籤同樣拆成模型、harness 與檔位，`confidenceInterval_upper` 保存在 Evidence metadata 與 provenance。方法說明的任務數不是 45、頁面出現 variants，或任一平均分數落在 0–100 以外時，擷取器會停止；這些都需要先審核方法或計分口徑。
 
 GBENCH 刷新先以瀏覽器打開 [Agentic Coding 榜](https://gertlabs.com/rankings?mode=agentic_coding)，核對可見列數（頁面只顯示前 100 列）後傳入 `--visual-row-count`。擷取器向 `/api/v1/global/rankings?mode=agentic_coding&limit=500` 取得完整名單：回傳列數必須少於 limit，前 100 列要與畫面列數一致，且每列頂層 GScore 必須等於 `agentic_coding.gscore`。API 對沒有 user agent 的請求回 403，所以擷取時送出通用的 `llm-bench-acquisition`。`custom/human` 與 `baseline/random` 不是模型，不物化。GScore 會隨新模型與新遊戲重新平衡，所以每次刷新舊模型的分數都可能變動，這是來源特性，刷新報告照常列出即可。
 
@@ -236,6 +242,8 @@ LiveBench 需核對兩個畫面：`--visual-profile-count` 是 2.0 主榜（`htt
 2026-09-23 起亦核對來源 bundle 明示的 variants 分組：同組有多個 CSV 檔位時，主表只顯示一列，核對數量按分組折算，候選成績與成本仍各自保留。
 
 Epoch 同時支援歷史 `epoch_capabilities_index.csv` 與目前 `epoch_capabilities_index/eci_scores.csv`；目前格式必須有 `model_metadata.csv` 對照 direct benchmark run version。family-level ECI 的日期是模型日期，不是檔位或 benchmark 版本；未宣告版本保存 null，綜合指數保持 EXCLUDED。
+
+EBR-bench (before practice) 沒有 export 檔，`materialize:epoch` 直接從同次擷取的 `benchmarks.csv` 物化該 task（`EPOCH_LIVE_TASKS`）。同一 model version 有兩筆時刷新會失敗（錯誤訊息寫出 task 與 model version），要先確認 Epoch 是否重跑。task 沒有任何有分數的列（通常是改名或下架）時不會失敗：依「來源移除 benchmark 時保留既有資料」，前一份快照的該 benchmark 列原樣保留（ID、分數、`observedAt`、Evidence 不變，Evidence 記錄留在 evidence index；只依目前目錄重新解析 canonical model 與 profile ID），其他 Epoch benchmark 照常刷新；validation report 寫出 WARNING、manifest notes 記錄保留列數，需確認 Epoch 是否改名。validation report 的 live-only task 表另列出與前一份快照相比的列數，以及本次不再出現而被移除的 model version（只揭露、不阻擋）。離線重建（`materialize:snapshots`）以已存快照為基準套用同一規則。
 
 刷新完成後逐站檢查：
 

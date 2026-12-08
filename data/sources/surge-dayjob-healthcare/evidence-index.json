@@ -1,9 +1,9 @@
 [
   {
-    "artifactPath": "artifacts/sha256/5d/5dc7a33674a9213176be847494c00bce5cc490bc7a682bfafc699c516ea87759.html",
-    "byteLength": 719700,
+    "artifactPath": "artifacts/sha256/97/97d3519bb8255ca61393afb8db935aaa5583c89078ad661a661db4b8ad198b8d.html",
+    "byteLength": 723268,
     "finalUrl": "https://surgehq.ai/benchmarks/dayjob-healthcare",
-    "id": "sha256:5dc7a33674a9213176be847494c00bce5cc490bc7a682bfafc699c516ea87759",
+    "id": "sha256:97d3519bb8255ca61393afb8db935aaa5583c89078ad661a661db4b8ad198b8d",
     "mediaType": "text/html",
     "metadata": {
       "renderedRows": 51,
@@ -11,9 +11,9 @@
     },
     "method": "DOM",
     "requestUrl": "https://surgehq.ai/benchmarks/dayjob-healthcare",
-    "retrievedAt": "2026-12-05T10:10:34.900Z",
+    "retrievedAt": "2026-12-08T14:53:22.712Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:5dc7a33674a9213176be847494c00bce5cc490bc7a682bfafc699c516ea87759",
+    "sha256": "sha256:97d3519bb8255ca61393afb8db935aaa5583c89078ad661a661db4b8ad198b8d",
     "sourceId": "surge-dayjob-healthcare"
   }
 ]

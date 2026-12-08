@@ -14,7 +14,7 @@
     },
     "method": "EMBEDDED_JSON",
     "requestUrl": "https://maxxbench.unlap.ai/",
-    "retrievedAt": "2026-12-05T10:10:13.298Z",
+    "retrievedAt": "2026-12-08T14:52:33.129Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:2f1eecf08ea42a7f7e71d5fb8d331f40f709ec8771fdfead491ee37ae70360c6",
     "sourceId": "maxxbench"

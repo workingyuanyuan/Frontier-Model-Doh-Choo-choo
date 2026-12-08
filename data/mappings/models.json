@@ -935,7 +935,12 @@
       "modelId": "alibaba-qwen3-8-max",
       "providerId": "alibaba",
       "displayName": "Qwen3.8 Max",
-      "aliases": ["qwen3.8-max", "Qwen 3.8 Max", "qwen/qwen3.8-max"],
+      "aliases": [
+        "qwen3.8-max",
+        "Qwen3.8-Max",
+        "Qwen 3.8 Max",
+        "qwen/qwen3.8-max"
+      ],
       "releaseDate": "2026-08-03",
       "pricing": [],
       "profilePricing": {}
@@ -1284,6 +1289,15 @@
       "displayName": "Ling-3.2-air",
       "aliases": ["Ling-3.2-air", "inclusionAI/Ling-3.2-air"],
       "releaseDate": "2026-11-23",
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
+      "modelId": "inclusionai-ling-3-2-flash",
+      "providerId": "inclusionai",
+      "displayName": "Ling-3.2-flash",
+      "aliases": ["Ling-3.2-flash", "inclusionAI/Ling-3.2-flash"],
+      "releaseDate": "2026-12-07",
       "pricing": [],
       "profilePricing": {}
     },

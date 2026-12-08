@@ -648,11 +648,16 @@ export const COST_SOURCE_SCORE_BASES: Readonly<
     field: 'raw',
     inclusion: 'EXCLUDED',
   },
+  // Since 2026-12-08 the Zapier snapshot also carries AutomationBench 1.5
+  // (`automationbench-1-5`, a different task set). The chart stays on 1.0
+  // until the user decides otherwise; costBenchmarkId keeps 1.5 costs out of
+  // the 1.0 group's log min-max population.
   'zapier-automationbench': {
     benchmarkId: 'automationbench',
     basis: 'ZAPIER_AUTOMATIONBENCH',
     field: 'normalized',
     inclusion: 'INCLUDED',
+    costBenchmarkId: 'automationbench',
   },
   cursorbench: {
     benchmarkId: 'cursorbench-4',

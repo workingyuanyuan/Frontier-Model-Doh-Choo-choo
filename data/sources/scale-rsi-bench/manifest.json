@@ -1,0 +1,29 @@
+{
+  "accessMethods": ["NEXT_RSC", "DOM"],
+  "baseUrl": "https://labs.scale.com/leaderboard/rsi-bench",
+  "benchmarkIds": ["rsi-bench"],
+  "completeness": {
+    "expectedCountMethod": "Compare the rendered leaderboard population with the complete Next RSC entry list.",
+    "pagination": null,
+    "visibleComparisonRequired": true
+  },
+  "displayName": "Scale RSI Bench",
+  "fallbackMethods": ["DOM", "VISUAL"],
+  "fieldMapping": {
+    "entries[].confidenceInterval_upper": "Evidence.metadata.confidenceIntervals; provenance.confidenceIntervalUpper",
+    "entries[].model": "model.rawName / profile.harness / profile.effort",
+    "entries[].score": "normalizedScore"
+  },
+  "lastVerifiedAt": "2026-12-08T14:55:33.905Z",
+  "notes": [
+    "Headline mean score: share of the gap closed between each task baseline and its theoretical best, averaged over attempts, then over 45 LLM R&D tasks. No benchmark version is published.",
+    "Three attempts are scheduled per model and task; a few results use two while reruns are pending.",
+    "Exact catalog display names and aliases resolve existing model identities; unresolved identities remain null.",
+    "Harness and effort come only from the row label. Configuration fields not disclosed for each model remain null.",
+    "No cost records are materialized."
+  ],
+  "role": "ORGANIZER",
+  "schemaVersion": "source-manifest-v1",
+  "sourceId": "scale-rsi-bench",
+  "targetUrls": ["https://labs.scale.com/leaderboard/rsi-bench"]
+}

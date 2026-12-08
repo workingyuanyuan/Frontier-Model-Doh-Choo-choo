@@ -79,6 +79,9 @@ export const APPROVED_VALS_BENCHMARKS: Readonly<
   cyber: { benchmarkId: 'cyber', role: 'INDEPENDENT' },
   reverse_eng: { benchmarkId: 'reverse-eng', role: 'ORGANIZER' },
   a2j: { benchmarkId: 'a2j', role: 'ORGANIZER' },
+  // Approved 2026-12-08: Vals' own 40 desktop-application tasks and harness.
+  // Its sibling CUA-bench Game (`cua_bench`) is not adopted.
+  cua_work: { benchmarkId: 'cua-bench-work', role: 'ORGANIZER' },
 };
 
 /**
