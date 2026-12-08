@@ -9,14 +9,13 @@ export const DATA_INDEX_PATH = 'data/index.json';
 export const PROFILES_PATH = 'data/profiles.json';
 export const COSTS_PATH = 'data/costs.json';
 /** The data the interactive dashboard loads; a transport, not a published contract. */
-export const DASHBOARD_DATA_PATH = 'data/dashboard.json';
+const DASHBOARD_DATA_PATH = 'data/dashboard.json';
 /**
  * Where the site is published. Canonical links and the sitemap name this
  * address whatever base path a build uses, so a local or preview build never
  * claims to be the original.
  */
-export const PUBLIC_SITE_URL =
-  'https://yuanaruru.com/Frontier-Model-Doh-Choo-choo/';
+const PUBLIC_SITE_URL = 'https://yuanaruru.com/Frontier-Model-Doh-Choo-choo/';
 export const REPOSITORY_URL =
   'https://github.com/workingyuanyuan/Frontier-Model-Doh-Choo-choo';
 

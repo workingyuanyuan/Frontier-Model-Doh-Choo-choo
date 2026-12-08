@@ -67,7 +67,7 @@ export type InventoryStatus =
   | 'supported-no-scores'
   | 'unintegrated';
 
-export const inventoryStatus = (entry: {
+const inventoryStatus = (entry: {
   deferred: boolean;
   /** Included rows of the stored benchmark; null when none is stored. */
   includedRows: number | null;
@@ -406,7 +406,7 @@ function integratedIds(sourceId: string): Record<string, string> {
 }
 const cell = (value: string) =>
   value.replace(/[|[\]<>]/gu, (char) => `\\${char}`).replace(/[\r\n]+/gu, ' ');
-export function renderSourceReport(reports: SourceReport[]): string {
+function renderSourceReport(reports: SourceReport[]): string {
   return [
     '# Source change report',
     '',

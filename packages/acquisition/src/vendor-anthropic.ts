@@ -13,7 +13,7 @@ export const ANTHROPIC_SONNET_5_5_RELEASE_URL =
   'https://www.anthropic.com/claude-sonnet-5-5';
 export const ANTHROPIC_FABLE_MYTHOS_5_1_RELEASE_URL =
   'https://www.anthropic.com/claude-fable-and-mythos-5-1';
-export const ANTHROPIC_OPUS_5_RELEASE_URL =
+const ANTHROPIC_OPUS_5_RELEASE_URL =
   'https://www.anthropic.com/news/claude-opus-5';
 export const ANTHROPIC_RELEASE_URLS = [
   ANTHROPIC_OPUS_5_5_RELEASE_URL,
@@ -503,9 +503,7 @@ export interface AnthropicEmbeddedChart {
 }
 
 /** Parse serialized RSC values as data, without evaluating page scripts. */
-export function extractAnthropicReleaseCharts(
-  html: string,
-): AnthropicEmbeddedChart[] {
+function extractAnthropicReleaseCharts(html: string): AnthropicEmbeddedChart[] {
   let payload = '';
   for (const match of html.matchAll(
     /<script[^>]*>self\.__next_f\.push\((\[[\s\S]*?\])\)<\/script>/gu,

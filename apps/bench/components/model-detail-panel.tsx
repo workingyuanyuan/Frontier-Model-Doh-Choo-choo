@@ -56,7 +56,7 @@ export const DIMENSION_DISPLAY_NAMES: Record<DimensionId, string> = {
   language: 'Language',
 };
 
-export const BENCHMARK_DISPLAY_NAMES: Record<string, string> = {
+const BENCHMARK_DISPLAY_NAMES: Record<string, string> = {
   'aa-lcr': 'AA-LCR',
   'aa-omniscience': 'AA-Omniscience',
   'arc-agi-2': 'ARC-AGI 2',

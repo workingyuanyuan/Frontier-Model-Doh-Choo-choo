@@ -52,7 +52,7 @@ export function liveBenchCollapsedVariants(
   return groups;
 }
 
-export const APPROVED_LIVEBENCH_CATEGORIES: Record<
+const APPROVED_LIVEBENCH_CATEGORIES: Record<
   string,
   { benchmarkId: string; metricName: string }
 > = {
@@ -74,7 +74,7 @@ export const APPROVED_LIVEBENCH_CATEGORIES: Record<
   },
 };
 
-export const UNAPPROVED_LIVEBENCH_CATEGORIES = [
+const UNAPPROVED_LIVEBENCH_CATEGORIES = [
   'Coding',
   'Agentic Coding',
   'Data Analysis',
