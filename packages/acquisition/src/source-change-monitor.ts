@@ -136,6 +136,10 @@ const SURGE_ADAPTERS = {
     sourceId: 'surge-dayjob-law',
     benchmarkId: 'dayjob-law',
   },
+  'dayjob-accounting': {
+    sourceId: 'surge-dayjob-accounting',
+    benchmarkId: 'dayjob-accounting',
+  },
   'gdp-xlsx': {
     sourceId: 'surge-gdp-xlsx',
     benchmarkId: 'gdp-xlsx',

@@ -165,6 +165,45 @@ describe('Epoch AI materializer', () => {
     expect(new Set(rows.map(({ id }) => id)).size).toBe(rows.length);
   });
 
+  it('materializes live-only tasks from benchmarks.csv and stops on duplicate runs', () => {
+    const header = 'task,model,mean_score,started_at';
+    const live = (rows: string) => ({
+      csv: `${header}\n${rows}`,
+      evidenceId: `sha256:${'b'.repeat(64)}`,
+    });
+    const rows = materializeEpoch(modernArchive(), '2026-12-08T00:00:00Z', {
+      live: live(
+        'EBR-bench (before practice),gpt-6-astra_max,0.6857,2026-08-30T15:40:42.000Z\nEBR-bench,gpt-6-astra_max,0.76,2026-08-30T15:38:49.000Z\n',
+      ),
+    });
+    CandidateResultSchema.array().parse(rows);
+    const ebr = rows.filter(
+      ({ benchmarkId }) => benchmarkId === 'ebr-bench-before-practice',
+    );
+    expect(ebr).toHaveLength(1);
+    expect(ebr[0]).toMatchObject({
+      id: 'epoch-ai:ebr-bench-before-practice:gpt-6-astra-max',
+      sourceRole: 'ORGANIZER',
+      sourceUrl: 'https://epoch.ai/data/benchmarks.csv',
+      normalizedScore: 68.57,
+      model: { canonicalModelId: 'openai-gpt-6-astra' },
+      profile: { effort: 'max', attempts: null },
+      metric: { id: 'topline-score', unit: 'percent' },
+    });
+    expect(() =>
+      materializeEpoch(modernArchive(), '2026-12-08T00:00:00Z', {
+        live: live(
+          'EBR-bench (before practice),gpt-6-astra_max,0.6,\nEBR-bench (before practice),gpt-6-astra_max,0.7,\n',
+        ),
+      }),
+    ).toThrow('more than one');
+    expect(() =>
+      materializeEpoch(modernArchive(), '2026-12-08T00:00:00Z', {
+        live: live('EBR-bench,gpt-6-astra_max,0.76,\n'),
+      }),
+    ).toThrow('no scored');
+  });
+
   it('rejects modern exports without metadata or required ECI columns', () => {
     expect(() =>
       materializeEpoch(modernArchive(false), '2026-09-06T00:00:00.000Z'),

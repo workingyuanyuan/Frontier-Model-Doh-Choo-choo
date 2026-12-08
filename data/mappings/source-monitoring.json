@@ -19,13 +19,23 @@
       "mka": "2026-11-12 user decision: score MKA Climb WSR as mka; primary comprehension, secondary agentic, knowledge and reasoning. Unknown version remains null."
     },
     "vals-ai": {
-      "a2j": "2026-11-12 user decision: score Access to Justice source accuracy as a2j; primary knowledge, secondary reasoning and language."
+      "a2j": "2026-11-12 user decision: score Access to Justice source accuracy as a2j; primary knowledge, secondary reasoning and language.",
+      "cua_work": "2026-12-08 user decision: score CUA-bench Work accuracy (share of valid tasks passed; 40 desktop-application tasks, one attempt) as cua-bench-work v1; primary agentic, secondary reasoning, like OSWorld. CUA-bench Game (cua_bench) is not adopted."
     },
     "scale-swe-atlas": {
       "swe-atlas": "2026-11-12 user decision: score only the Overall leaderboard as swe-atlas v1.1; primary coding, secondary agentic and reasoning. QnA, Test Writing and Refactoring are components retained as evidence."
     },
     "gbench": {
       "gbench-agentic-coding": "2026-11-21 user decision: score only the Agentic Coding GScore (x100) as gbench-agentic-coding; primary coding, secondary agentic and reasoning. Combined, one-shot and decision-making scores are retained as evidence. No version or effort is published."
+    },
+    "scale-rsi-bench": {
+      "rsi-bench": "2026-12-08 user decision: score the RSI Bench mean score (share of the gap to each task's theoretical best closed; 45 LLM R&D tasks, three attempts) as rsi-bench; primary coding, secondary agentic and reasoning. No version is published; harness and effort come from the row label."
+    },
+    "surge-dayjob-accounting": {
+      "dayjob-accounting": "2026-12-08 user decision: score DAYJOB: Accounting Pass@1 at a 95% rubric threshold (50 assignments, five attempts) as dayjob-accounting; primary agentic, secondary reasoning and knowledge, like the other DAYJOB domains."
+    },
+    "epoch-ai": {
+      "ebr-bench-before-practice": "2026-12-08 user decision: score the live benchmarks.csv task EBR-bench (before practice) (two scored playthroughs, no learning playthroughs; topline share of 21 objectives) as ebr-bench-before-practice; primary reasoning, secondary agentic. The with-practice EBR-bench (ebr_bench.csv) stays unpromoted."
     }
   }
 }

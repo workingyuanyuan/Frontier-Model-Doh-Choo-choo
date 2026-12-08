@@ -72,6 +72,7 @@ describe('source catalog discovery', () => {
     'surge-dayjob-healthcare',
     'surge-dayjob-tax',
     'surge-dayjob-law',
+    'surge-dayjob-accounting',
     'surge-gdp-xlsx',
   ])(
     'enumerates every Surge benchmark and strips display metrics for %s',
@@ -229,6 +230,7 @@ describe('source catalog discovery', () => {
       'surge-dayjob-healthcare',
       'surge-dayjob-tax',
       'surge-dayjob-law',
+      'surge-dayjob-accounting',
       'surge-gdp-xlsx',
     ]) {
       expect(() => discoverSourceCatalog(source, '<h1>Directory</h1>')).toThrow(

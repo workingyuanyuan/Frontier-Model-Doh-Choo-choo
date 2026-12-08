@@ -7,14 +7,14 @@ import { asRecord, slugify } from './materializer-utils.js';
 export const SCALE_SWE_ATLAS_PAGE_URL =
   'https://scale.com/leaderboard/swe-atlas';
 
-interface CatalogModel {
+export interface ScaleCatalogModel {
   modelId: string;
   displayName: string;
   aliases?: string[];
 }
 
 /** Parse JSON transport chunks without evaluating any source JavaScript. */
-function pageObjects(
+export function scaleRscObjects(
   html: string,
 ): { value: Record<string, unknown>; locator: string }[] {
   const chunks = [
@@ -53,13 +53,60 @@ function pageObjects(
   return objects;
 }
 
+/** Exact catalog display names and aliases; an alias naming two models fails. */
+export function scaleCatalogAliases(
+  models: readonly ScaleCatalogModel[],
+): Map<string, string> {
+  const aliases = new Map<string, string>();
+  for (const model of models) {
+    for (const alias of [model.displayName, ...(model.aliases ?? [])]) {
+      if (aliases.has(alias) && aliases.get(alias) !== model.modelId)
+        throw new Error(`Ambiguous exact catalog alias ${alias}`);
+      aliases.set(alias, model.modelId);
+    }
+  }
+  return aliases;
+}
+
+/**
+ * Split a Scale leaderboard label of the form "<model> (<harness>) <effort>"
+ * or "<model> (<effort>)". An exact catalog match on the full label wins; only
+ * otherwise is the label split, the model part must then match the catalog
+ * exactly, and an empty harness is never recorded.
+ */
+export function splitScaleLabel(
+  label: string,
+  aliases: ReadonlyMap<string, string>,
+): {
+  modelName: string;
+  harness: string | null;
+  canonicalModelId: string | null;
+  effort: string | null;
+} {
+  const labelled = aliases.has(label)
+    ? null
+    : /^(.+) \(([^()]*[^()\s][^()]*)\) (non-reasoning|low|medium|high|xhigh|max)$/u.exec(
+        label,
+      );
+  const modelName = labelled?.[1] ?? label;
+  return {
+    modelName,
+    harness: labelled?.[2]?.trim() ?? null,
+    canonicalModelId: aliases.get(modelName) ?? null,
+    effort:
+      labelled?.[3] ??
+      label.match(/\s\((non-reasoning|low|medium|high|xhigh|max)\)$/u)?.[1] ??
+      null,
+  };
+}
+
 export function materializeScaleSweAtlas(
   html: string,
   context: {
     evidenceId: string;
     observedAt: string;
     visualRowCount: number;
-    models: readonly CatalogModel[];
+    models: readonly ScaleCatalogModel[];
   },
 ): {
   candidates: CandidateResult[];
@@ -74,7 +121,7 @@ export function materializeScaleSweAtlas(
 } {
   if (!Number.isInteger(context.visualRowCount) || context.visualRowCount <= 0)
     throw new Error('A verified positive visual row count is required');
-  const objects = pageObjects(html);
+  const objects = scaleRscObjects(html);
   const announcedVersions = [
     ...html.matchAll(/SWE Atlas v(\d+(?:\.\d+)+) is live\./gu),
   ].map((match) => match[1]);
@@ -125,14 +172,7 @@ export function materializeScaleSweAtlas(
   const rows = overall.entries as unknown[];
   if (rows.length !== context.visualRowCount)
     throw new Error('SWE Atlas rendered and embedded row count mismatch');
-  const aliases = new Map<string, string>();
-  for (const model of context.models) {
-    for (const alias of [model.displayName, ...(model.aliases ?? [])]) {
-      if (aliases.has(alias) && aliases.get(alias) !== model.modelId)
-        throw new Error(`Ambiguous exact catalog alias ${alias}`);
-      aliases.set(alias, model.modelId);
-    }
-  }
+  const aliases = scaleCatalogAliases(context.models);
   const seen = new Set<string>();
   const confidenceIntervals: ReturnType<
     typeof materializeScaleSweAtlas
@@ -181,22 +221,10 @@ export function materializeScaleSweAtlas(
       seen.add(key);
       // Since 2026-11-21 labels read "<model> (<harness>) <effort>"; older
       // labels were "<model>" or "<model> (<effort>)".
-      // An exact catalog match on the full label wins; only otherwise is the
-      // label split, and an empty harness is never recorded.
-      const labelled = aliases.has(row.model)
-        ? null
-        : /^(.+) \(([^()]*[^()\s][^()]*)\) (non-reasoning|low|medium|high|xhigh|max)$/u.exec(
-            row.model,
-          );
-      const modelName = labelled?.[1] ?? row.model;
-      const harness = labelled?.[2]?.trim() ?? null;
-      const canonicalModelId = aliases.get(modelName) ?? null;
-      const effort =
-        labelled?.[3] ??
-        row.model.match(
-          /\s\((non-reasoning|low|medium|high|xhigh|max)\)$/u,
-        )?.[1] ??
-        null;
+      const { harness, canonicalModelId, effort } = splitScaleLabel(
+        row.model,
+        aliases,
+      );
       const locator = `${board.locator}.variants[0].entries[${index}]`;
       const field = (name: string) => ({
         evidenceId: context.evidenceId,

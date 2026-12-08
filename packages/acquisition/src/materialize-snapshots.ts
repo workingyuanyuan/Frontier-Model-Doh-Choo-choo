@@ -62,6 +62,10 @@ import {
   materializeScaleSweAtlas,
 } from './scale-swe-atlas-materializer.js';
 import {
+  SCALE_RSI_BENCH_PAGE_URL,
+  materializeScaleRsiBench,
+} from './scale-rsi-bench-materializer.js';
+import {
   GBENCH_AGENTIC_API_URL,
   materializeGbench,
 } from './gbench-materializer.js';
@@ -90,7 +94,7 @@ import {
   FRONTIER_SWE_PAGE_URL,
   materializeFrontierSwe,
 } from './frontier-swe-materializer.js';
-import { materializeEpoch } from './epoch-materializer.js';
+import { EPOCH_LIVE_URL, materializeEpoch } from './epoch-materializer.js';
 import {
   materializeArcPrize,
   ARC_PRIZE_EVALUATIONS_URL,
@@ -238,6 +242,7 @@ function rebuildSnapshots(
       { id: 'deepswe', reportFn: null },
       { id: 'maxxbench', reportFn: null },
       { id: 'scale-swe-atlas', reportFn: null },
+      { id: 'scale-rsi-bench', reportFn: null },
       { id: 'gbench', reportFn: null },
       { id: 'biobasicsbench', reportFn: null },
       { id: 'frontier-code', reportFn: null },
@@ -250,6 +255,7 @@ function rebuildSnapshots(
       { id: 'surge-dayjob-healthcare', reportFn: null },
       { id: 'surge-dayjob-tax', reportFn: null },
       { id: 'surge-dayjob-law', reportFn: null },
+      { id: 'surge-dayjob-accounting', reportFn: null },
       { id: 'cwe-bench', reportFn: null },
       { id: 'terminal-bench', reportFn: null },
       { id: 'surge-gdp-xlsx', reportFn: null },
@@ -606,6 +612,26 @@ function rebuildSnapshots(
             candidates = result.candidates;
             materializedCosts = [];
             customReportText = result.validationReport;
+          } else if (src.id === 'scale-rsi-bench') {
+            const page = evidenceFor(SCALE_RSI_BENCH_PAGE_URL);
+            const catalog = JSON.parse(
+              readFileSync(join(repoRoot, 'data/mappings/models.json'), 'utf8'),
+            ) as {
+              models: {
+                modelId: string;
+                displayName: string;
+                aliases?: string[];
+              }[];
+            };
+            const result = materializeScaleRsiBench(evidenceText(page), {
+              evidenceId: page.id,
+              observedAt: page.retrievedAt,
+              visualRowCount: Number(page.metadata?.renderedRows),
+              models: catalog.models,
+            });
+            candidates = result.candidates;
+            materializedCosts = [];
+            customReportText = result.validationReport;
           } else if (src.id === 'gbench') {
             const response = evidenceFor(GBENCH_AGENTIC_API_URL);
             const catalog = JSON.parse(
@@ -648,10 +674,19 @@ function rebuildSnapshots(
             const archive = evidenceFor(
               'https://epoch.ai/data/benchmark_data.zip',
             );
+            const live = evidenceFor(EPOCH_LIVE_URL);
             candidates = materializeEpoch(
               readFileSync(join(repoRoot, archive.artifactPath)),
               archive.retrievedAt,
-              { evidenceId: archive.id, sourceUrl: archive.requestUrl },
+              {
+                evidenceId: archive.id,
+                sourceUrl: archive.requestUrl,
+                live: {
+                  csv: evidenceText(live),
+                  evidenceId: live.id,
+                  sourceUrl: live.requestUrl,
+                },
+              },
             );
             // The archived capture report contains cross-channel checks that an
             // offline identity replay cannot recreate. Retain those checks and update

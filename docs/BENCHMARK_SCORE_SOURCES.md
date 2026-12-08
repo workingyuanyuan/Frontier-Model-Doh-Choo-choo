@@ -15,6 +15,8 @@
 
 ## 採用與覆蓋規則
 
+2026-12-08 使用者確認採用四項 benchmark：[Scale RSI Bench](https://labs.scale.com/leaderboard/rsi-bench)（新來源 `scale-rsi-bench`，ORGANIZER，`rsi-bench`，補足差距比例的平均分數，版本 null）、[Surge DAYJOB: Accounting](https://surgehq.ai/benchmarks/dayjob-accounting)（新來源 `surge-dayjob-accounting`，ORGANIZER，`dayjob-accounting`，95% rubric 門檻下的 Pass@1）、[Vals CUA-bench Work](https://www.vals.ai/benchmarks/cua_work)（`vals-ai` 的 `cua_work`，ORGANIZER，`cua-bench-work` v1，Accuracy），以及 Epoch 的 EBR-bench (before practice)（`epoch-ai`，ORGANIZER，`ebr-bench-before-practice`，只存在於 live `benchmarks.csv`）。Scale Cooperation Bench、Surge Newtonometry 與 Vals CUA-bench Game 不採用；一般的 EBR-bench（有練習）仍不 promote。維度與方法見 [維度映射](BENCHMARK_DIMENSION_MAPPING.md#2026-12-08-approved-benchmark-additions)。
+
 2026-11-21 使用者確認採用 [GBENCH（Gert Labs）](https://gertlabs.com/rankings?mode=agentic_coding)（來源 `gbench`，ORGANIZER）：只採 Agentic Coding 模式的 GScore，物化為 `gbench-agentic-coding`（×100，主維度 Coding）。綜合分數、One-shot Coding 與 Decision Making 保存為證據。GScore 是相對分數，會隨新模型與新遊戲重新平衡；來源沒有版本，也沒有逐列 effort，版本保持 null，effort 由跨來源投票推論。評估與採用理由見 [來源評估](research/2026-11-21-gbench-source-evaluation.md)。
 
 2026-11-12 使用者確認採用三項 benchmark：[Artificial Analysis MKA](https://artificialanalysis.ai/evaluations/mka)（`mka`，INDEPENDENT，Climb WSR 百分比，版本 unknown）、[Vals Access to Justice](https://www.vals.ai/benchmarks/a2j)（`a2j`，ORGANIZER，保留來源 accuracy），以及 [Scale SWE Atlas](https://scale.com/leaderboard/swe-atlas)（來源 `scale-swe-atlas`，ORGANIZER，`swe-atlas` v1.1）。SWE Atlas 只採 Overall 分數，QnA、Test Writing、Refactoring 是其組成，保留為證據；來源未提供成本。維度與納入規則見 [維度映射](BENCHMARK_DIMENSION_MAPPING.md#2026-11-12-approved-benchmark-additions)。

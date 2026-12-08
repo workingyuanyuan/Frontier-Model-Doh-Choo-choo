@@ -11,6 +11,8 @@ import {
 import {
   EPOCH_DIRECT_FILES,
   EPOCH_ECI_FILES,
+  EPOCH_LIVE_TASKS,
+  EPOCH_LIVE_URL,
   materializeEpoch,
 } from './epoch-materializer.js';
 import { parseCsv } from './materializer-utils.js';
@@ -27,7 +29,7 @@ import {
 const SOURCE_ID = 'epoch-ai';
 const PAGE_URL = 'https://epoch.ai/benchmarks/use-this-data';
 const ZIP_URL = 'https://epoch.ai/data/benchmark_data.zip';
-const LIVE_URL = 'https://epoch.ai/data/benchmarks.csv';
+const LIVE_URL = EPOCH_LIVE_URL;
 
 /**
  * Epoch publishes no countable model table in server-rendered HTML, so the
@@ -164,6 +166,17 @@ ${input.comparisons
   )
   .join('\n')}
 
+Tasks published only in \`benchmarks.csv\` (the export lists them with no
+source file) are materialized from that file directly, one row per scored
+model version; a duplicate run for one model version stops the refresh.
+
+| Live-only task | Benchmark ID | Rows |
+|---|---|---:|
+${EPOCH_LIVE_TASKS.map(
+  (task) =>
+    `| ${task.liveTaskName} | \`${task.benchmarkId}\` | ${input.candidates.filter(({ benchmarkId }) => benchmarkId === task.benchmarkId).length} |`,
+).join('\n')}
+
 ## Known unresolved
 
 - The Epoch Capabilities Index is a composite and stays \`EXCLUDED\`; it is
@@ -272,6 +285,7 @@ async function main() {
   const candidates = materializeEpoch(Buffer.from(archive.bytes), retrievedAt, {
     evidenceId: archive.record.id,
     sourceUrl: ZIP_URL,
+    live: { csv: live.text, evidenceId: live.record.id, sourceUrl: LIVE_URL },
   });
   const eciRows = candidates.filter(
     ({ benchmarkId }) => benchmarkId === 'epoch-capabilities-index',
@@ -343,7 +357,10 @@ async function main() {
     targetUrls: [PAGE_URL, ZIP_URL, LIVE_URL],
     benchmarkIds: [
       'epoch-capabilities-index',
-      ...new Set(EPOCH_DIRECT_FILES.map(({ benchmarkId }) => benchmarkId)),
+      ...new Set([
+        ...EPOCH_DIRECT_FILES.map(({ benchmarkId }) => benchmarkId),
+        ...EPOCH_LIVE_TASKS.map(({ benchmarkId }) => benchmarkId),
+      ]),
     ].toSorted((left, right) => left.localeCompare(right)),
     accessMethods: ['EXPORT', 'DOM'],
     completeness: {
@@ -354,6 +371,8 @@ async function main() {
     },
     fieldMapping: {
       'Model version': 'model/profile identity',
+      'benchmarks.csv task / model / mean_score / started_at':
+        'live-only tasks: identity / rawScore / 100 / sourcePublishedAt',
       mean_score: 'rawScore / 100',
       'ECI Score': 'rawScore',
       'Started at': 'sourcePublishedAt',
@@ -367,6 +386,7 @@ async function main() {
       `${comparisons.length} promoted files matched the live benchmarks.csv model set exactly.`,
       'FrontierMath v1 files stay as evidence; Epoch marks them superseded by v2, which is scored under frontiermath-v2 and frontiermath-tier-4-v2.',
       'Other Epoch-run files without an approved benchmark ID stay in the raw artifact and are listed in the validation report.',
+      'EBR-bench (before practice) has no export file; its rows come from the live benchmarks.csv task of that name (user adoption 2026-12-08). The with-practice EBR-bench file stays unpromoted.',
       'Epoch Inspect harness and attempt metadata remain raw Profile provenance and do not create Product Profiles.',
     ],
   });

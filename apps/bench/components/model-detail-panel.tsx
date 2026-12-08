@@ -68,7 +68,9 @@ const BENCHMARK_DISPLAY_NAMES: Record<string, string> = {
   'dayjob-healthcare': 'DAYJOB: Healthcare',
   'dayjob-tax': 'DAYJOB: Tax',
   'dayjob-law': 'DAYJOB: Law',
+  'dayjob-accounting': 'DAYJOB: Accounting',
   'autoform-hard': 'Autoform-Hard',
+  'cua-bench-work': 'CUA-bench Work',
   'gdp-xlsx': 'GDP.xlsx',
   'cursorbench-4': 'CursorBench 4.0',
   critpt: 'CritPt',
@@ -101,6 +103,7 @@ const BENCHMARK_DISPLAY_NAMES: Record<string, string> = {
   a2j: 'Access to Justice',
   'swe-atlas': 'SWE Atlas 1.1',
   'gbench-agentic-coding': 'GBENCH Agentic Coding',
+  'rsi-bench': 'RSI Bench',
   'frontier-code-1-1': 'Frontier Code 1.1',
   'frontier-code-2-0': 'Frontier Code 2.0',
   'frontier-swe-v2': 'FrontierSWE V2',
@@ -118,6 +121,7 @@ const BENCHMARK_DISPLAY_NAMES: Record<string, string> = {
   'chess-puzzles': 'Chess Puzzles',
   'mystery-game-puzzles': 'Mystery Game Puzzles',
   'furniture-assembly': 'Furniture Assembly',
+  'ebr-bench-before-practice': 'EBR-bench (before practice)',
   'aa-briefcase': 'AA-Briefcase',
   'apex-agents': 'APEX-Agents',
   'gdpval-aa': 'GDPval-AA',
@@ -147,6 +151,7 @@ export const getSourceDisplayName = (sourceId: string): string => {
     case 'surge-dayjob-healthcare':
     case 'surge-dayjob-tax':
     case 'surge-dayjob-law':
+    case 'surge-dayjob-accounting':
     case 'surge-gdp-xlsx':
       return 'Surge AI';
     case 'openai-releases':

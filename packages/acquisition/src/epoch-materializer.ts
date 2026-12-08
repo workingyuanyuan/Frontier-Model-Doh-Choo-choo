@@ -220,10 +220,44 @@ export const EPOCH_DIRECT_FILES = [
   },
 ] as const;
 
+export const EPOCH_LIVE_URL = 'https://epoch.ai/data/benchmarks.csv';
+
+/**
+ * Epoch-run tasks that exist only in the live run-level `benchmarks.csv`: the
+ * export's `benchmark_metadata.csv` lists them with no source file. Each row of
+ * the task is one model version's published result.
+ */
+export const EPOCH_LIVE_TASKS = [
+  // Adopted 2026-12-08 by user decision. The "without practice" protocol of
+  // EBR-bench: 2 scored playthroughs instead of 8 learning plus 2 scored. The
+  // with-practice EBR-bench (`ebr_bench.csv`) stays unpromoted.
+  {
+    liveTaskName: 'EBR-bench (before practice)',
+    benchmarkId: 'ebr-bench-before-practice',
+    isOrganizer: true,
+    version: null,
+    metric: {
+      id: 'topline-score',
+      name: 'Topline score (share of 21 objectives)',
+    },
+  },
+] as const;
+
+export interface EpochLiveChannel {
+  csv: string;
+  evidenceId: string;
+  sourceUrl?: string;
+}
+
 export function materializeEpoch(
   zipBuffer: Buffer,
   observedAt: string,
-  context: { evidenceId?: string; sourceUrl?: string } = {},
+  context: {
+    evidenceId?: string;
+    sourceUrl?: string;
+    /** Required for the tasks in EPOCH_LIVE_TASKS; omitted, they are skipped. */
+    live?: EpochLiveChannel;
+  } = {},
 ): CandidateResult[] {
   const zip = new AcquisitionArchive(zipBuffer);
   const candidates: CandidateResult[] = [];
@@ -455,6 +489,103 @@ export function materializeEpoch(
           },
         },
       });
+    }
+  }
+
+  // 3. Tasks published only in the live run-level table.
+  if (context.live) {
+    const live = context.live;
+    const liveUrl = live.sourceUrl ?? EPOCH_LIVE_URL;
+    const rows = parseCsv(live.csv);
+    const header = rows[0] ?? [];
+    const column = (name: string): number => {
+      const index = header.indexOf(name);
+      if (index < 0)
+        throw new Error(`${liveUrl} no longer exposes the ${name} column`);
+      return index;
+    };
+    const taskColumn = column('task');
+    const modelColumn = column('model');
+    const scoreColumn = column('mean_score');
+    const startedColumn = column('started_at');
+    for (const task of EPOCH_LIVE_TASKS) {
+      const seen = new Set<string>();
+      for (const row of rows.slice(1)) {
+        if (row[taskColumn] !== task.liveTaskName) continue;
+        const version = row[modelColumn];
+        const meanScore = Number.parseFloat(row[scoreColumn] ?? '');
+        if (!version || !Number.isFinite(meanScore)) continue;
+        if (seen.has(version))
+          throw new Error(
+            `${liveUrl} has more than one ${task.liveTaskName} run for ${version}; review before materializing`,
+          );
+        seen.add(version);
+        if (meanScore < 0 || meanScore > 1)
+          throw new Error(
+            `${task.liveTaskName} score ${meanScore} for ${version} is outside 0-1`,
+          );
+        const displayName = versionToDisplayName.get(version) || version;
+        const {
+          canonicalModelId,
+          profileId,
+          rawName,
+          effort,
+          thinking,
+          proConfiguration,
+        } = resolveEpochProfile(displayName, version);
+        const locator = `benchmarks.csv[task="${task.liveTaskName}"][model="${version}"]`;
+        candidates.push({
+          schemaVersion: 'candidate-result-v1',
+          id: `${sourceId}:${task.benchmarkId}:${slugify(version)}`,
+          sourceId,
+          sourceRole: task.isOrganizer ? 'ORGANIZER' : 'INDEPENDENT',
+          benchmarkId: task.benchmarkId,
+          benchmarkVersion: task.version,
+          model: { rawName, canonicalModelId, profileId },
+          profile: {
+            effort,
+            thinking,
+            tools: null,
+            harness: null,
+            contextWindowTokens: null,
+            quantization: null,
+            attempts: null,
+          },
+          metric: {
+            id: task.metric.id,
+            name: task.metric.name,
+            unit: 'percent',
+            higherIsBetter: true,
+          },
+          rawScore: meanScore,
+          normalizedScore: meanScore * 100,
+          acquisitionStatus: 'FULL',
+          inclusion: proConfiguration ? 'EXCLUDED' : 'INCLUDED',
+          exclusionReason: proConfiguration
+            ? PRO_CONFIGURATION_EXCLUSION
+            : null,
+          sourceUrl: liveUrl,
+          observedAt,
+          sourcePublishedAt: row[startedColumn] || null,
+          evidenceIds: [live.evidenceId],
+          provenance: {
+            rawScore: {
+              evidenceId: live.evidenceId,
+              method: 'EXPORT',
+              locator: `${locator}.mean_score`,
+            },
+            sourceRole: {
+              evidenceId: live.evidenceId,
+              method: 'EXPORT',
+              locator: `${locator} (Epoch-designed benchmark: organizer evidence)`,
+            },
+          },
+        });
+      }
+      if (seen.size === 0)
+        throw new Error(
+          `${liveUrl} has no scored ${task.liveTaskName} rows; the task may have been renamed`,
+        );
     }
   }
 

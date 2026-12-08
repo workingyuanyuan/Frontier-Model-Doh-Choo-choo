@@ -56,6 +56,7 @@
 | `surge-dayjob-healthcare`   | https://surgehq.ai/benchmarks/dayjob-healthcare         | ORGANIZER         | 2026-10-03 |
 | `surge-dayjob-tax`          | https://surgehq.ai/benchmarks/dayjob-tax                | ORGANIZER         | 2026-10-28 |
 | `surge-dayjob-law`          | https://surgehq.ai/benchmarks/dayjob-law                | ORGANIZER         | 2026-11-19 |
+| `surge-dayjob-accounting`   | https://surgehq.ai/benchmarks/dayjob-accounting         | ORGANIZER         | 2026-12-08 |
 | `surge-gdp-xlsx`            | https://surgehq.ai/benchmarks/gdp-xlsx                  | ORGANIZER         | 2026-10-03 |
 | `cwe-bench`                 | https://cwe-bench.com/                                  | ORGANIZER         | 2026-11-21 |
 | `terminal-bench`            | https://www.tbench.ai/leaderboard                       | ORGANIZER         | 2026-11-21 |
@@ -69,6 +70,10 @@ DAYJOB: Tax 使用獨立 benchmark ID `dayjob-tax`，與 Finance、Healthcare �
 DAYJOB: Law 使用獨立 benchmark ID `dayjob-law`（使用者 2026-11-19 決定採用），維度與 Tax 相同：Agentic 主維度，次要關聯為 Reasoning 與 Knowledge。指標也與 Tax 相同：[官方公告](https://surgehq.ai/blog/dayjob-law)報告 71 項由執業律師撰寫的法律任務在 95% rubric 門檻下的通過率；DAYJOB README 載明榜單每題五次嘗試。公開資料集只有 2 題樣本，逐列 harness、工具、版本、context 與發布日期保留 null。
 
 Vals Autoform-Hard 使用 benchmark ID `autoform-hard`（使用者 2026-11-19 決定採用），主維度 Reasoning、次要關聯 Coding，與 ProofBench 相同。[Vals 方法說明](https://www.vals.ai/benchmarks/autoform_hard)：取 AutoformBench（Meta FAIR）100 題驗證集中原研究十個前沿模型都未解出的題目，去除 3 題重複後共 56 題，並經 Vals 稽核修正，在同一 agent harness 下以 Lean 4 形式化並證明，每題一次嘗試、3 小時與 200 美元上限，通過 clean-room 重建與獨立 kernel 重放才算解出。題組、修正與評分都由 Vals 定義，只有 Vals 發布這份榜單，因此來源角色記為 ORGANIZER。
+
+DAYJOB: Accounting 使用獨立 benchmark ID `dayjob-accounting`（使用者 2026-12-08 決定採用），維度與其他 DAYJOB 領域相同：Agentic 主維度，次要關聯為 Reasoning 與 Knowledge。指標與 Tax、Law 相同：[官方公告](https://surgehq.ai/blog/dayjob-accounting)報告 50 項會計任務（九個實務領域、1,302 個工作檔案）在 95% rubric 門檻下的 Pass@1；[資料集說明](https://huggingface.co/datasets/surgeai/DAYJOB-accounting)載明公開設定每題五次嘗試。公開資料集只有 2 題樣本，逐列 harness、工具、版本、context 與發布日期保留 null。
+
+Vals CUA-bench Work 使用 benchmark ID `cua-bench-work`（使用者 2026-12-08 決定採用），主維度 Agentic、次要關聯 Reasoning，與 OSWorld 相同。[Vals 方法說明](https://www.vals.ai/benchmarks/cua_work)：40 題、8 個桌面應用程式各 5 題，agent 只能看螢幕、用鍵盤滑鼠，腳本與終端機都被移除；每題 20 小時上限、一次嘗試（基礎設施錯誤可重試一次），所有模型使用 Vals 自己的 harness；每個 milestone 都拿滿分才算通過。指標是 Vals 的 Accuracy，即有效任務中通過的比例，Vals 標示版本 1。題組、harness 與評分都由 Vals 定義，來源角色記為 ORGANIZER。改名後的 CUA-bench Game（`cua_bench`）不採用，照常保存為未核准證據。
 
 CWE-bench v2 使用 benchmark ID `cwe-bench-v2`（使用者 2026-11-21 依代理推薦決定採用），主維度 Coding、次要關聯 Agentic 與 Reasoning，與 `cyber` 相同。Collinear AI 自行執行所有模型，所以來源角色記為 ORGANIZER。採預設的 Combined 檢視：250 題稽核並修補漏洞的任務（100 題公開、150 題不公開），以程式化驗證器評分，每題四次 rollout 的 Pass@1。主辦方寫明所有模型都以 high 檔位執行，因此每列 effort 記為 `high`；harness 逐列不同（Claude Code、Codex、Antigravity、opencode），保存在 profile。Public 與 Held-out 檢視、Pass@4 與平均成本不物化。顯示名稱保留日期版本（如 `Qwen3.8-Max (0902)`），只以精確 alias 對應身分。
 
@@ -108,6 +113,8 @@ benchmark index 動態枚舉每個榜單頁，再重新產生該目錄的五個�
 留在 git 歷史與內容定址 artifact store 供對照。
 
 **`scale-swe-atlas` 於 2026-11-12 納入白名單**（使用者決定）。`refresh-scale-swe-atlas.ts` 取得 Scale 官方 SWE Atlas 頁面的 Next.js 資料，核對渲染後 Overall 列數，只將 Overall 物化為 `swe-atlas` v1.1。QnA、Test Writing、Refactoring 是 Overall 的組成，保留為原始證據，不重複計分。來源沒有成本，模型只使用 `models.json` 中的既有身分與經證據確認的精確 alias；無法解析者保持 null。來源明示的 effort 優先，未明示時保持 null，再由既有跨來源政策處理。2026-11-21 起 Overall 標籤寫成「模型 (harness) 檔位」，effort 與 harness 都取自標籤。
+
+**`scale-rsi-bench` 於 2026-12-08 納入白名單**（使用者決定）。`refresh-scale-rsi-bench.ts` 取得 [Scale RSI Bench](https://labs.scale.com/leaderboard/rsi-bench) 頁面的 Next.js 資料，核對渲染後列數，物化為 `rsi-bench`。方法說明列出 45 項 LLM 研發任務；每次嘗試的分數是在隱藏測試上補足「校準 baseline 到理論最佳值」差距的比例，頭條分數先在任務內平均嘗試、再跨任務平均；每個模型每題排定三次嘗試。頁面沒有版本，版本保持 null。標籤寫成「模型 (harness) 檔位」，effort 與 harness 取自標籤，模型名稱只以 `models.json` 的精確名稱／alias 對應。單次嘗試可為負分（下限 −100）；平均落在 0–100 以外時 materializer 會停止，等待計分決定。任務數不是 45 時也會停止，需重新審核方法。
 
 2026-11-12 同時核准 AA `mka`（Climb WSR，百分比，版本 unknown）與 Vals `a2j`（accuracy）。現行 v2 主維度分別為 comprehension 與 knowledge，次要關聯見 [維度映射](BENCHMARK_DIMENSION_MAPPING.md#2026-11-12-approved-benchmark-additions)。
 
@@ -1047,6 +1054,15 @@ Frontier Code 去數渲染後的列數。但那些頁面顯示的「N models eva
 | `mystery_game_puzzles.csv`      | `mystery-game-puzzles`   | Mystery Game Puzzles                   |
 | `furniture_assembly.csv`        | `furniture-assembly`     | Furniture Assembly                     |
 
+**只存在於 `benchmarks.csv` 的 task**（唯一來源是 `EPOCH_LIVE_TASKS`）：export 的
+`benchmark_metadata.csv` 列出這些 task 但沒有對應檔案，因此直接從 live `benchmarks.csv` 逐列物化，
+每個有分數的 `model`（model version）一列；同一 model version 出現兩次就讓刷新失敗，task 沒有任何
+有分數的列（例如改名）也失敗。
+
+| `benchmarks.csv` 的 task    | benchmarkId                 |
+| --------------------------- | --------------------------- |
+| EBR-bench (before practice) | `ebr-bench-before-practice` |
+
 - **Epoch Capabilities Index（ECI）恆為 `EXCLUDED`。** 它是綜合指數，納入計分等於把同一批
   成績算兩次。它只作為選模的參考證據。
 - **FrontierMath 跟隨 v2（2026-11-22 使用者指示）。** Epoch 的 `benchmark_metadata.csv` 把兩份 v1
@@ -1055,6 +1071,11 @@ Frontier Code 去數渲染後的列數。但那些頁面顯示的「N models eva
 - **Mystery Game Puzzles 與 Furniture Assembly（2026-11-22 使用者核准）。** 依
   [未採用檔案評估](analysis/2026-11-22-epoch-unpromoted-benchmarks.md) 採用這兩項，維度見
   [BENCHMARK_DIMENSION_MAPPING](BENCHMARK_DIMENSION_MAPPING.md#2026-11-22-approved-epoch-benchmark-additions)。
+- **EBR-bench (before practice)（2026-12-08 使用者核准）。** 這是 EBR-bench 的「without practice」
+  設定：模型只有 2 次遊玩且兩次都計分，沒有學習用的遊玩；一般的 EBR-bench（`ebr_bench.csv`）則是
+  8 次學習遊玩加 2 次計分遊玩。兩者遊戲、計分（21 個目標的比例，取兩次計分遊玩較佳者）與題材相同，
+  但協定不同，不是同一個 benchmark；`ebr_bench.csv` 仍不 promote。維度見
+  [BENCHMARK_DIMENSION_MAPPING](BENCHMARK_DIMENSION_MAPPING.md#2026-12-08-approved-benchmark-additions)。
 - 其他 Epoch 自己跑、但沒有核可 benchmark ID 與維度對應的檔案（例如 `ebr_bench.csv`、`mirrorcode.csv`、
   `spireclimb.csv`）**不 promote**，每次匯入都列在 validation report 的「Epoch-run files not
   promoted」一節。要納入必須先走 §5.3 的報告與使用者裁決。
