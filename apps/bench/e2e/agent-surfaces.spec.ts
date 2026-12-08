@@ -1,9 +1,18 @@
-import { readdirSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 import { expect, test } from './test';
 
 const basePath = (process.env.NEXT_PUBLIC_BASE_PATH ?? '').replace(/\/+$/, '');
+
+// Per-preset checks are one test per preset, listed from the export being
+// served, so they run in parallel instead of loading every page in turn.
+const exportedIndex = JSON.parse(
+  readFileSync(resolve('apps/bench/out/data/index.json'), 'utf8'),
+) as {
+  versionId: string;
+  presets: Array<{ id: string; html: string; modelCount: number }>;
+};
 
 const markdownLinks = (markdown: string): string[] =>
   [...markdown.matchAll(/\]\(([^)]+)\)/g)].map((match) => match[1]!);
@@ -198,28 +207,39 @@ const markdownTable = (markdown: string, heading: string): string[][] => {
 // Anything but inline text in a table cell breaks the table for text extraction.
 const blocksInCells = 'td :not(a, span, strong, code)';
 
-test('every preset reads the same in JSON, Markdown and static HTML', async ({
-  browser,
+test('the served index lists the presets tested one by one', async ({
   request,
 }) => {
-  const indexUrl = `${basePath}/data/index.json`;
-  const index = await (await request.get(indexUrl)).json();
-  const at = (href: string): string =>
-    new URL(href, `http://x${indexUrl}`).pathname;
-  // The static pages are for readers that do not run scripts.
-  const context = await browser.newContext({ javaScriptEnabled: false });
-  const page = await context.newPage();
-  const tableCells = (name: string): Promise<string[][]> =>
-    page
-      .locator(`[data-static-table="${name}"] tbody tr`)
-      .evaluateAll((rows) =>
-        rows.map((row) =>
-          [...row.children].map((cell) => cell.textContent!.trim()),
-        ),
-      );
+  const index = await (await request.get(`${basePath}/data/index.json`)).json();
+  expect(exportedIndex.presets.length).toBeGreaterThan(0);
+  expect(index.presets.map(({ id }: { id: string }) => id)).toEqual(
+    exportedIndex.presets.map(({ id }) => id),
+  );
+});
 
-  expect(index.presets.length).toBeGreaterThan(0);
-  for (const entry of index.presets) {
+for (const { id } of exportedIndex.presets) {
+  test(`preset ${id} reads the same in JSON, Markdown and static HTML`, async ({
+    browser,
+    request,
+  }) => {
+    const indexUrl = `${basePath}/data/index.json`;
+    const index = await (await request.get(indexUrl)).json();
+    const entry = index.presets.find((item: { id: string }) => item.id === id);
+    expect(entry, id).toBeDefined();
+    const at = (href: string): string =>
+      new URL(href, `http://x${indexUrl}`).pathname;
+    // The static pages are for readers that do not run scripts.
+    const context = await browser.newContext({ javaScriptEnabled: false });
+    const page = await context.newPage();
+    const tableCells = (name: string): Promise<string[][]> =>
+      page
+        .locator(`[data-static-table="${name}"] tbody tr`)
+        .evaluateAll((rows) =>
+          rows.map((row) =>
+            [...row.children].map((cell) => cell.textContent!.trim()),
+          ),
+        );
+
     const preset: PublishedPreset = await (
       await request.get(at(entry.json))
     ).json();
@@ -285,19 +305,20 @@ test('every preset reads the same in JSON, Markdown and static HTML', async ({
       (await tableCells('cost-sources')).map((row) => [row[0], row[2]]),
       `${entry.id} HTML cost sources`,
     ).toEqual(sources);
-  }
-  await context.close();
-});
+    await context.close();
+  });
+}
 
 // GitHub Pages answers a trailing slash only from a directory index, and
 // the local server follows the same rule, so this fails without the copies.
-test('preset pages also open with a trailing slash', async ({
-  page,
-  request,
-}) => {
-  const indexUrl = `${basePath}/data/index.json`;
-  const index = await (await request.get(indexUrl)).json();
-  for (const entry of index.presets) {
+for (const entry of exportedIndex.presets) {
+  test(`preset page ${entry.id} also opens with a trailing slash`, async ({
+    page,
+    request,
+  }) => {
+    const indexUrl = `${basePath}/data/index.json`;
+    const index = await (await request.get(indexUrl)).json();
+    expect(index.versionId).toBe(exportedIndex.versionId);
     const htmlPath = new URL(entry.html, `http://x${indexUrl}`).pathname;
     const url = `${htmlPath.replace(/\.html$/u, '')}/`;
     const response = await page.goto(url);
@@ -308,8 +329,8 @@ test('preset pages also open with a trailing slash', async ({
       page.locator('[data-static-table="leaderboard"] tbody tr'),
       url,
     ).toHaveCount(entry.modelCount);
-  }
-});
+  });
+}
 
 test('the dashboard shows what the published files state', async ({
   page,
