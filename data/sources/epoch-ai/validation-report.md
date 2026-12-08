@@ -1,6 +1,6 @@
 # Epoch AI acquisition validation
 
-- Retrieved at: 2026-12-05T10:10:40.158Z
+- Retrieved at: 2026-12-08T14:53:35.880Z
 - Export: https://epoch.ai/data/benchmark_data.zip
 - Live comparison channel: https://epoch.ai/data/benchmarks.csv
 - Page: https://epoch.ai/benchmarks/use-this-data
@@ -12,7 +12,7 @@
 | ZIP entries | 92 |
 | External-source mirrors (`_external`) | 67 |
 | Epoch Capabilities Index rows | 264 |
-| CandidateResults | 1971 |
+| CandidateResults | 1997 |
 | Rows without a canonical identity | 1054 |
 
 ## CandidateResults per benchmark
@@ -20,7 +20,8 @@
 | Benchmark | Rows |
 |---|---:|
 | `aime` | 327 |
-| `chess-puzzles` | 175 |
+| `chess-puzzles` | 176 |
+| `ebr-bench-before-practice` | 25 |
 | `epoch-capabilities-index` | 264 |
 | `frontiermath` | 101 |
 | `frontiermath-tier-4` | 72 |
@@ -50,9 +51,21 @@ so the export is compared against that file rather than against a typed count.
 | FrontierMath-Tiers-1-3-v2-Private | 134 | 134 | matched |
 | FrontierMath-Tier-4-v2-Private | 90 | 90 | matched |
 | SimpleQA Verified | 113 | 113 | matched |
-| Chess Puzzles | 175 | 175 | matched |
+| Chess Puzzles | 176 | 176 | matched |
 | Furniture Assembly | 48 | 48 | matched |
 | Mystery Game Puzzles | 155 | 155 | matched |
+
+Tasks published only in `benchmarks.csv` (the export lists them with no
+source file) are materialized from that file directly, one row per scored
+model version; a duplicate run for one model version stops the refresh. A
+task with no scored rows keeps the previous snapshot's rows unchanged, and
+model versions that disappear are listed below against the previous snapshot.
+
+| Live-only task | Benchmark ID | Previous rows | Rows | Retained | Removed versions |
+|---|---|---:|---:|---:|---:|
+| EBR-bench (before practice) | `ebr-bench-before-practice` | 0 | 25 | 0 | 0 |
+
+- Every previous live-only task row is still published.
 
 ## Known unresolved
 
@@ -83,9 +96,9 @@ benchmark ID or dimension mapping. Adopting one is a user decision
 
 | Check | Previous | Refreshed | Delta |
 |---|---:|---:|---:|
-| CandidateResults | 1933 | 1971 | +38 |
-| Epoch Capabilities Index rows | 263 | 264 | +1 |
-| Rows without a canonical identity | 1052 | 1068 | +16 |
+| CandidateResults | 1971 | 1997 | +26 |
+| Epoch Capabilities Index rows | 264 | 264 | +0 |
+| Rows without a canonical identity | 1068 | 1054 | -14 |
 
 Previous content-addressed artifacts remain preserved; this report compares the prior tracked snapshot with the refreshed snapshot.
 
@@ -99,7 +112,7 @@ This tagged section is generated deterministically for `epoch-ai`. Raw `profile.
 | Model | Target candidate | Raw effort | Product effort | Basis source | Basis candidate |
 |---|---|---|---|---|---|
 | Amazon Ergo | `epoch-ai:aime:amazon-ergo-1-0-default-epoch-inspect-row-2` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:ergo-1-0 |
-| Amazon Ergo | `epoch-ai:chess-puzzles:amazon-ergo-1-0-default-epoch-inspect-row-1` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:ergo-1-0 |
+| Amazon Ergo | `epoch-ai:chess-puzzles:amazon-ergo-1-0-default-epoch-inspect-row-2` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:ergo-1-0 |
 | Amazon Ergo | `epoch-ai:frontiermath-tier-4-v2:amazon-ergo-1-0-default-epoch-inspect-row-2:tier-4-v2` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:ergo-1-0 |
 | Amazon Ergo | `epoch-ai:frontiermath-v2:amazon-ergo-1-0-default-epoch-inspect-row-2:tiers-1-3-v2` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:ergo-1-0 |
 | Amazon Ergo | `epoch-ai:gpqa-diamond:amazon-ergo-1-0-default-epoch-inspect-row-2` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:ergo-1-0 |
@@ -116,7 +129,7 @@ This tagged section is generated deterministically for `epoch-ai`. Raw `profile.
 | Claude Opus 4.5 (16k thinking) | `epoch-ai:frontiermath:anthropic-claude-opus-4-5-default-epoch-inspect-row-42` | — | `max` | surge-riemann | surge-riemann:riemann-bench:claude-opus-4-5-adaptive-max |
 | Claude Opus 4.5 (16k thinking) | `epoch-ai:gpqa-diamond:anthropic-claude-opus-4-5-default-epoch-inspect-row-216` | — | `max` | surge-riemann | surge-riemann:riemann-bench:claude-opus-4-5-adaptive-max |
 | Claude Opus 4.5 (32k thinking) | `epoch-ai:aime:anthropic-claude-opus-4-5-default-epoch-inspect-row-223` | — | `max` | surge-riemann | surge-riemann:riemann-bench:claude-opus-4-5-adaptive-max |
-| Claude Opus 4.5 (32k thinking) | `epoch-ai:chess-puzzles:anthropic-claude-opus-4-5-default-epoch-inspect-row-112` | — | `max` | surge-riemann | surge-riemann:riemann-bench:claude-opus-4-5-adaptive-max |
+| Claude Opus 4.5 (32k thinking) | `epoch-ai:chess-puzzles:anthropic-claude-opus-4-5-default-epoch-inspect-row-113` | — | `max` | surge-riemann | surge-riemann:riemann-bench:claude-opus-4-5-adaptive-max |
 | Claude Opus 4.5 (32k thinking) | `epoch-ai:frontiermath-tier-4-v2:anthropic-claude-opus-4-5-default-epoch-inspect-row-83:tier-4-v2` | — | `max` | surge-riemann | surge-riemann:riemann-bench:claude-opus-4-5-adaptive-max |
 | Claude Opus 4.5 (32k thinking) | `epoch-ai:frontiermath-tier-4:anthropic-claude-opus-4-5-default-epoch-inspect-row-42:tier-4` | — | `max` | surge-riemann | surge-riemann:riemann-bench:claude-opus-4-5-adaptive-max |
 | Claude Opus 4.5 (32k thinking) | `epoch-ai:frontiermath-v2:anthropic-claude-opus-4-5-default-epoch-inspect-row-127:tiers-1-3-v2` | — | `max` | surge-riemann | surge-riemann:riemann-bench:claude-opus-4-5-adaptive-max |
@@ -124,10 +137,10 @@ This tagged section is generated deterministically for `epoch-ai`. Raw `profile.
 | Claude Opus 4.5 (32k thinking) | `epoch-ai:gpqa-diamond:anthropic-claude-opus-4-5-default-epoch-inspect-row-217` | — | `max` | surge-riemann | surge-riemann:riemann-bench:claude-opus-4-5-adaptive-max |
 | Claude Opus 4.5 (32k thinking) | `epoch-ai:simpleqa-verified:anthropic-claude-opus-4-5-default-epoch-inspect-row-94` | — | `max` | surge-riemann | surge-riemann:riemann-bench:claude-opus-4-5-adaptive-max |
 | Claude Opus 4.5 (48k thinking) | `epoch-ai:mystery-game-puzzles:anthropic-claude-opus-4-5-default-epoch-inspect-row-148` | — | `max` | surge-riemann | surge-riemann:riemann-bench:claude-opus-4-5-adaptive-max |
-| Claude Opus 4.5 (59k thinking) | `epoch-ai:chess-puzzles:anthropic-claude-opus-4-5-default-epoch-inspect-row-111` | — | `max` | surge-riemann | surge-riemann:riemann-bench:claude-opus-4-5-adaptive-max |
+| Claude Opus 4.5 (59k thinking) | `epoch-ai:chess-puzzles:anthropic-claude-opus-4-5-default-epoch-inspect-row-112` | — | `max` | surge-riemann | surge-riemann:riemann-bench:claude-opus-4-5-adaptive-max |
 | Claude Opus 4.5 (64k thinking) | `epoch-ai:furniture-assembly:anthropic-claude-opus-4-5-default-epoch-inspect-row-41` | — | `max` | surge-riemann | surge-riemann:riemann-bench:claude-opus-4-5-adaptive-max |
 | Claude Opus 4.5 (no thinking) | `epoch-ai:aime:anthropic-claude-opus-4-5-default-epoch-inspect-row-222` | — | `max` | surge-riemann | surge-riemann:riemann-bench:claude-opus-4-5-adaptive-max |
-| Claude Opus 4.5 (no thinking) | `epoch-ai:chess-puzzles:anthropic-claude-opus-4-5-default-epoch-inspect-row-114` | — | `max` | surge-riemann | surge-riemann:riemann-bench:claude-opus-4-5-adaptive-max |
+| Claude Opus 4.5 (no thinking) | `epoch-ai:chess-puzzles:anthropic-claude-opus-4-5-default-epoch-inspect-row-115` | — | `max` | surge-riemann | surge-riemann:riemann-bench:claude-opus-4-5-adaptive-max |
 | Claude Opus 4.5 (no thinking) | `epoch-ai:frontiermath-tier-4:anthropic-claude-opus-4-5-default-epoch-inspect-row-40:tier-4` | — | `max` | surge-riemann | surge-riemann:riemann-bench:claude-opus-4-5-adaptive-max |
 | Claude Opus 4.5 (no thinking) | `epoch-ai:frontiermath:anthropic-claude-opus-4-5-default-epoch-inspect-row-40` | — | `max` | surge-riemann | surge-riemann:riemann-bench:claude-opus-4-5-adaptive-max |
 | Claude Opus 4.5 (no thinking) | `epoch-ai:gpqa-diamond:anthropic-claude-opus-4-5-default-epoch-inspect-row-218` | — | `max` | surge-riemann | surge-riemann:riemann-bench:claude-opus-4-5-adaptive-max |
@@ -194,7 +207,7 @@ This tagged section is generated deterministically for `epoch-ai`. Raw `profile.
 | Gemma 4 31B IT | `epoch-ai:epoch-capabilities-index:google-gemma-4-31b-default-epoch-inspect-row-109` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:gemma-4-31b |
 | Gemma 4 31B IT | `epoch-ai:simpleqa-verified:google-gemma-4-31b-default-epoch-inspect-row-72` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:gemma-4-31b |
 | GLM-5.1 | `epoch-ai:aime:zai-glm-5-1-default-epoch-inspect-row-100` | — | `max` | zapier-automationbench | zapier-automationbench:automationbench:glm-5-1-max-rank-117:1-0-6 |
-| GLM-5.1 | `epoch-ai:chess-puzzles:zai-glm-5-1-default-epoch-inspect-row-33` | — | `max` | zapier-automationbench | zapier-automationbench:automationbench:glm-5-1-max-rank-117:1-0-6 |
+| GLM-5.1 | `epoch-ai:chess-puzzles:zai-glm-5-1-default-epoch-inspect-row-34` | — | `max` | zapier-automationbench | zapier-automationbench:automationbench:glm-5-1-max-rank-117:1-0-6 |
 | GLM-5.1 | `epoch-ai:epoch-capabilities-index:zai-glm-5-1-default-epoch-inspect-row-75` | — | `max` | zapier-automationbench | zapier-automationbench:automationbench:glm-5-1-max-rank-117:1-0-6 |
 | GLM-5.1 | `epoch-ai:frontiermath-tier-4:zai-glm-5-1-default-epoch-inspect-row-8:tier-4` | — | `max` | zapier-automationbench | zapier-automationbench:automationbench:glm-5-1-max-rank-117:1-0-6 |
 | GLM-5.1 | `epoch-ai:frontiermath-v2:zai-glm-5-1-default-epoch-inspect-row-51:tiers-1-3-v2` | — | `max` | zapier-automationbench | zapier-automationbench:automationbench:glm-5-1-max-rank-117:1-0-6 |
@@ -231,7 +244,7 @@ This tagged section is generated deterministically for `epoch-ai`. Raw `profile.
 | Inkling 2 Mini | `epoch-ai:epoch-capabilities-index:thinking-machines-inkling-2-mini-default-epoch-inspect-row-69` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
 | Inkling-Small | `epoch-ai:epoch-capabilities-index:thinking-machines-inkling-small-default-epoch-inspect-row-74` | — | `high` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-small-high:arc-agi-2-v2-semi-private |
 | Kimi K2.7 Code | `epoch-ai:aime:moonshot-kimi-k2-7-code-default-epoch-inspect-row-114` | — | `max` | surge-chartography | surge-chartography:chartography:kimi-k2-7-code-max-reasoning |
-| Kimi K2.7 Code | `epoch-ai:chess-puzzles:moonshot-kimi-k2-7-code-default-epoch-inspect-row-40` | — | `max` | surge-chartography | surge-chartography:chartography:kimi-k2-7-code-max-reasoning |
+| Kimi K2.7 Code | `epoch-ai:chess-puzzles:moonshot-kimi-k2-7-code-default-epoch-inspect-row-41` | — | `max` | surge-chartography | surge-chartography:chartography:kimi-k2-7-code-max-reasoning |
 | Kimi K2.7 Code | `epoch-ai:epoch-capabilities-index:moonshot-kimi-k2-7-code-default-epoch-inspect-row-71` | — | `max` | surge-chartography | surge-chartography:chartography:kimi-k2-7-code-max-reasoning |
 | Kimi K2.7 Code | `epoch-ai:frontiermath-tier-4-v2:moonshot-kimi-k2-7-code-default-epoch-inspect-row-65:tier-4-v2` | — | `max` | surge-chartography | surge-chartography:chartography:kimi-k2-7-code-max-reasoning |
 | Kimi K2.7 Code | `epoch-ai:frontiermath-v2:moonshot-kimi-k2-7-code-default-epoch-inspect-row-110:tiers-1-3-v2` | — | `max` | surge-chartography | surge-chartography:chartography:kimi-k2-7-code-max-reasoning |
@@ -240,7 +253,7 @@ This tagged section is generated deterministically for `epoch-ai`. Raw `profile.
 | Kimi K3 | `epoch-ai:epoch-capabilities-index:moonshot-kimi-k3-default-epoch-inspect-row-29` | — | `max` | agents-last-exam | agents-last-exam:agents-last-exam:kimi-code-kimi-k3-reasoning-max:1-1 |
 | Kimi K3.1 Pro | `epoch-ai:epoch-capabilities-index:moonshot-kimi-k3-1-pro-default-epoch-inspect-row-20` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:kimi-k3-1-pro |
 | MiniMax-M3 | `epoch-ai:aime:minimax-minimax-m3-default-epoch-inspect-row-97` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:minimax-m3-mini-swe-agent-max |
-| MiniMax-M3 | `epoch-ai:chess-puzzles:minimax-minimax-m3-default-epoch-inspect-row-148` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:minimax-m3-mini-swe-agent-max |
+| MiniMax-M3 | `epoch-ai:chess-puzzles:minimax-minimax-m3-default-epoch-inspect-row-149` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:minimax-m3-mini-swe-agent-max |
 | MiniMax-M3 | `epoch-ai:epoch-capabilities-index:minimax-minimax-m3-default-epoch-inspect-row-86` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:minimax-m3-mini-swe-agent-max |
 | MiniMax-M3 | `epoch-ai:gpqa-diamond:minimax-minimax-m3-default-epoch-inspect-row-90` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:minimax-m3-mini-swe-agent-max |
 | MiniMax-M3 | `epoch-ai:mystery-game-puzzles:minimax-minimax-m3-default-epoch-inspect-row-52` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:minimax-m3-mini-swe-agent-max |
@@ -268,7 +281,7 @@ This tagged section is generated deterministically for `epoch-ai`. Raw `profile.
 |---|---|---|---|---|---|
 | Gemma 4 26B A4B | `epoch-ai:epoch-capabilities-index:google-gemma-4-26b-a4b-default-epoch-inspect-row-122` | — | `default` | — | — |
 | Kimi K2.6 | `epoch-ai:aime:moonshot-kimi-k2-6-default-epoch-inspect-row-198` | — | `default` | — | — |
-| Kimi K2.6 | `epoch-ai:chess-puzzles:moonshot-kimi-k2-6-default-epoch-inspect-row-38` | — | `default` | — | — |
+| Kimi K2.6 | `epoch-ai:chess-puzzles:moonshot-kimi-k2-6-default-epoch-inspect-row-39` | — | `default` | — | — |
 | Kimi K2.6 | `epoch-ai:epoch-capabilities-index:moonshot-kimi-k2-6-default-epoch-inspect-row-67` | — | `default` | — | — |
 | Kimi K2.6 | `epoch-ai:frontiermath-tier-4-v2:moonshot-kimi-k2-6-default-epoch-inspect-row-87:tier-4-v2` | — | `default` | — | — |
 | Kimi K2.6 | `epoch-ai:frontiermath-tier-4:moonshot-kimi-k2-6-default-epoch-inspect-row-10:tier-4` | — | `default` | — | — |
@@ -289,7 +302,7 @@ This tagged section is generated deterministically for `epoch-ai`. Raw `profile.
 | Qwen3.6 27B | `epoch-ai:frontiermath-v2:alibaba-qwen3-6-27b-default-epoch-inspect-row-53:tiers-1-3-v2` | — | `default` | — | — |
 | Qwen3.6 27B | `epoch-ai:gpqa-diamond:alibaba-qwen3-6-27b-default-epoch-inspect-row-111` | — | `default` | — | — |
 | Qwen3.7 Max | `epoch-ai:aime:alibaba-qwen3-7-max-default-epoch-inspect-row-111` | — | `default` | — | — |
-| Qwen3.7 Max | `epoch-ai:chess-puzzles:alibaba-qwen3-7-max-default-epoch-inspect-row-140` | — | `default` | — | — |
+| Qwen3.7 Max | `epoch-ai:chess-puzzles:alibaba-qwen3-7-max-default-epoch-inspect-row-141` | — | `default` | — | — |
 | Qwen3.7 Max | `epoch-ai:frontiermath-tier-4-v2:alibaba-qwen3-7-max-default-epoch-inspect-row-62:tier-4-v2` | — | `default` | — | — |
 | Qwen3.7 Max | `epoch-ai:frontiermath-v2:alibaba-qwen3-7-max-default-epoch-inspect-row-107:tiers-1-3-v2` | — | `default` | — | — |
 | Qwen3.7 Max | `epoch-ai:gpqa-diamond:alibaba-qwen3-7-max-default-epoch-inspect-row-103` | — | `default` | — | — |

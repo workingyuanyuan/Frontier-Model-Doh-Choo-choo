@@ -1,25 +1,28 @@
 {
   "accessMethods": ["DOM", "EMBEDDED_JSON"],
   "baseUrl": "https://zapier.com",
-  "benchmarkIds": ["automationbench"],
+  "benchmarkIds": ["automationbench", "automationbench-1-5"],
   "completeness": {
-    "expectedCountMethod": "Enumerate every .mjs URL in the official Framer page, select the unique module containing task_completed_correctly, parse every four-column leaderboard row, and require maximum rank to equal parsed row count.",
+    "expectedCountMethod": "Enumerate every .mjs URL in the official Framer page, select the unique module containing task_completed_correctly, parse every four-column AutomationBench 1.0 row (the \"1.0 archive\" tab) and every eight-column AutomationBench 1.5 row (the default \"1.5\" tab, \"All\" view), and require each board's maximum rank to equal its parsed row count.",
     "pagination": null,
     "visibleComparisonRequired": true
   },
   "displayName": "Zapier AutomationBench official leaderboard",
   "fallbackMethods": ["DOM", "VISUAL"],
   "fieldMapping": {
+    "route module 1.0 leaderboard score": "rawScore and normalizedScore for task_completed_correctly (automationbench)",
+    "route module 1.5 leaderboard pass^5": "rawScore and normalizedScore for pass^5 (automationbench-1-5)",
     "route module leaderboard Cost / task": "CostRecord.cost",
     "route module leaderboard model": "model.rawName / profile.effort",
-    "route module leaderboard score": "rawScore and normalizedScore for task_completed_correctly",
     "route module version": "benchmarkVersion"
   },
-  "lastVerifiedAt": "2026-12-05T10:10:46.404Z",
+  "lastVerifiedAt": "2026-12-08T14:53:49.515Z",
   "notes": [
-    "AutomationBench version 1.0.6; 151 rows and maximum rank 151.",
+    "AutomationBench version 1.0.6 (automationbench); 151 rows and maximum rank 151.",
+    "AutomationBench version 1.5.3 (automationbench-1-5); 100 tasks x 5 trials; 115 rows and maximum rank 115.",
     "The route module is discovered by the content feature task_completed_correctly; deployment hashes are never hard-coded.",
-    "API-mode task_completed_correctly is the strict headline metric; partial_credit is diagnostic-only and not materialized.",
+    "AutomationBench 1.0: API-mode task_completed_correctly is the strict headline metric; partial_credit is diagnostic-only and not materialized.",
+    "AutomationBench 1.5: pass^5 (solved on all five trials) is the headline metric; pass@1, pass@5, Mastery and tool calls stay in the rawScore locator and are not materialized. Zapier reports 1.5 separately from 1.0 (a different task set), so automationbench-1-5 never shares the 1.0 benchmark ID. Followed by agent decision 2026-12-08 (version follow-up per AGENTS.md).",
     "User ruling 2026-08-23: Zapier AutomationBench is ADOPTED; comparable scores and standard-list task costs are INCLUDED under the approved source policy.",
     "Starred standard price ruling: *Promotional pricing is available for both Gemini models; Ranking and Cost / task reflect standard list pricing. Gemini 3.7 Flash: $0.30 / task through Dec 31, 2026. Gemini 3.8 Flash: $0.27 (Medium) / $0.31 (High) per task.",
     "Raw — means missing cost and emits no CostRecord.",
@@ -30,6 +33,6 @@
   "sourceId": "zapier-automationbench",
   "targetUrls": [
     "https://zapier.com/benchmarks",
-    "https://framerusercontent.com/sites/4WTSl4BNjd1q9QFEFibC6h/rn52rdZJHt2gbM6e3TQ2IZeI1ZzaI0JhYlYVcNYii8Y.3wp_6FW6.mjs"
+    "https://framerusercontent.com/sites/4WTSl4BNjd1q9QFEFibC6h/MNsf504AbrREP6SvJr34fgVxXDRwbazdBMGdg53E1is.bR16yzuO.mjs"
   ]
 }

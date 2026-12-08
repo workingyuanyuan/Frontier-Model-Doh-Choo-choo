@@ -5,7 +5,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:eb256326e54beca1d90341cacc6d00927cb239dd06b00c67064545ae319d11b0",
-      "sha256:6527fa8000d5d03468e95d6fe9378cd05c3ffe6c4c75d5c3ad2d2b0ebd51e70f"
+      "sha256:6cd64b486b22a1ae7d1e4a68dc63532e1a80dffb950701c95779bfa7748a1ee2"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:ale-claw-gemini-4-argon-reasoning-high:1-1",
@@ -22,7 +22,7 @@
       "rawName": "gemini-4-argon"
     },
     "normalizedScore": 69.00151863477728,
-    "observedAt": "2026-12-05T10:10:50.613Z",
+    "observedAt": "2026-12-08T14:53:56.855Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -67,7 +67,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:eb256326e54beca1d90341cacc6d00927cb239dd06b00c67064545ae319d11b0",
-      "sha256:6527fa8000d5d03468e95d6fe9378cd05c3ffe6c4c75d5c3ad2d2b0ebd51e70f"
+      "sha256:6cd64b486b22a1ae7d1e4a68dc63532e1a80dffb950701c95779bfa7748a1ee2"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:ale-claw-gemini-4-carbon-reasoning-high:1-1",
@@ -84,7 +84,7 @@
       "rawName": "gemini-4-carbon"
     },
     "normalizedScore": 77.41437508307806,
-    "observedAt": "2026-12-05T10:10:50.613Z",
+    "observedAt": "2026-12-08T14:53:56.855Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -129,7 +129,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:eb256326e54beca1d90341cacc6d00927cb239dd06b00c67064545ae319d11b0",
-      "sha256:6527fa8000d5d03468e95d6fe9378cd05c3ffe6c4c75d5c3ad2d2b0ebd51e70f"
+      "sha256:6cd64b486b22a1ae7d1e4a68dc63532e1a80dffb950701c95779bfa7748a1ee2"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:antigravity-cli-gemini-4-hydrogen-reasoning-high:1-1",
@@ -146,7 +146,7 @@
       "rawName": "gemini-4-hydrogen"
     },
     "normalizedScore": 68.89364107336895,
-    "observedAt": "2026-12-05T10:10:50.613Z",
+    "observedAt": "2026-12-08T14:53:56.855Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -191,7 +191,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:eb256326e54beca1d90341cacc6d00927cb239dd06b00c67064545ae319d11b0",
-      "sha256:6527fa8000d5d03468e95d6fe9378cd05c3ffe6c4c75d5c3ad2d2b0ebd51e70f"
+      "sha256:6cd64b486b22a1ae7d1e4a68dc63532e1a80dffb950701c95779bfa7748a1ee2"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:antigravity-cli-gemini-4-hydrogen-reasoning-low:1-1",
@@ -208,7 +208,7 @@
       "rawName": "gemini-4-hydrogen"
     },
     "normalizedScore": 51.67867613360113,
-    "observedAt": "2026-12-05T10:10:50.613Z",
+    "observedAt": "2026-12-08T14:53:56.855Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -253,7 +253,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:eb256326e54beca1d90341cacc6d00927cb239dd06b00c67064545ae319d11b0",
-      "sha256:6527fa8000d5d03468e95d6fe9378cd05c3ffe6c4c75d5c3ad2d2b0ebd51e70f"
+      "sha256:6cd64b486b22a1ae7d1e4a68dc63532e1a80dffb950701c95779bfa7748a1ee2"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:antigravity-cli-gemini-4-hydrogen-reasoning-medium:1-1",
@@ -270,7 +270,7 @@
       "rawName": "gemini-4-hydrogen"
     },
     "normalizedScore": 63.74545932038325,
-    "observedAt": "2026-12-05T10:10:50.613Z",
+    "observedAt": "2026-12-08T14:53:56.855Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -315,7 +315,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:eb256326e54beca1d90341cacc6d00927cb239dd06b00c67064545ae319d11b0",
-      "sha256:6527fa8000d5d03468e95d6fe9378cd05c3ffe6c4c75d5c3ad2d2b0ebd51e70f"
+      "sha256:6cd64b486b22a1ae7d1e4a68dc63532e1a80dffb950701c95779bfa7748a1ee2"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:antigravity-cli-gemini-4-hydrogen-reasoning-xhigh:1-1",
@@ -332,7 +332,7 @@
       "rawName": "gemini-4-hydrogen"
     },
     "normalizedScore": 71.39577546844394,
-    "observedAt": "2026-12-05T10:10:50.613Z",
+    "observedAt": "2026-12-08T14:53:56.855Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -377,7 +377,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:eb256326e54beca1d90341cacc6d00927cb239dd06b00c67064545ae319d11b0",
-      "sha256:6527fa8000d5d03468e95d6fe9378cd05c3ffe6c4c75d5c3ad2d2b0ebd51e70f"
+      "sha256:6cd64b486b22a1ae7d1e4a68dc63532e1a80dffb950701c95779bfa7748a1ee2"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:claude-code-claude-fable-5-2-reasoning-max:1-1",
@@ -394,7 +394,7 @@
       "rawName": "claude-fable-5-2"
     },
     "normalizedScore": 72.78966065035036,
-    "observedAt": "2026-12-05T10:10:50.613Z",
+    "observedAt": "2026-12-08T14:53:56.855Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -439,7 +439,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:eb256326e54beca1d90341cacc6d00927cb239dd06b00c67064545ae319d11b0",
-      "sha256:6527fa8000d5d03468e95d6fe9378cd05c3ffe6c4c75d5c3ad2d2b0ebd51e70f"
+      "sha256:6cd64b486b22a1ae7d1e4a68dc63532e1a80dffb950701c95779bfa7748a1ee2"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:claude-code-claude-opus-5-5-reasoning-max:1-1",
@@ -456,7 +456,7 @@
       "rawName": "claude-opus-5-5"
     },
     "normalizedScore": 71.6020487743225,
-    "observedAt": "2026-12-05T10:10:50.613Z",
+    "observedAt": "2026-12-08T14:53:56.855Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -501,7 +501,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:eb256326e54beca1d90341cacc6d00927cb239dd06b00c67064545ae319d11b0",
-      "sha256:6527fa8000d5d03468e95d6fe9378cd05c3ffe6c4c75d5c3ad2d2b0ebd51e70f"
+      "sha256:6cd64b486b22a1ae7d1e4a68dc63532e1a80dffb950701c95779bfa7748a1ee2"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:claude-code-hy4-reasoning-high:1-1",
@@ -518,7 +518,7 @@
       "rawName": "Hy4"
     },
     "normalizedScore": 70.30960503928412,
-    "observedAt": "2026-12-05T10:10:50.613Z",
+    "observedAt": "2026-12-08T14:53:56.855Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -563,7 +563,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:eb256326e54beca1d90341cacc6d00927cb239dd06b00c67064545ae319d11b0",
-      "sha256:6527fa8000d5d03468e95d6fe9378cd05c3ffe6c4c75d5c3ad2d2b0ebd51e70f"
+      "sha256:6cd64b486b22a1ae7d1e4a68dc63532e1a80dffb950701c95779bfa7748a1ee2"
     ],
     "exclusionReason": "multiple harnesses publish this profile; not reviewed",
     "id": "agents-last-exam:agents-last-exam:claude-code-minimax-m3-1-flash-reasoning-max:1-1",
@@ -580,7 +580,7 @@
       "rawName": "minimax-m3-1-flash"
     },
     "normalizedScore": 57.9203281572014,
-    "observedAt": "2026-12-05T10:10:50.613Z",
+    "observedAt": "2026-12-08T14:53:56.855Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -625,7 +625,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:eb256326e54beca1d90341cacc6d00927cb239dd06b00c67064545ae319d11b0",
-      "sha256:6527fa8000d5d03468e95d6fe9378cd05c3ffe6c4c75d5c3ad2d2b0ebd51e70f"
+      "sha256:6cd64b486b22a1ae7d1e4a68dc63532e1a80dffb950701c95779bfa7748a1ee2"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:codex-gpt-5-6-luna-reasoning-none:1-1",
@@ -642,7 +642,7 @@
       "rawName": "gpt-5.6-luna"
     },
     "normalizedScore": 26.485945380560427,
-    "observedAt": "2026-12-05T10:10:50.613Z",
+    "observedAt": "2026-12-08T14:53:56.855Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -687,7 +687,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:eb256326e54beca1d90341cacc6d00927cb239dd06b00c67064545ae319d11b0",
-      "sha256:6527fa8000d5d03468e95d6fe9378cd05c3ffe6c4c75d5c3ad2d2b0ebd51e70f"
+      "sha256:6cd64b486b22a1ae7d1e4a68dc63532e1a80dffb950701c95779bfa7748a1ee2"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:codex-gpt-5-6-sol-reasoning-max:1-1",
@@ -704,7 +704,7 @@
       "rawName": "gpt-5.6-sol"
     },
     "normalizedScore": 50.20958789550425,
-    "observedAt": "2026-12-05T10:10:50.613Z",
+    "observedAt": "2026-12-08T14:53:56.855Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -749,7 +749,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:eb256326e54beca1d90341cacc6d00927cb239dd06b00c67064545ae319d11b0",
-      "sha256:6527fa8000d5d03468e95d6fe9378cd05c3ffe6c4c75d5c3ad2d2b0ebd51e70f"
+      "sha256:6cd64b486b22a1ae7d1e4a68dc63532e1a80dffb950701c95779bfa7748a1ee2"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:codex-gpt-6-1-terra-reasoning-high:1-1",
@@ -766,7 +766,7 @@
       "rawName": "gpt-6.1-terra"
     },
     "normalizedScore": 64.55196236140132,
-    "observedAt": "2026-12-05T10:10:50.613Z",
+    "observedAt": "2026-12-08T14:53:56.855Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -811,7 +811,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:eb256326e54beca1d90341cacc6d00927cb239dd06b00c67064545ae319d11b0",
-      "sha256:6527fa8000d5d03468e95d6fe9378cd05c3ffe6c4c75d5c3ad2d2b0ebd51e70f"
+      "sha256:6cd64b486b22a1ae7d1e4a68dc63532e1a80dffb950701c95779bfa7748a1ee2"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:codex-gpt-6-1-terra-reasoning-low:1-1",
@@ -828,7 +828,7 @@
       "rawName": "gpt-6.1-terra"
     },
     "normalizedScore": 66.39686667831648,
-    "observedAt": "2026-12-05T10:10:50.613Z",
+    "observedAt": "2026-12-08T14:53:56.855Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -873,7 +873,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:eb256326e54beca1d90341cacc6d00927cb239dd06b00c67064545ae319d11b0",
-      "sha256:6527fa8000d5d03468e95d6fe9378cd05c3ffe6c4c75d5c3ad2d2b0ebd51e70f"
+      "sha256:6cd64b486b22a1ae7d1e4a68dc63532e1a80dffb950701c95779bfa7748a1ee2"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:codex-gpt-6-1-terra-reasoning-max:1-1",
@@ -890,7 +890,7 @@
       "rawName": "gpt-6.1-terra"
     },
     "normalizedScore": 69.78073386766798,
-    "observedAt": "2026-12-05T10:10:50.613Z",
+    "observedAt": "2026-12-08T14:53:56.855Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -935,7 +935,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:eb256326e54beca1d90341cacc6d00927cb239dd06b00c67064545ae319d11b0",
-      "sha256:6527fa8000d5d03468e95d6fe9378cd05c3ffe6c4c75d5c3ad2d2b0ebd51e70f"
+      "sha256:6cd64b486b22a1ae7d1e4a68dc63532e1a80dffb950701c95779bfa7748a1ee2"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:codex-gpt-6-1-terra-reasoning-medium:1-1",
@@ -952,7 +952,7 @@
       "rawName": "gpt-6.1-terra"
     },
     "normalizedScore": 64.92203268418957,
-    "observedAt": "2026-12-05T10:10:50.613Z",
+    "observedAt": "2026-12-08T14:53:56.855Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -997,7 +997,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:eb256326e54beca1d90341cacc6d00927cb239dd06b00c67064545ae319d11b0",
-      "sha256:6527fa8000d5d03468e95d6fe9378cd05c3ffe6c4c75d5c3ad2d2b0ebd51e70f"
+      "sha256:6cd64b486b22a1ae7d1e4a68dc63532e1a80dffb950701c95779bfa7748a1ee2"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:codex-gpt-6-1-terra-reasoning-none:1-1",
@@ -1014,7 +1014,7 @@
       "rawName": "gpt-6.1-terra"
     },
     "normalizedScore": 64.21414878786305,
-    "observedAt": "2026-12-05T10:10:50.613Z",
+    "observedAt": "2026-12-08T14:53:56.855Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -1059,7 +1059,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:eb256326e54beca1d90341cacc6d00927cb239dd06b00c67064545ae319d11b0",
-      "sha256:6527fa8000d5d03468e95d6fe9378cd05c3ffe6c4c75d5c3ad2d2b0ebd51e70f"
+      "sha256:6cd64b486b22a1ae7d1e4a68dc63532e1a80dffb950701c95779bfa7748a1ee2"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:codex-gpt-6-1-terra-reasoning-xhigh:1-1",
@@ -1076,7 +1076,7 @@
       "rawName": "gpt-6.1-terra"
     },
     "normalizedScore": 70.368886837223,
-    "observedAt": "2026-12-05T10:10:50.613Z",
+    "observedAt": "2026-12-08T14:53:56.855Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -1121,7 +1121,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:eb256326e54beca1d90341cacc6d00927cb239dd06b00c67064545ae319d11b0",
-      "sha256:6527fa8000d5d03468e95d6fe9378cd05c3ffe6c4c75d5c3ad2d2b0ebd51e70f"
+      "sha256:6cd64b486b22a1ae7d1e4a68dc63532e1a80dffb950701c95779bfa7748a1ee2"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:codex-gpt-6-2-astra-reasoning-high:1-1",
@@ -1138,7 +1138,7 @@
       "rawName": "gpt-6.2-astra"
     },
     "normalizedScore": 75.96382128009247,
-    "observedAt": "2026-12-05T10:10:50.613Z",
+    "observedAt": "2026-12-08T14:53:56.855Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -1183,7 +1183,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:eb256326e54beca1d90341cacc6d00927cb239dd06b00c67064545ae319d11b0",
-      "sha256:6527fa8000d5d03468e95d6fe9378cd05c3ffe6c4c75d5c3ad2d2b0ebd51e70f"
+      "sha256:6cd64b486b22a1ae7d1e4a68dc63532e1a80dffb950701c95779bfa7748a1ee2"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:codex-gpt-6-2-astra-reasoning-low:1-1",
@@ -1200,7 +1200,7 @@
       "rawName": "gpt-6.2-astra"
     },
     "normalizedScore": 65.76912195967535,
-    "observedAt": "2026-12-05T10:10:50.613Z",
+    "observedAt": "2026-12-08T14:53:56.855Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -1245,7 +1245,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:eb256326e54beca1d90341cacc6d00927cb239dd06b00c67064545ae319d11b0",
-      "sha256:6527fa8000d5d03468e95d6fe9378cd05c3ffe6c4c75d5c3ad2d2b0ebd51e70f"
+      "sha256:6cd64b486b22a1ae7d1e4a68dc63532e1a80dffb950701c95779bfa7748a1ee2"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:codex-gpt-6-2-astra-reasoning-max:1-1",
@@ -1262,7 +1262,7 @@
       "rawName": "gpt-6.2-astra"
     },
     "normalizedScore": 77.60714844257191,
-    "observedAt": "2026-12-05T10:10:50.613Z",
+    "observedAt": "2026-12-08T14:53:56.855Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -1307,7 +1307,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:eb256326e54beca1d90341cacc6d00927cb239dd06b00c67064545ae319d11b0",
-      "sha256:6527fa8000d5d03468e95d6fe9378cd05c3ffe6c4c75d5c3ad2d2b0ebd51e70f"
+      "sha256:6cd64b486b22a1ae7d1e4a68dc63532e1a80dffb950701c95779bfa7748a1ee2"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:codex-gpt-6-2-astra-reasoning-medium:1-1",
@@ -1324,7 +1324,7 @@
       "rawName": "gpt-6.2-astra"
     },
     "normalizedScore": 72.06460188560668,
-    "observedAt": "2026-12-05T10:10:50.613Z",
+    "observedAt": "2026-12-08T14:53:56.855Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -1369,7 +1369,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:eb256326e54beca1d90341cacc6d00927cb239dd06b00c67064545ae319d11b0",
-      "sha256:6527fa8000d5d03468e95d6fe9378cd05c3ffe6c4c75d5c3ad2d2b0ebd51e70f"
+      "sha256:6cd64b486b22a1ae7d1e4a68dc63532e1a80dffb950701c95779bfa7748a1ee2"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:codex-gpt-6-2-astra-reasoning-xhigh:1-1",
@@ -1386,7 +1386,7 @@
       "rawName": "gpt-6.2-astra"
     },
     "normalizedScore": 78.33238426868974,
-    "observedAt": "2026-12-05T10:10:50.613Z",
+    "observedAt": "2026-12-08T14:53:56.855Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -1431,7 +1431,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:eb256326e54beca1d90341cacc6d00927cb239dd06b00c67064545ae319d11b0",
-      "sha256:6527fa8000d5d03468e95d6fe9378cd05c3ffe6c4c75d5c3ad2d2b0ebd51e70f"
+      "sha256:6cd64b486b22a1ae7d1e4a68dc63532e1a80dffb950701c95779bfa7748a1ee2"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:codex-gpt-6-2-sol-reasoning-high:1-1",
@@ -1448,7 +1448,7 @@
       "rawName": "gpt-6.2-sol"
     },
     "normalizedScore": 72.03595245098597,
-    "observedAt": "2026-12-05T10:10:50.613Z",
+    "observedAt": "2026-12-08T14:53:56.855Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -1493,7 +1493,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:eb256326e54beca1d90341cacc6d00927cb239dd06b00c67064545ae319d11b0",
-      "sha256:6527fa8000d5d03468e95d6fe9378cd05c3ffe6c4c75d5c3ad2d2b0ebd51e70f"
+      "sha256:6cd64b486b22a1ae7d1e4a68dc63532e1a80dffb950701c95779bfa7748a1ee2"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:codex-gpt-6-2-sol-reasoning-low:1-1",
@@ -1510,7 +1510,7 @@
       "rawName": "gpt-6.2-sol"
     },
     "normalizedScore": 66.6509910606572,
-    "observedAt": "2026-12-05T10:10:50.613Z",
+    "observedAt": "2026-12-08T14:53:56.855Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -1555,7 +1555,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:eb256326e54beca1d90341cacc6d00927cb239dd06b00c67064545ae319d11b0",
-      "sha256:6527fa8000d5d03468e95d6fe9378cd05c3ffe6c4c75d5c3ad2d2b0ebd51e70f"
+      "sha256:6cd64b486b22a1ae7d1e4a68dc63532e1a80dffb950701c95779bfa7748a1ee2"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:codex-gpt-6-2-sol-reasoning-max:1-1",
@@ -1572,7 +1572,7 @@
       "rawName": "gpt-6.2-sol"
     },
     "normalizedScore": 73.04398616455707,
-    "observedAt": "2026-12-05T10:10:50.613Z",
+    "observedAt": "2026-12-08T14:53:56.855Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -1617,7 +1617,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:eb256326e54beca1d90341cacc6d00927cb239dd06b00c67064545ae319d11b0",
-      "sha256:6527fa8000d5d03468e95d6fe9378cd05c3ffe6c4c75d5c3ad2d2b0ebd51e70f"
+      "sha256:6cd64b486b22a1ae7d1e4a68dc63532e1a80dffb950701c95779bfa7748a1ee2"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:codex-gpt-6-2-sol-reasoning-medium:1-1",
@@ -1634,7 +1634,7 @@
       "rawName": "gpt-6.2-sol"
     },
     "normalizedScore": 70.25776982820281,
-    "observedAt": "2026-12-05T10:10:50.613Z",
+    "observedAt": "2026-12-08T14:53:56.855Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -1679,7 +1679,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:eb256326e54beca1d90341cacc6d00927cb239dd06b00c67064545ae319d11b0",
-      "sha256:6527fa8000d5d03468e95d6fe9378cd05c3ffe6c4c75d5c3ad2d2b0ebd51e70f"
+      "sha256:6cd64b486b22a1ae7d1e4a68dc63532e1a80dffb950701c95779bfa7748a1ee2"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:codex-gpt-6-2-sol-reasoning-xhigh:1-1",
@@ -1696,7 +1696,7 @@
       "rawName": "gpt-6.2-sol"
     },
     "normalizedScore": 72.48200922037955,
-    "observedAt": "2026-12-05T10:10:50.613Z",
+    "observedAt": "2026-12-08T14:53:56.855Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -1741,7 +1741,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:eb256326e54beca1d90341cacc6d00927cb239dd06b00c67064545ae319d11b0",
-      "sha256:6527fa8000d5d03468e95d6fe9378cd05c3ffe6c4c75d5c3ad2d2b0ebd51e70f"
+      "sha256:6cd64b486b22a1ae7d1e4a68dc63532e1a80dffb950701c95779bfa7748a1ee2"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:codex-gpt-6-astra-reasoning-high:1-1",
@@ -1758,7 +1758,7 @@
       "rawName": "gpt-6-astra"
     },
     "normalizedScore": 71.0408133332075,
-    "observedAt": "2026-12-05T10:10:50.613Z",
+    "observedAt": "2026-12-08T14:53:56.855Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -1803,7 +1803,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:eb256326e54beca1d90341cacc6d00927cb239dd06b00c67064545ae319d11b0",
-      "sha256:6527fa8000d5d03468e95d6fe9378cd05c3ffe6c4c75d5c3ad2d2b0ebd51e70f"
+      "sha256:6cd64b486b22a1ae7d1e4a68dc63532e1a80dffb950701c95779bfa7748a1ee2"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:codex-gpt-6-astra-reasoning-low:1-1",
@@ -1820,7 +1820,7 @@
       "rawName": "gpt-6-astra"
     },
     "normalizedScore": 67.87307783671909,
-    "observedAt": "2026-12-05T10:10:50.613Z",
+    "observedAt": "2026-12-08T14:53:56.855Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -1865,7 +1865,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:eb256326e54beca1d90341cacc6d00927cb239dd06b00c67064545ae319d11b0",
-      "sha256:6527fa8000d5d03468e95d6fe9378cd05c3ffe6c4c75d5c3ad2d2b0ebd51e70f"
+      "sha256:6cd64b486b22a1ae7d1e4a68dc63532e1a80dffb950701c95779bfa7748a1ee2"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:codex-gpt-6-astra-reasoning-max:1-1",
@@ -1882,7 +1882,7 @@
       "rawName": "gpt-6-astra"
     },
     "normalizedScore": 73.14293819265755,
-    "observedAt": "2026-12-05T10:10:50.613Z",
+    "observedAt": "2026-12-08T14:53:56.855Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -1927,7 +1927,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:eb256326e54beca1d90341cacc6d00927cb239dd06b00c67064545ae319d11b0",
-      "sha256:6527fa8000d5d03468e95d6fe9378cd05c3ffe6c4c75d5c3ad2d2b0ebd51e70f"
+      "sha256:6cd64b486b22a1ae7d1e4a68dc63532e1a80dffb950701c95779bfa7748a1ee2"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:codex-gpt-6-astra-reasoning-medium:1-1",
@@ -1944,7 +1944,7 @@
       "rawName": "gpt-6-astra"
     },
     "normalizedScore": 71.15833255088161,
-    "observedAt": "2026-12-05T10:10:50.613Z",
+    "observedAt": "2026-12-08T14:53:56.855Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -1989,7 +1989,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:eb256326e54beca1d90341cacc6d00927cb239dd06b00c67064545ae319d11b0",
-      "sha256:6527fa8000d5d03468e95d6fe9378cd05c3ffe6c4c75d5c3ad2d2b0ebd51e70f"
+      "sha256:6cd64b486b22a1ae7d1e4a68dc63532e1a80dffb950701c95779bfa7748a1ee2"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:codex-gpt-6-astra-reasoning-xhigh:1-1",
@@ -2006,7 +2006,7 @@
       "rawName": "gpt-6-astra"
     },
     "normalizedScore": 71.67674912501735,
-    "observedAt": "2026-12-05T10:10:50.613Z",
+    "observedAt": "2026-12-08T14:53:56.855Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -2051,7 +2051,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:eb256326e54beca1d90341cacc6d00927cb239dd06b00c67064545ae319d11b0",
-      "sha256:6527fa8000d5d03468e95d6fe9378cd05c3ffe6c4c75d5c3ad2d2b0ebd51e70f"
+      "sha256:6cd64b486b22a1ae7d1e4a68dc63532e1a80dffb950701c95779bfa7748a1ee2"
     ],
     "exclusionReason": "multiple harnesses publish this profile; not reviewed",
     "id": "agents-last-exam:agents-last-exam:codex-minimax-m3-1-flash-reasoning-max:1-1",
@@ -2068,7 +2068,7 @@
       "rawName": "minimax-m3-1-flash"
     },
     "normalizedScore": 58.9412130288703,
-    "observedAt": "2026-12-05T10:10:50.613Z",
+    "observedAt": "2026-12-08T14:53:56.855Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -2113,7 +2113,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:eb256326e54beca1d90341cacc6d00927cb239dd06b00c67064545ae319d11b0",
-      "sha256:6527fa8000d5d03468e95d6fe9378cd05c3ffe6c4c75d5c3ad2d2b0ebd51e70f"
+      "sha256:6cd64b486b22a1ae7d1e4a68dc63532e1a80dffb950701c95779bfa7748a1ee2"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:codex-qwen-4-reasoning-xhigh:1-1",
@@ -2130,7 +2130,7 @@
       "rawName": "qwen-4"
     },
     "normalizedScore": 74.38607388326207,
-    "observedAt": "2026-12-05T10:10:50.613Z",
+    "observedAt": "2026-12-08T14:53:56.855Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -2175,7 +2175,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:eb256326e54beca1d90341cacc6d00927cb239dd06b00c67064545ae319d11b0",
-      "sha256:6527fa8000d5d03468e95d6fe9378cd05c3ffe6c4c75d5c3ad2d2b0ebd51e70f"
+      "sha256:6cd64b486b22a1ae7d1e4a68dc63532e1a80dffb950701c95779bfa7748a1ee2"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:kimi-code-kimi-3-1-pro-reasoning-max:1-1",
@@ -2192,7 +2192,7 @@
       "rawName": "kimi-3.1-pro"
     },
     "normalizedScore": 74.43622682503343,
-    "observedAt": "2026-12-05T10:10:50.613Z",
+    "observedAt": "2026-12-08T14:53:56.855Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -2237,7 +2237,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:eb256326e54beca1d90341cacc6d00927cb239dd06b00c67064545ae319d11b0",
-      "sha256:6527fa8000d5d03468e95d6fe9378cd05c3ffe6c4c75d5c3ad2d2b0ebd51e70f"
+      "sha256:6cd64b486b22a1ae7d1e4a68dc63532e1a80dffb950701c95779bfa7748a1ee2"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:kimi-code-kimi-k3-reasoning-max:1-1",
@@ -2254,7 +2254,7 @@
       "rawName": "kimi-k3"
     },
     "normalizedScore": 63.0206820867545,
-    "observedAt": "2026-12-05T10:10:50.613Z",
+    "observedAt": "2026-12-08T14:53:56.855Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -2299,7 +2299,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:eb256326e54beca1d90341cacc6d00927cb239dd06b00c67064545ae319d11b0",
-      "sha256:6527fa8000d5d03468e95d6fe9378cd05c3ffe6c4c75d5c3ad2d2b0ebd51e70f"
+      "sha256:6cd64b486b22a1ae7d1e4a68dc63532e1a80dffb950701c95779bfa7748a1ee2"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:muse-code-muse-wonder-1-0-reasoning-high:1-1",
@@ -2316,7 +2316,7 @@
       "rawName": "muse-wonder-1.0"
     },
     "normalizedScore": 68.37223234342581,
-    "observedAt": "2026-12-05T10:10:50.613Z",
+    "observedAt": "2026-12-08T14:53:56.855Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -2361,7 +2361,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:eb256326e54beca1d90341cacc6d00927cb239dd06b00c67064545ae319d11b0",
-      "sha256:6527fa8000d5d03468e95d6fe9378cd05c3ffe6c4c75d5c3ad2d2b0ebd51e70f"
+      "sha256:6cd64b486b22a1ae7d1e4a68dc63532e1a80dffb950701c95779bfa7748a1ee2"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:openclaw-cli-deepseek-deepseek-v4-1-flash-1017-reasoning-high:1-1",
@@ -2378,7 +2378,7 @@
       "rawName": "deepseek-deepseek-v4-1-flash-1017"
     },
     "normalizedScore": 65.403921553791,
-    "observedAt": "2026-12-05T10:10:50.613Z",
+    "observedAt": "2026-12-08T14:53:56.855Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -2423,7 +2423,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:eb256326e54beca1d90341cacc6d00927cb239dd06b00c67064545ae319d11b0",
-      "sha256:6527fa8000d5d03468e95d6fe9378cd05c3ffe6c4c75d5c3ad2d2b0ebd51e70f"
+      "sha256:6cd64b486b22a1ae7d1e4a68dc63532e1a80dffb950701c95779bfa7748a1ee2"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:openclaw-cli-deepseek-deepseek-v4-1-flash-1017-reasoning-max:1-1",
@@ -2440,7 +2440,7 @@
       "rawName": "deepseek-deepseek-v4-1-flash-1017"
     },
     "normalizedScore": 66.64284229854064,
-    "observedAt": "2026-12-05T10:10:50.613Z",
+    "observedAt": "2026-12-08T14:53:56.855Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -2485,7 +2485,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:eb256326e54beca1d90341cacc6d00927cb239dd06b00c67064545ae319d11b0",
-      "sha256:6527fa8000d5d03468e95d6fe9378cd05c3ffe6c4c75d5c3ad2d2b0ebd51e70f"
+      "sha256:6cd64b486b22a1ae7d1e4a68dc63532e1a80dffb950701c95779bfa7748a1ee2"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:zcode-glm-5-3-reasoning-max:1-1",
@@ -2502,7 +2502,7 @@
       "rawName": "glm-5.3"
     },
     "normalizedScore": 54.38646538936561,
-    "observedAt": "2026-12-05T10:10:50.613Z",
+    "observedAt": "2026-12-08T14:53:56.855Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,

@@ -14,7 +14,7 @@
     },
     "method": "EMBEDDED_JSON",
     "requestUrl": "https://www.frontierswe.com/",
-    "retrievedAt": "2026-12-05T10:10:20.682Z",
+    "retrievedAt": "2026-12-08T14:52:50.613Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:40b90775e45fb5f1ac016600de9797586049179a2aa9c75bf75fa90fe7bedde1",
     "sourceId": "frontier-swe"

@@ -8,23 +8,23 @@
 
 | Check | Count |
 |---|---:|
-| Unique profile rows across all captured page payloads | 406 |
-| Unique profile rows in evaluation-page payloads | 145 |
-| Unique profile rows in model-detail payloads | 406 |
+| Unique profile rows across all captured page payloads | 409 |
+| Unique profile rows in evaluation-page payloads | 146 |
+| Unique profile rows in model-detail payloads | 409 |
 | Profile rows in the /models payload | 30 |
-| Eligible profile rows (2025-08-17 cutoff, including deprecated) | 308 |
-| Generated CandidateResults | 3854 |
-| Intelligence Index candidates (EXCLUDED) | 151 |
+| Eligible profile rows (2025-08-17 cutoff, including deprecated) | 311 |
+| Generated CandidateResults | 3883 |
+| Intelligence Index candidates (EXCLUDED) | 154 |
 | GDPval-AA normalized candidates | 215 |
 | Canonically unresolved candidates | 570 |
-| MEASURED_TASK cost rows | 142 |
-| API_STANDARDIZED token-price rows | 273 |
+| MEASURED_TASK cost rows | 145 |
+| API_STANDARDIZED token-price rows | 276 |
 
 ## Page composition finding
 
 - The rendered `/models` catalog total is checked separately by the refresh command; its RSC payload exposes 30 selected profile rows in this capture.
-- The evaluation-page payload union exposes 145 profiles. `/evaluations/gdpval-aa` carries 0 `gdpvalNormalized` values, so normalized GDPval-AA is read from the model-detail payload that actually carries the field.
-- The model-detail payload union exposes 406 profiles and is the source for Intelligence Index, normalized GDPval-AA, task cost, and token-price fields when present.
+- The evaluation-page payload union exposes 146 profiles. `/evaluations/gdpval-aa` carries 0 `gdpvalNormalized` values, so normalized GDPval-AA is read from the model-detail payload that actually carries the field.
+- The model-detail payload union exposes 409 profiles and is the source for Intelligence Index, normalized GDPval-AA, task cost, and token-price fields when present.
 - Missing Index, score, or cost remains absent; it is not estimated or filled with zero.
 
 ## API cross-validation
@@ -46,11 +46,11 @@ Integrated for scoring on 2026-10-28 (user decision: AA v5 additions are scored)
 | Evaluation page | Field | Benchmark ID | Candidates | Canonically resolved |
 |---|---|---|---:|---:|
 | `terminalbench-4-0` | `terminalBench40` | `terminal-bench-4-0` | 224 | 203 |
-| `terminalbench-4-1` | `terminalBench41` | `terminal-bench-4-1` | 228 | 208 |
-| `hle-diamond` | `hleDiamond` | `hle-diamond` | 174 | 160 |
-| `terminal-bench-science` | `terminalBenchScience` | `terminal-bench-science` | 165 | 158 |
-| `critpt-v2` | `critptAgentic` | `critpt-v2` | 77 | 74 |
-| `frontiercode-2-0` | `frontierCode20` | `frontier-code-2-0` | 153 | 148 |
+| `terminalbench-4-1` | `terminalBench41` | `terminal-bench-4-1` | 231 | 211 |
+| `hle-diamond` | `hleDiamond` | `hle-diamond` | 177 | 163 |
+| `terminal-bench-science` | `terminalBenchScience` | `terminal-bench-science` | 168 | 161 |
+| `critpt-v2` | `critptAgentic` | `critpt-v2` | 78 | 75 |
+| `frontiercode-2-0` | `frontierCode20` | `frontier-code-2-0` | 156 | 151 |
 
 - `frontier-code-2-0` is shared with the organizer source `frontier-code` (Cognition). AA rows are INDEPENDENT/PARTIAL_SOURCE, so the ORGANIZER row wins every overlapping profile; AA rows only fill profiles Cognition did not run.
 - `terminal-bench-4-1` is shared with the organizer source `terminal-bench`. AA rows are INDEPENDENT/PARTIAL_SOURCE, so the ORGANIZER row wins every overlapping profile; AA rows only fill profiles the organizer did not run.
@@ -59,14 +59,14 @@ Integrated for scoring on 2026-10-28 (user decision: AA v5 additions are scored)
 
 ## FrontierPhysics
 
-- Integrated for scoring on 2026-11-26 (user decision). `frontierphysics` field candidates: 41; canonically resolved: 39.
+- Integrated for scoring on 2026-11-26 (user decision). `frontierphysics` field candidates: 42; canonically resolved: 40.
 - Standalone evaluation, not part of the Intelligence Index. Score is the mean over three runs per task; Pass@1 and the verifier pass rate in `frontierphysicsBreakdown` are not materialized.
 
 ## AA-Briefcase leaderboard join
 
-- `/evaluations/aa-briefcase` leaderboard rows (display name and internal UUID, no slug): 302.
-- Joined to exactly one captured profile row with the identical `name` and release day: 234.
-- Rubric rows read from the leaderboard because no captured row of the profile carries `briefcaseBreakdown.rubricPassRate`: 118 (claude-fable-5-1-high, claude-fable-5-1-low, claude-fable-5-1-medium, claude-fable-5-2-high, claude-fable-5-2-low, claude-fable-5-2-medium, claude-fable-5-2-xhigh, claude-haiku-5-5-high, claude-haiku-5-5-low, claude-haiku-5-5-medium, claude-haiku-5-5-xhigh, claude-opus-4-7-non-reasoning, claude-opus-5-5-high, claude-opus-5-5-low, claude-opus-5-5-medium, claude-opus-5-5-xhigh, claude-opus-5-low, claude-opus-5-medium, claude-sonnet-5-5-high, claude-sonnet-5-5-low, claude-sonnet-5-5-medium, claude-sonnet-5-5-xhigh, claude-sonnet-5-high, claude-sonnet-5-low, claude-sonnet-5-medium, claude-sonnet-5-xhigh, deepseek-v4-1-flash-1017-high, deepseek-v4-1-flash-1017-non-reasoning, deepseek-v4-1-flash-non-reasoning, deepseek-v4-flash-0420-high, deepseek-v4-pro-high, deepseek-v4-pro-non-reasoning, gemini-3-5-flash-medium, gemini-3-8-flash-low, gemini-4-carbon-low, gemini-4-hydrogen-high, gemini-4-hydrogen-low, gemini-4-hydrogen-medium, gemma-4-12b, gemma-4-26b-a4b, gemma-4-e4b, glm-5-3-low, gpt-5-5-high, gpt-5-5-medium, gpt-5-6-luna-high, gpt-5-6-luna-low, gpt-5-6-luna-medium, gpt-5-6-luna-non-reasoning, gpt-5-6-luna-xhigh, gpt-5-6-sol-high, gpt-5-6-sol-low, gpt-5-6-sol-medium, gpt-5-6-sol-non-reasoning, gpt-5-6-terra-high, gpt-5-6-terra-low, gpt-5-6-terra-medium, gpt-5-6-terra-non-reasoning, gpt-5-6-terra-xhigh, gpt-6-1-sol-high, gpt-6-1-sol-medium, gpt-6-1-sol-xhigh, gpt-6-1-terra-high, gpt-6-1-terra-low, gpt-6-1-terra-medium, gpt-6-1-terra-non-reasoning, gpt-6-1-terra-xhigh, gpt-6-2-astra-high, gpt-6-2-astra-low, gpt-6-2-astra-medium, gpt-6-2-astra-xhigh, gpt-6-2-sol-high, gpt-6-2-sol-low, gpt-6-2-sol-medium, gpt-6-2-sol-xhigh, gpt-6-astra-low, gpt-6-luna-high, gpt-6-luna-low, gpt-6-luna-medium, gpt-6-luna-non-reasoning, gpt-6-luna-xhigh, gpt-6-sol-high, gpt-6-sol-low, gpt-6-sol-medium, gpt-6-sol-non-reasoning, gpt-6-sol-xhigh, granite-4-2-30b, granite-4-2-8b, grok-4-3-non-reasoning, grok-4-6-low, grok-4-6-medium, grok-4-7-high, grok-4-7-low, hypernova-60b, inkling, inkling-high, inkling-small-high, k2-horizon-32b, k2-horizon-7b, k2-horizon-mova-36b-a4b, kimi-k3-low, ling-3-0-flash-vl, mimo-v2-6-flash, mistral-large-4-medium, mistral-medium-3-5, mistral-small-4, muse-ember-xhigh, muse-glimmer, nanbeige4-3-33b, nemotron-3-5-bolt-74b-a9b, nemotron-3-5-lightning, north-mini-code, nvidia-nemotron-3-nano-30b-a3b-reasoning, quasar-1-2-358b, qwen3-5-9b, qwen3-8-27b-low, qwen3-8-27b-medium, qwen3-8-27b-non-reasoning, solar-pro4).
+- `/evaluations/aa-briefcase` leaderboard rows (display name and internal UUID, no slug): 305.
+- Joined to exactly one captured profile row with the identical `name` and release day: 237.
+- Rubric rows read from the leaderboard because no captured row of the profile carries `briefcaseBreakdown.rubricPassRate`: 120 (claude-fable-5-1-high, claude-fable-5-1-low, claude-fable-5-1-medium, claude-fable-5-2-high, claude-fable-5-2-low, claude-fable-5-2-medium, claude-fable-5-2-xhigh, claude-haiku-5-5-high, claude-haiku-5-5-low, claude-haiku-5-5-medium, claude-haiku-5-5-xhigh, claude-opus-4-7-non-reasoning, claude-opus-5-5-high, claude-opus-5-5-low, claude-opus-5-5-medium, claude-opus-5-5-xhigh, claude-opus-5-low, claude-opus-5-medium, claude-sonnet-5-5-high, claude-sonnet-5-5-low, claude-sonnet-5-5-medium, claude-sonnet-5-5-xhigh, claude-sonnet-5-high, claude-sonnet-5-low, claude-sonnet-5-medium, claude-sonnet-5-xhigh, deepseek-v4-1-flash-1017-high, deepseek-v4-1-flash-1017-non-reasoning, deepseek-v4-1-flash-non-reasoning, deepseek-v4-flash-0420-high, deepseek-v4-pro-high, deepseek-v4-pro-non-reasoning, gemini-3-5-flash-medium, gemini-3-8-flash-low, gemini-4-carbon-low, gemini-4-hydrogen-high, gemini-4-hydrogen-low, gemini-4-hydrogen-medium, gemma-4-12b, gemma-4-26b-a4b, gemma-4-e4b, glm-5-3-low, glm-5-4-high, glm-5-4-low, gpt-5-5-high, gpt-5-5-medium, gpt-5-6-luna-high, gpt-5-6-luna-low, gpt-5-6-luna-medium, gpt-5-6-luna-non-reasoning, gpt-5-6-luna-xhigh, gpt-5-6-sol-high, gpt-5-6-sol-low, gpt-5-6-sol-medium, gpt-5-6-sol-non-reasoning, gpt-5-6-terra-high, gpt-5-6-terra-low, gpt-5-6-terra-medium, gpt-5-6-terra-non-reasoning, gpt-5-6-terra-xhigh, gpt-6-1-sol-high, gpt-6-1-sol-medium, gpt-6-1-sol-xhigh, gpt-6-1-terra-high, gpt-6-1-terra-low, gpt-6-1-terra-medium, gpt-6-1-terra-non-reasoning, gpt-6-1-terra-xhigh, gpt-6-2-astra-high, gpt-6-2-astra-low, gpt-6-2-astra-medium, gpt-6-2-astra-xhigh, gpt-6-2-sol-high, gpt-6-2-sol-low, gpt-6-2-sol-medium, gpt-6-2-sol-xhigh, gpt-6-astra-low, gpt-6-luna-high, gpt-6-luna-low, gpt-6-luna-medium, gpt-6-luna-non-reasoning, gpt-6-luna-xhigh, gpt-6-sol-high, gpt-6-sol-low, gpt-6-sol-medium, gpt-6-sol-non-reasoning, gpt-6-sol-xhigh, granite-4-2-30b, granite-4-2-8b, grok-4-3-non-reasoning, grok-4-6-low, grok-4-6-medium, grok-4-7-high, grok-4-7-low, hypernova-60b, inkling, inkling-high, inkling-small-high, k2-horizon-32b, k2-horizon-7b, k2-horizon-mova-36b-a4b, kimi-k3-low, ling-3-0-flash-vl, mimo-v2-6-flash, mistral-large-4-medium, mistral-medium-3-5, mistral-small-4, muse-ember-xhigh, muse-glimmer, nanbeige4-3-33b, nemotron-3-5-bolt-74b-a9b, nemotron-3-5-lightning, north-mini-code, nvidia-nemotron-3-nano-30b-a3b-reasoning, quasar-1-2-358b, qwen3-5-9b, qwen3-8-27b-low, qwen3-8-27b-medium, qwen3-8-27b-non-reasoning, solar-pro4).
 - Profile-row rubric and leaderboard rubric disagree: 0. The profile-row value is kept.
 - Not joined: 68 names match no captured profile (no identity is inferred); 0 ambiguous; 0 release-day mismatches or missing release days.
 
@@ -85,6 +85,7 @@ This tagged section is generated deterministically for `artificial-analysis`. Ra
 | Amazon Ergo | `artificial-analysis:amazon-ergo-1-0-aa-index:intelligence-index-v5-0-2` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:ergo-1-0 |
 | Amazon Ergo | `artificial-analysis:critpt-v2:amazon-ergo` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:ergo-1-0 |
 | Amazon Ergo | `artificial-analysis:frontier-code-2-0:amazon-ergo` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:ergo-1-0 |
+| Amazon Ergo | `artificial-analysis:frontierphysics:amazon-ergo` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:ergo-1-0 |
 | Amazon Ergo | `artificial-analysis:gdp-pdf:amazon-ergo` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:ergo-1-0 |
 | Amazon Ergo | `artificial-analysis:hle-diamond:amazon-ergo` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:ergo-1-0 |
 | Amazon Ergo | `artificial-analysis:terminal-bench-4-1:amazon-ergo` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:ergo-1-0 |
@@ -487,6 +488,16 @@ This tagged section is generated deterministically for `artificial-analysis`. Ra
 | Ling 3.1 Flash 1019 | `artificial-analysis:terminal-bench-4-0:ling-3-1-flash` | — | `default` | — | — |
 | Ling 3.1 Flash 1019 | `artificial-analysis:terminal-bench-4-1:ling-3-1-flash` | — | `default` | — | — |
 | Ling 3.1 Flash 1019 | `artificial-analysis:terminal-bench-science:ling-3-1-flash` | — | `default` | — | — |
+| Ling 3.2 Flash | `artificial-analysis:aa-briefcase:ling-3-2-flash` | — | `default` | — | — |
+| Ling 3.2 Flash | `artificial-analysis:aa-omniscience:ling-3-2-flash` | — | `default` | — | — |
+| Ling 3.2 Flash | `artificial-analysis:aa-omniscience:ling-3-2-flash:index` | — | `default` | — | — |
+| Ling 3.2 Flash | `artificial-analysis:critpt-v2:ling-3-2-flash` | — | `default` | — | — |
+| Ling 3.2 Flash | `artificial-analysis:frontier-code-2-0:ling-3-2-flash` | — | `default` | — | — |
+| Ling 3.2 Flash | `artificial-analysis:gdp-pdf:ling-3-2-flash` | — | `default` | — | — |
+| Ling 3.2 Flash | `artificial-analysis:hle-diamond:ling-3-2-flash` | — | `default` | — | — |
+| Ling 3.2 Flash | `artificial-analysis:inclusionai-ling-3-2-flash-aa-index:intelligence-index-v5-0-2` | — | `default` | — | — |
+| Ling 3.2 Flash | `artificial-analysis:terminal-bench-4-1:ling-3-2-flash` | — | `default` | — | — |
+| Ling 3.2 Flash | `artificial-analysis:terminal-bench-science:ling-3-2-flash` | — | `default` | — | — |
 | Ling-3.2-air | `artificial-analysis:aa-briefcase:ling-3-2-air` | — | `default` | — | — |
 | Ling-3.2-air | `artificial-analysis:aa-omniscience:ling-3-2-air` | — | `default` | — | — |
 | Ling-3.2-air | `artificial-analysis:aa-omniscience:ling-3-2-air:index` | — | `default` | — | — |

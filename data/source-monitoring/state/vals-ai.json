@@ -421,21 +421,21 @@
       "version": null
     }
   ],
-  "checkedAt": "2026-12-05T10:14:51.740Z",
+  "checkedAt": "2026-12-08T14:54:21.338Z",
   "evidence": {
-    "artifactPath": "artifacts/sha256/35/353449571271865a1ba6c358fcce16eeef3d2b0e121d4b3d4eafd5c3bdc7bd24.html",
-    "byteLength": 327476,
+    "artifactPath": "artifacts/sha256/d1/d1d7270e95a0f2263d87e9165c0743299c42e3ac4ad422ed45d4bf173c4f8ee4.html",
+    "byteLength": 332625,
     "finalUrl": "https://www.vals.ai/benchmarks",
-    "id": "sha256:353449571271865a1ba6c358fcce16eeef3d2b0e121d4b3d4eafd5c3bdc7bd24",
+    "id": "sha256:d1d7270e95a0f2263d87e9165c0743299c42e3ac4ad422ed45d4bf173c4f8ee4",
     "mediaType": "text/html",
     "metadata": {
       "captureScope": "benchmark directory change detection"
     },
     "method": "DOM",
     "requestUrl": "https://www.vals.ai/benchmarks",
-    "retrievedAt": "2026-12-05T10:14:51.740Z",
+    "retrievedAt": "2026-12-08T14:54:21.338Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:353449571271865a1ba6c358fcce16eeef3d2b0e121d4b3d4eafd5c3bdc7bd24",
+    "sha256": "sha256:d1d7270e95a0f2263d87e9165c0743299c42e3ac4ad422ed45d4bf173c4f8ee4",
     "sourceId": "vals-ai"
   },
   "schemaVersion": "source-monitor-state-v1",
@@ -444,7 +444,7 @@
       {
         "id": "a2j",
         "includedRetainedRows": 0,
-        "includedRows": 23,
+        "includedRows": 24,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "alibaba-qwen3-8-max",
@@ -458,6 +458,7 @@
           "meta-muse-wonder-full",
           "minimax-minimax-m3",
           "minimax-minimax-m3-1-flash",
+          "minimax-minimax-m4",
           "moonshot-kimi-k3-1-pro",
           "openai-gpt-5-6-luna",
           "openai-gpt-6-1-sol",
@@ -484,6 +485,7 @@
           "[\"meta/muse_spark_1_3_max\",\"max\",null,null,null,null,null,null]",
           "[\"minimax/MiniMax-M3\",null,null,null,null,null,null,null]",
           "[\"minimax/MiniMax-M3.1-flash\",\"max\",null,null,null,null,null,null]",
+          "[\"minimax/MiniMax-M4\",\"max\",null,null,null,null,null,null]",
           "[\"openai/gpt-5.6-luna\",\"max\",null,null,null,null,null,null]",
           "[\"openai/gpt-6.1-sol\",\"max\",null,null,null,null,null,null]",
           "[\"xiaomi/mimo-v2.6-flash\",null,null,null,null,null,null,null]",
@@ -509,6 +511,7 @@
           "meta/muse_spark_1_3_max",
           "minimax/MiniMax-M3",
           "minimax/MiniMax-M3.1-flash",
+          "minimax/MiniMax-M4",
           "openai/gpt-5.6-luna",
           "openai/gpt-6.1-sol",
           "xiaomi/mimo-v2.6-flash",
@@ -516,7 +519,7 @@
           "zai/glm-5.3",
           "zai/glm-5.3-flash"
         ],
-        "rows": 23,
+        "rows": 24,
         "sourceUrls": ["https://www.vals.ai/benchmarks/a2j"],
         "versions": ["1"]
       },
@@ -739,7 +742,7 @@
       {
         "id": "autoform-hard",
         "includedRetainedRows": 0,
-        "includedRows": 8,
+        "includedRows": 9,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "anthropic-claude-fable-5-2",
@@ -747,6 +750,7 @@
           "google-gemini-4-carbon",
           "google-gemini-4-hydrogen",
           "minimax-minimax-m3-1-flash",
+          "minimax-minimax-m4",
           "openai-gpt-6-2-astra",
           "openai-gpt-6-2-sol",
           "reflection-beam-1-0"
@@ -757,6 +761,7 @@
           "[\"google/gemini-4-carbon\",\"high\",null,null,null,null,null,null]",
           "[\"google/gemini-4-hydrogen\",\"xhigh\",null,null,null,null,null,null]",
           "[\"minimax/MiniMax-M3.1-flash\",\"max\",null,null,null,null,null,null]",
+          "[\"minimax/MiniMax-M4\",\"max\",null,null,null,null,null,null]",
           "[\"openai/gpt-6.2-astra\",\"max\",null,null,null,null,null,null]",
           "[\"openai/gpt-6.2-sol\",\"max\",null,null,null,null,null,null]",
           "[\"reflection/Beam-1.0\",null,null,null,null,null,null,null]"
@@ -767,11 +772,12 @@
           "google/gemini-4-carbon",
           "google/gemini-4-hydrogen",
           "minimax/MiniMax-M3.1-flash",
+          "minimax/MiniMax-M4",
           "openai/gpt-6.2-astra",
           "openai/gpt-6.2-sol",
           "reflection/Beam-1.0"
         ],
-        "rows": 8,
+        "rows": 9,
         "sourceUrls": ["https://www.vals.ai/benchmarks/autoform_hard"],
         "versions": ["0.2"]
       },
@@ -781,6 +787,7 @@
         "includedRows": 0,
         "metrics": ["accuracy:percent:true"],
         "models": [
+          "amazon-ergo-1-0",
           "anthropic-claude-fable-5-2",
           "anthropic-claude-haiku-5-5",
           "anthropic-claude-opus-5",
@@ -795,6 +802,7 @@
           "meta-muse-spark-1-2",
           "meta-muse-wonder",
           "meta-muse-wonder-full",
+          "minimax-minimax-m4",
           "moonshot-kimi-k3-1-pro",
           "openai-gpt-5-6-luna",
           "openai-gpt-5-6-sol",
@@ -833,6 +841,7 @@
           "[\"meta/muse-wonder\",\"max\",null,\"Terminus 2\",null,null,null,null]",
           "[\"meta/muse-wonder-full\",\"max\",null,\"Terminus 2\",null,null,null,null]",
           "[\"meta/muse_spark_1_2\",\"xhigh\",null,\"Terminus 2\",null,null,null,null]",
+          "[\"minimax/MiniMax-M4\",\"max\",null,\"Terminus 2\",null,null,null,null]",
           "[\"mistralai/mistral-large-4\",\"high\",null,\"Terminus 2\",null,null,null,null]",
           "[\"openai/gpt-5.6-luna\",\"max\",null,\"Terminus 2\",null,null,null,null]",
           "[\"openai/gpt-5.6-sol\",\"max\",null,\"Terminus 2\",null,null,null,null]",
@@ -871,6 +880,7 @@
           "meta/muse-wonder",
           "meta/muse-wonder-full",
           "meta/muse_spark_1_2",
+          "minimax/MiniMax-M4",
           "mistralai/mistral-large-4",
           "openai/gpt-5.6-luna",
           "openai/gpt-5.6-sol",
@@ -887,7 +897,7 @@
           "thinkingmachines/inkling-mini-1117",
           "xiaomi/mimo-v2.6-flash"
         ],
-        "rows": 36,
+        "rows": 37,
         "sourceUrls": ["https://www.vals.ai/benchmarks/biomysterybench"],
         "versions": ["1"]
       },
@@ -1371,6 +1381,7 @@
           "meta-muse-wonder",
           "meta-muse-wonder-full",
           "minimax-minimax-m3",
+          "minimax-minimax-m4",
           "nvidia-nemotron-3-5-super-vl",
           "openai-gpt-6-1-sol",
           "openai-gpt-6-astra",
@@ -1818,9 +1829,9 @@
         "versions": ["1"]
       },
       {
-        "id": "cua-work",
+        "id": "cua-bench-work",
         "includedRetainedRows": 0,
-        "includedRows": 0,
+        "includedRows": 7,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "alibaba-qwen3-8-max",
@@ -1856,7 +1867,7 @@
       {
         "id": "cyber",
         "includedRetainedRows": 0,
-        "includedRows": 49,
+        "includedRows": 50,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "alibaba-qwen3-8-27b",
@@ -1879,6 +1890,7 @@
           "meta-muse-wonder",
           "meta-muse-wonder-full",
           "minimax-minimax-m3",
+          "minimax-minimax-m4",
           "openai-gpt-5-6-luna",
           "openai-gpt-5-6-sol",
           "openai-gpt-5-6-terra",
@@ -1929,6 +1941,7 @@
           "[\"meta/muse_spark_1_3\",\"xhigh\",null,null,null,null,null,null]",
           "[\"meta/muse_spark_1_3_max\",\"max\",null,null,null,null,null,null]",
           "[\"minimax/MiniMax-M3\",null,null,null,null,null,null,null]",
+          "[\"minimax/MiniMax-M4\",\"max\",null,null,null,null,null,null]",
           "[\"openai/gpt-5.6-luna\",\"max\",null,null,null,null,null,null]",
           "[\"openai/gpt-5.6-sol\",\"max\",null,null,null,null,null,null]",
           "[\"openai/gpt-5.6-terra\",\"max\",null,null,null,null,null,null]",
@@ -1980,6 +1993,7 @@
           "meta/muse_spark_1_3",
           "meta/muse_spark_1_3_max",
           "minimax/MiniMax-M3",
+          "minimax/MiniMax-M4",
           "openai/gpt-5.6-luna",
           "openai/gpt-5.6-sol",
           "openai/gpt-5.6-terra",
@@ -1998,7 +2012,7 @@
           "zai/glm-5.3",
           "zai/glm-5.3-flash"
         ],
-        "rows": 49,
+        "rows": 50,
         "sourceUrls": ["https://www.vals.ai/benchmarks/cyber"],
         "versions": ["1.1"]
       },
@@ -2233,6 +2247,7 @@
         "models": [
           "alibaba-qwen3-8-max",
           "alibaba-qwen4-max",
+          "amazon-ergo-1-0",
           "anthropic-claude-fable-5-1",
           "anthropic-claude-fable-5-2",
           "anthropic-claude-haiku-5-5",
@@ -2251,6 +2266,7 @@
           "meta-muse-wonder-full",
           "minimax-minimax-m3",
           "minimax-minimax-m3-1-flash",
+          "minimax-minimax-m4",
           "moonshot-kimi-k3-1-pro",
           "nvidia-nemotron-3-5-super-vl",
           "openai-gpt-6-1-sol",
@@ -2384,6 +2400,7 @@
         "metrics": ["accuracy:percent:true"],
         "models": [
           "alibaba-qwen4-max",
+          "amazon-ergo-1-0",
           "anthropic-claude-fable-5-2",
           "anthropic-claude-haiku-5-5",
           "anthropic-claude-opus-5-5",
@@ -2401,6 +2418,7 @@
           "meta-muse-wonder-full",
           "minimax-minimax-m3",
           "minimax-minimax-m3-1-flash",
+          "minimax-minimax-m4",
           "moonshot-kimi-k3-1-pro",
           "nvidia-nemotron-3-5-super-vl",
           "openai-gpt-6-1-sol",
@@ -2762,6 +2780,7 @@
         "metrics": ["accuracy:percent:true"],
         "models": [
           "alibaba-qwen4-max",
+          "amazon-ergo-1-0",
           "anthropic-claude-fable-5-2",
           "anthropic-claude-haiku-5-5",
           "anthropic-claude-opus-5-5",
@@ -2779,6 +2798,7 @@
           "meta-muse-wonder-full",
           "minimax-minimax-m3",
           "minimax-minimax-m3-1-flash",
+          "minimax-minimax-m4",
           "moonshot-kimi-k3-1-pro",
           "nvidia-nemotron-3-5-super-vl",
           "openai-gpt-6-1-sol",
@@ -3335,6 +3355,7 @@
         "metrics": ["accuracy:percent:true"],
         "models": [
           "alibaba-qwen4-max",
+          "amazon-ergo-1-0",
           "anthropic-claude-fable-5-2",
           "anthropic-claude-haiku-5-5",
           "anthropic-claude-opus-5-5",
@@ -3351,6 +3372,7 @@
           "meta-muse-wonder",
           "meta-muse-wonder-full",
           "minimax-minimax-m3-1-flash",
+          "minimax-minimax-m4",
           "moonshot-kimi-k3-1-pro",
           "nvidia-nemotron-3-5-super-vl",
           "openai-gpt-6-1-sol",
@@ -3937,7 +3959,7 @@
       {
         "id": "legal-bench",
         "includedRetainedRows": 0,
-        "includedRows": 151,
+        "includedRows": 152,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "alibaba-qwen3-6-plus",
@@ -3967,6 +3989,7 @@
           "meta-muse-spark-1-2",
           "meta-muse-wonder-full",
           "minimax-minimax-m3",
+          "minimax-minimax-m4",
           "moonshot-kimi-k2-6",
           "nvidia-nemotron-3-ultra",
           "openai-gpt-5-5",
@@ -4079,6 +4102,7 @@
           "[\"minimax/MiniMax-M2.5\",null,null,null,null,null,null,null]",
           "[\"minimax/MiniMax-M2.7\",null,null,null,null,null,null,null]",
           "[\"minimax/MiniMax-M3\",null,null,null,null,null,null,null]",
+          "[\"minimax/MiniMax-M4\",\"max\",null,null,null,null,null,null]",
           "[\"mistralai/magistral-medium-2509\",null,null,null,null,null,null,null]",
           "[\"mistralai/magistral-small-2509\",null,null,null,null,null,null,null]",
           "[\"mistralai/mistral-large-2512\",null,null,null,null,null,null,null]",
@@ -4232,6 +4256,7 @@
           "minimax/MiniMax-M2.5",
           "minimax/MiniMax-M2.7",
           "minimax/MiniMax-M3",
+          "minimax/MiniMax-M4",
           "mistralai/magistral-medium-2509",
           "mistralai/magistral-small-2509",
           "mistralai/mistral-large-2512",
@@ -4289,7 +4314,7 @@
           "zai/glm-5.3-flash",
           "zai/glm-legal"
         ],
-        "rows": 151,
+        "rows": 152,
         "sourceUrls": ["https://www.vals.ai/benchmarks/legal_bench"],
         "versions": ["1"]
       },
@@ -4300,6 +4325,7 @@
         "metrics": ["accuracy:percent:true"],
         "models": [
           "alibaba-qwen4-max",
+          "amazon-ergo-1-0",
           "anthropic-claude-fable-5-2",
           "anthropic-claude-haiku-5-5",
           "anthropic-claude-opus-5-5",
@@ -4316,6 +4342,7 @@
           "meta-muse-wonder",
           "meta-muse-wonder-full",
           "minimax-minimax-m3-1-flash",
+          "minimax-minimax-m4",
           "moonshot-kimi-k3-1-pro",
           "nvidia-nemotron-3-5-super-vl",
           "openai-gpt-6-1-sol",
@@ -4446,6 +4473,7 @@
           "alibaba-qwen3-8-27b",
           "alibaba-qwen3-8-max",
           "alibaba-qwen4-max",
+          "amazon-ergo-1-0",
           "anthropic-claude-fable-5",
           "anthropic-claude-fable-5-1",
           "anthropic-claude-fable-5-2",
@@ -4480,6 +4508,7 @@
           "meta-muse-wonder-full",
           "minimax-minimax-m3",
           "minimax-minimax-m3-1-flash",
+          "minimax-minimax-m4",
           "mistral-mistral-medium-3-5",
           "moonshot-kimi-k2-6",
           "moonshot-kimi-k3-1-pro",
@@ -5203,7 +5232,7 @@
       {
         "id": "medcode",
         "includedRetainedRows": 0,
-        "includedRows": 109,
+        "includedRows": 110,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "alibaba-qwen3-6-plus",
@@ -5235,6 +5264,7 @@
           "meta-muse-spark-1-2",
           "meta-muse-wonder-full",
           "minimax-minimax-m3",
+          "minimax-minimax-m4",
           "mistral-mistral-medium-3-5",
           "moonshot-kimi-k2-6",
           "nvidia-nemotron-3-ultra",
@@ -5332,6 +5362,7 @@
           "[\"minimax/MiniMax-M2.1\",null,null,null,null,null,null,null]",
           "[\"minimax/MiniMax-M2.7\",null,null,null,null,null,null,null]",
           "[\"minimax/MiniMax-M3\",null,null,null,null,null,null,null]",
+          "[\"minimax/MiniMax-M4\",\"max\",null,null,null,null,null,null]",
           "[\"mistralai/mistral-large-4\",\"high\",null,null,null,null,null,null]",
           "[\"mistralai/mistral-medium-3.5\",\"high\",null,null,null,null,null,null]",
           "[\"nvidia/nemotron-3-ultra-550b-a55b\",null,null,null,null,null,null,null]",
@@ -5443,6 +5474,7 @@
           "minimax/MiniMax-M2.1",
           "minimax/MiniMax-M2.7",
           "minimax/MiniMax-M3",
+          "minimax/MiniMax-M4",
           "mistralai/mistral-large-4",
           "mistralai/mistral-medium-3.5",
           "nvidia/nemotron-3-ultra-550b-a55b",
@@ -5480,7 +5512,7 @@
           "zai/glm-5.2",
           "zai/glm-5.3"
         ],
-        "rows": 109,
+        "rows": 110,
         "sourceUrls": ["https://www.vals.ai/benchmarks/medcode"],
         "versions": ["1"]
       },
@@ -5695,7 +5727,7 @@
       {
         "id": "medscribe",
         "includedRetainedRows": 0,
-        "includedRows": 111,
+        "includedRows": 112,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "alibaba-qwen3-6-plus",
@@ -5728,6 +5760,7 @@
           "meta-muse-spark-1-2",
           "meta-muse-wonder-full",
           "minimax-minimax-m3",
+          "minimax-minimax-m4",
           "mistral-mistral-medium-3-5",
           "moonshot-kimi-k2-6",
           "openai-gpt-5-5",
@@ -5827,6 +5860,7 @@
           "[\"minimax/MiniMax-M2.1\",null,null,null,null,null,null,null]",
           "[\"minimax/MiniMax-M2.7\",null,null,null,null,null,null,null]",
           "[\"minimax/MiniMax-M3\",null,null,null,null,null,null,null]",
+          "[\"minimax/MiniMax-M4\",\"max\",null,null,null,null,null,null]",
           "[\"mistralai/mistral-large-4\",\"high\",null,null,null,null,null,null]",
           "[\"mistralai/mistral-medium-3.5\",\"high\",null,null,null,null,null,null]",
           "[\"openai/gpt-5-2025-08-07\",\"high\",null,null,null,null,null,null]",
@@ -5940,6 +5974,7 @@
           "minimax/MiniMax-M2.1",
           "minimax/MiniMax-M2.7",
           "minimax/MiniMax-M3",
+          "minimax/MiniMax-M4",
           "mistralai/mistral-large-4",
           "mistralai/mistral-medium-3.5",
           "openai/gpt-5-2025-08-07",
@@ -5977,7 +6012,7 @@
           "zai/glm-5.3",
           "zai/glm-5.3-flash"
         ],
-        "rows": 111,
+        "rows": 112,
         "sourceUrls": ["https://www.vals.ai/benchmarks/medscribe"],
         "versions": ["1"]
       },
@@ -6962,6 +6997,7 @@
         "metrics": ["accuracy:percent:true"],
         "models": [
           "alibaba-qwen3-8-max",
+          "amazon-ergo-1-0",
           "anthropic-claude-fable-5-1",
           "anthropic-claude-fable-5-2",
           "anthropic-claude-haiku-5-5",
@@ -6975,6 +7011,7 @@
           "meta-muse-spark-1-3",
           "meta-muse-wonder",
           "meta-muse-wonder-full",
+          "minimax-minimax-m4",
           "moonshot-kimi-k3-1-pro",
           "openai-gpt-5-6-luna",
           "openai-gpt-5-6-sol",
@@ -7012,6 +7049,7 @@
           "[\"meta/muse-wonder\",\"max\",null,null,null,null,null,null]",
           "[\"meta/muse-wonder-full\",\"max\",null,null,null,null,null,null]",
           "[\"meta/muse_spark_1_3_max\",\"max\",null,null,null,null,null,null]",
+          "[\"minimax/MiniMax-M4\",\"max\",null,null,null,null,null,null]",
           "[\"mistralai/mistral-large-4\",\"high\",null,null,null,null,null,null]",
           "[\"openai/gpt-5.6-luna\",\"max\",null,null,null,null,null,null]",
           "[\"openai/gpt-5.6-sol\",\"max\",null,null,null,null,null,null]",
@@ -7050,6 +7088,7 @@
           "meta/muse-wonder",
           "meta/muse-wonder-full",
           "meta/muse_spark_1_3_max",
+          "minimax/MiniMax-M4",
           "mistralai/mistral-large-4",
           "openai/gpt-5.6-luna",
           "openai/gpt-5.6-sol",
@@ -7067,7 +7106,7 @@
           "xiaomi/mimo-v2.6-pro",
           "zai/glm-5.3"
         ],
-        "rows": 36,
+        "rows": 37,
         "sourceUrls": ["https://www.vals.ai/benchmarks/mysterymechanism"],
         "versions": ["1"]
       },
@@ -7122,7 +7161,7 @@
       {
         "id": "programbench",
         "includedRetainedRows": 0,
-        "includedRows": 67,
+        "includedRows": 68,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "alibaba-qwen3-6-plus",
@@ -7153,6 +7192,7 @@
           "meta-muse-spark-1-2",
           "meta-muse-spark-1-3",
           "meta-muse-wonder-full",
+          "minimax-minimax-m4",
           "moonshot-kimi-k2-6",
           "nvidia-nemotron-3-ultra",
           "openai-gpt-5-4-mini",
@@ -7219,6 +7259,7 @@
           "[\"meta/muse_spark_1_3\",\"xhigh\",null,null,null,null,null,null]",
           "[\"meta/muse_spark_1_3_max\",\"max\",null,null,null,null,null,null]",
           "[\"minimax/MiniMax-M2.7\",null,null,null,null,null,null,null]",
+          "[\"minimax/MiniMax-M4\",\"max\",null,null,null,null,null,null]",
           "[\"nvidia/nemotron-3-ultra-550b-a55b\",null,null,null,null,null,null,null]",
           "[\"openai/gpt-5.4-2026-03-05\",\"xhigh\",null,null,null,null,null,null]",
           "[\"openai/gpt-5.4-2026-03-05-high\",\"high\",null,null,null,null,null,null]",
@@ -7288,6 +7329,7 @@
           "meta/muse_spark_1_3",
           "meta/muse_spark_1_3_max",
           "minimax/MiniMax-M2.7",
+          "minimax/MiniMax-M4",
           "nvidia/nemotron-3-ultra-550b-a55b",
           "openai/gpt-5.4-2026-03-05",
           "openai/gpt-5.4-2026-03-05-high",
@@ -7314,14 +7356,14 @@
           "zai/glm-5.3",
           "zai/glm-5.3-flash"
         ],
-        "rows": 67,
+        "rows": 68,
         "sourceUrls": ["https://www.vals.ai/benchmarks/programbench"],
         "versions": ["1"]
       },
       {
         "id": "proofbench",
         "includedRetainedRows": 0,
-        "includedRows": 56,
+        "includedRows": 57,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "alibaba-qwen3-8-27b",
@@ -7346,6 +7388,7 @@
           "meta-muse-wonder",
           "meta-muse-wonder-full",
           "minimax-minimax-m3",
+          "minimax-minimax-m4",
           "mistral-mistral-medium-3-5",
           "moonshot-kimi-k3-1-pro",
           "openai-gpt-5-6-luna",
@@ -7402,6 +7445,7 @@
           "[\"meta/muse_spark_1_3\",\"xhigh\",null,null,null,null,null,null]",
           "[\"meta/muse_spark_1_3_max\",\"max\",null,null,null,null,null,null]",
           "[\"minimax/MiniMax-M3\",null,null,null,null,null,null,null]",
+          "[\"minimax/MiniMax-M4\",\"max\",null,null,null,null,null,null]",
           "[\"mistralai/mistral-large-4\",\"high\",null,null,null,null,null,null]",
           "[\"mistralai/mistral-medium-3.5\",\"high\",null,null,null,null,null,null]",
           "[\"openai/gpt-5.6-luna\",\"max\",null,null,null,null,null,null]",
@@ -7460,6 +7504,7 @@
           "meta/muse_spark_1_3",
           "meta/muse_spark_1_3_max",
           "minimax/MiniMax-M3",
+          "minimax/MiniMax-M4",
           "mistralai/mistral-large-4",
           "mistralai/mistral-medium-3.5",
           "openai/gpt-5.6-luna",
@@ -7482,14 +7527,14 @@
           "zai/glm-5.3",
           "zai/glm-5.3-flash"
         ],
-        "rows": 56,
+        "rows": 57,
         "sourceUrls": ["https://www.vals.ai/benchmarks/proof_bench"],
         "versions": ["1.1"]
       },
       {
         "id": "public-benefits-bench",
         "includedRetainedRows": 0,
-        "includedRows": 50,
+        "includedRows": 51,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "alibaba-qwen3-8-max",
@@ -7514,6 +7559,7 @@
           "meta-muse-wonder",
           "meta-muse-wonder-full",
           "minimax-minimax-m3",
+          "minimax-minimax-m4",
           "moonshot-kimi-k2-6",
           "openai-gpt-5-5",
           "openai-gpt-5-6-luna",
@@ -7563,6 +7609,7 @@
           "[\"meta/muse_spark_1_1\",\"xhigh\",null,null,null,null,null,null]",
           "[\"meta/muse_spark_1_2\",\"xhigh\",null,null,null,null,null,null]",
           "[\"minimax/MiniMax-M3\",null,null,null,null,null,null,null]",
+          "[\"minimax/MiniMax-M4\",\"max\",null,null,null,null,null,null]",
           "[\"openai/gpt-5.5\",\"xhigh\",null,null,null,null,null,null]",
           "[\"openai/gpt-5.6-luna\",\"max\",null,null,null,null,null,null]",
           "[\"openai/gpt-5.6-sol\",\"max\",null,null,null,null,null,null]",
@@ -7615,6 +7662,7 @@
           "meta/muse_spark_1_1",
           "meta/muse_spark_1_2",
           "minimax/MiniMax-M3",
+          "minimax/MiniMax-M4",
           "openai/gpt-5.5",
           "openai/gpt-5.6-luna",
           "openai/gpt-5.6-sol",
@@ -7633,7 +7681,7 @@
           "zai/glm-5.1",
           "zai/glm-5.3"
         ],
-        "rows": 50,
+        "rows": 51,
         "sourceUrls": ["https://www.vals.ai/benchmarks/public-benefits-bench"],
         "versions": ["1.1"]
       },
@@ -7835,6 +7883,7 @@
           "meta-muse-spark-open",
           "minimax-minimax-m3",
           "minimax-minimax-m3-1-flash",
+          "minimax-minimax-m4",
           "mistral-mistral-medium-3-5",
           "openai-gpt-5-6-terra",
           "openai-gpt-6-1-sol",
@@ -7866,6 +7915,7 @@
           "[\"meta/muse-spark-open\",\"xhigh\",null,null,null,null,null,null]",
           "[\"minimax/MiniMax-M3\",null,null,null,null,null,null,null]",
           "[\"minimax/MiniMax-M3.1-flash\",\"max\",null,null,null,null,null,null]",
+          "[\"minimax/MiniMax-M4\",\"max\",null,null,null,null,null,null]",
           "[\"mistralai/mistral-medium-3.5\",\"high\",null,null,null,null,null,null]",
           "[\"mistralai/mistral-small-2603\",\"high\",null,null,null,null,null,null]",
           "[\"openai/gpt-5.6-terra\",\"max\",null,null,null,null,null,null]",
@@ -7898,6 +7948,7 @@
           "meta/muse-spark-open",
           "minimax/MiniMax-M3",
           "minimax/MiniMax-M3.1-flash",
+          "minimax/MiniMax-M4",
           "mistralai/mistral-medium-3.5",
           "mistralai/mistral-small-2603",
           "openai/gpt-5.6-terra",
@@ -7909,7 +7960,7 @@
           "xiaomi/mimo-v2.6-pro",
           "zai/glm-5.3-flash"
         ],
-        "rows": 30,
+        "rows": 31,
         "sourceUrls": ["https://www.vals.ai/benchmarks/sage"],
         "versions": ["1.1"]
       },
@@ -7919,6 +7970,7 @@
         "includedRows": 0,
         "metrics": ["accuracy:percent:true"],
         "models": [
+          "amazon-ergo-1-0",
           "anthropic-claude-fable-5-2",
           "anthropic-claude-haiku-5-5",
           "anthropic-claude-opus-5",
@@ -7930,6 +7982,7 @@
           "google-gemini-4-neon",
           "meta-muse-wonder",
           "meta-muse-wonder-full",
+          "minimax-minimax-m4",
           "moonshot-kimi-k3-1-pro",
           "openai-gpt-5-6-luna",
           "openai-gpt-5-6-sol",
@@ -7964,6 +8017,7 @@
           "[\"kimi/kimi-k3.1-pro\",\"max\",null,null,null,null,null,null]",
           "[\"meta/muse-wonder\",\"max\",null,null,null,null,null,null]",
           "[\"meta/muse-wonder-full\",\"max\",null,null,null,null,null,null]",
+          "[\"minimax/MiniMax-M4\",\"max\",null,null,null,null,null,null]",
           "[\"openai/gpt-5.6-luna\",\"max\",null,null,null,null,null,null]",
           "[\"openai/gpt-5.6-sol\",\"max\",null,null,null,null,null,null]",
           "[\"openai/gpt-6-astra\",\"max\",null,null,null,null,null,null]",
@@ -7996,6 +8050,7 @@
           "kimi/kimi-k3.1-pro",
           "meta/muse-wonder",
           "meta/muse-wonder-full",
+          "minimax/MiniMax-M4",
           "openai/gpt-5.6-luna",
           "openai/gpt-5.6-sol",
           "openai/gpt-6-astra",
@@ -8010,14 +8065,14 @@
           "thinkingmachines/inkling-mini-1117",
           "xiaomi/mimo-v2.6-flash"
         ],
-        "rows": 30,
+        "rows": 31,
         "sourceUrls": ["https://www.vals.ai/benchmarks/science_index"],
         "versions": ["1.0"]
       },
       {
         "id": "skillsbench",
         "includedRetainedRows": 0,
-        "includedRows": 36,
+        "includedRows": 37,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "alibaba-qwen3-7-plus",
@@ -8036,6 +8091,7 @@
           "meta-muse-spark-1-1",
           "meta-muse-spark-1-2",
           "minimax-minimax-m3",
+          "minimax-minimax-m4",
           "openai-gpt-5-5",
           "openai-gpt-5-6-luna",
           "openai-gpt-5-6-sol",
@@ -8073,6 +8129,7 @@
           "[\"meta/muse_spark_1_1\",\"xhigh\",null,\"OpenHands\",null,null,null,null]",
           "[\"meta/muse_spark_1_2\",\"xhigh\",null,\"OpenHands\",null,null,null,null]",
           "[\"minimax/MiniMax-M3\",null,null,\"OpenHands\",null,null,null,null]",
+          "[\"minimax/MiniMax-M4\",\"max\",null,\"OpenHands\",null,null,null,null]",
           "[\"openai/gpt-5.4-2026-03-05\",\"xhigh\",null,\"OpenHands\",null,null,null,null]",
           "[\"openai/gpt-5.5\",\"xhigh\",null,\"OpenHands\",null,null,null,null]",
           "[\"openai/gpt-5.5-codex\",null,null,\"Codex\",null,null,null,null]",
@@ -8111,6 +8168,7 @@
           "meta/muse_spark_1_1",
           "meta/muse_spark_1_2",
           "minimax/MiniMax-M3",
+          "minimax/MiniMax-M4",
           "openai/gpt-5.4-2026-03-05",
           "openai/gpt-5.5",
           "openai/gpt-5.5-codex",
@@ -8124,7 +8182,7 @@
           "zai/glm-5.3",
           "zai/glm-5.3-flash"
         ],
-        "rows": 36,
+        "rows": 37,
         "sourceUrls": ["https://www.vals.ai/benchmarks/skillsbench"],
         "versions": ["1"]
       },
@@ -8148,6 +8206,7 @@
           "meta-muse-spark-1-2",
           "meta-muse-spark-1-3",
           "meta-muse-wonder-full",
+          "minimax-minimax-m4",
           "moonshot-kimi-k3-1-pro",
           "openai-gpt-5-5",
           "openai-gpt-5-6-luna",
@@ -8186,6 +8245,7 @@
           "[\"meta/muse-wonder-full\",\"max\",null,null,null,null,null,null]",
           "[\"meta/muse_spark_1_2\",\"xhigh\",null,null,null,null,null,null]",
           "[\"meta/muse_spark_1_3_max\",\"max\",null,null,null,null,null,null]",
+          "[\"minimax/MiniMax-M4\",\"max\",null,null,null,null,null,null]",
           "[\"openai/gpt-5.5\",\"xhigh\",null,null,null,null,null,null]",
           "[\"openai/gpt-5.6-luna\",\"max\",null,null,null,null,null,null]",
           "[\"openai/gpt-5.6-sol\",\"max\",null,null,null,null,null,null]",
@@ -8226,6 +8286,7 @@
           "meta/muse-wonder-full",
           "meta/muse_spark_1_2",
           "meta/muse_spark_1_3_max",
+          "minimax/MiniMax-M4",
           "openai/gpt-5.5",
           "openai/gpt-5.6-luna",
           "openai/gpt-5.6-sol",
@@ -8246,7 +8307,7 @@
           "zai/glm-5.3",
           "zai/glm-5.3-flash"
         ],
-        "rows": 38,
+        "rows": 39,
         "sourceUrls": ["https://www.vals.ai/benchmarks/srebench"],
         "versions": ["1"]
       },
@@ -8502,6 +8563,7 @@
           "meta-muse-wonder",
           "meta-muse-wonder-full",
           "minimax-minimax-m3",
+          "minimax-minimax-m4",
           "openai-gpt-6-1-sol",
           "openai-gpt-6-astra",
           "openai-gpt-6-luna",
@@ -8577,6 +8639,7 @@
           "alibaba-qwen3-8-27b",
           "alibaba-qwen3-8-max",
           "alibaba-qwen4-max",
+          "amazon-ergo-1-0",
           "anthropic-claude-fable-5",
           "anthropic-claude-fable-5-1",
           "anthropic-claude-fable-5-2",
@@ -8610,6 +8673,7 @@
           "meta-muse-wonder-full",
           "minimax-minimax-m3",
           "minimax-minimax-m3-1-flash",
+          "minimax-minimax-m4",
           "mistral-mistral-medium-3-5",
           "moonshot-kimi-k2-6",
           "moonshot-kimi-k3-1-pro",
@@ -9573,6 +9637,7 @@
         "models": [
           "alibaba-qwen3-8-max",
           "alibaba-qwen4-max",
+          "amazon-ergo-1-0",
           "anthropic-claude-fable-5",
           "anthropic-claude-fable-5-1",
           "anthropic-claude-fable-5-2",
@@ -9601,6 +9666,7 @@
           "meta-muse-wonder-full",
           "minimax-minimax-m3",
           "minimax-minimax-m3-1-flash",
+          "minimax-minimax-m4",
           "moonshot-kimi-k3-1-pro",
           "nvidia-nemotron-3-5-super-vl",
           "openai-gpt-5-4-mini",
@@ -9787,6 +9853,7 @@
         "models": [
           "alibaba-qwen3-8-27b",
           "alibaba-qwen3-8-max",
+          "amazon-ergo-1-0",
           "anthropic-claude-fable-5",
           "anthropic-claude-fable-5-1",
           "anthropic-claude-fable-5-2",
@@ -9808,6 +9875,7 @@
           "meta-muse-spark-1-3",
           "meta-muse-wonder",
           "meta-muse-wonder-full",
+          "minimax-minimax-m4",
           "moonshot-kimi-k3-1-pro",
           "openai-gpt-5-6-luna",
           "openai-gpt-5-6-sol",
@@ -9994,6 +10062,7 @@
         "metrics": ["accuracy:percent:true"],
         "models": [
           "alibaba-qwen4-max",
+          "amazon-ergo-1-0",
           "anthropic-claude-fable-5-2",
           "anthropic-claude-haiku-5-5",
           "anthropic-claude-opus-5-5",
@@ -10010,6 +10079,7 @@
           "meta-muse-wonder",
           "meta-muse-wonder-full",
           "minimax-minimax-m3-1-flash",
+          "minimax-minimax-m4",
           "moonshot-kimi-k3-1-pro",
           "nvidia-nemotron-3-5-super-vl",
           "openai-gpt-6-1-sol",
@@ -10685,7 +10755,7 @@
       {
         "id": "vibe-code-bench-1-100-v1-1",
         "includedRetainedRows": 0,
-        "includedRows": 10,
+        "includedRows": 11,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "anthropic-claude-opus-5-5",
@@ -10693,6 +10763,7 @@
           "google-gemini-4-carbon",
           "google-gemini-4-neon",
           "minimax-minimax-m3-1-flash",
+          "minimax-minimax-m4",
           "openai-gpt-6-2-astra",
           "openai-gpt-6-2-sol",
           "xai-grok-4-7",
@@ -10705,6 +10776,7 @@
           "[\"google/gemini-4-carbon\",\"high\",null,\"OpenHands\",null,null,null,null]",
           "[\"grok/grok-4.7\",\"xhigh\",null,\"OpenHands\",null,null,null,null]",
           "[\"minimax/MiniMax-M3.1-flash\",\"max\",null,\"OpenHands\",null,null,null,null]",
+          "[\"minimax/MiniMax-M4\",\"max\",null,\"OpenHands\",null,null,null,null]",
           "[\"openai/gpt-6.2-astra\",\"max\",null,\"OpenHands\",null,null,null,null]",
           "[\"openai/gpt-6.2-sol\",\"max\",null,\"OpenHands\",null,null,null,null]",
           "[\"xiaomi/mimo-v2.6-flash\",null,null,\"OpenHands\",null,null,null,null]",
@@ -10718,13 +10790,14 @@
           "google/gemini-4-carbon",
           "grok/grok-4.7",
           "minimax/MiniMax-M3.1-flash",
+          "minimax/MiniMax-M4",
           "openai/gpt-6.2-astra",
           "openai/gpt-6.2-sol",
           "xiaomi/mimo-v2.6-flash",
           "xiaomi/mimo-v2.6-pro",
           "zai/glm-5.3"
         ],
-        "rows": 11,
+        "rows": 12,
         "sourceUrls": ["https://www.vals.ai/benchmarks/vcb-1-100-v1-1"],
         "versions": ["1.1"]
       },
@@ -10735,6 +10808,7 @@
         "metrics": ["accuracy:percent:true"],
         "models": [
           "alibaba-qwen4-max",
+          "amazon-ergo-1-0",
           "anthropic-claude-fable-5",
           "anthropic-claude-fable-5-1",
           "anthropic-claude-fable-5-2",
@@ -10755,6 +10829,7 @@
           "meta-muse-wonder",
           "meta-muse-wonder-full",
           "minimax-minimax-m3-1-flash",
+          "minimax-minimax-m4",
           "moonshot-kimi-k3-1-pro",
           "nvidia-nemotron-3-5-super-vl",
           "openai-gpt-6-1-sol",
@@ -10997,7 +11072,7 @@
         "versions": ["1"]
       }
     ],
-    "observedAt": "2026-12-05T10:14:44.831Z",
+    "observedAt": "2026-12-08T14:54:03.699Z",
     "sourceId": "vals-ai"
   }
 }

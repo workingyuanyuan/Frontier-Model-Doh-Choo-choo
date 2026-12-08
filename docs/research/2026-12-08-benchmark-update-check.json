@@ -1,0 +1,569 @@
+{
+  "date": "2026-12-08",
+  "baselineCommit": "6b47fb9663f884fe5268fb67f8462438e84e02a9",
+  "baselineVersion": "sha256:7c9fd9611a4c1ab59a4e88d8fdcb5ec77b7bed58914b229bc39c7a58a4f63be5",
+  "newVersionId": "sha256:0363cdc293aa23c293cb4f4d5d3e3631df2983bbf330df0cb12caadab71a99f0",
+  "releaseRunId": "2026-12-08T16-53-51-429Z",
+  "comparedWithCapture": "2026-12-05",
+  "manifestVerification": {
+    "vendorUrls": 62,
+    "leadUrls": 57,
+    "changedFiles": 93,
+    "fetchedAt": "2026-12-08T14:05:24.152907+00:00..2026-12-08T14:05:35.270361+00:00",
+    "httpErrors": [
+      {
+        "url": "https://ai.meta.com/blog/",
+        "httpStatus": 400,
+        "error": "HTTP 400"
+      },
+      {
+        "url": "https://api-docs.deepseek.com/news/news1106",
+        "httpStatus": 404,
+        "error": "HTTP 404"
+      },
+      {
+        "url": "https://www.perplexity.ai/hub/blog/wandr-benchmark-evaluating-research-agents-that-must-search-wide-and-deep",
+        "httpStatus": 403,
+        "error": "HTTP 403"
+      },
+      {
+        "url": "https://livebench.ai/static/js/main.8a7822ea.js",
+        "httpStatus": 404,
+        "error": "HTTP 404"
+      }
+    ]
+  },
+  "officialEvidence": [
+    {
+      "url": "https://huggingface.co/inclusionAI/Ling-3.2-flash/raw/main/README.md",
+      "file": "artifacts/research/2026-12-08-benchmark-check/web/evidence/hf-ling-3.2-flash-README.md",
+      "sha256": "17f1c36d83972601bf457ba53f3ea2db2253bf3f53cc9138b28484bd5c6848c5",
+      "bytes": 7879,
+      "fetchedAt": "2026-12-08T14:40Z",
+      "httpStatus": 200
+    },
+    {
+      "url": "https://huggingface.co/api/models/inclusionAI/Ling-3.2-flash",
+      "file": "artifacts/research/2026-12-08-benchmark-check/web/evidence/hf-ling-3.2-flash-api.json",
+      "sha256": "5fec2ed91e966e7cf76db0a518f153840aab1c820b490b98646a466efbf65a1c",
+      "bytes": 26898,
+      "fetchedAt": "2026-12-08T14:40Z",
+      "httpStatus": 200
+    }
+  ],
+  "newModels": [
+    {
+      "modelId": "inclusionai-ling-3-2-flash",
+      "provider": "inclusionai",
+      "displayName": "Ling-3.2-flash",
+      "releaseDate": "2026-12-07",
+      "aaIndex": 33,
+      "aliases": [
+        "Ling-3.2-flash",
+        "inclusionAI/Ling-3.2-flash"
+      ],
+      "availability": "open weights inclusionAI/Ling-3.2-flash (MIT)"
+    }
+  ],
+  "aliasesAdded": [
+    {
+      "modelId": "alibaba-qwen3-8-max",
+      "alias": "Qwen3.8-Max",
+      "reason": "exact official spelling used by Scale RSI Bench; Scale resolver is case-sensitive"
+    }
+  ],
+  "notRegistered": [
+    {
+      "rawName": "DeepSeek V4.1 Flash",
+      "source": "scale-rsi-bench, zapier-automationbench (1.5)",
+      "reason": "no checkpoint in name; only DeepSeek V4.1 Flash 1017 is registered"
+    },
+    {
+      "rawName": "GLM-5.3",
+      "source": "scale-rsi-bench",
+      "reason": "not registered; only GLM-5.3-Flash exists; no official evidence gathered"
+    },
+    {
+      "rawName": "Hy Hy4 (High reasoning)",
+      "source": "surge-dayjob-accounting (and other Surge boards)",
+      "reason": "existing Surge naming issue, unchanged"
+    }
+  ],
+  "adoptedBenchmarks": [
+    {
+      "benchmarkId": "rsi-bench",
+      "sourceId": "scale-rsi-bench",
+      "url": "https://labs.scale.com/leaderboard/rsi-bench",
+      "role": "ORGANIZER",
+      "dimensions": [
+        "coding",
+        "agentic",
+        "reasoning"
+      ],
+      "rows": 13,
+      "decision": "user 2026-12-08"
+    },
+    {
+      "benchmarkId": "dayjob-accounting",
+      "sourceId": "surge-dayjob-accounting",
+      "url": "https://surgehq.ai/benchmarks/dayjob-accounting",
+      "role": "ORGANIZER",
+      "dimensions": [
+        "agentic",
+        "reasoning",
+        "knowledge"
+      ],
+      "rows": 23,
+      "decision": "user 2026-12-08"
+    },
+    {
+      "benchmarkId": "cua-bench-work",
+      "sourceId": "vals-ai",
+      "url": "https://www.vals.ai/benchmarks/cua_work",
+      "role": "ORGANIZER",
+      "dimensions": [
+        "agentic",
+        "reasoning"
+      ],
+      "rows": 7,
+      "decision": "user 2026-12-08"
+    },
+    {
+      "benchmarkId": "ebr-bench-before-practice",
+      "sourceId": "epoch-ai",
+      "url": "https://epoch.ai/data/benchmarks.csv",
+      "role": "ORGANIZER",
+      "dimensions": [
+        "reasoning",
+        "agentic"
+      ],
+      "rows": 25,
+      "decision": "user 2026-12-08"
+    }
+  ],
+  "versionFollowUps": [
+    {
+      "benchmarkId": "automationbench-1-5",
+      "sourceId": "zapier-automationbench",
+      "version": "1.5.3",
+      "metric": "pass^5",
+      "rows": 115,
+      "previous": "automationbench 1.0.6 kept (151 rows, archive tab)",
+      "precedent": "FrontierCode 1.1/2.0 (new task set, both scored)",
+      "decision": "agent per AGENTS.md"
+    }
+  ],
+  "benchmarkLeads": [
+    "Scale AI4Sci-Bench (new)",
+    "Vals SalesBench (community, new)",
+    "Surge Newtonometry",
+    "Scale Cooperation Bench",
+    "Vals Code Migration v1.1 (captured-not-scored since 2026-10-23)",
+    "Fireworks SII FrontierMemory v1.2 (inactive)"
+  ],
+  "codeChanges": [
+    {
+      "commit": "91c8049",
+      "change": "adopt RSI Bench, DAYJOB: Accounting, CUA-bench Work, EBR-bench (before practice)"
+    },
+    {
+      "commit": "ee17ff6",
+      "change": "follow Zapier AutomationBench 1.5 as automationbench-1-5; keep 1.0.6"
+    },
+    {
+      "commit": "e3ca7b3",
+      "change": "Epoch live-task carry-forward when the task disappears; per-task row-count report"
+    }
+  ],
+  "upstreamUnavailable": [
+    {
+      "source": "frontier-code",
+      "url": "https://cognition.com/data/frontiercode-leaderboard/data.json",
+      "httpStatus": 404,
+      "handling": "stored 1.1 rows retained (PR #104 behaviour)"
+    }
+  ],
+  "evidenceStore": "worktree copy of the main store downgraded from schema v3 (uncommitted perf/release-speedups code) to v2 by dropping snapshot_changes and its triggers; pnpm evidence init ok, 0 issues",
+  "refreshDiff": {
+    "head": "6abb32f66aa18506cf50b3034d0b1d52248a897c",
+    "changed": true,
+    "sources": [
+      {
+        "sourceId": "artificial-analysis",
+        "file": "candidates.json",
+        "added": 29,
+        "removed": 0,
+        "changed": 21,
+        "examples": [
+          "artificial-analysis:aa-briefcase:glm-5-4-high",
+          "artificial-analysis:aa-briefcase:glm-5-4-low",
+          "artificial-analysis:aa-briefcase:ling-3-2-flash",
+          "artificial-analysis:aa-omniscience:glm-5-4-high",
+          "artificial-analysis:aa-omniscience:glm-5-4-high:index"
+        ]
+      },
+      {
+        "sourceId": "artificial-analysis",
+        "file": "costs.json",
+        "added": 6,
+        "removed": 0,
+        "changed": 2,
+        "examples": [
+          "artificial-analysis:api-token-price:glm-5-4-high",
+          "artificial-analysis:api-token-price:glm-5-4-low",
+          "artificial-analysis:api-token-price:ling-3-2-flash",
+          "artificial-analysis:cost-per-intelligence-index-task:glm-5-4-high",
+          "artificial-analysis:cost-per-intelligence-index-task:glm-5-4-low"
+        ]
+      },
+      {
+        "sourceId": "artificial-analysis",
+        "file": "evidence-index.json",
+        "added": 0,
+        "removed": 0,
+        "changed": 1,
+        "examples": [
+          "URL, method, media type, capture group or metadata"
+        ]
+      },
+      {
+        "sourceId": "artificial-analysis",
+        "file": "manifest.json",
+        "added": 0,
+        "removed": 0,
+        "changed": 1,
+        "examples": [
+          "manifest fields other than lastVerifiedAt"
+        ]
+      },
+      {
+        "sourceId": "biobasicsbench",
+        "file": "candidates.json",
+        "added": 0,
+        "removed": 0,
+        "changed": 1,
+        "examples": [
+          "<row order>"
+        ]
+      },
+      {
+        "sourceId": "epoch-ai",
+        "file": "candidates.json",
+        "added": 193,
+        "removed": 167,
+        "changed": 8,
+        "examples": [
+          "epoch-ai:chess-puzzles:alibaba-qwen3-7-max-default-epoch-inspect-row-141",
+          "epoch-ai:chess-puzzles:alibaba-qwen3-8-27b-xhigh-epoch-inspect-row-3",
+          "epoch-ai:chess-puzzles:alibaba-qwen3-8-max-xhigh-epoch-inspect-row-155",
+          "epoch-ai:chess-puzzles:alibaba-qwen3-8-max-xhigh-epoch-inspect-row-167",
+          "epoch-ai:chess-puzzles:alibaba-qwen4-max-xhigh-epoch-inspect-row-6"
+        ]
+      },
+      {
+        "sourceId": "epoch-ai",
+        "file": "evidence-index.json",
+        "added": 0,
+        "removed": 0,
+        "changed": 1,
+        "examples": [
+          "URL, method, media type, capture group or metadata"
+        ]
+      },
+      {
+        "sourceId": "epoch-ai",
+        "file": "manifest.json",
+        "added": 0,
+        "removed": 0,
+        "changed": 1,
+        "examples": [
+          "manifest fields other than lastVerifiedAt"
+        ]
+      },
+      {
+        "sourceId": "frontier-code",
+        "file": "manifest.json",
+        "added": 0,
+        "removed": 0,
+        "changed": 1,
+        "examples": [
+          "manifest fields other than lastVerifiedAt"
+        ]
+      },
+      {
+        "sourceId": "livebench",
+        "file": "manifest.json",
+        "added": 0,
+        "removed": 0,
+        "changed": 1,
+        "examples": [
+          "manifest fields other than lastVerifiedAt"
+        ]
+      },
+      {
+        "sourceId": "scale-rsi-bench",
+        "file": "candidates.json",
+        "added": 13,
+        "removed": 0,
+        "changed": 0,
+        "examples": [
+          "scale-rsi-bench:rsi-bench:claude-fable-5-2-claude-code-max",
+          "scale-rsi-bench:rsi-bench:claude-opus-5-5-claude-code-max",
+          "scale-rsi-bench:rsi-bench:claude-sonnet-5-5-claude-code-max",
+          "scale-rsi-bench:rsi-bench:deepseek-v4-1-flash-terminus-2-max",
+          "scale-rsi-bench:rsi-bench:gemini-4-carbon-antigravity-sdk-high"
+        ]
+      },
+      {
+        "sourceId": "scale-rsi-bench",
+        "file": "evidence-index.json",
+        "added": 0,
+        "removed": 0,
+        "changed": 1,
+        "examples": [
+          "not in HEAD"
+        ]
+      },
+      {
+        "sourceId": "scale-rsi-bench",
+        "file": "manifest.json",
+        "added": 0,
+        "removed": 0,
+        "changed": 1,
+        "examples": [
+          "not in HEAD"
+        ]
+      },
+      {
+        "sourceId": "surge-chartography",
+        "file": "candidates.json",
+        "added": 2,
+        "removed": 0,
+        "changed": 21,
+        "examples": [
+          "surge-chartography:chartography:beam-1-0-max-reasoning",
+          "surge-chartography:chartography:glm-5-4-max-reasoning",
+          "surge-chartography:chartography:claude-sonnet-5-adaptive-max",
+          "surge-chartography:chartography:deepseek-v4-pro-max-reasoning",
+          "surge-chartography:chartography:ergo-1-0-max-reasoning"
+        ]
+      },
+      {
+        "sourceId": "surge-chartography",
+        "file": "evidence-index.json",
+        "added": 0,
+        "removed": 0,
+        "changed": 1,
+        "examples": [
+          "URL, method, media type, capture group or metadata"
+        ]
+      },
+      {
+        "sourceId": "surge-complex-constraints",
+        "file": "candidates.json",
+        "added": 2,
+        "removed": 0,
+        "changed": 7,
+        "examples": [
+          "surge-complex-constraints:complex-constraints:beam-1-0-max-reasoning",
+          "surge-complex-constraints:complex-constraints:glm-5-4-max-reasoning",
+          "surge-complex-constraints:complex-constraints:ergo-1-0-max-reasoning",
+          "surge-complex-constraints:complex-constraints:hy-hy4-preview-high-reasoning",
+          "surge-complex-constraints:complex-constraints:inkling-2-small-xhigh-reasoning"
+        ]
+      },
+      {
+        "sourceId": "surge-complex-constraints",
+        "file": "evidence-index.json",
+        "added": 0,
+        "removed": 0,
+        "changed": 1,
+        "examples": [
+          "URL, method, media type, capture group or metadata"
+        ]
+      },
+      {
+        "sourceId": "surge-complex-constraints",
+        "file": "manifest.json",
+        "added": 0,
+        "removed": 0,
+        "changed": 1,
+        "examples": [
+          "manifest fields other than lastVerifiedAt"
+        ]
+      },
+      {
+        "sourceId": "surge-dayjob-accounting",
+        "file": "candidates.json",
+        "added": 23,
+        "removed": 0,
+        "changed": 0,
+        "examples": [
+          "surge-dayjob-accounting:dayjob-accounting:beam-1-0-max-reasoning",
+          "surge-dayjob-accounting:dayjob-accounting:claude-fable-5-1-adaptive-max",
+          "surge-dayjob-accounting:dayjob-accounting:claude-fable-5-2-adaptive-max",
+          "surge-dayjob-accounting:dayjob-accounting:claude-opus-5-5-adaptive-max",
+          "surge-dayjob-accounting:dayjob-accounting:deepseek-v4-1-flash-1017-max-reasoning"
+        ]
+      },
+      {
+        "sourceId": "surge-dayjob-accounting",
+        "file": "evidence-index.json",
+        "added": 0,
+        "removed": 0,
+        "changed": 1,
+        "examples": [
+          "not in HEAD"
+        ]
+      },
+      {
+        "sourceId": "surge-dayjob-accounting",
+        "file": "manifest.json",
+        "added": 0,
+        "removed": 0,
+        "changed": 1,
+        "examples": [
+          "not in HEAD"
+        ]
+      },
+      {
+        "sourceId": "surge-dayjob-tax",
+        "file": "candidates.json",
+        "added": 2,
+        "removed": 0,
+        "changed": 0,
+        "examples": [
+          "surge-dayjob-tax:dayjob-tax:beam-1-0-max-reasoning",
+          "surge-dayjob-tax:dayjob-tax:glm-5-4-max-reasoning"
+        ]
+      },
+      {
+        "sourceId": "surge-dayjob-tax",
+        "file": "evidence-index.json",
+        "added": 0,
+        "removed": 0,
+        "changed": 1,
+        "examples": [
+          "URL, method, media type, capture group or metadata"
+        ]
+      },
+      {
+        "sourceId": "vals-ai",
+        "file": "candidates.json",
+        "added": 23,
+        "removed": 7,
+        "changed": 1415,
+        "examples": [
+          "vals-ai:a2j:minimax-minimax-m4",
+          "vals-ai:autoform-hard:minimax-minimax-m4",
+          "vals-ai:biomysterybench:minimax-minimax-m4",
+          "vals-ai:cua-bench-work:alibaba-qwen3-8-max",
+          "vals-ai:cua-bench-work:anthropic-claude-opus-5-5"
+        ]
+      },
+      {
+        "sourceId": "vals-ai",
+        "file": "costs.json",
+        "added": 23,
+        "removed": 7,
+        "changed": 1307,
+        "examples": [
+          "vals-ai:cost-per-test:a2j:minimax-minimax-m4",
+          "vals-ai:cost-per-test:autoform-hard:minimax-minimax-m4",
+          "vals-ai:cost-per-test:biomysterybench:minimax-minimax-m4",
+          "vals-ai:cost-per-test:cua-bench-work:alibaba-qwen3-8-max",
+          "vals-ai:cost-per-test:cua-bench-work:anthropic-claude-opus-5-5"
+        ]
+      },
+      {
+        "sourceId": "vals-ai",
+        "file": "evidence-index.json",
+        "added": 0,
+        "removed": 0,
+        "changed": 1,
+        "examples": [
+          "URL, method, media type, capture group or metadata"
+        ]
+      },
+      {
+        "sourceId": "vals-ai",
+        "file": "manifest.json",
+        "added": 0,
+        "removed": 0,
+        "changed": 1,
+        "examples": [
+          "manifest fields other than lastVerifiedAt"
+        ]
+      },
+      {
+        "sourceId": "zapier-automationbench",
+        "file": "candidates.json",
+        "added": 115,
+        "removed": 0,
+        "changed": 12,
+        "examples": [
+          "zapier-automationbench:automationbench-1-5:claude-fable-5-0-high-rank-60:1-5-3",
+          "zapier-automationbench:automationbench-1-5:claude-fable-5-0-low-rank-83:1-5-3",
+          "zapier-automationbench:automationbench-1-5:claude-fable-5-0-max-rank-59:1-5-3",
+          "zapier-automationbench:automationbench-1-5:claude-fable-5-0-medium-rank-80:1-5-3",
+          "zapier-automationbench:automationbench-1-5:claude-fable-5-0-xhigh-rank-63:1-5-3"
+        ]
+      },
+      {
+        "sourceId": "zapier-automationbench",
+        "file": "costs.json",
+        "added": 115,
+        "removed": 0,
+        "changed": 6,
+        "examples": [
+          "zapier-automationbench:cost-per-task:automationbench-1-5:claude-fable-5-0-high-rank-60:1-5-3",
+          "zapier-automationbench:cost-per-task:automationbench-1-5:claude-fable-5-0-low-rank-83:1-5-3",
+          "zapier-automationbench:cost-per-task:automationbench-1-5:claude-fable-5-0-max-rank-59:1-5-3",
+          "zapier-automationbench:cost-per-task:automationbench-1-5:claude-fable-5-0-medium-rank-80:1-5-3",
+          "zapier-automationbench:cost-per-task:automationbench-1-5:claude-fable-5-0-xhigh-rank-63:1-5-3"
+        ]
+      },
+      {
+        "sourceId": "zapier-automationbench",
+        "file": "evidence-index.json",
+        "added": 0,
+        "removed": 0,
+        "changed": 1,
+        "examples": [
+          "URL, method, media type, capture group or metadata"
+        ]
+      },
+      {
+        "sourceId": "zapier-automationbench",
+        "file": "manifest.json",
+        "added": 0,
+        "removed": 0,
+        "changed": 1,
+        "examples": [
+          "manifest fields other than lastVerifiedAt"
+        ]
+      }
+    ]
+  },
+  "failedReleaseRunIds": [
+    {
+      "runId": "2026-12-08T15-02-18-054Z",
+      "failedStep": "e2e",
+      "reason": "30 s test timeouts under host load ~200 from another project"
+    },
+    {
+      "runId": "2026-12-08T15-57-43-430Z",
+      "failedStep": "e2e",
+      "reason": "30 s test timeouts under host load ~100-130"
+    }
+  ],
+  "spotCheck": {
+    "worker": "gemini-4-neon-medium (agy)",
+    "samples": 42,
+    "match": 42,
+    "method": "live",
+    "rawFiles": 39,
+    "shaRecheck": "0 mismatches",
+    "seed": 20261208
+  }
+}

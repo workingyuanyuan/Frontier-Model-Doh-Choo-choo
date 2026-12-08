@@ -1,6 +1,6 @@
 {
   "catalog": null,
-  "checkedAt": "2026-12-05T10:10:41.789Z",
+  "checkedAt": "2026-12-08T14:53:38.369Z",
   "evidence": null,
   "schemaVersion": "source-monitor-state-v1",
   "snapshot": {
@@ -17,6 +17,7 @@
           "alibaba-qwen3-8-27b",
           "alibaba-qwen3-8-max",
           "alibaba-qwen4-max",
+          "amazon-ergo-1-0",
           "anthropic-claude-fable-5",
           "anthropic-claude-fable-5-1",
           "anthropic-claude-fable-5-2",
@@ -84,7 +85,8 @@
           "xai-grok-4-7",
           "zai-glm-5-1",
           "zai-glm-5-2",
-          "zai-glm-5-3-flash"
+          "zai-glm-5-3-flash",
+          "zai-glm-5-4"
         ],
         "profiles": [
           "[\"Amazon Ergo\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
@@ -727,13 +729,14 @@
       {
         "id": "chess-puzzles",
         "includedRetainedRows": 0,
-        "includedRows": 173,
+        "includedRows": 174,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "alibaba-qwen3-7-max",
           "alibaba-qwen3-8-27b",
           "alibaba-qwen3-8-max",
           "alibaba-qwen4-max",
+          "amazon-ergo-1-0",
           "anthropic-claude-fable-5",
           "anthropic-claude-fable-5-1",
           "anthropic-claude-fable-5-2",
@@ -796,7 +799,8 @@
           "xai-grok-4-7",
           "zai-glm-5-1",
           "zai-glm-5-2",
-          "zai-glm-5-3-flash"
+          "zai-glm-5-3-flash",
+          "zai-glm-5-4"
         ],
         "profiles": [
           "[\"Amazon Ergo\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
@@ -851,6 +855,7 @@
           "[\"GLM-5.2\",\"non-reasoning\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"GLM-5.3 (max)\",\"max\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"GLM-5.3-Flash (max)\",\"max\",null,\"Epoch AI Inspect\",null,null,1,null]",
+          "[\"GLM-5.4 (max)\",\"max\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"GPT-4.1 mini\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"GPT-4.1 nano\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"GPT-4.1\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
@@ -1024,6 +1029,7 @@
           "GLM-5.2",
           "GLM-5.3 (max)",
           "GLM-5.3-Flash (max)",
+          "GLM-5.4 (max)",
           "GPT-4.1",
           "GPT-4.1 mini",
           "GPT-4.1 nano",
@@ -1142,8 +1148,98 @@
           "o4-mini (low)",
           "o4-mini (medium)"
         ],
-        "rows": 175,
+        "rows": 176,
         "sourceUrls": ["https://epoch.ai/data/benchmark_data.zip"],
+        "versions": ["(unknown)"]
+      },
+      {
+        "id": "ebr-bench-before-practice",
+        "includedRetainedRows": 0,
+        "includedRows": 25,
+        "metrics": ["topline-score:percent:true"],
+        "models": [
+          "alibaba-qwen4-max",
+          "anthropic-claude-fable-5",
+          "anthropic-claude-fable-5-1",
+          "anthropic-claude-fable-5-2",
+          "anthropic-claude-haiku-5-5",
+          "anthropic-claude-opus-4-8",
+          "anthropic-claude-opus-5",
+          "anthropic-claude-opus-5-5",
+          "google-gemini-4-argon",
+          "google-gemini-4-carbon",
+          "google-gemini-4-hydrogen",
+          "google-gemini-4-neon",
+          "meta-muse-ember",
+          "meta-muse-wonder",
+          "mistral-mistral-large-4",
+          "moonshot-kimi-k3-1-pro",
+          "openai-gpt-5-5",
+          "openai-gpt-5-6-sol",
+          "openai-gpt-6-1-sol",
+          "openai-gpt-6-1-terra",
+          "openai-gpt-6-2-astra",
+          "openai-gpt-6-2-sol",
+          "openai-gpt-6-astra",
+          "openai-gpt-6-sol",
+          "xai-grok-4-6"
+        ],
+        "profiles": [
+          "[\"Claude Fable 5 (max)\",\"max\",null,null,null,null,null,null]",
+          "[\"Claude Fable 5.1 (max)\",\"max\",null,null,null,null,null,null]",
+          "[\"Claude Fable 5.2 (max)\",\"max\",null,null,null,null,null,null]",
+          "[\"Claude Haiku 5.5 (max)\",\"max\",null,null,null,null,null,null]",
+          "[\"Claude Opus 4.8\",\"max\",null,null,null,null,null,null]",
+          "[\"Claude Opus 5 (max)\",\"max\",null,null,null,null,null,null]",
+          "[\"Claude Opus 5.5 (max)\",\"max\",null,null,null,null,null,null]",
+          "[\"GPT-5.5 (xhigh)\",\"xhigh\",null,null,null,null,null,null]",
+          "[\"GPT-5.6 Sol (max)\",\"max\",null,null,null,null,null,null]",
+          "[\"GPT-6 Astra (max)\",\"max\",null,null,null,null,null,null]",
+          "[\"GPT-6 Sol (max)\",\"max\",null,null,null,null,null,null]",
+          "[\"GPT-6.1 Sol (max)\",\"max\",null,null,null,null,null,null]",
+          "[\"GPT-6.1 Terra (max)\",\"max\",null,null,null,null,null,null]",
+          "[\"GPT-6.2 Astra (max)\",\"max\",null,null,null,null,null,null]",
+          "[\"GPT-6.2 Sol (max)\",\"max\",null,null,null,null,null,null]",
+          "[\"Gemini 4 Argon (high)\",\"high\",null,null,null,null,null,null]",
+          "[\"Gemini 4 Carbon (high)\",\"high\",null,null,null,null,null,null]",
+          "[\"Gemini 4 Hydrogen (xhigh)\",\"xhigh\",null,null,null,null,null,null]",
+          "[\"Gemini 4 Neon (xhigh)\",\"xhigh\",null,null,null,null,null,null]",
+          "[\"Grok 4.6 (xhigh)\",\"xhigh\",null,null,null,null,null,null]",
+          "[\"Kimi K3.1 Pro (Together, max)\",\"max\",\"pro\",null,null,null,null,null]",
+          "[\"Mistral Large 4 (high)\",\"high\",null,null,null,null,null,null]",
+          "[\"Muse Ember (max)\",\"max\",null,null,null,null,null,null]",
+          "[\"Muse Wonder (max)\",\"max\",null,null,null,null,null,null]",
+          "[\"Qwen4-Max (xhigh)\",\"xhigh\",null,null,null,null,null,null]"
+        ],
+        "rawLabels": [
+          "Claude Fable 5 (max)",
+          "Claude Fable 5.1 (max)",
+          "Claude Fable 5.2 (max)",
+          "Claude Haiku 5.5 (max)",
+          "Claude Opus 4.8",
+          "Claude Opus 5 (max)",
+          "Claude Opus 5.5 (max)",
+          "GPT-5.5 (xhigh)",
+          "GPT-5.6 Sol (max)",
+          "GPT-6 Astra (max)",
+          "GPT-6 Sol (max)",
+          "GPT-6.1 Sol (max)",
+          "GPT-6.1 Terra (max)",
+          "GPT-6.2 Astra (max)",
+          "GPT-6.2 Sol (max)",
+          "Gemini 4 Argon (high)",
+          "Gemini 4 Carbon (high)",
+          "Gemini 4 Hydrogen (xhigh)",
+          "Gemini 4 Neon (xhigh)",
+          "Grok 4.6 (xhigh)",
+          "Kimi K3.1 Pro (Together, max)",
+          "Mistral Large 4 (high)",
+          "Muse Ember (max)",
+          "Muse Wonder (max)",
+          "Qwen4-Max (xhigh)"
+        ],
+        "rows": 25,
+        "sourceUrls": ["https://epoch.ai/data/benchmarks.csv"],
         "versions": ["(unknown)"]
       },
       {
@@ -2184,6 +2280,7 @@
           "alibaba-qwen3-7-max",
           "alibaba-qwen3-8-max",
           "alibaba-qwen4-max",
+          "amazon-ergo-1-0",
           "anthropic-claude-fable-5",
           "anthropic-claude-fable-5-1",
           "anthropic-claude-fable-5-2",
@@ -2243,7 +2340,8 @@
           "xai-grok-4-6",
           "xai-grok-4-7",
           "zai-glm-5-2",
-          "zai-glm-5-3-flash"
+          "zai-glm-5-3-flash",
+          "zai-glm-5-4"
         ],
         "profiles": [
           "[\"AI co-mathematician\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
@@ -2444,6 +2542,7 @@
           "alibaba-qwen3-7-plus",
           "alibaba-qwen3-8-max",
           "alibaba-qwen4-max",
+          "amazon-ergo-1-0",
           "anthropic-claude-fable-5",
           "anthropic-claude-fable-5-1",
           "anthropic-claude-fable-5-2",
@@ -2505,7 +2604,8 @@
           "xai-grok-4-7",
           "zai-glm-5-1",
           "zai-glm-5-2",
-          "zai-glm-5-3-flash"
+          "zai-glm-5-3-flash",
+          "zai-glm-5-4"
         ],
         "profiles": [
           "[\"Amazon Ergo\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
@@ -2823,7 +2923,8 @@
           "thinking-machines-inkling-2-mini",
           "xai-grok-4-5",
           "xai-grok-4-6",
-          "xai-grok-4-7"
+          "xai-grok-4-7",
+          "zai-glm-5-4"
         ],
         "profiles": [
           "[\"Claude Fable 5 (max)\",\"max\",null,\"Epoch AI Inspect\",null,null,1,null]",
@@ -2941,6 +3042,7 @@
           "alibaba-qwen3-8-27b",
           "alibaba-qwen3-8-max",
           "alibaba-qwen4-max",
+          "amazon-ergo-1-0",
           "anthropic-claude-fable-5",
           "anthropic-claude-fable-5-2",
           "anthropic-claude-haiku-5-5",
@@ -3005,7 +3107,8 @@
           "xai-grok-4-7",
           "zai-glm-5-1",
           "zai-glm-5-2",
-          "zai-glm-5-3-flash"
+          "zai-glm-5-3-flash",
+          "zai-glm-5-4"
         ],
         "profiles": [
           "[\"Amazon Ergo\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
@@ -3931,6 +4034,7 @@
           "alibaba-qwen3-8-27b",
           "alibaba-qwen3-8-max",
           "alibaba-qwen4-max",
+          "amazon-ergo-1-0",
           "anthropic-claude-fable-5",
           "anthropic-claude-fable-5-1",
           "anthropic-claude-fable-5-2",
@@ -3986,7 +4090,8 @@
           "xai-grok-4-6",
           "xai-grok-4-7",
           "zai-glm-5-2",
-          "zai-glm-5-3-flash"
+          "zai-glm-5-3-flash",
+          "zai-glm-5-4"
         ],
         "profiles": [
           "[\"Amazon Ergo\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
@@ -4300,6 +4405,7 @@
           "alibaba-qwen3-8-27b",
           "alibaba-qwen3-8-max",
           "alibaba-qwen4-max",
+          "amazon-ergo-1-0",
           "anthropic-claude-fable-5",
           "anthropic-claude-fable-5-1",
           "anthropic-claude-fable-5-2",
@@ -4358,7 +4464,8 @@
           "xai-grok-4-6",
           "xai-grok-4-7",
           "zai-glm-5-1",
-          "zai-glm-5-2"
+          "zai-glm-5-2",
+          "zai-glm-5-4"
         ],
         "profiles": [
           "[\"Amazon Ergo\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
@@ -4692,7 +4799,7 @@
         "versions": ["(unknown)"]
       }
     ],
-    "observedAt": "2026-12-05T10:10:40.158Z",
+    "observedAt": "2026-12-08T14:53:35.880Z",
     "sourceId": "epoch-ai"
   }
 }

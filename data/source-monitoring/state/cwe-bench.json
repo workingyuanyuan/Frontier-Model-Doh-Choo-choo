@@ -1,6 +1,6 @@
 {
   "catalog": null,
-  "checkedAt": "2026-12-05T10:11:15.640Z",
+  "checkedAt": "2026-12-08T14:55:07.437Z",
   "evidence": null,
   "schemaVersion": "source-monitor-state-v1",
   "snapshot": {
@@ -11,6 +11,7 @@
         "includedRows": 23,
         "metrics": ["pass-at-1:percent:true"],
         "models": [
+          "amazon-ergo-1-0",
           "anthropic-claude-fable-5-2",
           "anthropic-claude-opus-5-5",
           "anthropic-claude-sonnet-5-5",
@@ -84,7 +85,7 @@
         "versions": ["v2"]
       }
     ],
-    "observedAt": "2026-12-05T10:11:14.766Z",
+    "observedAt": "2026-12-08T14:55:06.055Z",
     "sourceId": "cwe-bench"
   }
 }

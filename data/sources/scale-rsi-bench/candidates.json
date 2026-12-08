@@ -1,0 +1,925 @@
+[
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "rsi-bench",
+    "benchmarkVersion": null,
+    "evidenceIds": [
+      "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866"
+    ],
+    "exclusionReason": null,
+    "id": "scale-rsi-bench:rsi-bench:claude-fable-5-2-claude-code-max",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "mean-gap-closed",
+      "name": "RSI Bench mean score (share of gap closed)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "anthropic-claude-fable-5-2",
+      "profileId": "anthropic-claude-fable-5-2-max",
+      "rawName": "Claude Fable 5.2 (claude-code) max"
+    },
+    "normalizedScore": 27.4,
+    "observedAt": "2026-12-08T14:55:33.905Z",
+    "profile": {
+      "attempts": 3,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "claude-code",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "confidenceIntervalUpper": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[1].confidenceInterval_upper",
+        "method": "NEXT_RSC"
+      },
+      "model.rawName": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[1].model",
+        "method": "NEXT_RSC"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[1].model; effort is retained only when explicitly named",
+        "method": "NEXT_RSC"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[1].model; harness named in the label",
+        "method": "NEXT_RSC"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[1].score",
+        "method": "NEXT_RSC"
+      },
+      "sourceCreatedAt": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[1].createdAt",
+        "method": "NEXT_RSC"
+      }
+    },
+    "rawScore": 27.4,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "scale-rsi-bench",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://labs.scale.com/leaderboard/rsi-bench"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "rsi-bench",
+    "benchmarkVersion": null,
+    "evidenceIds": [
+      "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866"
+    ],
+    "exclusionReason": null,
+    "id": "scale-rsi-bench:rsi-bench:claude-opus-5-5-claude-code-max",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "mean-gap-closed",
+      "name": "RSI Bench mean score (share of gap closed)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "anthropic-claude-opus-5-5",
+      "profileId": "anthropic-claude-opus-5-5-max",
+      "rawName": "Claude Opus 5.5 (claude-code) max"
+    },
+    "normalizedScore": 26.4,
+    "observedAt": "2026-12-08T14:55:33.905Z",
+    "profile": {
+      "attempts": 3,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "claude-code",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "confidenceIntervalUpper": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[2].confidenceInterval_upper",
+        "method": "NEXT_RSC"
+      },
+      "model.rawName": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[2].model",
+        "method": "NEXT_RSC"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[2].model; effort is retained only when explicitly named",
+        "method": "NEXT_RSC"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[2].model; harness named in the label",
+        "method": "NEXT_RSC"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[2].score",
+        "method": "NEXT_RSC"
+      },
+      "sourceCreatedAt": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[2].createdAt",
+        "method": "NEXT_RSC"
+      }
+    },
+    "rawScore": 26.4,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "scale-rsi-bench",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://labs.scale.com/leaderboard/rsi-bench"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "rsi-bench",
+    "benchmarkVersion": null,
+    "evidenceIds": [
+      "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866"
+    ],
+    "exclusionReason": null,
+    "id": "scale-rsi-bench:rsi-bench:claude-sonnet-5-5-claude-code-max",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "mean-gap-closed",
+      "name": "RSI Bench mean score (share of gap closed)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "anthropic-claude-sonnet-5-5",
+      "profileId": "anthropic-claude-sonnet-5-5-max",
+      "rawName": "Claude Sonnet 5.5 (claude-code) max"
+    },
+    "normalizedScore": 26.3,
+    "observedAt": "2026-12-08T14:55:33.905Z",
+    "profile": {
+      "attempts": 3,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "claude-code",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "confidenceIntervalUpper": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[3].confidenceInterval_upper",
+        "method": "NEXT_RSC"
+      },
+      "model.rawName": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[3].model",
+        "method": "NEXT_RSC"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[3].model; effort is retained only when explicitly named",
+        "method": "NEXT_RSC"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[3].model; harness named in the label",
+        "method": "NEXT_RSC"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[3].score",
+        "method": "NEXT_RSC"
+      },
+      "sourceCreatedAt": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[3].createdAt",
+        "method": "NEXT_RSC"
+      }
+    },
+    "rawScore": 26.3,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "scale-rsi-bench",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://labs.scale.com/leaderboard/rsi-bench"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "rsi-bench",
+    "benchmarkVersion": null,
+    "evidenceIds": [
+      "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866"
+    ],
+    "exclusionReason": null,
+    "id": "scale-rsi-bench:rsi-bench:deepseek-v4-1-flash-terminus-2-max",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "mean-gap-closed",
+      "name": "RSI Bench mean score (share of gap closed)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": null,
+      "profileId": null,
+      "rawName": "DeepSeek V4.1 Flash (terminus-2) max"
+    },
+    "normalizedScore": 5.3,
+    "observedAt": "2026-12-08T14:55:33.905Z",
+    "profile": {
+      "attempts": 3,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "terminus-2",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "confidenceIntervalUpper": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[11].confidenceInterval_upper",
+        "method": "NEXT_RSC"
+      },
+      "model.rawName": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[11].model",
+        "method": "NEXT_RSC"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[11].model; effort is retained only when explicitly named",
+        "method": "NEXT_RSC"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[11].model; harness named in the label",
+        "method": "NEXT_RSC"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[11].score",
+        "method": "NEXT_RSC"
+      },
+      "sourceCreatedAt": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[11].createdAt",
+        "method": "NEXT_RSC"
+      }
+    },
+    "rawScore": 5.3,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "scale-rsi-bench",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://labs.scale.com/leaderboard/rsi-bench"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "rsi-bench",
+    "benchmarkVersion": null,
+    "evidenceIds": [
+      "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866"
+    ],
+    "exclusionReason": null,
+    "id": "scale-rsi-bench:rsi-bench:gemini-4-carbon-antigravity-sdk-high",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "mean-gap-closed",
+      "name": "RSI Bench mean score (share of gap closed)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "google-gemini-4-carbon",
+      "profileId": "google-gemini-4-carbon-high",
+      "rawName": "Gemini 4 Carbon (antigravity-sdk) high"
+    },
+    "normalizedScore": 18.1,
+    "observedAt": "2026-12-08T14:55:33.905Z",
+    "profile": {
+      "attempts": 3,
+      "contextWindowTokens": null,
+      "effort": "high",
+      "harness": "antigravity-sdk",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "confidenceIntervalUpper": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[6].confidenceInterval_upper",
+        "method": "NEXT_RSC"
+      },
+      "model.rawName": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[6].model",
+        "method": "NEXT_RSC"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[6].model; effort is retained only when explicitly named",
+        "method": "NEXT_RSC"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[6].model; harness named in the label",
+        "method": "NEXT_RSC"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[6].score",
+        "method": "NEXT_RSC"
+      },
+      "sourceCreatedAt": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[6].createdAt",
+        "method": "NEXT_RSC"
+      }
+    },
+    "rawScore": 18.1,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "scale-rsi-bench",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://labs.scale.com/leaderboard/rsi-bench"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "rsi-bench",
+    "benchmarkVersion": null,
+    "evidenceIds": [
+      "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866"
+    ],
+    "exclusionReason": null,
+    "id": "scale-rsi-bench:rsi-bench:glm-5-3-terminus-2-max",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "mean-gap-closed",
+      "name": "RSI Bench mean score (share of gap closed)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": null,
+      "profileId": null,
+      "rawName": "GLM-5.3 (terminus-2) max"
+    },
+    "normalizedScore": 9.1,
+    "observedAt": "2026-12-08T14:55:33.905Z",
+    "profile": {
+      "attempts": 3,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "terminus-2",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "confidenceIntervalUpper": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[8].confidenceInterval_upper",
+        "method": "NEXT_RSC"
+      },
+      "model.rawName": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[8].model",
+        "method": "NEXT_RSC"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[8].model; effort is retained only when explicitly named",
+        "method": "NEXT_RSC"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[8].model; harness named in the label",
+        "method": "NEXT_RSC"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[8].score",
+        "method": "NEXT_RSC"
+      },
+      "sourceCreatedAt": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[8].createdAt",
+        "method": "NEXT_RSC"
+      }
+    },
+    "rawScore": 9.1,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "scale-rsi-bench",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://labs.scale.com/leaderboard/rsi-bench"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "rsi-bench",
+    "benchmarkVersion": null,
+    "evidenceIds": [
+      "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866"
+    ],
+    "exclusionReason": null,
+    "id": "scale-rsi-bench:rsi-bench:gpt-6-1-sol-codex-max",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "mean-gap-closed",
+      "name": "RSI Bench mean score (share of gap closed)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "openai-gpt-6-1-sol",
+      "profileId": "openai-gpt-6-1-sol-max",
+      "rawName": "GPT-6.1 Sol (codex) max"
+    },
+    "normalizedScore": 20.5,
+    "observedAt": "2026-12-08T14:55:33.905Z",
+    "profile": {
+      "attempts": 3,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "codex",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "confidenceIntervalUpper": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[5].confidenceInterval_upper",
+        "method": "NEXT_RSC"
+      },
+      "model.rawName": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[5].model",
+        "method": "NEXT_RSC"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[5].model; effort is retained only when explicitly named",
+        "method": "NEXT_RSC"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[5].model; harness named in the label",
+        "method": "NEXT_RSC"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[5].score",
+        "method": "NEXT_RSC"
+      },
+      "sourceCreatedAt": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[5].createdAt",
+        "method": "NEXT_RSC"
+      }
+    },
+    "rawScore": 20.5,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "scale-rsi-bench",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://labs.scale.com/leaderboard/rsi-bench"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "rsi-bench",
+    "benchmarkVersion": null,
+    "evidenceIds": [
+      "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866"
+    ],
+    "exclusionReason": null,
+    "id": "scale-rsi-bench:rsi-bench:gpt-6-2-astra-codex-max",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "mean-gap-closed",
+      "name": "RSI Bench mean score (share of gap closed)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "openai-gpt-6-2-astra",
+      "profileId": "openai-gpt-6-2-astra-max",
+      "rawName": "GPT-6.2 Astra (codex) max"
+    },
+    "normalizedScore": 29.7,
+    "observedAt": "2026-12-08T14:55:33.905Z",
+    "profile": {
+      "attempts": 3,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "codex",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "confidenceIntervalUpper": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[0].confidenceInterval_upper",
+        "method": "NEXT_RSC"
+      },
+      "model.rawName": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[0].model",
+        "method": "NEXT_RSC"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[0].model; effort is retained only when explicitly named",
+        "method": "NEXT_RSC"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[0].model; harness named in the label",
+        "method": "NEXT_RSC"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[0].score",
+        "method": "NEXT_RSC"
+      },
+      "sourceCreatedAt": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[0].createdAt",
+        "method": "NEXT_RSC"
+      }
+    },
+    "rawScore": 29.7,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "scale-rsi-bench",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://labs.scale.com/leaderboard/rsi-bench"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "rsi-bench",
+    "benchmarkVersion": null,
+    "evidenceIds": [
+      "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866"
+    ],
+    "exclusionReason": null,
+    "id": "scale-rsi-bench:rsi-bench:gpt-6-astra-codex-max",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "mean-gap-closed",
+      "name": "RSI Bench mean score (share of gap closed)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "openai-gpt-6-astra",
+      "profileId": "openai-gpt-6-astra-max",
+      "rawName": "GPT-6 Astra (codex) max"
+    },
+    "normalizedScore": 24.9,
+    "observedAt": "2026-12-08T14:55:33.905Z",
+    "profile": {
+      "attempts": 3,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "codex",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "confidenceIntervalUpper": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[4].confidenceInterval_upper",
+        "method": "NEXT_RSC"
+      },
+      "model.rawName": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[4].model",
+        "method": "NEXT_RSC"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[4].model; effort is retained only when explicitly named",
+        "method": "NEXT_RSC"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[4].model; harness named in the label",
+        "method": "NEXT_RSC"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[4].score",
+        "method": "NEXT_RSC"
+      },
+      "sourceCreatedAt": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[4].createdAt",
+        "method": "NEXT_RSC"
+      }
+    },
+    "rawScore": 24.9,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "scale-rsi-bench",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://labs.scale.com/leaderboard/rsi-bench"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "rsi-bench",
+    "benchmarkVersion": null,
+    "evidenceIds": [
+      "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866"
+    ],
+    "exclusionReason": null,
+    "id": "scale-rsi-bench:rsi-bench:grok-4-7-grok-build-xhigh",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "mean-gap-closed",
+      "name": "RSI Bench mean score (share of gap closed)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "xai-grok-4-7",
+      "profileId": "xai-grok-4-7-xhigh",
+      "rawName": "Grok 4.7 (grok-build) xhigh"
+    },
+    "normalizedScore": 4.7,
+    "observedAt": "2026-12-08T14:55:33.905Z",
+    "profile": {
+      "attempts": 3,
+      "contextWindowTokens": null,
+      "effort": "xhigh",
+      "harness": "grok-build",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "confidenceIntervalUpper": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[12].confidenceInterval_upper",
+        "method": "NEXT_RSC"
+      },
+      "model.rawName": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[12].model",
+        "method": "NEXT_RSC"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[12].model; effort is retained only when explicitly named",
+        "method": "NEXT_RSC"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[12].model; harness named in the label",
+        "method": "NEXT_RSC"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[12].score",
+        "method": "NEXT_RSC"
+      },
+      "sourceCreatedAt": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[12].createdAt",
+        "method": "NEXT_RSC"
+      }
+    },
+    "rawScore": 4.7,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "scale-rsi-bench",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://labs.scale.com/leaderboard/rsi-bench"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "rsi-bench",
+    "benchmarkVersion": null,
+    "evidenceIds": [
+      "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866"
+    ],
+    "exclusionReason": null,
+    "id": "scale-rsi-bench:rsi-bench:kimi-k3-terminus-2-max",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "mean-gap-closed",
+      "name": "RSI Bench mean score (share of gap closed)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "moonshot-kimi-k3",
+      "profileId": "moonshot-kimi-k3-max",
+      "rawName": "Kimi K3 (terminus-2) max"
+    },
+    "normalizedScore": 8.4,
+    "observedAt": "2026-12-08T14:55:33.905Z",
+    "profile": {
+      "attempts": 3,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "terminus-2",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "confidenceIntervalUpper": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[9].confidenceInterval_upper",
+        "method": "NEXT_RSC"
+      },
+      "model.rawName": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[9].model",
+        "method": "NEXT_RSC"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[9].model; effort is retained only when explicitly named",
+        "method": "NEXT_RSC"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[9].model; harness named in the label",
+        "method": "NEXT_RSC"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[9].score",
+        "method": "NEXT_RSC"
+      },
+      "sourceCreatedAt": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[9].createdAt",
+        "method": "NEXT_RSC"
+      }
+    },
+    "rawScore": 8.4,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "scale-rsi-bench",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://labs.scale.com/leaderboard/rsi-bench"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "rsi-bench",
+    "benchmarkVersion": null,
+    "evidenceIds": [
+      "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866"
+    ],
+    "exclusionReason": null,
+    "id": "scale-rsi-bench:rsi-bench:muse-wonder-muse-code-xhigh",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "mean-gap-closed",
+      "name": "RSI Bench mean score (share of gap closed)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "meta-muse-wonder",
+      "profileId": "meta-muse-wonder-xhigh",
+      "rawName": "Muse Wonder (muse-code) xhigh"
+    },
+    "normalizedScore": 15.7,
+    "observedAt": "2026-12-08T14:55:33.905Z",
+    "profile": {
+      "attempts": 3,
+      "contextWindowTokens": null,
+      "effort": "xhigh",
+      "harness": "muse-code",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "confidenceIntervalUpper": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[7].confidenceInterval_upper",
+        "method": "NEXT_RSC"
+      },
+      "model.rawName": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[7].model",
+        "method": "NEXT_RSC"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[7].model; effort is retained only when explicitly named",
+        "method": "NEXT_RSC"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[7].model; harness named in the label",
+        "method": "NEXT_RSC"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[7].score",
+        "method": "NEXT_RSC"
+      },
+      "sourceCreatedAt": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[7].createdAt",
+        "method": "NEXT_RSC"
+      }
+    },
+    "rawScore": 15.7,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "scale-rsi-bench",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://labs.scale.com/leaderboard/rsi-bench"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "rsi-bench",
+    "benchmarkVersion": null,
+    "evidenceIds": [
+      "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866"
+    ],
+    "exclusionReason": null,
+    "id": "scale-rsi-bench:rsi-bench:qwen3-8-max-terminus-2-max",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "mean-gap-closed",
+      "name": "RSI Bench mean score (share of gap closed)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "alibaba-qwen3-8-max",
+      "profileId": "alibaba-qwen3-8-max-max",
+      "rawName": "Qwen3.8-Max (terminus-2) max"
+    },
+    "normalizedScore": 7.3,
+    "observedAt": "2026-12-08T14:55:33.905Z",
+    "profile": {
+      "attempts": 3,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "terminus-2",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "confidenceIntervalUpper": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[10].confidenceInterval_upper",
+        "method": "NEXT_RSC"
+      },
+      "model.rawName": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[10].model",
+        "method": "NEXT_RSC"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[10].model; effort is retained only when explicitly named",
+        "method": "NEXT_RSC"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[10].model; harness named in the label",
+        "method": "NEXT_RSC"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[10].score",
+        "method": "NEXT_RSC"
+      },
+      "sourceCreatedAt": {
+        "evidenceId": "sha256:d0932cb4fe3005f8c9df0a7d437ddb8727cc8b247ef9c22e30bd5f786de3e866",
+        "locator": "Next RSC 14[3].children[3].entries[10].createdAt",
+        "method": "NEXT_RSC"
+      }
+    },
+    "rawScore": 7.3,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "scale-rsi-bench",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://labs.scale.com/leaderboard/rsi-bench"
+  }
+]

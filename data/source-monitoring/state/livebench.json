@@ -1,6 +1,6 @@
 {
   "catalog": null,
-  "checkedAt": "2026-12-05T10:10:10.402Z",
+  "checkedAt": "2026-12-08T14:52:25.536Z",
   "evidence": null,
   "schemaVersion": "source-monitor-state-v1",
   "snapshot": {
@@ -13,7 +13,9 @@
         "models": [
           "alibaba-qwen3-8-27b",
           "alibaba-qwen3-8-max",
+          "alibaba-qwen4-35b-a3b",
           "alibaba-qwen4-max",
+          "amazon-ergo-1-0",
           "anthropic-claude-fable-5-1",
           "anthropic-claude-fable-5-2",
           "anthropic-claude-haiku-5-5",
@@ -30,6 +32,7 @@
           "meta-muse-spark-open",
           "meta-muse-wonder",
           "minimax-minimax-m3-1-flash",
+          "minimax-minimax-m4",
           "mistral-mistral-large-4",
           "moonshot-kimi-k3",
           "moonshot-kimi-k3-1-pro",
@@ -45,7 +48,8 @@
           "thinking-machines-inkling-2-small",
           "xai-grok-4-6",
           "xai-grok-4-7",
-          "zai-glm-5-3-flash"
+          "zai-glm-5-3-flash",
+          "zai-glm-5-4"
         ],
         "profiles": [
           "[\"claude-fable-5.1\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
@@ -155,7 +159,9 @@
         "models": [
           "alibaba-qwen3-8-27b",
           "alibaba-qwen3-8-max",
+          "alibaba-qwen4-35b-a3b",
           "alibaba-qwen4-max",
+          "amazon-ergo-1-0",
           "anthropic-claude-fable-5-1",
           "anthropic-claude-fable-5-2",
           "anthropic-claude-haiku-5-5",
@@ -172,6 +178,7 @@
           "meta-muse-spark-open",
           "meta-muse-wonder",
           "minimax-minimax-m3-1-flash",
+          "minimax-minimax-m4",
           "mistral-mistral-large-4",
           "moonshot-kimi-k3",
           "moonshot-kimi-k3-1-pro",
@@ -187,7 +194,8 @@
           "thinking-machines-inkling-2-small",
           "xai-grok-4-6",
           "xai-grok-4-7",
-          "zai-glm-5-3-flash"
+          "zai-glm-5-3-flash",
+          "zai-glm-5-4"
         ],
         "profiles": [
           "[\"claude-fable-5.1\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
@@ -297,7 +305,9 @@
         "models": [
           "alibaba-qwen3-8-27b",
           "alibaba-qwen3-8-max",
+          "alibaba-qwen4-35b-a3b",
           "alibaba-qwen4-max",
+          "amazon-ergo-1-0",
           "anthropic-claude-fable-5-1",
           "anthropic-claude-fable-5-2",
           "anthropic-claude-haiku-5-5",
@@ -314,6 +324,7 @@
           "meta-muse-spark-open",
           "meta-muse-wonder",
           "minimax-minimax-m3-1-flash",
+          "minimax-minimax-m4",
           "mistral-mistral-large-4",
           "moonshot-kimi-k3",
           "moonshot-kimi-k3-1-pro",
@@ -329,7 +340,8 @@
           "thinking-machines-inkling-2-small",
           "xai-grok-4-6",
           "xai-grok-4-7",
-          "zai-glm-5-3-flash"
+          "zai-glm-5-3-flash",
+          "zai-glm-5-4"
         ],
         "profiles": [
           "[\"claude-fable-5.1\",\"max\",null,\"LiveBench 2.0\",false,null,1,null]",
@@ -439,7 +451,9 @@
         "models": [
           "alibaba-qwen3-8-27b",
           "alibaba-qwen3-8-max",
+          "alibaba-qwen4-35b-a3b",
           "alibaba-qwen4-max",
+          "amazon-ergo-1-0",
           "anthropic-claude-fable-5-1",
           "anthropic-claude-fable-5-2",
           "anthropic-claude-haiku-5-5",
@@ -456,6 +470,7 @@
           "meta-muse-spark-open",
           "meta-muse-wonder",
           "minimax-minimax-m3-1-flash",
+          "minimax-minimax-m4",
           "mistral-mistral-large-4",
           "moonshot-kimi-k3",
           "moonshot-kimi-k3-1-pro",
@@ -471,7 +486,8 @@
           "thinking-machines-inkling-2-small",
           "xai-grok-4-6",
           "xai-grok-4-7",
-          "zai-glm-5-3-flash"
+          "zai-glm-5-3-flash",
+          "zai-glm-5-4"
         ],
         "profiles": [
           "[\"claude-fable-5.1\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
@@ -1017,7 +1033,9 @@
         "models": [
           "alibaba-qwen3-8-27b",
           "alibaba-qwen3-8-max",
+          "alibaba-qwen4-35b-a3b",
           "alibaba-qwen4-max",
+          "amazon-ergo-1-0",
           "anthropic-claude-fable-5-1",
           "anthropic-claude-fable-5-2",
           "anthropic-claude-haiku-5-5",
@@ -1034,6 +1052,7 @@
           "meta-muse-spark-open",
           "meta-muse-wonder",
           "minimax-minimax-m3-1-flash",
+          "minimax-minimax-m4",
           "mistral-mistral-large-4",
           "moonshot-kimi-k3",
           "moonshot-kimi-k3-1-pro",
@@ -1049,7 +1068,8 @@
           "thinking-machines-inkling-2-small",
           "xai-grok-4-6",
           "xai-grok-4-7",
-          "zai-glm-5-3-flash"
+          "zai-glm-5-3-flash",
+          "zai-glm-5-4"
         ],
         "profiles": [
           "[\"claude-fable-5.1\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
@@ -1386,7 +1406,9 @@
           "alibaba-qwen3-8-27b",
           "alibaba-qwen3-8-flash-next",
           "alibaba-qwen3-8-max",
+          "alibaba-qwen4-35b-a3b",
           "alibaba-qwen4-max",
+          "amazon-ergo-1-0",
           "anthropic-claude-fable-5",
           "anthropic-claude-fable-5-1",
           "anthropic-claude-fable-5-2",
@@ -1421,6 +1443,7 @@
           "meta-muse-wonder",
           "minimax-minimax-m3",
           "minimax-minimax-m3-1-flash",
+          "minimax-minimax-m4",
           "mistral-mistral-large-4",
           "moonshot-kimi-k2-6",
           "moonshot-kimi-k2-7-code",
@@ -1453,7 +1476,8 @@
           "xai-grok-4-7",
           "xai-grok-build-0-1",
           "zai-glm-5-2",
-          "zai-glm-5-3-flash"
+          "zai-glm-5-3-flash",
+          "zai-glm-5-4"
         ],
         "profiles": [
           "[\"claude-fable-5-1-max-effort\",\"max\",null,null,false,null,1,null]",
@@ -1701,7 +1725,9 @@
         "models": [
           "alibaba-qwen3-8-27b",
           "alibaba-qwen3-8-max",
+          "alibaba-qwen4-35b-a3b",
           "alibaba-qwen4-max",
+          "amazon-ergo-1-0",
           "anthropic-claude-fable-5-1",
           "anthropic-claude-fable-5-2",
           "anthropic-claude-haiku-5-5",
@@ -1718,6 +1744,7 @@
           "meta-muse-spark-open",
           "meta-muse-wonder",
           "minimax-minimax-m3-1-flash",
+          "minimax-minimax-m4",
           "mistral-mistral-large-4",
           "moonshot-kimi-k3",
           "moonshot-kimi-k3-1-pro",
@@ -1733,7 +1760,8 @@
           "thinking-machines-inkling-2-small",
           "xai-grok-4-6",
           "xai-grok-4-7",
-          "zai-glm-5-3-flash"
+          "zai-glm-5-3-flash",
+          "zai-glm-5-4"
         ],
         "profiles": [
           "[\"claude-fable-5.1\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
@@ -1836,7 +1864,7 @@
         "versions": ["2026-11-06"]
       }
     ],
-    "observedAt": "2026-12-05T10:10:08.693Z",
+    "observedAt": "2026-12-08T14:52:23.517Z",
     "sourceId": "livebench"
   }
 }

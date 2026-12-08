@@ -4,6 +4,7 @@
   "benchmarkIds": [
     "aime",
     "chess-puzzles",
+    "ebr-bench-before-practice",
     "epoch-capabilities-index",
     "frontiermath",
     "frontiermath-tier-4",
@@ -24,19 +25,21 @@
   "displayName": "Epoch AI Benchmarking Hub — internal runs",
   "fallbackMethods": ["OFFICIAL_API", "DOM"],
   "fieldMapping": {
+    "benchmarks.csv task / model / mean_score / started_at": "live-only tasks: identity / rawScore / 100 / sourcePublishedAt",
     "ECI Score": "rawScore",
     "mean_score": "rawScore / 100",
     "Model version": "model/profile identity",
     "Release date": "model release metadata",
     "Started at": "sourcePublishedAt"
   },
-  "lastVerifiedAt": "2026-12-05T10:10:40.158Z",
+  "lastVerifiedAt": "2026-12-08T14:53:35.880Z",
   "notes": [
     "Only files without the _external suffix are treated as Epoch-run evidence.",
     "ECI is an Epoch-owned composite and stays EXCLUDED: selection-only evidence, never a ninth dimension.",
     "12 promoted files matched the live benchmarks.csv model set exactly.",
     "FrontierMath v1 files stay as evidence; Epoch marks them superseded by v2, which is scored under frontiermath-v2 and frontiermath-tier-4-v2.",
     "Other Epoch-run files without an approved benchmark ID stay in the raw artifact and are listed in the validation report.",
+    "EBR-bench (before practice) has no export file; its rows come from the live benchmarks.csv task of that name (user adoption 2026-12-08). The with-practice EBR-bench file stays unpromoted.",
     "Epoch Inspect harness and attempt metadata remain raw Profile provenance and do not create Product Profiles."
   ],
   "role": "INDEPENDENT",

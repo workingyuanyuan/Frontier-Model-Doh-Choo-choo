@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "data-release-receipt-v1",
+  "runId": "2026-12-08T16-53-51-429Z",
+  "status": "complete",
+  "failedStep": null,
+  "error": null,
+  "head": "6abb32f66aa18506cf50b3034d0b1d52248a897c",
+  "startedAt": "2026-12-08T16:53:51.429Z",
+  "finishedAt": "2026-12-08T16:57:09.335Z",
+  "baselineDir": "artifacts/releases/2026-12-08T16-53-51-429Z/baseline",
+  "previousVersionId": "sha256:7c9fd9611a4c1ab59a4e88d8fdcb5ec77b7bed58914b229bc39c7a58a4f63be5",
+  "versionId": "sha256:0363cdc293aa23c293cb4f4d5d3e3631df2983bbf330df0cb12caadab71a99f0",
+  "basePath": "",
+  "steps": [
+    {
+      "id": "sources",
+      "command": null,
+      "exitCode": 0,
+      "ms": 317,
+      "log": null
+    },
+    {
+      "id": "evidence",
+      "command": "pnpm -s evidence verify",
+      "exitCode": 0,
+      "ms": 52265,
+      "log": "artifacts/releases/2026-12-08T16-53-51-429Z/logs/evidence.log"
+    },
+    {
+      "id": "frontier",
+      "command": "pnpm data:generate-frontier-set",
+      "exitCode": 0,
+      "ms": 3068,
+      "log": "artifacts/releases/2026-12-08T16-53-51-429Z/logs/frontier.log"
+    },
+    {
+      "id": "product",
+      "command": "pnpm data:build-current",
+      "exitCode": 0,
+      "ms": 4739,
+      "log": "artifacts/releases/2026-12-08T16-53-51-429Z/logs/product.log"
+    },
+    {
+      "id": "fresh",
+      "command": "pnpm data:verify-fresh",
+      "exitCode": 0,
+      "ms": 5241,
+      "log": "artifacts/releases/2026-12-08T16-53-51-429Z/logs/fresh.log"
+    },
+    {
+      "id": "tests",
+      "command": "pnpm test",
+      "exitCode": 0,
+      "ms": 19886,
+      "log": "artifacts/releases/2026-12-08T16-53-51-429Z/logs/tests.log"
+    },
+    {
+      "id": "site",
+      "command": "pnpm --filter @llm-bench/bench build",
+      "exitCode": 0,
+      "ms": 42311,
+      "log": "artifacts/releases/2026-12-08T16-53-51-429Z/logs/site.log"
+    },
+    {
+      "id": "e2e",
+      "command": "pnpm e2e",
+      "exitCode": 0,
+      "ms": 69586,
+      "log": "artifacts/releases/2026-12-08T16-53-51-429Z/logs/e2e.log"
+    }
+  ],
+  "inputsDigest": "sha256:e7a984d0906f10914bf782a29bd067e1076629bc098592af4173d6a6c84619e1",
+  "outputsDigest": "sha256:142ded0f09c3884155a923a4ebe85b96d038ddd713e7bf5bd1667dfadb0d5f7b",
+  "implementationDigest": "sha256:55b131710ef1a93fce85784588ff69ebbe5e79f419dca3ef0e7bdbd3600e0ccb",
+  "exportDigest": "sha256:6b0b70a08c6113f9c9c6e696b4f7b54091799ae614f0cea7824033e3883ac8d8"
+}

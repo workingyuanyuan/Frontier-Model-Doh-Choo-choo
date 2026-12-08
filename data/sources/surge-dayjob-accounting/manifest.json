@@ -1,0 +1,26 @@
+{
+  "accessMethods": ["DOM"],
+  "baseUrl": "https://surgehq.ai/benchmarks/dayjob-accounting",
+  "benchmarkIds": ["dayjob-accounting"],
+  "completeness": {
+    "expectedCountMethod": "Compare main leaderboard rows with rendered browser count, validate one numeric score and percent marker per row, and cross-check any numeric data-score attributes against visible text.",
+    "pagination": null,
+    "visibleComparisonRequired": true
+  },
+  "displayName": "Surge AI DAYJOB Accounting",
+  "fallbackMethods": ["VISUAL"],
+  "fieldMapping": {
+    ".head-rank-table-brand + .head-rank-table-name": "model.rawName / profile.effort / profile.thinking",
+    "[data-score] numeric displayed text": "rawScore / normalizedScore"
+  },
+  "lastVerifiedAt": "2026-12-08T14:55:40.376Z",
+  "notes": [
+    "Main leaderboard Pass@1 percentages at a 95% rubric threshold over 50 accounting assignments (1,302 workspace files). Only 2 sample tasks are public; full benchmark access is by request.",
+    "Official methodology: https://surgehq.ai/blog/dayjob-accounting (2026-12-03) and https://huggingface.co/datasets/surgeai/DAYJOB-accounting. An attempt passes when it satisfies at least 95% of the assignment grading criteria; the score is the share of passing attempts. Five attempts per task: the dataset card lists 5 attempts per task in the published configuration.",
+    "Exact current per-row tools and harness for Accounting remain unconfirmed and null. Benchmark version and leaderboard publication date are unpublished."
+  ],
+  "role": "ORGANIZER",
+  "schemaVersion": "source-manifest-v1",
+  "sourceId": "surge-dayjob-accounting",
+  "targetUrls": ["https://surgehq.ai/benchmarks/dayjob-accounting"]
+}
