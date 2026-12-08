@@ -81,7 +81,7 @@ interface Payload {
 }
 
 /** Concatenate the `self.__next_f.push([1, "…"])` RSC string chunks. */
-export function decodeNextFlight(html: string): string {
+function decodeNextFlight(html: string): string {
   const chunks = [
     ...html.matchAll(/self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)/gu),
   ].map(([, literal]) => JSON.parse(literal!) as string);

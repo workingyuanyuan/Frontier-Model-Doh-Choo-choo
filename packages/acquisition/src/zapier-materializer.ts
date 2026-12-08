@@ -31,10 +31,10 @@ export const ZAPIER_ROUTE_FEATURE = 'task_completed_correctly';
 export const ZAPIER_ADOPTION_PENDING_REASON =
   'Zapier is retained as reviewed source data but is not approved for product scoring or cost aggregation until the post-N source-adoption review.';
 
-export const ZAPIER_ADOPTED_NOTE =
+const ZAPIER_ADOPTED_NOTE =
   'Adopted for product scoring and cost aggregation by user ruling on 2026-08-23. Rows are excluded only for a row-specific reason.';
 
-export const ZAPIER_UNRESOLVED_EFFORT_REASON_PREFIX =
+const ZAPIER_UNRESOLVED_EFFORT_REASON_PREFIX =
   'Unrecognised configuration segment';
 
 export const ZAPIER_PROMO_NOTE =

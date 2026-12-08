@@ -137,26 +137,6 @@ export const recordCapturedEvidence = (
   }
 };
 
-/** Persist all source files before the recoverable export updates the working tree. */
-export const publishSourceFiles = (
-  root: string,
-  sourceId: string,
-  files: SourceFiles,
-  kind = 'materialization',
-): string => {
-  const store = new EvidenceStore(root);
-  try {
-    const id = store.importSnapshot(sourceId, files, {
-      kind,
-      revision: parserRevision(),
-    });
-    store.exportSnapshot(id);
-    return id;
-  } finally {
-    store.close();
-  }
-};
-
 export interface ProcessingStats {
   hits: number;
   misses: number;

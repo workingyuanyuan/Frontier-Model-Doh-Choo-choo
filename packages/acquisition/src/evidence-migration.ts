@@ -12,7 +12,7 @@ const git = (root: string, args: string[]): string =>
     maxBuffer: 128 * 1024 * 1024,
   });
 
-export function readSourceFiles(
+function readSourceFiles(
   root: string,
   sourceId: string,
 ): Record<string, string> {

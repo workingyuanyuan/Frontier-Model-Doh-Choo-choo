@@ -31,7 +31,7 @@ export const FRONTIER_CODE_2_0_DATA_URL =
 
 export const FRONTIER_CODE_1_1_BENCHMARK_ID = 'frontier-code-1-1';
 export const FRONTIER_CODE_2_0_BENCHMARK_ID = 'frontier-code-2-0';
-export const FRONTIER_CODE_2_0_ITEM_LIST = 'FrontierCode 2.0 Leaderboard';
+const FRONTIER_CODE_2_0_ITEM_LIST = 'FrontierCode 2.0 Leaderboard';
 
 /**
  * User decision 2026-10-28: the FrontierCode 2.0 rollout cost replaces 1.1 in

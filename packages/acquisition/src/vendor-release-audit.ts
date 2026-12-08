@@ -30,7 +30,7 @@ export const REVIEWED_CURSORBENCH_CAPTURE_ID =
  * also appear in the page's changelog, so the release is read from the results
  * section label, and scores are read only from inside those sections.
  */
-export function cursorBenchResults(html: string): {
+function cursorBenchResults(html: string): {
   version: string;
   body: string;
 } {

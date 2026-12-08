@@ -4,8 +4,7 @@ import {
 } from '@llm-bench/benchmark-data';
 import { asRecord, slugify } from './materializer-utils.js';
 
-export const GBENCH_PAGE_URL =
-  'https://gertlabs.com/rankings?mode=agentic_coding';
+const GBENCH_PAGE_URL = 'https://gertlabs.com/rankings?mode=agentic_coding';
 /**
  * The page asks for this endpoint without `limit`, which returns the first
  * 100 rows. Asking for a limit above the population returns every ranked row.

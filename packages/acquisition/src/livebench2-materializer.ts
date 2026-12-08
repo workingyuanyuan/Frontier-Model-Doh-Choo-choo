@@ -57,10 +57,10 @@ export const LIVEBENCH2_SUITES = [
   },
 ] as const;
 
-export const LIVEBENCH2_HARNESS = 'LiveBench 2.0';
+const LIVEBENCH2_HARNESS = 'LiveBench 2.0';
 
 /** Metadata key in `categories.json` holding the source's Overall weights. */
-export const LIVEBENCH2_WEIGHTS_KEY = '_overall_weights';
+const LIVEBENCH2_WEIGHTS_KEY = '_overall_weights';
 
 export interface LiveBench2Release {
   /** Directory name under `data/`, e.g. `20261014`. */

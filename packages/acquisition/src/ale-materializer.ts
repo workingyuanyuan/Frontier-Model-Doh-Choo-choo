@@ -17,11 +17,11 @@ export const ALE_BENCHMARK_ID = 'agents-last-exam';
 export const ALE_ORIGIN = 'https://agents-last-exam.org';
 export const ALE_PAGE_URL = `${ALE_ORIGIN}/leaderboard`;
 /** The leaderboard page bundle fetches `${ALE_API_PATH}${version}`. */
-export const ALE_API_PATH = '/api/demo/leaderboard/';
+const ALE_API_PATH = '/api/demo/leaderboard/';
 export const ALE_API_FEATURE = '/api/demo/leaderboard/${';
 export const ALE_MULTIPLE_HARNESS_REASON =
   'multiple harnesses publish this profile; not reviewed';
-export const ALE_UNRECOGNISED_VARIANT_PREFIX = 'Unrecognised harness variant';
+const ALE_UNRECOGNISED_VARIANT_PREFIX = 'Unrecognised harness variant';
 
 export const aleApiUrl = (version: string): string =>
   `${ALE_ORIGIN}${ALE_API_PATH}v${version}`;
@@ -99,7 +99,7 @@ export interface AlePayload {
   };
 }
 
-export const ALE_PLATFORMS = ['linux', 'windows'] as const;
+const ALE_PLATFORMS = ['linux', 'windows'] as const;
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -182,7 +182,7 @@ const parseRow = (value: unknown, where: string): AleRow => {
 const rowKey = (row: Pick<AleRow, 'harness' | 'model' | 'harnessVariant'>) =>
   JSON.stringify([row.harness, row.model, row.harnessVariant]);
 
-export function parseAlePayload(jsonText: string, version: string): AlePayload {
+function parseAlePayload(jsonText: string, version: string): AlePayload {
   const parsed: unknown = JSON.parse(jsonText);
   if (!isRecord(parsed)) throw new Error('ALE payload is not an object');
   if (!Array.isArray(parsed.rows) || parsed.rows.length === 0) {

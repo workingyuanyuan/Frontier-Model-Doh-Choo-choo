@@ -103,7 +103,7 @@ export interface ArtificialAnalysisDiscrepancy {
  * structural drift. Anything within half of the API's last digit is a
  * representation difference, not a disagreement.
  */
-export const API_COMPARISON_TOLERANCE = 5e-4;
+const API_COMPARISON_TOLERANCE = 5e-4;
 const API_COMPARISON_FLOAT_EPSILON = 1e-12;
 
 export interface ArtificialAnalysisApiComparison {
@@ -998,8 +998,7 @@ const intelligenceIndexVersionFor = (
 const intelligenceIndexIdVersion = (version: string | null): string =>
   version ? slugify(version) : 'unversioned';
 
-export const ARTIFICIAL_ANALYSIS_MODELS_URL =
-  'https://artificialanalysis.ai/models';
+const ARTIFICIAL_ANALYSIS_MODELS_URL = 'https://artificialanalysis.ai/models';
 
 /**
  * A /models/<slug> detail payload carries rows for the whole catalog, not just
