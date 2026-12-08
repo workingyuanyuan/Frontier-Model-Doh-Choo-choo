@@ -6,6 +6,7 @@ import {
   parseCsv,
   resolveModel,
   slugify,
+  withCurrentIdentity,
 } from './materializer-utils.js';
 
 export const EPOCH_ECI_FILES = [
@@ -582,14 +583,134 @@ export function materializeEpoch(
           },
         });
       }
-      if (seen.size === 0)
-        throw new Error(
-          `${liveUrl} has no scored ${task.liveTaskName} rows; the task may have been renamed`,
-        );
+      // No scored rows (task renamed or removed upstream) is not an error
+      // here: retainEpochLiveTaskRows carries the previous rows forward and
+      // reports it, so the other Epoch benchmarks still refresh.
     }
   }
 
   return candidates;
+}
+
+const LIVE_TASK_LOCATOR_VERSION = /\[model="([^"]*)"\]/u;
+
+/** The Epoch model version a live-task row was materialized from. */
+const liveTaskVersion = (row: CandidateResult): string =>
+  LIVE_TASK_LOCATOR_VERSION.exec(row.provenance.rawScore?.locator ?? '')?.[1] ??
+  row.id;
+
+export interface EpochLiveTaskCheck {
+  liveTaskName: string;
+  benchmarkId: string;
+  previousRows: number;
+  /** Rows this capture materialized from `benchmarks.csv`. */
+  currentRows: number;
+  /** Previous rows carried forward because the task had no scored rows. */
+  retainedRows: number;
+  /** Previous-snapshot model versions this capture no longer has (empty
+   * when the whole task was retained). */
+  removedVersions: string[];
+  /** Retained rows whose identity the current catalog changed. */
+  reresolved: string[];
+}
+
+/**
+ * Carry forward a live-only task that `benchmarks.csv` no longer scores.
+ *
+ * When a task in EPOCH_LIVE_TASKS yields no rows (renamed or removed
+ * upstream), the previous snapshot's rows for its benchmark are kept with the
+ * same IDs, scores, observedAt and Evidence (AGENTS.md: keep existing data
+ * when a source removes a benchmark); only canonical model and profile ID are
+ * re-resolved against the current catalog, as for other preserved rows
+ * (`withCurrentIdentity`). A task that still has rows replaces its previous
+ * rows; the model versions it lost are reported, not retained.
+ */
+export function retainEpochLiveTaskRows(
+  current: readonly CandidateResult[],
+  previous: readonly CandidateResult[],
+): { candidates: CandidateResult[]; checks: EpochLiveTaskCheck[] } {
+  const candidates = [...current];
+  const checks = EPOCH_LIVE_TASKS.map((task): EpochLiveTaskCheck => {
+    const ofTask = (rows: readonly CandidateResult[]) =>
+      rows.filter(
+        (row) =>
+          row.sourceId === 'epoch-ai' && row.benchmarkId === task.benchmarkId,
+      );
+    const currentRows = ofTask(current);
+    const previousRows = ofTask(previous);
+    const base = {
+      liveTaskName: task.liveTaskName,
+      benchmarkId: task.benchmarkId,
+      previousRows: previousRows.length,
+      currentRows: currentRows.length,
+    };
+    if (currentRows.length === 0 && previousRows.length > 0) {
+      const { rows, changes } = withCurrentIdentity(previousRows, (row) => ({
+        ...resolveModel(row.model.rawName, 'epoch-ai'),
+        // Effort comes from the model version suffix, not the catalog.
+        effort: row.profile.effort,
+      }));
+      candidates.push(...rows);
+      return {
+        ...base,
+        retainedRows: rows.length,
+        removedVersions: [],
+        reresolved: rows.flatMap(({ id }) => changes.get(id) ?? []),
+      };
+    }
+    const currentVersions = new Set(currentRows.map(liveTaskVersion));
+    return {
+      ...base,
+      retainedRows: 0,
+      removedVersions: previousRows
+        .map(liveTaskVersion)
+        .filter((version) => !currentVersions.has(version))
+        .toSorted((left, right) => left.localeCompare(right)),
+      reresolved: [],
+    };
+  });
+  return { candidates, checks };
+}
+
+/** Validation-report section: per live-only task, rows against the previous
+ * snapshot, with a warning for each retained task or dropped model version. */
+export function epochLiveTaskReport(
+  checks: readonly EpochLiveTaskCheck[],
+): string {
+  const notes = checks.flatMap((check) => [
+    ...(check.retainedRows > 0
+      ? [
+          `- WARNING: \`benchmarks.csv\` has no scored ${check.liveTaskName} rows (renamed or removed upstream). The previous snapshot's ${check.retainedRows} \`${check.benchmarkId}\` rows are retained unchanged (IDs, scores, observedAt and Evidence); check whether Epoch renamed the task.`,
+        ]
+      : []),
+    ...(check.currentRows === 0 && check.previousRows === 0
+      ? [
+          `- WARNING: \`benchmarks.csv\` has no scored ${check.liveTaskName} rows and the previous snapshot has none to retain, so \`${check.benchmarkId}\` has no rows.`,
+        ]
+      : []),
+    ...(check.removedVersions.length > 0
+      ? [
+          `- WARNING: ${check.removedVersions.length} ${check.liveTaskName} model version(s) in the previous snapshot are no longer in \`benchmarks.csv\` and were dropped: ${check.removedVersions.map((version) => `\`${version}\``).join(', ')}.`,
+        ]
+      : []),
+    ...(check.reresolved.length > 0
+      ? [
+          `- Retained ${check.liveTaskName} rows re-resolved against the current model catalog (scores and Evidence unchanged): ${check.reresolved.join('; ')}.`,
+        ]
+      : []),
+  ]);
+  return [
+    '| Live-only task | Benchmark ID | Previous rows | Rows | Retained | Removed versions |',
+    '|---|---|---:|---:|---:|---:|',
+    ...checks.map(
+      (check) =>
+        `| ${check.liveTaskName} | \`${check.benchmarkId}\` | ${check.previousRows} | ${check.currentRows + check.retainedRows} | ${check.retainedRows} | ${check.removedVersions.length} |`,
+    ),
+    '',
+    ...(notes.length > 0
+      ? notes
+      : ['- Every previous live-only task row is still published.']),
+  ].join('\n');
 }
 
 const resolveEpochProfile = (displayName: string, version: string) => {

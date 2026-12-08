@@ -94,7 +94,11 @@ import {
   FRONTIER_SWE_PAGE_URL,
   materializeFrontierSwe,
 } from './frontier-swe-materializer.js';
-import { EPOCH_LIVE_URL, materializeEpoch } from './epoch-materializer.js';
+import {
+  EPOCH_LIVE_URL,
+  materializeEpoch,
+  retainEpochLiveTaskRows,
+} from './epoch-materializer.js';
 import {
   materializeArcPrize,
   ARC_PRIZE_EVALUATIONS_URL,
@@ -406,6 +410,7 @@ function rebuildSnapshots(
             : {}),
           ...([
             'artificial-analysis',
+            'epoch-ai',
             'surge-complex-constraints',
             'surge-riemann',
           ].includes(src.id)
@@ -674,20 +679,36 @@ function rebuildSnapshots(
             const archive = evidenceFor(
               'https://epoch.ai/data/benchmark_data.zip',
             );
-            const live = evidenceFor(EPOCH_LIVE_URL);
-            candidates = materializeEpoch(
-              readFileSync(join(repoRoot, archive.artifactPath)),
-              archive.retrievedAt,
-              {
-                evidenceId: archive.id,
-                sourceUrl: archive.requestUrl,
-                live: {
-                  csv: evidenceText(live),
-                  evidenceId: live.id,
-                  sourceUrl: live.requestUrl,
+            // The index also keeps older benchmarks.csv captures that retained
+            // live-task rows cite; the current capture is the latest one.
+            const live =
+              evidenceList
+                .filter(({ requestUrl }) => requestUrl === EPOCH_LIVE_URL)
+                .toSorted((left, right) =>
+                  right.retrievedAt.localeCompare(left.retrievedAt),
+                )[0] ?? evidenceFor(EPOCH_LIVE_URL);
+            // Same carry-forward as the online refresh, against the saved
+            // snapshot: a live-only task with no scored rows keeps its rows.
+            candidates = retainEpochLiveTaskRows(
+              materializeEpoch(
+                readFileSync(join(repoRoot, archive.artifactPath)),
+                archive.retrievedAt,
+                {
+                  evidenceId: archive.id,
+                  sourceUrl: archive.requestUrl,
+                  live: {
+                    csv: evidenceText(live),
+                    evidenceId: live.id,
+                    sourceUrl: live.requestUrl,
+                  },
                 },
-              },
-            );
+              ),
+              baseline['candidates.json']
+                ? CandidateResultSchema.array().parse(
+                    JSON.parse(baseline['candidates.json']),
+                  )
+                : [],
+            ).candidates;
             // The archived capture report contains cross-channel checks that an
             // offline identity replay cannot recreate. Retain those checks and update
             // only current materialization counts; effort reports are upserted below.
