@@ -1208,7 +1208,7 @@ describe('cost chart view model', () => {
             : sourceId === 'frontier-code'
               ? 'frontier-code-2-0'
               : sourceId === 'zapier-automationbench'
-                ? 'automationbench'
+                ? 'automationbench-1-5'
                 : 'arc-agi-2';
       const sourceEffort = profileId.endsWith('-non-reasoning')
         ? 'non-reasoning'
@@ -1266,7 +1266,7 @@ describe('cost chart view model', () => {
             : sourceId === 'frontier-code'
               ? 'frontier-code-2-0'
               : sourceId === 'zapier-automationbench'
-                ? 'automationbench'
+                ? 'automationbench-1-5'
                 : 'arc-agi-2',
       evidenceIds: [`sha256:${String(index).padStart(64, '0')}`],
     });
@@ -1496,7 +1496,7 @@ describe('cost chart view model', () => {
             : sourceId === 'frontier-code'
               ? 'frontier-code-2-0'
               : sourceId === 'zapier-automationbench'
-                ? 'automationbench'
+                ? 'automationbench-1-5'
                 : 'arc-agi-2';
       return {
         ...baseEvidence,
@@ -1543,7 +1543,7 @@ describe('cost chart view model', () => {
             : sourceId === 'frontier-code'
               ? 'frontier-code-2-0'
               : sourceId === 'zapier-automationbench'
-                ? 'automationbench'
+                ? 'automationbench-1-5'
                 : 'arc-agi-2',
       evidenceIds: [
         'sha256:1111111111111111111111111111111111111111111111111111111111111111',
@@ -1586,8 +1586,8 @@ describe('cost chart view model', () => {
       ),
     ).toMatchObject({
       sourceId: 'zapier-automationbench',
-      scoreBasis: 'ZAPIER_AUTOMATIONBENCH',
-      scoreBenchmarkId: 'automationbench',
+      scoreBasis: 'ZAPIER_AUTOMATIONBENCH_1_5',
+      scoreBenchmarkId: 'automationbench-1-5',
       score: 30,
       cost: 5,
     });
@@ -1667,7 +1667,7 @@ describe('cost chart view model', () => {
               : sourceId === 'frontier-code'
                 ? 'frontier-code-2-0'
                 : sourceId === 'zapier-automationbench'
-                  ? 'automationbench'
+                  ? 'automationbench-1-5'
                   : 'arc-agi-2',
         benchmarkVersion: isAa ? null : baseEvidence.benchmarkVersion,
         inclusion: isAa ? ('EXCLUDED' as const) : ('INCLUDED' as const),
@@ -1705,7 +1705,7 @@ describe('cost chart view model', () => {
             : sourceId === 'frontier-code'
               ? 'frontier-code-2-0'
               : sourceId === 'zapier-automationbench'
-                ? 'automationbench'
+                ? 'automationbench-1-5'
                 : 'arc-agi-2',
       evidenceIds: [
         'sha256:2222222222222222222222222222222222222222222222222222222222222222',

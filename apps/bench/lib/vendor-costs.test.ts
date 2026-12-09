@@ -14,7 +14,7 @@ const publisher = 'openai-releases';
 const sourceUrl = 'https://openai.com/zh-Hant/index/introducing-gpt-6-1-sol/';
 const definitions = [
   ['deepswe', 'deepswe-1-1', '1.1'],
-  ['zapier-automationbench', 'automationbench', '1.0.6'],
+  ['zapier-automationbench', 'automationbench-1-5', '1.5.3'],
   ['cursorbench', 'cursorbench-4', '4.0'],
   ['frontier-code', 'frontier-code-2-0', '2.0'],
 ] as const;
@@ -178,6 +178,54 @@ describe('vendor benchmark quality and cost pairing', () => {
     // longer fill the Frontier Code group once it pairs with 2.0.
     const vendor = fixture('frontier-code-1-1', '1.1', 'anthropic-releases');
     expect(buildAdvancedCostSeries(vendor, ['frontier-code'])).toEqual([]);
+  });
+
+  it('pairs Zapier costs with AutomationBench 1.5 only and never blends 1.0', () => {
+    const product = fixture(
+      'automationbench-1-5',
+      '1.5.3',
+      'zapier-automationbench',
+      40,
+      3,
+    );
+    // The organizer still publishes 1.0 scores and costs on its archive board;
+    // they must not enter the 1.5 group.
+    const legacy = fixture(
+      'automationbench',
+      '1.0.6',
+      'zapier-automationbench',
+      80,
+      30,
+    );
+    legacy.evidence[0]!.id = 'organizer-1-0';
+    product.evidence.push(...legacy.evidence);
+    product.costs.push(...legacy.costs);
+    expect(pointFor(product, 'zapier-automationbench')).toMatchObject({
+      score: 40,
+      sources: [
+        expect.objectContaining({
+          benchmarkId: 'automationbench-1-5',
+          scoreBasis: 'ZAPIER_AUTOMATIONBENCH_1_5',
+          scoreBenchmarkId: 'automationbench-1-5',
+          cost: 3,
+        }),
+      ],
+    });
+  });
+
+  it('drops AutomationBench 1.0 costs even when they are the only Zapier costs', () => {
+    const organizer = fixture(
+      'automationbench',
+      '1.0.6',
+      'zapier-automationbench',
+    );
+    expect(
+      buildAdvancedCostSeries(organizer, ['zapier-automationbench']),
+    ).toEqual([]);
+    const vendor = fixture('automationbench', '1.0.6', 'openai-releases');
+    expect(buildAdvancedCostSeries(vendor, ['zapier-automationbench'])).toEqual(
+      [],
+    );
   });
 
   it('omits a vendor cost with a different chart version', () => {

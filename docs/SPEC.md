@@ -685,7 +685,7 @@ OpenAI、Anthropic 發布頁的任務成本依 benchmark 歸入上述群組。�
 | DeepSWE             | `deepswe-1-1`                            | `normalizedScore` | 該來源唯一 benchmark                         |
 | Frontier Code       | `frontier-code-2-0`                      | `normalizedScore` | 2026-10-28 起取代 1.1；只收 2.0 成本         |
 | ARC Prize           | `arc-agi-2`                              | `normalizedScore` | 該來源唯一 benchmark                         |
-| Zapier              | `automationbench`                        | `normalizedScore` | 1.0.6；只收 1.0 成本，1.5 另立 ID 不入圖     |
+| Zapier              | `automationbench-1-5`                    | `normalizedScore` | 2026-12-09 起取代 1.0.6；只收 1.5 成本       |
 | CursorBench         | `cursorbench-4`                          | `normalizedScore` | Anthropic 發布頁的同列分數與美元任務成本     |
 | Agents' Last Exam   | `agents-last-exam`                       | `normalizedScore` | 該來源唯一 benchmark（`avgScore × 100`）     |
 | LiveBench           | **無**                                   | `null`            | 見上方「LiveBench 的成本為何不能與分數配對」 |
@@ -757,7 +757,7 @@ checkbox 使用 mixed 狀態。模型層的關閉意圖涵蓋當下不可用的 
   點的 X 值移動。
 - **Y 軸＝啟用來源各自分數的等權算術平均**。各來源「自己的分數」的定義不變，見下方。
 - **聚合只發生在 per-source 配對之後。**AA 的分數配 AA 的成本、DeepSWE 配 DeepSWE、
-  Frontier Code 配 Frontier Code、ARC Prize 配 `arc-agi-2`、Zapier 配 `automationbench`；目前啟用的各組成立之後才做等權平均。任一來源內部的成本與效能
+  Frontier Code 配 Frontier Code、ARC Prize 配 `arc-agi-2`、Zapier 配 `automationbench-1-5`；目前啟用的各組成立之後才做等權平均。任一來源內部的成本與效能
   仍必須來自同一次量測——2026-08-20 的這條規則沒有放寬，只是套用層級從「一個點」下移到
   「一個點的啟用來源組成」。同樣不得為了湊出 Y 軸而回頭放寬 §5.2。
 - 點依思考強度階梯排序（§4.4 的 `non-reasoning < low < medium < high < xhigh < max`，
@@ -789,9 +789,11 @@ Y 軸用啟用來源原始分數的算術平均。已知代價：來源的離散
 內正規化」，而不是調整權重去補償。
 
 **DeepSWE、Frontier Code、ARC Prize 與 Zapier AutomationBench** 各自一個分數對一個成本，該來源的分數直接用對應
-benchmark（`deepswe-1-1`、`frontier-code-2-0`、`arc-agi-2`、`automationbench`）的 normalized 分數。
+benchmark（`deepswe-1-1`、`frontier-code-2-0`、`arc-agi-2`、`automationbench-1-5`）的 normalized 分數。
 Frontier Code 同時有 1.1 與 2.0 成本紀錄，`COST_SOURCE_SCORE_BASES` 以 `costBenchmarkId`
 限定只有 `frontier-code-2-0` 的成本進入該群組，1.1 成本不會與 2.0 一起取中位數。
+Zapier 同樣以 `costBenchmarkId` 限定只收 `automationbench-1-5`（2026-12-09 使用者裁決），
+1.0.6 成本與 OpenAI 發布頁的 1.0.6 配對都不進入該群組。
 
 **Artificial Analysis 的 Y 軸＝AA 發布的 Intelligence Index 數值本身**（2026-08-20 決定）
 
