@@ -154,7 +154,7 @@ export interface AdvancedCostSourceDetail {
     | 'DEEPSWE_1_1'
     | 'FRONTIER_CODE_2_0'
     | 'ARC_AGI'
-    | 'ZAPIER_AUTOMATIONBENCH'
+    | 'ZAPIER_AUTOMATIONBENCH_1_5'
     | 'CURSORBENCH_4'
     | 'AGENTS_LAST_EXAM';
   scoreBenchmarkId: string;
@@ -606,7 +606,7 @@ export type CostSourceScoreBasisId =
   | 'FRONTIER_CODE_2_0'
   | 'ARC_AGI'
   | 'VALS_INDEX'
-  | 'ZAPIER_AUTOMATIONBENCH'
+  | 'ZAPIER_AUTOMATIONBENCH_1_5'
   | 'CURSORBENCH_4'
   | 'AGENTS_LAST_EXAM'
   | 'NONE';
@@ -648,16 +648,16 @@ export const COST_SOURCE_SCORE_BASES: Readonly<
     field: 'raw',
     inclusion: 'EXCLUDED',
   },
-  // Since 2026-12-08 the Zapier snapshot also carries AutomationBench 1.5
-  // (`automationbench-1-5`, a different task set). The chart stays on 1.0
-  // until the user decides otherwise; costBenchmarkId keeps 1.5 costs out of
-  // the 1.0 group's log min-max population.
+  // User decision 2026-12-09: AutomationBench 1.5 replaces 1.0 in the cost
+  // chart. The Zapier snapshot keeps both task sets (1.0 is still published
+  // as the archive board); costBenchmarkId keeps 1.0 costs out of the 1.5
+  // group's log min-max population.
   'zapier-automationbench': {
-    benchmarkId: 'automationbench',
-    basis: 'ZAPIER_AUTOMATIONBENCH',
+    benchmarkId: 'automationbench-1-5',
+    basis: 'ZAPIER_AUTOMATIONBENCH_1_5',
     field: 'normalized',
     inclusion: 'INCLUDED',
-    costBenchmarkId: 'automationbench',
+    costBenchmarkId: 'automationbench-1-5',
   },
   cursorbench: {
     benchmarkId: 'cursorbench-4',
@@ -868,7 +868,12 @@ const VENDOR_COST_BENCHMARKS: Readonly<
   Record<string, { sourceId: AdvancedCostSourceId; version: string }>
 > = {
   'deepswe-1-1': { sourceId: 'deepswe', version: '1.1' },
-  automationbench: { sourceId: 'zapier-automationbench', version: '1.0.6' },
+  // Vendor AutomationBench 1.0.6 pairs (OpenAI) no longer match the 1.5 group;
+  // a vendor 1.5 pair must carry the organizer's version string.
+  'automationbench-1-5': {
+    sourceId: 'zapier-automationbench',
+    version: '1.5.3',
+  },
   // Vendor FrontierCode 1.1 pairs (Anthropic) no longer match the 2.0 group.
   'frontier-code-2-0': { sourceId: 'frontier-code', version: '2.0' },
   'cursorbench-4': { sourceId: 'cursorbench', version: '4.0' },

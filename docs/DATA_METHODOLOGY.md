@@ -195,6 +195,6 @@ X 軸為九群組加權正規化任務成本，Y 軸為五維 Overall Score。�
 
 OpenAI 與 Anthropic 發布頁中通過交叉核對的圖表，同列成本寫入 `CostRecord`，單位為 `USD_PER_TASK`。成本沿用分數的模型、明確 effort、benchmark 版本、納入狀態及 Evidence；已排除的混合模型 fallback 與分數衝突列，其成本也排除。
 
-圖表按 benchmark 群組配對：OpenAI 的 DeepSWE 1.1、AutomationBench 1.0.6；Anthropic 的 CursorBench 4.0。Anthropic 的 FrontierCode 1.1 Main 配對仍保存，但 2026-10-28 起 Frontier Code 群組改配 FrontierCode 2.0，1.1 配對不再進入成本圖。每個 profile 優先使用官方分數／成本配對，供應商配對補充缺漏。每個群組只計算一次權重，UI 保留供應商名稱與連結。預設成本圖有九個等權群組（2026-11-18 加入 Agents' Last Exam）；進階圖初始啟用 AA、Frontier Code、ARC Prize 與 Zapier AutomationBench，DeepSWE、CursorBench 與 Agents' Last Exam 可單獨啟用。
+圖表按 benchmark 群組配對：OpenAI 的 DeepSWE 1.1；Anthropic 的 CursorBench 4.0。OpenAI 的 AutomationBench 1.0.6 配對仍保存，但 2026-12-09 起 Zapier 群組改配 AutomationBench 1.5，1.0.6 配對不再進入成本圖。Anthropic 的 FrontierCode 1.1 Main 配對仍保存，但 2026-10-28 起 Frontier Code 群組改配 FrontierCode 2.0，1.1 配對不再進入成本圖。每個 profile 優先使用官方分數／成本配對，供應商配對補充缺漏。每個群組只計算一次權重，UI 保留供應商名稱與連結。預設成本圖有九個等權群組（2026-11-18 加入 Agents' Last Exam）；進階圖初始啟用 AA、Frontier Code、ARC Prize 與 Zapier AutomationBench，DeepSWE、CursorBench 與 Agents' Last Exam 可單獨啟用。
 
 `pnpm data:materialize-costs`、離線 snapshot materialization 與 vendor refresh 都可重建成本；供應商與官方分數交叉核對失敗時，供應商成本不發布。

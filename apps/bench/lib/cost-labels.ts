@@ -26,7 +26,7 @@ const SCORE_BASIS_NAMES: Record<CostSourceScoreBasisId, string> = {
   FRONTIER_CODE_2_0: 'Frontier Code 2.0',
   ARC_AGI: 'ARC-AGI-2',
   VALS_INDEX: 'Vals Index',
-  ZAPIER_AUTOMATIONBENCH: 'AutomationBench',
+  ZAPIER_AUTOMATIONBENCH_1_5: 'AutomationBench',
   CURSORBENCH_4: 'CursorBench 4.0',
   AGENTS_LAST_EXAM: "Agents' Last Exam",
   NONE: 'cost only, no pairable score',

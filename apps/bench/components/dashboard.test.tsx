@@ -281,7 +281,7 @@ describe('Dashboard Redesign', () => {
       },
       {
         sourceId: 'zapier-automationbench',
-        benchmarkId: 'automationbench',
+        benchmarkId: 'automationbench-1-5',
         costType: 'AGENT_TASK' as const,
         normalizedScore: 30,
         rawScore: 30,
