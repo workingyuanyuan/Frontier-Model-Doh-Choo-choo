@@ -1,5 +1,14 @@
 {
   "schemaVersion": "profile-policy-v2",
   "effortOrder": ["non-reasoning", "low", "medium", "high", "xhigh", "max"],
-  "defaultEffort": "default"
+  "defaultEffort": "default",
+  "modelHighestTierLabels": [
+    {
+      "sourceId": "vals-ai",
+      "benchmarkId": "salesbench",
+      "label": "max",
+      "decidedAt": "2026-12-10",
+      "reason": "Vals SalesBench publishes reasoning_effort max for all 28 models, including models whose other Vals pages state xhigh or high; user decision 2026-12-10: merge it into each model's highest tier."
+    }
+  ]
 }

@@ -25,7 +25,8 @@ const rowFor = (
   decision: EffortDecision,
 ): EffortInferenceReportRow | null => {
   if (candidate.model.canonicalModelId === null) return null;
-  if (!['CROSS_SOURCE', 'DEFAULT'].includes(decision.basis)) return null;
+  if (!['MODEL_HIGHEST', 'CROSS_SOURCE', 'DEFAULT'].includes(decision.basis))
+    return null;
   return {
     model: candidate.model.rawName,
     canonicalModelId: candidate.model.canonicalModelId,
@@ -78,11 +79,16 @@ export const renderEffortInferenceSection = (
 ): string => {
   const rows = sortRows(
     sourceCandidates.flatMap((candidate) => {
-      const decision = decideProductEffort(candidate, allCandidates);
+      const decision = decideProductEffort(
+        candidate,
+        allCandidates,
+        policy.modelHighestTierLabels,
+      );
       const row = rowFor(candidate, decision);
       return row === null ? [] : [row];
     }),
   );
+  const highestRows = rows.filter(({ basis }) => basis === 'MODEL_HIGHEST');
   const crossSourceRows = rows.filter(({ basis }) => basis === 'CROSS_SOURCE');
   const defaultRows = rows.filter(({ basis }) => basis === 'DEFAULT');
 
@@ -92,6 +98,14 @@ export const renderEffortInferenceSection = (
     '',
     `This tagged section is generated deterministically for \`${sourceId}\`. Raw \`profile.effort\` remains unchanged; \`productProfile.effort\` is the transient product decision. Policy default: \`${policy.defaultEffort}\`.`,
     '',
+    ...(highestRows.length === 0
+      ? []
+      : [
+          "### Source labels mapped to each model's highest tier (user decision)",
+          '',
+          ...renderTable(highestRows),
+          '',
+        ]),
     '### Cross-source inferences — PENDING USER REVIEW',
     '',
     ...renderTable(crossSourceRows),

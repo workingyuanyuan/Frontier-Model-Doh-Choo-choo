@@ -295,7 +295,7 @@
         "candidateProfiles": [
           {
             "profileId": "google-gemini-4-neon-xhigh",
-            "benchmarkCount": 33,
+            "benchmarkCount": 34,
             "organizationCount": 9,
             "aaScore": 61.5497642907825
           },
@@ -329,7 +329,7 @@
           "vals-ai",
           "zapier-automationbench"
         ],
-        "benchmarkCount": 33
+        "benchmarkCount": 34
       },
       {
         "rank": 4,
@@ -346,7 +346,7 @@
         "candidateProfiles": [
           {
             "profileId": "google-gemini-4-carbon-high",
-            "benchmarkCount": 51,
+            "benchmarkCount": 52,
             "organizationCount": 14,
             "aaScore": 60.1267489305361
           },
@@ -379,7 +379,7 @@
           "vals-ai",
           "zapier-automationbench"
         ],
-        "benchmarkCount": 51
+        "benchmarkCount": 52
       },
       {
         "rank": 5,
@@ -695,7 +695,7 @@
         "candidateProfiles": [
           {
             "profileId": "google-gemini-4-hydrogen-xhigh",
-            "benchmarkCount": 40,
+            "benchmarkCount": 41,
             "organizationCount": 9,
             "aaScore": 54.0707438832693
           },
@@ -729,7 +729,7 @@
           "surge",
           "vals-ai"
         ],
-        "benchmarkCount": 40
+        "benchmarkCount": 41
       },
       {
         "rank": 11,
