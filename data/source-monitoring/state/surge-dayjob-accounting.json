@@ -97,21 +97,21 @@
       "version": null
     }
   ],
-  "checkedAt": "2026-12-08T14:55:40.924Z",
+  "checkedAt": "2026-12-10T00:55:52.201Z",
   "evidence": {
-    "artifactPath": "artifacts/sha256/d2/d2b4013b265e17ab47f919b743d21133ddd5dfa37ede5536cc5e64c6f7f0c45f.html",
-    "byteLength": 1336104,
+    "artifactPath": "artifacts/sha256/94/94350200eae119ce063b6c859c9cb2902f75217d0cb960c331ebeb904b9a4dd6.html",
+    "byteLength": 1344983,
     "finalUrl": "https://surgehq.ai/benchmarks",
-    "id": "sha256:d2b4013b265e17ab47f919b743d21133ddd5dfa37ede5536cc5e64c6f7f0c45f",
+    "id": "sha256:94350200eae119ce063b6c859c9cb2902f75217d0cb960c331ebeb904b9a4dd6",
     "mediaType": "text/html",
     "metadata": {
       "captureScope": "benchmark directory change detection"
     },
     "method": "DOM",
     "requestUrl": "https://surgehq.ai/benchmarks",
-    "retrievedAt": "2026-12-08T14:55:40.924Z",
+    "retrievedAt": "2026-12-10T00:55:52.201Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:d2b4013b265e17ab47f919b743d21133ddd5dfa37ede5536cc5e64c6f7f0c45f",
+    "sha256": "sha256:94350200eae119ce063b6c859c9cb2902f75217d0cb960c331ebeb904b9a4dd6",
     "sourceId": "surge-dayjob-accounting"
   },
   "schemaVersion": "source-monitor-state-v1",
@@ -120,10 +120,11 @@
       {
         "id": "dayjob-accounting",
         "includedRetainedRows": 0,
-        "includedRows": 23,
+        "includedRows": 25,
         "metrics": ["pass-at-1:percent:true"],
         "models": [
           "alibaba-qwen4-max",
+          "amazon-ergo-1-0",
           "anthropic-claude-fable-5-1",
           "anthropic-claude-fable-5-2",
           "anthropic-claude-opus-5-5",
@@ -144,7 +145,8 @@
           "openai-gpt-6-astra",
           "reflection-beam-1-0",
           "thinking-machines-inkling-2-small",
-          "xai-grok-4-7"
+          "xai-grok-4-7",
+          "zai-glm-5-4"
         ],
         "profiles": [
           "[\"Beam 1.0 (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
@@ -152,6 +154,8 @@
           "[\"Claude Fable 5.2 (Adaptive/Max)\",\"max\",\"Adaptive/Max\",null,null,null,5,null]",
           "[\"Claude Opus 5.5 (Adaptive/Max)\",\"max\",\"Adaptive/Max\",null,null,null,5,null]",
           "[\"DeepSeek V4.1 Flash 1017 (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
+          "[\"Ergo 1.0 (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
+          "[\"GLM 5.4 (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
           "[\"GPT 6 Astra (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
           "[\"GPT 6.1 Sol (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
           "[\"GPT 6.2 Astra (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
@@ -177,6 +181,8 @@
           "Claude Fable 5.2 (Adaptive/Max)",
           "Claude Opus 5.5 (Adaptive/Max)",
           "DeepSeek V4.1 Flash 1017 (Max reasoning)",
+          "Ergo 1.0 (Max reasoning)",
+          "GLM 5.4 (Max reasoning)",
           "GPT 6 Astra (Max reasoning)",
           "GPT 6.1 Sol (Max reasoning)",
           "GPT 6.2 Astra (Max reasoning)",
@@ -196,12 +202,12 @@
           "Muse Wonder 1.0 (Max reasoning)",
           "Qwen 4 Max (xHigh reasoning)"
         ],
-        "rows": 23,
+        "rows": 25,
         "sourceUrls": ["https://surgehq.ai/benchmarks/dayjob-accounting"],
         "versions": ["(unknown)"]
       }
     ],
-    "observedAt": "2026-12-08T14:55:40.376Z",
+    "observedAt": "2026-12-10T00:55:51.716Z",
     "sourceId": "surge-dayjob-accounting"
   }
 }

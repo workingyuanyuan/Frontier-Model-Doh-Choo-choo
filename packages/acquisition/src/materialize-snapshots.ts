@@ -41,7 +41,8 @@ import {
 import {
   currentArtificialAnalysisCapture,
   materializeArtificialAnalysisRsc,
-  retainArtificialAnalysisBriefcaseRows,
+  retainArtificialAnalysisSnapshotRows,
+  artificialAnalysisRetentionReport,
   artificialAnalysisIdentity,
 } from './artificial-analysis-rsc.js';
 import {
@@ -814,7 +815,7 @@ function rebuildSnapshots(
             const result = materializeArtificialAnalysisRsc(pages, api);
             // Same carry-forward as the online refresh, against the saved
             // snapshot: rows this capture observed always win.
-            candidates = retainArtificialAnalysisBriefcaseRows(
+            const retention = retainArtificialAnalysisSnapshotRows(
               result.candidates,
               baseline['candidates.json']
                 ? CandidateResultSchema.array().parse(
@@ -823,9 +824,15 @@ function rebuildSnapshots(
                 : [],
               result.activeProfileKeys,
               artificialAnalysisIdentity(result.activeProfileEfforts),
-            ).candidates;
+            );
+            candidates = retention.candidates;
             materializedCosts = result.costs;
-            customReportText = result.validationReport;
+            customReportText = [
+              result.validationReport.trimEnd(),
+              ...artificialAnalysisRetentionReport(result.candidates, retention)
+                .lines,
+              '',
+            ].join('\n');
           } else if (src.id === 'livebench') {
             const snapshot = buildLiveBenchSnapshot(
               liveBenchInputFromEvidence(

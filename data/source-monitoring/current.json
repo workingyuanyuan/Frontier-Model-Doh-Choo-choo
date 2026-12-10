@@ -1,82 +1,53 @@
 {
-  "checkedAt": "2026-12-08T14:55:40.924Z",
+  "checkedAt": "2026-12-10T01:10:32.802Z",
   "schemaVersion": "source-change-report-v1",
   "sources": [
     {
-      "checkedAt": "2026-12-08T14:53:58.385Z",
+      "checkedAt": "2026-12-10T00:54:48.257Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-08T14:53:56.855Z",
+      "snapshotObservedAt": "2026-12-10T00:54:47.143Z",
       "sourceId": "agents-last-exam"
     },
     {
-      "checkedAt": "2026-12-08T14:54:37.840Z",
+      "checkedAt": "2026-12-10T00:55:26.631Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-08T14:54:31.955Z",
+      "snapshotObservedAt": "2026-12-10T00:55:23.034Z",
       "sourceId": "anthropic-releases"
     },
     {
-      "checkedAt": "2026-12-08T14:53:45.210Z",
-      "error": null,
-      "findings": [],
-      "inventory": [],
-      "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-08T14:53:43.027Z",
-      "sourceId": "arc-prize"
-    },
-    {
-      "checkedAt": "2026-12-08T14:52:18.125Z",
+      "checkedAt": "2026-12-10T00:54:41.447Z",
       "error": null,
       "findings": [
         {
-          "benchmarkId": "aa-briefcase",
-          "detail": "234 -> 237; missing 1: [\"MiniMax-M4\",\"max\",\"reasoning\",null,null,null,null,null]",
+          "benchmarkId": "arc-agi-2",
+          "detail": "322 -> 324; missing 31: [\"Claude 3.7 (16K)\",null,null,null,null,null,null,null], [\"Claude 3.7 (1K)\",null,null,null,null,null,null,null], [\"Claude 3.7 (8K)\",null,null,null,null,null,null,null], [\"Claude 3.7\",null,null,null,null,null,null,null], [\"Claude 4.7 (High)\",\"high\",null,null,null,null,null,null], [\"Claude 4.7 (Low)\",\"low\",null,null,null,null,null,null], [\"Claude 4.7 (Max)\",\"max\",null,null,null,null,null,null], [\"Claude 4.7 (Medium)\",\"medium\",null,null,null,null,null,null], [\"Deepseek R1 (05/28)\",null,null,null,null,null,null,null], [\"Deepseek R1\",null,null,null,null,null,null,null], [\"Deepseek V3.2\",null,null,null,null,null,null,null], [\"GPT-4.1-Mini\",null,null,null,null,null,null,null], [\"GPT-4.1-Nano\",null,null,null,null,null,null,null], [\"GPT-4o-mini\",null,null,null,null,null,null,null], [\"Gemini 2.5 Flash (Preview) (Thinking 16K)\",null,null,null,null,null,null,null], [\"Gemini 2.5 Flash (Preview) (Thinking 1K)\",null,null,null,null,null,null,null], [\"Gemini 2.5 Flash (Preview) (Thinking 24K)\",null,null,null,null,null,null,null], [\"Gemini 2.5 Flash (Preview) (Thinking 8K)\",null,null,null,null,null,null,null], [\"Gemini 3 Flash Preview (High)\",\"high\",null,null,null,null,null,null], [\"Gemini 3 Flash Preview (Low)\",\"low\",null,null,null,null,null,null], [\"Gemini 3 Flash Preview (Medium)\",\"medium\",null,null,null,null,null,null], [\"Gemini 3 Flash Preview (Minimal)\",\"low\",null,null,null,null,null,null], [\"Minimax M2.5\",null,null,null,null,null,null,null], [\"Opus 4.5 (Thinking, 16K)\",null,null,null,null,null,null,null], [\"Opus 4.5 (Thinking, 64K)\",null,null,null,null,null,null,null], [\"Opus 4.5 (Thinking, 8K)\",null,null,null,null,null,null,null], [\"Opus 4.5 (Thinking, None)\",\"non-reasoning\",null,null,null,null,null,null], [\"Qwen3-235b-a22b Instruct (25/07)\",null,null,null,null,null,null,null], [\"o3-Pro (High)\",\"high\",null,null,null,null,null,null], [\"o3-Pro (Low)\",\"low\",null,null,null,null,null,null], [\"o3-Pro (Medium)\",\"medium\",null,null,null,null,null,null]",
           "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "aa-omniscience",
-          "detail": "324 -> 330; missing 2: [\"MiniMax-M4\",\"max\",\"reasoning\",null,null,null,null,1000000], [\"MiniMax-M4\",\"max\",null,null,null,null,null,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "artificial-analysis-intelligence-index",
-          "detail": "151 -> 154; missing 1: [\"MiniMax-M4\",\"max\",\"reasoning\",null,null,null,null,null]",
-          "kind": "profiles-lost"
-        },
+        }
+      ],
+      "inventory": [],
+      "scope": "snapshot-only",
+      "snapshotObservedAt": "2026-12-10T00:54:38.172Z",
+      "sourceId": "arc-prize"
+    },
+    {
+      "checkedAt": "2026-12-10T01:10:32.802Z",
+      "error": null,
+      "findings": [
         {
           "benchmarkId": "critpt-v2",
-          "detail": "77 -> 78; missing 1: [\"MiniMax-M4\",\"max\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,null,null]",
-          "kind": "profiles-lost"
+          "detail": "0 -> 49 included rows carried forward from earlier observations (31 of 80 observed in this snapshot)",
+          "kind": "retained-rows-increased"
         },
         {
-          "benchmarkId": "frontier-code-2-0",
-          "detail": "153 -> 156; missing 1: [\"MiniMax-M4\",\"max\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "gdp-pdf",
-          "detail": "229 -> 232; missing 1: [\"MiniMax-M4\",\"max\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "hle-diamond",
-          "detail": "174 -> 177; missing 1: [\"MiniMax-M4\",\"max\",\"reasoning\",null,false,null,1,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "terminal-bench-4-1",
-          "detail": "228 -> 231; missing 1: [\"MiniMax-M4\",\"max\",\"reasoning\",\"mini-swe-agent\",true,null,3,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "terminal-bench-science",
-          "detail": "165 -> 168; missing 1: [\"MiniMax-M4\",\"max\",\"reasoning\",\"mini-swe-agent\",true,null,3,null]",
-          "kind": "profiles-lost"
+          "benchmarkId": "mmlu-pro",
+          "detail": "Previously 3 rows; now absent from materialized snapshot.",
+          "kind": "benchmark-disappeared"
         },
         {
           "benchmarkId": "aa-3d",
@@ -142,6 +113,11 @@
           "benchmarkId": "mlcr-aa",
           "detail": "https://artificialanalysis.ai/evaluations/mlcr-aa",
           "kind": "unintegrated"
+        },
+        {
+          "benchmarkId": "mmlu-pro",
+          "detail": "https://artificialanalysis.ai/evaluations/mmlu-pro",
+          "kind": "supported-no-scores"
         },
         {
           "benchmarkId": "mmmu-pro",
@@ -475,7 +451,7 @@
           "captureRegistered": true,
           "id": "mmlu-pro",
           "reason": null,
-          "status": "scored",
+          "status": "supported-no-scores",
           "title": "MMLU-Pro",
           "url": "https://artificialanalysis.ai/evaluations/mmlu-pro",
           "version": null
@@ -592,7 +568,7 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-08T14:51:11.882Z",
+      "snapshotObservedAt": "2026-12-10T01:08:52.234Z",
       "sourceId": "artificial-analysis"
     },
     {
@@ -605,63 +581,57 @@
       "sourceId": "biobasicsbench"
     },
     {
-      "checkedAt": "2026-12-08T14:55:07.437Z",
+      "checkedAt": "2026-12-10T00:55:35.414Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-08T14:55:06.055Z",
+      "snapshotObservedAt": "2026-12-10T00:55:34.222Z",
       "sourceId": "cwe-bench"
     },
     {
-      "checkedAt": "2026-12-08T14:52:29.827Z",
+      "checkedAt": "2026-12-10T00:54:00.035Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-08T14:52:29.294Z",
+      "snapshotObservedAt": "2026-12-10T00:53:59.573Z",
       "sourceId": "deepswe"
     },
     {
-      "checkedAt": "2026-12-08T14:53:38.369Z",
+      "checkedAt": "2026-12-10T00:54:36.429Z",
       "error": null,
-      "findings": [
-        {
-          "benchmarkId": "ebr-bench-before-practice",
-          "detail": "25 rows; 25 included",
-          "kind": "benchmark-materialized"
-        }
-      ],
+      "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-08T14:53:35.880Z",
+      "snapshotObservedAt": "2026-12-10T00:54:34.084Z",
       "sourceId": "epoch-ai"
     },
     {
-      "checkedAt": "2026-12-08T14:52:47.003Z",
+      "checkedAt": "2026-12-10T00:54:09.330Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-08T14:52:46.273Z",
+      "snapshotObservedAt": "2026-12-10T00:54:08.987Z",
       "sourceId": "frontier-code"
     },
     {
-      "checkedAt": "2026-12-08T14:52:55.504Z",
+      "checkedAt": "2026-12-10T00:54:15.455Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-08T14:52:50.613Z",
+      "snapshotObservedAt": "2026-12-10T00:54:10.687Z",
       "sourceId": "frontier-swe"
     },
     {
-      "checkedAt": "2026-12-08T14:55:27.636Z",
+      "checkedAt": "2026-12-10T00:55:48.125Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-08T14:55:24.746Z",
+      "snapshotObservedAt": "2026-12-10T00:55:40.530Z",
       "sourceId": "gbench"
     },
     {
@@ -674,25 +644,25 @@
       "sourceId": "google-releases"
     },
     {
-      "checkedAt": "2026-12-08T14:52:25.536Z",
+      "checkedAt": "2026-12-10T00:53:57.740Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-08T14:52:23.517Z",
+      "snapshotObservedAt": "2026-12-10T00:53:55.988Z",
       "sourceId": "livebench"
     },
     {
-      "checkedAt": "2026-12-08T14:52:35.243Z",
+      "checkedAt": "2026-12-10T00:54:04.343Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-08T14:52:33.129Z",
+      "snapshotObservedAt": "2026-12-10T00:54:02.068Z",
       "sourceId": "maxxbench"
     },
     {
-      "checkedAt": "2026-12-08T14:54:37.840Z",
+      "checkedAt": "2026-12-10T00:55:26.631Z",
       "error": null,
       "findings": [],
       "inventory": [],
@@ -701,32 +671,27 @@
       "sourceId": "openai-releases"
     },
     {
-      "checkedAt": "2026-12-08T14:55:35.181Z",
+      "checkedAt": "2026-12-10T00:55:50.414Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-08T14:55:33.905Z",
+      "snapshotObservedAt": "2026-12-10T00:55:49.463Z",
       "sourceId": "scale-rsi-bench"
     },
     {
-      "checkedAt": "2026-12-08T14:52:39.828Z",
+      "checkedAt": "2026-12-10T00:54:06.542Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-08T14:52:38.711Z",
+      "snapshotObservedAt": "2026-12-10T00:54:05.638Z",
       "sourceId": "scale-swe-atlas"
     },
     {
-      "checkedAt": "2026-12-08T14:53:00.586Z",
+      "checkedAt": "2026-12-10T00:54:17.118Z",
       "error": null,
       "findings": [
-        {
-          "benchmarkId": "dayjob-accounting",
-          "detail": "https://surgehq.ai/benchmarks/dayjob-accounting",
-          "kind": "supported-no-scores"
-        },
         {
           "benchmarkId": "gdp-pdf",
           "detail": "https://surgehq.ai/benchmarks/gdp-pdf",
@@ -779,7 +744,7 @@
           "captureRegistered": true,
           "id": "dayjob-accounting",
           "reason": null,
-          "status": "supported-no-scores",
+          "status": "scored",
           "title": "View DAYJOB: Accounting benchmark",
           "url": "https://surgehq.ai/benchmarks/dayjob-accounting",
           "version": null
@@ -906,18 +871,13 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-08T14:53:00.052Z",
+      "snapshotObservedAt": "2026-12-10T00:54:16.735Z",
       "sourceId": "surge-chartography"
     },
     {
-      "checkedAt": "2026-12-08T14:53:05.892Z",
+      "checkedAt": "2026-12-10T00:54:19.316Z",
       "error": null,
       "findings": [
-        {
-          "benchmarkId": "dayjob-accounting",
-          "detail": "https://surgehq.ai/benchmarks/dayjob-accounting",
-          "kind": "supported-no-scores"
-        },
         {
           "benchmarkId": "gdp-pdf",
           "detail": "https://surgehq.ai/benchmarks/gdp-pdf",
@@ -970,7 +930,7 @@
           "captureRegistered": true,
           "id": "dayjob-accounting",
           "reason": null,
-          "status": "supported-no-scores",
+          "status": "scored",
           "title": "View DAYJOB: Accounting benchmark",
           "url": "https://surgehq.ai/benchmarks/dayjob-accounting",
           "version": null
@@ -1097,18 +1057,13 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-08T14:53:05.326Z",
+      "snapshotObservedAt": "2026-12-10T00:54:18.964Z",
       "sourceId": "surge-complex-constraints"
     },
     {
-      "checkedAt": "2026-12-08T14:53:10.336Z",
+      "checkedAt": "2026-12-10T00:54:21.348Z",
       "error": null,
       "findings": [
-        {
-          "benchmarkId": "dayjob-accounting",
-          "detail": "https://surgehq.ai/benchmarks/dayjob-accounting",
-          "kind": "supported-no-scores"
-        },
         {
           "benchmarkId": "gdp-pdf",
           "detail": "https://surgehq.ai/benchmarks/gdp-pdf",
@@ -1161,7 +1116,7 @@
           "captureRegistered": true,
           "id": "dayjob-accounting",
           "reason": null,
-          "status": "supported-no-scores",
+          "status": "scored",
           "title": "View DAYJOB: Accounting benchmark",
           "url": "https://surgehq.ai/benchmarks/dayjob-accounting",
           "version": null
@@ -1288,11 +1243,11 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-08T14:53:09.886Z",
+      "snapshotObservedAt": "2026-12-10T00:54:21.051Z",
       "sourceId": "surge-corecraft"
     },
     {
-      "checkedAt": "2026-12-08T14:55:40.924Z",
+      "checkedAt": "2026-12-10T00:55:52.201Z",
       "error": null,
       "findings": [
         {
@@ -1474,18 +1429,13 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-08T14:55:40.376Z",
+      "snapshotObservedAt": "2026-12-10T00:55:51.716Z",
       "sourceId": "surge-dayjob-accounting"
     },
     {
-      "checkedAt": "2026-12-08T14:53:19.065Z",
+      "checkedAt": "2026-12-10T00:54:25.834Z",
       "error": null,
       "findings": [
-        {
-          "benchmarkId": "dayjob-accounting",
-          "detail": "https://surgehq.ai/benchmarks/dayjob-accounting",
-          "kind": "supported-no-scores"
-        },
         {
           "benchmarkId": "gdp-pdf",
           "detail": "https://surgehq.ai/benchmarks/gdp-pdf",
@@ -1538,7 +1488,7 @@
           "captureRegistered": true,
           "id": "dayjob-accounting",
           "reason": null,
-          "status": "supported-no-scores",
+          "status": "scored",
           "title": "View DAYJOB: Accounting benchmark",
           "url": "https://surgehq.ai/benchmarks/dayjob-accounting",
           "version": null
@@ -1665,18 +1615,13 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-08T14:53:18.649Z",
+      "snapshotObservedAt": "2026-12-10T00:54:25.383Z",
       "sourceId": "surge-dayjob-finance"
     },
     {
-      "checkedAt": "2026-12-08T14:53:23.174Z",
+      "checkedAt": "2026-12-10T00:54:27.844Z",
       "error": null,
       "findings": [
-        {
-          "benchmarkId": "dayjob-accounting",
-          "detail": "https://surgehq.ai/benchmarks/dayjob-accounting",
-          "kind": "supported-no-scores"
-        },
         {
           "benchmarkId": "gdp-pdf",
           "detail": "https://surgehq.ai/benchmarks/gdp-pdf",
@@ -1729,7 +1674,7 @@
           "captureRegistered": true,
           "id": "dayjob-accounting",
           "reason": null,
-          "status": "supported-no-scores",
+          "status": "scored",
           "title": "View DAYJOB: Accounting benchmark",
           "url": "https://surgehq.ai/benchmarks/dayjob-accounting",
           "version": null
@@ -1856,18 +1801,13 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-08T14:53:22.712Z",
+      "snapshotObservedAt": "2026-12-10T00:54:27.470Z",
       "sourceId": "surge-dayjob-healthcare"
     },
     {
-      "checkedAt": "2026-12-08T14:54:57.638Z",
+      "checkedAt": "2026-12-10T00:55:32.248Z",
       "error": null,
       "findings": [
-        {
-          "benchmarkId": "dayjob-accounting",
-          "detail": "https://surgehq.ai/benchmarks/dayjob-accounting",
-          "kind": "supported-no-scores"
-        },
         {
           "benchmarkId": "gdp-pdf",
           "detail": "https://surgehq.ai/benchmarks/gdp-pdf",
@@ -1920,7 +1860,7 @@
           "captureRegistered": true,
           "id": "dayjob-accounting",
           "reason": null,
-          "status": "supported-no-scores",
+          "status": "scored",
           "title": "View DAYJOB: Accounting benchmark",
           "url": "https://surgehq.ai/benchmarks/dayjob-accounting",
           "version": null
@@ -2047,18 +1987,13 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-08T14:54:56.894Z",
+      "snapshotObservedAt": "2026-12-10T00:55:31.704Z",
       "sourceId": "surge-dayjob-law"
     },
     {
-      "checkedAt": "2026-12-08T14:53:27.404Z",
+      "checkedAt": "2026-12-10T00:54:30.025Z",
       "error": null,
       "findings": [
-        {
-          "benchmarkId": "dayjob-accounting",
-          "detail": "https://surgehq.ai/benchmarks/dayjob-accounting",
-          "kind": "supported-no-scores"
-        },
         {
           "benchmarkId": "gdp-pdf",
           "detail": "https://surgehq.ai/benchmarks/gdp-pdf",
@@ -2111,7 +2046,7 @@
           "captureRegistered": true,
           "id": "dayjob-accounting",
           "reason": null,
-          "status": "supported-no-scores",
+          "status": "scored",
           "title": "View DAYJOB: Accounting benchmark",
           "url": "https://surgehq.ai/benchmarks/dayjob-accounting",
           "version": null
@@ -2238,18 +2173,13 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-08T14:53:26.850Z",
+      "snapshotObservedAt": "2026-12-10T00:54:29.530Z",
       "sourceId": "surge-dayjob-tax"
     },
     {
-      "checkedAt": "2026-12-08T14:53:31.647Z",
+      "checkedAt": "2026-12-10T00:54:32.309Z",
       "error": null,
       "findings": [
-        {
-          "benchmarkId": "dayjob-accounting",
-          "detail": "https://surgehq.ai/benchmarks/dayjob-accounting",
-          "kind": "supported-no-scores"
-        },
         {
           "benchmarkId": "gdp-pdf",
           "detail": "https://surgehq.ai/benchmarks/gdp-pdf",
@@ -2302,7 +2232,7 @@
           "captureRegistered": true,
           "id": "dayjob-accounting",
           "reason": null,
-          "status": "supported-no-scores",
+          "status": "scored",
           "title": "View DAYJOB: Accounting benchmark",
           "url": "https://surgehq.ai/benchmarks/dayjob-accounting",
           "version": null
@@ -2429,18 +2359,13 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-08T14:53:31.151Z",
+      "snapshotObservedAt": "2026-12-10T00:54:31.863Z",
       "sourceId": "surge-gdp-xlsx"
     },
     {
-      "checkedAt": "2026-12-08T14:53:14.899Z",
+      "checkedAt": "2026-12-10T00:54:23.536Z",
       "error": null,
       "findings": [
-        {
-          "benchmarkId": "dayjob-accounting",
-          "detail": "https://surgehq.ai/benchmarks/dayjob-accounting",
-          "kind": "supported-no-scores"
-        },
         {
           "benchmarkId": "gdp-pdf",
           "detail": "https://surgehq.ai/benchmarks/gdp-pdf",
@@ -2493,7 +2418,7 @@
           "captureRegistered": true,
           "id": "dayjob-accounting",
           "reason": null,
-          "status": "supported-no-scores",
+          "status": "scored",
           "title": "View DAYJOB: Accounting benchmark",
           "url": "https://surgehq.ai/benchmarks/dayjob-accounting",
           "version": null
@@ -2620,31 +2545,256 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-08T14:53:14.313Z",
+      "snapshotObservedAt": "2026-12-10T00:54:23.138Z",
       "sourceId": "surge-riemann"
     },
     {
-      "checkedAt": "2026-12-08T14:55:17.738Z",
+      "checkedAt": "2026-12-10T00:55:39.211Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-08T14:55:14.749Z",
+      "snapshotObservedAt": "2026-12-10T00:55:36.696Z",
       "sourceId": "terminal-bench"
     },
     {
-      "checkedAt": "2026-12-08T14:54:21.338Z",
+      "checkedAt": "2026-12-10T00:55:19.609Z",
       "error": null,
       "findings": [
         {
-          "benchmarkId": "cua-work",
-          "detail": "Previously 7 rows; now absent from materialized snapshot.",
-          "kind": "benchmark-disappeared"
+          "benchmarkId": "biomysterybench",
+          "detail": "37 -> 37; missing 2: [\"google/cobalt-c-high-1p00\",\"xhigh\",null,\"Terminus 2\",null,null,null,null], [\"thinkingmachines/inkling-mini-1117\",null,null,\"Terminus 2\",null,null,null,null]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "code-migration",
+          "detail": "79 -> 79; missing 2: [\"ant/ling-3.0-flash-af-rc3\",null,null,null,null,null,null,null], [\"meta/muse_spark_1_1\",\"xhigh\",null,null,null,null,null,null]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "code-migration-v1-1",
+          "detail": "32 -> 32; missing 2: [\"alibaba/qwen3.8-max-internal\",null,null,null,null,null,null,null], [\"thinkingmachines/inkling-mini-1117\",null,null,null,null,null,null,null]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "corpfin",
+          "detail": "134 -> 134; missing 1: [\"meta/muse_spark_1_1\",\"xhigh\",null,null,null,null,null,null]",
+          "kind": "profiles-lost"
         },
         {
           "benchmarkId": "cua-bench-work",
-          "detail": "7 rows; 7 included",
-          "kind": "benchmark-materialized"
+          "detail": "7 -> 7; missing 1: [\"google/cobalt-c-high-1p00\",null,null,\"Vals CUA harness\",null,null,null,null]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "cyber",
+          "detail": "50 -> 50; missing 2: [\"ant/ling-3.0-flash-af-rc3\",null,null,null,null,null,null,null], [\"thinkingmachines/inkling-mini-1117\",null,null,null,null,null,null,null]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "emb",
+          "detail": "77 -> 77; missing 3: [\"alibaba/qwen3.8-max-internal\",null,null,null,null,null,null,null], [\"ant/ling-3.0-flash-af-rc3\",null,null,null,null,null,null,null], [\"meta/muse_spark_1_1\",\"xhigh\",null,null,null,null,null,null]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "emb-v1-1",
+          "detail": "50 -> 52; missing 3: [\"alibaba/qwen3.8-max-internal\",null,null,null,null,null,null,null], [\"google/cobalt-c-high-1p00\",\"xhigh\",null,null,null,null,null,null], [\"thinkingmachines/inkling-mini-1117\",null,null,null,null,null,null,null]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "fabv2-1",
+          "detail": "48 -> 50; missing 3: [\"alibaba/qwen3.8-max-internal\",null,null,null,null,null,null,null], [\"google/cobalt-c-high-1p00\",\"xhigh\",null,null,null,null,null,null], [\"thinkingmachines/inkling-mini-1117\",null,null,null,null,null,null,null]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "finance-agent-v2",
+          "detail": "81 -> 81; missing 3: [\"alibaba/qwen3.8-max-internal\",null,null,null,null,null,null,null], [\"ant/ling-3.0-flash-af-rc3\",null,null,null,null,null,null,null], [\"meta/muse_spark_1_1\",\"xhigh\",null,null,null,null,null,null]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "finance-index",
+          "detail": "48 -> 50; missing 3: [\"alibaba/qwen3.8-max-internal\",null,null,null,null,null,null,null], [\"google/cobalt-c-high-1p00\",\"xhigh\",null,null,null,null,null,null], [\"thinkingmachines/inkling-mini-1117\",null,null,null,null,null,null,null]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "gpqa-diamond",
+          "detail": "138 -> 138; missing 1: [\"meta/muse_spark_1_1\",\"xhigh\",null,null,null,null,null,null]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "hlab",
+          "detail": "46 -> 48; missing 3: [\"alibaba/qwen3.8-max-internal\",null,null,null,null,null,null,null], [\"google/cobalt-c-high-1p00\",\"xhigh\",null,null,null,null,null,null], [\"thinkingmachines/inkling-mini-1117\",null,null,null,null,null,null,null]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "hlab-v1",
+          "detail": "81 -> 81; missing 2: [\"ant/ling-3.0-flash-af-rc3\",null,null,null,null,null,null,null], [\"meta/muse_spark_1_1\",\"xhigh\",null,null,null,null,null,null]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "ioi",
+          "detail": "47 -> 48; missing 1: [\"thinkingmachines/inkling-mini-1117\",null,null,null,null,null,null,null]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "legal-bench",
+          "detail": "152 -> 152; missing 2: [\"ant/ling-3.0-flash-af-rc3\",null,null,null,null,null,null,null], [\"meta/muse_spark_1_1\",\"xhigh\",null,null,null,null,null,null]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "legal-index",
+          "detail": "46 -> 48; missing 3: [\"alibaba/qwen3.8-max-internal\",null,null,null,null,null,null,null], [\"google/cobalt-c-high-1p00\",\"xhigh\",null,null,null,null,null,null], [\"thinkingmachines/inkling-mini-1117\",null,null,null,null,null,null,null]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "legal-research",
+          "detail": "103 -> 105; missing 5: [\"alibaba/qwen3.8-max-internal\",null,null,null,null,null,null,null], [\"ant/ling-3.0-flash-af-rc3\",null,null,null,null,null,null,null], [\"google/cobalt-c-high-1p00\",\"xhigh\",null,null,null,null,null,null], [\"meta/muse_spark_1_1\",\"xhigh\",null,null,null,null,null,null], [\"thinkingmachines/inkling-mini-1117\",null,null,null,null,null,null,null]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "livecodebench",
+          "detail": "143 -> 143; missing 1: [\"meta/muse_spark_1_1\",\"xhigh\",null,null,null,null,null,null]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "medcode",
+          "detail": "110 -> 110; missing 2: [\"ant/ling-3.0-flash-af-rc3\",null,null,null,null,null,null,null], [\"thinkingmachines/inkling-mini-1117\",null,null,null,null,null,null,null]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "medscribe",
+          "detail": "112 -> 112; missing 3: [\"ant/ling-3.0-flash-af-rc3\",null,null,null,null,null,null,null], [\"meta/muse_spark_1_1\",\"xhigh\",null,null,null,null,null,null], [\"thinkingmachines/inkling-mini-1117\",null,null,null,null,null,null,null]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "mmlu-pro",
+          "detail": "138 -> 138; missing 1: [\"meta/muse_spark_1_1\",\"xhigh\",null,null,null,null,null,null]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "mmmu",
+          "detail": "93 -> 93; missing 1: [\"meta/muse_spark_1_1\",\"xhigh\",null,null,null,null,null,null]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "mortgage-tax",
+          "detail": "98 -> 98; missing 1: [\"meta/muse_spark_1_1\",\"xhigh\",null,null,null,null,null,null]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "mysterymechanism",
+          "detail": "37 -> 37; missing 2: [\"google/cobalt-c-high-1p00\",\"xhigh\",null,null,null,null,null,null], [\"thinkingmachines/inkling-mini-1117\",null,null,null,null,null,null,null]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "programbench",
+          "detail": "68 -> 68; missing 2: [\"meta/muse_spark_1_1\",\"xhigh\",null,null,null,null,null,null], [\"thinkingmachines/inkling-mini-1117\",null,null,null,null,null,null,null]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "proofbench",
+          "detail": "57 -> 57; missing 1: [\"thinkingmachines/inkling-mini-1117\",null,null,null,null,null,null,null]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "public-benefits-bench",
+          "detail": "51 -> 51; missing 1: [\"meta/muse_spark_1_1\",\"xhigh\",null,null,null,null,null,null]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "robo-bench",
+          "detail": "29 -> 29; missing 2: [\"google/cobalt-c-high-1p00::high\",\"high\",null,\"antigravity\",null,null,null,null], [\"google/cobalt-c-high-1p00::low\",\"low\",null,\"antigravity\",null,null,null,null]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "sage",
+          "detail": "31 -> 31; missing 1: [\"thinkingmachines/inkling-mini-1117\",null,null,null,null,null,null,null]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "science-index",
+          "detail": "31 -> 31; missing 2: [\"google/cobalt-c-high-1p00\",\"xhigh\",null,null,null,null,null,null], [\"thinkingmachines/inkling-mini-1117\",null,null,null,null,null,null,null]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "skillsbench",
+          "detail": "37 -> 37; missing 2: [\"meta/muse_spark_1_1\",\"xhigh\",null,\"OpenHands\",null,null,null,null], [\"thinkingmachines/inkling-mini-1117\",null,null,\"OpenHands\",null,null,null,null]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "srebench",
+          "detail": "39 -> 39; missing 1: [\"thinkingmachines/inkling-mini-1117\",null,null,null,null,null,null,null]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "swe-bench",
+          "detail": "88 -> 88; missing 1: [\"meta/muse_spark_1_1\",\"xhigh\",null,null,null,null,null,null]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "swebench-multimodal",
+          "detail": "24 -> 24; missing 1: [\"thinkingmachines/inkling-mini-1117\",null,null,null,null,null,null,null]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "tax-agent-bench",
+          "detail": "93 -> 95; missing 4: [\"alibaba/qwen3.8-max-internal\",null,null,null,null,null,null,null], [\"ant/ling-3.0-flash-af-rc3\",null,null,null,null,null,null,null], [\"google/cobalt-c-high-1p00\",\"xhigh\",null,null,null,null,null,null], [\"thinkingmachines/inkling-mini-1117\",null,null,null,null,null,null,null]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "tax-eval-v2",
+          "detail": "145 -> 145; missing 1: [\"meta/muse_spark_1_1\",\"xhigh\",null,null,null,null,null,null]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "terminal-bench-2-1",
+          "detail": "76 -> 76; missing 2: [\"ant/ling-3.0-flash-af-rc3\",null,null,null,null,null,null,null], [\"meta/muse_spark_1_1\",\"xhigh\",null,null,null,null,null,null]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "terminal-bench-4-0",
+          "detail": "72 -> 74; missing 3: [\"alibaba/qwen3.8-max-internal\",null,null,null,null,null,null,null], [\"google/cobalt-c-high-1p00\",\"xhigh\",null,null,null,null,null,null], [\"thinkingmachines/inkling-mini-1117\",null,null,null,null,null,null,null]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "terminal-bench-science",
+          "detail": "50 -> 50; missing 2: [\"google/cobalt-c-high-1p00\",\"xhigh\",null,\"Mini-SWE-agent\",null,null,null,null], [\"thinkingmachines/inkling-mini-1117\",null,null,\"Mini-SWE-agent\",null,null,null,null]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "time-horizon-index",
+          "detail": "13 -> 13; missing 1: [\"meta/muse_spark_1_1\",\"xhigh\",null,null,null,null,null,null]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "vals-index",
+          "detail": "45 -> 47; missing 3: [\"alibaba/qwen3.8-max-internal\",null,null,null,null,null,null,null], [\"google/cobalt-c-high-1p00\",\"xhigh\",null,null,null,null,null,null], [\"thinkingmachines/inkling-mini-1117\",null,null,null,null,null,null,null]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "vals-multimodal-index",
+          "detail": "33 -> 33; missing 1: [\"meta/muse_spark_1_1\",\"xhigh\",null,null,null,null,null,null]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "vcb-1-100",
+          "detail": "26 -> 26; missing 1: [\"alibaba/qwen3.8-max-internal\",null,null,\"OpenHands\",null,null,null,null]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "vibe-code-bench",
+          "detail": "134 -> 134; missing 5: [\"alibaba/qwen3.8-max-internal\",null,null,\"OpenHands\",null,null,null,null], [\"ant/ling-3.0-flash-af-rc3\",null,null,\"OpenHands\",null,null,null,null], [\"google/cobalt-c-high-1p00\",\"xhigh\",null,\"OpenHands\",null,null,null,null], [\"meta/muse_spark_1_1\",\"xhigh\",null,\"OpenHands\",null,null,null,null], [\"thinkingmachines/inkling-mini-1117\",null,null,\"OpenHands\",null,null,null,null]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "vibe-code-bench-1-100-v1-1",
+          "detail": "12 -> 12; missing 1: [\"google/cobalt-c-high-1p00\",\"high\",null,\"OpenHands\",null,null,null,null]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "vibe-code-bench-v1-1-1",
+          "detail": "53 -> 55; missing 3: [\"alibaba/qwen3.8-max-internal\",null,null,\"OpenHands\",null,null,null,null], [\"google/cobalt-c-high-1p00\",\"xhigh\",null,\"OpenHands\",null,null,null,null], [\"thinkingmachines/inkling-mini-1117\",null,null,\"OpenHands\",null,null,null,null]",
+          "kind": "profiles-lost"
         },
         {
           "benchmarkId": "aime",
@@ -3530,7 +3680,7 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-08T14:54:03.699Z",
+      "snapshotObservedAt": "2026-12-10T00:54:50.430Z",
       "sourceId": "vals-ai"
     },
     {
@@ -3543,18 +3693,12 @@
       "sourceId": "xai-releases"
     },
     {
-      "checkedAt": "2026-12-08T14:53:51.840Z",
+      "checkedAt": "2026-12-10T00:54:45.684Z",
       "error": null,
-      "findings": [
-        {
-          "benchmarkId": "automationbench-1-5",
-          "detail": "115 rows; 115 included",
-          "kind": "benchmark-materialized"
-        }
-      ],
+      "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-08T14:53:49.515Z",
+      "snapshotObservedAt": "2026-12-10T00:54:42.912Z",
       "sourceId": "zapier-automationbench"
     }
   ]

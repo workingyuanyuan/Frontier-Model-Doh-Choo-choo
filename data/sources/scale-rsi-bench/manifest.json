@@ -14,7 +14,7 @@
     "entries[].model": "model.rawName / profile.harness / profile.effort",
     "entries[].score": "normalizedScore"
   },
-  "lastVerifiedAt": "2026-12-08T14:55:33.905Z",
+  "lastVerifiedAt": "2026-12-10T00:55:49.463Z",
   "notes": [
     "Headline mean score: share of the gap closed between each task baseline and its theoretical best, averaged over attempts, then over 45 LLM R&D tasks. No benchmark version is published.",
     "Three attempts are scheduled per model and task; a few results use two while reruns are pending.",

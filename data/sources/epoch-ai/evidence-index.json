@@ -1,44 +1,44 @@
 [
   {
-    "artifactPath": "artifacts/sha256/5a/5a124faff6ee39726fcdc21021305f68f775cefa95007cce99ddad675515e9da.html",
-    "byteLength": 82153,
+    "artifactPath": "artifacts/sha256/a1/a175815ee4e2499e5cd2120e7286b1ebf8e2b59c84c1f720b6c7708305ba13e5.html",
+    "byteLength": 83075,
     "finalUrl": "https://epoch.ai/benchmarks/use-this-data",
-    "id": "sha256:5a124faff6ee39726fcdc21021305f68f775cefa95007cce99ddad675515e9da",
+    "id": "sha256:a175815ee4e2499e5cd2120e7286b1ebf8e2b59c84c1f720b6c7708305ba13e5",
     "mediaType": "text/html",
     "metadata": {
       "captureScope": "download page"
     },
     "method": "DOM",
     "requestUrl": "https://epoch.ai/benchmarks/use-this-data",
-    "retrievedAt": "2026-12-08T14:53:35.880Z",
+    "retrievedAt": "2026-12-10T00:54:34.084Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:5a124faff6ee39726fcdc21021305f68f775cefa95007cce99ddad675515e9da",
+    "sha256": "sha256:a175815ee4e2499e5cd2120e7286b1ebf8e2b59c84c1f720b6c7708305ba13e5",
     "sourceId": "epoch-ai"
   },
   {
-    "artifactPath": "artifacts/sha256/5e/5e4712be986b4ae5b73ef46bc921b4988f709288e2a6008f8dc2ed87c7ba85d9.zip",
-    "byteLength": 2360964,
+    "artifactPath": "artifacts/sha256/78/78b5ec5c94343a4f2431ad3dc50102fe80ac7cff909488011118e68093e50239.zip",
+    "byteLength": 2361676,
     "finalUrl": "https://epoch.ai/data/benchmark_data.zip",
-    "id": "sha256:5e4712be986b4ae5b73ef46bc921b4988f709288e2a6008f8dc2ed87c7ba85d9",
+    "id": "sha256:78b5ec5c94343a4f2431ad3dc50102fe80ac7cff909488011118e68093e50239",
     "mediaType": "application/zip",
     "metadata": {
-      "candidateRows": 1997,
+      "candidateRows": 2005,
       "captureScope": "complete benchmark data export",
       "externalMirrors": 67,
       "zipEntries": 92
     },
     "method": "EXPORT",
     "requestUrl": "https://epoch.ai/data/benchmark_data.zip",
-    "retrievedAt": "2026-12-08T14:53:35.880Z",
+    "retrievedAt": "2026-12-10T00:54:34.084Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:5e4712be986b4ae5b73ef46bc921b4988f709288e2a6008f8dc2ed87c7ba85d9",
+    "sha256": "sha256:78b5ec5c94343a4f2431ad3dc50102fe80ac7cff909488011118e68093e50239",
     "sourceId": "epoch-ai"
   },
   {
-    "artifactPath": "artifacts/sha256/5b/5b59ca9b40453f3c18f98893b2df9397cac6a636264de93dda34a864fddefb52.csv",
-    "byteLength": 4304963,
+    "artifactPath": "artifacts/sha256/91/9136386791a698406434e08442cc3e262579b91380c7d411a0c97a50ef0e5b4b.csv",
+    "byteLength": 4315714,
     "finalUrl": "https://epoch.ai/data/benchmarks.csv",
-    "id": "sha256:5b59ca9b40453f3c18f98893b2df9397cac6a636264de93dda34a864fddefb52",
+    "id": "sha256:9136386791a698406434e08442cc3e262579b91380c7d411a0c97a50ef0e5b4b",
     "mediaType": "text/csv",
     "metadata": {
       "captureScope": "run-level table behind the rendered pages",
@@ -47,9 +47,9 @@
     },
     "method": "EXPORT",
     "requestUrl": "https://epoch.ai/data/benchmarks.csv",
-    "retrievedAt": "2026-12-08T14:53:35.880Z",
+    "retrievedAt": "2026-12-10T00:54:34.084Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:5b59ca9b40453f3c18f98893b2df9397cac6a636264de93dda34a864fddefb52",
+    "sha256": "sha256:9136386791a698406434e08442cc3e262579b91380c7d411a0c97a50ef0e5b4b",
     "sourceId": "epoch-ai"
   }
 ]

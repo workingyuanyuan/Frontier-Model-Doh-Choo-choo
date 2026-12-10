@@ -1,8 +1,8 @@
 # GBENCH acquisition validation
 
 - Source https://gertlabs.com/rankings?mode=agentic_coding; data https://gertlabs.com/api/v1/global/rankings?mode=agentic_coding&limit=500
-- Observed 2026-12-08T14:55:24.746Z
-- Evidence `sha256:d24c4c7d2f19b512722f7aa7193a4a005914bd51ca4c3dc4c7c0f522e74aa310`
+- Observed 2026-12-10T00:55:40.530Z
+- Evidence `sha256:4bcd4f750bef071694b07c407d0e8c3471e3983e69fd1d7069b8915743b686c6`
 - Ranked rows 112; rendered Agentic Coding rows 100 (the page shows the first 100); non-model rows excluded 2 (custom/human, baseline/random); rows without a published score 0 (none); candidates 110; resolved identities 76.
 - Only the Agentic Coding GScore is scored, as `gbench-agentic-coding` (2026-11-21 user decision). The combined, one-shot and decision-making scores remain in the raw artifact.
 - GScore is published on 0–1 and multiplied by 100. It is a relative score: population-adjusted percentiles against the other ranked models, so earlier models move when models or games are added. GBENCH publishes no benchmark version, so `benchmarkVersion` is null.
@@ -139,7 +139,7 @@ This tagged section is generated deterministically for `gbench`. Raw `profile.ef
 | anthropic/claude-haiku-5-5 | `gbench:gbench-agentic-coding:anthropic-claude-haiku-5-5` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:claude-haiku-5-5 |
 | anthropic/claude-opus-4-5 | `gbench:gbench-agentic-coding:anthropic-claude-opus-4-5` | — | `max` | surge-riemann | surge-riemann:riemann-bench:claude-opus-4-5-adaptive-max |
 | anthropic/claude-opus-4-6 | `gbench:gbench-agentic-coding:anthropic-claude-opus-4-6` | — | `max` | arc-prize | arc-prize:arc-agi-2:claude-opus-4-6-thinking-120k-max:arc-agi-2-v2-semi-private |
-| anthropic/claude-opus-4-7 | `gbench:gbench-agentic-coding:anthropic-claude-opus-4-7` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:claude-opus-4-7 |
+| anthropic/claude-opus-4-7 | `gbench:gbench-agentic-coding:anthropic-claude-opus-4-7` | — | `max` | arc-prize | arc-prize:arc-agi-2:claude-4-7-max:arc-agi-2-v2-semi-private |
 | anthropic/claude-opus-4-8 | `gbench:gbench-agentic-coding:anthropic-claude-opus-4-8` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:claude-opus-4-8 |
 | anthropic/claude-opus-5 | `gbench:gbench-agentic-coding:anthropic-claude-opus-5` | — | `max` | anthropic-releases | anthropic-releases:cursorbench-4:opus5-max |
 | anthropic/claude-opus-5-5 | `gbench:gbench-agentic-coding:anthropic-claude-opus-5-5` | — | `max` | agents-last-exam | agents-last-exam:agents-last-exam:claude-code-claude-opus-5-5-reasoning-max:1-1 |

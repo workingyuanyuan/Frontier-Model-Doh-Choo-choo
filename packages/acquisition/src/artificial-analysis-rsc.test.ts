@@ -19,6 +19,9 @@ import {
   isArtificialAnalysisValuePresent,
   materializeArtificialAnalysisRsc,
   retainArtificialAnalysisBriefcaseRows,
+  retainArtificialAnalysisCritptRows,
+  retainArtificialAnalysisSnapshotRows,
+  artificialAnalysisRetentionReport,
   artificialAnalysisIdentity,
   capturedPageReferences,
   currentArtificialAnalysisCapture,
@@ -473,6 +476,38 @@ describe('Artificial Analysis RSC parser', () => {
       name: 'Model (max)',
       gpqa: 0.9,
     });
+  });
+
+  it('reads CritPt v2 from the Full Set list score and leaves the Hard Subset and other lists unread', () => {
+    const list = (slug: string, score: number) =>
+      `{\\"slug\\":\\"${slug}\\",\\"initialModels\\":[{\\"id\\":\\"row-id\\",\\"slug\\":\\"model\\",\\"name\\":\\"Model (max)\\",\\"releaseDate\\":\\"2026-08-01\\",\\"deprecated\\":false,\\"score\\":${score}}]}`;
+    const page = (slug: string, html: string) => ({
+      kind: 'evaluation' as const,
+      slug,
+      sourceUrl: `https://artificialanalysis.ai/evaluations/${slug}`,
+      evidenceId,
+      retrievedAt: '2026-12-10T00:00:00.000Z',
+      html: `<script>self.__next_f.push([1,"21:[\\"$\\",\\"$L1\\",null,{\\"full\\":[\\"$\\",\\"$L2\\",\\"critpt-v2\\",${html}]}]")])</script>`,
+    });
+    const result = materializeArtificialAnalysisRsc([
+      page(
+        'critpt-v2',
+        `${list('critpt-v2-hard', 0.5)},${list('critpt-v2', 0.75)}`,
+      ),
+    ]);
+    const critpt = result.candidates.filter(
+      (row) => row.benchmarkId === 'critpt-v2',
+    );
+    expect(critpt).toHaveLength(1);
+    expect(critpt[0]).toMatchObject({ rawScore: 0.75, normalizedScore: 75 });
+    expect(critpt[0]?.provenance.rawScore?.locator).toBe(
+      'model slug=model; field=initialModels[slug=critpt-v2].score',
+    );
+    expect(
+      materializeArtificialAnalysisRsc([
+        page('hle-diamond', list('hle-diamond', 0.75)),
+      ]).candidates,
+    ).toEqual([]);
   });
 
   it('retains the selected detail variant when the catalog list omits it', () => {
@@ -1743,6 +1778,122 @@ describe('AA-Briefcase retention', () => {
     );
     expect(result.retained).toEqual([]);
     expect(result.reresolved).toEqual([]);
+  });
+});
+
+describe('CritPt v2 retention', () => {
+  const today = '2026-12-10T00:00:00.000Z';
+  const page = (
+    kind: 'evaluation' | 'model-detail',
+    slug: string,
+    rows: Record<string, unknown>[],
+  ) => ({
+    kind,
+    slug,
+    sourceUrl: `https://artificialanalysis.ai/${kind === 'evaluation' ? 'evaluations' : 'models'}/${slug}`,
+    evidenceId,
+    retrievedAt: today,
+    rows,
+  });
+  const capture = materializeArtificialAnalysisRsc([
+    page('evaluation', 'critpt-v2', [
+      {
+        slug: 'model-a-max',
+        name: 'Model A (Max)',
+        releaseDate: '2026-09-22',
+        critptAgentic: 0.6,
+      },
+    ]),
+    page('model-detail', 'model-a-high', [
+      {
+        slug: 'model-a-high',
+        name: 'Model A (High)',
+        releaseDate: '2026-09-22',
+        intelligenceIndex: 40,
+      },
+    ]),
+  ]);
+  const current = capture.candidates.find(
+    ({ id }) => id === 'artificial-analysis:critpt-v2:model-a-max',
+  )!;
+  const previous = (slug: string, rawScore: number) =>
+    CandidateResultSchema.parse({
+      ...current,
+      id: `artificial-analysis:critpt-v2:${slug}`,
+      model: { ...current.model, rawName: slug, canonicalModelId: null },
+      rawScore,
+      normalizedScore: rawScore * 100,
+      observedAt: '2026-12-08T00:00:00.000Z',
+      evidenceIds: [`sha256:${'c'.repeat(64)}`],
+    });
+  // Synthetic resolver, so these tests never depend on models.json.
+  const keepIdentity = ({ model, profile }: CandidateResult) => ({
+    ...model,
+    effort: profile.effort,
+  });
+
+  it('keeps an unexposed row of a still-eligible profile unchanged and lets current values win', () => {
+    const stale = previous('model-a-max', 0.5);
+    const high = previous('model-a-high', 0.4);
+    const unlisted = previous('gone-model', 0.3);
+    const result = retainArtificialAnalysisCritptRows(
+      capture.candidates,
+      [stale, high, unlisted],
+      capture.activeProfileKeys,
+      keepIdentity,
+    );
+    expect(result.retained).toEqual([high]);
+    expect(result.candidates.find(({ id }) => id === stale.id)?.rawScore).toBe(
+      0.6,
+    );
+    expect(result.candidates).toHaveLength(capture.candidates.length + 1);
+  });
+
+  it('does not retain a row whose canonical model and effort a current CritPt row covers', () => {
+    const covered = CandidateResultSchema.parse({
+      ...current,
+      model: { ...current.model, canonicalModelId: 'model-a' },
+    });
+    const renamed = CandidateResultSchema.parse({
+      ...previous('model-a-high', 0.4),
+      model: { ...covered.model },
+      profile: { ...covered.profile },
+    });
+    expect(
+      retainArtificialAnalysisCritptRows(
+        [covered],
+        [renamed],
+        capture.activeProfileKeys,
+        keepIdentity,
+      ).retained,
+    ).toEqual([]);
+  });
+
+  it('retains CritPt and AA-Briefcase rows independently and reports each', () => {
+    const high = previous('model-a-high', 0.4);
+    const briefcase = CandidateResultSchema.parse({
+      ...high,
+      id: 'artificial-analysis:aa-briefcase:model-a-high',
+      benchmarkId: 'aa-briefcase',
+      metric: { ...high.metric, id: 'rubric-score' },
+    });
+    const retention = retainArtificialAnalysisSnapshotRows(
+      capture.candidates,
+      [high, briefcase],
+      capture.activeProfileKeys,
+      keepIdentity,
+    );
+    expect(retention.critpt.retained).toEqual([high]);
+    expect(retention.briefcase.retained).toEqual([briefcase]);
+    const report = artificialAnalysisRetentionReport(
+      capture.candidates,
+      retention,
+    );
+    expect(report.critptCurrentRows).toBe(1);
+    expect(report.lines).toContain(
+      '## CritPt v2 rows retained from the previous snapshot',
+    );
+    expect(report.lines.join('\n')).toContain(`- ${high.id}: 0.4;`);
   });
 });
 

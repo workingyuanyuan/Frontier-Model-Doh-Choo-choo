@@ -4,43 +4,43 @@
 - Evaluations Export: <https://arcprize.org/media/data/evaluations.json>
 - Models Export: <https://arcprize.org/media/data/models.json>
 - Datasets Export: <https://arcprize.org/media/data/datasets.json>
-- Evaluations evidence: `sha256:f82a4d2c04b30472d2e46343c9f185974506fa38a0c9384e55e046c2e8536520`
-- Models evidence: `sha256:2571ff354a1e5c9ce0c7376926d4d8ef1b68eb70254e82102d6bd76c6971365f`
+- Evaluations evidence: `sha256:b0b9000168f9a943d5c6802be872be43651bea4829d7b96f8cb750d65ed5c4b4`
+- Models evidence: `sha256:87baf3f08a5a98a4682a7f67bb94a68c6fdeb140501bd228ae405748576c50c9`
 - Datasets evidence: `sha256:ad1595f5e707a715afe36f49d918c5de085a11246ae53029dfead5ecc17731b6`
-- Page evidence: `sha256:5e06852434ee53515ca1117cd086732145090903ddf2854bb5e4effbc768ce6e`
-- Observed at: 2026-12-08T14:53:43.027Z
+- Page evidence: `sha256:5fd2c7dfaf7110b25ec2c5b0c7aeea9d0963148fdcfe71b12acf1860802e477d`
+- Observed at: 2026-12-10T00:54:38.172Z
 
 ## Exact counts
 
 | Check | Count |
 |---|---:|
-| Total evaluation rows (all splits) | 1409 |
-| Total models in models.json | 423 |
+| Total evaluation rows (all splits) | 1421 |
+| Total models in models.json | 428 |
 | Total datasets in datasets.json | 8 |
-| Total v2_Semi_Private evaluations | 328 |
-| Promoted v2_Semi_Private rows (display=true) | 322 |
-| Promoted cost records (USD/task) | 322 |
-| Canonically resolved rows | 197 |
-| Canonically unresolved rows | 125 |
-| Canonically unresolved models | 125 |
+| Total v2_Semi_Private evaluations | 330 |
+| Promoted v2_Semi_Private rows (display=true) | 324 |
+| Promoted cost records (USD/task) | 324 |
+| Canonically resolved rows | 206 |
+| Canonically unresolved rows | 118 |
+| Canonically unresolved models | 118 |
 | Excluded candidate rows | 8 |
 
 ## CandidateResults per benchmark
 
 | Benchmark | Split Version | Promoted Rows |
 |---|---|---:|
-| `arc-agi-2` | `ARC-AGI-2-v2_Semi_Private` | 322 |
+| `arc-agi-2` | `ARC-AGI-2-v2_Semi_Private` | 324 |
 
 ## Completeness and machine cross-checks
 
-- Model completeness: All 322/322 promoted evaluation rows matched a declared modelId in `models.json`. Missing model IDs: 0.
+- Model completeness: All 324/324 promoted evaluation rows matched a declared modelId in `models.json`. Missing model IDs: 0.
 - Scope restriction: Only `v2_Semi_Private` (ARC-AGI-2) with `display=true` is promoted per user ruling 2026-08-22 (plan D1). Other splits (v1_*, v2_Public_Eval, v2_Private_Eval, v3_*) are preserved in raw content-addressed artifacts and not mixed into `arc-agi-2`.
-- Cost coverage: 322/322 promoted rows carry numeric `costPerTask` (preserved as `AGENT_TASK` / `USD_PER_TASK`).
+- Cost coverage: 324/324 promoted rows carry numeric `costPerTask` (preserved as `AGENT_TASK` / `USD_PER_TASK`).
 - Page evidence captured: `https://arcprize.org/leaderboard` captured with method `DOM` for human spot-check audit.
 
 ## Identity and effort policy
 
-Exact catalog resolution succeeded for 197/322 promoted rows (125 unresolved rows across 125 distinct model names).
+Exact catalog resolution succeeded for 206/324 promoted rows (118 unresolved rows across 118 distinct model names).
 Effort tiers are derived from the model display name trailing parentheticals using the canonical effort policy (`max/xhigh/high/medium/low/non-reasoning`). Reasoning-off indicators (`(None)`, `(Thinking, None)`) are filed as `non-reasoning` per §4.4 rule 2. Non-effort parentheticals such as token budgets (`Thinking 16K`, `120K`) remain null effort without illegal profile IDs.
 
 ## Excluded rows
@@ -54,7 +54,7 @@ Effort tiers are derived from the model display name trailing parentheticals usi
 
 - Gemini 3.5 Flash-Lite (Minimal) (`google-gemini-3-5-flash-lite`)
 - Gemini 3.6 Flash (Minimal) (`google-gemini-3-6-flash`)
-- Gemini 3 Flash Preview (Minimal) (unresolved)
+- Gemini 3 Flash (Preview, Minimal) (unresolved)
 - GPT-5 (Minimal) (unresolved)
 - GPT-5 Mini (Minimal) (unresolved)
 - GPT-5 Nano (Minimal) (unresolved)
@@ -67,14 +67,6 @@ Effort tiers are derived from the model display name trailing parentheticals usi
 ## Unresolved model names
 
 - ARChitects
-- Claude 3.7
-- Claude 3.7 (16K)
-- Claude 3.7 (1K)
-- Claude 3.7 (8K)
-- Claude 4.7 (High)
-- Claude 4.7 (Low)
-- Claude 4.7 (Max)
-- Claude 4.7 (Medium)
 - Claude Haiku 4.5
 - Claude Haiku 4.5 (Thinking 16K)
 - Claude Haiku 4.5 (Thinking 1K)
@@ -84,6 +76,10 @@ Effort tiers are derived from the model display name trailing parentheticals usi
 - Claude Opus 4 (Thinking 16K)
 - Claude Opus 4 (Thinking 1K)
 - Claude Opus 4 (Thinking 8K)
+- Claude Sonnet 3.7
+- Claude Sonnet 3.7 (16K)
+- Claude Sonnet 3.7 (1K)
+- Claude Sonnet 3.7 (8K)
 - Claude Sonnet 4
 - Claude Sonnet 4 (Thinking 16K)
 - Claude Sonnet 4 (Thinking 1K)
@@ -94,9 +90,9 @@ Effort tiers are derived from the model display name trailing parentheticals usi
 - Claude Sonnet 4.5 (Thinking 32K)
 - Claude Sonnet 4.5 (Thinking 8K)
 - Codex Mini (Latest)
-- Deepseek R1
-- Deepseek R1 (05/28)
-- Deepseek V3.2
+- DeepSeek R1
+- DeepSeek R1 (05/28)
+- DeepSeek V3.2
 - DeepSeek V4.1 Flash (High)
 - DeepSeek V4.1 Flash (Low)
 - DeepSeek V4.1 Flash (Max)
@@ -104,31 +100,31 @@ Effort tiers are derived from the model display name trailing parentheticals usi
 - Dots3-Note Preview (Max)
 - Gemini 1.5 Pro
 - Gemini 2.0 Flash
+- Gemini 2.5 Flash (Preview, Thinking 16K)
+- Gemini 2.5 Flash (Preview, Thinking 1K)
+- Gemini 2.5 Flash (Preview, Thinking 24K)
+- Gemini 2.5 Flash (Preview, Thinking 8K)
 - Gemini 2.5 Flash (Preview)
-- Gemini 2.5 Flash (Preview) (Thinking 16K)
-- Gemini 2.5 Flash (Preview) (Thinking 1K)
-- Gemini 2.5 Flash (Preview) (Thinking 24K)
-- Gemini 2.5 Flash (Preview) (Thinking 8K)
 - Gemini 2.5 Pro (Thinking 16K)
 - Gemini 2.5 Pro (Thinking 1K)
 - Gemini 2.5 Pro (Thinking 32K)
 - Gemini 2.5 Pro (Thinking 8K)
 - Gemini 3 Deep Think (2/26)
 - Gemini 3 Deep Think (Preview) ²
-- Gemini 3 Flash Preview (High)
-- Gemini 3 Flash Preview (Low)
-- Gemini 3 Flash Preview (Medium)
-- Gemini 3 Flash Preview (Minimal)
+- Gemini 3 Flash (Preview, High)
+- Gemini 3 Flash (Preview, Low)
+- Gemini 3 Flash (Preview, Medium)
+- Gemini 3 Flash (Preview, Minimal)
 - Gemini 3 Pro
 - Gemini 3 Pro (Refinement)
 - Gemini 3.1 Pro (Preview)
 - GLM-5
 - GPT-4.1
-- GPT-4.1-Mini
-- GPT-4.1-Nano
+- GPT-4.1 Mini
+- GPT-4.1 Nano
 - GPT-4.5
 - GPT-4o
-- GPT-4o-mini
+- GPT-4o Mini
 - GPT-5 (High)
 - GPT-5 (Low)
 - GPT-5 (Medium)
@@ -170,25 +166,22 @@ Effort tiers are derived from the model display name trailing parentheticals usi
 - Mercury 3 Preview (Instant)
 - Mercury 3 Preview (Low)
 - Mercury 3 Preview (Medium)
-- Minimax M2.5
+- MiniMax M2.5
 - NVARC
 - o1-mini
+- o1-preview
 - o3 (High)
 - o3 (Low)
 - o3 (Medium)
 - o3-mini (Low)
 - o3-mini (Medium)
-- o3-Pro (High)
-- o3-Pro (Low)
-- o3-Pro (Medium)
+- o3-pro (High)
+- o3-pro (Low)
+- o3-pro (Medium)
 - o4-mini (High)
 - o4-mini (Low)
 - o4-mini (Medium)
-- Opus 4.5 (Thinking, 16K)
-- Opus 4.5 (Thinking, 64K)
-- Opus 4.5 (Thinking, 8K)
-- Opus 4.5 (Thinking, None)
-- Qwen3-235b-a22b Instruct (25/07)
+- Qwen3-235B-A22B Instruct (25/07)
 - Tiny Recursion Model (TRM)
 - Yi-Chia Chen @ Fields Model
 
@@ -201,6 +194,9 @@ This tagged section is generated deterministically for `arc-prize`. Raw `profile
 
 | Model | Target candidate | Raw effort | Product effort | Basis source | Basis candidate |
 |---|---|---|---|---|---|
+| Claude Opus 4.5 (Thinking, 16K) | `arc-prize:arc-agi-2:claude-opus-4-5-20251101-thinking-16k:arc-agi-2-v2-semi-private` | — | `max` | surge-riemann | surge-riemann:riemann-bench:claude-opus-4-5-adaptive-max |
+| Claude Opus 4.5 (Thinking, 64K) | `arc-prize:arc-agi-2:claude-opus-4-5-20251101-thinking-64k:arc-agi-2-v2-semi-private` | — | `max` | surge-riemann | surge-riemann:riemann-bench:claude-opus-4-5-adaptive-max |
+| Claude Opus 4.5 (Thinking, 8K) | `arc-prize:arc-agi-2:claude-opus-4-5-20251101-thinking-8k:arc-agi-2-v2-semi-private` | — | `max` | surge-riemann | surge-riemann:riemann-bench:claude-opus-4-5-adaptive-max |
 | GLM-5.2 | `arc-prize:arc-agi-2:glm-5-2:arc-agi-2-v2-semi-private` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:glm-5-2 |
 | GPT-5.2 | `arc-prize:arc-agi-2:gpt-5-2-2025-12-11-thinking-none:arc-agi-2-v2-semi-private` | — | `xhigh` | biobasicsbench | biobasicsbench:openai-gpt-5-2-xhigh |
 | GPT-5.2 (Refinement) | `arc-prize:arc-agi-2:johan-land-gpt-5-2-refine:arc-agi-2-v2-semi-private` | — | `xhigh` | biobasicsbench | biobasicsbench:openai-gpt-5-2-xhigh |
