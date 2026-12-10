@@ -1,0 +1,88 @@
+[
+  {
+    "artifactPath": "artifacts/sha256/4f/4fdf2632f2310716305f6ca906c9fa005bc44cfd797c3308b421dd440350de02.html",
+    "byteLength": 87189,
+    "finalUrl": "https://labs.scale.com/leaderboard/ai4sci",
+    "id": "sha256:4fdf2632f2310716305f6ca906c9fa005bc44cfd797c3308b421dd440350de02",
+    "mediaType": "text/html",
+    "metadata": {
+      "captureScope": "complete HTML with Next RSC leaderboard entries",
+      "confidenceIntervals": [
+        {
+          "confidenceInterval_upper": 7.2,
+          "effort": "high",
+          "model": "GPT-6.2 Astra"
+        },
+        {
+          "confidenceInterval_upper": 7.5,
+          "effort": "max",
+          "model": "GPT-6.2 Astra"
+        },
+        {
+          "confidenceInterval_upper": 5.8,
+          "effort": "max",
+          "model": "Fable-5.2"
+        },
+        {
+          "confidenceInterval_upper": 5.5,
+          "effort": "high",
+          "model": "Fable-5.2"
+        },
+        {
+          "confidenceInterval_upper": 5.8,
+          "effort": "xhigh",
+          "model": "Gemini-4 Neon"
+        },
+        {
+          "confidenceInterval_upper": 4.4,
+          "effort": "high",
+          "model": "Gemini-4 Carbon"
+        },
+        {
+          "confidenceInterval_upper": 4.9,
+          "effort": "high",
+          "model": "Gemini-4 Neon"
+        },
+        {
+          "confidenceInterval_upper": 3.2,
+          "effort": "high",
+          "model": "Opus-5.5"
+        },
+        {
+          "confidenceInterval_upper": 2.5,
+          "effort": "high",
+          "model": "GPT-6 Astra"
+        },
+        {
+          "confidenceInterval_upper": 2,
+          "effort": "high",
+          "model": "Fable-5.1"
+        }
+      ],
+      "materializedRows": 10,
+      "renderedRows": 10
+    },
+    "method": "NEXT_RSC",
+    "requestUrl": "https://labs.scale.com/leaderboard/ai4sci",
+    "retrievedAt": "2026-12-10T02:51:56.831Z",
+    "schemaVersion": "evidence-record-v1",
+    "sha256": "sha256:4fdf2632f2310716305f6ca906c9fa005bc44cfd797c3308b421dd440350de02",
+    "sourceId": "scale-ai4sci-bench"
+  },
+  {
+    "artifactPath": "artifacts/sha256/e7/e7e790bb5fca70b4d319ffd63ed4ee03fef6e9ae5033ea30646a5429ffc80969.svg",
+    "byteLength": 18223,
+    "finalUrl": "https://raw.githubusercontent.com/scaleapi/ai4sci-benchmark-public/main/assets/charts/leaderboard_light.svg",
+    "id": "sha256:e7e790bb5fca70b4d319ffd63ed4ee03fef6e9ae5033ea30646a5429ffc80969",
+    "mediaType": "image/svg+xml",
+    "metadata": {
+      "captureScope": "organizer repository leaderboard chart naming the effort and harness of each arm"
+    },
+    "method": "DOM",
+    "requestUrl": "https://raw.githubusercontent.com/scaleapi/ai4sci-benchmark-public/main/assets/charts/leaderboard_light.svg",
+    "retrievedAt": "2026-12-10T02:51:56.831Z",
+    "schemaVersion": "evidence-record-v1",
+    "sha256": "sha256:e7e790bb5fca70b4d319ffd63ed4ee03fef6e9ae5033ea30646a5429ffc80969",
+    "sourceId": "scale-ai4sci-bench"
+  }
+]

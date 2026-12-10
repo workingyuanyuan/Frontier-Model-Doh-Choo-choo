@@ -63,6 +63,26 @@ describe('source catalog discovery', () => {
     ]);
   });
 
+  it('reads VALS community links under a directory-prefixed ID', () => {
+    const html = `<main>
+      <a href="/benchmarks/example"><h3>Example</h3></a>
+      <a href="/community/example"><h3>Example Community</h3></a>
+      <a href="/news/other"><h3>Not a benchmark</h3></a>
+    </main>`;
+    expect(
+      discoverSourceCatalog('vals-ai', html).map(({ id, url }) => ({
+        id,
+        url,
+      })),
+    ).toEqual([
+      {
+        id: 'community/example',
+        url: 'https://www.vals.ai/community/example',
+      },
+      { id: 'example', url: 'https://www.vals.ai/benchmarks/example' },
+    ]);
+  });
+
   it.each([
     'surge-chartography',
     'surge-complex-constraints',

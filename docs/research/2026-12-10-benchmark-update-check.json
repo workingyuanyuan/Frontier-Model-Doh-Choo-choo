@@ -176,8 +176,8 @@
     }
   ],
   "benchmarkLeads": [
-    "Scale AI4Sci-Bench (pending user decision since 2026-12-08)",
-    "Vals SalesBench (community, pending user decision since 2026-12-08)",
+    "Scale AI4Sci-Bench (user adopted 2026-12-10; see docs/refresh/2026-12-10-ai4sci-salesbench.md)",
+    "Vals SalesBench (community; user adopted 2026-12-10; see docs/refresh/2026-12-10-ai4sci-salesbench.md)",
     "Vals Audio Deepfake Detection (community, audio classifiers; not a candidate)",
     "Fireworks SII FrontierPhysics Feynman-0 Flash (inactive)"
   ],

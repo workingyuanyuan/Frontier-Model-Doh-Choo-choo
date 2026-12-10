@@ -15,6 +15,8 @@
 
 ## 採用與覆蓋規則
 
+2026-12-10 使用者確認採用兩項 benchmark：[Scale AI4Sci-Bench](https://labs.scale.com/leaderboard/ai4sci)（新來源 `scale-ai4sci-bench`，ORGANIZER，`ai4sci-bench`，Pass@1：單次嘗試通過的比例，100 題、每題三次，版本 null；頁面不標檔位，effort 與 harness 取自主辦方 [GitHub repository 的榜單圖](https://github.com/scaleapi/ai4sci-benchmark-public)，以模型名稱與分數對應），以及 [Vals SalesBench](https://www.vals.ai/community/salesbench)（`vals-ai` 的 community 頁 `community/salesbench`，Actively AI 建立、刊於 Vals，ORGANIZER，`salesbench`，Accuracy，版本取自頁面）。SalesBench 的 cost per test 照常保存但不採用；其他 community 頁照常保存為未核准證據。維度與方法見 [維度映射](BENCHMARK_DIMENSION_MAPPING.md#2026-12-10-approved-benchmark-additions)。
+
 2026-12-08 使用者確認採用四項 benchmark：[Scale RSI Bench](https://labs.scale.com/leaderboard/rsi-bench)（新來源 `scale-rsi-bench`，ORGANIZER，`rsi-bench`，補足差距比例的平均分數，版本 null）、[Surge DAYJOB: Accounting](https://surgehq.ai/benchmarks/dayjob-accounting)（新來源 `surge-dayjob-accounting`，ORGANIZER，`dayjob-accounting`，95% rubric 門檻下的 Pass@1）、[Vals CUA-bench Work](https://www.vals.ai/benchmarks/cua_work)（`vals-ai` 的 `cua_work`，ORGANIZER，`cua-bench-work` v1，Accuracy），以及 Epoch 的 EBR-bench (before practice)（`epoch-ai`，ORGANIZER，`ebr-bench-before-practice`，只存在於 live `benchmarks.csv`）。Scale Cooperation Bench、Surge Newtonometry 與 Vals CUA-bench Game 不採用；一般的 EBR-bench（有練習）仍不 promote。維度與方法見 [維度映射](BENCHMARK_DIMENSION_MAPPING.md#2026-12-08-approved-benchmark-additions)。
 
 2026-11-21 使用者確認採用 [GBENCH（Gert Labs）](https://gertlabs.com/rankings?mode=agentic_coding)（來源 `gbench`，ORGANIZER）：只採 Agentic Coding 模式的 GScore，物化為 `gbench-agentic-coding`（×100，主維度 Coding）。綜合分數、One-shot Coding 與 Decision Making 保存為證據。GScore 是相對分數，會隨新模型與新遊戲重新平衡；來源沒有版本，也沒有逐列 effort，版本保持 null，effort 由跨來源投票推論。評估與採用理由見 [來源評估](research/2026-11-21-gbench-source-evaluation.md)。

@@ -94,7 +94,9 @@ export async function rematerializeVals(root: string): Promise<{
   // so the slug list comes from the same code path the refresh used.
   const slugs = extractValsBenchmarkSlugs(index.text);
   if (slugs.length === 0) {
-    throw new Error('Stored Vals index exposed no /benchmarks/<slug> links');
+    throw new Error(
+      'Stored Vals index exposed no /benchmarks/<slug> or /community/<slug> links',
+    );
   }
 
   const result = materializeVals(

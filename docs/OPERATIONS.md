@@ -109,6 +109,7 @@ pnpm --filter @llm-bench/acquisition materialize:deepswe -- --visual-model-count
 pnpm --filter @llm-bench/acquisition materialize:maxxbench -- --visual-row-count=<count>
 pnpm --filter @llm-bench/acquisition materialize:scale-swe-atlas -- --visual-row-count=<Overall count>
 pnpm --filter @llm-bench/acquisition materialize:scale-rsi-bench -- --visual-row-count=<count>
+pnpm --filter @llm-bench/acquisition materialize:scale-ai4sci-bench -- --visual-row-count=<count>
 pnpm --filter @llm-bench/acquisition materialize:gbench -- --visual-row-count=<Agentic Coding rows>
 pnpm --filter @llm-bench/acquisition materialize:biobasicsbench
 pnpm --filter @llm-bench/acquisition materialize:frontier-code -- --v2-visual-row-count=<Best rows> --v2-visual-all-row-count=<All rows> --v2-visual-top-ten-matched [--v2-hidden-model=<name> ...] [--v1-1-accept-value-changes]
@@ -144,6 +145,10 @@ MaxxBench 先以瀏覽器核對預設榜單可見列數，再傳入 `--visual-ro
 SWE Atlas 刷新先以瀏覽器核對預設 Overall 榜的可見列數，再傳入 `--visual-row-count`。擷取器以完整 HTML 的 Next RSC `overall` 分頁物化 `swe-atlas` v1.1，保留原始百分比分數；QnA、Test Writing、Refactoring 保存於原始 artifact。信賴區間欄位保存在 Evidence metadata 與 provenance，未公布的 confidence level、缺少的下界及未明示的 effort 保持缺值。2026-11-21 起標籤格式為「模型 (harness) 檔位」（例如 `Claude Opus 5.5 (Claude Code) max`）：完整標籤若已精確對到 catalog 就不拆分，否則拆出模型名稱、harness 與檔位，模型名稱只以 catalog 的精確名稱／alias 對應既有身分。
 
 RSI Bench 刷新先以瀏覽器核對 [榜單](https://labs.scale.com/leaderboard/rsi-bench) 的可見列數，再傳入 `--visual-row-count`。擷取器以 Next RSC 的唯一 `entries` 清單物化 `rsi-bench`，標籤同樣拆成模型、harness 與檔位，`confidenceInterval_upper` 保存在 Evidence metadata 與 provenance。方法說明的任務數不是 45、頁面出現 variants，或任一平均分數落在 0–100 以外時，擷取器會停止；這些都需要先審核方法或計分口徑。
+
+AI4Sci-Bench 刷新先以瀏覽器核對 [榜單](https://labs.scale.com/leaderboard/ai4sci) 的可見列數，再傳入 `--visual-row-count`。頁面列不標檔位，擷取器同次擷取主辦方 GitHub repository 的 `leaderboard_light.svg`，以模型名稱與分數（取到 0.1）配對每列的 effort 與 harness；同模型同分的組別依列出順序配對，並寫入 validation report。頁面與圖的列數不同、任一列配不到、方法說明的題數不是 100、分數超出 0–100 或頁面出現 variants 時，擷取器會停止：先確認 Scale 是否改版或 repository 圖尚未更新，再審核。
+
+Vals 的 index 也列出 Community 頁（`/community/<slug>`），`materialize:vals` 會一併擷取，鍵為 `community/<slug>`。核可的 SalesBench（`community/salesbench`）刷新後以瀏覽器核對 [頁面](https://www.vals.ai/community/salesbench) 表格標題「Systems (N)」等於 validation report 的列數；散點圖的「Showing all models (N)」可能較少，不作為核對依據。
 
 GBENCH 刷新先以瀏覽器打開 [Agentic Coding 榜](https://gertlabs.com/rankings?mode=agentic_coding)，核對可見列數（頁面只顯示前 100 列）後傳入 `--visual-row-count`。擷取器向 `/api/v1/global/rankings?mode=agentic_coding&limit=500` 取得完整名單：回傳列數必須少於 limit，前 100 列要與畫面列數一致，且每列頂層 GScore 必須等於 `agentic_coding.gscore`。API 對沒有 user agent 的請求回 403，所以擷取時送出通用的 `llm-bench-acquisition`。`custom/human` 與 `baseline/random` 不是模型，不物化。GScore 會隨新模型與新遊戲重新平衡，所以每次刷新舊模型的分數都可能變動，這是來源特性，刷新報告照常列出即可。
 

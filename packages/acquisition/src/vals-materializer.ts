@@ -14,6 +14,21 @@ import {
 export const VALS_SOURCE_ID = 'vals-ai';
 export const VALS_INDEX_URL = 'https://www.vals.ai/benchmarks';
 
+/**
+ * Community benchmarks (built by third parties, hosted by Vals) live under
+ * `/community/<slug>`. Their page key keeps the directory so that a community
+ * slug can never collide with a `/benchmarks/<slug>` page and the page URL can
+ * be rebuilt from the key alone.
+ */
+export const VALS_COMMUNITY_PREFIX = 'community/';
+
+/** The page URL of an enumerated slug: `/community/<slug>` or `/benchmarks/<slug>`. */
+export function valsPageUrl(slug: string): string {
+  return slug.startsWith(VALS_COMMUNITY_PREFIX)
+    ? `https://www.vals.ai/community/${encodeURIComponent(slug.slice(VALS_COMMUNITY_PREFIX.length))}`
+    : `https://www.vals.ai/benchmarks/${encodeURIComponent(slug)}`;
+}
+
 export type ValsSourceRole = 'ORGANIZER' | 'INDEPENDENT';
 
 export interface ApprovedValsBenchmark {
@@ -82,6 +97,9 @@ export const APPROVED_VALS_BENCHMARKS: Readonly<
   // Approved 2026-12-08: Vals' own 40 desktop-application tasks and harness.
   // Its sibling CUA-bench Game (`cua_bench`) is not adopted.
   cua_work: { benchmarkId: 'cua-bench-work', role: 'ORGANIZER' },
+  // Approved 2026-12-10: Community benchmark built by Actively AI and hosted
+  // on Vals (275 sales tasks). Other community pages stay unapproved.
+  'community/salesbench': { benchmarkId: 'salesbench', role: 'ORGANIZER' },
 };
 
 /**
@@ -227,9 +245,12 @@ const attributeValue = (tag: string, name: string): string | null => {
 export function extractValsBenchmarkSlugs(indexHtml: string): string[] {
   const slugs = new Set<string>();
   for (const match of indexHtml.matchAll(
-    /href=["']\/benchmarks\/([^"'/?#]+)["']/gu,
+    /href=["']\/(benchmarks|community)\/([^"'/?#]+)["']/gu,
   )) {
-    if (match[1]) slugs.add(decodeURIComponent(match[1]));
+    if (match[2])
+      slugs.add(
+        `${match[1] === 'community' ? VALS_COMMUNITY_PREFIX : ''}${decodeURIComponent(match[2])}`,
+      );
   }
   return [...slugs].toSorted((left, right) => left.localeCompare(right));
 }

@@ -20,6 +20,17 @@ export const SOURCE_CATALOG_URLS: Readonly<Record<string, string>> = {
   'surge-gdp-xlsx': 'https://surgehq.ai/benchmarks',
 };
 
+/**
+ * Sibling directories linked from a source's catalog page. Entry IDs from a
+ * sibling keep its directory as a prefix (`community/<slug>`), matching the
+ * page keys the source's refresh uses.
+ */
+const SOURCE_CATALOG_SIBLING_DIRECTORIES: Readonly<
+  Record<string, readonly string[]>
+> = {
+  'vals-ai': ['https://www.vals.ai/community'],
+};
+
 function decodeEntities(value: string): string {
   const named: Record<string, string> = {
     amp: '&',
@@ -123,9 +134,16 @@ export function discoverSourceCatalog(
   for (const match of markup.matchAll(/<a\b([^>]*?)>([^]*?)<\/a\s*>/giu)) {
     const href = attribute(` ${match[1] ?? ''}`, 'href');
     if (!href) continue;
-    const url = benchmarkUrl(href, directory);
+    let url = benchmarkUrl(href, directory);
+    let idPrefix = '';
+    for (const sibling of SOURCE_CATALOG_SIBLING_DIRECTORIES[sourceId] ?? []) {
+      if (url) break;
+      const siblingDirectory = new URL(sibling);
+      url = benchmarkUrl(href, siblingDirectory);
+      idPrefix = `${siblingDirectory.pathname.split('/').at(-1)}/`;
+    }
     if (!url) continue;
-    const id = url.pathname.split('/').at(-1)!;
+    const id = `${idPrefix}${url.pathname.split('/').at(-1)!}`;
     const body = match[2] ?? '';
     const heading = body.match(/<h[1-6]\b[^>]*>([^]*?)<\/h[1-6]\s*>/iu);
     const label =

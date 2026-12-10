@@ -20,7 +20,8 @@
     },
     "vals-ai": {
       "a2j": "2026-11-12 user decision: score Access to Justice source accuracy as a2j; primary knowledge, secondary reasoning and language.",
-      "cua_work": "2026-12-08 user decision: score CUA-bench Work accuracy (share of valid tasks passed; 40 desktop-application tasks, one attempt) as cua-bench-work v1; primary agentic, secondary reasoning, like OSWorld. CUA-bench Game (cua_bench) is not adopted."
+      "cua_work": "2026-12-08 user decision: score CUA-bench Work accuracy (share of valid tasks passed; 40 desktop-application tasks, one attempt) as cua-bench-work v1; primary agentic, secondary reasoning, like OSWorld. CUA-bench Game (cua_bench) is not adopted.",
+      "community/salesbench": "2026-12-10 user decision: score the Vals Community benchmark SalesBench (built by Actively AI, hosted on Vals; 275 sales tasks: deal review, buyer emails, internal and external artifacts) accuracy as salesbench; primary agentic, secondary language and reasoning. The version is taken from the page. Other community pages are not adopted."
     },
     "scale-swe-atlas": {
       "swe-atlas": "2026-11-12 user decision: score only the Overall leaderboard as swe-atlas v1.1; primary coding, secondary agentic and reasoning. QnA, Test Writing and Refactoring are components retained as evidence."
@@ -33,6 +34,9 @@
     },
     "surge-dayjob-accounting": {
       "dayjob-accounting": "2026-12-08 user decision: score DAYJOB: Accounting Pass@1 at a 95% rubric threshold (50 assignments, five attempts) as dayjob-accounting; primary agentic, secondary reasoning and knowledge, like the other DAYJOB domains."
+    },
+    "scale-ai4sci-bench": {
+      "ai4sci-bench": "2026-12-10 user decision: score AI4Sci-Bench Pass@1 (share of single attempts that pass; 100 end-to-end scientific analysis tasks, three attempts) as ai4sci-bench; primary reasoning, secondary agentic and coding, like FrontierPhysics. No version is published; effort and harness come from the organizer repository chart, joined on model and score."
     },
     "epoch-ai": {
       "ebr-bench-before-practice": "2026-12-08 user decision: score the live benchmarks.csv task EBR-bench (before practice) (two playthroughs, both scored, no learning playthroughs; per sample the topline score is the share of 21 objectives in the better of the two; mean_score is the mean over Epoch's samples, published with stderr) as ebr-bench-before-practice; primary reasoning, secondary agentic. The with-practice EBR-bench (ebr_bench.csv) stays unpromoted."

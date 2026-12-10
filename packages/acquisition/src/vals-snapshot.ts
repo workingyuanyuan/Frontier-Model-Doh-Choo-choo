@@ -14,6 +14,7 @@ import {
   VALS_INDEX_URL,
   VALS_SOURCE_ID,
   type MaterializeValsResult,
+  valsPageUrl,
 } from './vals-materializer.js';
 import {
   prettyDeterministicJson,
@@ -21,9 +22,6 @@ import {
   previousSnapshotValue,
   snapshotDeltaMarkdown,
 } from './refresh-utils.js';
-
-const PAGE_URL = (slug: string): string =>
-  `https://www.vals.ai/benchmarks/${slug}`;
 
 /**
  * Write the four Vals snapshot files from an already-materialized result.
@@ -159,7 +157,7 @@ export async function writeValsSnapshot({
     targetUrls: [
       ...new Set([
         VALS_INDEX_URL,
-        ...slugs.map(PAGE_URL),
+        ...slugs.map(valsPageUrl),
         ...pageRecords.map(({ record }) => record.requestUrl),
       ]),
     ],
@@ -167,12 +165,13 @@ export async function writeValsSnapshot({
     accessMethods: ['DOM', 'EMBEDDED_JSON'],
     completeness: {
       expectedCountMethod:
-        'Enumerate every /benchmarks/<slug> link from the official index, capture every page and its published BenchmarkViewLoader JSON when present, parse the unique BenchmarkView data, and require metadata.total_models to equal tasks.overall row count.',
+        'Enumerate every /benchmarks/<slug> and /community/<slug> link from the official index, capture every page and its published BenchmarkViewLoader JSON when present, parse the unique BenchmarkView data, and require metadata.total_models to equal tasks.overall row count.',
       pagination: null,
       visibleComparisonRequired: true,
     },
     fieldMapping: {
-      'index /benchmarks/<slug> links': 'complete page enumeration',
+      'index /benchmarks/<slug> and /community/<slug> links':
+        'complete page enumeration; community pages are keyed community/<slug>',
       'BenchmarkView.metadata':
         'benchmark name, version, publication date, and expected row count',
       'BenchmarkView.tasks.overall.*.accuracy':

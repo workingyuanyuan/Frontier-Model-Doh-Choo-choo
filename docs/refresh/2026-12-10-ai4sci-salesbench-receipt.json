@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "data-release-receipt-v1",
+  "runId": "2026-12-10T02-56-25-521Z",
+  "status": "complete",
+  "failedStep": null,
+  "error": null,
+  "head": "9727b1585ae21872a4bde558f04b3f333f674f83",
+  "startedAt": "2026-12-10T02:56:25.521Z",
+  "finishedAt": "2026-12-10T02:57:50.436Z",
+  "baselineDir": "artifacts/releases/2026-12-10T02-56-25-521Z/baseline",
+  "previousVersionId": "sha256:fc903bd48c626a29434c71cfe82a68e872beaccdf517ae46f6c71e71fb7260b5",
+  "versionId": "sha256:b6dcf640569bccca21d6225578166d9f1535cc9a452aee46dffbcf41b7802115",
+  "basePath": "",
+  "steps": [
+    {
+      "id": "sources",
+      "command": null,
+      "exitCode": 0,
+      "ms": 260,
+      "log": null
+    },
+    {
+      "id": "evidence",
+      "command": "node --import tsx packages/acquisition/src/evidence-cli.ts verify",
+      "exitCode": 0,
+      "ms": 9670,
+      "log": "artifacts/releases/2026-12-10T02-56-25-521Z/logs/evidence.log"
+    },
+    {
+      "id": "frontier",
+      "command": "node --import tsx packages/benchmark-data/src/generate-frontier-set.ts .",
+      "exitCode": 0,
+      "ms": 1249,
+      "log": "artifacts/releases/2026-12-10T02-56-25-521Z/logs/frontier.log"
+    },
+    {
+      "id": "product",
+      "command": "node --import tsx packages/benchmark-data/src/cli.ts build-workspace .",
+      "exitCode": 0,
+      "ms": 2070,
+      "log": "artifacts/releases/2026-12-10T02-56-25-521Z/logs/product.log"
+    },
+    {
+      "id": "fresh",
+      "command": "node --import tsx packages/benchmark-data/src/cli.ts verify-fresh .",
+      "exitCode": 0,
+      "ms": 2571,
+      "log": "artifacts/releases/2026-12-10T02-56-25-521Z/logs/fresh.log"
+    },
+    {
+      "id": "tests",
+      "command": "pnpm test",
+      "exitCode": 0,
+      "ms": 12757,
+      "log": "artifacts/releases/2026-12-10T02-56-25-521Z/logs/tests.log"
+    },
+    {
+      "id": "site",
+      "command": "pnpm --filter @llm-bench/bench build",
+      "exitCode": 0,
+      "ms": 15865,
+      "log": "artifacts/releases/2026-12-10T02-56-25-521Z/logs/site.log"
+    },
+    {
+      "id": "e2e",
+      "command": "pnpm e2e",
+      "exitCode": 0,
+      "ms": 40119,
+      "log": "artifacts/releases/2026-12-10T02-56-25-521Z/logs/e2e.log"
+    }
+  ],
+  "inputsDigest": "sha256:f2f68a7409e9f9c0fd7a672d19c26769385ea9f60d73cda9688d7340e99f12fb",
+  "outputsDigest": "sha256:795247e21d8f709f9f16ae1286a43a0b79ca61a6f25710833c5ed7cab2d9478c",
+  "implementationDigest": "sha256:d9809c008091f4d8acb91e51d2f5eaf7bedc8db339a5e39be381d7a13a137c04",
+  "exportDigest": "sha256:702cc0c52597547b731a1a7f50f6cb5191de0945841931cc2d28ff645565277b"
+}
