@@ -350,6 +350,21 @@ export const ProfilePolicySchema = z
     schemaVersion: z.literal('profile-policy-v2'),
     effortOrder: z.array(z.string().min(1)).min(1),
     defaultEffort: z.string().min(1),
+    /**
+     * Source labels that stand for "each model's highest tier" rather than a
+     * literal tier (SPEC §4.4 rule 1a). User decisions only.
+     */
+    modelHighestTierLabels: z
+      .array(
+        z.strictObject({
+          sourceId: SlugSchema,
+          benchmarkId: SlugSchema,
+          label: z.string().min(1),
+          decidedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/u),
+          reason: z.string().min(1),
+        }),
+      )
+      .optional(),
   })
   .superRefine((policy, context) => {
     const normalizedOrder = policy.effortOrder.map(normalizedLabelKey);
@@ -393,11 +408,21 @@ const EFFORT_TIER_RANK: ReadonlyMap<EffortTier, number> = new Map(
 );
 
 export type EffortDecisionBasis =
-  'SOURCE_FIELD' | 'NAME_DERIVED' | 'CROSS_SOURCE' | 'DEFAULT';
+  | 'SOURCE_FIELD'
+  | 'NAME_DERIVED'
+  | 'MODEL_HIGHEST'
+  | 'CROSS_SOURCE'
+  | 'DEFAULT';
+
+export type ModelHighestTierLabel = NonNullable<
+  ProfilePolicy['modelHighestTierLabels']
+>[number];
 
 export interface EffortResolutionInput {
   id: string;
   sourceId: string;
+  /** Needed only to match `modelHighestTierLabels`; costs and candidates carry it. */
+  benchmarkId?: string | null;
   /** Excluded rows may receive a product effort for audit, but never cast votes. */
   inclusion?: 'INCLUDED' | 'EXCLUDED';
   model: {
@@ -734,6 +759,59 @@ const higherEffortEvidence = (
   );
 };
 
+const matchesHighestTierLabel = (
+  candidate: EffortResolutionInput,
+  labels: readonly ModelHighestTierLabel[],
+): boolean =>
+  candidate.profile.effort !== null &&
+  labels.some(
+    (label) =>
+      label.sourceId === candidate.sourceId &&
+      label.benchmarkId === candidate.benchmarkId &&
+      normalizedEffortKey(label.label) ===
+        normalizedEffortKey(candidate.profile.effort!),
+  );
+
+/**
+ * SPEC §4.4 rule 1a: a source label the user ruled to mean "each model's
+ * highest tier" (Vals SalesBench publishes `max` for every model) resolves to
+ * the highest named tier that any other included row of the same model states
+ * directly — other sources and the same source's other benchmarks alike. Rows
+ * under such a label never count as evidence. Without any evidence the
+ * source's literal label stands.
+ */
+const modelHighestTierEvidence = (
+  candidate: EffortResolutionInput,
+  allCandidates: readonly EffortResolutionInput[],
+  labels: readonly ModelHighestTierLabel[],
+): { candidate: EffortResolutionInput; effort: EffortTier } | null => {
+  const modelId = candidate.model.canonicalModelId;
+  if (modelId === null || !matchesHighestTierLabel(candidate, labels))
+    return null;
+  const byRank = (effort: EffortTier) => EFFORT_TIER_RANK.get(effort) ?? -1;
+  const evidence = allCandidates.flatMap((other) => {
+    if (
+      other.id === candidate.id ||
+      other.inclusion === 'EXCLUDED' ||
+      other.model.canonicalModelId !== modelId ||
+      matchesHighestTierLabel(other, labels)
+    )
+      return [];
+    const resolved = directEffort(other);
+    return resolved === null || !INFERABLE_TIERS.has(resolved.effort)
+      ? []
+      : [{ candidate: other, effort: resolved.effort }];
+  });
+  return (
+    evidence.toSorted(
+      (left, right) =>
+        byRank(right.effort) - byRank(left.effort) ||
+        left.candidate.sourceId.localeCompare(right.candidate.sourceId) ||
+        left.candidate.id.localeCompare(right.candidate.id),
+    )[0] ?? null
+  );
+};
+
 /**
  * Resolve the product-facing effort without mutating source-facing fields.
  *
@@ -745,7 +823,21 @@ const higherEffortEvidence = (
 export const decideProductEffort = (
   candidate: EffortResolutionInput,
   allCandidates: readonly EffortResolutionInput[],
+  highestTierLabels: readonly ModelHighestTierLabel[] = [],
 ): EffortDecision => {
+  const highest = modelHighestTierEvidence(
+    candidate,
+    allCandidates,
+    highestTierLabels,
+  );
+  if (highest !== null) {
+    return {
+      effort: highest.effort,
+      basis: 'MODEL_HIGHEST',
+      basisSourceId: highest.candidate.sourceId,
+      basisCandidateId: highest.candidate.id,
+    };
+  }
   const direct = directEffort(candidate);
   if (direct !== null) {
     return {
@@ -816,7 +908,6 @@ export const applyProductProfilePolicy = (
   // the input contract. The canonical ladder/ranks are fixed by §4.4 so a
   // highest-tier decision remains correct if the JSON is presented in the
   // older highest-first order.
-  void policy;
   const evidence = indexEffortEvidence(candidates, comparisonOnlyBenchmarkIds);
 
   return candidates.map((candidate) => {
@@ -826,6 +917,7 @@ export const applyProductProfilePolicy = (
     const decision = decideProductEffort(
       candidate,
       evidence.get(modelId) ?? [],
+      policy.modelHighestTierLabels,
     );
     return CandidateResultSchema.parse({
       ...candidate,
@@ -853,7 +945,6 @@ export const applyProductProfilePolicyToCosts = (
 ): CostRecord[] => {
   ModelCatalogSchema.parse(catalogInput);
   const policy = ProfilePolicySchema.parse(policyInput);
-  void policy;
   const evidence = indexEffortEvidence(candidates, comparisonOnlyBenchmarkIds);
   const decisionByCandidate = new Map(
     candidates.map((candidate) => [
@@ -861,6 +952,7 @@ export const applyProductProfilePolicyToCosts = (
       decideProductEffort(
         candidate,
         evidence.get(candidate.model.canonicalModelId) ?? [],
+        policy.modelHighestTierLabels,
       ),
     ]),
   );
@@ -925,7 +1017,11 @@ export const applyProductProfilePolicyToCosts = (
     const matchingCandidate = matchingEffort ?? matching[0];
     const decision = matchingCandidate
       ? (decisionByCandidate.get(matchingCandidate.id) as EffortDecision)
-      : decideProductEffort(cost, evidence.get(modelId) ?? []);
+      : decideProductEffort(
+          cost,
+          evidence.get(modelId) ?? [],
+          policy.modelHighestTierLabels,
+        );
 
     return CostRecordSchema.parse({
       ...cost,

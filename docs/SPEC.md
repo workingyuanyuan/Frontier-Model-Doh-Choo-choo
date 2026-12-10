@@ -238,6 +238,7 @@ non-reasoning  <  low  <  medium  <  high  <  xhigh  <  max
 1. **來源明示檔位** → 直接採用。
    - Artificial Analysis 的列另有 `effort` 欄位（物件，例如 `{"slug":"high","label":"high","level":40}`），表示 AA 測試該 profile 時的檔位；同列的 `release.defaultEffort`（頁面「Default effort」）是廠商預設值，不採用。名稱括號已有檔位時以名稱為準，`effort` 欄位只在名稱沒有檔位時採用。理由：`(Non-reasoning, High)` 的欄位是 `high`，依本節單軸規則仍是 `non-reasoning`；`(Minimal)` 的欄位是 `minimal`，依下一條歸為 `low`。2026-11-30 擷取中，名稱與欄位都有檔位的 185 組，除這兩種情況共 4 組外全部一致。
    - AA 一個 slug 的一個 build（同一發布日；AA 會把舊 build 留在新 build 的 slug 下，例如 DeepSeek V4 Pro）是一個 profile，只有一個檔位（名稱檔位，否則 `effort` 欄位；`minimal` 與 `low` 視為同一檔）。某頁的列兩者都沒有時，沿用同 build 其他列得到的檔位（沒有發布日的列與所有列同 build）；現役 profile 同一 build 的列得到不同檔位，視為來源矛盾，擷取停止（已刪除或不在範圍內的 profile 不擋）。由欄位得到的檔位和名稱中的檔位一樣寫進來源 profileId（例如 `moonshot-kimi-k3-1-pro-max-aa-index`）。AA-Briefcase 與 CritPt v2 的保留列沒有原始欄位：名稱沒有檔位時保留當初存下的檔位（`minimal` 視為 `low`），只有存成 null 的列採用同 slug 在本次擷取得到的檔位。
+   - **1a. 代表「各模型最高檔」的來源標記**（2026-12-10 使用者裁決）：`data/mappings/profile-policy.json` 的 `modelHighestTierLabels` 列出的來源＋benchmark＋標記，不當成字面檔位，而是改用同一模型其他 `INCLUDED` 列直接標明的最高具名檔位（其他來源與同來源的其他 benchmark 都算；同一規則下的列、`non-reasoning`、推測或 `default` 結果不算）。找不到任何依據時維持來源標記。決定依據 `MODEL_HIGHEST` 會與跨來源推測一樣逐筆寫入該來源 validation report 的 C6 區段。目前只有 Vals SalesBench 的 `max`：它對 28 個模型一律標 `max`，包括 Vals 其他頁標為 `xhigh` 或 `high` 的模型。
 2. **來源名稱自報配置** → 依名稱歸檔，不需推測。
    - `(Non-reasoning)` → `non-reasoning`
    - `(minimal)` → `low`。Artificial Analysis 對 Gemini 3.5 Flash 用 `minimal`，對 Gemini 3.7 Flash 用 `low`，是同一檔的兩種寫法。

@@ -567,6 +567,36 @@ Previous content-addressed artifacts remain preserved; this report compares the 
 
 This tagged section is generated deterministically for `vals-ai`. Raw `profile.effort` remains unchanged; `productProfile.effort` is the transient product decision. Policy default: `default`.
 
+### Source labels mapped to each model's highest tier (user decision)
+
+| Model | Target candidate | Raw effort | Product effort | Basis source | Basis candidate |
+|---|---|---|---|---|---|
+| anthropic/claude-fable-5-2 | `vals-ai:salesbench:anthropic-claude-fable-5-2` | max | `max` | agents-last-exam | agents-last-exam:agents-last-exam:claude-code-claude-fable-5-2-reasoning-max:1-1 |
+| anthropic/claude-haiku-5-5 | `vals-ai:salesbench:anthropic-claude-haiku-5-5` | max | `max` | artificial-analysis | artificial-analysis:aa-briefcase:claude-haiku-5-5 |
+| anthropic/claude-opus-4-8 | `vals-ai:salesbench:anthropic-claude-opus-4-8` | max | `max` | artificial-analysis | artificial-analysis:aa-briefcase:claude-opus-4-8 |
+| anthropic/claude-opus-5 | `vals-ai:salesbench:anthropic-claude-opus-5` | max | `max` | anthropic-releases | anthropic-releases:cursorbench-4:opus5-max |
+| anthropic/claude-opus-5-5 | `vals-ai:salesbench:anthropic-claude-opus-5-5` | max | `max` | agents-last-exam | agents-last-exam:agents-last-exam:claude-code-claude-opus-5-5-reasoning-max:1-1 |
+| anthropic/claude-sonnet-5-5 | `vals-ai:salesbench:anthropic-claude-sonnet-5-5` | max | `max` | anthropic-releases | anthropic-releases:sonnet-5-5:cursorbench-4:sonnet55-max |
+| deepseek/deepseek-v4.1-flash-1017 | `vals-ai:salesbench:deepseek-deepseek-v4-1-flash-1017` | max | `max` | agents-last-exam | agents-last-exam:agents-last-exam:openclaw-cli-deepseek-deepseek-v4-1-flash-1017-reasoning-max:1-1 |
+| google/gemini-4-carbon | `vals-ai:salesbench:google-gemini-4-carbon` | max | `high` | agents-last-exam | agents-last-exam:agents-last-exam:ale-claw-gemini-4-carbon-reasoning-high:1-1 |
+| google/gemini-4-hydrogen | `vals-ai:salesbench:google-gemini-4-hydrogen` | max | `xhigh` | agents-last-exam | agents-last-exam:agents-last-exam:antigravity-cli-gemini-4-hydrogen-reasoning-xhigh:1-1 |
+| google/gemini-4-neon | `vals-ai:salesbench:google-gemini-4-neon` | max | `xhigh` | arc-prize | arc-prize:arc-agi-2:google-gemini-4-neon-xhigh:arc-agi-2-v2-semi-private |
+| grok/grok-4.7 | `vals-ai:salesbench:grok-grok-4-7` | max | `xhigh` | arc-prize | arc-prize:arc-agi-2:xai-grok-4-7-xhigh:arc-agi-2-v2-semi-private |
+| kimi/kimi-k3.1-pro | `vals-ai:salesbench:kimi-kimi-k3-1-pro` | max | `max` | artificial-analysis | artificial-analysis:aa-briefcase:kimi-k3-1-pro |
+| meta/muse_spark_1_3 | `vals-ai:salesbench:meta-muse-spark-1-3` | max | `max` | artificial-analysis | artificial-analysis:aa-briefcase:muse-spark-1-3 |
+| meta/muse-spark-open | `vals-ai:salesbench:meta-muse-spark-open` | max | `max` | livebench | livebench-2026-11-06:livebench-browser:muse-spark-open |
+| meta/muse-wonder | `vals-ai:salesbench:meta-muse-wonder` | max | `max` | artificial-analysis | artificial-analysis:aa-briefcase:muse-wonder |
+| nvidia/nemotron-3-ultra-550b-a55b | `vals-ai:salesbench:nvidia-nemotron-3-ultra-550b-a55b` | max | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:nemotron-3-ultra-mini-swe-agent-max |
+| openai/gpt-5.6-sol | `vals-ai:salesbench:openai-gpt-5-6-sol` | max | `max` | agents-last-exam | agents-last-exam:agents-last-exam:codex-gpt-5-6-sol-reasoning-max:1-1 |
+| openai/gpt-6-luna | `vals-ai:salesbench:openai-gpt-6-luna` | max | `max` | arc-prize | arc-prize:arc-agi-2:openai-gpt-6-luna-max:arc-agi-2-v2-semi-private |
+| openai/gpt-6-sol | `vals-ai:salesbench:openai-gpt-6-sol` | max | `max` | anthropic-releases | anthropic-releases:sonnet-5-5:frontier-code-1-1:gpt6sol-max |
+| openai/gpt-6.1-terra | `vals-ai:salesbench:openai-gpt-6-1-terra` | max | `max` | agents-last-exam | agents-last-exam:agents-last-exam:codex-gpt-6-1-terra-reasoning-max:1-1 |
+| openai/gpt-6.2-astra | `vals-ai:salesbench:openai-gpt-6-2-astra` | max | `max` | agents-last-exam | agents-last-exam:agents-last-exam:codex-gpt-6-2-astra-reasoning-max:1-1 |
+| openai/gpt-6.2-sol | `vals-ai:salesbench:openai-gpt-6-2-sol` | max | `max` | agents-last-exam | agents-last-exam:agents-last-exam:codex-gpt-6-2-sol-reasoning-max:1-1 |
+| reflection/Beam-1.0 | `vals-ai:salesbench:reflection-beam-1-0` | max | `max` | frontier-code | frontier-code:frontier-code-2-0:beam-1-0-max |
+| thinkingmachines/inkling-2-small | `vals-ai:salesbench:thinkingmachines-inkling-2-small` | max | `max` | frontier-code | frontier-code:frontier-code-2-0:inkling-2-small-max |
+| zai/glm-5.3-flash | `vals-ai:salesbench:zai-glm-5-3-flash` | max | `max` | arc-prize | arc-prize:arc-agi-2:zai-glm-5-3-flash-max:arc-agi-2-v2-semi-private |
+
 ### Cross-source inferences — PENDING USER REVIEW
 
 | Model | Target candidate | Raw effort | Product effort | Basis source | Basis candidate |

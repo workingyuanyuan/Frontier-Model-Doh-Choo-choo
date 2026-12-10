@@ -380,4 +380,66 @@ describe('product profile evidence indexing', () => {
       ),
     ).toThrow('Conflicting candidate identities');
   });
+
+  describe('model-highest-tier labels (SPEC §4.4 rule 1a)', () => {
+    const labels = [
+      {
+        sourceId: 'vals',
+        benchmarkId: 'sales',
+        label: 'max',
+        decidedAt: '2026-12-10',
+        reason: 'synthetic',
+      },
+    ];
+    const labelled = (id: string, modelId: string | null) =>
+      candidate(id, 'vals', modelId, 'max', { benchmarkId: 'sales' });
+
+    it('maps the label to the highest tier other rows state directly', () => {
+      const target = labelled('target', 'alpha');
+      const rows = [
+        target,
+        candidate('same-source', 'vals', 'alpha', 'xhigh'),
+        candidate('other', 'aa', 'alpha', 'high'),
+        candidate('off', 'aa', 'alpha', 'non-reasoning'),
+        candidate('excluded', 'zap', 'alpha', 'max', { inclusion: 'EXCLUDED' }),
+        labelled('sibling', 'alpha'),
+        candidate('beta', 'aa', 'beta', 'max'),
+      ];
+      expect(decideProductEffort(target, rows, labels)).toEqual({
+        effort: 'xhigh',
+        basis: 'MODEL_HIGHEST',
+        basisSourceId: 'vals',
+        basisCandidateId: 'same-source',
+      });
+    });
+
+    it('keeps the literal label without evidence or outside the rule', () => {
+      const target = labelled('target', 'alpha');
+      expect(decideProductEffort(target, [target], labels)).toMatchObject({
+        effort: 'max',
+        basis: 'SOURCE_FIELD',
+      });
+      const evidence = candidate('other', 'aa', 'alpha', 'high');
+      const otherBenchmark = candidate('plain', 'vals', 'alpha', 'max');
+      expect(
+        decideProductEffort(otherBenchmark, [otherBenchmark, evidence], labels),
+      ).toMatchObject({ effort: 'max', basis: 'SOURCE_FIELD' });
+      expect(decideProductEffort(target, [target, evidence])).toMatchObject({
+        effort: 'max',
+        basis: 'SOURCE_FIELD',
+      });
+    });
+
+    it('applies through the product policy', () => {
+      const rows = [
+        labelled('target', 'alpha'),
+        candidate('other', 'aa', 'alpha', 'xhigh'),
+      ];
+      const [target] = applyProductProfilePolicy(rows, catalog, {
+        ...policy,
+        modelHighestTierLabels: labels,
+      });
+      expect(target?.model.profileId).toBe('alpha-xhigh');
+    });
+  });
 });
