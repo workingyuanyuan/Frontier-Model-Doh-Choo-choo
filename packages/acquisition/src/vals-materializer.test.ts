@@ -11,6 +11,7 @@ import {
   materializeVals,
   parseValsBenchmarkPage,
   unwrapAstroValue,
+  valsPageUrl,
 } from './vals-materializer.js';
 
 const evidenceId = `sha256:${'a'.repeat(64)}`;
@@ -210,6 +211,22 @@ describe('Vals Astro parsing', () => {
         '<a href="/benchmarks/swebench">a</a><a href="/benchmarks/new_one">b</a><a href="/benchmarks/swebench">c</a>',
       ),
     ).toEqual(['new_one', 'swebench']);
+  });
+
+  it('keys community pages by directory and rebuilds each page URL from its key', () => {
+    const slugs = extractValsBenchmarkSlugs(
+      '<a href="/benchmarks/example">a</a><a href="/community/example">b</a><a href="/community/other_page">c</a><a href="/news/example">d</a>',
+    );
+    expect(slugs).toEqual([
+      'community/example',
+      'community/other_page',
+      'example',
+    ]);
+    expect(slugs.map(valsPageUrl)).toEqual([
+      'https://www.vals.ai/community/example',
+      'https://www.vals.ai/community/other_page',
+      'https://www.vals.ai/benchmarks/example',
+    ]);
   });
 });
 

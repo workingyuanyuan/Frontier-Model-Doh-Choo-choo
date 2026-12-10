@@ -29,6 +29,7 @@
     "maxxbench",
     "scale-swe-atlas",
     "scale-rsi-bench",
+    "scale-ai4sci-bench",
     "gbench",
     "cwe-bench",
     "terminal-bench"

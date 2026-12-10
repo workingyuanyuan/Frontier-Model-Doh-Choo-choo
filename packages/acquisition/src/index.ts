@@ -17,6 +17,7 @@ const EXTENSIONS: Record<string, string> = {
   'application/octet-stream': '.bin',
   'application/pdf': '.pdf',
   'image/webp': '.webp',
+  'image/svg+xml': '.svg',
   'text/html': '.html',
   'text/csv': '.csv',
   'text/plain': '.txt',

@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-10T01:10:32.802Z",
+  "checkedAt": "2026-12-10T02:52:25.206Z",
   "schemaVersion": "source-change-report-v1",
   "sources": [
     {
@@ -669,6 +669,15 @@
       "scope": "snapshot-only",
       "snapshotObservedAt": "2026-10-04T04:31:17.114Z",
       "sourceId": "openai-releases"
+    },
+    {
+      "checkedAt": "2026-12-10T02:51:57.647Z",
+      "error": null,
+      "findings": [],
+      "inventory": [],
+      "scope": "snapshot-only",
+      "snapshotObservedAt": "2026-12-10T02:51:56.831Z",
+      "sourceId": "scale-ai4sci-bench"
     },
     {
       "checkedAt": "2026-12-10T00:55:50.414Z",
@@ -2558,243 +2567,38 @@
       "sourceId": "terminal-bench"
     },
     {
-      "checkedAt": "2026-12-10T00:55:19.609Z",
+      "checkedAt": "2026-12-10T02:52:25.206Z",
       "error": null,
       "findings": [
         {
-          "benchmarkId": "biomysterybench",
-          "detail": "37 -> 37; missing 2: [\"google/cobalt-c-high-1p00\",\"xhigh\",null,\"Terminus 2\",null,null,null,null], [\"thinkingmachines/inkling-mini-1117\",null,null,\"Terminus 2\",null,null,null,null]",
-          "kind": "profiles-lost"
+          "benchmarkId": "community-audio-deepfake-detection",
+          "detail": "10 rows; 0 included",
+          "kind": "benchmark-materialized"
         },
         {
-          "benchmarkId": "code-migration",
-          "detail": "79 -> 79; missing 2: [\"ant/ling-3.0-flash-af-rc3\",null,null,null,null,null,null,null], [\"meta/muse_spark_1_1\",\"xhigh\",null,null,null,null,null,null]",
-          "kind": "profiles-lost"
+          "benchmarkId": "community-collaborative-intelligence",
+          "detail": "17 rows; 0 included",
+          "kind": "benchmark-materialized"
         },
         {
-          "benchmarkId": "code-migration-v1-1",
-          "detail": "32 -> 32; missing 2: [\"alibaba/qwen3.8-max-internal\",null,null,null,null,null,null,null], [\"thinkingmachines/inkling-mini-1117\",null,null,null,null,null,null,null]",
-          "kind": "profiles-lost"
+          "benchmarkId": "salesbench",
+          "detail": "28 rows; 28 included",
+          "kind": "benchmark-materialized"
         },
         {
-          "benchmarkId": "corpfin",
-          "detail": "134 -> 134; missing 1: [\"meta/muse_spark_1_1\",\"xhigh\",null,null,null,null,null,null]",
-          "kind": "profiles-lost"
+          "benchmarkId": "community/audio_deepfake_detection",
+          "detail": "https://www.vals.ai/community/audio_deepfake_detection",
+          "kind": "catalog-added"
         },
         {
-          "benchmarkId": "cua-bench-work",
-          "detail": "7 -> 7; missing 1: [\"google/cobalt-c-high-1p00\",null,null,\"Vals CUA harness\",null,null,null,null]",
-          "kind": "profiles-lost"
+          "benchmarkId": "community/collaborative_intelligence",
+          "detail": "https://www.vals.ai/community/collaborative_intelligence",
+          "kind": "catalog-added"
         },
         {
-          "benchmarkId": "cyber",
-          "detail": "50 -> 50; missing 2: [\"ant/ling-3.0-flash-af-rc3\",null,null,null,null,null,null,null], [\"thinkingmachines/inkling-mini-1117\",null,null,null,null,null,null,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "emb",
-          "detail": "77 -> 77; missing 3: [\"alibaba/qwen3.8-max-internal\",null,null,null,null,null,null,null], [\"ant/ling-3.0-flash-af-rc3\",null,null,null,null,null,null,null], [\"meta/muse_spark_1_1\",\"xhigh\",null,null,null,null,null,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "emb-v1-1",
-          "detail": "50 -> 52; missing 3: [\"alibaba/qwen3.8-max-internal\",null,null,null,null,null,null,null], [\"google/cobalt-c-high-1p00\",\"xhigh\",null,null,null,null,null,null], [\"thinkingmachines/inkling-mini-1117\",null,null,null,null,null,null,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "fabv2-1",
-          "detail": "48 -> 50; missing 3: [\"alibaba/qwen3.8-max-internal\",null,null,null,null,null,null,null], [\"google/cobalt-c-high-1p00\",\"xhigh\",null,null,null,null,null,null], [\"thinkingmachines/inkling-mini-1117\",null,null,null,null,null,null,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "finance-agent-v2",
-          "detail": "81 -> 81; missing 3: [\"alibaba/qwen3.8-max-internal\",null,null,null,null,null,null,null], [\"ant/ling-3.0-flash-af-rc3\",null,null,null,null,null,null,null], [\"meta/muse_spark_1_1\",\"xhigh\",null,null,null,null,null,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "finance-index",
-          "detail": "48 -> 50; missing 3: [\"alibaba/qwen3.8-max-internal\",null,null,null,null,null,null,null], [\"google/cobalt-c-high-1p00\",\"xhigh\",null,null,null,null,null,null], [\"thinkingmachines/inkling-mini-1117\",null,null,null,null,null,null,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "gpqa-diamond",
-          "detail": "138 -> 138; missing 1: [\"meta/muse_spark_1_1\",\"xhigh\",null,null,null,null,null,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "hlab",
-          "detail": "46 -> 48; missing 3: [\"alibaba/qwen3.8-max-internal\",null,null,null,null,null,null,null], [\"google/cobalt-c-high-1p00\",\"xhigh\",null,null,null,null,null,null], [\"thinkingmachines/inkling-mini-1117\",null,null,null,null,null,null,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "hlab-v1",
-          "detail": "81 -> 81; missing 2: [\"ant/ling-3.0-flash-af-rc3\",null,null,null,null,null,null,null], [\"meta/muse_spark_1_1\",\"xhigh\",null,null,null,null,null,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "ioi",
-          "detail": "47 -> 48; missing 1: [\"thinkingmachines/inkling-mini-1117\",null,null,null,null,null,null,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "legal-bench",
-          "detail": "152 -> 152; missing 2: [\"ant/ling-3.0-flash-af-rc3\",null,null,null,null,null,null,null], [\"meta/muse_spark_1_1\",\"xhigh\",null,null,null,null,null,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "legal-index",
-          "detail": "46 -> 48; missing 3: [\"alibaba/qwen3.8-max-internal\",null,null,null,null,null,null,null], [\"google/cobalt-c-high-1p00\",\"xhigh\",null,null,null,null,null,null], [\"thinkingmachines/inkling-mini-1117\",null,null,null,null,null,null,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "legal-research",
-          "detail": "103 -> 105; missing 5: [\"alibaba/qwen3.8-max-internal\",null,null,null,null,null,null,null], [\"ant/ling-3.0-flash-af-rc3\",null,null,null,null,null,null,null], [\"google/cobalt-c-high-1p00\",\"xhigh\",null,null,null,null,null,null], [\"meta/muse_spark_1_1\",\"xhigh\",null,null,null,null,null,null], [\"thinkingmachines/inkling-mini-1117\",null,null,null,null,null,null,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "livecodebench",
-          "detail": "143 -> 143; missing 1: [\"meta/muse_spark_1_1\",\"xhigh\",null,null,null,null,null,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "medcode",
-          "detail": "110 -> 110; missing 2: [\"ant/ling-3.0-flash-af-rc3\",null,null,null,null,null,null,null], [\"thinkingmachines/inkling-mini-1117\",null,null,null,null,null,null,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "medscribe",
-          "detail": "112 -> 112; missing 3: [\"ant/ling-3.0-flash-af-rc3\",null,null,null,null,null,null,null], [\"meta/muse_spark_1_1\",\"xhigh\",null,null,null,null,null,null], [\"thinkingmachines/inkling-mini-1117\",null,null,null,null,null,null,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "mmlu-pro",
-          "detail": "138 -> 138; missing 1: [\"meta/muse_spark_1_1\",\"xhigh\",null,null,null,null,null,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "mmmu",
-          "detail": "93 -> 93; missing 1: [\"meta/muse_spark_1_1\",\"xhigh\",null,null,null,null,null,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "mortgage-tax",
-          "detail": "98 -> 98; missing 1: [\"meta/muse_spark_1_1\",\"xhigh\",null,null,null,null,null,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "mysterymechanism",
-          "detail": "37 -> 37; missing 2: [\"google/cobalt-c-high-1p00\",\"xhigh\",null,null,null,null,null,null], [\"thinkingmachines/inkling-mini-1117\",null,null,null,null,null,null,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "programbench",
-          "detail": "68 -> 68; missing 2: [\"meta/muse_spark_1_1\",\"xhigh\",null,null,null,null,null,null], [\"thinkingmachines/inkling-mini-1117\",null,null,null,null,null,null,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "proofbench",
-          "detail": "57 -> 57; missing 1: [\"thinkingmachines/inkling-mini-1117\",null,null,null,null,null,null,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "public-benefits-bench",
-          "detail": "51 -> 51; missing 1: [\"meta/muse_spark_1_1\",\"xhigh\",null,null,null,null,null,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "robo-bench",
-          "detail": "29 -> 29; missing 2: [\"google/cobalt-c-high-1p00::high\",\"high\",null,\"antigravity\",null,null,null,null], [\"google/cobalt-c-high-1p00::low\",\"low\",null,\"antigravity\",null,null,null,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "sage",
-          "detail": "31 -> 31; missing 1: [\"thinkingmachines/inkling-mini-1117\",null,null,null,null,null,null,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "science-index",
-          "detail": "31 -> 31; missing 2: [\"google/cobalt-c-high-1p00\",\"xhigh\",null,null,null,null,null,null], [\"thinkingmachines/inkling-mini-1117\",null,null,null,null,null,null,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "skillsbench",
-          "detail": "37 -> 37; missing 2: [\"meta/muse_spark_1_1\",\"xhigh\",null,\"OpenHands\",null,null,null,null], [\"thinkingmachines/inkling-mini-1117\",null,null,\"OpenHands\",null,null,null,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "srebench",
-          "detail": "39 -> 39; missing 1: [\"thinkingmachines/inkling-mini-1117\",null,null,null,null,null,null,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "swe-bench",
-          "detail": "88 -> 88; missing 1: [\"meta/muse_spark_1_1\",\"xhigh\",null,null,null,null,null,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "swebench-multimodal",
-          "detail": "24 -> 24; missing 1: [\"thinkingmachines/inkling-mini-1117\",null,null,null,null,null,null,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "tax-agent-bench",
-          "detail": "93 -> 95; missing 4: [\"alibaba/qwen3.8-max-internal\",null,null,null,null,null,null,null], [\"ant/ling-3.0-flash-af-rc3\",null,null,null,null,null,null,null], [\"google/cobalt-c-high-1p00\",\"xhigh\",null,null,null,null,null,null], [\"thinkingmachines/inkling-mini-1117\",null,null,null,null,null,null,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "tax-eval-v2",
-          "detail": "145 -> 145; missing 1: [\"meta/muse_spark_1_1\",\"xhigh\",null,null,null,null,null,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "terminal-bench-2-1",
-          "detail": "76 -> 76; missing 2: [\"ant/ling-3.0-flash-af-rc3\",null,null,null,null,null,null,null], [\"meta/muse_spark_1_1\",\"xhigh\",null,null,null,null,null,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "terminal-bench-4-0",
-          "detail": "72 -> 74; missing 3: [\"alibaba/qwen3.8-max-internal\",null,null,null,null,null,null,null], [\"google/cobalt-c-high-1p00\",\"xhigh\",null,null,null,null,null,null], [\"thinkingmachines/inkling-mini-1117\",null,null,null,null,null,null,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "terminal-bench-science",
-          "detail": "50 -> 50; missing 2: [\"google/cobalt-c-high-1p00\",\"xhigh\",null,\"Mini-SWE-agent\",null,null,null,null], [\"thinkingmachines/inkling-mini-1117\",null,null,\"Mini-SWE-agent\",null,null,null,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "time-horizon-index",
-          "detail": "13 -> 13; missing 1: [\"meta/muse_spark_1_1\",\"xhigh\",null,null,null,null,null,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "vals-index",
-          "detail": "45 -> 47; missing 3: [\"alibaba/qwen3.8-max-internal\",null,null,null,null,null,null,null], [\"google/cobalt-c-high-1p00\",\"xhigh\",null,null,null,null,null,null], [\"thinkingmachines/inkling-mini-1117\",null,null,null,null,null,null,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "vals-multimodal-index",
-          "detail": "33 -> 33; missing 1: [\"meta/muse_spark_1_1\",\"xhigh\",null,null,null,null,null,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "vcb-1-100",
-          "detail": "26 -> 26; missing 1: [\"alibaba/qwen3.8-max-internal\",null,null,\"OpenHands\",null,null,null,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "vibe-code-bench",
-          "detail": "134 -> 134; missing 5: [\"alibaba/qwen3.8-max-internal\",null,null,\"OpenHands\",null,null,null,null], [\"ant/ling-3.0-flash-af-rc3\",null,null,\"OpenHands\",null,null,null,null], [\"google/cobalt-c-high-1p00\",\"xhigh\",null,\"OpenHands\",null,null,null,null], [\"meta/muse_spark_1_1\",\"xhigh\",null,\"OpenHands\",null,null,null,null], [\"thinkingmachines/inkling-mini-1117\",null,null,\"OpenHands\",null,null,null,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "vibe-code-bench-1-100-v1-1",
-          "detail": "12 -> 12; missing 1: [\"google/cobalt-c-high-1p00\",\"high\",null,\"OpenHands\",null,null,null,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "vibe-code-bench-v1-1-1",
-          "detail": "53 -> 55; missing 3: [\"alibaba/qwen3.8-max-internal\",null,null,\"OpenHands\",null,null,null,null], [\"google/cobalt-c-high-1p00\",\"xhigh\",null,\"OpenHands\",null,null,null,null], [\"thinkingmachines/inkling-mini-1117\",null,null,\"OpenHands\",null,null,null,null]",
-          "kind": "profiles-lost"
+          "benchmarkId": "community/salesbench",
+          "detail": "https://www.vals.ai/community/salesbench",
+          "kind": "catalog-added"
         },
         {
           "benchmarkId": "aime",
@@ -2819,6 +2623,16 @@
         {
           "benchmarkId": "code-migration-v1-1",
           "detail": "https://www.vals.ai/benchmarks/code-migration-v1-1",
+          "kind": "captured-not-scored"
+        },
+        {
+          "benchmarkId": "community/audio_deepfake_detection",
+          "detail": "https://www.vals.ai/community/audio_deepfake_detection",
+          "kind": "captured-not-scored"
+        },
+        {
+          "benchmarkId": "community/collaborative_intelligence",
+          "detail": "https://www.vals.ai/community/collaborative_intelligence",
           "kind": "captured-not-scored"
         },
         {
@@ -3057,6 +2871,36 @@
           "title": "Code Migration v1.1",
           "url": "https://www.vals.ai/benchmarks/code-migration-v1-1",
           "version": "v1.1"
+        },
+        {
+          "benchmarkId": "community-audio-deepfake-detection",
+          "captureRegistered": true,
+          "id": "community/audio_deepfake_detection",
+          "reason": null,
+          "status": "captured-not-scored",
+          "title": "Audio Deepfake Detection",
+          "url": "https://www.vals.ai/community/audio_deepfake_detection",
+          "version": null
+        },
+        {
+          "benchmarkId": "community-collaborative-intelligence",
+          "captureRegistered": true,
+          "id": "community/collaborative_intelligence",
+          "reason": null,
+          "status": "captured-not-scored",
+          "title": "Collaborative Intelligence Benchmark",
+          "url": "https://www.vals.ai/community/collaborative_intelligence",
+          "version": null
+        },
+        {
+          "benchmarkId": "salesbench",
+          "captureRegistered": true,
+          "id": "community/salesbench",
+          "reason": "2026-12-10 user decision: score the Vals Community benchmark SalesBench (built by Actively AI, hosted on Vals; 275 sales tasks: deal review, buyer emails, internal and external artifacts) accuracy as salesbench; primary agentic, secondary language and reasoning. The version is taken from the page. Other community pages are not adopted.",
+          "status": "scored",
+          "title": "SalesBench",
+          "url": "https://www.vals.ai/community/salesbench",
+          "version": null
         },
         {
           "benchmarkId": "corpfin",
@@ -3680,7 +3524,7 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-10T00:54:50.430Z",
+      "snapshotObservedAt": "2026-12-10T02:52:05.825Z",
       "sourceId": "vals-ai"
     },
     {

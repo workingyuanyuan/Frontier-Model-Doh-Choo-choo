@@ -100,6 +100,11 @@
       "secondaryDimensions": ["agentic", "coding"]
     },
     {
+      "id": "ai4sci-bench",
+      "primaryDimension": "reasoning",
+      "secondaryDimensions": ["agentic", "coding"]
+    },
+    {
       "id": "critpt-v2",
       "primaryDimension": "reasoning",
       "secondaryDimensions": ["agentic", "coding"]
@@ -409,6 +414,11 @@
       "id": "cua-bench-work",
       "primaryDimension": "agentic",
       "secondaryDimensions": ["reasoning"]
+    },
+    {
+      "id": "salesbench",
+      "primaryDimension": "agentic",
+      "secondaryDimensions": ["language", "reasoning"]
     },
     {
       "id": "gdpval",

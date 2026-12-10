@@ -71,11 +71,13 @@ const BENCHMARK_DISPLAY_NAMES: Record<string, string> = {
   'dayjob-accounting': 'DAYJOB: Accounting',
   'autoform-hard': 'Autoform-Hard',
   'cua-bench-work': 'CUA-bench Work',
+  salesbench: 'SalesBench',
   'gdp-xlsx': 'GDP.xlsx',
   'cursorbench-4': 'CursorBench 4.0',
   critpt: 'CritPt',
   'critpt-v2': 'CritPt v2',
   frontierphysics: 'FrontierPhysics',
+  'ai4sci-bench': 'AI4Sci-Bench',
   'gpqa-diamond': 'GPQA Diamond',
   'humanitys-last-exam': 'Humanity’s Last Exam',
   'hle-diamond': 'HLE-Diamond',
@@ -173,6 +175,8 @@ export const getSourceDisplayName = (sourceId: string): string => {
       return 'CWE-bench';
     case 'terminal-bench':
       return 'Terminal-Bench';
+    case 'scale-ai4sci-bench':
+      return 'Scale AI';
     default:
       return sourceId;
   }

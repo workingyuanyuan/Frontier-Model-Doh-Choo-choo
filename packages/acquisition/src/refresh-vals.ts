@@ -16,6 +16,7 @@ import {
   materializeVals,
   parseValsBenchmarkPage,
   type ParsedValsPage,
+  valsPageUrl,
 } from './vals-materializer.js';
 import { writeValsSnapshot } from './vals-snapshot.js';
 import {
@@ -24,9 +25,6 @@ import {
   readJson,
   readOptionalSnapshotComparison,
 } from './refresh-utils.js';
-
-const PAGE_URL = (slug: string): string =>
-  `https://www.vals.ai/benchmarks/${encodeURIComponent(slug)}`;
 
 async function capturePagesInBatches(input: {
   root: string;
@@ -47,7 +45,7 @@ async function capturePagesInBatches(input: {
       const artifact = await captureArtifact({
         root: input.root,
         sourceId: VALS_SOURCE_ID,
-        url: PAGE_URL(slug),
+        url: valsPageUrl(slug),
         retrievedAt: input.retrievedAt,
         mediaType: 'text/html',
         method: 'EMBEDDED_JSON',
@@ -69,7 +67,7 @@ async function capturePagesInBatches(input: {
           metadata: {
             captureScope: 'official BenchmarkViewLoader JSON',
             benchmarkSlug: slug,
-            pageUrl: PAGE_URL(slug),
+            pageUrl: valsPageUrl(slug),
             pageEvidenceId: artifact.record.id,
           },
         });
@@ -117,7 +115,9 @@ async function main() {
   });
   const slugs = extractValsBenchmarkSlugs(index.text);
   if (slugs.length === 0) {
-    throw new Error('Vals benchmark index exposed no /benchmarks/<slug> links');
+    throw new Error(
+      'Vals benchmark index exposed no /benchmarks/<slug> or /community/<slug> links',
+    );
   }
   const pageCaptures = await capturePagesInBatches({
     root,
@@ -129,7 +129,7 @@ async function main() {
       slug,
       parsed,
       evidenceId: record.id,
-      sourceUrl: PAGE_URL(slug),
+      sourceUrl: valsPageUrl(slug),
       ...(pageRecord ? { dataRoot: 'document' as const } : {}),
     })),
     {
@@ -148,7 +148,7 @@ async function main() {
   for (const page of pageCaptures) {
     if (
       (!page.parsed || Object.keys(page.parsed.rows).length === 0) &&
-      previousSlugs.has(PAGE_URL(page.slug))
+      previousSlugs.has(valsPageUrl(page.slug))
     ) {
       throw new Error(
         `Previously populated Vals page is unavailable: ${page.slug}`,

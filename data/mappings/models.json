@@ -183,7 +183,8 @@
       "aliases": [
         "gemini-4-neon",
         "google/gemini-4-neon",
-        "google/cobalt-c-high-1p00"
+        "google/cobalt-c-high-1p00",
+        "Gemini-4 Neon"
       ],
       "releaseDate": "2026-11-18",
       "pricing": [],
@@ -202,7 +203,11 @@
       "modelId": "google-gemini-4-carbon",
       "providerId": "google",
       "displayName": "Gemini 4 Carbon",
-      "aliases": ["gemini-4-carbon", "google/gemini-4-carbon"],
+      "aliases": [
+        "gemini-4-carbon",
+        "google/gemini-4-carbon",
+        "Gemini-4 Carbon"
+      ],
       "releaseDate": "2026-10-28",
       "pricing": [],
       "profilePricing": {}
@@ -292,6 +297,7 @@
       "displayName": "Claude Opus 5.5",
       "aliases": [
         "Opus 5.5",
+        "Opus-5.5",
         "claude-opus-5-5",
         "claude-opus-5.5",
         "anthropic/claude-opus-5-5"
@@ -349,7 +355,8 @@
       "aliases": [
         "claude-fable-5-1",
         "anthropic/claude-fable-5-1",
-        "Fable 5.1"
+        "Fable 5.1",
+        "Fable-5.1"
       ],
       "releaseDate": "2026-09-01",
       "pricing": [],
@@ -362,7 +369,8 @@
       "aliases": [
         "claude-fable-5-2",
         "anthropic/claude-fable-5-2",
-        "Fable 5.2"
+        "Fable 5.2",
+        "Fable-5.2"
       ],
       "releaseDate": "2026-11-09",
       "pricing": [],

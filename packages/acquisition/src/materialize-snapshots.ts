@@ -67,6 +67,11 @@ import {
   materializeScaleRsiBench,
 } from './scale-rsi-bench-materializer.js';
 import {
+  SCALE_AI4SCI_BENCH_CHART_URL,
+  SCALE_AI4SCI_BENCH_PAGE_URL,
+  materializeScaleAi4sciBench,
+} from './scale-ai4sci-bench-materializer.js';
+import {
   GBENCH_AGENTIC_API_URL,
   materializeGbench,
 } from './gbench-materializer.js';
@@ -248,6 +253,7 @@ function rebuildSnapshots(
       { id: 'maxxbench', reportFn: null },
       { id: 'scale-swe-atlas', reportFn: null },
       { id: 'scale-rsi-bench', reportFn: null },
+      { id: 'scale-ai4sci-bench', reportFn: null },
       { id: 'gbench', reportFn: null },
       { id: 'biobasicsbench', reportFn: null },
       { id: 'frontier-code', reportFn: null },
@@ -635,6 +641,32 @@ function rebuildSnapshots(
               visualRowCount: Number(page.metadata?.renderedRows),
               models: catalog.models,
             });
+            candidates = result.candidates;
+            materializedCosts = [];
+            customReportText = result.validationReport;
+          } else if (src.id === 'scale-ai4sci-bench') {
+            const page = evidenceFor(SCALE_AI4SCI_BENCH_PAGE_URL);
+            const chart = evidenceFor(SCALE_AI4SCI_BENCH_CHART_URL);
+            const catalog = JSON.parse(
+              readFileSync(join(repoRoot, 'data/mappings/models.json'), 'utf8'),
+            ) as {
+              models: {
+                modelId: string;
+                displayName: string;
+                aliases?: string[];
+              }[];
+            };
+            const result = materializeScaleAi4sciBench(
+              evidenceText(page),
+              evidenceText(chart),
+              {
+                pageEvidenceId: page.id,
+                chartEvidenceId: chart.id,
+                observedAt: page.retrievedAt,
+                visualRowCount: Number(page.metadata?.renderedRows),
+                models: catalog.models,
+              },
+            );
             candidates = result.candidates;
             materializedCosts = [];
             customReportText = result.validationReport;

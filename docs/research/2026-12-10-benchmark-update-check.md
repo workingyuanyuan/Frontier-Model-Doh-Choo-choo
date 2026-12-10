@@ -64,13 +64,13 @@
 
 ## 新 benchmark／版本與待查線索
 
-| 線索                                    | 內容                                                                                                                                    |
-| --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| Scale AI4Sci-Bench、Vals SalesBench     | 12-08 的線索，等使用者決定。今天唯一的新消息：Fireworks 把 SalesBench 連到 `research.actively.ai/salesbench`。                          |
-| Vals Audio Deepfake Detection（新）     | Voice 類、社群 benchmark，10 個模型，測的是音訊分類器，不是 LLM 能力，不列為採用候選。                                                  |
-| Fireworks SII FrontierPhysics（非現役） | 新增「Feynman-0 Flash」（BenchFlow）7.1，模型不明。                                                                                     |
-| Epoch                                   | GPT-6.2 Sol (max) 的 FrontierMath-Erdos 0.118、Fable 5.2 (max) 的 MirrorCode 0.989；兩個 task 都不在本站的 benchmark 清單，不影響資料。 |
-| LiveBench                               | 首頁改引用 `main.38e8e20d.js`；擷取清單裡的 `main.8a7822ea.js` 是舊網址。                                                               |
+| 線索                                    | 內容                                                                                                                                                                                                               |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Scale AI4Sci-Bench、Vals SalesBench     | 12-08 的線索。今天唯一的新消息：Fireworks 把 SalesBench 連到 `research.actively.ai/salesbench`。使用者同日決定採用，整合見 [refresh/2026-12-10-ai4sci-salesbench.md](../refresh/2026-12-10-ai4sci-salesbench.md)。 |
+| Vals Audio Deepfake Detection（新）     | Voice 類、社群 benchmark，10 個模型，測的是音訊分類器，不是 LLM 能力，不列為採用候選。                                                                                                                             |
+| Fireworks SII FrontierPhysics（非現役） | 新增「Feynman-0 Flash」（BenchFlow）7.1，模型不明。                                                                                                                                                                |
+| Epoch                                   | GPT-6.2 Sol (max) 的 FrontierMath-Erdos 0.118、Fable 5.2 (max) 的 MirrorCode 0.989；兩個 task 都不在本站的 benchmark 清單，不影響資料。                                                                            |
+| LiveBench                               | 首頁改引用 `main.38e8e20d.js`；擷取清單裡的 `main.8a7822ea.js` 是舊網址。                                                                                                                                          |
 
 ## 證據與覆蓋限制
 

@@ -1,0 +1,722 @@
+[
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "ai4sci-bench",
+    "benchmarkVersion": null,
+    "evidenceIds": [
+      "sha256:4fdf2632f2310716305f6ca906c9fa005bc44cfd797c3308b421dd440350de02",
+      "sha256:e7e790bb5fca70b4d319ffd63ed4ee03fef6e9ae5033ea30646a5429ffc80969"
+    ],
+    "exclusionReason": null,
+    "id": "scale-ai4sci-bench:ai4sci-bench:fable-5-1-high",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "pass-at-1",
+      "name": "AI4Sci-Bench Pass@1 (share of single attempts that pass)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "anthropic-claude-fable-5-1",
+      "profileId": "anthropic-claude-fable-5-1-high",
+      "rawName": "Fable-5.1"
+    },
+    "normalizedScore": 3.7,
+    "observedAt": "2026-12-10T02:51:56.831Z",
+    "profile": {
+      "attempts": 3,
+      "contextWindowTokens": null,
+      "effort": "high",
+      "harness": "Claude Code",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "confidenceIntervalUpper": {
+        "evidenceId": "sha256:4fdf2632f2310716305f6ca906c9fa005bc44cfd797c3308b421dd440350de02",
+        "locator": "Next RSC 14[3].children[3].entries[9].confidenceInterval_upper",
+        "method": "NEXT_RSC"
+      },
+      "model.rawName": {
+        "evidenceId": "sha256:4fdf2632f2310716305f6ca906c9fa005bc44cfd797c3308b421dd440350de02",
+        "locator": "Next RSC 14[3].children[3].entries[9].model",
+        "method": "NEXT_RSC"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:e7e790bb5fca70b4d319ffd63ed4ee03fef6e9ae5033ea30646a5429ffc80969",
+        "locator": "leaderboard_light.svg agent row 10; effort label joined on model name and pass@1 3.7%",
+        "method": "DOM"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:e7e790bb5fca70b4d319ffd63ed4ee03fef6e9ae5033ea30646a5429ffc80969",
+        "locator": "leaderboard_light.svg agent row 10; harness line under the agent label",
+        "method": "DOM"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:4fdf2632f2310716305f6ca906c9fa005bc44cfd797c3308b421dd440350de02",
+        "locator": "Next RSC 14[3].children[3].entries[9].score",
+        "method": "NEXT_RSC"
+      },
+      "sourceCreatedAt": {
+        "evidenceId": "sha256:4fdf2632f2310716305f6ca906c9fa005bc44cfd797c3308b421dd440350de02",
+        "locator": "Next RSC 14[3].children[3].entries[9].createdAt",
+        "method": "NEXT_RSC"
+      }
+    },
+    "rawScore": 3.7,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "scale-ai4sci-bench",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://labs.scale.com/leaderboard/ai4sci"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "ai4sci-bench",
+    "benchmarkVersion": null,
+    "evidenceIds": [
+      "sha256:4fdf2632f2310716305f6ca906c9fa005bc44cfd797c3308b421dd440350de02",
+      "sha256:e7e790bb5fca70b4d319ffd63ed4ee03fef6e9ae5033ea30646a5429ffc80969"
+    ],
+    "exclusionReason": null,
+    "id": "scale-ai4sci-bench:ai4sci-bench:fable-5-2-high",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "pass-at-1",
+      "name": "AI4Sci-Bench Pass@1 (share of single attempts that pass)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "anthropic-claude-fable-5-2",
+      "profileId": "anthropic-claude-fable-5-2-high",
+      "rawName": "Fable-5.2"
+    },
+    "normalizedScore": 16.7,
+    "observedAt": "2026-12-10T02:51:56.831Z",
+    "profile": {
+      "attempts": 3,
+      "contextWindowTokens": null,
+      "effort": "high",
+      "harness": "Claude Code",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "confidenceIntervalUpper": {
+        "evidenceId": "sha256:4fdf2632f2310716305f6ca906c9fa005bc44cfd797c3308b421dd440350de02",
+        "locator": "Next RSC 14[3].children[3].entries[3].confidenceInterval_upper",
+        "method": "NEXT_RSC"
+      },
+      "model.rawName": {
+        "evidenceId": "sha256:4fdf2632f2310716305f6ca906c9fa005bc44cfd797c3308b421dd440350de02",
+        "locator": "Next RSC 14[3].children[3].entries[3].model",
+        "method": "NEXT_RSC"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:e7e790bb5fca70b4d319ffd63ed4ee03fef6e9ae5033ea30646a5429ffc80969",
+        "locator": "leaderboard_light.svg agent row 4; effort label joined on model name and pass@1 16.7%",
+        "method": "DOM"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:e7e790bb5fca70b4d319ffd63ed4ee03fef6e9ae5033ea30646a5429ffc80969",
+        "locator": "leaderboard_light.svg agent row 4; harness line under the agent label",
+        "method": "DOM"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:4fdf2632f2310716305f6ca906c9fa005bc44cfd797c3308b421dd440350de02",
+        "locator": "Next RSC 14[3].children[3].entries[3].score",
+        "method": "NEXT_RSC"
+      },
+      "sourceCreatedAt": {
+        "evidenceId": "sha256:4fdf2632f2310716305f6ca906c9fa005bc44cfd797c3308b421dd440350de02",
+        "locator": "Next RSC 14[3].children[3].entries[3].createdAt",
+        "method": "NEXT_RSC"
+      }
+    },
+    "rawScore": 16.7,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "scale-ai4sci-bench",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://labs.scale.com/leaderboard/ai4sci"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "ai4sci-bench",
+    "benchmarkVersion": null,
+    "evidenceIds": [
+      "sha256:4fdf2632f2310716305f6ca906c9fa005bc44cfd797c3308b421dd440350de02",
+      "sha256:e7e790bb5fca70b4d319ffd63ed4ee03fef6e9ae5033ea30646a5429ffc80969"
+    ],
+    "exclusionReason": null,
+    "id": "scale-ai4sci-bench:ai4sci-bench:fable-5-2-max",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "pass-at-1",
+      "name": "AI4Sci-Bench Pass@1 (share of single attempts that pass)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "anthropic-claude-fable-5-2",
+      "profileId": "anthropic-claude-fable-5-2-max",
+      "rawName": "Fable-5.2"
+    },
+    "normalizedScore": 20.3,
+    "observedAt": "2026-12-10T02:51:56.831Z",
+    "profile": {
+      "attempts": 3,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Claude Code",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "confidenceIntervalUpper": {
+        "evidenceId": "sha256:4fdf2632f2310716305f6ca906c9fa005bc44cfd797c3308b421dd440350de02",
+        "locator": "Next RSC 14[3].children[3].entries[2].confidenceInterval_upper",
+        "method": "NEXT_RSC"
+      },
+      "model.rawName": {
+        "evidenceId": "sha256:4fdf2632f2310716305f6ca906c9fa005bc44cfd797c3308b421dd440350de02",
+        "locator": "Next RSC 14[3].children[3].entries[2].model",
+        "method": "NEXT_RSC"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:e7e790bb5fca70b4d319ffd63ed4ee03fef6e9ae5033ea30646a5429ffc80969",
+        "locator": "leaderboard_light.svg agent row 3; effort label joined on model name and pass@1 20.3%",
+        "method": "DOM"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:e7e790bb5fca70b4d319ffd63ed4ee03fef6e9ae5033ea30646a5429ffc80969",
+        "locator": "leaderboard_light.svg agent row 3; harness line under the agent label",
+        "method": "DOM"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:4fdf2632f2310716305f6ca906c9fa005bc44cfd797c3308b421dd440350de02",
+        "locator": "Next RSC 14[3].children[3].entries[2].score",
+        "method": "NEXT_RSC"
+      },
+      "sourceCreatedAt": {
+        "evidenceId": "sha256:4fdf2632f2310716305f6ca906c9fa005bc44cfd797c3308b421dd440350de02",
+        "locator": "Next RSC 14[3].children[3].entries[2].createdAt",
+        "method": "NEXT_RSC"
+      }
+    },
+    "rawScore": 20.3,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "scale-ai4sci-bench",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://labs.scale.com/leaderboard/ai4sci"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "ai4sci-bench",
+    "benchmarkVersion": null,
+    "evidenceIds": [
+      "sha256:4fdf2632f2310716305f6ca906c9fa005bc44cfd797c3308b421dd440350de02",
+      "sha256:e7e790bb5fca70b4d319ffd63ed4ee03fef6e9ae5033ea30646a5429ffc80969"
+    ],
+    "exclusionReason": null,
+    "id": "scale-ai4sci-bench:ai4sci-bench:gemini-4-carbon-high",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "pass-at-1",
+      "name": "AI4Sci-Bench Pass@1 (share of single attempts that pass)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "google-gemini-4-carbon",
+      "profileId": "google-gemini-4-carbon-high",
+      "rawName": "Gemini-4 Carbon"
+    },
+    "normalizedScore": 11.7,
+    "observedAt": "2026-12-10T02:51:56.831Z",
+    "profile": {
+      "attempts": 3,
+      "contextWindowTokens": null,
+      "effort": "high",
+      "harness": "Antigravity CLI",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "confidenceIntervalUpper": {
+        "evidenceId": "sha256:4fdf2632f2310716305f6ca906c9fa005bc44cfd797c3308b421dd440350de02",
+        "locator": "Next RSC 14[3].children[3].entries[5].confidenceInterval_upper",
+        "method": "NEXT_RSC"
+      },
+      "model.rawName": {
+        "evidenceId": "sha256:4fdf2632f2310716305f6ca906c9fa005bc44cfd797c3308b421dd440350de02",
+        "locator": "Next RSC 14[3].children[3].entries[5].model",
+        "method": "NEXT_RSC"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:e7e790bb5fca70b4d319ffd63ed4ee03fef6e9ae5033ea30646a5429ffc80969",
+        "locator": "leaderboard_light.svg agent row 6; effort label joined on model name and pass@1 11.7%",
+        "method": "DOM"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:e7e790bb5fca70b4d319ffd63ed4ee03fef6e9ae5033ea30646a5429ffc80969",
+        "locator": "leaderboard_light.svg agent row 6; harness line under the agent label",
+        "method": "DOM"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:4fdf2632f2310716305f6ca906c9fa005bc44cfd797c3308b421dd440350de02",
+        "locator": "Next RSC 14[3].children[3].entries[5].score",
+        "method": "NEXT_RSC"
+      },
+      "sourceCreatedAt": {
+        "evidenceId": "sha256:4fdf2632f2310716305f6ca906c9fa005bc44cfd797c3308b421dd440350de02",
+        "locator": "Next RSC 14[3].children[3].entries[5].createdAt",
+        "method": "NEXT_RSC"
+      }
+    },
+    "rawScore": 11.7,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "scale-ai4sci-bench",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://labs.scale.com/leaderboard/ai4sci"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "ai4sci-bench",
+    "benchmarkVersion": null,
+    "evidenceIds": [
+      "sha256:4fdf2632f2310716305f6ca906c9fa005bc44cfd797c3308b421dd440350de02",
+      "sha256:e7e790bb5fca70b4d319ffd63ed4ee03fef6e9ae5033ea30646a5429ffc80969"
+    ],
+    "exclusionReason": null,
+    "id": "scale-ai4sci-bench:ai4sci-bench:gemini-4-neon-high",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "pass-at-1",
+      "name": "AI4Sci-Bench Pass@1 (share of single attempts that pass)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "google-gemini-4-neon",
+      "profileId": "google-gemini-4-neon-high",
+      "rawName": "Gemini-4 Neon"
+    },
+    "normalizedScore": 11.7,
+    "observedAt": "2026-12-10T02:51:56.831Z",
+    "profile": {
+      "attempts": 3,
+      "contextWindowTokens": null,
+      "effort": "high",
+      "harness": "Gemini CLI",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "confidenceIntervalUpper": {
+        "evidenceId": "sha256:4fdf2632f2310716305f6ca906c9fa005bc44cfd797c3308b421dd440350de02",
+        "locator": "Next RSC 14[3].children[3].entries[6].confidenceInterval_upper",
+        "method": "NEXT_RSC"
+      },
+      "model.rawName": {
+        "evidenceId": "sha256:4fdf2632f2310716305f6ca906c9fa005bc44cfd797c3308b421dd440350de02",
+        "locator": "Next RSC 14[3].children[3].entries[6].model",
+        "method": "NEXT_RSC"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:e7e790bb5fca70b4d319ffd63ed4ee03fef6e9ae5033ea30646a5429ffc80969",
+        "locator": "leaderboard_light.svg agent row 7; effort label joined on model name and pass@1 11.7%",
+        "method": "DOM"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:e7e790bb5fca70b4d319ffd63ed4ee03fef6e9ae5033ea30646a5429ffc80969",
+        "locator": "leaderboard_light.svg agent row 7; harness line under the agent label",
+        "method": "DOM"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:4fdf2632f2310716305f6ca906c9fa005bc44cfd797c3308b421dd440350de02",
+        "locator": "Next RSC 14[3].children[3].entries[6].score",
+        "method": "NEXT_RSC"
+      },
+      "sourceCreatedAt": {
+        "evidenceId": "sha256:4fdf2632f2310716305f6ca906c9fa005bc44cfd797c3308b421dd440350de02",
+        "locator": "Next RSC 14[3].children[3].entries[6].createdAt",
+        "method": "NEXT_RSC"
+      }
+    },
+    "rawScore": 11.7,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "scale-ai4sci-bench",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://labs.scale.com/leaderboard/ai4sci"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "ai4sci-bench",
+    "benchmarkVersion": null,
+    "evidenceIds": [
+      "sha256:4fdf2632f2310716305f6ca906c9fa005bc44cfd797c3308b421dd440350de02",
+      "sha256:e7e790bb5fca70b4d319ffd63ed4ee03fef6e9ae5033ea30646a5429ffc80969"
+    ],
+    "exclusionReason": null,
+    "id": "scale-ai4sci-bench:ai4sci-bench:gemini-4-neon-xhigh",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "pass-at-1",
+      "name": "AI4Sci-Bench Pass@1 (share of single attempts that pass)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "google-gemini-4-neon",
+      "profileId": "google-gemini-4-neon-xhigh",
+      "rawName": "Gemini-4 Neon"
+    },
+    "normalizedScore": 14.3,
+    "observedAt": "2026-12-10T02:51:56.831Z",
+    "profile": {
+      "attempts": 3,
+      "contextWindowTokens": null,
+      "effort": "xhigh",
+      "harness": "Gemini CLI",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "confidenceIntervalUpper": {
+        "evidenceId": "sha256:4fdf2632f2310716305f6ca906c9fa005bc44cfd797c3308b421dd440350de02",
+        "locator": "Next RSC 14[3].children[3].entries[4].confidenceInterval_upper",
+        "method": "NEXT_RSC"
+      },
+      "model.rawName": {
+        "evidenceId": "sha256:4fdf2632f2310716305f6ca906c9fa005bc44cfd797c3308b421dd440350de02",
+        "locator": "Next RSC 14[3].children[3].entries[4].model",
+        "method": "NEXT_RSC"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:e7e790bb5fca70b4d319ffd63ed4ee03fef6e9ae5033ea30646a5429ffc80969",
+        "locator": "leaderboard_light.svg agent row 5; effort label joined on model name and pass@1 14.3%",
+        "method": "DOM"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:e7e790bb5fca70b4d319ffd63ed4ee03fef6e9ae5033ea30646a5429ffc80969",
+        "locator": "leaderboard_light.svg agent row 5; harness line under the agent label",
+        "method": "DOM"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:4fdf2632f2310716305f6ca906c9fa005bc44cfd797c3308b421dd440350de02",
+        "locator": "Next RSC 14[3].children[3].entries[4].score",
+        "method": "NEXT_RSC"
+      },
+      "sourceCreatedAt": {
+        "evidenceId": "sha256:4fdf2632f2310716305f6ca906c9fa005bc44cfd797c3308b421dd440350de02",
+        "locator": "Next RSC 14[3].children[3].entries[4].createdAt",
+        "method": "NEXT_RSC"
+      }
+    },
+    "rawScore": 14.3,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "scale-ai4sci-bench",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://labs.scale.com/leaderboard/ai4sci"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "ai4sci-bench",
+    "benchmarkVersion": null,
+    "evidenceIds": [
+      "sha256:4fdf2632f2310716305f6ca906c9fa005bc44cfd797c3308b421dd440350de02",
+      "sha256:e7e790bb5fca70b4d319ffd63ed4ee03fef6e9ae5033ea30646a5429ffc80969"
+    ],
+    "exclusionReason": null,
+    "id": "scale-ai4sci-bench:ai4sci-bench:gpt-6-2-astra-high",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "pass-at-1",
+      "name": "AI4Sci-Bench Pass@1 (share of single attempts that pass)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "openai-gpt-6-2-astra",
+      "profileId": "openai-gpt-6-2-astra-high",
+      "rawName": "GPT-6.2 Astra"
+    },
+    "normalizedScore": 24.3,
+    "observedAt": "2026-12-10T02:51:56.831Z",
+    "profile": {
+      "attempts": 3,
+      "contextWindowTokens": null,
+      "effort": "high",
+      "harness": "Codex",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "confidenceIntervalUpper": {
+        "evidenceId": "sha256:4fdf2632f2310716305f6ca906c9fa005bc44cfd797c3308b421dd440350de02",
+        "locator": "Next RSC 14[3].children[3].entries[0].confidenceInterval_upper",
+        "method": "NEXT_RSC"
+      },
+      "model.rawName": {
+        "evidenceId": "sha256:4fdf2632f2310716305f6ca906c9fa005bc44cfd797c3308b421dd440350de02",
+        "locator": "Next RSC 14[3].children[3].entries[0].model",
+        "method": "NEXT_RSC"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:e7e790bb5fca70b4d319ffd63ed4ee03fef6e9ae5033ea30646a5429ffc80969",
+        "locator": "leaderboard_light.svg agent row 1; effort label joined on model name and pass@1 24.3%",
+        "method": "DOM"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:e7e790bb5fca70b4d319ffd63ed4ee03fef6e9ae5033ea30646a5429ffc80969",
+        "locator": "leaderboard_light.svg agent row 1; harness line under the agent label",
+        "method": "DOM"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:4fdf2632f2310716305f6ca906c9fa005bc44cfd797c3308b421dd440350de02",
+        "locator": "Next RSC 14[3].children[3].entries[0].score",
+        "method": "NEXT_RSC"
+      },
+      "sourceCreatedAt": {
+        "evidenceId": "sha256:4fdf2632f2310716305f6ca906c9fa005bc44cfd797c3308b421dd440350de02",
+        "locator": "Next RSC 14[3].children[3].entries[0].createdAt",
+        "method": "NEXT_RSC"
+      }
+    },
+    "rawScore": 24.3,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "scale-ai4sci-bench",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://labs.scale.com/leaderboard/ai4sci"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "ai4sci-bench",
+    "benchmarkVersion": null,
+    "evidenceIds": [
+      "sha256:4fdf2632f2310716305f6ca906c9fa005bc44cfd797c3308b421dd440350de02",
+      "sha256:e7e790bb5fca70b4d319ffd63ed4ee03fef6e9ae5033ea30646a5429ffc80969"
+    ],
+    "exclusionReason": null,
+    "id": "scale-ai4sci-bench:ai4sci-bench:gpt-6-2-astra-max",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "pass-at-1",
+      "name": "AI4Sci-Bench Pass@1 (share of single attempts that pass)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "openai-gpt-6-2-astra",
+      "profileId": "openai-gpt-6-2-astra-max",
+      "rawName": "GPT-6.2 Astra"
+    },
+    "normalizedScore": 24.3,
+    "observedAt": "2026-12-10T02:51:56.831Z",
+    "profile": {
+      "attempts": 3,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Codex",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "confidenceIntervalUpper": {
+        "evidenceId": "sha256:4fdf2632f2310716305f6ca906c9fa005bc44cfd797c3308b421dd440350de02",
+        "locator": "Next RSC 14[3].children[3].entries[1].confidenceInterval_upper",
+        "method": "NEXT_RSC"
+      },
+      "model.rawName": {
+        "evidenceId": "sha256:4fdf2632f2310716305f6ca906c9fa005bc44cfd797c3308b421dd440350de02",
+        "locator": "Next RSC 14[3].children[3].entries[1].model",
+        "method": "NEXT_RSC"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:e7e790bb5fca70b4d319ffd63ed4ee03fef6e9ae5033ea30646a5429ffc80969",
+        "locator": "leaderboard_light.svg agent row 2; effort label joined on model name and pass@1 24.3%",
+        "method": "DOM"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:e7e790bb5fca70b4d319ffd63ed4ee03fef6e9ae5033ea30646a5429ffc80969",
+        "locator": "leaderboard_light.svg agent row 2; harness line under the agent label",
+        "method": "DOM"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:4fdf2632f2310716305f6ca906c9fa005bc44cfd797c3308b421dd440350de02",
+        "locator": "Next RSC 14[3].children[3].entries[1].score",
+        "method": "NEXT_RSC"
+      },
+      "sourceCreatedAt": {
+        "evidenceId": "sha256:4fdf2632f2310716305f6ca906c9fa005bc44cfd797c3308b421dd440350de02",
+        "locator": "Next RSC 14[3].children[3].entries[1].createdAt",
+        "method": "NEXT_RSC"
+      }
+    },
+    "rawScore": 24.3,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "scale-ai4sci-bench",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://labs.scale.com/leaderboard/ai4sci"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "ai4sci-bench",
+    "benchmarkVersion": null,
+    "evidenceIds": [
+      "sha256:4fdf2632f2310716305f6ca906c9fa005bc44cfd797c3308b421dd440350de02",
+      "sha256:e7e790bb5fca70b4d319ffd63ed4ee03fef6e9ae5033ea30646a5429ffc80969"
+    ],
+    "exclusionReason": null,
+    "id": "scale-ai4sci-bench:ai4sci-bench:gpt-6-astra-high",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "pass-at-1",
+      "name": "AI4Sci-Bench Pass@1 (share of single attempts that pass)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "openai-gpt-6-astra",
+      "profileId": "openai-gpt-6-astra-high",
+      "rawName": "GPT-6 Astra"
+    },
+    "normalizedScore": 5.7,
+    "observedAt": "2026-12-10T02:51:56.831Z",
+    "profile": {
+      "attempts": 3,
+      "contextWindowTokens": null,
+      "effort": "high",
+      "harness": "Codex",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "confidenceIntervalUpper": {
+        "evidenceId": "sha256:4fdf2632f2310716305f6ca906c9fa005bc44cfd797c3308b421dd440350de02",
+        "locator": "Next RSC 14[3].children[3].entries[8].confidenceInterval_upper",
+        "method": "NEXT_RSC"
+      },
+      "model.rawName": {
+        "evidenceId": "sha256:4fdf2632f2310716305f6ca906c9fa005bc44cfd797c3308b421dd440350de02",
+        "locator": "Next RSC 14[3].children[3].entries[8].model",
+        "method": "NEXT_RSC"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:e7e790bb5fca70b4d319ffd63ed4ee03fef6e9ae5033ea30646a5429ffc80969",
+        "locator": "leaderboard_light.svg agent row 9; effort label joined on model name and pass@1 5.7%",
+        "method": "DOM"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:e7e790bb5fca70b4d319ffd63ed4ee03fef6e9ae5033ea30646a5429ffc80969",
+        "locator": "leaderboard_light.svg agent row 9; harness line under the agent label",
+        "method": "DOM"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:4fdf2632f2310716305f6ca906c9fa005bc44cfd797c3308b421dd440350de02",
+        "locator": "Next RSC 14[3].children[3].entries[8].score",
+        "method": "NEXT_RSC"
+      },
+      "sourceCreatedAt": {
+        "evidenceId": "sha256:4fdf2632f2310716305f6ca906c9fa005bc44cfd797c3308b421dd440350de02",
+        "locator": "Next RSC 14[3].children[3].entries[8].createdAt",
+        "method": "NEXT_RSC"
+      }
+    },
+    "rawScore": 5.7,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "scale-ai4sci-bench",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://labs.scale.com/leaderboard/ai4sci"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "ai4sci-bench",
+    "benchmarkVersion": null,
+    "evidenceIds": [
+      "sha256:4fdf2632f2310716305f6ca906c9fa005bc44cfd797c3308b421dd440350de02",
+      "sha256:e7e790bb5fca70b4d319ffd63ed4ee03fef6e9ae5033ea30646a5429ffc80969"
+    ],
+    "exclusionReason": null,
+    "id": "scale-ai4sci-bench:ai4sci-bench:opus-5-5-high",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "pass-at-1",
+      "name": "AI4Sci-Bench Pass@1 (share of single attempts that pass)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "anthropic-claude-opus-5-5",
+      "profileId": "anthropic-claude-opus-5-5-high",
+      "rawName": "Opus-5.5"
+    },
+    "normalizedScore": 7.3,
+    "observedAt": "2026-12-10T02:51:56.831Z",
+    "profile": {
+      "attempts": 3,
+      "contextWindowTokens": null,
+      "effort": "high",
+      "harness": "Claude Code",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "confidenceIntervalUpper": {
+        "evidenceId": "sha256:4fdf2632f2310716305f6ca906c9fa005bc44cfd797c3308b421dd440350de02",
+        "locator": "Next RSC 14[3].children[3].entries[7].confidenceInterval_upper",
+        "method": "NEXT_RSC"
+      },
+      "model.rawName": {
+        "evidenceId": "sha256:4fdf2632f2310716305f6ca906c9fa005bc44cfd797c3308b421dd440350de02",
+        "locator": "Next RSC 14[3].children[3].entries[7].model",
+        "method": "NEXT_RSC"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:e7e790bb5fca70b4d319ffd63ed4ee03fef6e9ae5033ea30646a5429ffc80969",
+        "locator": "leaderboard_light.svg agent row 8; effort label joined on model name and pass@1 7.3%",
+        "method": "DOM"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:e7e790bb5fca70b4d319ffd63ed4ee03fef6e9ae5033ea30646a5429ffc80969",
+        "locator": "leaderboard_light.svg agent row 8; harness line under the agent label",
+        "method": "DOM"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:4fdf2632f2310716305f6ca906c9fa005bc44cfd797c3308b421dd440350de02",
+        "locator": "Next RSC 14[3].children[3].entries[7].score",
+        "method": "NEXT_RSC"
+      },
+      "sourceCreatedAt": {
+        "evidenceId": "sha256:4fdf2632f2310716305f6ca906c9fa005bc44cfd797c3308b421dd440350de02",
+        "locator": "Next RSC 14[3].children[3].entries[7].createdAt",
+        "method": "NEXT_RSC"
+      }
+    },
+    "rawScore": 7.3,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "scale-ai4sci-bench",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://labs.scale.com/leaderboard/ai4sci"
+  }
+]

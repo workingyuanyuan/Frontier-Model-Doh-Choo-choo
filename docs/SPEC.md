@@ -75,6 +75,8 @@ DAYJOB: Accounting 使用獨立 benchmark ID `dayjob-accounting`（使用者 202
 
 Vals CUA-bench Work 使用 benchmark ID `cua-bench-work`（使用者 2026-12-08 決定採用），主維度 Agentic、次要關聯 Reasoning，與 OSWorld 相同。[Vals 方法說明](https://www.vals.ai/benchmarks/cua_work)：40 題、8 個桌面應用程式各 5 題，agent 只能看螢幕、用鍵盤滑鼠，腳本與終端機都被移除；每題 20 小時上限、一次嘗試（基礎設施錯誤可重試一次），所有模型使用 Vals 自己的 harness；每個 milestone 都拿滿分才算通過。指標是 Vals 的 Accuracy，即有效任務中通過的比例，Vals 標示版本 1。題組、harness 與評分都由 Vals 定義，來源角色記為 ORGANIZER。改名後的 CUA-bench Game（`cua_bench`）不採用，照常保存為未核准證據。
 
+Vals SalesBench 使用 benchmark ID `salesbench`（使用者 2026-12-10 決定採用），主維度 Agentic、次要關聯 Language 與 Reasoning。[Vals SalesBench](https://www.vals.ai/community/salesbench) 是 Vals 的 Community benchmark，由 Actively AI 建立：275 題銷售工作流程，包括 deal review 與下一步建議、會議準備、撰寫給買方的 email，以及建立內外部文件。頁面與 `/benchmarks/<slug>` 頁同樣使用 BenchmarkView，頁面中繼資料的 slug 與 `benchmark_id` 都是 `partner/salesbench`；擷取鍵取自 index 連結，為 `community/salesbench`。指標是頁面的 Accuracy，版本取自頁面 `metadata.version`，來源角色依使用者決定記為 ORGANIZER；cost per test 保存但不採用。
+
 CWE-bench v2 使用 benchmark ID `cwe-bench-v2`（使用者 2026-11-21 依代理推薦決定採用），主維度 Coding、次要關聯 Agentic 與 Reasoning，與 `cyber` 相同。Collinear AI 自行執行所有模型，所以來源角色記為 ORGANIZER。採預設的 Combined 檢視：250 題稽核並修補漏洞的任務（100 題公開、150 題不公開），以程式化驗證器評分，每題四次 rollout 的 Pass@1。主辦方寫明所有模型都以 high 檔位執行，因此每列 effort 記為 `high`；harness 逐列不同（Claude Code、Codex、Antigravity、opencode），保存在 profile。Public 與 Held-out 檢視、Pass@4 與平均成本不物化。顯示名稱保留日期版本（如 `Qwen3.8-Max (0902)`），只以精確 alias 對應身分。
 
 Terminal-Bench 4.1 使用 benchmark ID `terminal-bench-4-1`（使用者 2026-11-21 依代理推薦決定採用），維度與 4.0 相同：Agentic 主維度、Coding 次要。來源是主辦方 Stanford／Laude Institute 的官方榜，角色記為 ORGANIZER。頁面把完整榜單查詢嵌在 Next.js flight data；表格只顯示每個模型最佳的一列，所以物化所有 effort 組態，並以不重複模型數核對瀏覽器畫面列數。每列 330 次試跑（66 題、各五次），解題率必須等於成功數除以試跑數。來源 effort `none` 不是產品檔位，保持 null。4.1 保留 4.0 的題目、改用加固後的驗證器，並以保存的 artifact 重新評分 4.0 榜單；依「benchmark 改版時跟隨新版」規則，`terminal-bench-4-0`（AA 與 Vals）自 2026-11-21 起只保留為證據、不計分，見[審核紀錄](analysis/2026-11-21-terminal-bench-4-1-supersession.json)。
@@ -115,6 +117,8 @@ benchmark index 動態枚舉每個榜單頁，再重新產生該目錄的五個�
 **`scale-swe-atlas` 於 2026-11-12 納入白名單**（使用者決定）。`refresh-scale-swe-atlas.ts` 取得 Scale 官方 SWE Atlas 頁面的 Next.js 資料，核對渲染後 Overall 列數，只將 Overall 物化為 `swe-atlas` v1.1。QnA、Test Writing、Refactoring 是 Overall 的組成，保留為原始證據，不重複計分。來源沒有成本，模型只使用 `models.json` 中的既有身分與經證據確認的精確 alias；無法解析者保持 null。來源明示的 effort 優先，未明示時保持 null，再由既有跨來源政策處理。2026-11-21 起 Overall 標籤寫成「模型 (harness) 檔位」，effort 與 harness 都取自標籤。
 
 **`scale-rsi-bench` 於 2026-12-08 納入白名單**（使用者決定）。`refresh-scale-rsi-bench.ts` 取得 [Scale RSI Bench](https://labs.scale.com/leaderboard/rsi-bench) 頁面的 Next.js 資料，核對渲染後列數，物化為 `rsi-bench`。方法說明列出 45 項 LLM 研發任務；每次嘗試的分數是在隱藏測試上補足「校準 baseline 到理論最佳值」差距的比例，頭條分數先在任務內平均嘗試、再跨任務平均；每個模型每題排定三次嘗試。頁面沒有版本，版本保持 null。標籤寫成「模型 (harness) 檔位」，effort 與 harness 取自標籤，模型名稱只以 `models.json` 的精確名稱／alias 對應。單次嘗試可為負分（下限 −100）；平均落在 0–100 以外時 materializer 會停止，等待計分決定。任務數不是 45 時也會停止，需重新審核方法。
+
+**`scale-ai4sci-bench` 於 2026-12-10 納入白名單**（使用者決定）。`refresh-scale-ai4sci-bench.ts` 取得 [Scale AI4Sci-Bench](https://labs.scale.com/leaderboard/ai4sci) 頁面的 Next.js 資料，核對渲染後列數，物化為 `ai4sci-bench`。指標是 Pass@1（單次嘗試通過的比例），100 題端到端科學分析任務、每題三次嘗試；七個模型在各自開發者的 harness 執行，其中三個另以較高 reasoning effort 執行，共十組。頁面列只寫模型名稱，同一模型會出現兩列，所以同次擷取主辦方 [GitHub repository](https://github.com/scaleapi/ai4sci-benchmark-public) 的 `assets/charts/leaderboard_light.svg`，每列的 effort 與 harness 以「模型名稱＋分數（取到 0.1）」對應圖中的組別。同模型同分的兩組依列出順序配對，兩種配對保留的分數相同，validation report 會列出。頁面與圖的列數不同、頁面列找不到對應組別、圖中組別沒有被配對、方法說明的題數不是 100、分數落在 0–100 以外，或頁面出現 variants 時，materializer 會停止。頁面沒有版本，版本保持 null；信賴區間只保存在 Evidence metadata 與 provenance。
 
 2026-11-12 同時核准 AA `mka`（Climb WSR，百分比，版本 unknown）與 Vals `a2j`（accuracy）。現行 v2 主維度分別為 comprehension 與 knowledge，次要關聯見 [維度映射](BENCHMARK_DIMENSION_MAPPING.md#2026-11-12-approved-benchmark-additions)。
 
@@ -1240,20 +1244,25 @@ Overall Score、排行榜資格／名次或成本圖。原因是 AutomationBench
 
 ### 9.8 Vals AI（期三，2026-08-22 實測）
 
-| 項目     | 結論                                                                                                          |
-| -------- | ------------------------------------------------------------------------------------------------------------- |
-| 榜單清單 | `https://www.vals.ai/benchmarks` 的 `/benchmarks/<slug>` 連結；刷新時動態枚舉，不硬編碼頁數                   |
-| 單榜資料 | 各頁唯一的 `BenchmarkView` Astro island；`props` 先做 HTML entity decode，再遞迴剝除 `[type, value]`          |
-| 完整性   | 每個可解析頁面的 `metadata.total_models` 必須等於 `tasks.overall` 的列數，不符即刷新失敗                      |
-| 分數     | 核可榜的 `tasks.overall.*.accuracy` 是 0–100 百分比；未核可頁若使用其他量尺，只保存 raw，normalized 保持 null |
-| 成本     | 保存每頁 `cost_per_test`，但依 D4 只有 `vals_index` 成本可作 Vals 的來源成本，其餘保留為 EXCLUDED             |
-| effort   | 先讀 `reasoning_effort`，缺值才讀 `compute_effort`；非法值如 `0.99` 保持 null                                 |
-| 角色     | 逐 benchmark 判定：Vals 自營為 ORGANIZER，重跑外部 benchmark 為 INDEPENDENT                                   |
+| 項目     | 結論                                                                                                                                                                    |
+| -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 榜單清單 | `https://www.vals.ai/benchmarks` 的 `/benchmarks/<slug>` 與 `/community/<slug>` 連結；刷新時動態枚舉，不硬編碼頁數；community 頁的鍵為 `community/<slug>`，網址由鍵還原 |
+| 單榜資料 | 各頁唯一的 `BenchmarkView` Astro island；`props` 先做 HTML entity decode，再遞迴剝除 `[type, value]`                                                                    |
+| 完整性   | 每個可解析頁面的 `metadata.total_models` 必須等於 `tasks.overall` 的列數，不符即刷新失敗                                                                                |
+| 分數     | 核可榜的 `tasks.overall.*.accuracy` 是 0–100 百分比；未核可頁若使用其他量尺，只保存 raw，normalized 保持 null                                                           |
+| 成本     | 保存每頁 `cost_per_test`，但依 D4 只有 `vals_index` 成本可作 Vals 的來源成本，其餘保留為 EXCLUDED                                                                       |
+| effort   | 先讀 `reasoning_effort`，缺值才讀 `compute_effort`；非法值如 `0.99` 保持 null                                                                                           |
+| 角色     | 逐 benchmark 判定：Vals 自營為 ORGANIZER，重跑外部 benchmark 為 INDEPENDENT                                                                                             |
 
 Capability score 採單一明確白名單。N3a 核可的 13 項與 D2 核可的 10 項可產生 INCLUDED；
 `aime`、N3a 未核可項目、執行時新出現但未裁決的頁面一律保存 Candidate 並標為 EXCLUDED。
 `vals_index`、`vals_multimodal_index`、`time_horizon_index`、`web_search` 四個綜合指數恆不進
 五維能力分數。若 index 出現新 slug，validation report 必須單獨列出，禁止自動 promote。
+
+2026-12-10 起 index 上的 Community 頁（第三方建立、刊於 Vals，例如 `/community/salesbench`）也一併
+枚舉與擷取，頁面結構與 `/benchmarks/<slug>` 相同；鍵加上 `community/` 前綴，不會與同名的
+`/benchmarks/` 頁衝突。只有核可的 `community/salesbench` 產生 INCLUDED，其他 community 頁照常列為
+新 slug、保存為 EXCLUDED。
 
 身分只用 catalog 與已審核精確 alias；D6 要求所有未知名稱保留原始列，但
 `canonicalModelId: null`、`profileId: null`。完整未解析名稱清單每次刷新重建並寫入

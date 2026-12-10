@@ -22,6 +22,7 @@
     "materialize:deepswe": "tsx src/refresh-with-audit.ts deepswe src/refresh-deepswe.ts",
     "materialize:scale-swe-atlas": "tsx src/refresh-with-audit.ts scale-swe-atlas src/refresh-scale-swe-atlas.ts",
     "materialize:scale-rsi-bench": "tsx src/refresh-with-audit.ts scale-rsi-bench src/refresh-scale-rsi-bench.ts",
+    "materialize:scale-ai4sci-bench": "tsx src/refresh-with-audit.ts scale-ai4sci-bench src/refresh-scale-ai4sci-bench.ts",
     "materialize:gbench": "tsx src/refresh-with-audit.ts gbench src/refresh-gbench.ts",
     "materialize:maxxbench": "tsx src/refresh-with-audit.ts maxxbench src/refresh-maxxbench.ts",
     "materialize:biobasicsbench": "tsx src/process-source-command.ts biobasicsbench src/refresh-biobasicsbench.ts",
