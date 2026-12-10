@@ -1,7 +1,7 @@
 # Vals AI acquisition validation
 
-- Index evidence: `sha256:d1d7270e95a0f2263d87e9165c0743299c42e3ac4ad422ed45d4bf173c4f8ee4`
-- Observed at: 2026-12-08T14:54:03.699Z
+- Index evidence: `sha256:50868c7eba5946d9adfc17f9e892726cfb37389df49abfa511682b2d98086685`
+- Observed at: 2026-12-10T00:54:50.430Z
 
 ## Exact counts
 
@@ -9,12 +9,12 @@
 |---|---:|
 | Benchmark slugs discovered from index | 70 |
 | Benchmark pages with BenchmarkView data | 64 |
-| CandidateResults | 3861 |
-| Included CandidateResults | 2242 |
-| Excluded CandidateResults | 1619 |
+| CandidateResults | 3883 |
+| Included CandidateResults | 2252 |
+| Excluded CandidateResults | 1631 |
 | Non-percent raw scores retained without normalization | 17 |
-| CostRecords retained | 3708 |
-| Included vals_index CostRecords | 44 |
+| CostRecords retained | 3730 |
+| Included vals_index CostRecords | 46 |
 | Canonically unresolved rows | 1869 |
 | Distinct canonically unresolved models | 269 |
 
@@ -24,7 +24,7 @@
 |---|---:|---|
 | `a2j` | 24 | APPROVED |
 | `aime` | 96 | EXCLUDED |
-| `autoform_hard` | 9 | APPROVED |
+| `autoform_hard` | 10 | APPROVED |
 | `biomysterybench` | 37 | EXCLUDED |
 | `case_law_v2` | 54 | EXCLUDED |
 | `claimbench` | 38 | EXCLUDED |
@@ -36,21 +36,21 @@
 | `cyber` | 50 | APPROVED |
 | `cyber_offense` | 0 | EXCLUDED |
 | `emb` | 77 | APPROVED |
-| `emb-v1-1` | 50 | EXCLUDED |
+| `emb-v1-1` | 52 | EXCLUDED |
 | `fabv2` | 81 | APPROVED |
-| `fabv2-1` | 48 | EXCLUDED |
-| `finance_index` | 48 | EXCLUDED |
+| `fabv2-1` | 50 | EXCLUDED |
+| `finance_index` | 50 | EXCLUDED |
 | `financial-coaching-bench` | 28 | EXCLUDED |
 | `gpqa` | 138 | APPROVED |
-| `hlab` | 46 | APPROVED |
+| `hlab` | 48 | APPROVED |
 | `hlab-v1` | 81 | EXCLUDED |
 | `immigration` | 26 | EXCLUDED |
 | `inference_provider` | 0 | EXCLUDED |
-| `ioi` | 47 | APPROVED |
+| `ioi` | 48 | APPROVED |
 | `lcb` | 143 | APPROVED |
 | `legal_bench` | 152 | APPROVED |
-| `legal_index` | 46 | EXCLUDED |
-| `legal_research` | 103 | APPROVED |
+| `legal_index` | 48 | EXCLUDED |
+| `legal_research` | 105 | APPROVED |
 | `math500` | 60 | EXCLUDED |
 | `medcode` | 110 | APPROVED |
 | `medqa` | 95 | EXCLUDED |
@@ -76,20 +76,20 @@
 | `swarm_speed` | 0 | EXCLUDED |
 | `swebench` | 88 | APPROVED |
 | `swebench-multimodal` | 24 | EXCLUDED |
-| `tax_agent_bench` | 93 | EXCLUDED |
+| `tax_agent_bench` | 95 | EXCLUDED |
 | `tax_eval_v2` | 145 | APPROVED |
 | `terminal-bench-2` | 67 | EXCLUDED |
 | `terminal-bench-2-1` | 76 | APPROVED |
-| `terminal-bench-4` | 72 | APPROVED |
+| `terminal-bench-4` | 74 | APPROVED |
 | `terminal-bench-science` | 50 | EXCLUDED |
 | `time_horizon_index` | 13 | EXCLUDED |
-| `vals_index` | 45 | EXCLUDED |
+| `vals_index` | 47 | EXCLUDED |
 | `vals_multimodal_index` | 33 | EXCLUDED |
 | `vals_router_index` | 0 | EXCLUDED |
 | `vcb-1-100` | 26 | EXCLUDED |
 | `vcb-1-100-v1-1` | 12 | APPROVED |
 | `vibe-code-v1-1` | 134 | APPROVED |
-| `vibe-code-v1-1-1` | 53 | APPROVED |
+| `vibe-code-v1-1-1` | 55 | APPROVED |
 | `voice-code-bench` | 20 | EXCLUDED |
 | `web_search` | 16 | EXCLUDED |
 
@@ -240,11 +240,11 @@ Effort uses the first source-declared value (`reasoning_effort`, otherwise `comp
 - alibaba/qwen3.5-flash
 - alibaba/qwen3.5-plus-thinking
 - alibaba/qwen3.6-max-preview
-- alibaba/qwen3.8-max-internal
+- alibaba/qwen3.8-max-0902
 - alibaba/qwen3.8-max::high
 - alibaba/qwen3.8-max::low
 - ant/ling-3.0-flash-2607
-- ant/ling-3.0-flash-af-rc3
+- ant/ling-3.0-flash-fin
 - anthropic/claude-3-5-haiku-20241022
 - anthropic/claude-3-5-sonnet-20241022
 - anthropic/claude-3-7-sonnet-20250219
@@ -339,8 +339,6 @@ Effort uses the first source-declared value (`reasoning_effort`, otherwise `comp
 - fireworks/nemotron-lightning-3p5-30b-a3b
 - fireworks/qwen3-235b-a22b
 - google_cloud/chirp_3
-- google/cobalt-c-high-1p00::high
-- google/cobalt-c-high-1p00::low
 - google/gemini-1.0-pro-002
 - google/gemini-1.5-flash-001
 - google/gemini-1.5-flash-002
@@ -369,6 +367,8 @@ Effort uses the first source-declared value (`reasoning_effort`, otherwise `comp
 - google/gemini-4-carbon::low
 - google/gemini-4-hydrogen::high
 - google/gemini-4-hydrogen::low
+- google/gemini-4-neon::high
+- google/gemini-4-neon::low
 - grok/grok-2-1212
 - grok/grok-2-vision-1212
 - grok/grok-3
@@ -539,9 +539,9 @@ The N3a user ruling remains authoritative. The deferred multimodal watchlist inc
 | Check | Previous | Refreshed | Delta |
 |---|---:|---:|---:|
 | Benchmark slugs discovered from index | 70 | 70 | +0 |
-| CandidateResults | 3861 | 3861 | +0 |
-| CostRecords retained | 3708 | 3708 | +0 |
-| Canonically unresolved rows | 1869 | 1869 | +0 |
+| CandidateResults | 3883 | 3883 | +0 |
+| CostRecords retained | 3730 | 3730 | +0 |
+| Canonically unresolved rows | 1879 | 1869 | -10 |
 
 Previous content-addressed artifacts remain preserved; this report compares the prior tracked snapshot with the refreshed snapshot.
 
@@ -591,8 +591,8 @@ This tagged section is generated deterministically for `vals-ai`. Raw `profile.e
 | alibaba/qwen3.8-max | `vals-ai:vals-multimodal-index:alibaba-qwen3-8-max` | — | `xhigh` | artificial-analysis | artificial-analysis:aa-briefcase:qwen3-8-max |
 | alibaba/qwen3.8-max | `vals-ai:vcb-1-100:alibaba-qwen3-8-max` | — | `xhigh` | artificial-analysis | artificial-analysis:aa-briefcase:qwen3-8-max |
 | alibaba/qwen3.8-max | `vals-ai:vibe-code-bench:alibaba-qwen3-8-max` | — | `xhigh` | artificial-analysis | artificial-analysis:aa-briefcase:qwen3-8-max |
-| anthropic/claude-opus-4-7 | `vals-ai:aime:anthropic-claude-opus-4-7` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:claude-opus-4-7 |
-| anthropic/claude-opus-4-7 | `vals-ai:case-law-v2:anthropic-claude-opus-4-7` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:claude-opus-4-7 |
+| anthropic/claude-opus-4-7 | `vals-ai:aime:anthropic-claude-opus-4-7` | — | `max` | arc-prize | arc-prize:arc-agi-2:claude-4-7-max:arc-agi-2-v2-semi-private |
+| anthropic/claude-opus-4-7 | `vals-ai:case-law-v2:anthropic-claude-opus-4-7` | — | `max` | arc-prize | arc-prize:arc-agi-2:claude-4-7-max:arc-agi-2-v2-semi-private |
 | anthropic/claude-opus-5 | `vals-ai:corpfin:anthropic-claude-opus-5` | — | `max` | anthropic-releases | anthropic-releases:cursorbench-4:opus5-max |
 | anthropic/claude-opus-5 | `vals-ai:gpqa-diamond:anthropic-claude-opus-5` | — | `max` | anthropic-releases | anthropic-releases:cursorbench-4:opus5-max |
 | anthropic/claude-opus-5 | `vals-ai:mortgage-tax:anthropic-claude-opus-5` | — | `max` | anthropic-releases | anthropic-releases:cursorbench-4:opus5-max |
@@ -609,10 +609,10 @@ This tagged section is generated deterministically for `vals-ai`. Raw `profile.e
 | deepseek/deepseek-v4-pro | `vals-ai:terminal-bench-2-1:deepseek-deepseek-v4-pro` | — | `max` | arc-prize | arc-prize:arc-agi-2:deepseek-v4-pro-0813-max:arc-agi-2-v2-semi-private |
 | deepseek/deepseek-v4-pro | `vals-ai:terminal-bench-2:deepseek-deepseek-v4-pro` | — | `max` | arc-prize | arc-prize:arc-agi-2:deepseek-v4-pro-0813-max:arc-agi-2-v2-semi-private |
 | deepseek/deepseek-v4.1-flash-1017 | `vals-ai:cua-bench-work:deepseek-deepseek-v4-1-flash-1017` | — | `max` | agents-last-exam | agents-last-exam:agents-last-exam:openclaw-cli-deepseek-deepseek-v4-1-flash-1017-reasoning-max:1-1 |
-| google/cobalt-c-high-1p00 | `vals-ai:cua-bench-work:google-cobalt-c-high-1p00` | — | `high` | arc-prize | arc-prize:arc-agi-2:google-gemini-4-neon-high:arc-agi-2-v2-semi-private |
 | google/gemini-3.1-flash-lite-preview | `vals-ai:livecodebench:google-gemini-3-1-flash-lite-preview` | — | `high` | artificial-analysis | artificial-analysis:aa-briefcase:gemini-3-1-flash-lite-preview |
 | google/gemini-3.1-flash-lite-preview | `vals-ai:mmlu-pro:google-gemini-3-1-flash-lite-preview` | — | `high` | artificial-analysis | artificial-analysis:aa-briefcase:gemini-3-1-flash-lite-preview |
 | google/gemini-4-carbon | `vals-ai:cua-bench-work:google-gemini-4-carbon` | — | `high` | agents-last-exam | agents-last-exam:agents-last-exam:ale-claw-gemini-4-carbon-reasoning-high:1-1 |
+| google/gemini-4-neon | `vals-ai:cua-bench-work:google-gemini-4-neon` | — | `high` | arc-prize | arc-prize:arc-agi-2:google-gemini-4-neon-high:arc-agi-2-v2-semi-private |
 | kimi/kimi-k3.1-pro | `vals-ai:cua-bench-work:kimi-kimi-k3-1-pro` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:kimi-k3-1-pro |
 | meta/muse_spark_1_2 | `vals-ai:vals-multimodal-index:meta-muse-spark-1-2` | — | `xhigh` | artificial-analysis | artificial-analysis:aa-briefcase:muse-spark-1-2 |
 | minimax/MiniMax-M3 | `vals-ai:a2j:minimax-minimax-m3` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:minimax-m3-mini-swe-agent-max |
@@ -738,6 +738,32 @@ This tagged section is generated deterministically for `vals-ai`. Raw `profile.e
 | thinkingmachines/inkling | `vals-ai:vcb-1-100:thinkingmachines-inkling` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:inkling |
 | thinkingmachines/inkling | `vals-ai:vibe-code-bench-v1-1-1:thinkingmachines-inkling` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:inkling |
 | thinkingmachines/inkling | `vals-ai:vibe-code-bench:thinkingmachines-inkling` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:inkling |
+| thinkingmachines/inkling-2-mini | `vals-ai:biomysterybench:thinkingmachines-inkling-2-mini` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
+| thinkingmachines/inkling-2-mini | `vals-ai:code-migration-v1-1:thinkingmachines-inkling-2-mini` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
+| thinkingmachines/inkling-2-mini | `vals-ai:cyber:thinkingmachines-inkling-2-mini` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
+| thinkingmachines/inkling-2-mini | `vals-ai:emb-v1-1:thinkingmachines-inkling-2-mini` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
+| thinkingmachines/inkling-2-mini | `vals-ai:fabv2-1:thinkingmachines-inkling-2-mini` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
+| thinkingmachines/inkling-2-mini | `vals-ai:finance-index:thinkingmachines-inkling-2-mini` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
+| thinkingmachines/inkling-2-mini | `vals-ai:hlab:thinkingmachines-inkling-2-mini` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
+| thinkingmachines/inkling-2-mini | `vals-ai:ioi:thinkingmachines-inkling-2-mini` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
+| thinkingmachines/inkling-2-mini | `vals-ai:legal-index:thinkingmachines-inkling-2-mini` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
+| thinkingmachines/inkling-2-mini | `vals-ai:legal-research:thinkingmachines-inkling-2-mini` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
+| thinkingmachines/inkling-2-mini | `vals-ai:medcode:thinkingmachines-inkling-2-mini` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
+| thinkingmachines/inkling-2-mini | `vals-ai:medscribe:thinkingmachines-inkling-2-mini` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
+| thinkingmachines/inkling-2-mini | `vals-ai:mysterymechanism:thinkingmachines-inkling-2-mini` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
+| thinkingmachines/inkling-2-mini | `vals-ai:programbench:thinkingmachines-inkling-2-mini` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
+| thinkingmachines/inkling-2-mini | `vals-ai:proofbench:thinkingmachines-inkling-2-mini` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
+| thinkingmachines/inkling-2-mini | `vals-ai:sage:thinkingmachines-inkling-2-mini` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
+| thinkingmachines/inkling-2-mini | `vals-ai:science-index:thinkingmachines-inkling-2-mini` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
+| thinkingmachines/inkling-2-mini | `vals-ai:skillsbench:thinkingmachines-inkling-2-mini` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
+| thinkingmachines/inkling-2-mini | `vals-ai:srebench:thinkingmachines-inkling-2-mini` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
+| thinkingmachines/inkling-2-mini | `vals-ai:swebench-multimodal:thinkingmachines-inkling-2-mini` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
+| thinkingmachines/inkling-2-mini | `vals-ai:tax-agent-bench:thinkingmachines-inkling-2-mini` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
+| thinkingmachines/inkling-2-mini | `vals-ai:terminal-bench-4-0:thinkingmachines-inkling-2-mini` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
+| thinkingmachines/inkling-2-mini | `vals-ai:terminal-bench-science:thinkingmachines-inkling-2-mini` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
+| thinkingmachines/inkling-2-mini | `vals-ai:vals-index:thinkingmachines-inkling-2-mini` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
+| thinkingmachines/inkling-2-mini | `vals-ai:vibe-code-bench-v1-1-1:thinkingmachines-inkling-2-mini` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
+| thinkingmachines/inkling-2-mini | `vals-ai:vibe-code-bench:thinkingmachines-inkling-2-mini` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
 | thinkingmachines/inkling-2-small | `vals-ai:biomysterybench:thinkingmachines-inkling-2-small` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-small-xhigh:arc-agi-2-v2-semi-private |
 | thinkingmachines/inkling-2-small | `vals-ai:cyber:thinkingmachines-inkling-2-small` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-small-xhigh:arc-agi-2-v2-semi-private |
 | thinkingmachines/inkling-2-small | `vals-ai:emb-v1-1:thinkingmachines-inkling-2-small` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-small-xhigh:arc-agi-2-v2-semi-private |
@@ -760,32 +786,6 @@ This tagged section is generated deterministically for `vals-ai`. Raw `profile.e
 | thinkingmachines/inkling-2-small | `vals-ai:vals-index:thinkingmachines-inkling-2-small` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-small-xhigh:arc-agi-2-v2-semi-private |
 | thinkingmachines/inkling-2-small | `vals-ai:vibe-code-bench-v1-1-1:thinkingmachines-inkling-2-small` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-small-xhigh:arc-agi-2-v2-semi-private |
 | thinkingmachines/inkling-2-small | `vals-ai:vibe-code-bench:thinkingmachines-inkling-2-small` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-small-xhigh:arc-agi-2-v2-semi-private |
-| thinkingmachines/inkling-mini-1117 | `vals-ai:biomysterybench:thinkingmachines-inkling-mini-1117` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
-| thinkingmachines/inkling-mini-1117 | `vals-ai:code-migration-v1-1:thinkingmachines-inkling-mini-1117` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
-| thinkingmachines/inkling-mini-1117 | `vals-ai:cyber:thinkingmachines-inkling-mini-1117` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
-| thinkingmachines/inkling-mini-1117 | `vals-ai:emb-v1-1:thinkingmachines-inkling-mini-1117` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
-| thinkingmachines/inkling-mini-1117 | `vals-ai:fabv2-1:thinkingmachines-inkling-mini-1117` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
-| thinkingmachines/inkling-mini-1117 | `vals-ai:finance-index:thinkingmachines-inkling-mini-1117` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
-| thinkingmachines/inkling-mini-1117 | `vals-ai:hlab:thinkingmachines-inkling-mini-1117` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
-| thinkingmachines/inkling-mini-1117 | `vals-ai:ioi:thinkingmachines-inkling-mini-1117` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
-| thinkingmachines/inkling-mini-1117 | `vals-ai:legal-index:thinkingmachines-inkling-mini-1117` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
-| thinkingmachines/inkling-mini-1117 | `vals-ai:legal-research:thinkingmachines-inkling-mini-1117` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
-| thinkingmachines/inkling-mini-1117 | `vals-ai:medcode:thinkingmachines-inkling-mini-1117` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
-| thinkingmachines/inkling-mini-1117 | `vals-ai:medscribe:thinkingmachines-inkling-mini-1117` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
-| thinkingmachines/inkling-mini-1117 | `vals-ai:mysterymechanism:thinkingmachines-inkling-mini-1117` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
-| thinkingmachines/inkling-mini-1117 | `vals-ai:programbench:thinkingmachines-inkling-mini-1117` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
-| thinkingmachines/inkling-mini-1117 | `vals-ai:proofbench:thinkingmachines-inkling-mini-1117` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
-| thinkingmachines/inkling-mini-1117 | `vals-ai:sage:thinkingmachines-inkling-mini-1117` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
-| thinkingmachines/inkling-mini-1117 | `vals-ai:science-index:thinkingmachines-inkling-mini-1117` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
-| thinkingmachines/inkling-mini-1117 | `vals-ai:skillsbench:thinkingmachines-inkling-mini-1117` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
-| thinkingmachines/inkling-mini-1117 | `vals-ai:srebench:thinkingmachines-inkling-mini-1117` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
-| thinkingmachines/inkling-mini-1117 | `vals-ai:swebench-multimodal:thinkingmachines-inkling-mini-1117` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
-| thinkingmachines/inkling-mini-1117 | `vals-ai:tax-agent-bench:thinkingmachines-inkling-mini-1117` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
-| thinkingmachines/inkling-mini-1117 | `vals-ai:terminal-bench-4-0:thinkingmachines-inkling-mini-1117` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
-| thinkingmachines/inkling-mini-1117 | `vals-ai:terminal-bench-science:thinkingmachines-inkling-mini-1117` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
-| thinkingmachines/inkling-mini-1117 | `vals-ai:vals-index:thinkingmachines-inkling-mini-1117` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
-| thinkingmachines/inkling-mini-1117 | `vals-ai:vibe-code-bench-v1-1-1:thinkingmachines-inkling-mini-1117` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
-| thinkingmachines/inkling-mini-1117 | `vals-ai:vibe-code-bench:thinkingmachines-inkling-mini-1117` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
 | thinkingmachines/inkling-small | `vals-ai:code-migration-v1-1:thinkingmachines-inkling-small` | — | `high` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-small-high:arc-agi-2-v2-semi-private |
 | thinkingmachines/inkling-small | `vals-ai:code-migration:thinkingmachines-inkling-small` | — | `high` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-small-high:arc-agi-2-v2-semi-private |
 | thinkingmachines/inkling-small | `vals-ai:corpfin:thinkingmachines-inkling-small` | — | `high` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-small-high:arc-agi-2-v2-semi-private |

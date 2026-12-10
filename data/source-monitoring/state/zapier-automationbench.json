@@ -1,6 +1,6 @@
 {
   "catalog": null,
-  "checkedAt": "2026-12-08T14:53:51.840Z",
+  "checkedAt": "2026-12-10T00:54:45.684Z",
   "evidence": null,
   "schemaVersion": "source-monitor-state-v1",
   "snapshot": {
@@ -364,7 +364,7 @@
       {
         "id": "automationbench-1-5",
         "includedRetainedRows": 0,
-        "includedRows": 115,
+        "includedRows": 118,
         "metrics": ["pass-hat-5:percent:true"],
         "models": [
           "anthropic-claude-fable-5",
@@ -378,6 +378,7 @@
           "google-gemini-3-8-flash",
           "google-gemini-4-argon",
           "google-gemini-4-carbon",
+          "google-gemini-4-hydrogen",
           "google-gemini-4-neon",
           "moonshot-kimi-k3-1-pro",
           "openai-gpt-5-4",
@@ -500,6 +501,9 @@
           "[\"Gemini 4 Carbon (High)\",\"high\",null,\"Zapier API mode\",null,null,5,null]",
           "[\"Gemini 4 Carbon (Low)\",\"low\",null,\"Zapier API mode\",null,null,5,null]",
           "[\"Gemini 4 Carbon (Medium)\",\"medium\",null,\"Zapier API mode\",null,null,5,null]",
+          "[\"Gemini 4 Hydrogen (High)\",\"high\",null,\"Zapier API mode\",null,null,5,null]",
+          "[\"Gemini 4 Hydrogen (Low)\",\"low\",null,\"Zapier API mode\",null,null,5,null]",
+          "[\"Gemini 4 Hydrogen (Medium)\",\"medium\",null,\"Zapier API mode\",null,null,5,null]",
           "[\"Gemini 4 Neon (High)\",\"high\",null,\"Zapier API mode\",null,null,5,null]",
           "[\"Gemini 4 Neon (Low)\",\"low\",null,\"Zapier API mode\",null,null,5,null]",
           "[\"Gemini 4 Neon (Medium)\",\"medium\",null,\"Zapier API mode\",null,null,5,null]",
@@ -617,6 +621,9 @@
           "Gemini 4 Carbon (High)",
           "Gemini 4 Carbon (Low)",
           "Gemini 4 Carbon (Medium)",
+          "Gemini 4 Hydrogen (High)",
+          "Gemini 4 Hydrogen (Low)",
+          "Gemini 4 Hydrogen (Medium)",
           "Gemini 4 Neon (High)",
           "Gemini 4 Neon (Low)",
           "Gemini 4 Neon (Medium)",
@@ -625,12 +632,12 @@
           "Kimi K3.1 Pro (Low)",
           "Kimi K3.1 Pro (Max)"
         ],
-        "rows": 115,
+        "rows": 118,
         "sourceUrls": ["https://zapier.com/benchmarks"],
         "versions": ["1.5.3"]
       }
     ],
-    "observedAt": "2026-12-08T14:53:49.515Z",
+    "observedAt": "2026-12-10T00:54:42.912Z",
     "sourceId": "zapier-automationbench"
   }
 }

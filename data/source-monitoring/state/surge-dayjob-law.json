@@ -97,21 +97,21 @@
       "version": null
     }
   ],
-  "checkedAt": "2026-12-08T14:54:57.638Z",
+  "checkedAt": "2026-12-10T00:55:32.248Z",
   "evidence": {
-    "artifactPath": "artifacts/sha256/d2/d2b4013b265e17ab47f919b743d21133ddd5dfa37ede5536cc5e64c6f7f0c45f.html",
-    "byteLength": 1336104,
+    "artifactPath": "artifacts/sha256/94/94350200eae119ce063b6c859c9cb2902f75217d0cb960c331ebeb904b9a4dd6.html",
+    "byteLength": 1344983,
     "finalUrl": "https://surgehq.ai/benchmarks",
-    "id": "sha256:d2b4013b265e17ab47f919b743d21133ddd5dfa37ede5536cc5e64c6f7f0c45f",
+    "id": "sha256:94350200eae119ce063b6c859c9cb2902f75217d0cb960c331ebeb904b9a4dd6",
     "mediaType": "text/html",
     "metadata": {
       "captureScope": "benchmark directory change detection"
     },
     "method": "DOM",
     "requestUrl": "https://surgehq.ai/benchmarks",
-    "retrievedAt": "2026-12-08T14:54:57.638Z",
+    "retrievedAt": "2026-12-10T00:55:32.248Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:d2b4013b265e17ab47f919b743d21133ddd5dfa37ede5536cc5e64c6f7f0c45f",
+    "sha256": "sha256:94350200eae119ce063b6c859c9cb2902f75217d0cb960c331ebeb904b9a4dd6",
     "sourceId": "surge-dayjob-law"
   },
   "schemaVersion": "source-monitor-state-v1",
@@ -120,7 +120,7 @@
       {
         "id": "dayjob-law",
         "includedRetainedRows": 0,
-        "includedRows": 29,
+        "includedRows": 30,
         "metrics": ["pass-at-1:percent:true"],
         "models": [
           "alibaba-qwen3-8-max",
@@ -148,7 +148,8 @@
           "openai-gpt-6-astra",
           "reflection-beam-1-0",
           "thinking-machines-inkling",
-          "thinking-machines-inkling-2-small"
+          "thinking-machines-inkling-2-small",
+          "zai-glm-5-4"
         ],
         "profiles": [
           "[\"Beam 1.0 (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
@@ -159,6 +160,7 @@
           "[\"DeepSeek V4.1 Flash 1017 (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
           "[\"Ergo 1.0 (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
           "[\"GLM 5.3 (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
+          "[\"GLM 5.4 (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
           "[\"GPT 6 Astra (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
           "[\"GPT 6.1 Sol (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
           "[\"GPT 6.2 Astra (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
@@ -190,6 +192,7 @@
           "DeepSeek V4.1 Flash 1017 (Max reasoning)",
           "Ergo 1.0 (Max reasoning)",
           "GLM 5.3 (Max reasoning)",
+          "GLM 5.4 (Max reasoning)",
           "GPT 6 Astra (Max reasoning)",
           "GPT 6.1 Sol (Max reasoning)",
           "GPT 6.2 Astra (Max reasoning)",
@@ -212,12 +215,12 @@
           "Qwen 3.8 Max (xHigh reasoning)",
           "Qwen 4 Max (xHigh reasoning)"
         ],
-        "rows": 29,
+        "rows": 30,
         "sourceUrls": ["https://surgehq.ai/benchmarks/dayjob-law"],
         "versions": ["(unknown)"]
       }
     ],
-    "observedAt": "2026-12-08T14:54:56.894Z",
+    "observedAt": "2026-12-10T00:55:31.704Z",
     "sourceId": "surge-dayjob-law"
   }
 }

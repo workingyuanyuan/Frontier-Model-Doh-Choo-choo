@@ -1,6 +1,6 @@
 {
   "catalog": null,
-  "checkedAt": "2026-12-08T14:53:38.369Z",
+  "checkedAt": "2026-12-10T00:54:36.429Z",
   "evidence": null,
   "schemaVersion": "source-monitor-state-v1",
   "snapshot": {
@@ -8,7 +8,7 @@
       {
         "id": "aime",
         "includedRetainedRows": 0,
-        "includedRows": 327,
+        "includedRows": 329,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "alibaba-qwen3-6-27b",
@@ -153,6 +153,8 @@
           "[\"Doubao Seed Evolving (Nov 2026, high)\",\"high\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Doubao-Seed-1.6 (thinking)\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Doubao-Seed-2.0 Pro (high)\",\"high\",\"pro\",\"Epoch AI Inspect\",null,null,1,null]",
+          "[\"Flint (Q4_1 GGUF)\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
+          "[\"Flint\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"GLM-4.7\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"GLM-5\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"GLM-5.1\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
@@ -478,6 +480,8 @@
           "Doubao Seed Evolving (Nov 2026, high)",
           "Doubao-Seed-1.6 (thinking)",
           "Doubao-Seed-2.0 Pro (high)",
+          "Flint",
+          "Flint (Q4_1 GGUF)",
           "GLM-4.7",
           "GLM-5",
           "GLM-5.1",
@@ -722,7 +726,7 @@
           "qwen3.5-4b_none",
           "seed-oss-36b-instruct"
         ],
-        "rows": 327,
+        "rows": 329,
         "sourceUrls": ["https://epoch.ai/data/benchmark_data.zip"],
         "versions": ["(unknown)"]
       },
@@ -3033,7 +3037,7 @@
       {
         "id": "gpqa-diamond",
         "includedRetainedRows": 0,
-        "includedRows": 349,
+        "includedRows": 351,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "alibaba-qwen3-6-27b",
@@ -3177,6 +3181,8 @@
           "[\"Doubao-Seed-1.6 (thinking)\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Doubao-Seed-2.0 Pro (high)\",\"high\",\"pro\",\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Eurus-2-7B-PRIME\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
+          "[\"Flint (Q4_1 GGUF)\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
+          "[\"Flint\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"GLM-4.7\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"GLM-5\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"GLM-5.1\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
@@ -3524,6 +3530,8 @@
           "Doubao-Seed-1.6 (thinking)",
           "Doubao-Seed-2.0 Pro (high)",
           "Eurus-2-7B-PRIME",
+          "Flint",
+          "Flint (Q4_1 GGUF)",
           "GLM-4.7",
           "GLM-5",
           "GLM-5.1",
@@ -3788,7 +3796,7 @@
           "qwq-plus",
           "seed-oss-36b-instruct"
         ],
-        "rows": 349,
+        "rows": 351,
         "sourceUrls": ["https://epoch.ai/data/benchmark_data.zip"],
         "versions": ["(unknown)"]
       },
@@ -4025,7 +4033,7 @@
       {
         "id": "mystery-game-puzzles",
         "includedRetainedRows": 0,
-        "includedRows": 155,
+        "includedRows": 157,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "alibaba-qwen3-6-27b",
@@ -4121,6 +4129,8 @@
           "[\"DeepSeek V4.1 Flash (max)\",\"max\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"DeepSeek V4.1 Flash 1017 (max)\",\"max\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"DeepSeek v4 Pro (unknown thinking)\",\"non-reasoning\",\"pro\",\"Epoch AI Inspect\",null,null,1,null]",
+          "[\"Flint (Q4_1 GGUF)\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
+          "[\"Flint\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"GLM-5.2\",\"low\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"GLM-5.2\",\"medium\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"GLM-5.2\",\"non-reasoning\",null,\"Epoch AI Inspect\",null,null,1,null]",
@@ -4277,6 +4287,8 @@
           "DeepSeek V4.1 Flash (max)",
           "DeepSeek V4.1 Flash 1017 (max)",
           "DeepSeek v4 Pro (unknown thinking)",
+          "Flint",
+          "Flint (Q4_1 GGUF)",
           "GLM-5.2",
           "GLM-5.3 (max)",
           "GLM-5.3-Flash (max)",
@@ -4391,14 +4403,14 @@
           "qwen3.5-122b-a10b_none",
           "qwen3.7-max_none"
         ],
-        "rows": 155,
+        "rows": 157,
         "sourceUrls": ["https://epoch.ai/data/benchmark_data.zip"],
         "versions": ["(unknown)"]
       },
       {
         "id": "simpleqa-verified",
         "includedRetainedRows": 0,
-        "includedRows": 113,
+        "includedRows": 115,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "alibaba-qwen3-7-max",
@@ -4498,6 +4510,8 @@
           "[\"Doubao Seed Evolving (Nov 2026, high)\",\"high\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Doubao-Seed-1.6 (thinking)\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Doubao-Seed-2.0 Pro (high)\",\"high\",\"pro\",\"Epoch AI Inspect\",null,null,1,null]",
+          "[\"Flint (Q4_1 GGUF)\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
+          "[\"Flint\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"GLM-4.7\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"GLM-5.1\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"GLM-5.2\",\"max\",null,\"Epoch AI Inspect\",null,null,1,null]",
@@ -4613,6 +4627,8 @@
           "Doubao Seed Evolving (Nov 2026, high)",
           "Doubao-Seed-1.6 (thinking)",
           "Doubao-Seed-2.0 Pro (high)",
+          "Flint",
+          "Flint (Q4_1 GGUF)",
           "GLM-4.7",
           "GLM-5.1",
           "GLM-5.2",
@@ -4697,7 +4713,7 @@
           "o4-mini (high)",
           "o4-mini (low)"
         ],
-        "rows": 113,
+        "rows": 115,
         "sourceUrls": ["https://epoch.ai/data/benchmark_data.zip"],
         "versions": ["(unknown)"]
       },
@@ -4799,7 +4815,7 @@
         "versions": ["(unknown)"]
       }
     ],
-    "observedAt": "2026-12-08T14:53:35.880Z",
+    "observedAt": "2026-12-10T00:54:34.084Z",
     "sourceId": "epoch-ai"
   }
 }

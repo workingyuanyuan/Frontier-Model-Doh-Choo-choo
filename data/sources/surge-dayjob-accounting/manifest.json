@@ -13,7 +13,7 @@
     ".head-rank-table-brand + .head-rank-table-name": "model.rawName / profile.effort / profile.thinking",
     "[data-score] numeric displayed text": "rawScore / normalizedScore"
   },
-  "lastVerifiedAt": "2026-12-08T14:55:40.376Z",
+  "lastVerifiedAt": "2026-12-10T00:55:51.716Z",
   "notes": [
     "Main leaderboard Pass@1 percentages at a 95% rubric threshold over 50 accounting assignments (1,302 workspace files). Only 2 sample tasks are public; full benchmark access is by request.",
     "Official methodology: https://surgehq.ai/blog/dayjob-accounting (2026-12-03) and https://huggingface.co/datasets/surgeai/DAYJOB-accounting. An attempt passes when it satisfies at least 95% of the assignment grading criteria; the score is the share of passing attempts. Five attempts per task: the dataset card lists 5 attempts per task in the published configuration.",

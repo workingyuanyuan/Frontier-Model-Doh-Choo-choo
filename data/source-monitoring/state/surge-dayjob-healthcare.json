@@ -97,21 +97,21 @@
       "version": null
     }
   ],
-  "checkedAt": "2026-12-08T14:53:23.174Z",
+  "checkedAt": "2026-12-10T00:54:27.844Z",
   "evidence": {
-    "artifactPath": "artifacts/sha256/d2/d2b4013b265e17ab47f919b743d21133ddd5dfa37ede5536cc5e64c6f7f0c45f.html",
-    "byteLength": 1336104,
+    "artifactPath": "artifacts/sha256/94/94350200eae119ce063b6c859c9cb2902f75217d0cb960c331ebeb904b9a4dd6.html",
+    "byteLength": 1344983,
     "finalUrl": "https://surgehq.ai/benchmarks",
-    "id": "sha256:d2b4013b265e17ab47f919b743d21133ddd5dfa37ede5536cc5e64c6f7f0c45f",
+    "id": "sha256:94350200eae119ce063b6c859c9cb2902f75217d0cb960c331ebeb904b9a4dd6",
     "mediaType": "text/html",
     "metadata": {
       "captureScope": "benchmark directory change detection"
     },
     "method": "DOM",
     "requestUrl": "https://surgehq.ai/benchmarks",
-    "retrievedAt": "2026-12-08T14:53:23.174Z",
+    "retrievedAt": "2026-12-10T00:54:27.844Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:d2b4013b265e17ab47f919b743d21133ddd5dfa37ede5536cc5e64c6f7f0c45f",
+    "sha256": "sha256:94350200eae119ce063b6c859c9cb2902f75217d0cb960c331ebeb904b9a4dd6",
     "sourceId": "surge-dayjob-healthcare"
   },
   "schemaVersion": "source-monitor-state-v1",
@@ -120,7 +120,7 @@
       {
         "id": "dayjob-healthcare",
         "includedRetainedRows": 0,
-        "includedRows": 51,
+        "includedRows": 52,
         "metrics": ["mean-reward:percent:true"],
         "models": [
           "alibaba-qwen3-8-max",
@@ -167,7 +167,8 @@
           "thinking-machines-inkling-2-small",
           "xai-grok-4-6",
           "xai-grok-4-7",
-          "zai-glm-5-3-flash"
+          "zai-glm-5-3-flash",
+          "zai-glm-5-4"
         ],
         "profiles": [
           "[\"Beam 1.0 (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
@@ -184,6 +185,7 @@
           "[\"Ergo 1.0 (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
           "[\"GLM 5.3 (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
           "[\"GLM 5.3 Flash (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
+          "[\"GLM 5.4 (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
           "[\"GPT 5.6 Luna (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
           "[\"GPT 5.6 Sol (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
           "[\"GPT 5.6 Terra (xHigh reasoning)\",\"xhigh\",\"xHigh reasoning\",null,null,null,5,null]",
@@ -237,6 +239,7 @@
           "Ergo 1.0 (Max reasoning)",
           "GLM 5.3 (Max reasoning)",
           "GLM 5.3 Flash (Max reasoning)",
+          "GLM 5.4 (Max reasoning)",
           "GPT 5.6 Luna (Max reasoning)",
           "GPT 5.6 Sol (Max reasoning)",
           "GPT 5.6 Terra (xHigh reasoning)",
@@ -275,12 +278,12 @@
           "Qwen 4 Max (xHigh reasoning)",
           "mistral Large 3"
         ],
-        "rows": 51,
+        "rows": 52,
         "sourceUrls": ["https://surgehq.ai/benchmarks/dayjob-healthcare"],
         "versions": ["(unknown)"]
       }
     ],
-    "observedAt": "2026-12-08T14:53:22.712Z",
+    "observedAt": "2026-12-10T00:54:27.470Z",
     "sourceId": "surge-dayjob-healthcare"
   }
 }

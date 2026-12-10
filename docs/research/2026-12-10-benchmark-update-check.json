@@ -1,0 +1,660 @@
+{
+  "date": "2026-12-10",
+  "baselineCommit": "d5ecbed6ffcbf92059c4a27aceec0c683c98f23a",
+  "baselineVersion": "sha256:0363cdc293aa23c293cb4f4d5d3e3631df2983bbf330df0cb12caadab71a99f0",
+  "newVersionId": "sha256:fc903bd48c626a29434c71cfe82a68e872beaccdf517ae46f6c71e71fb7260b5",
+  "releaseRunId": "2026-12-10T01-18-59-040Z",
+  "comparedWithCapture": "2026-12-08",
+  "manifestVerification": {
+    "vendorUrls": 62,
+    "leadUrls": 57,
+    "changedFiles": 95,
+    "fetchedAt": "2026-12-10T00:48:30.335762+00:00..2026-12-10T00:48:44.036487+00:00",
+    "httpErrors": [
+      {
+        "url": "https://ai.meta.com/blog/",
+        "httpStatus": 400,
+        "error": "HTTP 400"
+      },
+      {
+        "url": "https://api-docs.deepseek.com/news/news1106",
+        "httpStatus": 404,
+        "error": "HTTP 404"
+      },
+      {
+        "url": "https://www.perplexity.ai/hub/blog/wandr-benchmark-evaluating-research-agents-that-must-search-wide-and-deep",
+        "httpStatus": 403,
+        "error": "HTTP 403"
+      },
+      {
+        "url": "https://livebench.ai/static/js/main.8a7822ea.js",
+        "httpStatus": 404,
+        "error": "HTTP 404"
+      }
+    ]
+  },
+  "officialEvidence": [
+    {
+      "url": "https://research.meta.ai/blog/muse-ember-1-1",
+      "file": "artifacts/research/2026-12-10-benchmark-check/web/evidence/meta-muse-ember-1-1-blog.html",
+      "sha256": "9e2f8583ad81d2dfe3f155f40fe795cdc67904f0b332a5ca7a2b3865724f5244",
+      "bytes": 549995,
+      "fetchedAt": "2026-12-10"
+    },
+    {
+      "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B/raw/main/README.md",
+      "file": "artifacts/research/2026-12-10-benchmark-check/web/evidence/hf-Nanbeige_Nanbeige4.3-3B-README.md",
+      "sha256": "6712a7e399215c6cb7de89a2a99ff549977b34430d95bf57923be50bec642cbd",
+      "bytes": 24758,
+      "fetchedAt": "2026-12-10"
+    },
+    {
+      "url": "https://huggingface.co/api/models/Nanbeige/Nanbeige4.3-3B",
+      "file": "artifacts/research/2026-12-10-benchmark-check/web/evidence/hf-Nanbeige_Nanbeige4.3-3B-api.json",
+      "sha256": "326f5fed9e8d6874610c7bb35e03e5b5186ab9403eb552c241af4cdecfcf72aa",
+      "bytes": 11199,
+      "fetchedAt": "2026-12-10"
+    },
+    {
+      "url": "https://huggingface.co/upstage/solar-mini-4-5-tokenizer/raw/main/README.md",
+      "file": "artifacts/research/2026-12-10-benchmark-check/web/evidence/hf-upstage_solar-mini-4-5-tokenizer-README.md",
+      "sha256": "74ef14fd4404df7b94999cbb4a7a327c0e4b9421fb5e457d104e3944a90c1a4a",
+      "bytes": 1589,
+      "fetchedAt": "2026-12-10"
+    },
+    {
+      "url": "https://console.upstage.ai/docs/models/history",
+      "file": "artifacts/research/2026-12-10-benchmark-check/web/evidence/upstage-console_upstage_ai_docs_models_history.html",
+      "sha256": "464e373c418afc02f0df7e51fdc8e2919506f9201edf2025c7803e1d2b3e8043",
+      "bytes": 657530,
+      "fetchedAt": "2026-12-10"
+    },
+    {
+      "url": "https://console.upstage.ai/docs/models",
+      "file": "artifacts/research/2026-12-10-benchmark-check/web/evidence/upstage-console_upstage_ai_docs_models.html",
+      "sha256": "da24de098b3c4113eb4fee9c30c2cf4d2f6f40037c5c3de288b781d704f82125",
+      "bytes": 252014,
+      "fetchedAt": "2026-12-10"
+    },
+    {
+      "url": "https://www.upstage.ai/blog",
+      "file": "artifacts/research/2026-12-10-benchmark-check/web/evidence/upstage-www_upstage_ai_blog.html",
+      "sha256": "15624c87af14d1bf14ad6a8a79365988704e5c0a70c8a816620f1c520a589bbf",
+      "bytes": 934422,
+      "fetchedAt": "2026-12-10"
+    },
+    {
+      "url": "https://zapier.com/blog/behind-the-scenes-automationbench-1-5/",
+      "file": "artifacts/research/2026-12-10-benchmark-check/web/evidence/zapier-ab15-research-post.html",
+      "sha256": "a012dd2bf0610629eccf7f469a09975511eba6dac272484488ea607b4192505c",
+      "bytes": 264782,
+      "fetchedAt": "2026-12-10"
+    },
+    {
+      "url": "https://dev.meta.ai/docs/muse-ember",
+      "file": "artifacts/research/2026-12-10-benchmark-check/web/V/raw/meta-muse-ember-docs.html",
+      "sha256": "704068008063ccdc32b98703989eaa998e1d40d7525c3438ddecd680a0cb7b8d",
+      "bytes": 267470,
+      "fetchedAt": "2026-12-10T00:48:32.113830+00:00"
+    }
+  ],
+  "newModels": [
+    {
+      "modelId": "meta-muse-ember-1-1",
+      "provider": "meta",
+      "displayName": "Muse Ember 1.1",
+      "releaseDate": "2026-12-08",
+      "aaIndex": 41,
+      "aliases": [
+        "Muse Ember 1.1",
+        "muse-ember-1.1",
+        "meta/muse-ember-1-1"
+      ],
+      "availability": "Meta Model API muse-ember-1.1"
+    },
+    {
+      "modelId": "upstage-solar-mini-4-5",
+      "provider": "upstage",
+      "displayName": "Solar Mini 4.5",
+      "releaseDate": "2026-12-03",
+      "aaIndex": 24,
+      "aliases": [
+        "Solar Mini 4.5",
+        "solar-mini-4-5",
+        "solar-mini-4-5-261203"
+      ],
+      "availability": "Upstage Console API solar-mini-4-5-261203"
+    },
+    {
+      "modelId": "nanbeige-nanbeige4-3-3b",
+      "provider": "nanbeige",
+      "displayName": "Nanbeige4.3-3B",
+      "releaseDate": "2026-12-08",
+      "aaIndex": 15,
+      "aliases": [
+        "Nanbeige4.3-3B",
+        "nanbeige4-3-3b",
+        "Nanbeige/Nanbeige4.3-3B"
+      ],
+      "availability": "open weights Nanbeige/Nanbeige4.3-3B (Apache-2.0); 0 source rows today (AA changelog 2026-12-09 only)"
+    }
+  ],
+  "aliasesAdded": [],
+  "notRegistered": [
+    "Flint",
+    "Flint (Q4_1 GGUF)",
+    "alibaba/qwen3.8-max-0902",
+    "ant/ling-3.0-flash-fin",
+    "o1-preview",
+    "DeepSeek V4.1 Flash",
+    "GLM-5.3",
+    "Hy Hy4 (High reasoning)"
+  ],
+  "adoptedBenchmarks": [],
+  "versionFollowUps": [],
+  "sameVersionRescoring": [
+    {
+      "sourceId": "zapier-automationbench",
+      "benchmarkId": "automationbench-1-5",
+      "version": "1.5.3",
+      "rowsChanged": 25,
+      "rowsAdded": 3,
+      "example": "Gemini 4 Neon (XHigh) 71 -> 67",
+      "explanation": "none published; research post calls 1.5 a continuous benchmark",
+      "handling": "follow source (latest values)"
+    }
+  ],
+  "retention": [
+    {
+      "sourceId": "artificial-analysis",
+      "benchmarkId": "critpt-v2",
+      "published": 31,
+      "retained": 49,
+      "total": 80,
+      "reason": "AA evaluation pages now carry only their own benchmark score; critptAgentic no longer embedded elsewhere",
+      "rule": "AGENTS.md: source removes a field -> keep existing data; same conditions as AA-Briefcase retention"
+    }
+  ],
+  "benchmarkLeads": [
+    "Scale AI4Sci-Bench (pending user decision since 2026-12-08)",
+    "Vals SalesBench (community, pending user decision since 2026-12-08)",
+    "Vals Audio Deepfake Detection (community, audio classifiers; not a candidate)",
+    "Fireworks SII FrontierPhysics Feynman-0 Flash (inactive)"
+  ],
+  "codeChanges": [
+    {
+      "files": [
+        "packages/acquisition/src/artificial-analysis-rsc.ts",
+        "packages/acquisition/src/refresh-artificial-analysis.ts",
+        "packages/acquisition/src/materialize-snapshots.ts"
+      ],
+      "change": "read CritPt v2 from initialModels[slug=critpt-v2].score; generalize AA-Briefcase retention to CritPt v2; offline rebuild appends retention report sections"
+    }
+  ],
+  "upstreamUnavailable": [
+    {
+      "source": "frontier-code",
+      "url": "https://cognition.com/data/frontiercode-leaderboard/data.json",
+      "httpStatus": 404,
+      "handling": "stored 1.1 rows retained"
+    },
+    {
+      "source": "artificial-analysis",
+      "url": "api/v2/data/llms/models",
+      "httpStatus": 410,
+      "handling": "cross-validation warning only"
+    }
+  ],
+  "evidenceStore": "main checkout store (schema v3); no worktree",
+  "refreshDiff": {
+    "head": "d5ecbed6ffcbf92059c4a27aceec0c683c98f23a",
+    "changed": true,
+    "sources": [
+      {
+        "sourceId": "arc-prize",
+        "file": "candidates.json",
+        "added": 2,
+        "removed": 0,
+        "changed": 50,
+        "examples": [
+          "arc-prize:arc-agi-2:google-gemini-4-neon-xhigh:arc-agi-2-v2-semi-private",
+          "arc-prize:arc-agi-2:o1-preview-2024-09-12:arc-agi-2-v2-semi-private",
+          "arc-prize:arc-agi-2:claude-3-7-thinking-16k:arc-agi-2-v2-semi-private",
+          "arc-prize:arc-agi-2:claude-3-7-thinking-1k:arc-agi-2-v2-semi-private",
+          "arc-prize:arc-agi-2:claude-3-7-thinking-8k:arc-agi-2-v2-semi-private"
+        ]
+      },
+      {
+        "sourceId": "arc-prize",
+        "file": "costs.json",
+        "added": 2,
+        "removed": 0,
+        "changed": 51,
+        "examples": [
+          "arc-prize:cost-per-task:google-gemini-4-neon-xhigh:arc-agi-2-v2-semi-private",
+          "arc-prize:cost-per-task:o1-preview-2024-09-12:arc-agi-2-v2-semi-private",
+          "arc-prize:cost-per-task:claude-3-7-thinking-16k:arc-agi-2-v2-semi-private",
+          "arc-prize:cost-per-task:claude-3-7-thinking-1k:arc-agi-2-v2-semi-private",
+          "arc-prize:cost-per-task:claude-3-7-thinking-8k:arc-agi-2-v2-semi-private"
+        ]
+      },
+      {
+        "sourceId": "arc-prize",
+        "file": "evidence-index.json",
+        "added": 0,
+        "removed": 0,
+        "changed": 1,
+        "examples": [
+          "URL, method, media type, capture group or metadata"
+        ]
+      },
+      {
+        "sourceId": "artificial-analysis",
+        "file": "candidates.json",
+        "added": 57,
+        "removed": 3,
+        "changed": 697,
+        "examples": [
+          "artificial-analysis:aa-briefcase:minimax-m4-high",
+          "artificial-analysis:aa-briefcase:minimax-m4-low",
+          "artificial-analysis:aa-briefcase:minimax-m4-medium",
+          "artificial-analysis:aa-briefcase:minimax-m4-xhigh",
+          "artificial-analysis:aa-briefcase:muse-ember-1-1"
+        ]
+      },
+      {
+        "sourceId": "artificial-analysis",
+        "file": "costs.json",
+        "added": 12,
+        "removed": 0,
+        "changed": 0,
+        "examples": [
+          "artificial-analysis:api-token-price:minimax-m4-high",
+          "artificial-analysis:api-token-price:minimax-m4-low",
+          "artificial-analysis:api-token-price:minimax-m4-medium",
+          "artificial-analysis:api-token-price:minimax-m4-xhigh",
+          "artificial-analysis:api-token-price:muse-ember-1-1"
+        ]
+      },
+      {
+        "sourceId": "artificial-analysis",
+        "file": "evidence-index.json",
+        "added": 0,
+        "removed": 0,
+        "changed": 1,
+        "examples": [
+          "URL, method, media type, capture group or metadata"
+        ]
+      },
+      {
+        "sourceId": "artificial-analysis",
+        "file": "manifest.json",
+        "added": 0,
+        "removed": 0,
+        "changed": 1,
+        "examples": [
+          "manifest fields other than lastVerifiedAt"
+        ]
+      },
+      {
+        "sourceId": "biobasicsbench",
+        "file": "candidates.json",
+        "added": 0,
+        "removed": 0,
+        "changed": 1,
+        "examples": [
+          "<row order>"
+        ]
+      },
+      {
+        "sourceId": "epoch-ai",
+        "file": "candidates.json",
+        "added": 942,
+        "removed": 934,
+        "changed": 11,
+        "examples": [
+          "epoch-ai:aime:alibaba-qwen3-6-27b-default-epoch-inspect-row-121",
+          "epoch-ai:aime:alibaba-qwen3-6-27b-default-epoch-inspect-row-122",
+          "epoch-ai:aime:alibaba-qwen3-7-max-default-epoch-inspect-row-113",
+          "epoch-ai:aime:alibaba-qwen3-7-plus-default-epoch-inspect-row-130",
+          "epoch-ai:aime:alibaba-qwen3-7-plus-default-epoch-inspect-row-131"
+        ]
+      },
+      {
+        "sourceId": "epoch-ai",
+        "file": "evidence-index.json",
+        "added": 0,
+        "removed": 0,
+        "changed": 1,
+        "examples": [
+          "URL, method, media type, capture group or metadata"
+        ]
+      },
+      {
+        "sourceId": "frontier-code",
+        "file": "manifest.json",
+        "added": 0,
+        "removed": 0,
+        "changed": 1,
+        "examples": [
+          "manifest fields other than lastVerifiedAt"
+        ]
+      },
+      {
+        "sourceId": "livebench",
+        "file": "candidates.json",
+        "added": 7,
+        "removed": 0,
+        "changed": 599,
+        "examples": [
+          "livebench-2026-11-06:livebench-browser:muse-ember-1-1",
+          "livebench-2026-11-06:livebench-coding:muse-ember-1-1",
+          "livebench-2026-11-06:livebench-data-analysis:muse-ember-1-1",
+          "livebench-2026-11-06:livebench-design:muse-ember-1-1",
+          "livebench-2026-11-06:livebench-long-agentic:muse-ember-1-1"
+        ]
+      },
+      {
+        "sourceId": "livebench",
+        "file": "costs.json",
+        "added": 2,
+        "removed": 0,
+        "changed": 193,
+        "examples": [
+          "livebench:api-token-price:meta-muse-ember-1-1-max",
+          "livebench:cost-per-task-2026-11-06:meta-muse-ember-1-1-max",
+          "livebench:api-token-price:abacus-smaug-flash-unlabelled",
+          "livebench:api-token-price:abacus-smaug-mini-unlabelled",
+          "livebench:api-token-price:alibaba-qwen3-6-27b-unlabelled"
+        ]
+      },
+      {
+        "sourceId": "livebench",
+        "file": "evidence-index.json",
+        "added": 0,
+        "removed": 0,
+        "changed": 1,
+        "examples": [
+          "URL, method, media type, capture group or metadata"
+        ]
+      },
+      {
+        "sourceId": "livebench",
+        "file": "manifest.json",
+        "added": 0,
+        "removed": 0,
+        "changed": 1,
+        "examples": [
+          "manifest fields other than lastVerifiedAt"
+        ]
+      },
+      {
+        "sourceId": "scale-rsi-bench",
+        "file": "candidates.json",
+        "added": 0,
+        "removed": 0,
+        "changed": 13,
+        "examples": [
+          "scale-rsi-bench:rsi-bench:claude-fable-5-2-claude-code-max",
+          "scale-rsi-bench:rsi-bench:claude-opus-5-5-claude-code-max",
+          "scale-rsi-bench:rsi-bench:claude-sonnet-5-5-claude-code-max",
+          "scale-rsi-bench:rsi-bench:deepseek-v4-1-flash-terminus-2-max",
+          "scale-rsi-bench:rsi-bench:gemini-4-carbon-antigravity-sdk-high"
+        ]
+      },
+      {
+        "sourceId": "surge-dayjob-accounting",
+        "file": "candidates.json",
+        "added": 2,
+        "removed": 0,
+        "changed": 6,
+        "examples": [
+          "surge-dayjob-accounting:dayjob-accounting:ergo-1-0-max-reasoning",
+          "surge-dayjob-accounting:dayjob-accounting:glm-5-4-max-reasoning",
+          "surge-dayjob-accounting:dayjob-accounting:beam-1-0-max-reasoning",
+          "surge-dayjob-accounting:dayjob-accounting:deepseek-v4-1-flash-1017-max-reasoning",
+          "surge-dayjob-accounting:dayjob-accounting:hy-hy4-high-reasoning"
+        ]
+      },
+      {
+        "sourceId": "surge-dayjob-accounting",
+        "file": "evidence-index.json",
+        "added": 0,
+        "removed": 0,
+        "changed": 1,
+        "examples": [
+          "URL, method, media type, capture group or metadata"
+        ]
+      },
+      {
+        "sourceId": "surge-dayjob-finance",
+        "file": "candidates.json",
+        "added": 1,
+        "removed": 0,
+        "changed": 22,
+        "examples": [
+          "surge-dayjob-finance:dayjob-finance:glm-5-4-max-reasoning",
+          "surge-dayjob-finance:dayjob-finance:beam-1-0-max-reasoning",
+          "surge-dayjob-finance:dayjob-finance:claude-sonnet-5-adaptive-max",
+          "surge-dayjob-finance:dayjob-finance:deepseek-v4-flash-max-reasoning",
+          "surge-dayjob-finance:dayjob-finance:deepseek-v4-pro-max-reasoning"
+        ]
+      },
+      {
+        "sourceId": "surge-dayjob-finance",
+        "file": "evidence-index.json",
+        "added": 0,
+        "removed": 0,
+        "changed": 1,
+        "examples": [
+          "URL, method, media type, capture group or metadata"
+        ]
+      },
+      {
+        "sourceId": "surge-dayjob-healthcare",
+        "file": "candidates.json",
+        "added": 1,
+        "removed": 0,
+        "changed": 21,
+        "examples": [
+          "surge-dayjob-healthcare:dayjob-healthcare:glm-5-4-max-reasoning",
+          "surge-dayjob-healthcare:dayjob-healthcare:beam-1-0-max-reasoning",
+          "surge-dayjob-healthcare:dayjob-healthcare:claude-fable-5-adaptive-max",
+          "surge-dayjob-healthcare:dayjob-healthcare:claude-sonnet-5-adaptive-max",
+          "surge-dayjob-healthcare:dayjob-healthcare:deepseek-v4-flash-max-reasoning"
+        ]
+      },
+      {
+        "sourceId": "surge-dayjob-healthcare",
+        "file": "evidence-index.json",
+        "added": 0,
+        "removed": 0,
+        "changed": 1,
+        "examples": [
+          "URL, method, media type, capture group or metadata"
+        ]
+      },
+      {
+        "sourceId": "surge-dayjob-law",
+        "file": "candidates.json",
+        "added": 1,
+        "removed": 0,
+        "changed": 6,
+        "examples": [
+          "surge-dayjob-law:dayjob-law:glm-5-4-max-reasoning",
+          "surge-dayjob-law:dayjob-law:beam-1-0-max-reasoning",
+          "surge-dayjob-law:dayjob-law:deepseek-v4-1-flash-1017-max-reasoning",
+          "surge-dayjob-law:dayjob-law:gemini-3-8-flash-high-reasoning",
+          "surge-dayjob-law:dayjob-law:inkling-2-small-xhigh-reasoning"
+        ]
+      },
+      {
+        "sourceId": "surge-dayjob-law",
+        "file": "evidence-index.json",
+        "added": 0,
+        "removed": 0,
+        "changed": 1,
+        "examples": [
+          "URL, method, media type, capture group or metadata"
+        ]
+      },
+      {
+        "sourceId": "surge-dayjob-tax",
+        "file": "candidates.json",
+        "added": 0,
+        "removed": 0,
+        "changed": 5,
+        "examples": [
+          "surge-dayjob-tax:dayjob-tax:deepseek-v4-1-flash-1017-max-reasoning",
+          "surge-dayjob-tax:dayjob-tax:ergo-1-0-max-reasoning",
+          "surge-dayjob-tax:dayjob-tax:gemini-3-8-flash-high-reasoning",
+          "surge-dayjob-tax:dayjob-tax:hy-hy4-high-reasoning",
+          "surge-dayjob-tax:dayjob-tax:inkling-2-small-xhigh-reasoning"
+        ]
+      },
+      {
+        "sourceId": "terminal-bench",
+        "file": "candidates.json",
+        "added": 1,
+        "removed": 0,
+        "changed": 0,
+        "examples": [
+          "terminal-bench:terminal-bench-4-1:muse-ember-1-1-muse-code-xhigh"
+        ]
+      },
+      {
+        "sourceId": "terminal-bench",
+        "file": "evidence-index.json",
+        "added": 0,
+        "removed": 0,
+        "changed": 1,
+        "examples": [
+          "URL, method, media type, capture group or metadata"
+        ]
+      },
+      {
+        "sourceId": "terminal-bench",
+        "file": "manifest.json",
+        "added": 0,
+        "removed": 0,
+        "changed": 1,
+        "examples": [
+          "manifest fields other than lastVerifiedAt"
+        ]
+      },
+      {
+        "sourceId": "vals-ai",
+        "file": "candidates.json",
+        "added": 94,
+        "removed": 72,
+        "changed": 648,
+        "examples": [
+          "vals-ai:autoform-hard:zai-glm-5-4",
+          "vals-ai:biomysterybench:google-gemini-4-neon",
+          "vals-ai:biomysterybench:thinkingmachines-inkling-2-mini",
+          "vals-ai:code-migration-v1-1:alibaba-qwen3-8-max-0902",
+          "vals-ai:code-migration-v1-1:thinkingmachines-inkling-2-mini"
+        ]
+      },
+      {
+        "sourceId": "vals-ai",
+        "file": "costs.json",
+        "added": 94,
+        "removed": 72,
+        "changed": 635,
+        "examples": [
+          "vals-ai:cost-per-test:autoform-hard:zai-glm-5-4",
+          "vals-ai:cost-per-test:biomysterybench:google-gemini-4-neon",
+          "vals-ai:cost-per-test:biomysterybench:thinkingmachines-inkling-2-mini",
+          "vals-ai:cost-per-test:code-migration-v1-1:alibaba-qwen3-8-max-0902",
+          "vals-ai:cost-per-test:code-migration-v1-1:thinkingmachines-inkling-2-mini"
+        ]
+      },
+      {
+        "sourceId": "vals-ai",
+        "file": "evidence-index.json",
+        "added": 0,
+        "removed": 0,
+        "changed": 1,
+        "examples": [
+          "URL, method, media type, capture group or metadata"
+        ]
+      },
+      {
+        "sourceId": "vals-ai",
+        "file": "manifest.json",
+        "added": 0,
+        "removed": 0,
+        "changed": 1,
+        "examples": [
+          "manifest fields other than lastVerifiedAt"
+        ]
+      },
+      {
+        "sourceId": "zapier-automationbench",
+        "file": "candidates.json",
+        "added": 115,
+        "removed": 112,
+        "changed": 3,
+        "examples": [
+          "zapier-automationbench:automationbench-1-5:claude-fable-5-0-high-rank-63:1-5-3",
+          "zapier-automationbench:automationbench-1-5:claude-fable-5-0-low-rank-85:1-5-3",
+          "zapier-automationbench:automationbench-1-5:claude-fable-5-0-max-rank-62:1-5-3",
+          "zapier-automationbench:automationbench-1-5:claude-fable-5-0-medium-rank-83:1-5-3",
+          "zapier-automationbench:automationbench-1-5:claude-fable-5-0-xhigh-rank-66:1-5-3"
+        ]
+      },
+      {
+        "sourceId": "zapier-automationbench",
+        "file": "costs.json",
+        "added": 115,
+        "removed": 112,
+        "changed": 0,
+        "examples": [
+          "zapier-automationbench:cost-per-task:automationbench-1-5:claude-fable-5-0-high-rank-63:1-5-3",
+          "zapier-automationbench:cost-per-task:automationbench-1-5:claude-fable-5-0-low-rank-85:1-5-3",
+          "zapier-automationbench:cost-per-task:automationbench-1-5:claude-fable-5-0-max-rank-62:1-5-3",
+          "zapier-automationbench:cost-per-task:automationbench-1-5:claude-fable-5-0-medium-rank-83:1-5-3",
+          "zapier-automationbench:cost-per-task:automationbench-1-5:claude-fable-5-0-xhigh-rank-66:1-5-3"
+        ]
+      },
+      {
+        "sourceId": "zapier-automationbench",
+        "file": "evidence-index.json",
+        "added": 0,
+        "removed": 0,
+        "changed": 1,
+        "examples": [
+          "URL, method, media type, capture group or metadata"
+        ]
+      },
+      {
+        "sourceId": "zapier-automationbench",
+        "file": "manifest.json",
+        "added": 0,
+        "removed": 0,
+        "changed": 1,
+        "examples": [
+          "manifest fields other than lastVerifiedAt"
+        ]
+      }
+    ]
+  },
+  "failedReleaseRunIds": [],
+  "spotCheck": {
+    "worker": "gemini-4-neon-medium (agy)",
+    "samples": 43,
+    "match": 43,
+    "method": "40 live, 3 saved-artifact (retained AA CritPt v2 row; Surge ComplexConstraints and Riemann retained rows)",
+    "rawFiles": 38,
+    "shaRecheck": "0 mismatches",
+    "seed": 20261210
+  },
+  "supersededReleaseRunIds": [
+    {
+      "runId": "2026-12-10T01-13-42-714Z",
+      "status": "complete",
+      "reason": "rerun after restoring biobasicsbench candidates.json (row order only) to HEAD; product identical except generatedAt/versionId"
+    }
+  ]
+}

@@ -22,7 +22,8 @@ import {
   isArtificialAnalysisActiveRow,
   materializeArtificialAnalysisRsc,
   capturedPageReferences,
-  retainArtificialAnalysisBriefcaseRows,
+  retainArtificialAnalysisSnapshotRows,
+  artificialAnalysisRetentionReport,
   previousArtificialAnalysisProfileSlugs,
   artificialAnalysisIdentity,
   type ArtificialAnalysisApiPage,
@@ -309,7 +310,7 @@ const main = async () => {
   const existingEvidence = await readJson<EvidenceRecord[]>(
     join(sourceDirectory, 'evidence-index.json'),
   );
-  // AA-Briefcase retention compares against this snapshot, or against
+  // AA-Briefcase and CritPt v2 retention compare against this snapshot, or against
   // --baseline-directory when an earlier run today already overwrote it.
   const baseline = await readBaselineSnapshot(root, sourceDirectory);
   const pages: ArtificialAnalysisPage[] = [];
@@ -389,28 +390,31 @@ const main = async () => {
   const api = await fetchApi(root, retrievedAt);
   if (api.record) records.push(api.record);
   const materialized = materializeArtificialAnalysisRsc(pages, api.page);
-  const briefcase = retainArtificialAnalysisBriefcaseRows(
+  const retention = retainArtificialAnalysisSnapshotRows(
     materialized.candidates,
     baseline.previousCandidates,
     materialized.activeProfileKeys,
     artificialAnalysisIdentity(materialized.activeProfileEfforts),
   );
-  const result = { ...materialized, candidates: briefcase.candidates };
+  const result = { ...materialized, candidates: retention.candidates };
   const baselineEvidence = new Map(
     baseline.previousEvidence.map((record) => [record.id, record]),
   );
   const retainedEvidence = [
-    ...new Set(briefcase.retained.flatMap(({ evidenceIds }) => evidenceIds)),
+    ...new Set(
+      [...retention.briefcase.retained, ...retention.critpt.retained].flatMap(
+        ({ evidenceIds }) => evidenceIds,
+      ),
+    ),
   ].map((id) => {
     const record = baselineEvidence.get(id);
-    if (!record)
-      throw new Error(`Missing retained AA-Briefcase evidence: ${id}`);
+    if (!record) throw new Error(`Missing retained AA evidence: ${id}`);
     return record;
   });
-  const currentBriefcaseRows = materialized.candidates.filter(
-    ({ benchmarkId }) => benchmarkId === 'aa-briefcase',
-  ).length;
-  const briefcaseNote = `AA-Briefcase rubric rows: ${currentBriefcaseRows} observed in this capture; ${briefcase.retained.length} retained unchanged from the previous snapshot because the profile is still listed but neither its profile row nor the AA-Briefcase leaderboard (joined by exact name) exposes rubricPassRate (original score, observedAt and Evidence kept; not re-observed).`;
+  const retentionReport = artificialAnalysisRetentionReport(
+    materialized.candidates,
+    retention,
+  );
   if (visualProfileCount < result.pageRows) {
     throw new Error(
       `Visible Artificial Analysis catalog count ${visualProfileCount} is smaller than the evaluation-page profile union ${result.pageRows}`,
@@ -439,16 +443,7 @@ const main = async () => {
     ...warnings
       .filter((warning) => warning !== api.warning)
       .map((warning) => `- Warning: ${warning}`),
-    '',
-    '## AA-Briefcase rows retained from the previous snapshot',
-    '',
-    `- ${briefcaseNote}`,
-    '- Retention rule: a previous `aa-briefcase` rubric row is kept only when this capture has no row with the same ID, the same profile slug is still an eligible (non-deleted, in-window, newest-build) profile, and no current rubric row covers the same canonical model and effort. Values present in this capture always win.',
-    ...briefcase.retained.map(
-      (row) =>
-        `- ${row.id}: ${row.rawScore}; observed ${row.observedAt}; Evidence ${row.evidenceIds.join(', ')}.`,
-    ),
-    `- Retained rows re-resolved against the current model catalog (score and Evidence unchanged): ${briefcase.reresolved.join('; ') || 'none'}.`,
+    ...retentionReport.lines,
     '',
     '## Visible comparison',
     '',
@@ -565,7 +560,8 @@ const main = async () => {
       '`$undefined` and null are both treated as missing values.',
       `Capture observed ${result.pageRows} unique profiles, ${result.activeRows} active profiles, ${result.taskCostRows} task-cost rows, and ${result.tokenPriceRows} token-price rows.`,
       `Materialized ${result.intelligenceIndexRows} Intelligence Index candidates (all EXCLUDED) and ${result.gdpvalRows} GDPval-AA normalized candidates.`,
-      briefcaseNote,
+      retentionReport.briefcaseNote,
+      retentionReport.critptNote,
     ],
   };
   await writeMetadataJson(
@@ -578,8 +574,10 @@ const main = async () => {
       pageRows: result.pageRows,
       activeRows: result.activeRows,
       candidates: result.candidates.length,
-      briefcaseCurrentRows: currentBriefcaseRows,
-      briefcaseRetainedRows: briefcase.retained.length,
+      briefcaseCurrentRows: retentionReport.briefcaseCurrentRows,
+      briefcaseRetainedRows: retention.briefcase.retained.length,
+      critptCurrentRows: retentionReport.critptCurrentRows,
+      critptRetainedRows: retention.critpt.retained.length,
       intelligenceIndexRows: result.intelligenceIndexRows,
       gdpvalRows: result.gdpvalRows,
       taskCostRows: result.taskCostRows,

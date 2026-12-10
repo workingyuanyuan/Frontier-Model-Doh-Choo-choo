@@ -1,6 +1,6 @@
 {
   "catalog": null,
-  "checkedAt": "2026-12-08T14:55:35.181Z",
+  "checkedAt": "2026-12-10T00:55:50.414Z",
   "evidence": null,
   "schemaVersion": "source-monitor-state-v1",
   "snapshot": {
@@ -11,6 +11,7 @@
         "includedRows": 13,
         "metrics": ["mean-gap-closed:percent:true"],
         "models": [
+          "alibaba-qwen3-8-max",
           "anthropic-claude-fable-5-2",
           "anthropic-claude-opus-5-5",
           "anthropic-claude-sonnet-5-5",
@@ -57,7 +58,7 @@
         "versions": ["(unknown)"]
       }
     ],
-    "observedAt": "2026-12-08T14:55:33.905Z",
+    "observedAt": "2026-12-10T00:55:49.463Z",
     "sourceId": "scale-rsi-bench"
   }
 }

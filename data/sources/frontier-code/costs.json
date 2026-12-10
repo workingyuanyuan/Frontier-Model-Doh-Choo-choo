@@ -19,7 +19,7 @@
       "profileId": "reflection-beam-1-0-high",
       "rawName": "Beam 1.0"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -63,7 +63,7 @@
       "profileId": "reflection-beam-1-0-low",
       "rawName": "Beam 1.0"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -107,7 +107,7 @@
       "profileId": "reflection-beam-1-0-max",
       "rawName": "Beam 1.0"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -151,7 +151,7 @@
       "profileId": "reflection-beam-1-0-medium",
       "rawName": "Beam 1.0"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -195,7 +195,7 @@
       "profileId": "reflection-beam-1-0-minimal",
       "rawName": "Beam 1.0"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -239,7 +239,7 @@
       "profileId": "reflection-beam-1-0-xhigh",
       "rawName": "Beam 1.0"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -283,7 +283,7 @@
       "profileId": "anthropic-claude-fable-5-1-high",
       "rawName": "Claude Fable 5.1"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -327,7 +327,7 @@
       "profileId": "anthropic-claude-fable-5-1-low",
       "rawName": "Claude Fable 5.1"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -371,7 +371,7 @@
       "profileId": "anthropic-claude-fable-5-1-max",
       "rawName": "Claude Fable 5.1"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -415,7 +415,7 @@
       "profileId": "anthropic-claude-fable-5-1-medium",
       "rawName": "Claude Fable 5.1"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -459,7 +459,7 @@
       "profileId": "anthropic-claude-fable-5-1-xhigh",
       "rawName": "Claude Fable 5.1"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -503,7 +503,7 @@
       "profileId": "anthropic-claude-fable-5-2-high",
       "rawName": "Claude Fable 5.2"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -547,7 +547,7 @@
       "profileId": "anthropic-claude-fable-5-2-low",
       "rawName": "Claude Fable 5.2"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -591,7 +591,7 @@
       "profileId": "anthropic-claude-fable-5-2-max",
       "rawName": "Claude Fable 5.2"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -635,7 +635,7 @@
       "profileId": "anthropic-claude-fable-5-2-medium",
       "rawName": "Claude Fable 5.2"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -679,7 +679,7 @@
       "profileId": "anthropic-claude-fable-5-2-xhigh",
       "rawName": "Claude Fable 5.2"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -723,7 +723,7 @@
       "profileId": "anthropic-claude-haiku-5-5-high",
       "rawName": "Claude Haiku 5.5"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -767,7 +767,7 @@
       "profileId": "anthropic-claude-haiku-5-5-low",
       "rawName": "Claude Haiku 5.5"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -811,7 +811,7 @@
       "profileId": "anthropic-claude-haiku-5-5-max",
       "rawName": "Claude Haiku 5.5"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -855,7 +855,7 @@
       "profileId": "anthropic-claude-haiku-5-5-medium",
       "rawName": "Claude Haiku 5.5"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -899,7 +899,7 @@
       "profileId": "anthropic-claude-haiku-5-5-xhigh",
       "rawName": "Claude Haiku 5.5"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -943,7 +943,7 @@
       "profileId": "anthropic-claude-opus-4-8-high",
       "rawName": "Claude Opus 4.8"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -987,7 +987,7 @@
       "profileId": "anthropic-claude-opus-4-8-low",
       "rawName": "Claude Opus 4.8"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -1031,7 +1031,7 @@
       "profileId": "anthropic-claude-opus-4-8-max",
       "rawName": "Claude Opus 4.8"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -1075,7 +1075,7 @@
       "profileId": "anthropic-claude-opus-4-8-medium",
       "rawName": "Claude Opus 4.8"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -1119,7 +1119,7 @@
       "profileId": "anthropic-claude-opus-4-8-xhigh",
       "rawName": "Claude Opus 4.8"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -1163,7 +1163,7 @@
       "profileId": "anthropic-claude-opus-5-5-high",
       "rawName": "Claude Opus 5.5"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -1207,7 +1207,7 @@
       "profileId": "anthropic-claude-opus-5-5-low",
       "rawName": "Claude Opus 5.5"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -1251,7 +1251,7 @@
       "profileId": "anthropic-claude-opus-5-5-max",
       "rawName": "Claude Opus 5.5"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -1295,7 +1295,7 @@
       "profileId": "anthropic-claude-opus-5-5-medium",
       "rawName": "Claude Opus 5.5"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -1339,7 +1339,7 @@
       "profileId": "anthropic-claude-opus-5-5-xhigh",
       "rawName": "Claude Opus 5.5"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -1383,7 +1383,7 @@
       "profileId": "anthropic-claude-opus-5-high",
       "rawName": "Claude Opus 5"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -1427,7 +1427,7 @@
       "profileId": "anthropic-claude-opus-5-low",
       "rawName": "Claude Opus 5"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -1471,7 +1471,7 @@
       "profileId": "anthropic-claude-opus-5-max",
       "rawName": "Claude Opus 5"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -1515,7 +1515,7 @@
       "profileId": "anthropic-claude-opus-5-medium",
       "rawName": "Claude Opus 5"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -1559,7 +1559,7 @@
       "profileId": "anthropic-claude-opus-5-xhigh",
       "rawName": "Claude Opus 5"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -1603,7 +1603,7 @@
       "profileId": "anthropic-claude-sonnet-5-5-high",
       "rawName": "Claude Sonnet 5.5"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -1647,7 +1647,7 @@
       "profileId": "anthropic-claude-sonnet-5-5-low",
       "rawName": "Claude Sonnet 5.5"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -1691,7 +1691,7 @@
       "profileId": "anthropic-claude-sonnet-5-5-max",
       "rawName": "Claude Sonnet 5.5"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -1735,7 +1735,7 @@
       "profileId": "anthropic-claude-sonnet-5-5-medium",
       "rawName": "Claude Sonnet 5.5"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -1779,7 +1779,7 @@
       "profileId": "anthropic-claude-sonnet-5-5-xhigh",
       "rawName": "Claude Sonnet 5.5"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -1823,7 +1823,7 @@
       "profileId": "deepseek-deepseek-v4-1-flash-1017-high",
       "rawName": "DeepSeek V4.1 Flash 1017"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -1867,7 +1867,7 @@
       "profileId": "deepseek-deepseek-v4-1-flash-1017-low",
       "rawName": "DeepSeek V4.1 Flash 1017"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -1911,7 +1911,7 @@
       "profileId": "deepseek-deepseek-v4-1-flash-1017-max",
       "rawName": "DeepSeek V4.1 Flash 1017"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -1955,7 +1955,7 @@
       "profileId": "google-gemini-4-argon-high",
       "rawName": "Gemini 4 Argon"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -1999,7 +1999,7 @@
       "profileId": "google-gemini-4-argon-low",
       "rawName": "Gemini 4 Argon"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -2043,7 +2043,7 @@
       "profileId": "google-gemini-4-argon-medium",
       "rawName": "Gemini 4 Argon"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -2087,7 +2087,7 @@
       "profileId": "google-gemini-4-carbon-high",
       "rawName": "Gemini 4 Carbon"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -2131,7 +2131,7 @@
       "profileId": "google-gemini-4-carbon-low",
       "rawName": "Gemini 4 Carbon"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -2175,7 +2175,7 @@
       "profileId": "google-gemini-4-carbon-medium",
       "rawName": "Gemini 4 Carbon"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -2219,7 +2219,7 @@
       "profileId": "google-gemini-4-hydrogen-high",
       "rawName": "Gemini 4 Hydrogen"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -2263,7 +2263,7 @@
       "profileId": "google-gemini-4-hydrogen-low",
       "rawName": "Gemini 4 Hydrogen"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -2307,7 +2307,7 @@
       "profileId": "google-gemini-4-hydrogen-medium",
       "rawName": "Gemini 4 Hydrogen"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -2351,7 +2351,7 @@
       "profileId": "google-gemini-4-hydrogen-xhigh",
       "rawName": "Gemini 4 Hydrogen"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -2395,7 +2395,7 @@
       "profileId": "google-gemini-4-neon-high",
       "rawName": "Gemini 4 Neon"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -2439,7 +2439,7 @@
       "profileId": "google-gemini-4-neon-low",
       "rawName": "Gemini 4 Neon"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -2483,7 +2483,7 @@
       "profileId": "google-gemini-4-neon-medium",
       "rawName": "Gemini 4 Neon"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -2527,7 +2527,7 @@
       "profileId": "google-gemini-4-neon-xhigh",
       "rawName": "Gemini 4 Neon"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -2571,7 +2571,7 @@
       "profileId": "zai-glm-5-3-flash-high",
       "rawName": "GLM 5.3 Flash"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -2615,7 +2615,7 @@
       "profileId": "zai-glm-5-3-flash-low",
       "rawName": "GLM 5.3 Flash"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -2659,7 +2659,7 @@
       "profileId": "zai-glm-5-3-flash-max",
       "rawName": "GLM 5.3 Flash"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -2703,7 +2703,7 @@
       "profileId": null,
       "rawName": "GLM 5.3"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -2747,7 +2747,7 @@
       "profileId": null,
       "rawName": "GLM 5.3"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -2791,7 +2791,7 @@
       "profileId": null,
       "rawName": "GLM 5.3"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -2835,7 +2835,7 @@
       "profileId": "openai-gpt-5-5-high",
       "rawName": "GPT-5.5"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -2879,7 +2879,7 @@
       "profileId": "openai-gpt-5-5-low",
       "rawName": "GPT-5.5"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -2923,7 +2923,7 @@
       "profileId": "openai-gpt-5-5-medium",
       "rawName": "GPT-5.5"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -2967,7 +2967,7 @@
       "profileId": "openai-gpt-5-5-xhigh",
       "rawName": "GPT-5.5"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -3011,7 +3011,7 @@
       "profileId": "openai-gpt-5-6-sol-high",
       "rawName": "GPT-5.6 Sol"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -3055,7 +3055,7 @@
       "profileId": "openai-gpt-5-6-sol-low",
       "rawName": "GPT-5.6 Sol"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -3099,7 +3099,7 @@
       "profileId": "openai-gpt-5-6-sol-max",
       "rawName": "GPT-5.6 Sol"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -3143,7 +3143,7 @@
       "profileId": "openai-gpt-5-6-sol-medium",
       "rawName": "GPT-5.6 Sol"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -3187,7 +3187,7 @@
       "profileId": "openai-gpt-5-6-sol-xhigh",
       "rawName": "GPT-5.6 Sol"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -3231,7 +3231,7 @@
       "profileId": "openai-gpt-6-1-sol-high",
       "rawName": "GPT-6.1 Sol"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -3275,7 +3275,7 @@
       "profileId": "openai-gpt-6-1-sol-low",
       "rawName": "GPT-6.1 Sol"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -3319,7 +3319,7 @@
       "profileId": "openai-gpt-6-1-sol-max",
       "rawName": "GPT-6.1 Sol"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -3363,7 +3363,7 @@
       "profileId": "openai-gpt-6-1-sol-medium",
       "rawName": "GPT-6.1 Sol"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -3407,7 +3407,7 @@
       "profileId": "openai-gpt-6-1-sol-xhigh",
       "rawName": "GPT-6.1 Sol"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -3451,7 +3451,7 @@
       "profileId": "openai-gpt-6-2-astra-high",
       "rawName": "GPT-6.2 Astra"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -3495,7 +3495,7 @@
       "profileId": "openai-gpt-6-2-astra-low",
       "rawName": "GPT-6.2 Astra"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -3539,7 +3539,7 @@
       "profileId": "openai-gpt-6-2-astra-max",
       "rawName": "GPT-6.2 Astra"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -3583,7 +3583,7 @@
       "profileId": "openai-gpt-6-2-astra-medium",
       "rawName": "GPT-6.2 Astra"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -3627,7 +3627,7 @@
       "profileId": "openai-gpt-6-2-astra-xhigh",
       "rawName": "GPT-6.2 Astra"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -3671,7 +3671,7 @@
       "profileId": "openai-gpt-6-2-sol-high",
       "rawName": "GPT-6.2 Sol"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -3715,7 +3715,7 @@
       "profileId": "openai-gpt-6-2-sol-low",
       "rawName": "GPT-6.2 Sol"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -3759,7 +3759,7 @@
       "profileId": "openai-gpt-6-2-sol-max",
       "rawName": "GPT-6.2 Sol"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -3803,7 +3803,7 @@
       "profileId": "openai-gpt-6-2-sol-medium",
       "rawName": "GPT-6.2 Sol"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -3847,7 +3847,7 @@
       "profileId": "openai-gpt-6-2-sol-xhigh",
       "rawName": "GPT-6.2 Sol"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -3891,7 +3891,7 @@
       "profileId": "openai-gpt-6-astra-high",
       "rawName": "GPT-6 Astra"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -3935,7 +3935,7 @@
       "profileId": "openai-gpt-6-astra-low",
       "rawName": "GPT-6 Astra"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -3979,7 +3979,7 @@
       "profileId": "openai-gpt-6-astra-max",
       "rawName": "GPT-6 Astra"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -4023,7 +4023,7 @@
       "profileId": "openai-gpt-6-astra-medium",
       "rawName": "GPT-6 Astra"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -4067,7 +4067,7 @@
       "profileId": "openai-gpt-6-astra-xhigh",
       "rawName": "GPT-6 Astra"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -4111,7 +4111,7 @@
       "profileId": "openai-gpt-6-luna-high",
       "rawName": "GPT-6 Luna"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -4155,7 +4155,7 @@
       "profileId": "openai-gpt-6-luna-low",
       "rawName": "GPT-6 Luna"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -4199,7 +4199,7 @@
       "profileId": "openai-gpt-6-luna-max",
       "rawName": "GPT-6 Luna"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -4243,7 +4243,7 @@
       "profileId": "openai-gpt-6-luna-medium",
       "rawName": "GPT-6 Luna"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -4287,7 +4287,7 @@
       "profileId": "openai-gpt-6-luna-xhigh",
       "rawName": "GPT-6 Luna"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -4331,7 +4331,7 @@
       "profileId": "openai-gpt-6-sol-high",
       "rawName": "GPT-6 Sol"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -4375,7 +4375,7 @@
       "profileId": "openai-gpt-6-sol-low",
       "rawName": "GPT-6 Sol"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -4419,7 +4419,7 @@
       "profileId": "openai-gpt-6-sol-max",
       "rawName": "GPT-6 Sol"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -4463,7 +4463,7 @@
       "profileId": "openai-gpt-6-sol-medium",
       "rawName": "GPT-6 Sol"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -4507,7 +4507,7 @@
       "profileId": "openai-gpt-6-sol-xhigh",
       "rawName": "GPT-6 Sol"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -4551,7 +4551,7 @@
       "profileId": "xai-grok-4-7-high",
       "rawName": "Grok 4.7"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -4595,7 +4595,7 @@
       "profileId": "xai-grok-4-7-low",
       "rawName": "Grok 4.7"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -4639,7 +4639,7 @@
       "profileId": "xai-grok-4-7-medium",
       "rawName": "Grok 4.7"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -4683,7 +4683,7 @@
       "profileId": "xai-grok-4-7-xhigh",
       "rawName": "Grok 4.7"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -4727,7 +4727,7 @@
       "profileId": "thinking-machines-inkling-2-small-high",
       "rawName": "Inkling 2 Small"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -4771,7 +4771,7 @@
       "profileId": "thinking-machines-inkling-2-small-low",
       "rawName": "Inkling 2 Small"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -4815,7 +4815,7 @@
       "profileId": "thinking-machines-inkling-2-small-max",
       "rawName": "Inkling 2 Small"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -4859,7 +4859,7 @@
       "profileId": "thinking-machines-inkling-2-small-medium",
       "rawName": "Inkling 2 Small"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -4903,7 +4903,7 @@
       "profileId": "thinking-machines-inkling-2-small-non-reasoning",
       "rawName": "Inkling 2 Small"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -4947,7 +4947,7 @@
       "profileId": "thinking-machines-inkling-2-small-xhigh",
       "rawName": "Inkling 2 Small"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -4991,7 +4991,7 @@
       "profileId": "thinking-machines-inkling-small-high",
       "rawName": "Inkling Small"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -5035,7 +5035,7 @@
       "profileId": "thinking-machines-inkling-small-max",
       "rawName": "Inkling Small"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -5079,7 +5079,7 @@
       "profileId": "moonshot-kimi-k3-1-pro-high",
       "rawName": "Kimi K3.1 Pro"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -5123,7 +5123,7 @@
       "profileId": "moonshot-kimi-k3-1-pro-low",
       "rawName": "Kimi K3.1 Pro"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -5167,7 +5167,7 @@
       "profileId": "moonshot-kimi-k3-1-pro-max",
       "rawName": "Kimi K3.1 Pro"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -5211,7 +5211,7 @@
       "profileId": "moonshot-kimi-k3-high",
       "rawName": "Kimi K3"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -5255,7 +5255,7 @@
       "profileId": "moonshot-kimi-k3-low",
       "rawName": "Kimi K3"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -5299,7 +5299,7 @@
       "profileId": "moonshot-kimi-k3-max",
       "rawName": "Kimi K3"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -5343,7 +5343,7 @@
       "profileId": "mistral-mistral-large-4-high",
       "rawName": "Mistral Large 4"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -5387,7 +5387,7 @@
       "profileId": "mistral-mistral-large-4-low",
       "rawName": "Mistral Large 4"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -5431,7 +5431,7 @@
       "profileId": "mistral-mistral-large-4-medium",
       "rawName": "Mistral Large 4"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -5475,7 +5475,7 @@
       "profileId": "meta-muse-spark-open-high",
       "rawName": "Muse Spark Open"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -5519,7 +5519,7 @@
       "profileId": "meta-muse-spark-open-low",
       "rawName": "Muse Spark Open"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -5563,7 +5563,7 @@
       "profileId": "meta-muse-spark-open-medium",
       "rawName": "Muse Spark Open"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -5607,7 +5607,7 @@
       "profileId": "meta-muse-spark-open-xhigh",
       "rawName": "Muse Spark Open"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -5651,7 +5651,7 @@
       "profileId": "meta-muse-wonder-high",
       "rawName": "Muse Wonder 1.0"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -5695,7 +5695,7 @@
       "profileId": "meta-muse-wonder-low",
       "rawName": "Muse Wonder 1.0"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -5739,7 +5739,7 @@
       "profileId": "meta-muse-wonder-medium",
       "rawName": "Muse Wonder 1.0"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -5783,7 +5783,7 @@
       "profileId": "meta-muse-wonder-xhigh",
       "rawName": "Muse Wonder 1.0"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -5827,7 +5827,7 @@
       "profileId": null,
       "rawName": "SWE-1.6"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -5871,7 +5871,7 @@
       "profileId": null,
       "rawName": "SWE-1.7"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -5915,7 +5915,7 @@
       "profileId": "cognition-swe-2-1-high",
       "rawName": "SWE-2.1"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -5959,7 +5959,7 @@
       "profileId": "cognition-swe-2-1-low",
       "rawName": "SWE-2.1"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -6003,7 +6003,7 @@
       "profileId": "cognition-swe-2-1-max",
       "rawName": "SWE-2.1"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -6047,7 +6047,7 @@
       "profileId": "cognition-swe-2-1-medium",
       "rawName": "SWE-2.1"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -6091,7 +6091,7 @@
       "profileId": "cognition-swe-2-1-xhigh",
       "rawName": "SWE-2.1"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -6135,7 +6135,7 @@
       "profileId": "cognition-swe-2-flash-low",
       "rawName": "SWE-2 Flash"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -6179,7 +6179,7 @@
       "profileId": "cognition-swe-2-flash-max",
       "rawName": "SWE-2 Flash"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -6223,7 +6223,7 @@
       "profileId": null,
       "rawName": "SWE-2"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -6267,7 +6267,7 @@
       "profileId": null,
       "rawName": "SWE-2"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -6311,7 +6311,7 @@
       "profileId": null,
       "rawName": "SWE-2"
     },
-    "observedAt": "2026-12-08T14:52:46.273Z",
+    "observedAt": "2026-12-10T00:54:08.987Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,

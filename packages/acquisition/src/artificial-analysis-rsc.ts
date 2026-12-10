@@ -260,6 +260,7 @@ const APPROVED_SCORE_FIELDS = [
   'hleDiamond',
   'terminalBenchScience',
   'critptAgentic',
+  'initialModels[slug=critpt-v2].score',
   'frontierCode20',
   'terminalBench40',
   'terminalBench41',
@@ -532,7 +533,7 @@ export const SCORE_MAPPING: readonly ScoreMapping[] = [
     // Subset weighted in the v5 Index; it is not materialized. `critpt` (v1,
     // no harness) stays on `critpt`.
     field: 'critptAgentic',
-    aliases: ['critptAgentic'],
+    aliases: ['critptAgentic', 'initialModels[slug=critpt-v2].score'],
     benchmarkId: 'critpt-v2',
     metricId: 'accuracy',
     metricName: 'Accuracy (Full Set)',
@@ -594,9 +595,10 @@ const V5_EVALUATIONS = SCORE_MAPPING.filter(({ field }) =>
     'terminalBench40',
     'terminalBench41',
   ].includes(field),
-).map(({ preferredPage, field, benchmarkId }) => ({
+).map(({ preferredPage, field, aliases, benchmarkId }) => ({
   page: preferredPage,
   field,
+  aliases,
   benchmarkId,
 }));
 
@@ -795,8 +797,25 @@ const extractObjectsWithMarker = (
   return rows;
 };
 
+/**
+ * Since 2026-12-10 evaluation-page `initialModels` rows carry only a generic
+ * `score` for the list's own benchmark, named by the list's `slug` prop (the
+ * CritPt v2 page lists `critpt-v2`, its Full Set default tab, and
+ * `critpt-v2-hard`). Fields published nowhere else are read from that score
+ * under a key naming its exact location; every other list keeps `score` unread.
+ */
+const INITIAL_MODELS_SCORE_KEYS = new Map<string, string>([
+  ['critpt-v2', 'initialModels[slug=critpt-v2].score'],
+]);
+
+const initialModelsListSlug = (text: string, marker: number): string | null =>
+  text
+    .slice(Math.max(0, marker - 200), marker)
+    .match(/"slug":"([a-z0-9-]+)","$/u)?.[1] ?? null;
+
 const extractInitialModels = (text: string): ArtificialAnalysisRow[] => {
-  const arrays: ArtificialAnalysisRow[][] = [];
+  const arrays: { rows: ArtificialAnalysisRow[]; scoreKey: string | null }[] =
+    [];
   let from = 0;
   while (true) {
     const marker = text.indexOf('initialModels', from);
@@ -811,7 +830,15 @@ const extractInitialModels = (text: string): ArtificialAnalysisRow[] => {
             const rows = parsed
               .map(asRecord)
               .filter((row): row is ArtificialAnalysisRow => row !== null);
-            if (rows.length > 0) arrays.push(rows);
+            const listSlug = initialModelsListSlug(text, marker);
+            const scoreKey =
+              (listSlug && INITIAL_MODELS_SCORE_KEYS.get(listSlug)) ?? null;
+            if (scoreKey) {
+              for (const row of rows) {
+                if (readNumber(row.score) !== null) row[scoreKey] = row.score;
+              }
+            }
+            if (rows.length > 0) arrays.push({ rows, scoreKey });
           }
         } catch {
           // Other RSC arrays (references, children) are not model rows.
@@ -820,7 +847,13 @@ const extractInitialModels = (text: string): ArtificialAnalysisRow[] => {
     }
     from = marker + 'initialModels'.length;
   }
-  return arrays.toSorted((left, right) => right.length - left.length)[0] ?? [];
+  return (
+    arrays.toSorted(
+      (left, right) =>
+        Number(right.scoreKey !== null) - Number(left.scoreKey !== null) ||
+        right.rows.length - left.rows.length,
+    )[0]?.rows ?? []
+  );
 };
 
 /** Model detail pages expose their selected variant outside initialModels. */
@@ -2207,11 +2240,13 @@ export const materializeArtificialAnalysisRsc = (
     '',
     '| Evaluation page | Field | Benchmark ID | Candidates | Canonically resolved |',
     '|---|---|---|---:|---:|',
-    ...V5_EVALUATIONS.map(({ page, field, benchmarkId }) => {
+    ...V5_EVALUATIONS.map(({ page, field, aliases, benchmarkId }) => {
       const rows = candidates.filter(
         (candidate) =>
           candidate.benchmarkId === benchmarkId &&
-          candidate.provenance.rawScore?.locator.endsWith(`field=${field}`),
+          aliases.some((alias) =>
+            candidate.provenance.rawScore?.locator.endsWith(`field=${alias}`),
+          ),
       );
       return `| \`${page}\` | \`${field}\` | \`${benchmarkId}\` | ${rows.length} | ${rows.filter(({ model }) => model.canonicalModelId !== null).length} |`;
     }),
@@ -2432,11 +2467,30 @@ export const previousArtificialAnalysisProfileSlugs = (
   return [...slugs].toSorted();
 };
 
-const BRIEFCASE_ID_PREFIX = `${SOURCE_ID}:aa-briefcase:`;
+/**
+ * Benchmarks whose rows are carried forward when AA stops exposing them for a
+ * profile it still lists. Row IDs are `artificial-analysis:<benchmark>:<slug>`.
+ */
+const RETAINED_BENCHMARKS = {
+  briefcase: { benchmarkId: 'aa-briefcase', metricId: 'rubric-score' },
+  critpt: { benchmarkId: 'critpt-v2', metricId: 'accuracy' },
+} as const;
+type RetainedBenchmark =
+  (typeof RETAINED_BENCHMARKS)[keyof typeof RETAINED_BENCHMARKS];
+const retainedIdPrefix = ({ benchmarkId }: RetainedBenchmark) =>
+  `${SOURCE_ID}:${benchmarkId}:`;
+/** Profile slug of a retainable row ID, or null for any other row. */
+const retainedRowSlug = (id: string): string | null => {
+  for (const benchmark of Object.values(RETAINED_BENCHMARKS)) {
+    const prefix = retainedIdPrefix(benchmark);
+    if (id.startsWith(prefix)) return id.slice(prefix.length);
+  }
+  return null;
+};
 
 /**
- * Identity the materializer gives a stored AA-Briefcase row today. A stored
- * row no longer carries AA's `effort` field. When its name states no tier,
+ * Identity the materializer gives a stored retained row (AA-Briefcase or
+ * CritPt v2) today. A stored row no longer carries AA's `effort` field. When its name states no tier,
  * its stored effort is kept: the score was measured at that tier, even if AA
  * has since relabelled the slug. Only a row stored with null effort, captured
  * before the field was read, takes the tier the same slug gets in the current
@@ -2456,9 +2510,7 @@ export const artificialAnalysisIdentity =
     model,
     profile,
   }: Pick<CandidateResult, 'id' | 'model' | 'profile'>): CurrentIdentity => {
-    const slug = id.startsWith(BRIEFCASE_ID_PREFIX)
-      ? id.slice(BRIEFCASE_ID_PREFIX.length)
-      : null;
+    const slug = retainedRowSlug(id);
     const nameEffort = parseEffort(model.rawName);
     // A stored `minimal` predates the `minimal` = `low` rule for the field.
     const stored = profile.effort === 'minimal' ? 'low' : profile.effort;
@@ -2473,6 +2525,79 @@ export const artificialAnalysisIdentity =
       effort: nameEffort ?? fieldEffort,
     };
   };
+
+interface ArtificialAnalysisRetention {
+  candidates: CandidateResult[];
+  retained: CandidateResult[];
+  /** Retained rows whose identity the current catalog changed. */
+  reresolved: string[];
+}
+
+/**
+ * Carry forward rows of one retained benchmark the source stopped exposing.
+ * A previous row is kept unchanged (score, observedAt, Evidence) only when
+ * today's capture has no row with the same ID, the same profile slug is still
+ * an eligible (non-deleted, in-window, newest-build) profile today, and no
+ * current row of that benchmark and metric already covers the same canonical
+ * model and effort. A retained row's identity is re-resolved from its raw
+ * name against the current catalog before that comparison.
+ */
+const retainArtificialAnalysisRows = (
+  benchmark: RetainedBenchmark,
+  current: readonly CandidateResult[],
+  previous: readonly CandidateResult[],
+  activeProfileKeys: readonly string[],
+  resolveIdentity: (row: CandidateResult) => CurrentIdentity,
+): ArtificialAnalysisRetention => {
+  const prefix = retainedIdPrefix(benchmark);
+  const isRetainable = (row: CandidateResult) =>
+    row.sourceId === SOURCE_ID &&
+    row.benchmarkId === benchmark.benchmarkId &&
+    row.metric.id === benchmark.metricId &&
+    row.id.startsWith(prefix);
+  // Effort when known; otherwise the exact resolved profile, so a renamed
+  // slug with null effort cannot sit beside its replacement.
+  const identity = (row: CandidateResult): string | null => {
+    if (row.model.canonicalModelId === null) return null;
+    if (row.profile.effort !== null)
+      return JSON.stringify([row.model.canonicalModelId, row.profile.effort]);
+    return row.model.profileId
+      ? JSON.stringify([
+          row.model.canonicalModelId,
+          'profile',
+          row.model.profileId,
+        ])
+      : null;
+  };
+  const currentIds = new Set(current.map(({ id }) => id));
+  const currentIdentities = new Set(
+    current
+      .filter(isRetainable)
+      .map(identity)
+      .filter((value): value is string => value !== null),
+  );
+  const active = new Set(activeProfileKeys);
+  const removed = withCurrentIdentity(
+    previous.filter(
+      (row) =>
+        isRetainable(row) &&
+        !currentIds.has(row.id) &&
+        active.has(row.id.slice(prefix.length)),
+    ),
+    resolveIdentity,
+  );
+  const retained = removed.rows.filter((row) => {
+    const key = identity(row);
+    return key === null || !currentIdentities.has(key);
+  });
+  return {
+    candidates: [...current, ...retained].toSorted((left, right) =>
+      left.id.localeCompare(right.id),
+    ),
+    retained,
+    reresolved: retained.flatMap(({ id }) => removed.changes.get(id) ?? []),
+  };
+};
 
 /**
  * Carry forward AA-Briefcase rubric rows the source stopped exposing.
@@ -2493,57 +2618,121 @@ export const retainArtificialAnalysisBriefcaseRows = (
   previous: readonly CandidateResult[],
   activeProfileKeys: readonly string[],
   resolveIdentity: (row: CandidateResult) => CurrentIdentity,
-): {
-  candidates: CandidateResult[];
-  retained: CandidateResult[];
-  /** Retained rows whose identity the current catalog changed. */
-  reresolved: string[];
-} => {
-  const isRubric = (row: CandidateResult) =>
-    row.sourceId === SOURCE_ID &&
-    row.benchmarkId === 'aa-briefcase' &&
-    row.metric.id === 'rubric-score' &&
-    row.id.startsWith(BRIEFCASE_ID_PREFIX);
-  // Effort when known; otherwise the exact resolved profile, so a renamed
-  // slug with null effort cannot sit beside its replacement.
-  const identity = (row: CandidateResult): string | null => {
-    if (row.model.canonicalModelId === null) return null;
-    if (row.profile.effort !== null)
-      return JSON.stringify([row.model.canonicalModelId, row.profile.effort]);
-    return row.model.profileId
-      ? JSON.stringify([
-          row.model.canonicalModelId,
-          'profile',
-          row.model.profileId,
-        ])
-      : null;
-  };
-  const currentIds = new Set(current.map(({ id }) => id));
-  const currentIdentities = new Set(
-    current
-      .filter(isRubric)
-      .map(identity)
-      .filter((value): value is string => value !== null),
-  );
-  const active = new Set(activeProfileKeys);
-  const removed = withCurrentIdentity(
-    previous.filter(
-      (row) =>
-        isRubric(row) &&
-        !currentIds.has(row.id) &&
-        active.has(row.id.slice(BRIEFCASE_ID_PREFIX.length)),
-    ),
+): ArtificialAnalysisRetention =>
+  retainArtificialAnalysisRows(
+    RETAINED_BENCHMARKS.briefcase,
+    current,
+    previous,
+    activeProfileKeys,
     resolveIdentity,
   );
-  const retained = removed.rows.filter((row) => {
-    const key = identity(row);
-    return key === null || !currentIdentities.has(key);
-  });
+
+/**
+ * Carry forward CritPt v2 Full Set rows the source stopped exposing.
+ *
+ * Until 2026-12-08 several evaluation pages embedded the named `critptAgentic`
+ * field for extra profiles. Since 2026-12-10 each evaluation page carries only
+ * a generic `score` for its own benchmark, so only the profiles listed on the
+ * CritPt page itself (`initialModels` list `slug=critpt-v2`) are re-observed.
+ * Rows of other still-eligible profiles are kept under the same rule as
+ * AA-Briefcase (`retainArtificialAnalysisRows`).
+ */
+export const retainArtificialAnalysisCritptRows = (
+  current: readonly CandidateResult[],
+  previous: readonly CandidateResult[],
+  activeProfileKeys: readonly string[],
+  resolveIdentity: (row: CandidateResult) => CurrentIdentity,
+): ArtificialAnalysisRetention =>
+  retainArtificialAnalysisRows(
+    RETAINED_BENCHMARKS.critpt,
+    current,
+    previous,
+    activeProfileKeys,
+    resolveIdentity,
+  );
+
+/**
+ * Every AA carry-forward, as the online refresh and the offline rebuild apply
+ * it. The benchmarks never share rows, so the order does not matter.
+ */
+export const retainArtificialAnalysisSnapshotRows = (
+  current: readonly CandidateResult[],
+  previous: readonly CandidateResult[],
+  activeProfileKeys: readonly string[],
+  resolveIdentity: (row: CandidateResult) => CurrentIdentity,
+): {
+  candidates: CandidateResult[];
+  briefcase: ArtificialAnalysisRetention;
+  critpt: ArtificialAnalysisRetention;
+} => {
+  const briefcase = retainArtificialAnalysisBriefcaseRows(
+    current,
+    previous,
+    activeProfileKeys,
+    resolveIdentity,
+  );
+  const critpt = retainArtificialAnalysisCritptRows(
+    briefcase.candidates,
+    previous,
+    activeProfileKeys,
+    resolveIdentity,
+  );
+  return { candidates: critpt.candidates, briefcase, critpt };
+};
+
+/**
+ * Validation-report sections and manifest notes for the retained rows.
+ * `materialized` is the capture before retention.
+ */
+export const artificialAnalysisRetentionReport = (
+  materialized: readonly CandidateResult[],
+  {
+    briefcase,
+    critpt,
+  }: Pick<
+    ReturnType<typeof retainArtificialAnalysisSnapshotRows>,
+    'briefcase' | 'critpt'
+  >,
+): {
+  briefcaseCurrentRows: number;
+  critptCurrentRows: number;
+  briefcaseNote: string;
+  critptNote: string;
+  lines: string[];
+} => {
+  const count = (benchmarkId: string) =>
+    materialized.filter((row) => row.benchmarkId === benchmarkId).length;
+  const briefcaseCurrentRows = count(RETAINED_BENCHMARKS.briefcase.benchmarkId);
+  const critptCurrentRows = count(RETAINED_BENCHMARKS.critpt.benchmarkId);
+  const briefcaseNote = `AA-Briefcase rubric rows: ${briefcaseCurrentRows} observed in this capture; ${briefcase.retained.length} retained unchanged from the previous snapshot because the profile is still listed but neither its profile row nor the AA-Briefcase leaderboard (joined by exact name) exposes rubricPassRate (original score, observedAt and Evidence kept; not re-observed).`;
+  const critptNote = `CritPt v2 Full Set rows: ${critptCurrentRows} observed in this capture; ${critpt.retained.length} retained unchanged from the previous snapshot because the profile is still listed but, since 2026-12-10, only the CritPt evaluation page's own list (slug=critpt-v2) carries the Full Set score and it does not list this profile (original score, observedAt and Evidence kept; not re-observed).`;
+  const rows = (retention: ArtificialAnalysisRetention) =>
+    retention.retained.map(
+      (row) =>
+        `- ${row.id}: ${row.rawScore}; observed ${row.observedAt}; Evidence ${row.evidenceIds.join(', ')}.`,
+    );
+  const reresolved = (retention: ArtificialAnalysisRetention) =>
+    `- Retained rows re-resolved against the current model catalog (score and Evidence unchanged): ${retention.reresolved.join('; ') || 'none'}.`;
   return {
-    candidates: [...current, ...retained].toSorted((left, right) =>
-      left.id.localeCompare(right.id),
-    ),
-    retained,
-    reresolved: retained.flatMap(({ id }) => removed.changes.get(id) ?? []),
+    briefcaseCurrentRows,
+    critptCurrentRows,
+    briefcaseNote,
+    critptNote,
+    lines: [
+      '',
+      '## AA-Briefcase rows retained from the previous snapshot',
+      '',
+      `- ${briefcaseNote}`,
+      '- Retention rule: a previous `aa-briefcase` rubric row is kept only when this capture has no row with the same ID, the same profile slug is still an eligible (non-deleted, in-window, newest-build) profile, and no current rubric row covers the same canonical model and effort. Values present in this capture always win.',
+      ...rows(briefcase),
+      reresolved(briefcase),
+      '',
+      '## CritPt v2 rows retained from the previous snapshot',
+      '',
+      `- ${critptNote}`,
+      '- Retention rule: same as AA-Briefcase. A previous `critpt-v2` accuracy row is kept only when this capture has no row with the same ID, the same profile slug is still an eligible (non-deleted, in-window, newest-build) profile, and no current `critpt-v2` row covers the same canonical model and effort. Values present in this capture always win.',
+      ...rows(critpt),
+      reresolved(critpt),
+    ],
   };
 };

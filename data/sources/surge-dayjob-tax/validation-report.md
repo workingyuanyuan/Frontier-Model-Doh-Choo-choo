@@ -1,7 +1,7 @@
 # Surge DAYJOB Tax acquisition validation
 
 - Source: <https://surgehq.ai/benchmarks/dayjob-tax>
-- Evidence: `sha256:c614971c8308299188121f2599fa5126f82a679e0dc4b4959109ea28cbea17c1`
+- Evidence: `sha256:3f9ff2c1b74a48140007f050cae5dbef72af7c9961840b409dbca42eb0fecc6a`
 - Main leaderboard: 30 rows; rendered browser count: 30.
 - Every row contains one numeric score; empty score attributes require the published percent marker. Numeric attributes agree with displayed text; no pagination.
 - Unresolved catalog identities (3): GLM 5.3 (Max reasoning); Hy Hy4 (High reasoning); Hy Hy4 Preview (High reasoning).

@@ -40,14 +40,15 @@
     "named model/profile": "model.rawName and profile.effort",
     "stated score": "rawScore"
   },
-  "lastVerifiedAt": "2026-12-08T14:51:11.882Z",
+  "lastVerifiedAt": "2026-12-10T01:08:52.234Z",
   "notes": [
     "Evaluation pages are unioned by profile slug; current active and previously discovered detail pages are re-fetched to obtain intelligenceIndexCostPerTask and token prices. Deleted and release-date filters still apply; deprecated models are included.",
     "The API response is used only for overlap validation. Credentials are never written to artifacts or ProductVersion.",
     "`$undefined` and null are both treated as missing values.",
-    "Capture observed 409 unique profiles, 311 active profiles, 145 task-cost rows, and 276 token-price rows.",
-    "Materialized 154 Intelligence Index candidates (all EXCLUDED) and 215 GDPval-AA normalized candidates.",
-    "AA-Briefcase rubric rows: 237 observed in this capture; 0 retained unchanged from the previous snapshot because the profile is still listed but neither its profile row nor the AA-Briefcase leaderboard (joined by exact name) exposes rubricPassRate (original score, observedAt and Evidence kept; not re-observed)."
+    "Capture observed 417 unique profiles, 317 active profiles, 151 task-cost rows, and 282 token-price rows.",
+    "Materialized 160 Intelligence Index candidates (all EXCLUDED) and 215 GDPval-AA normalized candidates.",
+    "AA-Briefcase rubric rows: 243 observed in this capture; 0 retained unchanged from the previous snapshot because the profile is still listed but neither its profile row nor the AA-Briefcase leaderboard (joined by exact name) exposes rubricPassRate (original score, observedAt and Evidence kept; not re-observed).",
+    "CritPt v2 Full Set rows: 31 observed in this capture; 49 retained unchanged from the previous snapshot because the profile is still listed but, since 2026-12-10, only the CritPt evaluation page's own list (slug=critpt-v2) carries the Full Set score and it does not list this profile (original score, observedAt and Evidence kept; not re-observed)."
   ],
   "role": "ORGANIZER",
   "schemaVersion": "source-manifest-v1",
