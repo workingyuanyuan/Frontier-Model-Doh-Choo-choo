@@ -963,6 +963,61 @@ describe('Artificial Analysis RSC materializer', () => {
     });
   });
 
+  it('maps AA-CalendarBench pass^5 and reads nothing else from its page', () => {
+    const base = {
+      slug: 'grok-4-7-high',
+      name: 'Grok 4.7 (high)',
+      releaseDate: '2026-09-21',
+      deprecated: false,
+    };
+    const result = materializeArtificialAnalysisRsc([
+      {
+        kind: 'model-detail',
+        slug: 'grok-4-7-high',
+        sourceUrl: 'https://artificialanalysis.ai/models/grok-4-7-high',
+        evidenceId,
+        retrievedAt: '2026-12-12T00:00:00.000Z',
+        rows: [{ ...base, calendarbench: 0.5 }],
+      },
+      {
+        // The evaluation page lists a generic score and breakdowns only.
+        kind: 'evaluation',
+        slug: 'aa-calendarbench',
+        sourceUrl: 'https://artificialanalysis.ai/evaluations/aa-calendarbench',
+        evidenceId,
+        retrievedAt: '2026-12-12T00:00:00.000Z',
+        rows: [
+          {
+            ...base,
+            score: 0.25,
+            meanScore: 0.75,
+            hardFailRate: 0.125,
+            std: 0.01,
+            gpqa: 0.9,
+          },
+        ],
+      },
+    ]);
+    expect(result.candidates).toHaveLength(1);
+    expect(result.candidates[0]).toMatchObject({
+      benchmarkId: 'aa-calendarbench',
+      rawScore: 0.5,
+      normalizedScore: 50,
+      benchmarkVersion: null,
+      sourceRole: 'INDEPENDENT',
+      metric: { id: 'pass-hat-5', name: 'pass^5', unit: 'percent' },
+      profile: {
+        harness: 'Artificial Analysis Stirrup',
+        attempts: 5,
+        tools: true,
+      },
+      inclusion: 'INCLUDED',
+    });
+    expect(result.candidates[0]?.provenance.rawScore?.locator).toContain(
+      'field=calendarbench',
+    );
+  });
+
   it('keeps missing sentinels out of candidates and emits separate cost semantics', () => {
     const html =
       '<script>self.__next_f.push([1,"21:[{\\"model_creator_id\\":\\"creator\\",\\"slug\\":\\"gpt-5-6-sol\\",\\"name\\":\\"GPT-5.6 Sol (max)\\",\\"release_date\\":\\"2026-08-01\\",\\"deprecated\\":false,\\"gpqa\\":0.9,\\"hle\\":\\"$undefined\\",\\"lcr\\":0.8,\\"omniscience\\":42,\\"omniscience_breakdown\\":{\\"total\\":{\\"accuracy\\":0.7}},\\"intelligenceIndexCostPerTask\\":{\\"cost\\":{\\"total\\":1.25}},\\"price1mInputTokens\\":5,\\"price1mOutputTokens\\":30}]")])</script>';
@@ -1976,6 +2031,44 @@ describe('AA-Briefcase leaderboard join', () => {
         observedAt: today,
         profile: { effort: 'medium' },
       },
+    ]);
+  });
+
+  it('takes the joined identity row from a page other than an own-field page', () => {
+    const result = materializeArtificialAnalysisRsc([
+      {
+        kind: 'evaluation',
+        slug: 'aa-briefcase',
+        sourceUrl: briefcaseUrl,
+        evidenceId,
+        retrievedAt: today,
+        rows: [],
+        leaderboardRows: [listed('Model A (Medium)', 0.62)],
+      },
+      {
+        // Listed first, as captured evaluation pages are.
+        kind: 'evaluation',
+        slug: 'aa-calendarbench',
+        sourceUrl: 'https://artificialanalysis.ai/evaluations/aa-calendarbench',
+        evidenceId,
+        retrievedAt: today,
+        rows: [profile('model-a-medium', 'Model A (Medium)')],
+      },
+      {
+        kind: 'model-detail',
+        slug: 'model-a',
+        sourceUrl: 'https://artificialanalysis.ai/models/model-a',
+        evidenceId,
+        retrievedAt: today,
+        rows: [
+          profile('model-a-medium', 'Model A (Medium)', {
+            contextWindowTokens: 200000,
+          }),
+        ],
+      },
+    ]);
+    expect(rubricRows(result)).toMatchObject([
+      { rawScore: 0.62, profile: { contextWindowTokens: 200000 } },
     ]);
   });
 

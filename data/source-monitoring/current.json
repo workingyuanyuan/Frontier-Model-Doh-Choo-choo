@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-12T03:03:00.666Z",
+  "checkedAt": "2026-12-12T05:02:48.846Z",
   "schemaVersion": "source-change-report-v1",
   "sources": [
     {
@@ -30,19 +30,9 @@
       "sourceId": "arc-prize"
     },
     {
-      "checkedAt": "2026-12-12T03:01:27.904Z",
+      "checkedAt": "2026-12-12T05:02:48.846Z",
       "error": null,
       "findings": [
-        {
-          "benchmarkId": "critpt-v2",
-          "detail": "49 -> 50 included rows carried forward from earlier observations (31 of 81 observed in this snapshot)",
-          "kind": "retained-rows-increased"
-        },
-        {
-          "benchmarkId": "aa-calendarbench",
-          "detail": "https://artificialanalysis.ai/evaluations/aa-calendarbench",
-          "kind": "catalog-added"
-        },
         {
           "benchmarkId": "aa-3d",
           "detail": "https://artificialanalysis.ai/evaluations/aa-3d",
@@ -51,11 +41,6 @@
         {
           "benchmarkId": "aa-analyst-agent",
           "detail": "https://artificialanalysis.ai/evaluations/aa-analyst-agent",
-          "kind": "unintegrated"
-        },
-        {
-          "benchmarkId": "aa-calendarbench",
-          "detail": "https://artificialanalysis.ai/evaluations/aa-calendarbench",
           "kind": "unintegrated"
         },
         {
@@ -176,11 +161,11 @@
           "version": "v1.1"
         },
         {
-          "benchmarkId": null,
-          "captureRegistered": false,
+          "benchmarkId": "aa-calendarbench",
+          "captureRegistered": true,
           "id": "aa-calendarbench",
           "reason": null,
-          "status": "unintegrated",
+          "status": "scored",
           "title": "AA-CalendarBench",
           "url": "https://artificialanalysis.ai/evaluations/aa-calendarbench",
           "version": null
@@ -577,7 +562,7 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-12T03:00:08.245Z",
+      "snapshotObservedAt": "2026-12-12T05:02:11.932Z",
       "sourceId": "artificial-analysis"
     },
     {

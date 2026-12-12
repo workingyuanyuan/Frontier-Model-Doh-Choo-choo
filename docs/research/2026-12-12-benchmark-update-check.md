@@ -5,7 +5,7 @@
 - **OpenAI 發布 GPT-6.3 Astra（2026-12-11），已登記為 `openai-gpt-6-3-astra`**。AA 指數 64.03，排在前沿第 2 名，僅次於 Claude Fable 5.2（64.77）。AA、FrontierCode 2.0、LiveBench、Vals 與 Zapier 1.5 已經有它的成績。
 - **AA 另列一個 `GPT-6.3 Astra (Persistent)`**。依 OpenAI 文件，persistent mode 取代 reasoning effort，每題最多跑 24 小時，不是檔位。使用者今天決定：這些列保留為證據，但不計分。
 - **Vals 兩個已採用 benchmark 改版**：Legal Research Bench v1 → v2 依「benchmark 改版時跟隨新版」處理。Terminal-Bench 4.0 → 4.1 等於替 TB 4.1 多一個來源，由使用者今天決定採用。
-- **新 benchmark 線索**：AA-CalendarBench v0.1。是否採用由使用者決定，今天不整合。
+- **新 benchmark 線索**：AA-CalendarBench v0.1。使用者同日決定採用，整合見 [刷新報告](../refresh/2026-12-12-aa-calendarbench.md)。
 
 結果已匯入，並以 `pnpm data:release` 重建產品，詳見 [刷新報告](../refresh/2026-12-12.md)。
 
@@ -64,7 +64,7 @@
 
 | 線索                                       | 內容                                                                                                                                 |
 | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
-| AA-CalendarBench v0.1（新）                | AA 的獨立評測，13 個私有行事曆情境、pass^5，不計入 Intelligence Index。現役來源上的新 benchmark，採用與否由使用者決定。              |
+| AA-CalendarBench v0.1（新）                | AA 的獨立評測，13 個私有行事曆情境、pass^5，不計入 Intelligence Index。使用者同日決定採用（`aa-calendarbench`）。                    |
 | Vals Terminal-Bench 4.1、Legal Research v2 | Legal Research v2 依規則跟隨新版；TB 4.1 由使用者決定採用 Vals 為另一個來源。處理方式見刷新報告。                                    |
 | Vals Harness Benchmark（新）               | 固定模型、比較 9 個 harness，不是模型能力比較，不列為採用候選。                                                                      |
 | Terminal-Bench-Science                     | AA 頁面題數 97 → 100，版本號仍是 0.1。                                                                                               |

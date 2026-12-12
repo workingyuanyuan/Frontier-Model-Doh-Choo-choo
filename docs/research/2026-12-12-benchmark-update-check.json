@@ -96,6 +96,11 @@
       "decidedAt": "2026-12-12",
       "topic": "Vals Terminal-Bench 4.1",
       "decision": "Adopt Vals terminal-bench-4-1 as another INDEPENDENT source for terminal-bench-4-1; organizer wins overlaps, higher of Vals/AA otherwise."
+    },
+    {
+      "decidedAt": "2026-12-12",
+      "topic": "AA-CalendarBench v0.1",
+      "decision": "Adopt as scored benchmark aa-calendarbench (AA calendarbench field, pass^5; Agentic primary, Language and Reasoning secondary). Integrated in docs/refresh/2026-12-12-aa-calendarbench.md."
     }
   ],
   "notRegistered": [
@@ -170,6 +175,7 @@
   "evidenceStore": "main checkout store (schema v3), not copied",
   "supersededReleaseRunIds": [],
   "followUpReleaseRunIds": [
-    "2026-12-12T03-37-34-429Z"
+    "2026-12-12T03-37-34-429Z",
+    "2026-12-12T05-10-18-148Z"
   ]
 }
