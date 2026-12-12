@@ -1217,6 +1217,37 @@ const newestBuildRows = (
  * object AA rows carry, e.g. `{"slug":"high","label":"high","level":40}`.
  * `minimal` is `low`, as it is in a display name (SPEC §4.4).
  */
+/**
+ * Parenthetical run modes that are not reasoning-effort tiers. OpenAI's
+ * persistent mode replaces reasoning effort (effort unset, up to 24 hours per
+ * task), so `GPT-6.3 Astra (Persistent)` is kept as evidence but never scored
+ * (user decision 2026-12-12, SPEC §4.4).
+ */
+const EXCLUDED_RUN_MODES: ReadonlyMap<string, string> = new Map([
+  [
+    'persistent',
+    'Persistent mode replaces reasoning effort (up to 24 hours per task) and is not an effort tier; kept as evidence only (user decision 2026-12-12).',
+  ],
+]);
+
+const runModeInclusion = (rawName: string) => {
+  const exclusionReason = excludedRunModeReason(rawName);
+  return exclusionReason === null
+    ? { inclusion: 'INCLUDED' as const, exclusionReason: null }
+    : { inclusion: 'EXCLUDED' as const, exclusionReason };
+};
+
+export const excludedRunModeReason = (rawName: string): string | null => {
+  const segments = (rawName.match(/\([^()]+\)/gu) ?? []).flatMap(
+    (parenthetical) => parenthetical.slice(1, -1).split(','),
+  );
+  for (const segment of segments) {
+    const reason = EXCLUDED_RUN_MODES.get(segment.trim().toLowerCase());
+    if (reason) return reason;
+  }
+  return null;
+};
+
 const rowFieldEffort = (row: ArtificialAnalysisRow): string | null => {
   const value = readRowField(row, ['effort']);
   const slug = typeof value === 'string' ? value : asRecord(value)?.slug;
@@ -1296,8 +1327,7 @@ const makeScoreCandidate = (
     rawScore,
     normalizedScore: mapping.normalize ? rawScore * 100 : null,
     acquisitionStatus: 'PARTIAL_SOURCE' as const,
-    inclusion: 'INCLUDED' as const,
-    exclusionReason: null,
+    ...runModeInclusion(identity.rawName),
     sourceUrl: observationSourceUrl(
       observation,
       mapping.benchmarkId === 'gdpval-aa',
@@ -1633,8 +1663,7 @@ const makeCostRecord = (
     observedAt: observation.page.retrievedAt,
     sourcePublishedAt: null,
     evidenceIds: [observation.page.evidenceId],
-    inclusion: 'INCLUDED' as const,
-    exclusionReason: null,
+    ...runModeInclusion(identity.rawName),
   };
   const records: CostRecord[] = [];
   if (cost !== null) {

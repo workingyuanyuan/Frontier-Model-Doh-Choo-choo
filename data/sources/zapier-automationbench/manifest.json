@@ -16,10 +16,10 @@
     "route module leaderboard model": "model.rawName / profile.effort",
     "route module version": "benchmarkVersion"
   },
-  "lastVerifiedAt": "2026-12-10T00:54:42.912Z",
+  "lastVerifiedAt": "2026-12-12T03:02:11.933Z",
   "notes": [
     "AutomationBench version 1.0.6 (automationbench); 151 rows and maximum rank 151.",
-    "AutomationBench version 1.5.3 (automationbench-1-5); 100 tasks x 5 trials; 118 rows and maximum rank 118.",
+    "AutomationBench version 1.5.3 (automationbench-1-5); 100 tasks x 5 trials; 123 rows and maximum rank 123.",
     "The route module is discovered by the content feature task_completed_correctly; deployment hashes are never hard-coded.",
     "AutomationBench 1.0: API-mode task_completed_correctly is the strict headline metric; partial_credit is diagnostic-only and not materialized.",
     "AutomationBench 1.5: pass^5 (solved on all five trials) is the headline metric; pass@1, pass@5, Mastery and tool calls stay in the rawScore locator and are not materialized. Zapier reports 1.5 separately from 1.0 (a different task set), so automationbench-1-5 never shares the 1.0 benchmark ID. Followed by agent decision 2026-12-08 (version follow-up per AGENTS.md).",
@@ -33,6 +33,6 @@
   "sourceId": "zapier-automationbench",
   "targetUrls": [
     "https://zapier.com/benchmarks",
-    "https://framerusercontent.com/sites/4WTSl4BNjd1q9QFEFibC6h/MNsf504AbrREP6SvJr34fgVxXDRwbazdBMGdg53E1is.CDo88wAu.mjs"
+    "https://framerusercontent.com/sites/4WTSl4BNjd1q9QFEFibC6h/MNsf504AbrREP6SvJr34fgVxXDRwbazdBMGdg53E1is.Cg76imtw.mjs"
   ]
 }

@@ -1,6 +1,6 @@
 {
   "catalog": null,
-  "checkedAt": "2026-12-10T00:54:45.684Z",
+  "checkedAt": "2026-12-12T03:02:15.115Z",
   "evidence": null,
   "schemaVersion": "source-monitor-state-v1",
   "snapshot": {
@@ -364,7 +364,7 @@
       {
         "id": "automationbench-1-5",
         "includedRetainedRows": 0,
-        "includedRows": 118,
+        "includedRows": 123,
         "metrics": ["pass-hat-5:percent:true"],
         "models": [
           "anthropic-claude-fable-5",
@@ -388,6 +388,7 @@
           "openai-gpt-5-6-terra",
           "openai-gpt-6-1-sol",
           "openai-gpt-6-1-terra",
+          "openai-gpt-6-3-astra",
           "openai-gpt-6-astra",
           "openai-gpt-6-luna",
           "openai-gpt-6-sol"
@@ -492,6 +493,11 @@
           "[\"GPT-6.1 Terra (Medium)\",\"medium\",null,\"Zapier API mode\",null,null,5,null]",
           "[\"GPT-6.1 Terra (None)\",\"non-reasoning\",null,\"Zapier API mode\",null,null,5,null]",
           "[\"GPT-6.1 Terra (XHigh)\",\"xhigh\",null,\"Zapier API mode\",null,null,5,null]",
+          "[\"GPT-6.3 Astra (High)\",\"high\",null,\"Zapier API mode\",null,null,5,null]",
+          "[\"GPT-6.3 Astra (Low)\",\"low\",null,\"Zapier API mode\",null,null,5,null]",
+          "[\"GPT-6.3 Astra (Max)\",\"max\",null,\"Zapier API mode\",null,null,5,null]",
+          "[\"GPT-6.3 Astra (Medium)\",\"medium\",null,\"Zapier API mode\",null,null,5,null]",
+          "[\"GPT-6.3 Astra (XHigh)\",\"xhigh\",null,\"Zapier API mode\",null,null,5,null]",
           "[\"Gemini 3.8 Flash (High)\",\"high\",null,\"Zapier API mode\",null,null,5,null]",
           "[\"Gemini 3.8 Flash (Low)\",\"low\",null,\"Zapier API mode\",null,null,5,null]",
           "[\"Gemini 3.8 Flash (Medium)\",\"medium\",null,\"Zapier API mode\",null,null,5,null]",
@@ -612,6 +618,11 @@
           "GPT-6.1 Terra (Medium)",
           "GPT-6.1 Terra (None)",
           "GPT-6.1 Terra (XHigh)",
+          "GPT-6.3 Astra (High)",
+          "GPT-6.3 Astra (Low)",
+          "GPT-6.3 Astra (Max)",
+          "GPT-6.3 Astra (Medium)",
+          "GPT-6.3 Astra (XHigh)",
           "Gemini 3.8 Flash (High)",
           "Gemini 3.8 Flash (Low)",
           "Gemini 3.8 Flash (Medium)",
@@ -632,12 +643,12 @@
           "Kimi K3.1 Pro (Low)",
           "Kimi K3.1 Pro (Max)"
         ],
-        "rows": 118,
+        "rows": 123,
         "sourceUrls": ["https://zapier.com/benchmarks"],
         "versions": ["1.5.3"]
       }
     ],
-    "observedAt": "2026-12-10T00:54:42.912Z",
+    "observedAt": "2026-12-12T03:02:11.933Z",
     "sourceId": "zapier-automationbench"
   }
 }

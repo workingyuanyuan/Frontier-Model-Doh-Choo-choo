@@ -1,6 +1,6 @@
 {
   "catalog": null,
-  "checkedAt": "2026-12-10T00:53:57.740Z",
+  "checkedAt": "2026-12-12T03:01:32.787Z",
   "evidence": null,
   "schemaVersion": "source-monitor-state-v1",
   "snapshot": {
@@ -8,7 +8,7 @@
       {
         "id": "livebench-browser",
         "includedRetainedRows": 0,
-        "includedRows": 46,
+        "includedRows": 47,
         "metrics": ["suite-score:percent:true"],
         "models": [
           "alibaba-qwen3-8-27b",
@@ -28,6 +28,7 @@
           "google-gemini-4-hydrogen",
           "google-gemini-4-neon",
           "google-gemma-4-31b",
+          "meta-muse-ember-1-1",
           "meta-muse-spark-1-3",
           "meta-muse-spark-open",
           "meta-muse-wonder",
@@ -41,6 +42,7 @@
           "openai-gpt-6-1-terra",
           "openai-gpt-6-2-astra",
           "openai-gpt-6-2-sol",
+          "openai-gpt-6-3-astra",
           "openai-gpt-6-astra",
           "openai-gpt-6-luna",
           "thinking-machines-inkling",
@@ -74,6 +76,7 @@
           "[\"gpt-6.1-terra\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"gpt-6.2-astra\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"gpt-6.2-sol\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
+          "[\"gpt-6.3-astra\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"grok-4.6\",\"xhigh\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"grok-4.7\",\"xhigh\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"inkling\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
@@ -122,6 +125,7 @@
           "gpt-6.1-terra",
           "gpt-6.2-astra",
           "gpt-6.2-sol",
+          "gpt-6.3-astra",
           "grok-4.6",
           "grok-4.7",
           "inkling",
@@ -147,16 +151,16 @@
           "smaug-nemotron-3.5-nvfp4",
           "step-5-preview"
         ],
-        "rows": 46,
+        "rows": 47,
         "sourceUrls": [
-          "https://livebench.ai/data/20261106/table.csv?v=1796806613"
+          "https://livebench.ai/data/20261106/table.csv?v=1797037307"
         ],
         "versions": ["2026-11-06"]
       },
       {
         "id": "livebench-coding",
         "includedRetainedRows": 0,
-        "includedRows": 46,
+        "includedRows": 47,
         "metrics": ["suite-score:percent:true"],
         "models": [
           "alibaba-qwen3-8-27b",
@@ -176,6 +180,7 @@
           "google-gemini-4-hydrogen",
           "google-gemini-4-neon",
           "google-gemma-4-31b",
+          "meta-muse-ember-1-1",
           "meta-muse-spark-1-3",
           "meta-muse-spark-open",
           "meta-muse-wonder",
@@ -189,6 +194,7 @@
           "openai-gpt-6-1-terra",
           "openai-gpt-6-2-astra",
           "openai-gpt-6-2-sol",
+          "openai-gpt-6-3-astra",
           "openai-gpt-6-astra",
           "openai-gpt-6-luna",
           "thinking-machines-inkling",
@@ -222,6 +228,7 @@
           "[\"gpt-6.1-terra\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"gpt-6.2-astra\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"gpt-6.2-sol\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
+          "[\"gpt-6.3-astra\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"grok-4.6\",\"xhigh\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"grok-4.7\",\"xhigh\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"inkling\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
@@ -270,6 +277,7 @@
           "gpt-6.1-terra",
           "gpt-6.2-astra",
           "gpt-6.2-sol",
+          "gpt-6.3-astra",
           "grok-4.6",
           "grok-4.7",
           "inkling",
@@ -295,16 +303,16 @@
           "smaug-nemotron-3.5-nvfp4",
           "step-5-preview"
         ],
-        "rows": 46,
+        "rows": 47,
         "sourceUrls": [
-          "https://livebench.ai/data/20261106/table.csv?v=1796806613"
+          "https://livebench.ai/data/20261106/table.csv?v=1797037307"
         ],
         "versions": ["2026-11-06"]
       },
       {
         "id": "livebench-data-analysis",
         "includedRetainedRows": 0,
-        "includedRows": 46,
+        "includedRows": 47,
         "metrics": ["suite-score:percent:true"],
         "models": [
           "alibaba-qwen3-8-27b",
@@ -324,6 +332,7 @@
           "google-gemini-4-hydrogen",
           "google-gemini-4-neon",
           "google-gemma-4-31b",
+          "meta-muse-ember-1-1",
           "meta-muse-spark-1-3",
           "meta-muse-spark-open",
           "meta-muse-wonder",
@@ -337,6 +346,7 @@
           "openai-gpt-6-1-terra",
           "openai-gpt-6-2-astra",
           "openai-gpt-6-2-sol",
+          "openai-gpt-6-3-astra",
           "openai-gpt-6-astra",
           "openai-gpt-6-luna",
           "thinking-machines-inkling",
@@ -370,6 +380,7 @@
           "[\"gpt-6.1-terra\",\"max\",null,\"LiveBench 2.0\",false,null,1,null]",
           "[\"gpt-6.2-astra\",\"max\",null,\"LiveBench 2.0\",false,null,1,null]",
           "[\"gpt-6.2-sol\",\"max\",null,\"LiveBench 2.0\",false,null,1,null]",
+          "[\"gpt-6.3-astra\",\"max\",null,\"LiveBench 2.0\",false,null,1,null]",
           "[\"grok-4.6\",\"xhigh\",null,\"LiveBench 2.0\",false,null,1,null]",
           "[\"grok-4.7\",\"xhigh\",null,\"LiveBench 2.0\",false,null,1,null]",
           "[\"inkling\",\"max\",null,\"LiveBench 2.0\",false,null,1,null]",
@@ -418,6 +429,7 @@
           "gpt-6.1-terra",
           "gpt-6.2-astra",
           "gpt-6.2-sol",
+          "gpt-6.3-astra",
           "grok-4.6",
           "grok-4.7",
           "inkling",
@@ -443,16 +455,16 @@
           "smaug-nemotron-3.5-nvfp4",
           "step-5-preview"
         ],
-        "rows": 46,
+        "rows": 47,
         "sourceUrls": [
-          "https://livebench.ai/data/20261106/table.csv?v=1796806613"
+          "https://livebench.ai/data/20261106/table.csv?v=1797037307"
         ],
         "versions": ["2026-11-06"]
       },
       {
         "id": "livebench-design",
         "includedRetainedRows": 0,
-        "includedRows": 46,
+        "includedRows": 47,
         "metrics": ["suite-score:percent:true"],
         "models": [
           "alibaba-qwen3-8-27b",
@@ -472,6 +484,7 @@
           "google-gemini-4-hydrogen",
           "google-gemini-4-neon",
           "google-gemma-4-31b",
+          "meta-muse-ember-1-1",
           "meta-muse-spark-1-3",
           "meta-muse-spark-open",
           "meta-muse-wonder",
@@ -485,6 +498,7 @@
           "openai-gpt-6-1-terra",
           "openai-gpt-6-2-astra",
           "openai-gpt-6-2-sol",
+          "openai-gpt-6-3-astra",
           "openai-gpt-6-astra",
           "openai-gpt-6-luna",
           "thinking-machines-inkling",
@@ -518,6 +532,7 @@
           "[\"gpt-6.1-terra\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"gpt-6.2-astra\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"gpt-6.2-sol\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
+          "[\"gpt-6.3-astra\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"grok-4.6\",\"xhigh\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"grok-4.7\",\"xhigh\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"inkling\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
@@ -566,6 +581,7 @@
           "gpt-6.1-terra",
           "gpt-6.2-astra",
           "gpt-6.2-sol",
+          "gpt-6.3-astra",
           "grok-4.6",
           "grok-4.7",
           "inkling",
@@ -591,9 +607,9 @@
           "smaug-nemotron-3.5-nvfp4",
           "step-5-preview"
         ],
-        "rows": 46,
+        "rows": 47,
         "sourceUrls": [
-          "https://livebench.ai/data/20261106/table.csv?v=1796806613"
+          "https://livebench.ai/data/20261106/table.csv?v=1797037307"
         ],
         "versions": ["2026-11-06"]
       },
@@ -811,7 +827,7 @@
         ],
         "rows": 71,
         "sourceUrls": [
-          "https://livebench.ai/v1/table_2026_06_25.csv?v=1796806613"
+          "https://livebench.ai/v1/table_2026_06_25.csv?v=1797037307"
         ],
         "versions": ["2026-06-25"]
       },
@@ -1029,14 +1045,14 @@
         ],
         "rows": 71,
         "sourceUrls": [
-          "https://livebench.ai/v1/table_2026_06_25.csv?v=1796806613"
+          "https://livebench.ai/v1/table_2026_06_25.csv?v=1797037307"
         ],
         "versions": ["2026-06-25"]
       },
       {
         "id": "livebench-long-agentic",
         "includedRetainedRows": 0,
-        "includedRows": 46,
+        "includedRows": 47,
         "metrics": ["suite-score:percent:true"],
         "models": [
           "alibaba-qwen3-8-27b",
@@ -1056,6 +1072,7 @@
           "google-gemini-4-hydrogen",
           "google-gemini-4-neon",
           "google-gemma-4-31b",
+          "meta-muse-ember-1-1",
           "meta-muse-spark-1-3",
           "meta-muse-spark-open",
           "meta-muse-wonder",
@@ -1069,6 +1086,7 @@
           "openai-gpt-6-1-terra",
           "openai-gpt-6-2-astra",
           "openai-gpt-6-2-sol",
+          "openai-gpt-6-3-astra",
           "openai-gpt-6-astra",
           "openai-gpt-6-luna",
           "thinking-machines-inkling",
@@ -1102,6 +1120,7 @@
           "[\"gpt-6.1-terra\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"gpt-6.2-astra\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"gpt-6.2-sol\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
+          "[\"gpt-6.3-astra\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"grok-4.6\",\"xhigh\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"grok-4.7\",\"xhigh\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"inkling\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
@@ -1150,6 +1169,7 @@
           "gpt-6.1-terra",
           "gpt-6.2-astra",
           "gpt-6.2-sol",
+          "gpt-6.3-astra",
           "grok-4.6",
           "grok-4.7",
           "inkling",
@@ -1175,9 +1195,9 @@
           "smaug-nemotron-3.5-nvfp4",
           "step-5-preview"
         ],
-        "rows": 46,
+        "rows": 47,
         "sourceUrls": [
-          "https://livebench.ai/data/20261106/table.csv?v=1796806613"
+          "https://livebench.ai/data/20261106/table.csv?v=1797037307"
         ],
         "versions": ["2026-11-06"]
       },
@@ -1395,14 +1415,14 @@
         ],
         "rows": 71,
         "sourceUrls": [
-          "https://livebench.ai/v1/table_2026_06_25.csv?v=1796806613"
+          "https://livebench.ai/v1/table_2026_06_25.csv?v=1797037307"
         ],
         "versions": ["2026-06-25"]
       },
       {
         "id": "livebench-reasoning",
         "includedRetainedRows": 0,
-        "includedRows": 46,
+        "includedRows": 47,
         "metrics": [
           "category-average:percent:true",
           "suite-score:percent:true"
@@ -1446,6 +1466,7 @@
           "google-gemini-4-hydrogen",
           "google-gemini-4-neon",
           "google-gemma-4-31b",
+          "meta-muse-ember-1-1",
           "meta-muse-spark-1-1",
           "meta-muse-spark-1-2",
           "meta-muse-spark-1-3",
@@ -1474,6 +1495,7 @@
           "openai-gpt-6-1-terra",
           "openai-gpt-6-2-astra",
           "openai-gpt-6-2-sol",
+          "openai-gpt-6-3-astra",
           "openai-gpt-6-astra",
           "openai-gpt-6-luna",
           "openai-gpt-6-sol",
@@ -1556,6 +1578,7 @@
           "[\"gpt-6.1-terra\",\"max\",null,\"LiveBench 2.0\",false,null,1,null]",
           "[\"gpt-6.2-astra\",\"max\",null,\"LiveBench 2.0\",false,null,1,null]",
           "[\"gpt-6.2-sol\",\"max\",null,\"LiveBench 2.0\",false,null,1,null]",
+          "[\"gpt-6.3-astra\",\"max\",null,\"LiveBench 2.0\",false,null,1,null]",
           "[\"grok-4.3\",null,null,null,false,null,1,null]",
           "[\"grok-4.5\",null,null,null,false,null,1,null]",
           "[\"grok-4.6\",\"xhigh\",null,\"LiveBench 2.0\",false,null,1,null]",
@@ -1674,6 +1697,7 @@
           "gpt-6.1-terra",
           "gpt-6.2-astra",
           "gpt-6.2-sol",
+          "gpt-6.3-astra",
           "grok-4.3",
           "grok-4.5",
           "grok-4.6",
@@ -1722,17 +1746,17 @@
           "smaug-nemotron-3.5-nvfp4",
           "step-5-preview"
         ],
-        "rows": 117,
+        "rows": 118,
         "sourceUrls": [
-          "https://livebench.ai/data/20261106/table.csv?v=1796806613",
-          "https://livebench.ai/v1/table_2026_06_25.csv?v=1796806613"
+          "https://livebench.ai/data/20261106/table.csv?v=1797037307",
+          "https://livebench.ai/v1/table_2026_06_25.csv?v=1797037307"
         ],
         "versions": ["2026-06-25", "2026-11-06"]
       },
       {
         "id": "livebench-research",
         "includedRetainedRows": 0,
-        "includedRows": 46,
+        "includedRows": 47,
         "metrics": ["suite-score:percent:true"],
         "models": [
           "alibaba-qwen3-8-27b",
@@ -1752,6 +1776,7 @@
           "google-gemini-4-hydrogen",
           "google-gemini-4-neon",
           "google-gemma-4-31b",
+          "meta-muse-ember-1-1",
           "meta-muse-spark-1-3",
           "meta-muse-spark-open",
           "meta-muse-wonder",
@@ -1765,6 +1790,7 @@
           "openai-gpt-6-1-terra",
           "openai-gpt-6-2-astra",
           "openai-gpt-6-2-sol",
+          "openai-gpt-6-3-astra",
           "openai-gpt-6-astra",
           "openai-gpt-6-luna",
           "thinking-machines-inkling",
@@ -1798,6 +1824,7 @@
           "[\"gpt-6.1-terra\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"gpt-6.2-astra\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"gpt-6.2-sol\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
+          "[\"gpt-6.3-astra\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"grok-4.6\",\"xhigh\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"grok-4.7\",\"xhigh\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"inkling\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
@@ -1846,6 +1873,7 @@
           "gpt-6.1-terra",
           "gpt-6.2-astra",
           "gpt-6.2-sol",
+          "gpt-6.3-astra",
           "grok-4.6",
           "grok-4.7",
           "inkling",
@@ -1871,14 +1899,14 @@
           "smaug-nemotron-3.5-nvfp4",
           "step-5-preview"
         ],
-        "rows": 46,
+        "rows": 47,
         "sourceUrls": [
-          "https://livebench.ai/data/20261106/table.csv?v=1796806613"
+          "https://livebench.ai/data/20261106/table.csv?v=1797037307"
         ],
         "versions": ["2026-11-06"]
       }
     ],
-    "observedAt": "2026-12-10T00:53:55.988Z",
+    "observedAt": "2026-12-12T03:01:31.040Z",
     "sourceId": "livebench"
   }
 }

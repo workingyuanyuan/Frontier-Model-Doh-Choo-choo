@@ -1,53 +1,47 @@
 {
-  "checkedAt": "2026-12-10T02:52:25.206Z",
+  "checkedAt": "2026-12-12T03:03:00.666Z",
   "schemaVersion": "source-change-report-v1",
   "sources": [
     {
-      "checkedAt": "2026-12-10T00:54:48.257Z",
+      "checkedAt": "2026-12-12T03:02:17.595Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-10T00:54:47.143Z",
+      "snapshotObservedAt": "2026-12-12T03:02:16.565Z",
       "sourceId": "agents-last-exam"
     },
     {
-      "checkedAt": "2026-12-10T00:55:26.631Z",
+      "checkedAt": "2026-12-12T03:02:38.966Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-10T00:55:23.034Z",
+      "snapshotObservedAt": "2026-12-12T03:02:36.169Z",
       "sourceId": "anthropic-releases"
     },
     {
-      "checkedAt": "2026-12-10T00:54:41.447Z",
+      "checkedAt": "2026-12-12T03:02:10.420Z",
       "error": null,
-      "findings": [
-        {
-          "benchmarkId": "arc-agi-2",
-          "detail": "322 -> 324; missing 31: [\"Claude 3.7 (16K)\",null,null,null,null,null,null,null], [\"Claude 3.7 (1K)\",null,null,null,null,null,null,null], [\"Claude 3.7 (8K)\",null,null,null,null,null,null,null], [\"Claude 3.7\",null,null,null,null,null,null,null], [\"Claude 4.7 (High)\",\"high\",null,null,null,null,null,null], [\"Claude 4.7 (Low)\",\"low\",null,null,null,null,null,null], [\"Claude 4.7 (Max)\",\"max\",null,null,null,null,null,null], [\"Claude 4.7 (Medium)\",\"medium\",null,null,null,null,null,null], [\"Deepseek R1 (05/28)\",null,null,null,null,null,null,null], [\"Deepseek R1\",null,null,null,null,null,null,null], [\"Deepseek V3.2\",null,null,null,null,null,null,null], [\"GPT-4.1-Mini\",null,null,null,null,null,null,null], [\"GPT-4.1-Nano\",null,null,null,null,null,null,null], [\"GPT-4o-mini\",null,null,null,null,null,null,null], [\"Gemini 2.5 Flash (Preview) (Thinking 16K)\",null,null,null,null,null,null,null], [\"Gemini 2.5 Flash (Preview) (Thinking 1K)\",null,null,null,null,null,null,null], [\"Gemini 2.5 Flash (Preview) (Thinking 24K)\",null,null,null,null,null,null,null], [\"Gemini 2.5 Flash (Preview) (Thinking 8K)\",null,null,null,null,null,null,null], [\"Gemini 3 Flash Preview (High)\",\"high\",null,null,null,null,null,null], [\"Gemini 3 Flash Preview (Low)\",\"low\",null,null,null,null,null,null], [\"Gemini 3 Flash Preview (Medium)\",\"medium\",null,null,null,null,null,null], [\"Gemini 3 Flash Preview (Minimal)\",\"low\",null,null,null,null,null,null], [\"Minimax M2.5\",null,null,null,null,null,null,null], [\"Opus 4.5 (Thinking, 16K)\",null,null,null,null,null,null,null], [\"Opus 4.5 (Thinking, 64K)\",null,null,null,null,null,null,null], [\"Opus 4.5 (Thinking, 8K)\",null,null,null,null,null,null,null], [\"Opus 4.5 (Thinking, None)\",\"non-reasoning\",null,null,null,null,null,null], [\"Qwen3-235b-a22b Instruct (25/07)\",null,null,null,null,null,null,null], [\"o3-Pro (High)\",\"high\",null,null,null,null,null,null], [\"o3-Pro (Low)\",\"low\",null,null,null,null,null,null], [\"o3-Pro (Medium)\",\"medium\",null,null,null,null,null,null]",
-          "kind": "profiles-lost"
-        }
-      ],
+      "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-10T00:54:38.172Z",
+      "snapshotObservedAt": "2026-12-12T03:02:08.387Z",
       "sourceId": "arc-prize"
     },
     {
-      "checkedAt": "2026-12-10T01:10:32.802Z",
+      "checkedAt": "2026-12-12T03:01:27.904Z",
       "error": null,
       "findings": [
         {
           "benchmarkId": "critpt-v2",
-          "detail": "0 -> 49 included rows carried forward from earlier observations (31 of 80 observed in this snapshot)",
+          "detail": "49 -> 50 included rows carried forward from earlier observations (31 of 81 observed in this snapshot)",
           "kind": "retained-rows-increased"
         },
         {
-          "benchmarkId": "mmlu-pro",
-          "detail": "Previously 3 rows; now absent from materialized snapshot.",
-          "kind": "benchmark-disappeared"
+          "benchmarkId": "aa-calendarbench",
+          "detail": "https://artificialanalysis.ai/evaluations/aa-calendarbench",
+          "kind": "catalog-added"
         },
         {
           "benchmarkId": "aa-3d",
@@ -57,6 +51,11 @@
         {
           "benchmarkId": "aa-analyst-agent",
           "detail": "https://artificialanalysis.ai/evaluations/aa-analyst-agent",
+          "kind": "unintegrated"
+        },
+        {
+          "benchmarkId": "aa-calendarbench",
+          "detail": "https://artificialanalysis.ai/evaluations/aa-calendarbench",
           "kind": "unintegrated"
         },
         {
@@ -175,6 +174,16 @@
           "title": "AA-Briefcase v1.1",
           "url": "https://artificialanalysis.ai/evaluations/aa-briefcase",
           "version": "v1.1"
+        },
+        {
+          "benchmarkId": null,
+          "captureRegistered": false,
+          "id": "aa-calendarbench",
+          "reason": null,
+          "status": "unintegrated",
+          "title": "AA-CalendarBench",
+          "url": "https://artificialanalysis.ai/evaluations/aa-calendarbench",
+          "version": null
         },
         {
           "benchmarkId": null,
@@ -568,7 +577,7 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-10T01:08:52.234Z",
+      "snapshotObservedAt": "2026-12-12T03:00:08.245Z",
       "sourceId": "artificial-analysis"
     },
     {
@@ -581,57 +590,68 @@
       "sourceId": "biobasicsbench"
     },
     {
-      "checkedAt": "2026-12-10T00:55:35.414Z",
+      "checkedAt": "2026-12-12T03:02:46.813Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-10T00:55:34.222Z",
+      "snapshotObservedAt": "2026-12-12T03:02:45.557Z",
       "sourceId": "cwe-bench"
     },
     {
-      "checkedAt": "2026-12-10T00:54:00.035Z",
+      "checkedAt": "2026-12-12T03:01:34.820Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-10T00:53:59.573Z",
+      "snapshotObservedAt": "2026-12-12T03:01:34.319Z",
       "sourceId": "deepswe"
     },
     {
-      "checkedAt": "2026-12-10T00:54:36.429Z",
+      "checkedAt": "2026-12-12T03:02:06.659Z",
       "error": null,
-      "findings": [],
+      "findings": [
+        {
+          "benchmarkId": "furniture-assembly",
+          "detail": "48 -> 51; missing 1: [\"Claude Opus 4.5 (64k thinking)\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "simpleqa-verified",
+          "detail": "115 -> 118; missing 1: [\"claude-haiku-4-5-20251001\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
+          "kind": "profiles-lost"
+        }
+      ],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-10T00:54:34.084Z",
+      "snapshotObservedAt": "2026-12-12T03:02:04.819Z",
       "sourceId": "epoch-ai"
     },
     {
-      "checkedAt": "2026-12-10T00:54:09.330Z",
+      "checkedAt": "2026-12-12T03:01:43.634Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-10T00:54:08.987Z",
+      "snapshotObservedAt": "2026-12-12T03:01:43.195Z",
       "sourceId": "frontier-code"
     },
     {
-      "checkedAt": "2026-12-10T00:54:15.455Z",
+      "checkedAt": "2026-12-12T03:01:48.892Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-10T00:54:10.687Z",
+      "snapshotObservedAt": "2026-12-12T03:01:45.029Z",
       "sourceId": "frontier-swe"
     },
     {
-      "checkedAt": "2026-12-10T00:55:48.125Z",
+      "checkedAt": "2026-12-12T03:02:54.315Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-10T00:55:40.530Z",
+      "snapshotObservedAt": "2026-12-12T03:02:52.031Z",
       "sourceId": "gbench"
     },
     {
@@ -644,25 +664,25 @@
       "sourceId": "google-releases"
     },
     {
-      "checkedAt": "2026-12-10T00:53:57.740Z",
+      "checkedAt": "2026-12-12T03:01:32.787Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-10T00:53:55.988Z",
+      "snapshotObservedAt": "2026-12-12T03:01:31.040Z",
       "sourceId": "livebench"
     },
     {
-      "checkedAt": "2026-12-10T00:54:04.343Z",
+      "checkedAt": "2026-12-12T03:01:38.274Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-10T00:54:02.068Z",
+      "snapshotObservedAt": "2026-12-12T03:01:36.228Z",
       "sourceId": "maxxbench"
     },
     {
-      "checkedAt": "2026-12-10T00:55:26.631Z",
+      "checkedAt": "2026-12-12T03:02:38.966Z",
       "error": null,
       "findings": [],
       "inventory": [],
@@ -671,34 +691,34 @@
       "sourceId": "openai-releases"
     },
     {
-      "checkedAt": "2026-12-10T02:51:57.647Z",
+      "checkedAt": "2026-12-12T03:02:59.035Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-10T02:51:56.831Z",
+      "snapshotObservedAt": "2026-12-12T03:02:57.891Z",
       "sourceId": "scale-ai4sci-bench"
     },
     {
-      "checkedAt": "2026-12-10T00:55:50.414Z",
+      "checkedAt": "2026-12-12T03:02:56.519Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-10T00:55:49.463Z",
+      "snapshotObservedAt": "2026-12-12T03:02:55.742Z",
       "sourceId": "scale-rsi-bench"
     },
     {
-      "checkedAt": "2026-12-10T00:54:06.542Z",
+      "checkedAt": "2026-12-12T03:01:40.663Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-10T00:54:05.638Z",
+      "snapshotObservedAt": "2026-12-12T03:01:39.676Z",
       "sourceId": "scale-swe-atlas"
     },
     {
-      "checkedAt": "2026-12-10T00:54:17.118Z",
+      "checkedAt": "2026-12-12T03:01:50.572Z",
       "error": null,
       "findings": [
         {
@@ -880,11 +900,11 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-10T00:54:16.735Z",
+      "snapshotObservedAt": "2026-12-12T03:01:50.308Z",
       "sourceId": "surge-chartography"
     },
     {
-      "checkedAt": "2026-12-10T00:54:19.316Z",
+      "checkedAt": "2026-12-12T03:01:52.458Z",
       "error": null,
       "findings": [
         {
@@ -1066,11 +1086,11 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-10T00:54:18.964Z",
+      "snapshotObservedAt": "2026-12-12T03:01:52.215Z",
       "sourceId": "surge-complex-constraints"
     },
     {
-      "checkedAt": "2026-12-10T00:54:21.348Z",
+      "checkedAt": "2026-12-12T03:01:54.278Z",
       "error": null,
       "findings": [
         {
@@ -1252,11 +1272,11 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-10T00:54:21.051Z",
+      "snapshotObservedAt": "2026-12-12T03:01:54.029Z",
       "sourceId": "surge-corecraft"
     },
     {
-      "checkedAt": "2026-12-10T00:55:52.201Z",
+      "checkedAt": "2026-12-12T03:03:00.666Z",
       "error": null,
       "findings": [
         {
@@ -1438,11 +1458,11 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-10T00:55:51.716Z",
+      "snapshotObservedAt": "2026-12-12T03:03:00.398Z",
       "sourceId": "surge-dayjob-accounting"
     },
     {
-      "checkedAt": "2026-12-10T00:54:25.834Z",
+      "checkedAt": "2026-12-12T03:01:57.892Z",
       "error": null,
       "findings": [
         {
@@ -1624,11 +1644,11 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-10T00:54:25.383Z",
+      "snapshotObservedAt": "2026-12-12T03:01:57.632Z",
       "sourceId": "surge-dayjob-finance"
     },
     {
-      "checkedAt": "2026-12-10T00:54:27.844Z",
+      "checkedAt": "2026-12-12T03:01:59.683Z",
       "error": null,
       "findings": [
         {
@@ -1810,11 +1830,11 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-10T00:54:27.470Z",
+      "snapshotObservedAt": "2026-12-12T03:01:59.426Z",
       "sourceId": "surge-dayjob-healthcare"
     },
     {
-      "checkedAt": "2026-12-10T00:55:32.248Z",
+      "checkedAt": "2026-12-12T03:02:43.951Z",
       "error": null,
       "findings": [
         {
@@ -1996,11 +2016,11 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-10T00:55:31.704Z",
+      "snapshotObservedAt": "2026-12-12T03:02:43.649Z",
       "sourceId": "surge-dayjob-law"
     },
     {
-      "checkedAt": "2026-12-10T00:54:30.025Z",
+      "checkedAt": "2026-12-12T03:02:01.440Z",
       "error": null,
       "findings": [
         {
@@ -2182,11 +2202,11 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-10T00:54:29.530Z",
+      "snapshotObservedAt": "2026-12-12T03:02:01.170Z",
       "sourceId": "surge-dayjob-tax"
     },
     {
-      "checkedAt": "2026-12-10T00:54:32.309Z",
+      "checkedAt": "2026-12-12T03:02:03.209Z",
       "error": null,
       "findings": [
         {
@@ -2368,11 +2388,11 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-10T00:54:31.863Z",
+      "snapshotObservedAt": "2026-12-12T03:02:02.960Z",
       "sourceId": "surge-gdp-xlsx"
     },
     {
-      "checkedAt": "2026-12-10T00:54:23.536Z",
+      "checkedAt": "2026-12-12T03:01:56.101Z",
       "error": null,
       "findings": [
         {
@@ -2554,50 +2574,100 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-10T00:54:23.138Z",
+      "snapshotObservedAt": "2026-12-12T03:01:55.835Z",
       "sourceId": "surge-riemann"
     },
     {
-      "checkedAt": "2026-12-10T00:55:39.211Z",
+      "checkedAt": "2026-12-12T03:02:50.670Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-10T00:55:36.696Z",
+      "snapshotObservedAt": "2026-12-12T03:02:48.199Z",
       "sourceId": "terminal-bench"
     },
     {
-      "checkedAt": "2026-12-10T02:52:25.206Z",
+      "checkedAt": "2026-12-12T03:02:32.587Z",
       "error": null,
       "findings": [
         {
-          "benchmarkId": "community-audio-deepfake-detection",
-          "detail": "10 rows; 0 included",
+          "benchmarkId": "legal-index",
+          "detail": "38 -> 34; missing 5: alibaba-qwen4-max, meta-muse-ember-1-1, meta-muse-spark-open, meta-muse-wonder-full, tencent-hy4",
+          "kind": "models-lost"
+        },
+        {
+          "benchmarkId": "legal-index",
+          "detail": "48 -> 40; missing 9: [\"alibaba/qwen3.8-max-0902\",null,null,null,null,null,null,null], [\"alibaba/qwen4-max\",\"xhigh\",null,null,null,null,null,null], [\"meta/muse-ember-1-1\",\"max\",null,null,null,null,null,null], [\"meta/muse-spark-open\",\"xhigh\",null,null,null,null,null,null], [\"meta/muse-wonder-full\",\"max\",null,null,null,null,null,null], [\"mistralai/mistral-large-4\",\"high\",null,null,null,null,null,null], [\"tencent/hy4\",null,null,null,null,null,null,null], [\"tencent/hy4-flash\",null,null,null,null,null,null,null], [\"tencent/hy4-preview\",null,null,null,null,null,null,null]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "legal-research",
+          "detail": "1 -> 2",
+          "kind": "versions-changed"
+        },
+        {
+          "benchmarkId": "legal-research",
+          "detail": "75 -> 36; missing 40: alibaba-qwen3-6-plus, alibaba-qwen3-7-max, alibaba-qwen3-7-plus, alibaba-qwen3-8-27b, alibaba-qwen3-8-max, alibaba-qwen4-max, anthropic-claude-fable-5, anthropic-claude-fable-5-1, anthropic-claude-opus-4-7, anthropic-claude-opus-4-8, anthropic-claude-sonnet-4-6, anthropic-claude-sonnet-5, deepseek-deepseek-v4-flash, google-gemini-3-1-flash-lite, google-gemini-3-1-pro-preview, google-gemini-3-5-flash, google-gemini-3-5-flash-lite, google-gemini-3-6-flash, google-gemini-3-7-flash, meta-muse-ember-1-1, meta-muse-spark-1-1, meta-muse-spark-1-2, meta-muse-spark-open, meta-muse-wonder-full, minimax-minimax-m3, mistral-mistral-medium-3-5, moonshot-kimi-k2-6, nvidia-nemotron-3-ultra, openai-gpt-5-4-mini, openai-gpt-5-5, openai-gpt-5-6-luna, openai-gpt-5-6-sol, openai-gpt-5-6-terra, openai-gpt-6-sol, tencent-hy4, xai-grok-4-5, xai-grok-4-6, xiaomi-mimo-v2-5-pro, zai-glm-5-1, zai-glm-5-2",
+          "kind": "models-lost"
+        },
+        {
+          "benchmarkId": "legal-research",
+          "detail": "105 -> 42; missing 64: [\"alibaba/qwen3.6-plus\",null,null,null,null,null,null,null], [\"alibaba/qwen3.7-max\",null,null,null,null,null,null,null], [\"alibaba/qwen3.7-plus\",null,null,null,null,null,null,null], [\"alibaba/qwen3.8-27b\",\"xhigh\",null,null,null,null,null,null], [\"alibaba/qwen3.8-max\",null,null,null,null,null,null,null], [\"alibaba/qwen3.8-max-0902\",null,null,null,null,null,null,null], [\"alibaba/qwen4-max\",\"xhigh\",null,null,null,null,null,null], [\"ant/ling-3.0-flash-2607\",null,null,null,null,null,null,null], [\"ant/ling-3.0-flash-fin\",null,null,null,null,null,null,null], [\"anthropic/claude-fable-5\",\"max\",null,null,null,null,null,null], [\"anthropic/claude-fable-5-1\",\"max\",null,null,null,null,null,null], [\"anthropic/claude-haiku-4-5-20251001-thinking\",null,null,null,null,null,null,null], [\"anthropic/claude-opus-4-7\",\"max\",null,null,null,null,null,null], [\"anthropic/claude-opus-4-8\",\"max\",null,null,null,null,null,null], [\"anthropic/claude-sonnet-4-6\",\"max\",null,null,null,null,null,null], [\"anthropic/claude-sonnet-5\",\"max\",null,null,null,null,null,null], [\"deepseek/deepseek-v4-flash-0731\",\"high\",null,null,null,null,null,null], [\"deepseek/deepseek-v4-pro\",\"max\",null,null,null,null,null,null], [\"deepseek/deepseek-v4.1-flash\",\"max\",null,null,null,null,null,null], [\"fireworks/ember-1\",null,null,null,null,null,null,null], [\"fireworks/nemotron-lightning-3p5-30b-a3b\",null,null,null,null,null,null,null], [\"google/gemini-3-flash-preview\",\"high\",null,null,null,null,null,null], [\"google/gemini-3.1-flash-lite-preview\",\"high\",null,null,null,null,null,null], [\"google/gemini-3.1-pro-preview\",\"high\",null,null,null,null,null,null], [\"google/gemini-3.5-flash\",\"high\",null,null,null,null,null,null], [\"google/gemini-3.5-flash-lite\",\"high\",null,null,null,null,null,null], [\"google/gemini-3.6-flash\",\"high\",null,null,null,null,null,null], [\"google/gemini-3.7-flash\",\"high\",null,null,null,null,null,null], [\"grok/grok-4.20-0309-reasoning\",null,null,null,null,null,null,null], [\"grok/grok-4.3\",\"high\",null,null,null,null,null,null], [\"grok/grok-4.5\",\"high\",null,null,null,null,null,null], [\"grok/grok-4.6\",\"high\",null,null,null,null,null,null], [\"inception/mercury-2.5\",\"high\",null,null,null,null,null,null], [\"kimi/kimi-k2.5-thinking\",null,null,null,null,null,null,null], [\"kimi/kimi-k2.6\",null,null,null,null,null,null,null], [\"meta/muse-ember-1-1\",\"max\",null,null,null,null,null,null], [\"meta/muse-spark-1.1\",\"xhigh\",null,null,null,null,null,null], [\"meta/muse-spark-open\",\"xhigh\",null,null,null,null,null,null], [\"meta/muse-wonder-full\",\"max\",null,null,null,null,null,null], [\"meta/muse_spark_1_2\",\"xhigh\",null,null,null,null,null,null], [\"meta/muse_spark_1_3\",\"xhigh\",null,null,null,null,null,null], [\"minimax/MiniMax-M2.7\",null,null,null,null,null,null,null], [\"minimax/MiniMax-M3\",null,null,null,null,null,null,null], [\"mistralai/mistral-large-4\",\"high\",null,null,null,null,null,null], [\"mistralai/mistral-medium-3.5\",\"high\",null,null,null,null,null,null], [\"nvidia/nemotron-3-ultra-550b-a55b\",null,null,null,null,null,null,null], [\"openai/gpt-5.4-mini-2026-03-17\",\"xhigh\",null,null,null,null,null,null], [\"openai/gpt-5.4-nano-2026-03-17\",\"high\",null,null,null,null,null,null], [\"openai/gpt-5.5\",\"xhigh\",null,null,null,null,null,null], [\"openai/gpt-5.6-luna\",\"max\",null,null,null,null,null,null], [\"openai/gpt-5.6-sol\",\"max\",null,null,null,null,null,null], [\"openai/gpt-5.6-terra\",\"max\",null,null,null,null,null,null], [\"openai/gpt-6-sol\",\"max\",null,null,null,null,null,null], [\"openai/gpt-6.2-astra-law\",null,null,null,null,null,null,null], [\"poolside/laguna-m.1\",null,null,null,null,null,null,null], [\"poolside/laguna-xs.2\",null,null,null,null,null,null,null], [\"tencent/hy4\",null,null,null,null,null,null,null], [\"tencent/hy4-flash\",null,null,null,null,null,null,null], [\"tencent/hy4-preview\",null,null,null,null,null,null,null], [\"xiaomi/mimo-v2.5\",null,null,null,null,null,null,null], [\"xiaomi/mimo-v2.5-pro\",null,null,null,null,null,null,null], [\"zai/glm-5.1\",null,null,null,null,null,null,null], [\"zai/glm-5.2\",\"max\",null,null,null,null,null,null], [\"zai/glm-legal\",\"max\",null,null,null,null,null,null]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "legal-research",
+          "detail": "105 -> 42 included rows",
+          "kind": "included-coverage-decreased"
+        },
+        {
+          "benchmarkId": "vals-index",
+          "detail": "2.2 -> 2.3",
+          "kind": "versions-changed"
+        },
+        {
+          "benchmarkId": "vals-index",
+          "detail": "38 -> 27; missing 12: alibaba-qwen4-max, deepseek-deepseek-v4-pro, google-gemini-3-8-flash, google-gemini-4-argon, meta-muse-ember-1-1, meta-muse-spark-open, meta-muse-wonder-full, openai-gpt-6-astra, openai-gpt-6-luna, tencent-hy4, xai-grok-4-7, xiaomi-mimo-v2-6-flash",
+          "kind": "models-lost"
+        },
+        {
+          "benchmarkId": "vals-index",
+          "detail": "47 -> 31; missing 17: [\"alibaba/qwen3.8-max-0902\",null,null,null,null,null,null,null], [\"alibaba/qwen4-max\",\"xhigh\",null,null,null,null,null,null], [\"deepseek/deepseek-v4-pro-0813\",\"max\",null,null,null,null,null,null], [\"google/gemini-3.8-flash\",\"high\",null,null,null,null,null,null], [\"google/gemini-4-argon\",\"high\",null,null,null,null,null,null], [\"grok/grok-4.7\",\"xhigh\",null,null,null,null,null,null], [\"meta/muse-ember-1-1\",\"max\",null,null,null,null,null,null], [\"meta/muse-spark-open\",\"xhigh\",null,null,null,null,null,null], [\"meta/muse-wonder-full\",\"max\",null,null,null,null,null,null], [\"openai/gpt-6-astra\",\"max\",null,null,null,null,null,null], [\"openai/gpt-6-luna\",\"max\",null,null,null,null,null,null], [\"tencent/hy4\",null,null,null,null,null,null,null], [\"tencent/hy4-flash\",null,null,null,null,null,null,null], [\"tencent/hy4-preview\",null,null,null,null,null,null,null], [\"xiaomi/mimo-v2.6-flash\",null,null,null,null,null,null,null], [\"xiaomi/mimo-v2.6-pro\",null,null,null,null,null,null,null], [\"zai/glm-5.3\",\"max\",null,null,null,null,null,null]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "harness-benchmark",
+          "detail": "9 rows; 0 included",
           "kind": "benchmark-materialized"
         },
         {
-          "benchmarkId": "community-collaborative-intelligence",
-          "detail": "17 rows; 0 included",
+          "benchmarkId": "legal-research-v1",
+          "detail": "106 rows; 0 included",
           "kind": "benchmark-materialized"
         },
         {
-          "benchmarkId": "salesbench",
-          "detail": "28 rows; 28 included",
+          "benchmarkId": "terminal-bench-4-1",
+          "detail": "42 rows; 0 included",
           "kind": "benchmark-materialized"
         },
         {
-          "benchmarkId": "community/audio_deepfake_detection",
-          "detail": "https://www.vals.ai/community/audio_deepfake_detection",
+          "benchmarkId": "harness-benchmark",
+          "detail": "https://www.vals.ai/benchmarks/harness-benchmark",
           "kind": "catalog-added"
         },
         {
-          "benchmarkId": "community/collaborative_intelligence",
-          "detail": "https://www.vals.ai/community/collaborative_intelligence",
+          "benchmarkId": "legal_research",
+          "detail": "Legal Research Bench [unknown] -> Legal Research Bench v2 [v2]",
+          "kind": "catalog-metadata-changed"
+        },
+        {
+          "benchmarkId": "legal_research_v1",
+          "detail": "https://www.vals.ai/benchmarks/legal_research_v1",
           "kind": "catalog-added"
         },
         {
-          "benchmarkId": "community/salesbench",
-          "detail": "https://www.vals.ai/community/salesbench",
+          "benchmarkId": "terminal-bench-4-1",
+          "detail": "https://www.vals.ai/benchmarks/terminal-bench-4-1",
           "kind": "catalog-added"
         },
         {
@@ -2661,6 +2731,11 @@
           "kind": "captured-not-scored"
         },
         {
+          "benchmarkId": "harness-benchmark",
+          "detail": "https://www.vals.ai/benchmarks/harness-benchmark",
+          "kind": "captured-not-scored"
+        },
+        {
           "benchmarkId": "hlab-v1",
           "detail": "https://www.vals.ai/benchmarks/hlab-v1",
           "kind": "captured-not-scored"
@@ -2674,6 +2749,11 @@
           "benchmarkId": "inference_provider",
           "detail": "https://www.vals.ai/benchmarks/inference_provider",
           "kind": "unintegrated"
+        },
+        {
+          "benchmarkId": "legal_research_v1",
+          "detail": "https://www.vals.ai/benchmarks/legal_research_v1",
+          "kind": "captured-not-scored"
         },
         {
           "benchmarkId": "math500",
@@ -2768,6 +2848,11 @@
         {
           "benchmarkId": "terminal-bench-2",
           "detail": "https://www.vals.ai/benchmarks/terminal-bench-2",
+          "kind": "captured-not-scored"
+        },
+        {
+          "benchmarkId": "terminal-bench-4-1",
+          "detail": "https://www.vals.ai/benchmarks/terminal-bench-4-1",
           "kind": "captured-not-scored"
         },
         {
@@ -3023,6 +3108,16 @@
           "version": null
         },
         {
+          "benchmarkId": "harness-benchmark",
+          "captureRegistered": true,
+          "id": "harness-benchmark",
+          "reason": null,
+          "status": "captured-not-scored",
+          "title": "Harness Benchmark",
+          "url": "https://www.vals.ai/benchmarks/harness-benchmark",
+          "version": null
+        },
+        {
           "benchmarkId": "hlab",
           "captureRegistered": true,
           "id": "hlab",
@@ -3108,8 +3203,18 @@
           "id": "legal_research",
           "reason": null,
           "status": "scored",
-          "title": "Legal Research Bench",
+          "title": "Legal Research Bench v2",
           "url": "https://www.vals.ai/benchmarks/legal_research",
+          "version": "v2"
+        },
+        {
+          "benchmarkId": "legal-research-v1",
+          "captureRegistered": true,
+          "id": "legal_research_v1",
+          "reason": null,
+          "status": "captured-not-scored",
+          "title": "Legal Research Bench",
+          "url": "https://www.vals.ai/benchmarks/legal_research_v1",
           "version": null
         },
         {
@@ -3413,6 +3518,16 @@
           "version": "v4.0"
         },
         {
+          "benchmarkId": "terminal-bench-4-1",
+          "captureRegistered": true,
+          "id": "terminal-bench-4-1",
+          "reason": null,
+          "status": "captured-not-scored",
+          "title": "Terminal-Bench 4.1",
+          "url": "https://www.vals.ai/benchmarks/terminal-bench-4-1",
+          "version": "v4.1"
+        },
+        {
           "benchmarkId": "terminal-bench-science",
           "captureRegistered": true,
           "id": "terminal-bench-science",
@@ -3524,7 +3639,7 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-10T02:52:05.825Z",
+      "snapshotObservedAt": "2026-12-12T03:02:19.307Z",
       "sourceId": "vals-ai"
     },
     {
@@ -3537,12 +3652,12 @@
       "sourceId": "xai-releases"
     },
     {
-      "checkedAt": "2026-12-10T00:54:45.684Z",
+      "checkedAt": "2026-12-12T03:02:15.115Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-10T00:54:42.912Z",
+      "snapshotObservedAt": "2026-12-12T03:02:11.933Z",
       "sourceId": "zapier-automationbench"
     }
   ]

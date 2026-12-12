@@ -25,6 +25,7 @@ import {
   artificialAnalysisIdentity,
   capturedPageReferences,
   currentArtificialAnalysisCapture,
+  excludedRunModeReason,
   readCapturedPageReferences,
   previousArtificialAnalysisProfileSlugs,
 } from './artificial-analysis-rsc.js';
@@ -2206,5 +2207,51 @@ describe('Artificial Analysis previous profile slugs', () => {
         ),
       ]),
     ).toEqual(['model-a', 'model-b']);
+  });
+});
+
+describe('Artificial Analysis run modes that are not effort tiers', () => {
+  it('excludes Persistent rows and leaves effort tiers alone', () => {
+    expect(excludedRunModeReason('Model X (Persistent)')).toMatch(
+      /not an effort tier/u,
+    );
+    expect(excludedRunModeReason('Model X (Adaptive, persistent)')).toMatch(
+      /not an effort tier/u,
+    );
+    expect(excludedRunModeReason('Model X (Max)')).toBeNull();
+    expect(excludedRunModeReason('Persistent Model X')).toBeNull();
+  });
+
+  it('keeps Persistent score and cost rows as EXCLUDED evidence', () => {
+    const row = {
+      slug: 'model-x-persistent',
+      name: 'Model X (Persistent)',
+      releaseDate: '2026-12-11',
+      mkaClimbWsr: 0.5,
+      price1mInputTokens: 8,
+      price1mOutputTokens: 40,
+      intelligenceIndexCostPerTask: { cost: { total: 18.5 } },
+    };
+    const page = (kind: 'models' | 'evaluation', slug: string) => ({
+      kind,
+      slug,
+      sourceUrl: `https://artificialanalysis.ai/${slug}`,
+      evidenceId,
+      retrievedAt: '2026-12-12T00:00:00.000Z',
+      rows: [row],
+    });
+    const result = materializeArtificialAnalysisRsc([
+      page('models', 'models'),
+      page('evaluation', 'mka'),
+    ]);
+    const scores = result.candidates.filter(
+      ({ benchmarkId }) => benchmarkId === 'mka',
+    );
+    expect(scores).toHaveLength(1);
+    expect(result.costs.length).toBeGreaterThan(0);
+    for (const record of [...scores, ...result.costs]) {
+      expect(record.inclusion).toBe('EXCLUDED');
+      expect(record.exclusionReason).toMatch(/not an effort tier/u);
+    }
   });
 });

@@ -1,0 +1,175 @@
+{
+  "date": "2026-12-12",
+  "baselineCommit": "fe5d03e0bc640be130fe803d746d4296ec3ca5cc",
+  "baselineVersion": "sha256:a529449a36bf5996d676923ba40d7ef4dc077ba0a7d84c5c24a34f2a3433baab",
+  "newVersionId": "sha256:c25cb3d29e7741c6c12dcc1e3a01ecfa9d14e0591dfdd99aa5ae91728faf606d",
+  "releaseRunId": "2026-12-12T03-11-53-189Z",
+  "failedReleaseRunIds": [
+    "2026-12-12T03-10-01-935Z"
+  ],
+  "comparedWithCapture": "2026-12-10",
+  "manifestVerification": {
+    "vendorUrls": 62,
+    "leadUrls": 57,
+    "changedFiles": 95,
+    "fetchedAt": "2026-12-12T02:55:28Z..2026-12-12T02:55:38Z",
+    "httpErrors": [
+      {
+        "url": "https://ai.meta.com/blog/",
+        "httpStatus": 400,
+        "error": "HTTP 400"
+      },
+      {
+        "url": "https://api-docs.deepseek.com/news/news1106",
+        "httpStatus": 404,
+        "error": "HTTP 404"
+      },
+      {
+        "url": "https://www.perplexity.ai/hub/blog/wandr-benchmark-evaluating-research-agents-that-must-search-wide-and-deep",
+        "httpStatus": 403,
+        "error": "HTTP 403"
+      },
+      {
+        "url": "https://livebench.ai/static/js/main.8a7822ea.js",
+        "httpStatus": 404,
+        "error": "HTTP 404"
+      }
+    ]
+  },
+  "officialEvidence": [
+    {
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "file": "artifacts/research/2026-12-12-benchmark-check/web/evidence/openai_com_index_introducing-gpt-6-3-astra_.html",
+      "sha256": "ca86475fe15bc6239976b0c5ff5082c4175c60cd755cfe6e69a2c7fb97910291",
+      "bytes": 581499,
+      "fetchedAt": "2026-12-12"
+    },
+    {
+      "url": "https://deploymentsafety.openai.com/gpt-6-3-astra",
+      "file": "artifacts/research/2026-12-12-benchmark-check/web/evidence/deploymentsafety_openai_com_gpt-6-3-astra.html",
+      "sha256": "bd65154d59e2289fc7f48b9854cec4f57695ef9d026dca694b3fedeb20fb955b",
+      "bytes": 1065632,
+      "fetchedAt": "2026-12-12"
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/guides/persistent-reasoning",
+      "file": "artifacts/research/2026-12-12-benchmark-check/web/evidence/developers_openai_com_api_docs_guides_persistent-reasoning.html",
+      "sha256": "739927972ec0627e26f974b9830ed589fbcb631a5bc70e1ac551e76985acfdbc",
+      "bytes": 558597,
+      "fetchedAt": "2026-12-12"
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+      "file": "artifacts/research/2026-12-12-benchmark-check/web/evidence/developers_openai_com_api_docs_models_gpt-6_3-astra.html",
+      "sha256": "3d042bd5753f5eafb9c53b93443d44bbe0c3d99e2f8f1fa743cba57d90d5d1a2",
+      "bytes": 473919,
+      "fetchedAt": "2026-12-12"
+    }
+  ],
+  "newModels": [
+    {
+      "modelId": "openai-gpt-6-3-astra",
+      "displayName": "GPT-6.3 Astra",
+      "releaseDate": "2026-12-11",
+      "aliases": [
+        "GPT 6.3 Astra",
+        "gpt-6.3-astra",
+        "gpt-6-3-astra",
+        "openai/gpt-6.3-astra"
+      ],
+      "rows": {
+        "artificial-analysis": 55,
+        "frontier-code": 5,
+        "livebench": 7,
+        "vals-ai": 29,
+        "zapier-automationbench": 5
+      }
+    }
+  ],
+  "userDecisions": [
+    {
+      "decidedAt": "2026-12-12",
+      "topic": "AA GPT-6.3 Astra (Persistent)",
+      "decision": "Keep as evidence, EXCLUDED from scoring; persistent mode replaces reasoning effort and is not an effort tier."
+    },
+    {
+      "decidedAt": "2026-12-12",
+      "topic": "Vals Terminal-Bench 4.1",
+      "decision": "Adopt Vals terminal-bench-4-1 as another INDEPENDENT source for terminal-bench-4-1; organizer wins overlaps, higher of Vals/AA otherwise."
+    }
+  ],
+  "notRegistered": [
+    "Nex N3-Flash-Preview (max)",
+    "Beam 2.0 (Pre-RL Checkpoint)",
+    "MAI Code 2.1 (Max)",
+    "MiniMax-Internal-Model",
+    "Vals harness-benchmark harness-suffixed keys (9)"
+  ],
+  "versionFollowUps": [
+    {
+      "source": "vals-ai",
+      "benchmark": "terminal-bench-4-1",
+      "change": "Vals archived its Terminal-Bench 4.0 page and moved to 4.1; user adopted (2026-12-12) Vals slug terminal-bench-4-1 as another terminal-bench-4-1 source (INDEPENDENT, metric resolution-rate)."
+    },
+    {
+      "source": "vals-ai",
+      "benchmark": "legal-research",
+      "change": "Legal Research Bench v1 -> v2 (v1 moved to legal_research_v1, unapproved); INCLUDED rows 105 -> 42."
+    }
+  ],
+  "sameVersionRescoring": [
+    {
+      "source": "zapier-automationbench",
+      "benchmark": "automationbench-1-5",
+      "version": "1.5.3",
+      "changedRows": 26
+    }
+  ],
+  "retention": {
+    "critpt-v2": {
+      "published": 31,
+      "retained": 50
+    }
+  },
+  "benchmarkLeads": [
+    "AA-CalendarBench v0.1 (user decision)",
+    "Vals Harness Benchmark (not a model comparison)",
+    "LiveBench bundle main.cc7b26fc.js"
+  ],
+  "codeChanges": [
+    "packages/acquisition/src/artificial-analysis-rsc.ts: EXCLUDED_RUN_MODES (Persistent)",
+    "packages/acquisition/src/vals-materializer.ts: approve terminal-bench-4-1 with shared metricId",
+    "packages/benchmark-data/src/generate-frontier-set.ts: coverage search drops efforts whose tests are a subset of an earlier effort (CI timeout fix; identical output)"
+  ],
+  "upstreamUnavailable": [
+    {
+      "url": "https://ai.meta.com/blog/",
+      "httpStatus": 400,
+      "error": "HTTP 400"
+    },
+    {
+      "url": "https://api-docs.deepseek.com/news/news1106",
+      "httpStatus": 404,
+      "error": "HTTP 404"
+    },
+    {
+      "url": "https://www.perplexity.ai/hub/blog/wandr-benchmark-evaluating-research-agents-that-must-search-wide-and-deep",
+      "httpStatus": 403,
+      "error": "HTTP 403"
+    },
+    {
+      "url": "https://livebench.ai/static/js/main.8a7822ea.js",
+      "httpStatus": 404,
+      "error": "HTTP 404"
+    },
+    {
+      "url": "https://cognition.com/data/frontiercode-leaderboard/data.json",
+      "httpStatus": 404
+    }
+  ],
+  "evidenceStore": "main checkout store (schema v3), not copied",
+  "supersededReleaseRunIds": [],
+  "followUpReleaseRunIds": [
+    "2026-12-12T03-37-34-429Z"
+  ]
+}

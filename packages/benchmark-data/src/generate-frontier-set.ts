@@ -711,15 +711,18 @@ export function createCoverageCohorts(
       throw new Error(
         `Expected ${profileId} first among its model's candidate profiles`,
       );
-    // Efforts holding the same tests give the same intersections, and the one
-    // earlier in representative order wins every tie, so later copies are
-    // never chosen; dropping them keeps the search small.
-    const seen = new Set<string>();
+    // An effort whose tests are all held by an effort earlier in
+    // representative order is never chosen: with it, every intersection is a
+    // subset of the one the earlier effort gives, the capped count and active
+    // dimensions only grow with the tests, and the earlier effort deviates no
+    // more and sorts first on every tie. Dropping it keeps the search small.
+    const kept: Set<string>[] = [];
     return ids.filter((id) => {
       if (invalid.has(id)) return false;
-      const key = [...heldBy(id)].toSorted().join('\n');
-      if (seen.has(key)) return false;
-      seen.add(key);
+      const tests = heldBy(id);
+      if (kept.some((earlier) => [...tests].every((t) => earlier.has(t))))
+        return false;
+      kept.push(tests);
       return true;
     });
   });

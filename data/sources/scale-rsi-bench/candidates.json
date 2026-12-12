@@ -4,7 +4,7 @@
     "benchmarkId": "rsi-bench",
     "benchmarkVersion": null,
     "evidenceIds": [
-      "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5"
+      "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76"
     ],
     "exclusionReason": null,
     "id": "scale-rsi-bench:rsi-bench:claude-fable-5-2-claude-code-max",
@@ -21,7 +21,7 @@
       "rawName": "Claude Fable 5.2 (claude-code) max"
     },
     "normalizedScore": 27.4,
-    "observedAt": "2026-12-10T00:55:49.463Z",
+    "observedAt": "2026-12-12T03:02:55.742Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -33,32 +33,32 @@
     },
     "provenance": {
       "confidenceIntervalUpper": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[1].confidenceInterval_upper",
         "method": "NEXT_RSC"
       },
       "model.rawName": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[1].model",
         "method": "NEXT_RSC"
       },
       "profile.effort": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[1].model; effort is retained only when explicitly named",
         "method": "NEXT_RSC"
       },
       "profile.harness": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[1].model; harness named in the label",
         "method": "NEXT_RSC"
       },
       "rawScore": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[1].score",
         "method": "NEXT_RSC"
       },
       "sourceCreatedAt": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[1].createdAt",
         "method": "NEXT_RSC"
       }
@@ -75,7 +75,7 @@
     "benchmarkId": "rsi-bench",
     "benchmarkVersion": null,
     "evidenceIds": [
-      "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5"
+      "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76"
     ],
     "exclusionReason": null,
     "id": "scale-rsi-bench:rsi-bench:claude-opus-5-5-claude-code-max",
@@ -92,7 +92,7 @@
       "rawName": "Claude Opus 5.5 (claude-code) max"
     },
     "normalizedScore": 26.4,
-    "observedAt": "2026-12-10T00:55:49.463Z",
+    "observedAt": "2026-12-12T03:02:55.742Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -104,32 +104,32 @@
     },
     "provenance": {
       "confidenceIntervalUpper": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[2].confidenceInterval_upper",
         "method": "NEXT_RSC"
       },
       "model.rawName": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[2].model",
         "method": "NEXT_RSC"
       },
       "profile.effort": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[2].model; effort is retained only when explicitly named",
         "method": "NEXT_RSC"
       },
       "profile.harness": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[2].model; harness named in the label",
         "method": "NEXT_RSC"
       },
       "rawScore": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[2].score",
         "method": "NEXT_RSC"
       },
       "sourceCreatedAt": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[2].createdAt",
         "method": "NEXT_RSC"
       }
@@ -146,7 +146,7 @@
     "benchmarkId": "rsi-bench",
     "benchmarkVersion": null,
     "evidenceIds": [
-      "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5"
+      "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76"
     ],
     "exclusionReason": null,
     "id": "scale-rsi-bench:rsi-bench:claude-sonnet-5-5-claude-code-max",
@@ -163,7 +163,7 @@
       "rawName": "Claude Sonnet 5.5 (claude-code) max"
     },
     "normalizedScore": 26.3,
-    "observedAt": "2026-12-10T00:55:49.463Z",
+    "observedAt": "2026-12-12T03:02:55.742Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -175,32 +175,32 @@
     },
     "provenance": {
       "confidenceIntervalUpper": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[3].confidenceInterval_upper",
         "method": "NEXT_RSC"
       },
       "model.rawName": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[3].model",
         "method": "NEXT_RSC"
       },
       "profile.effort": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[3].model; effort is retained only when explicitly named",
         "method": "NEXT_RSC"
       },
       "profile.harness": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[3].model; harness named in the label",
         "method": "NEXT_RSC"
       },
       "rawScore": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[3].score",
         "method": "NEXT_RSC"
       },
       "sourceCreatedAt": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[3].createdAt",
         "method": "NEXT_RSC"
       }
@@ -217,7 +217,7 @@
     "benchmarkId": "rsi-bench",
     "benchmarkVersion": null,
     "evidenceIds": [
-      "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5"
+      "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76"
     ],
     "exclusionReason": null,
     "id": "scale-rsi-bench:rsi-bench:deepseek-v4-1-flash-terminus-2-max",
@@ -234,7 +234,7 @@
       "rawName": "DeepSeek V4.1 Flash (terminus-2) max"
     },
     "normalizedScore": 5.3,
-    "observedAt": "2026-12-10T00:55:49.463Z",
+    "observedAt": "2026-12-12T03:02:55.742Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -246,32 +246,32 @@
     },
     "provenance": {
       "confidenceIntervalUpper": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[11].confidenceInterval_upper",
         "method": "NEXT_RSC"
       },
       "model.rawName": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[11].model",
         "method": "NEXT_RSC"
       },
       "profile.effort": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[11].model; effort is retained only when explicitly named",
         "method": "NEXT_RSC"
       },
       "profile.harness": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[11].model; harness named in the label",
         "method": "NEXT_RSC"
       },
       "rawScore": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[11].score",
         "method": "NEXT_RSC"
       },
       "sourceCreatedAt": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[11].createdAt",
         "method": "NEXT_RSC"
       }
@@ -288,7 +288,7 @@
     "benchmarkId": "rsi-bench",
     "benchmarkVersion": null,
     "evidenceIds": [
-      "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5"
+      "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76"
     ],
     "exclusionReason": null,
     "id": "scale-rsi-bench:rsi-bench:gemini-4-carbon-antigravity-sdk-high",
@@ -305,7 +305,7 @@
       "rawName": "Gemini 4 Carbon (antigravity-sdk) high"
     },
     "normalizedScore": 18.1,
-    "observedAt": "2026-12-10T00:55:49.463Z",
+    "observedAt": "2026-12-12T03:02:55.742Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -317,32 +317,32 @@
     },
     "provenance": {
       "confidenceIntervalUpper": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[6].confidenceInterval_upper",
         "method": "NEXT_RSC"
       },
       "model.rawName": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[6].model",
         "method": "NEXT_RSC"
       },
       "profile.effort": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[6].model; effort is retained only when explicitly named",
         "method": "NEXT_RSC"
       },
       "profile.harness": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[6].model; harness named in the label",
         "method": "NEXT_RSC"
       },
       "rawScore": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[6].score",
         "method": "NEXT_RSC"
       },
       "sourceCreatedAt": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[6].createdAt",
         "method": "NEXT_RSC"
       }
@@ -359,7 +359,7 @@
     "benchmarkId": "rsi-bench",
     "benchmarkVersion": null,
     "evidenceIds": [
-      "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5"
+      "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76"
     ],
     "exclusionReason": null,
     "id": "scale-rsi-bench:rsi-bench:glm-5-3-terminus-2-max",
@@ -376,7 +376,7 @@
       "rawName": "GLM-5.3 (terminus-2) max"
     },
     "normalizedScore": 9.1,
-    "observedAt": "2026-12-10T00:55:49.463Z",
+    "observedAt": "2026-12-12T03:02:55.742Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -388,32 +388,32 @@
     },
     "provenance": {
       "confidenceIntervalUpper": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[8].confidenceInterval_upper",
         "method": "NEXT_RSC"
       },
       "model.rawName": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[8].model",
         "method": "NEXT_RSC"
       },
       "profile.effort": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[8].model; effort is retained only when explicitly named",
         "method": "NEXT_RSC"
       },
       "profile.harness": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[8].model; harness named in the label",
         "method": "NEXT_RSC"
       },
       "rawScore": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[8].score",
         "method": "NEXT_RSC"
       },
       "sourceCreatedAt": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[8].createdAt",
         "method": "NEXT_RSC"
       }
@@ -430,7 +430,7 @@
     "benchmarkId": "rsi-bench",
     "benchmarkVersion": null,
     "evidenceIds": [
-      "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5"
+      "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76"
     ],
     "exclusionReason": null,
     "id": "scale-rsi-bench:rsi-bench:gpt-6-1-sol-codex-max",
@@ -447,7 +447,7 @@
       "rawName": "GPT-6.1 Sol (codex) max"
     },
     "normalizedScore": 20.5,
-    "observedAt": "2026-12-10T00:55:49.463Z",
+    "observedAt": "2026-12-12T03:02:55.742Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -459,32 +459,32 @@
     },
     "provenance": {
       "confidenceIntervalUpper": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[5].confidenceInterval_upper",
         "method": "NEXT_RSC"
       },
       "model.rawName": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[5].model",
         "method": "NEXT_RSC"
       },
       "profile.effort": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[5].model; effort is retained only when explicitly named",
         "method": "NEXT_RSC"
       },
       "profile.harness": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[5].model; harness named in the label",
         "method": "NEXT_RSC"
       },
       "rawScore": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[5].score",
         "method": "NEXT_RSC"
       },
       "sourceCreatedAt": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[5].createdAt",
         "method": "NEXT_RSC"
       }
@@ -501,7 +501,7 @@
     "benchmarkId": "rsi-bench",
     "benchmarkVersion": null,
     "evidenceIds": [
-      "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5"
+      "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76"
     ],
     "exclusionReason": null,
     "id": "scale-rsi-bench:rsi-bench:gpt-6-2-astra-codex-max",
@@ -518,7 +518,7 @@
       "rawName": "GPT-6.2 Astra (codex) max"
     },
     "normalizedScore": 29.7,
-    "observedAt": "2026-12-10T00:55:49.463Z",
+    "observedAt": "2026-12-12T03:02:55.742Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -530,32 +530,32 @@
     },
     "provenance": {
       "confidenceIntervalUpper": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[0].confidenceInterval_upper",
         "method": "NEXT_RSC"
       },
       "model.rawName": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[0].model",
         "method": "NEXT_RSC"
       },
       "profile.effort": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[0].model; effort is retained only when explicitly named",
         "method": "NEXT_RSC"
       },
       "profile.harness": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[0].model; harness named in the label",
         "method": "NEXT_RSC"
       },
       "rawScore": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[0].score",
         "method": "NEXT_RSC"
       },
       "sourceCreatedAt": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[0].createdAt",
         "method": "NEXT_RSC"
       }
@@ -572,7 +572,7 @@
     "benchmarkId": "rsi-bench",
     "benchmarkVersion": null,
     "evidenceIds": [
-      "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5"
+      "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76"
     ],
     "exclusionReason": null,
     "id": "scale-rsi-bench:rsi-bench:gpt-6-astra-codex-max",
@@ -589,7 +589,7 @@
       "rawName": "GPT-6 Astra (codex) max"
     },
     "normalizedScore": 24.9,
-    "observedAt": "2026-12-10T00:55:49.463Z",
+    "observedAt": "2026-12-12T03:02:55.742Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -601,32 +601,32 @@
     },
     "provenance": {
       "confidenceIntervalUpper": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[4].confidenceInterval_upper",
         "method": "NEXT_RSC"
       },
       "model.rawName": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[4].model",
         "method": "NEXT_RSC"
       },
       "profile.effort": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[4].model; effort is retained only when explicitly named",
         "method": "NEXT_RSC"
       },
       "profile.harness": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[4].model; harness named in the label",
         "method": "NEXT_RSC"
       },
       "rawScore": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[4].score",
         "method": "NEXT_RSC"
       },
       "sourceCreatedAt": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[4].createdAt",
         "method": "NEXT_RSC"
       }
@@ -643,7 +643,7 @@
     "benchmarkId": "rsi-bench",
     "benchmarkVersion": null,
     "evidenceIds": [
-      "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5"
+      "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76"
     ],
     "exclusionReason": null,
     "id": "scale-rsi-bench:rsi-bench:grok-4-7-grok-build-xhigh",
@@ -660,7 +660,7 @@
       "rawName": "Grok 4.7 (grok-build) xhigh"
     },
     "normalizedScore": 4.7,
-    "observedAt": "2026-12-10T00:55:49.463Z",
+    "observedAt": "2026-12-12T03:02:55.742Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -672,32 +672,32 @@
     },
     "provenance": {
       "confidenceIntervalUpper": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[12].confidenceInterval_upper",
         "method": "NEXT_RSC"
       },
       "model.rawName": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[12].model",
         "method": "NEXT_RSC"
       },
       "profile.effort": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[12].model; effort is retained only when explicitly named",
         "method": "NEXT_RSC"
       },
       "profile.harness": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[12].model; harness named in the label",
         "method": "NEXT_RSC"
       },
       "rawScore": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[12].score",
         "method": "NEXT_RSC"
       },
       "sourceCreatedAt": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[12].createdAt",
         "method": "NEXT_RSC"
       }
@@ -714,7 +714,7 @@
     "benchmarkId": "rsi-bench",
     "benchmarkVersion": null,
     "evidenceIds": [
-      "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5"
+      "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76"
     ],
     "exclusionReason": null,
     "id": "scale-rsi-bench:rsi-bench:kimi-k3-terminus-2-max",
@@ -731,7 +731,7 @@
       "rawName": "Kimi K3 (terminus-2) max"
     },
     "normalizedScore": 8.4,
-    "observedAt": "2026-12-10T00:55:49.463Z",
+    "observedAt": "2026-12-12T03:02:55.742Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -743,32 +743,32 @@
     },
     "provenance": {
       "confidenceIntervalUpper": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[9].confidenceInterval_upper",
         "method": "NEXT_RSC"
       },
       "model.rawName": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[9].model",
         "method": "NEXT_RSC"
       },
       "profile.effort": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[9].model; effort is retained only when explicitly named",
         "method": "NEXT_RSC"
       },
       "profile.harness": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[9].model; harness named in the label",
         "method": "NEXT_RSC"
       },
       "rawScore": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[9].score",
         "method": "NEXT_RSC"
       },
       "sourceCreatedAt": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[9].createdAt",
         "method": "NEXT_RSC"
       }
@@ -785,7 +785,7 @@
     "benchmarkId": "rsi-bench",
     "benchmarkVersion": null,
     "evidenceIds": [
-      "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5"
+      "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76"
     ],
     "exclusionReason": null,
     "id": "scale-rsi-bench:rsi-bench:muse-wonder-muse-code-xhigh",
@@ -802,7 +802,7 @@
       "rawName": "Muse Wonder (muse-code) xhigh"
     },
     "normalizedScore": 15.7,
-    "observedAt": "2026-12-10T00:55:49.463Z",
+    "observedAt": "2026-12-12T03:02:55.742Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -814,32 +814,32 @@
     },
     "provenance": {
       "confidenceIntervalUpper": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[7].confidenceInterval_upper",
         "method": "NEXT_RSC"
       },
       "model.rawName": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[7].model",
         "method": "NEXT_RSC"
       },
       "profile.effort": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[7].model; effort is retained only when explicitly named",
         "method": "NEXT_RSC"
       },
       "profile.harness": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[7].model; harness named in the label",
         "method": "NEXT_RSC"
       },
       "rawScore": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[7].score",
         "method": "NEXT_RSC"
       },
       "sourceCreatedAt": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[7].createdAt",
         "method": "NEXT_RSC"
       }
@@ -856,7 +856,7 @@
     "benchmarkId": "rsi-bench",
     "benchmarkVersion": null,
     "evidenceIds": [
-      "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5"
+      "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76"
     ],
     "exclusionReason": null,
     "id": "scale-rsi-bench:rsi-bench:qwen3-8-max-terminus-2-max",
@@ -873,7 +873,7 @@
       "rawName": "Qwen3.8-Max (terminus-2) max"
     },
     "normalizedScore": 7.3,
-    "observedAt": "2026-12-10T00:55:49.463Z",
+    "observedAt": "2026-12-12T03:02:55.742Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -885,32 +885,32 @@
     },
     "provenance": {
       "confidenceIntervalUpper": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[10].confidenceInterval_upper",
         "method": "NEXT_RSC"
       },
       "model.rawName": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[10].model",
         "method": "NEXT_RSC"
       },
       "profile.effort": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[10].model; effort is retained only when explicitly named",
         "method": "NEXT_RSC"
       },
       "profile.harness": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[10].model; harness named in the label",
         "method": "NEXT_RSC"
       },
       "rawScore": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[10].score",
         "method": "NEXT_RSC"
       },
       "sourceCreatedAt": {
-        "evidenceId": "sha256:e298c97f29a2bab0201958c491a186713a2584d2826a3dbe86b5a8a6210eced5",
+        "evidenceId": "sha256:e84fa38833d3f7430a165cf66140ad850da77ddb2d80b295f0998aa0fca18f76",
         "locator": "Next RSC 1c[3].children[3].entries[10].createdAt",
         "method": "NEXT_RSC"
       }
