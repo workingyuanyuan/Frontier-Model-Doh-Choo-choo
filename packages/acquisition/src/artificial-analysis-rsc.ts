@@ -51,6 +51,8 @@ export const ARTIFICIAL_ANALYSIS_EVALUATION_SLUGS = [
   // Index v5.0.2, and the standalone FrontierPhysics evaluation.
   'terminalbench-4-1',
   'frontierphysics',
+  // Adopted on 2026-12-12 (user decision): the standalone AA-CalendarBench.
+  'aa-calendarbench',
 ] as const;
 
 export type ArtificialAnalysisRow = Record<string, unknown>;
@@ -176,6 +178,7 @@ const EVALUATION_PRIORITY = new Map<string, number>([
   // while another page has the row.
   ['terminalbench-4-1', 200],
   ['frontierphysics', 200],
+  ['aa-calendarbench', 200],
 ]);
 
 /**
@@ -188,6 +191,10 @@ const EVALUATION_PRIORITY = new Map<string, number>([
 const OWN_FIELD_PAGES = new Map<string, readonly string[]>([
   ['terminalbench-4-1', ['terminalBench41']],
   ['frontierphysics', ['frontierphysics']],
+  // Its `initialModels` rows publish the score only as a generic `score` and
+  // carry the Intelligence Index and CalendarBench cost and token breakdowns;
+  // the `calendarbench` value is read from the model pages that carry it.
+  ['aa-calendarbench', ['calendarbench']],
 ]);
 // Kept although numeric or object-valued: the context window, and the
 // `effort` object, which states the row's tier rather than a score.
@@ -196,6 +203,12 @@ const OWN_FIELD_PAGE_KEPT_KEYS = new Set([
   'contextWindowTokens',
   'effort',
 ]);
+
+const isOwnFieldObservation = ({
+  page,
+}: {
+  page: ArtificialAnalysisPage;
+}): boolean => page.kind === 'evaluation' && OWN_FIELD_PAGES.has(page.slug);
 
 const projectOwnFieldRow = (
   page: ArtificialAnalysisPage,
@@ -265,6 +278,7 @@ const APPROVED_SCORE_FIELDS = [
   'terminalBench40',
   'terminalBench41',
   'frontierphysics',
+  'calendarbench',
 ] as const;
 
 interface ScoreMapping {
@@ -581,6 +595,29 @@ export const SCORE_MAPPING: readonly ScoreMapping[] = [
     preferredPage: 'frontierphysics',
     harness: 'Artificial Analysis Stirrup',
     attempts: 3,
+    tools: true,
+  },
+  {
+    // AA-CalendarBench (adopted 2026-12-12, user decision): 13 private
+    // scenarios in which the agent manages a calendar and inbox through tools
+    // modeled on the Google Calendar and Gmail MCP servers, five runs each in
+    // AA's Stirrup harness. A run passes at >= 90% of the scenario's points
+    // with no hard fail; the headline pass^5 is the share of scenarios where
+    // all five runs pass. Mean Score, Hard Fail Rate and run-to-run SD
+    // (`meanScore`, `hardFailRate`, `std` on the evaluation page) are not
+    // materialized. Standalone: not part of the Intelligence Index. The page
+    // states no version outside a navigation article title, so it stays null.
+    field: 'calendarbench',
+    aliases: ['calendarbench'],
+    benchmarkId: 'aa-calendarbench',
+    metricId: 'pass-hat-5',
+    metricName: 'pass^5',
+    unit: 'percent',
+    sourceRole: 'INDEPENDENT' as const,
+    normalize: true,
+    preferredPage: 'aa-calendarbench',
+    harness: 'Artificial Analysis Stirrup',
+    attempts: 5,
     tools: true,
   },
 ];
@@ -1881,8 +1918,16 @@ const joinLeaderboardRows = (
       }
       const key = keys[0]!;
       const listedDay = releaseDay(row);
+      // Own-field pages carry sparse rows (e.g. no context window on the
+      // CalendarBench and FrontierPhysics pages), so the profile's row from
+      // any other page supplies the identity and profile fields first.
       const sameName = observationsByKey
         .get(key)!
+        .toSorted(
+          (left, right) =>
+            Number(isOwnFieldObservation(left)) -
+            Number(isOwnFieldObservation(right)),
+        )
         .map(({ row: profileRow }) => profileRow)
         .filter(
           (profileRow) =>
@@ -2206,6 +2251,9 @@ export const materializeArtificialAnalysisRsc = (
   const frontierPhysicsRows = candidates.filter(
     (candidate) => candidate.benchmarkId === 'frontierphysics',
   );
+  const calendarBenchRows = candidates.filter(
+    (candidate) => candidate.benchmarkId === 'aa-calendarbench',
+  );
   const validationReport = [
     '# Artificial Analysis acquisition validation',
     '',
@@ -2289,6 +2337,11 @@ export const materializeArtificialAnalysisRsc = (
     '',
     `- Integrated for scoring on 2026-11-26 (user decision). \`frontierphysics\` field candidates: ${frontierPhysicsRows.length}; canonically resolved: ${frontierPhysicsRows.filter(({ model }) => model.canonicalModelId !== null).length}.`,
     '- Standalone evaluation, not part of the Intelligence Index. Score is the mean over three runs per task; Pass@1 and the verifier pass rate in `frontierphysicsBreakdown` are not materialized.',
+    '',
+    '## AA-CalendarBench',
+    '',
+    `- Integrated for scoring on 2026-12-12 (user decision). \`calendarbench\` field candidates: ${calendarBenchRows.length}; canonically resolved: ${calendarBenchRows.filter(({ model }) => model.canonicalModelId !== null).length}; EXCLUDED: ${calendarBenchRows.filter(({ inclusion }) => inclusion === 'EXCLUDED').length}.`,
+    '- Standalone evaluation, not part of the Intelligence Index. Headline pass^5: share of the 13 scenarios where all five runs pass. Mean Score, Hard Fail Rate and run-to-run SD are not materialized.',
     '',
     '## AA-Briefcase leaderboard join',
     '',
