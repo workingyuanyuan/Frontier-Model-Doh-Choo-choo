@@ -17,10 +17,10 @@
     "sourceId": "surge-riemann"
   },
   {
-    "artifactPath": "artifacts/sha256/4a/4aa6deaed4fdeb8faf0ae8331fc46e903dd97bcf89e68f19e9dcfde3cf9d14bb.html",
-    "byteLength": 690141,
+    "artifactPath": "artifacts/sha256/56/56a5951981a7aa2f42720defbe9b9540048ddef752762c8a4e61b2fc5041450b.html",
+    "byteLength": 691930,
     "finalUrl": "https://surgehq.ai/benchmarks/riemann-bench",
-    "id": "sha256:4aa6deaed4fdeb8faf0ae8331fc46e903dd97bcf89e68f19e9dcfde3cf9d14bb",
+    "id": "sha256:56a5951981a7aa2f42720defbe9b9540048ddef752762c8a4e61b2fc5041450b",
     "mediaType": "text/html",
     "metadata": {
       "renderedRows": 29,
@@ -28,9 +28,9 @@
     },
     "method": "DOM",
     "requestUrl": "https://surgehq.ai/benchmarks/riemann-bench",
-    "retrievedAt": "2026-12-10T00:54:23.138Z",
+    "retrievedAt": "2026-12-12T03:01:55.835Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:4aa6deaed4fdeb8faf0ae8331fc46e903dd97bcf89e68f19e9dcfde3cf9d14bb",
+    "sha256": "sha256:56a5951981a7aa2f42720defbe9b9540048ddef752762c8a4e61b2fc5041450b",
     "sourceId": "surge-riemann"
   }
 ]

@@ -213,6 +213,20 @@
       "profilePricing": {}
     },
     {
+      "modelId": "openai-gpt-6-3-astra",
+      "providerId": "openai",
+      "displayName": "GPT-6.3 Astra",
+      "aliases": [
+        "GPT 6.3 Astra",
+        "gpt-6.3-astra",
+        "gpt-6-3-astra",
+        "openai/gpt-6.3-astra"
+      ],
+      "releaseDate": "2026-12-11",
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
       "modelId": "openai-gpt-6-2-astra",
       "providerId": "openai",
       "displayName": "GPT-6.2 Astra",

@@ -267,6 +267,12 @@ describe('Vals materialization policy', () => {
       benchmarkId: 'terminal-bench-4-0',
       role: 'INDEPENDENT',
     });
+    // 4.1 shares the organizer's metric ID so one profile has one metric.
+    expect(APPROVED_VALS_BENCHMARKS['terminal-bench-4-1']).toEqual({
+      benchmarkId: 'terminal-bench-4-1',
+      role: 'INDEPENDENT',
+      metricId: 'resolution-rate',
+    });
     expect(APPROVED_VALS_BENCHMARKS['terminal-bench-2']).toBeUndefined();
   });
 
@@ -291,6 +297,31 @@ describe('Vals materialization policy', () => {
       expect(row).toMatchObject({
         benchmarkId: 'vibe-code-bench',
         inclusion: 'INCLUDED',
+      });
+  });
+
+  it('scores Vals Terminal-Bench 4.1 under the organizer metric ID', () => {
+    const result = materializeVals(
+      [
+        {
+          slug: 'terminal-bench-4-1',
+          html: fixture(),
+          evidenceId,
+          sourceUrl: 'https://www.vals.ai/benchmarks/terminal-bench-4-1',
+        },
+      ],
+      {
+        observedAt: '2026-12-12T00:00:00.000Z',
+        indexEvidenceId: evidenceId,
+        discoveredSlugs: ['terminal-bench-4-1'],
+      },
+    );
+    expect(result.candidates).not.toHaveLength(0);
+    for (const row of result.candidates)
+      expect(row).toMatchObject({
+        benchmarkId: 'terminal-bench-4-1',
+        inclusion: 'INCLUDED',
+        metric: { id: 'resolution-rate' },
       });
   });
 

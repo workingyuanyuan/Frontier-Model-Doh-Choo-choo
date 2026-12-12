@@ -1,6 +1,6 @@
 {
   "catalog": null,
-  "checkedAt": "2026-12-10T00:54:09.330Z",
+  "checkedAt": "2026-12-12T03:01:43.634Z",
   "evidence": null,
   "schemaVersion": "source-monitor-state-v1",
   "snapshot": {
@@ -249,7 +249,7 @@
       {
         "id": "frontier-code-2-0",
         "includedRetainedRows": 0,
-        "includedRows": 144,
+        "includedRows": 149,
         "metrics": ["weighted-rubric-score:percent:true"],
         "models": [
           "anthropic-claude-fable-5-1",
@@ -276,6 +276,7 @@
           "openai-gpt-6-1-sol",
           "openai-gpt-6-2-astra",
           "openai-gpt-6-2-sol",
+          "openai-gpt-6-3-astra",
           "openai-gpt-6-astra",
           "openai-gpt-6-luna",
           "openai-gpt-6-sol",
@@ -375,6 +376,11 @@
           "[\"GPT-6.2 Sol\",\"max\",null,\"Codex\",null,null,null,null]",
           "[\"GPT-6.2 Sol\",\"medium\",null,\"Codex\",null,null,null,null]",
           "[\"GPT-6.2 Sol\",\"xhigh\",null,\"Codex\",null,null,null,null]",
+          "[\"GPT-6.3 Astra\",\"high\",null,\"Codex\",null,null,null,null]",
+          "[\"GPT-6.3 Astra\",\"low\",null,\"Codex\",null,null,null,null]",
+          "[\"GPT-6.3 Astra\",\"max\",null,\"Codex\",null,null,null,null]",
+          "[\"GPT-6.3 Astra\",\"medium\",null,\"Codex\",null,null,null,null]",
+          "[\"GPT-6.3 Astra\",\"xhigh\",null,\"Codex\",null,null,null,null]",
           "[\"Gemini 4 Argon\",\"high\",null,\"Devin CLI\",null,null,null,null]",
           "[\"Gemini 4 Argon\",\"low\",null,\"Devin CLI\",null,null,null,null]",
           "[\"Gemini 4 Argon\",\"medium\",null,\"Devin CLI\",null,null,null,null]",
@@ -451,6 +457,7 @@
           "GPT-6.1 Sol",
           "GPT-6.2 Astra",
           "GPT-6.2 Sol",
+          "GPT-6.3 Astra",
           "Gemini 4 Argon",
           "Gemini 4 Carbon",
           "Gemini 4 Hydrogen",
@@ -469,12 +476,12 @@
           "SWE-2 Flash",
           "SWE-2.1"
         ],
-        "rows": 144,
+        "rows": 149,
         "sourceUrls": ["https://cognition.com/frontiercode"],
         "versions": ["2.0"]
       }
     ],
-    "observedAt": "2026-12-10T00:54:08.987Z",
+    "observedAt": "2026-12-12T03:01:43.195Z",
     "sourceId": "frontier-code"
   }
 }

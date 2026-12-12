@@ -34,6 +34,8 @@ export type ValsSourceRole = 'ORGANIZER' | 'INDEPENDENT';
 export interface ApprovedValsBenchmark {
   benchmarkId: string;
   role: ValsSourceRole;
+  /** Shared metric ID when the benchmark already has one from its organizer. */
+  metricId?: string;
 }
 
 /** The sole scoring allow-list. A page discovered at runtime is never promoted implicitly. */
@@ -50,6 +52,13 @@ export const APPROVED_VALS_BENCHMARKS: Readonly<
   'terminal-bench-4': {
     benchmarkId: 'terminal-bench-4-0',
     role: 'INDEPENDENT',
+  },
+  // Approved 2026-12-12 (user): Vals archived its 4.0 page and moved to 4.1;
+  // its run joins the organizer's board under the organizer's metric ID.
+  'terminal-bench-4-1': {
+    benchmarkId: 'terminal-bench-4-1',
+    role: 'INDEPENDENT',
+    metricId: 'resolution-rate',
   },
   lcb: { benchmarkId: 'livecodebench', role: 'INDEPENDENT' },
   mmlu_pro: { benchmarkId: 'mmlu-pro', role: 'INDEPENDENT' },
@@ -515,7 +524,7 @@ export function materializeVals(
           model,
           profile,
           metric: {
-            id: 'accuracy',
+            id: APPROVED_VALS_BENCHMARKS[page.slug]?.metricId ?? 'accuracy',
             name:
               normalizedScore === null
                 ? `${benchmarkName} source score`

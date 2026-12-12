@@ -1,24 +1,24 @@
 [
   {
-    "artifactPath": "artifacts/sha256/fe/feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0.json",
-    "byteLength": 29221,
+    "artifactPath": "artifacts/sha256/43/431a7ec7490bdaebc5bafd0f2154a5a20af7c3e2afcb27d1cdd297bc2275ca65.json",
+    "byteLength": 30184,
     "finalUrl": "https://cognition.com/data/frontier-code-2.0/data.json",
-    "id": "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
+    "id": "sha256:431a7ec7490bdaebc5bafd0f2154a5a20af7c3e2afcb27d1cdd297bc2275ca65",
     "mediaType": "application/json",
     "metadata": {
-      "configurationRows": 144,
+      "configurationRows": 149,
       "dataset": "Main",
-      "distinctModels": 36,
+      "distinctModels": 37,
       "format": "official-static-json",
       "hiddenModels": [],
-      "modelsWithMultipleEfforts": 34,
+      "modelsWithMultipleEfforts": 35,
       "version": "2.0"
     },
     "method": "EXPORT",
     "requestUrl": "https://cognition.com/data/frontier-code-2.0/data.json",
-    "retrievedAt": "2026-12-10T00:54:08.987Z",
+    "retrievedAt": "2026-12-12T03:01:43.195Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:feda9f00a605cfef9fc9b7168437eeec39d34f930bd65558fa55b601bf282fb0",
+    "sha256": "sha256:431a7ec7490bdaebc5bafd0f2154a5a20af7c3e2afcb27d1cdd297bc2275ca65",
     "sourceId": "frontier-code"
   },
   {
@@ -108,24 +108,24 @@
     "sourceId": "frontier-code"
   },
   {
-    "artifactPath": "artifacts/sha256/02/020d1ba98477fe79d75d398d84f3da2068322281797bfc84ce2d614d23e110a6.html",
-    "byteLength": 464544,
+    "artifactPath": "artifacts/sha256/9f/9f1bed290bf53ec3356ad3ac0959dab2a0a78bdf84e5e838fcb548f94ccf9db9.html",
+    "byteLength": 466398,
     "finalUrl": "https://cognition.com/frontiercode",
-    "id": "sha256:020d1ba98477fe79d75d398d84f3da2068322281797bfc84ce2d614d23e110a6",
+    "id": "sha256:9f1bed290bf53ec3356ad3ac0959dab2a0a78bdf84e5e838fcb548f94ccf9db9",
     "mediaType": "text/html",
     "metadata": {
       "dataset": "Main",
       "jsonLdLeaderboardRows": 10,
-      "renderedAllRows": 144,
-      "renderedRows": 36,
+      "renderedAllRows": 149,
+      "renderedRows": 37,
       "renderedTopTenMatched": true,
       "version": "2.0"
     },
     "method": "EMBEDDED_JSON",
     "requestUrl": "https://cognition.com/frontiercode",
-    "retrievedAt": "2026-12-10T00:54:08.987Z",
+    "retrievedAt": "2026-12-12T03:01:43.195Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:020d1ba98477fe79d75d398d84f3da2068322281797bfc84ce2d614d23e110a6",
+    "sha256": "sha256:9f1bed290bf53ec3356ad3ac0959dab2a0a78bdf84e5e838fcb548f94ccf9db9",
     "sourceId": "frontier-code"
   }
 ]

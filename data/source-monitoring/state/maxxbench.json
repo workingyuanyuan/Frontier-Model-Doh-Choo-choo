@@ -1,6 +1,6 @@
 {
   "catalog": null,
-  "checkedAt": "2026-12-10T00:54:04.343Z",
+  "checkedAt": "2026-12-12T03:01:38.274Z",
   "evidence": null,
   "schemaVersion": "source-monitor-state-v1",
   "snapshot": {
@@ -81,7 +81,7 @@
         "versions": ["(unknown)"]
       }
     ],
-    "observedAt": "2026-12-10T00:54:02.068Z",
+    "observedAt": "2026-12-12T03:01:36.228Z",
     "sourceId": "maxxbench"
   }
 }
