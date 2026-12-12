@@ -138,7 +138,8 @@
   ],
   "codeChanges": [
     "packages/acquisition/src/artificial-analysis-rsc.ts: EXCLUDED_RUN_MODES (Persistent)",
-    "packages/acquisition/src/vals-materializer.ts: approve terminal-bench-4-1 with shared metricId"
+    "packages/acquisition/src/vals-materializer.ts: approve terminal-bench-4-1 with shared metricId",
+    "packages/benchmark-data/src/generate-frontier-set.ts: coverage search drops efforts whose tests are a subset of an earlier effort (CI timeout fix; identical output)"
   ],
   "upstreamUnavailable": [
     {
@@ -166,5 +167,9 @@
       "httpStatus": 404
     }
   ],
-  "evidenceStore": "main checkout store (schema v3), not copied"
+  "evidenceStore": "main checkout store (schema v3), not copied",
+  "supersededReleaseRunIds": [],
+  "followUpReleaseRunIds": [
+    "2026-12-12T03-37-34-429Z"
+  ]
 }
