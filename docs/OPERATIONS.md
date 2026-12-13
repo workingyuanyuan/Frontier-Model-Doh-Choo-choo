@@ -505,6 +505,7 @@ CI 的支援路徑只允許 schema、資料 builder、三個新 workspace、靜�
 
 種子包目錄：`blobs/<artifactPath>` 存原始檔，`manifests/<時間>.json` 每次匯出一份，最新一份另存 `latest.json`（最後寫入）。保留最近 30 份 manifest 與它們引用的檔案；檔名依內容雜湊，重複匯出只複製新檔。集合由工作樹 `data/sources` 中所有 Evidence 紀錄的 `artifactPath` 決定，與 `evidence init` 登記的範圍相同，不取自本機證據庫。
 
+- 目的地目錄須事先手動建立；命令不會建立它，避免雲端磁碟未掛載時把檔案寫進本機的空掛載點。
 - 未設定目的地：略過，不影響 release。
 - 匯出失敗（例如雲端磁碟未掛載）：release 狀態不變，receipt 的 `seed` 欄位與 `report.md` 寫明原因。修好後執行 `pnpm evidence seed-export --directory <目錄>`，並在刷新報告註明。
 - 來源引用的檔案缺失或雜湊不符時，`seed-export` 拒絕匯出。

@@ -136,6 +136,12 @@ export function exportSeed(
   directory: string,
   now: Date = new Date(),
 ) {
+  // Never create the destination: on an unmounted cloud drive the mount point
+  // is an empty local directory, and creating the path there would look like success.
+  if (!existsSync(directory) || !statSync(directory).isDirectory())
+    throw new Error(
+      `Seed directory does not exist (cloud drive not mounted?): ${directory}. Create it once by hand.`,
+    );
   const blobs = seedBlobs(root);
   const problems: string[] = [];
   for (const blob of blobs) {
