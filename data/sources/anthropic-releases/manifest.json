@@ -20,7 +20,7 @@
     "chart release heading": "benchmarkVersion",
     "chart score/y": "rawScore"
   },
-  "lastVerifiedAt": "2026-12-12T03:02:36.169Z",
+  "lastVerifiedAt": "2026-12-13T09:26:55.828Z",
   "notes": [
     "PARTIAL_SOURCE: bounded, individually reviewed release charts. VENDOR remains lower priority than organizer and independent results.",
     "Matching numbers establish citation consistency only; evaluator identity and unpublished preview scores are not independently confirmed.",

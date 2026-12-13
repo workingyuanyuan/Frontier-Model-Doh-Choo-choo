@@ -1,19 +1,19 @@
 [
   {
-    "artifactPath": "artifacts/sha256/ec/ecdc26104fd9d3558c90b7949c76d9f4b86b803e2ff43952e4312220648db28c.html",
-    "byteLength": 1030211,
+    "artifactPath": "artifacts/sha256/66/66992afdc121fd1fcd0916f164210dc4ef1bcd0175a8f98d3713d0319b7d574e.html",
+    "byteLength": 1051185,
     "finalUrl": "https://surgehq.ai/benchmarks/dayjob-accounting",
-    "id": "sha256:ecdc26104fd9d3558c90b7949c76d9f4b86b803e2ff43952e4312220648db28c",
+    "id": "sha256:66992afdc121fd1fcd0916f164210dc4ef1bcd0175a8f98d3713d0319b7d574e",
     "mediaType": "text/html",
     "metadata": {
-      "renderedRows": 25,
+      "renderedRows": 26,
       "scope": "main leaderboard"
     },
     "method": "DOM",
     "requestUrl": "https://surgehq.ai/benchmarks/dayjob-accounting",
-    "retrievedAt": "2026-12-12T03:03:00.398Z",
+    "retrievedAt": "2026-12-13T09:27:16.490Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:ecdc26104fd9d3558c90b7949c76d9f4b86b803e2ff43952e4312220648db28c",
+    "sha256": "sha256:66992afdc121fd1fcd0916f164210dc4ef1bcd0175a8f98d3713d0319b7d574e",
     "sourceId": "surge-dayjob-accounting"
   }
 ]

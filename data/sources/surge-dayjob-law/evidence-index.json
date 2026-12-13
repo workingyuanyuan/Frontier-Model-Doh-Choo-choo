@@ -1,19 +1,19 @@
 [
   {
-    "artifactPath": "artifacts/sha256/50/50acddc9dcab974957c80ed698de4858494e002af3e625d3391b1120bad752c0.html",
-    "byteLength": 1039048,
+    "artifactPath": "artifacts/sha256/fc/fc37a722a4ce02653bf64fc43c33202e0181332d72a28da10893e63af284d3e9.html",
+    "byteLength": 1060024,
     "finalUrl": "https://surgehq.ai/benchmarks/dayjob-law",
-    "id": "sha256:50acddc9dcab974957c80ed698de4858494e002af3e625d3391b1120bad752c0",
+    "id": "sha256:fc37a722a4ce02653bf64fc43c33202e0181332d72a28da10893e63af284d3e9",
     "mediaType": "text/html",
     "metadata": {
-      "renderedRows": 30,
+      "renderedRows": 31,
       "scope": "main leaderboard"
     },
     "method": "DOM",
     "requestUrl": "https://surgehq.ai/benchmarks/dayjob-law",
-    "retrievedAt": "2026-12-12T03:02:43.649Z",
+    "retrievedAt": "2026-12-13T09:27:02.299Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:50acddc9dcab974957c80ed698de4858494e002af3e625d3391b1120bad752c0",
+    "sha256": "sha256:fc37a722a4ce02653bf64fc43c33202e0181332d72a28da10893e63af284d3e9",
     "sourceId": "surge-dayjob-law"
   }
 ]

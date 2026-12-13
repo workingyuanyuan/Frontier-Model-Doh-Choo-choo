@@ -1,8 +1,8 @@
 # Surge GDP.xlsx acquisition validation
 
 - Source: <https://surgehq.ai/benchmarks/gdp-xlsx>
-- Evidence: `sha256:60e90342faedc6abe0e0f258bb22deaecc418d03763b1bed21f5830d0608d315`
-- Main leaderboard: 37 rows; rendered browser count: 37.
+- Evidence: `sha256:dbfcec0567ca82b7f2261a6f4e1229c92923c9e72187a67eaf130e7e098b5e6e`
+- Main leaderboard: 39 rows; rendered browser count: 39.
 - Every row contains one numeric score; empty score attributes require the published percent marker. Numeric attributes agree with displayed text; no pagination.
 - Unresolved catalog identities (5): Gemini 3.1 Pro (High reasoning); GLM 5.3 (Max reasoning); Hy Hy4 (High reasoning); Hy Hy4 Preview (High reasoning); Mistral Large 3.
 

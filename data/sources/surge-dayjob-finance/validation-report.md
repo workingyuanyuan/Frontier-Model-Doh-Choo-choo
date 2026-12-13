@@ -1,8 +1,8 @@
 # Surge DAYJOB Finance acquisition validation
 
 - Source: <https://surgehq.ai/benchmarks/dayjob-finance>
-- Evidence: `sha256:0506e00152a8d54b7723975092fa258216e69f54f8a9f2e15e8021f2b685f0fd`
-- Main leaderboard: 52 rows; rendered browser count: 52.
+- Evidence: `sha256:fe2e950421462127d9c497cb668c78d3d803b0b8f4d376a232380ba39916dce0`
+- Main leaderboard: 53 rows; rendered browser count: 53.
 - Every row contains one numeric score; empty score attributes require the published percent marker. Numeric attributes agree with displayed text; no pagination.
 - Unresolved catalog identities (6): Gemini 3.1 Pro (High reasoning); GLM 5.3 (Max reasoning); Hy Hy3 (High reasoning); Hy Hy4 (High reasoning); Hy Hy4 Preview (High reasoning); mistral Large 3.
 

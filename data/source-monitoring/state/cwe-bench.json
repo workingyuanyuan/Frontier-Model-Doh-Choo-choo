@@ -1,6 +1,6 @@
 {
   "catalog": null,
-  "checkedAt": "2026-12-12T03:02:46.813Z",
+  "checkedAt": "2026-12-13T09:27:04.853Z",
   "evidence": null,
   "schemaVersion": "source-monitor-state-v1",
   "snapshot": {
@@ -8,7 +8,7 @@
       {
         "id": "cwe-bench-v2",
         "includedRetainedRows": 0,
-        "includedRows": 23,
+        "includedRows": 25,
         "metrics": ["pass-at-1:percent:true"],
         "models": [
           "amazon-ergo-1-0",
@@ -26,9 +26,11 @@
           "openai-gpt-6-1-terra",
           "openai-gpt-6-2-astra",
           "openai-gpt-6-2-sol",
+          "openai-gpt-6-3-astra",
           "openai-gpt-6-astra",
           "tencent-hy4",
-          "xai-grok-4-7"
+          "xai-grok-4-7",
+          "zai-glm-5-4"
         ],
         "profiles": [
           "[\"Amazon Ergo 1.0\",\"high\",null,\"opencode\",true,null,4,null]",
@@ -37,11 +39,13 @@
           "[\"Claude Sonnet 5.5\",\"high\",null,\"Claude Code\",true,null,4,null]",
           "[\"DeepSeek-V4.1-Flash (1017)\",\"high\",null,\"opencode\",true,null,4,null]",
           "[\"GLM-5.3\",\"high\",null,\"opencode\",true,null,4,null]",
+          "[\"GLM-5.4\",\"high\",null,\"opencode\",true,null,4,null]",
           "[\"GPT-5.6 Cyber\",\"high\",null,\"Codex\",true,null,4,null]",
           "[\"GPT-6 Astra\",\"high\",null,\"Codex\",true,null,4,null]",
           "[\"GPT-6.1 Terra\",\"high\",null,\"Codex\",true,null,4,null]",
           "[\"GPT-6.2 Astra\",\"high\",null,\"Codex\",true,null,4,null]",
           "[\"GPT-6.2 Sol\",\"high\",null,\"Codex\",true,null,4,null]",
+          "[\"GPT-6.3 Astra\",\"high\",null,\"Codex\",true,null,4,null]",
           "[\"Gemini 4 Argon\",\"high\",null,\"Antigravity\",true,null,4,null]",
           "[\"Gemini 4 Carbon\",\"high\",null,\"Antigravity\",true,null,4,null]",
           "[\"Gemini 4 Hydrogen\",\"high\",null,\"Antigravity\",true,null,4,null]",
@@ -62,11 +66,13 @@
           "Claude Sonnet 5.5",
           "DeepSeek-V4.1-Flash (1017)",
           "GLM-5.3",
+          "GLM-5.4",
           "GPT-5.6 Cyber",
           "GPT-6 Astra",
           "GPT-6.1 Terra",
           "GPT-6.2 Astra",
           "GPT-6.2 Sol",
+          "GPT-6.3 Astra",
           "Gemini 4 Argon",
           "Gemini 4 Carbon",
           "Gemini 4 Hydrogen",
@@ -80,12 +86,12 @@
           "Muse Wonder",
           "Qwen3.8-Max (0902)"
         ],
-        "rows": 23,
+        "rows": 25,
         "sourceUrls": ["https://cwe-bench.com/"],
         "versions": ["v2"]
       }
     ],
-    "observedAt": "2026-12-12T03:02:45.557Z",
+    "observedAt": "2026-12-13T09:27:03.987Z",
     "sourceId": "cwe-bench"
   }
 }

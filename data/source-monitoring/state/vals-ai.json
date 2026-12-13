@@ -457,21 +457,21 @@
       "version": null
     }
   ],
-  "checkedAt": "2026-12-12T03:02:32.587Z",
+  "checkedAt": "2026-12-13T09:28:12.049Z",
   "evidence": {
-    "artifactPath": "artifacts/sha256/99/99195ccf26bdda8196c1d2f929bebcd985ab8cfcf8901eabf48091091f566021.html",
-    "byteLength": 341849,
+    "artifactPath": "artifacts/sha256/e4/e417bfaeb83fc02ec7c81a1f036a405a46fb963eb9e699db6f3c4b1fefedbf32.html",
+    "byteLength": 341789,
     "finalUrl": "https://www.vals.ai/benchmarks",
-    "id": "sha256:99195ccf26bdda8196c1d2f929bebcd985ab8cfcf8901eabf48091091f566021",
+    "id": "sha256:e417bfaeb83fc02ec7c81a1f036a405a46fb963eb9e699db6f3c4b1fefedbf32",
     "mediaType": "text/html",
     "metadata": {
       "captureScope": "benchmark directory change detection"
     },
     "method": "DOM",
     "requestUrl": "https://www.vals.ai/benchmarks",
-    "retrievedAt": "2026-12-12T03:02:32.587Z",
+    "retrievedAt": "2026-12-13T09:28:12.049Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:99195ccf26bdda8196c1d2f929bebcd985ab8cfcf8901eabf48091091f566021",
+    "sha256": "sha256:e417bfaeb83fc02ec7c81a1f036a405a46fb963eb9e699db6f3c4b1fefedbf32",
     "sourceId": "vals-ai"
   },
   "schemaVersion": "source-monitor-state-v1",
@@ -867,6 +867,7 @@
         ],
         "profiles": [
           "[\"amazon/ergo-1.0\",\"max\",null,\"Terminus 2\",null,null,null,null]",
+          "[\"amazon/ergo-1.0-2026-12-11\",null,null,\"Terminus 2\",null,null,null,null]",
           "[\"anthropic/claude-fable-5-2\",\"high\",null,\"Terminus 2\",null,null,null,null]",
           "[\"anthropic/claude-haiku-5-5\",\"max\",null,\"Terminus 2\",null,null,null,null]",
           "[\"anthropic/claude-opus-5\",\"max\",null,\"Terminus 2\",null,null,null,null]",
@@ -907,6 +908,7 @@
         ],
         "rawLabels": [
           "amazon/ergo-1.0",
+          "amazon/ergo-1.0-2026-12-11",
           "anthropic/claude-fable-5-2",
           "anthropic/claude-haiku-5-5",
           "anthropic/claude-opus-5",
@@ -945,7 +947,7 @@
           "thinkingmachines/inkling-2-small",
           "xiaomi/mimo-v2.6-flash"
         ],
-        "rows": 38,
+        "rows": 39,
         "sourceUrls": ["https://www.vals.ai/benchmarks/biomysterybench"],
         "versions": ["1"]
       },
@@ -2448,6 +2450,7 @@
           "[\"alibaba/qwen3.8-max-0902\",null,null,null,null,null,null,null]",
           "[\"alibaba/qwen4-max\",\"xhigh\",null,null,null,null,null,null]",
           "[\"amazon/ergo-1.0\",\"max\",null,null,null,null,null,null]",
+          "[\"amazon/ergo-1.0-2026-12-11\",null,null,null,null,null,null,null]",
           "[\"anthropic/claude-fable-5-1\",\"max\",null,null,null,null,null,null]",
           "[\"anthropic/claude-fable-5-2\",\"high\",null,null,null,null,null,null]",
           "[\"anthropic/claude-haiku-5-5\",\"max\",null,null,null,null,null,null]",
@@ -2503,6 +2506,7 @@
           "alibaba/qwen3.8-max-0902",
           "alibaba/qwen4-max",
           "amazon/ergo-1.0",
+          "amazon/ergo-1.0-2026-12-11",
           "anthropic/claude-fable-5-1",
           "anthropic/claude-fable-5-2",
           "anthropic/claude-haiku-5-5",
@@ -2553,7 +2557,7 @@
           "zai/glm-5.3-flash",
           "zai/glm-5.4"
         ],
-        "rows": 53,
+        "rows": 54,
         "sourceUrls": ["https://www.vals.ai/benchmarks/emb-v1-1"],
         "versions": ["1.1"]
       },
@@ -2608,6 +2612,7 @@
           "[\"alibaba/qwen3.8-max-0902\",null,null,null,null,null,null,null]",
           "[\"alibaba/qwen4-max\",\"xhigh\",null,null,null,null,null,null]",
           "[\"amazon/ergo-1.0\",\"max\",null,null,null,null,null,null]",
+          "[\"amazon/ergo-1.0-2026-12-11\",\"max\",null,null,null,null,null,null]",
           "[\"anthropic/claude-fable-5-2\",\"high\",null,null,null,null,null,null]",
           "[\"anthropic/claude-haiku-5-5\",\"max\",null,null,null,null,null,null]",
           "[\"anthropic/claude-opus-5-5\",\"max\",null,null,null,null,null,null]",
@@ -2661,6 +2666,7 @@
           "alibaba/qwen3.8-max-0902",
           "alibaba/qwen4-max",
           "amazon/ergo-1.0",
+          "amazon/ergo-1.0-2026-12-11",
           "anthropic/claude-fable-5-2",
           "anthropic/claude-haiku-5-5",
           "anthropic/claude-opus-5-5",
@@ -2710,7 +2716,7 @@
           "zai/glm-5.3-flash",
           "zai/glm-5.4"
         ],
-        "rows": 51,
+        "rows": 52,
         "sourceUrls": ["https://www.vals.ai/benchmarks/fabv2-1"],
         "versions": ["2.1"]
       },
@@ -2997,6 +3003,7 @@
           "[\"alibaba/qwen3.8-max-0902\",null,null,null,null,null,null,null]",
           "[\"alibaba/qwen4-max\",\"xhigh\",null,null,null,null,null,null]",
           "[\"amazon/ergo-1.0\",\"max\",null,null,null,null,null,null]",
+          "[\"amazon/ergo-1.0-2026-12-11\",\"max\",null,null,null,null,null,null]",
           "[\"anthropic/claude-fable-5-2\",\"high\",null,null,null,null,null,null]",
           "[\"anthropic/claude-haiku-5-5\",\"max\",null,null,null,null,null,null]",
           "[\"anthropic/claude-opus-5-5\",\"max\",null,null,null,null,null,null]",
@@ -3050,6 +3057,7 @@
           "alibaba/qwen3.8-max-0902",
           "alibaba/qwen4-max",
           "amazon/ergo-1.0",
+          "amazon/ergo-1.0-2026-12-11",
           "anthropic/claude-fable-5-2",
           "anthropic/claude-haiku-5-5",
           "anthropic/claude-opus-5-5",
@@ -3099,7 +3107,7 @@
           "zai/glm-5.3-flash",
           "zai/glm-5.4"
         ],
-        "rows": 51,
+        "rows": 52,
         "sourceUrls": ["https://www.vals.ai/benchmarks/finance_index"],
         "versions": ["1"]
       },
@@ -3565,7 +3573,7 @@
       {
         "id": "hlab",
         "includedRetainedRows": 0,
-        "includedRows": 49,
+        "includedRows": 50,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "alibaba-qwen4-max",
@@ -3612,6 +3620,7 @@
           "[\"alibaba/qwen3.8-max-0902\",null,null,null,null,null,null,null]",
           "[\"alibaba/qwen4-max\",\"xhigh\",null,null,null,null,null,null]",
           "[\"amazon/ergo-1.0\",\"max\",null,null,null,null,null,null]",
+          "[\"amazon/ergo-1.0-2026-12-11\",\"max\",null,null,null,null,null,null]",
           "[\"anthropic/claude-fable-5-2\",\"high\",null,null,null,null,null,null]",
           "[\"anthropic/claude-haiku-5-5\",\"max\",null,null,null,null,null,null]",
           "[\"anthropic/claude-opus-5-5\",\"max\",null,null,null,null,null,null]",
@@ -3663,6 +3672,7 @@
           "alibaba/qwen3.8-max-0902",
           "alibaba/qwen4-max",
           "amazon/ergo-1.0",
+          "amazon/ergo-1.0-2026-12-11",
           "anthropic/claude-fable-5-2",
           "anthropic/claude-haiku-5-5",
           "anthropic/claude-opus-5-5",
@@ -3710,7 +3720,7 @@
           "zai/glm-5.3-flash",
           "zai/glm-5.4"
         ],
-        "rows": 49,
+        "rows": 50,
         "sourceUrls": ["https://www.vals.ai/benchmarks/hlab"],
         "versions": ["1.1"]
       },
@@ -4596,6 +4606,7 @@
         ],
         "profiles": [
           "[\"amazon/ergo-1.0\",\"max\",null,null,null,null,null,null]",
+          "[\"amazon/ergo-1.0-2026-12-11\",null,null,null,null,null,null,null]",
           "[\"anthropic/claude-fable-5-2\",\"high\",null,null,null,null,null,null]",
           "[\"anthropic/claude-haiku-5-5\",\"max\",null,null,null,null,null,null]",
           "[\"anthropic/claude-opus-5-5\",\"max\",null,null,null,null,null,null]",
@@ -4638,6 +4649,7 @@
         ],
         "rawLabels": [
           "amazon/ergo-1.0",
+          "amazon/ergo-1.0-2026-12-11",
           "anthropic/claude-fable-5-2",
           "anthropic/claude-haiku-5-5",
           "anthropic/claude-opus-5-5",
@@ -4678,14 +4690,14 @@
           "zai/glm-5.3-flash",
           "zai/glm-5.4"
         ],
-        "rows": 40,
+        "rows": 41,
         "sourceUrls": ["https://www.vals.ai/benchmarks/legal_index"],
         "versions": ["1"]
       },
       {
         "id": "legal-research",
         "includedRetainedRows": 0,
-        "includedRows": 42,
+        "includedRows": 43,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "amazon-ergo-1-0",
@@ -4727,6 +4739,7 @@
         ],
         "profiles": [
           "[\"amazon/ergo-1.0\",\"max\",null,null,null,null,null,null]",
+          "[\"amazon/ergo-1.0-2026-12-11\",null,null,null,null,null,null,null]",
           "[\"anthropic/claude-fable-5-2\",\"high\",null,null,null,null,null,null]",
           "[\"anthropic/claude-haiku-5-5\",\"max\",null,null,null,null,null,null]",
           "[\"anthropic/claude-opus-5\",\"max\",null,null,null,null,null,null]",
@@ -4771,6 +4784,7 @@
         ],
         "rawLabels": [
           "amazon/ergo-1.0",
+          "amazon/ergo-1.0-2026-12-11",
           "anthropic/claude-fable-5-2",
           "anthropic/claude-haiku-5-5",
           "anthropic/claude-opus-5",
@@ -4813,7 +4827,7 @@
           "zai/glm-5.3-flash",
           "zai/glm-5.4"
         ],
-        "rows": 42,
+        "rows": 43,
         "sourceUrls": ["https://www.vals.ai/benchmarks/legal_research"],
         "versions": ["2"]
       },
@@ -4909,6 +4923,7 @@
           "[\"alibaba/qwen3.8-max-0902\",null,null,null,null,null,null,null]",
           "[\"alibaba/qwen4-max\",\"xhigh\",null,null,null,null,null,null]",
           "[\"amazon/ergo-1.0\",\"max\",null,null,null,null,null,null]",
+          "[\"amazon/ergo-1.0-2026-12-11\",null,null,null,null,null,null,null]",
           "[\"ant/ling-3.0-flash-2607\",null,null,null,null,null,null,null]",
           "[\"ant/ling-3.0-flash-fin\",null,null,null,null,null,null,null]",
           "[\"anthropic/claude-fable-5\",\"max\",null,null,null,null,null,null]",
@@ -5017,6 +5032,7 @@
           "alibaba/qwen3.8-max-0902",
           "alibaba/qwen4-max",
           "amazon/ergo-1.0",
+          "amazon/ergo-1.0-2026-12-11",
           "ant/ling-3.0-flash-2607",
           "ant/ling-3.0-flash-fin",
           "anthropic/claude-fable-5",
@@ -5116,7 +5132,7 @@
           "zai/glm-5.4",
           "zai/glm-legal"
         ],
-        "rows": 106,
+        "rows": 107,
         "sourceUrls": ["https://www.vals.ai/benchmarks/legal_research_v1"],
         "versions": ["1"]
       },
@@ -7400,6 +7416,7 @@
         "profiles": [
           "[\"alibaba/qwen3.8-max\",null,null,null,null,null,null,null]",
           "[\"amazon/ergo-1.0\",\"max\",null,null,null,null,null,null]",
+          "[\"amazon/ergo-1.0-2026-12-11\",\"max\",null,null,null,null,null,null]",
           "[\"anthropic/claude-fable-5-1\",\"max\",null,null,null,null,null,null]",
           "[\"anthropic/claude-fable-5-2\",\"high\",null,null,null,null,null,null]",
           "[\"anthropic/claude-haiku-5-5\",\"max\",null,null,null,null,null,null]",
@@ -7440,6 +7457,7 @@
         "rawLabels": [
           "alibaba/qwen3.8-max",
           "amazon/ergo-1.0",
+          "amazon/ergo-1.0-2026-12-11",
           "anthropic/claude-fable-5-1",
           "anthropic/claude-fable-5-2",
           "anthropic/claude-haiku-5-5",
@@ -7477,7 +7495,7 @@
           "xiaomi/mimo-v2.6-pro",
           "zai/glm-5.3"
         ],
-        "rows": 38,
+        "rows": 39,
         "sourceUrls": ["https://www.vals.ai/benchmarks/mysterymechanism"],
         "versions": ["1"]
       },
@@ -8478,6 +8496,7 @@
         ],
         "profiles": [
           "[\"amazon/ergo-1.0\",\"max\",null,null,null,null,null,null]",
+          "[\"amazon/ergo-1.0-2026-12-11\",null,null,null,null,null,null,null]",
           "[\"anthropic/claude-fable-5-2\",\"high\",null,null,null,null,null,null]",
           "[\"anthropic/claude-haiku-5-5\",\"max\",null,null,null,null,null,null]",
           "[\"anthropic/claude-opus-5\",\"max\",null,null,null,null,null,null]",
@@ -8512,6 +8531,7 @@
         ],
         "rawLabels": [
           "amazon/ergo-1.0",
+          "amazon/ergo-1.0-2026-12-11",
           "anthropic/claude-fable-5-2",
           "anthropic/claude-haiku-5-5",
           "anthropic/claude-opus-5",
@@ -8544,7 +8564,7 @@
           "thinkingmachines/inkling-2-small",
           "xiaomi/mimo-v2.6-flash"
         ],
-        "rows": 32,
+        "rows": 33,
         "sourceUrls": ["https://www.vals.ai/benchmarks/science_index"],
         "versions": ["1.0"]
       },
@@ -9200,6 +9220,7 @@
           "[\"alibaba/qwen3.8-max-0902\",null,null,null,null,null,null,null]",
           "[\"alibaba/qwen4-max\",\"xhigh\",null,null,null,null,null,null]",
           "[\"amazon/ergo-1.0\",\"max\",null,null,null,null,null,null]",
+          "[\"amazon/ergo-1.0-2026-12-11\",\"max\",null,null,null,null,null,null]",
           "[\"ant/ling-3.0-flash-fin\",null,null,null,null,null,null,null]",
           "[\"anthropic/claude-fable-5\",\"max\",null,null,null,null,null,null]",
           "[\"anthropic/claude-fable-5-1\",\"max\",null,null,null,null,null,null]",
@@ -9298,6 +9319,7 @@
           "alibaba/qwen3.8-max-0902",
           "alibaba/qwen4-max",
           "amazon/ergo-1.0",
+          "amazon/ergo-1.0-2026-12-11",
           "ant/ling-3.0-flash-fin",
           "anthropic/claude-fable-5",
           "anthropic/claude-fable-5-1",
@@ -9387,7 +9409,7 @@
           "zai/glm-5.3-flash",
           "zai/glm-5.4"
         ],
-        "rows": 96,
+        "rows": 97,
         "sourceUrls": ["https://www.vals.ai/benchmarks/tax_agent_bench"],
         "versions": ["1"]
       },
@@ -10351,8 +10373,8 @@
       {
         "id": "terminal-bench-4-1",
         "includedRetainedRows": 0,
-        "includedRows": 0,
-        "metrics": ["accuracy:percent:true"],
+        "includedRows": 43,
+        "metrics": ["resolution-rate:percent:true"],
         "models": [
           "alibaba-qwen4-max",
           "amazon-ergo-1-0",
@@ -10393,6 +10415,7 @@
           "[\"alibaba/qwen3.8-max-0902\",null,null,null,null,null,null,null]",
           "[\"alibaba/qwen4-max\",\"xhigh\",null,null,null,null,null,null]",
           "[\"amazon/ergo-1.0\",\"max\",null,null,null,null,null,null]",
+          "[\"amazon/ergo-1.0-2026-12-11\",null,null,null,null,null,null,null]",
           "[\"anthropic/claude-fable-5-2\",\"high\",null,null,null,null,null,null]",
           "[\"anthropic/claude-haiku-5-5\",\"max\",null,null,null,null,null,null]",
           "[\"anthropic/claude-opus-5-5\",\"max\",null,null,null,null,null,null]",
@@ -10437,6 +10460,7 @@
           "alibaba/qwen3.8-max-0902",
           "alibaba/qwen4-max",
           "amazon/ergo-1.0",
+          "amazon/ergo-1.0-2026-12-11",
           "anthropic/claude-fable-5-2",
           "anthropic/claude-haiku-5-5",
           "anthropic/claude-opus-5-5",
@@ -10477,7 +10501,7 @@
           "zai/glm-5.3-flash",
           "zai/glm-5.4"
         ],
-        "rows": 42,
+        "rows": 43,
         "sourceUrls": ["https://www.vals.ai/benchmarks/terminal-bench-4-1"],
         "versions": ["4.1"]
       },
@@ -10535,6 +10559,7 @@
           "[\"alibaba/qwen3.8-27b\",\"xhigh\",null,\"Mini-SWE-agent\",null,null,null,null]",
           "[\"alibaba/qwen3.8-max\",null,null,\"Mini-SWE-agent\",null,null,null,null]",
           "[\"amazon/ergo-1.0\",\"max\",null,\"Mini-SWE-agent\",null,null,null,null]",
+          "[\"amazon/ergo-1.0-2026-12-11\",null,null,\"Mini-SWE-agent\",null,null,null,null]",
           "[\"anthropic/claude-fable-5\",\"max\",null,\"Mini-SWE-agent\",null,null,null,null]",
           "[\"anthropic/claude-fable-5-1\",\"max\",null,\"Mini-SWE-agent\",null,null,null,null]",
           "[\"anthropic/claude-fable-5-2\",\"high\",null,\"Mini-SWE-agent\",null,null,null,null]",
@@ -10588,6 +10613,7 @@
           "alibaba/qwen3.8-27b",
           "alibaba/qwen3.8-max",
           "amazon/ergo-1.0",
+          "amazon/ergo-1.0-2026-12-11",
           "anthropic/claude-fable-5",
           "anthropic/claude-fable-5-1",
           "anthropic/claude-fable-5-2",
@@ -10637,7 +10663,7 @@
           "zai/glm-5.3",
           "zai/glm-5.3-flash"
         ],
-        "rows": 51,
+        "rows": 52,
         "sourceUrls": ["https://www.vals.ai/benchmarks/terminal-bench-science"],
         "versions": ["0.1"]
       },
@@ -10730,6 +10756,7 @@
         ],
         "profiles": [
           "[\"amazon/ergo-1.0\",\"max\",null,null,null,null,null,null]",
+          "[\"amazon/ergo-1.0-2026-12-11\",\"max\",null,null,null,null,null,null]",
           "[\"anthropic/claude-fable-5-2\",\"high\",null,null,null,null,null,null]",
           "[\"anthropic/claude-haiku-5-5\",\"max\",null,null,null,null,null,null]",
           "[\"anthropic/claude-opus-5-5\",\"max\",null,null,null,null,null,null]",
@@ -10763,6 +10790,7 @@
         ],
         "rawLabels": [
           "amazon/ergo-1.0",
+          "amazon/ergo-1.0-2026-12-11",
           "anthropic/claude-fable-5-2",
           "anthropic/claude-haiku-5-5",
           "anthropic/claude-opus-5-5",
@@ -10794,7 +10822,7 @@
           "zai/glm-5.3-flash",
           "zai/glm-5.4"
         ],
-        "rows": 31,
+        "rows": 32,
         "sourceUrls": ["https://www.vals.ai/benchmarks/vals_index"],
         "versions": ["2.3"]
       },
@@ -11409,7 +11437,7 @@
       {
         "id": "vibe-code-bench-v1-1-1",
         "includedRetainedRows": 0,
-        "includedRows": 56,
+        "includedRows": 57,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "alibaba-qwen4-max",
@@ -11461,6 +11489,7 @@
           "[\"alibaba/qwen3.8-max-0902\",null,null,\"OpenHands\",null,null,null,null]",
           "[\"alibaba/qwen4-max\",\"xhigh\",null,\"OpenHands\",null,null,null,null]",
           "[\"amazon/ergo-1.0\",\"max\",null,\"OpenHands\",null,null,null,null]",
+          "[\"amazon/ergo-1.0-2026-12-11\",\"max\",null,\"OpenHands\",null,null,null,null]",
           "[\"anthropic/claude-fable-5\",\"max\",null,\"OpenHands\",null,null,null,null]",
           "[\"anthropic/claude-fable-5-1\",\"max\",null,\"OpenHands\",null,null,null,null]",
           "[\"anthropic/claude-fable-5-2\",\"high\",null,\"OpenHands\",null,null,null,null]",
@@ -11519,6 +11548,7 @@
           "alibaba/qwen3.8-max-0902",
           "alibaba/qwen4-max",
           "amazon/ergo-1.0",
+          "amazon/ergo-1.0-2026-12-11",
           "anthropic/claude-fable-5",
           "anthropic/claude-fable-5-1",
           "anthropic/claude-fable-5-2",
@@ -11573,7 +11603,7 @@
           "zai/glm-5.3-flash",
           "zai/glm-5.4"
         ],
-        "rows": 56,
+        "rows": 57,
         "sourceUrls": ["https://www.vals.ai/benchmarks/vibe-code-v1-1-1"],
         "versions": ["1.1.1"]
       },
@@ -11686,7 +11716,7 @@
         "versions": ["1"]
       }
     ],
-    "observedAt": "2026-12-12T03:02:19.307Z",
+    "observedAt": "2026-12-13T09:28:03.193Z",
     "sourceId": "vals-ai"
   }
 }

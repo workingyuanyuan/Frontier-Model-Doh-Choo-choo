@@ -8,7 +8,7 @@
 - Models evidence: `sha256:87baf3f08a5a98a4682a7f67bb94a68c6fdeb140501bd228ae405748576c50c9`
 - Datasets evidence: `sha256:ad1595f5e707a715afe36f49d918c5de085a11246ae53029dfead5ecc17731b6`
 - Page evidence: `sha256:5fd2c7dfaf7110b25ec2c5b0c7aeea9d0963148fdcfe71b12acf1860802e477d`
-- Observed at: 2026-12-12T03:02:08.387Z
+- Observed at: 2026-12-13T09:24:39.031Z
 
 ## Exact counts
 
@@ -184,6 +184,16 @@ Effort tiers are derived from the model display name trailing parentheticals usi
 - Qwen3-235B-A22B Instruct (25/07)
 - Tiny Recursion Model (TRM)
 - Yi-Chia Chen @ Fields Model
+
+## Snapshot delta
+
+| Check | Previous | Refreshed | Delta |
+|---|---:|---:|---:|
+| Candidate rows | 324 | 324 | +0 |
+| Cost records | 324 | 324 | +0 |
+| Canonically unresolved models | 118 | 118 | +0 |
+
+Previous content-addressed artifacts remain preserved; this report compares the prior tracked snapshot with the refreshed snapshot.
 
 <!-- C6-EFFORT-INFERENCE:START -->
 ## C6 effort inference — PENDING USER REVIEW
