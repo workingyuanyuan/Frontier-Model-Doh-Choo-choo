@@ -10,7 +10,7 @@
 - `data/mappings/` 中會被讀取的 mapping（模型、benchmark、品質政策、前沿身分、來源白名單）
 - `packages/benchmark-data/src/` 的計分或建置程式
 
-這個命令會依序完成：核對來源與 artifact → 驗證證據庫 → 產生前沿集合並檢查 audit → 重建 `current.json` → 確認產品可由輸入重現 → 單元測試 → 建置靜態網頁 → 執行 e2e。結果寫入 `artifacts/releases/<run-id>/`，包含 `receipt.json`、`report.md` 與各步驟的 log。
+這個命令會依序完成：核對來源與 artifact → 驗證證據庫 → 產生前沿集合並檢查 audit → 重建 `current.json` → 確認產品可由輸入重現 → 單元測試 → 建置靜態網頁 → 執行 e2e，完成後把原始檔種子包匯出到異機目的地（失敗只警告，見 [OPERATIONS §8](docs/OPERATIONS.md#異機種子包)）。結果寫入 `artifacts/releases/<run-id>/`，包含 `receipt.json`、`report.md` 與各步驟的 log。
 
 - **完成**：命令退出碼為 0，且 receipt 的 `status` 為 `complete`。接著依 `report.md` 撰寫 `docs/refresh/<日期>.md`（格式見 [OPERATIONS §6](docs/OPERATIONS.md#6-提交與部署)），附上由另一個代理完成的抽查結果。抽查不交給使用者；沒有重大變更時由代理直接提交並推上 GitHub，有重大變更才請使用者審核（見下節）。
 - **失敗**：修正原因後重跑；無法修正時，把 receipt、失敗步驟與錯誤訊息交給使用者，不可宣稱已完成。

@@ -93,6 +93,15 @@ pnpm evidence recover
 
 備份包含一致的 SQLite 副本、登記的原始檔與 SHA-256 manifest。還原先核對備份，再寫入指定 root；路徑以專案相對路徑保存。備份目的地使用新目錄，完整還原使用沒有既存資料庫的目錄。還原後可選取 snapshot 匯出。程式碼與人工設定由相應 Git checkout 提供。
 
+只為了在另一台裝置延續作業時，不必搬完整備份，改用種子包：
+
+```bash
+pnpm evidence seed-export --directory /path/to/seed
+pnpm evidence seed-import --directory /path/to/seed
+```
+
+`seed-export` 只複製工作樹來源快照引用的原始檔，`seed-import` 核對後寫入並執行 `init`。目錄結構、自動匯出與接手步驟見 [OPERATIONS §8](OPERATIONS.md#異機種子包) 與 [§1](OPERATIONS.md#在另一台裝置接手)。
+
 SQLite 交易保護紀錄；匯出使用可恢復的寫入紀錄。下次開啟 store 時自動完成待處理匯出，來源命令中斷則恢復基準。`recover` 執行恢復後再核對內容與引用。資料庫 `user_version` 管理 schema 版本，較新且不支援的版本會拒絕開啟；升級前應備份。
 
 Linux／WSL 在 Linux 檔案系統執行上述命令。Windows 使用同版本 Node.js 與 pnpm，在 PowerShell 執行相同命令並替換路徑；在目標平台重新安裝依賴。備份與還原透過 CLI 搬移，避免複製使用中的 SQLite WAL 檔案。

@@ -155,6 +155,14 @@ export const defaultPresetInferences = (root, product) => {
 const list = (values) =>
   values.length === 0 ? '—' : values.map((value) => `\`${value}\``).join(', ');
 
+/** One line on the off-site evidence seed (OPERATIONS §8); a failure needs a rerun. */
+export const describeSeed = (seed) => {
+  if (seed.status === 'exported')
+    return `exported ${seed.blobs} files (${seed.copied} new) to \`${seed.directory}\``;
+  if (seed.status === 'skipped') return `skipped (${seed.reason})`;
+  return `**failed**: ${seed.error} — rerun \`pnpm evidence seed-export --directory <dir>\` (log \`${seed.log}\`)`;
+};
+
 export const renderReleaseMarkdown = ({
   receipt,
   diff,
@@ -168,6 +176,7 @@ export const renderReleaseMarkdown = ({
     `- versionId: \`${diff?.versionId.before ?? receipt.previousVersionId}\` → \`${diff?.versionId.after ?? receipt.versionId}\``,
     `- HEAD: \`${receipt.head}\`; started ${receipt.startedAt}; finished ${receipt.finishedAt}`,
     `- Baseline copy: \`${receipt.baselineDir}\``,
+    ...(receipt.seed ? [`- Evidence seed: ${describeSeed(receipt.seed)}`] : []),
     '',
     '## Steps',
     '',

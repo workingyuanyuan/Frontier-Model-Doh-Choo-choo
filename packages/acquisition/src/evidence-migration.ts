@@ -12,7 +12,7 @@ const git = (root: string, args: string[]): string =>
     maxBuffer: 128 * 1024 * 1024,
   });
 
-function readSourceFiles(
+export function readSourceFiles(
   root: string,
   sourceId: string,
 ): Record<string, string> {
@@ -23,6 +23,20 @@ function readSourceFiles(
       .map(({ name }) => [name, readFileSync(join(directory, name), 'utf8')])
       .sort(([a], [b]) => a!.localeCompare(b!)),
   );
+}
+
+/** Source directories whose snapshot `init` imports: those with an evidence index. */
+export function retainedSourceIds(root: string): string[] {
+  return readdirSync(join(root, 'data', 'sources'), { withFileTypes: true })
+    .filter(
+      (entry) =>
+        entry.isDirectory() &&
+        existsSync(
+          join(root, 'data', 'sources', entry.name, 'evidence-index.json'),
+        ),
+    )
+    .map(({ name }) => name)
+    .sort();
 }
 
 /** Import retained snapshots only. Availability is checked before importing history. */
@@ -36,18 +50,7 @@ export function migrateEvidence(
   } = {},
 ) {
   const started = performance.now();
-  const sources = readdirSync(join(root, 'data', 'sources'), {
-    withFileTypes: true,
-  })
-    .filter(
-      (entry) =>
-        entry.isDirectory() &&
-        existsSync(
-          join(root, 'data', 'sources', entry.name, 'evidence-index.json'),
-        ),
-    )
-    .map(({ name }) => name)
-    .sort();
+  const sources = retainedSourceIds(root);
   let historicalImported = 0;
   let historicalUnavailable = 0;
   let commitsVisited = 0;

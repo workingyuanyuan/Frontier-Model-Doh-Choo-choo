@@ -317,7 +317,9 @@ const referenceValues = (
     if (file.endsWith('.json')) walk(file, JSON.parse(contents), '');
   return refs;
 };
-const embeddedRecords = (files: Record<string, string>): EvidenceRecord[] => {
+export const embeddedRecords = (
+  files: Record<string, string>,
+): EvidenceRecord[] => {
   const records = new Map<string, EvidenceRecord>();
   const walk = (value: unknown): void => {
     if (Array.isArray(value)) value.forEach(walk);
