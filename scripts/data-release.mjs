@@ -22,6 +22,7 @@ import {
 } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { parseEnv } from 'node:util';
 
 import {
   CONSUMED_MAPPINGS,
@@ -34,6 +35,7 @@ import {
 } from './release-state.mjs';
 import {
   defaultPresetInferences,
+  describeSeed,
   diffProducts,
   renderReleaseMarkdown,
 } from './release-report.mjs';
@@ -126,6 +128,69 @@ const STEPS = [
     env: { DATA_RELEASE: '1' },
   },
 ];
+
+/**
+ * Per-machine destination of the off-site evidence seed (OPERATIONS §8):
+ * EVIDENCE_SEED_DIR from the environment, else from the gitignored .env.local.
+ * Only that key is read, so API keys there never reach the release's children.
+ */
+const seedDirectory = () => {
+  if (process.env.EVIDENCE_SEED_DIR) return process.env.EVIDENCE_SEED_DIR;
+  const local = join(root, '.env.local');
+  if (!existsSync(local)) return null;
+  return parseEnv(readFileSync(local, 'utf8')).EVIDENCE_SEED_DIR || null;
+};
+
+/**
+ * Copies the raw files the verified sources cite to the seed directory. It
+ * runs only after a complete release and never changes its status: a missing
+ * mount must not block a data release, so a failure is reported instead.
+ */
+const exportSeed = async (runDir) => {
+  const directory = seedDirectory();
+  if (!directory)
+    return { status: 'skipped', reason: 'EVIDENCE_SEED_DIR is not set' };
+  const log = `${runDir}/logs/seed.log`;
+  try {
+    const code = await runCommand(
+      tsx(
+        'packages/acquisition/src/evidence-cli.ts',
+        'seed-export',
+        '--directory',
+        directory,
+      ),
+      {},
+      join(root, log),
+    );
+    const output = JSON.parse(
+      readFileSync(join(root, log), 'utf8').trim().split('\n').at(-1),
+    );
+    if (code !== 0 || !output.result)
+      return {
+        status: 'failed',
+        directory,
+        log,
+        error: output.error?.message ?? `exit ${code}`,
+      };
+    const { blobs, bytes, copied, manifest } = output.result;
+    return {
+      status: 'exported',
+      directory,
+      log,
+      blobs,
+      bytes,
+      copied,
+      manifest,
+    };
+  } catch (error) {
+    return {
+      status: 'failed',
+      directory,
+      log,
+      error: error instanceof Error ? error.message : String(error),
+    };
+  }
+};
 
 /** Resolves with the exit code; spawn or log failures reject into the step. */
 const runCommand = (command, env, logPath) =>
@@ -328,6 +393,8 @@ export const runRelease = async () => {
     receipt.versionId = readJson('data/product/current.json').versionId;
     receipt.exportDigest = builtExport;
     receipt.status = 'complete';
+    console.log('▶ seed: Export the evidence seed');
+    receipt.seed = await exportSeed(runDir);
   } catch (error) {
     receipt.status = 'failed';
     receipt.error ??= error instanceof Error ? error.message : String(error);
@@ -369,6 +436,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
         `✔ Release complete: ${receipt.versionId}`,
         `  Receipt: ${runDir}/receipt.json`,
         `  Change report: ${runDir}/report.md`,
+        `  Evidence seed: ${describeSeed(receipt.seed)}`,
         '  Next: write docs/refresh/<date>.md from the change report and have another',
         '  agent spot-check it (OPERATIONS §6). Commit and open a PR only when there are',
         '  no significant changes; otherwise stop for user review.',

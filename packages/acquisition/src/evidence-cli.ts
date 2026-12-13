@@ -5,6 +5,7 @@ import { pathToFileURL } from 'node:url';
 
 import { EvidenceStore, type EvidenceQuery } from './evidence-store.js';
 import { migrateEvidence } from './evidence-migration.js';
+import { exportSeed, importSeed } from './evidence-seed.js';
 import { getWorkspaceRoot } from './refresh-utils.js';
 
 const COMMANDS = [
@@ -22,6 +23,8 @@ const COMMANDS = [
   'backup',
   'restore',
   'recover',
+  'seed-export',
+  'seed-import',
 ] as const;
 const ALLOWED = new Set([
   'root',
@@ -140,6 +143,31 @@ export function runEvidenceCommand(args: string[]): {
       return { value, code: value.ok ? 0 : 2 };
     } finally {
       restored.close();
+    }
+  }
+  if (command === 'seed-export')
+    return {
+      value: exportSeed(
+        root,
+        resolve(getWorkspaceRoot(), required('directory')),
+      ),
+      code: 0,
+    };
+  if (command === 'seed-import') {
+    const imported = importSeed(
+      root,
+      resolve(getWorkspaceRoot(), required('directory')),
+    );
+    const store = new EvidenceStore(root, db);
+    try {
+      const init = migrateEvidence(root, store);
+      const ok = init.verification.ok && imported.uncovered.length === 0;
+      return {
+        value: { ...imported, verification: init.verification },
+        code: ok ? 0 : 2,
+      };
+    } finally {
+      store.close();
     }
   }
   const store = new EvidenceStore(root, db);

@@ -52,7 +52,23 @@ pnpm install --frozen-lockfile
 
 使用 Linux 內安裝的 Node.js 與專案指定的 pnpm 11.7.0。在專案根目錄執行 `./start-bench-review.sh`，腳本會依 lockfile 安裝依賴、編譯 `benchmark-data`，再啟動 `http://localhost:4000`；可傳入 port 作為第一個參數。開啟瀏覽器驗收，按 `Ctrl+C` 停止服務。
 
-跨作業系統搬移時，在目標環境重新安裝依賴與產生建置輸出。WSL 專案建議放在 Linux 檔案系統中。來源作業需要的 `artifacts/` 與 `.env.local` 受 Git 忽略，須另外搬移；其中 artifact 保存規則見 §8，AA API 金鑰用途見 §2。
+跨作業系統搬移時，在目標環境重新安裝依賴與產生建置輸出。WSL 專案建議放在 Linux 檔案系統中。來源作業需要的 `artifacts/` 與 `.env.local` 受 Git 忽略：`artifacts/` 用下節的種子包帶過去，`.env.local` 手動搬移且不可放上雲端硬碟（AA API 金鑰用途見 §2）。
+
+### 在另一台裝置接手
+
+新 clone 沒有來源引用的原始檔與證據庫，`pnpm data:release` 會在第一步 `sources` 失敗。依序執行：
+
+```bash
+pnpm install --frozen-lockfile
+pnpm --filter './packages/*' build   # pnpm evidence 需要兩個 package 的 dist/
+pnpm evidence seed-import --directory <種子包目錄>
+pnpm exec playwright install --with-deps chromium
+pnpm data:release
+```
+
+種子包由上一台機器的 release 自動匯出（§8）。`seed-import` 先核對每個檔案的 SHA-256 與大小，全部相符才寫入 `artifacts/sha256/`，再執行 `evidence init`；有缺檔或不符時不寫入任何檔案。結果的 `uncovered` 不為空，表示目前 checkout 比種子包新：回原機執行 `pnpm evidence seed-export --directory <目錄>`，等雲端同步完成再匯入。
+
+種子包只含延續每日作業所需的檔案，不含採集歷史、舊快照與 `artifacts/research/`。兩台裝置不可同時做資料更新：換手前，原機先完成提交與匯出。
 
 Linux 瀏覽器測試首次執行前，安裝 Chromium 與系統函式庫；系統套件安裝可能要求 sudo 密碼：
 
@@ -483,11 +499,21 @@ CI 的支援路徑只允許 schema、資料 builder、三個新 workspace、靜�
 
 每次成功擷取後，依本次快照 Evidence 的 `artifactPath` 回讀本機原始檔，核對 SHA-256 與 `byteLength`；全部相符才算完成 artifact 保存驗證。`artifacts/` 不進 Git，Evidence metadata 不能取代原始 artifact。若本次快照所需檔案缺失、無法讀寫或完整性不符，新快照不得標為驗證完成；報告須列出具體路徑與失敗證據。
 
-現行流程未要求第二份外部備份，也未定義遠端儲存服務或同步命令。本機保存與上述驗證完成，即滿足本節要求；不得僅因沒有外部同步位置而判定使用者欠缺儲存設定或阻擋完成。另有使用者明確要求或已核准的備份政策時，才依其指定的目的地、操作方式與驗收條件執行額外備份。
+### 異機種子包
+
+`pnpm data:release` 完成（`complete`）後，會把目前來源快照引用的原始檔匯出到 `EVIDENCE_SEED_DIR`，供另一台裝置接手（§1）。目的地每台機器各自設定，放在環境變數或受 Git 忽略的 `.env.local`，不寫進 repo。原始檔不得放進 Git：repo 公開，內容來自上游網站。
+
+種子包目錄：`blobs/<artifactPath>` 存原始檔，`manifests/<時間>.json` 每次匯出一份，最新一份另存 `latest.json`（最後寫入）。保留最近 30 份 manifest 與它們引用的檔案；檔名依內容雜湊，重複匯出只複製新檔。集合由工作樹 `data/sources` 中所有 Evidence 紀錄的 `artifactPath` 決定，與 `evidence init` 登記的範圍相同，不取自本機證據庫。
+
+- 未設定目的地：略過，不影響 release。
+- 匯出失敗（例如雲端磁碟未掛載）：release 狀態不變，receipt 的 `seed` 欄位與 `report.md` 寫明原因。修好後執行 `pnpm evidence seed-export --directory <目錄>`，並在刷新報告註明。
+- 來源引用的檔案缺失或雜湊不符時，`seed-export` 拒絕匯出。
+
+種子包不是完整備份：採集歷史、舊快照與 `artifacts/research/` 只在本機，完整備份用 `pnpm evidence backup`（[證據儲存](EVIDENCE_STORE.md#備份還原與中斷恢復)）。沒有設定種子包目的地的環境，本機保存與上述驗證完成即滿足本節要求。
 
 ## 9. 已移除命令
 
-任何 `db:*`、Compose、migration、seed、Edition、LiveBench ingest／score／promote、舊 weekly Worker、舊 Web E2E 或 video render 命令都屬已移除流程。不要在 runbook、CI 或故障排除中恢復；需要新能力時，應在目前三個 workspace 與靜態資料邊界內另行設計。
+任何 `db:*`、Compose、migration、資料庫 seed（不含 §8 的 `evidence seed-export`／`seed-import`）、Edition、LiveBench ingest／score／promote、舊 weekly Worker、舊 Web E2E 或 video render 命令都屬已移除流程。不要在 runbook、CI 或故障排除中恢復；需要新能力時，應在目前三個 workspace 與靜態資料邊界內另行設計。
 
 ## 10. 任務與文件維護
 
