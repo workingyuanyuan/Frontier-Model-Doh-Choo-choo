@@ -42,8 +42,9 @@
 - Matched: 69
 - Vendor preview rows absent from reference: 15
 - Excluded: 41
-- Cursor's live chart now shows CursorBench 4.1 (sha256:0af77e27e906d77bc14ecbc3fe4a1ae75c5adf92299cf7e1ce065e7525f9cd50, retrieved 2026-12-12T03:02:36.169Z). CursorBench 4.0 rows are cross-checked against the last reviewed 4.0 capture (sha256:b408dbffdabb64f17648ddb4e6b1cae2a0765f8010bd80924a3ae20b853dff8a, retrieved 2026-11-18T04:58:48.889Z).
+- Cursor's live chart now shows CursorBench 4.1 (sha256:4d88e81be3b1b2f5aef4d99487a0000366288f9c6dec906bc2b4419215e7a652, retrieved 2026-12-13T09:26:55.828Z). CursorBench 4.0 rows are cross-checked against the last reviewed 4.0 capture (sha256:b408dbffdabb64f17648ddb4e6b1cae2a0765f8010bd80924a3ae20b853dff8a, retrieved 2026-11-18T04:58:48.889Z).
 - Per-row references and rounding decisions: [cross-checks.json](cross-checks.json).
+- Research: [vendor release review](../../../docs/refresh/2026-10-02-vendor-releases.md).
 
 <!-- C6-EFFORT-INFERENCE:START -->
 ## C6 effort inference — PENDING USER REVIEW

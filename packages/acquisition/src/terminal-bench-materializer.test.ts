@@ -110,6 +110,49 @@ describe('Terminal-Bench materializer', () => {
     ]);
   });
 
+  it('reads a pending query whose data is streamed as a separate flight row', () => {
+    const data = JSON.stringify({
+      leaderboard: {
+        package: 'terminal-bench/terminal-bench',
+        name: '4-1-0',
+        title: 'Terminal-Bench 4.1',
+        updated_at: '2026-12-12T05:30:27.410125+00:00',
+        rank_by: [{ accessor: 'metrics.accuracy', direction: 'desc' }],
+      },
+      rows: ROWS,
+    });
+    const query = (id: string) =>
+      JSON.stringify({
+        state: {
+          data: '$undefined',
+          dataUpdateCount: 0,
+          status: 'pending',
+          fetchStatus: 'fetching',
+        },
+        queryKey: ['leaderboard', 'terminal-bench/terminal-bench', '4-1-0'],
+        queryHash: '["leaderboard","terminal-bench/terminal-bench","4-1-0"]',
+        promise: `$@${id}`,
+      });
+    const html = (flight: string) =>
+      `<script>self.__next_f.push([1,${JSON.stringify(flight)}])</script>`;
+    const streamed = materializeTerminalBench(
+      html(`1d:[${query('28')}]\n28:${data}\n`),
+      context,
+    );
+    expect(streamed.candidates.map((c) => c.normalizedScore)).toEqual(
+      materializeTerminalBench(page(), context).candidates.map(
+        (c) => c.normalizedScore,
+      ),
+    );
+    // The promise must resolve to exactly one leaderboard row.
+    expect(() =>
+      materializeTerminalBench(
+        html(`1d:[${query('29')}]\n28:${data}\n`),
+        context,
+      ),
+    ).toThrow(/exactly one/u);
+  });
+
   it('rejects a reviewed short name whose vendor link changed', () => {
     const rows = [
       row(

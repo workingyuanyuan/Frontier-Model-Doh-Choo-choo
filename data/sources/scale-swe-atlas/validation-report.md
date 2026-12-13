@@ -1,8 +1,8 @@
 # Scale SWE Atlas acquisition validation
 
 - Source https://scale.com/leaderboard/swe-atlas
-- Observed 2026-12-12T03:01:39.676Z
-- Evidence `sha256:533603270564010e134519ae39cb685c69fc7d9f1328f5e1455f4e9c7dcf284f`
+- Observed 2026-12-13T09:24:14.126Z
+- Evidence `sha256:3d8cde390f252772cefcfa58898670f3076935058981474c1d95245144f2aa68`
 - Rendered Overall rows 34; embedded Overall rows 34; candidates 34.
 - Embedded variant populations: {"overall":34,"qna":34,"testwriting":34,"refactoring":34}.
 - Only Overall contributes one SWE Atlas v1.1 score per model. QnA, Test Writing and Refactoring remain in the raw HTML artifact.

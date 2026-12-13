@@ -97,21 +97,21 @@
       "version": null
     }
   ],
-  "checkedAt": "2026-12-12T03:02:03.209Z",
+  "checkedAt": "2026-12-13T09:24:34.374Z",
   "evidence": {
-    "artifactPath": "artifacts/sha256/a8/a8ff8f4788cb1d03e631e84621fae42aaa4f900ab0019e00439d7351305d8fee.html",
-    "byteLength": 1346780,
+    "artifactPath": "artifacts/sha256/dd/dd094504587ec58c18c251ebe9e9d05ca113066ecb00a6d3d5470d41d6bc8cc3.html",
+    "byteLength": 1371592,
     "finalUrl": "https://surgehq.ai/benchmarks",
-    "id": "sha256:a8ff8f4788cb1d03e631e84621fae42aaa4f900ab0019e00439d7351305d8fee",
+    "id": "sha256:dd094504587ec58c18c251ebe9e9d05ca113066ecb00a6d3d5470d41d6bc8cc3",
     "mediaType": "text/html",
     "metadata": {
       "captureScope": "benchmark directory change detection"
     },
     "method": "DOM",
     "requestUrl": "https://surgehq.ai/benchmarks",
-    "retrievedAt": "2026-12-12T03:02:03.209Z",
+    "retrievedAt": "2026-12-13T09:24:34.374Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:a8ff8f4788cb1d03e631e84621fae42aaa4f900ab0019e00439d7351305d8fee",
+    "sha256": "sha256:dd094504587ec58c18c251ebe9e9d05ca113066ecb00a6d3d5470d41d6bc8cc3",
     "sourceId": "surge-gdp-xlsx"
   },
   "schemaVersion": "source-monitor-state-v1",
@@ -120,7 +120,7 @@
       {
         "id": "gdp-xlsx",
         "includedRetainedRows": 0,
-        "includedRows": 37,
+        "includedRows": 39,
         "metrics": ["mean-reward:percent:true"],
         "models": [
           "alibaba-qwen3-8-max",
@@ -149,12 +149,14 @@
           "openai-gpt-6-1-sol",
           "openai-gpt-6-2-astra",
           "openai-gpt-6-2-sol",
+          "openai-gpt-6-3-astra",
           "openai-gpt-6-astra",
           "openai-gpt-6-luna",
           "openai-gpt-6-sol",
           "reflection-beam-1-0",
           "thinking-machines-inkling-2-small",
-          "xai-grok-4-7"
+          "xai-grok-4-7",
+          "zai-glm-5-4"
         ],
         "profiles": [
           "[\"Beam 1.0 (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
@@ -167,12 +169,14 @@
           "[\"DeepSeek V4.1 Flash 1017 (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
           "[\"Ergo 1.0 (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
           "[\"GLM 5.3 (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
+          "[\"GLM 5.4 (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
           "[\"GPT 6 Astra (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
           "[\"GPT 6 Luna (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
           "[\"GPT 6 Sol (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
           "[\"GPT 6.1 Sol (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
           "[\"GPT 6.2 Astra (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
           "[\"GPT 6.2 Sol (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
+          "[\"GPT 6.3 Astra (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
           "[\"Gemini 3.1 Pro (High reasoning)\",\"high\",\"High reasoning\",null,null,null,5,null]",
           "[\"Gemini 3.8 Flash (High reasoning)\",\"high\",\"High reasoning\",null,null,null,5,null]",
           "[\"Gemini 4 Argon (High reasoning)\",\"high\",\"High reasoning\",null,null,null,5,null]",
@@ -206,12 +210,14 @@
           "DeepSeek V4.1 Flash 1017 (Max reasoning)",
           "Ergo 1.0 (Max reasoning)",
           "GLM 5.3 (Max reasoning)",
+          "GLM 5.4 (Max reasoning)",
           "GPT 6 Astra (Max reasoning)",
           "GPT 6 Luna (Max reasoning)",
           "GPT 6 Sol (Max reasoning)",
           "GPT 6.1 Sol (Max reasoning)",
           "GPT 6.2 Astra (Max reasoning)",
           "GPT 6.2 Sol (Max reasoning)",
+          "GPT 6.3 Astra (Max reasoning)",
           "Gemini 3.1 Pro (High reasoning)",
           "Gemini 3.8 Flash (High reasoning)",
           "Gemini 4 Argon (High reasoning)",
@@ -234,12 +240,12 @@
           "Qwen 3.8 Max (xHigh reasoning)",
           "Qwen 4 Max (xHigh reasoning)"
         ],
-        "rows": 37,
+        "rows": 39,
         "sourceUrls": ["https://surgehq.ai/benchmarks/gdp-xlsx"],
         "versions": ["(unknown)"]
       }
     ],
-    "observedAt": "2026-12-12T03:02:02.960Z",
+    "observedAt": "2026-12-13T09:24:34.157Z",
     "sourceId": "surge-gdp-xlsx"
   }
 }

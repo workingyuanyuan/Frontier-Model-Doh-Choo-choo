@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "data-release-receipt-v1",
+  "runId": "2026-12-13T09-51-15-896Z",
+  "status": "complete",
+  "failedStep": null,
+  "error": null,
+  "head": "a6bbe02b6502d0abc343c48238c133efa386da3d",
+  "startedAt": "2026-12-13T09:51:15.896Z",
+  "finishedAt": "2026-12-13T09:54:32.575Z",
+  "baselineDir": "artifacts/releases/2026-12-13T09-51-15-896Z/baseline",
+  "previousVersionId": "sha256:8a4b7c254531e766eca164190bf0d984f41fffaa0a8c25fb419e31dc898fab68",
+  "versionId": "sha256:a8d8aed7823ba1d635db18956ed15fad4e5937d91022d88939ec1778aeb46fe3",
+  "basePath": "",
+  "steps": [
+    {
+      "id": "sources",
+      "command": null,
+      "exitCode": 0,
+      "ms": 244,
+      "log": null
+    },
+    {
+      "id": "evidence",
+      "command": "node --import tsx packages/acquisition/src/evidence-cli.ts verify",
+      "exitCode": 0,
+      "ms": 1638,
+      "log": "artifacts/releases/2026-12-13T09-51-15-896Z/logs/evidence.log"
+    },
+    {
+      "id": "frontier",
+      "command": "node --import tsx packages/benchmark-data/src/generate-frontier-set.ts .",
+      "exitCode": 0,
+      "ms": 785,
+      "log": "artifacts/releases/2026-12-13T09-51-15-896Z/logs/frontier.log"
+    },
+    {
+      "id": "product",
+      "command": "node --import tsx packages/benchmark-data/src/cli.ts build-workspace .",
+      "exitCode": 0,
+      "ms": 1489,
+      "log": "artifacts/releases/2026-12-13T09-51-15-896Z/logs/product.log"
+    },
+    {
+      "id": "fresh",
+      "command": "node --import tsx packages/benchmark-data/src/cli.ts verify-fresh .",
+      "exitCode": 0,
+      "ms": 1663,
+      "log": "artifacts/releases/2026-12-13T09-51-15-896Z/logs/fresh.log"
+    },
+    {
+      "id": "tests",
+      "command": "pnpm test",
+      "exitCode": 0,
+      "ms": 9580,
+      "log": "artifacts/releases/2026-12-13T09-51-15-896Z/logs/tests.log"
+    },
+    {
+      "id": "site",
+      "command": "pnpm --filter @llm-bench/bench build",
+      "exitCode": 0,
+      "ms": 9190,
+      "log": "artifacts/releases/2026-12-13T09-51-15-896Z/logs/site.log"
+    },
+    {
+      "id": "e2e",
+      "command": "pnpm e2e",
+      "exitCode": 0,
+      "ms": 171500,
+      "log": "artifacts/releases/2026-12-13T09-51-15-896Z/logs/e2e.log"
+    }
+  ],
+  "inputsDigest": "sha256:227a56340ffde169114fc3aecb494c32add2cd6e44542c48a9926429b4b6bc00",
+  "outputsDigest": "sha256:7b61a62f670fac5b008f79db9524788b355f17435a7212d53b68225ef824a8f9",
+  "implementationDigest": "sha256:80738d92d41071ee06e225dd2e01ebb2dd71817547217f671e40f222fa75c737",
+  "exportDigest": "sha256:e6eb16f3210e02481989d296ae97425a01aab604dd05db83caae6b0d573d9abc",
+  "seed": {
+    "status": "failed",
+    "directory": "/mnt/g/我的雲端硬碟/Frontier-Model-Doh-Choo-choo/evidence-seed",
+    "log": "artifacts/releases/2026-12-13T09-51-15-896Z/logs/seed.log",
+    "error": "Seed directory does not exist (cloud drive not mounted?): /mnt/g/我的雲端硬碟/Frontier-Model-Doh-Choo-choo/evidence-seed. Create it once by hand."
+  }
+}

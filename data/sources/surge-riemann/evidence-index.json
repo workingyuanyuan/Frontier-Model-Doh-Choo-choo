@@ -1,5 +1,22 @@
 [
   {
+    "artifactPath": "artifacts/sha256/1b/1b3ed1d9c1419a2b6292415d88a7c7ab1f0fbc62630953ac644e6764c33708c1.html",
+    "byteLength": 711060,
+    "finalUrl": "https://surgehq.ai/benchmarks/riemann-bench",
+    "id": "sha256:1b3ed1d9c1419a2b6292415d88a7c7ab1f0fbc62630953ac644e6764c33708c1",
+    "mediaType": "text/html",
+    "metadata": {
+      "renderedRows": 31,
+      "scope": "main leaderboard"
+    },
+    "method": "DOM",
+    "requestUrl": "https://surgehq.ai/benchmarks/riemann-bench",
+    "retrievedAt": "2026-12-13T09:24:27.992Z",
+    "schemaVersion": "evidence-record-v1",
+    "sha256": "sha256:1b3ed1d9c1419a2b6292415d88a7c7ab1f0fbc62630953ac644e6764c33708c1",
+    "sourceId": "surge-riemann"
+  },
+  {
     "artifactPath": "artifacts/sha256/3f/3fcc838de91500db5c7b7ffdf3772a985e4d1bb014798fd9516158555e03d1f8.html",
     "byteLength": 415492,
     "finalUrl": "https://surgehq.ai/benchmarks/riemann-bench",
@@ -14,23 +31,6 @@
     "retrievedAt": "2026-11-02T03:15:50.838Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:3fcc838de91500db5c7b7ffdf3772a985e4d1bb014798fd9516158555e03d1f8",
-    "sourceId": "surge-riemann"
-  },
-  {
-    "artifactPath": "artifacts/sha256/56/56a5951981a7aa2f42720defbe9b9540048ddef752762c8a4e61b2fc5041450b.html",
-    "byteLength": 691930,
-    "finalUrl": "https://surgehq.ai/benchmarks/riemann-bench",
-    "id": "sha256:56a5951981a7aa2f42720defbe9b9540048ddef752762c8a4e61b2fc5041450b",
-    "mediaType": "text/html",
-    "metadata": {
-      "renderedRows": 29,
-      "scope": "main leaderboard"
-    },
-    "method": "DOM",
-    "requestUrl": "https://surgehq.ai/benchmarks/riemann-bench",
-    "retrievedAt": "2026-12-12T03:01:55.835Z",
-    "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:56a5951981a7aa2f42720defbe9b9540048ddef752762c8a4e61b2fc5041450b",
     "sourceId": "surge-riemann"
   }
 ]

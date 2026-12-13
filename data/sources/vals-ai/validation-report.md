@@ -1,7 +1,7 @@
 # Vals AI acquisition validation
 
-- Index evidence: `sha256:99195ccf26bdda8196c1d2f929bebcd985ab8cfcf8901eabf48091091f566021`
-- Observed at: 2026-12-12T03:02:19.307Z
+- Index evidence: `sha256:e417bfaeb83fc02ec7c81a1f036a405a46fb963eb9e699db6f3c4b1fefedbf32`
+- Observed at: 2026-12-13T09:28:03.193Z
 
 ## Exact counts
 
@@ -9,14 +9,14 @@
 |---|---:|
 | Benchmark slugs discovered from index | 76 |
 | Benchmark pages with BenchmarkView data | 70 |
-| CandidateResults | 4032 |
-| Included CandidateResults | 2270 |
-| Excluded CandidateResults | 1762 |
+| CandidateResults | 4047 |
+| Included CandidateResults | 2274 |
+| Excluded CandidateResults | 1773 |
 | Non-percent raw scores retained without normalization | 17 |
-| CostRecords retained | 3877 |
-| Included vals_index CostRecords | 30 |
-| Canonically unresolved rows | 1897 |
-| Distinct canonically unresolved models | 286 |
+| CostRecords retained | 3892 |
+| Included vals_index CostRecords | 31 |
+| Canonically unresolved rows | 1912 |
+| Distinct canonically unresolved models | 287 |
 
 ## Per-page completeness
 
@@ -25,7 +25,7 @@
 | `a2j` | 25 | APPROVED |
 | `aime` | 96 | EXCLUDED |
 | `autoform_hard` | 11 | APPROVED |
-| `biomysterybench` | 38 | EXCLUDED |
+| `biomysterybench` | 39 | EXCLUDED |
 | `case_law_v2` | 54 | EXCLUDED |
 | `claimbench` | 38 | EXCLUDED |
 | `code-migration` | 79 | APPROVED |
@@ -39,23 +39,23 @@
 | `cyber` | 50 | APPROVED |
 | `cyber_offense` | 0 | EXCLUDED |
 | `emb` | 77 | APPROVED |
-| `emb-v1-1` | 53 | EXCLUDED |
+| `emb-v1-1` | 54 | EXCLUDED |
 | `fabv2` | 81 | APPROVED |
-| `fabv2-1` | 51 | EXCLUDED |
-| `finance_index` | 51 | EXCLUDED |
+| `fabv2-1` | 52 | EXCLUDED |
+| `finance_index` | 52 | EXCLUDED |
 | `financial-coaching-bench` | 28 | EXCLUDED |
 | `gpqa` | 138 | APPROVED |
 | `harness-benchmark` | 9 | EXCLUDED |
-| `hlab` | 49 | APPROVED |
+| `hlab` | 50 | APPROVED |
 | `hlab-v1` | 81 | EXCLUDED |
 | `immigration` | 27 | EXCLUDED |
 | `inference_provider` | 0 | EXCLUDED |
 | `ioi` | 49 | APPROVED |
 | `lcb` | 143 | APPROVED |
 | `legal_bench` | 153 | APPROVED |
-| `legal_index` | 40 | EXCLUDED |
-| `legal_research` | 42 | APPROVED |
-| `legal_research_v1` | 106 | EXCLUDED |
+| `legal_index` | 41 | EXCLUDED |
+| `legal_research` | 43 | APPROVED |
+| `legal_research_v1` | 107 | EXCLUDED |
 | `math500` | 60 | EXCLUDED |
 | `medcode` | 110 | APPROVED |
 | `medqa` | 95 | EXCLUDED |
@@ -65,7 +65,7 @@
 | `mmlu_pro` | 138 | APPROVED |
 | `mmmu` | 93 | EXCLUDED |
 | `mortgage_tax` | 98 | EXCLUDED |
-| `mysterymechanism` | 38 | EXCLUDED |
+| `mysterymechanism` | 39 | EXCLUDED |
 | `poker_agent` | 17 | EXCLUDED |
 | `programbench` | 69 | APPROVED |
 | `proof_bench` | 57 | APPROVED |
@@ -75,27 +75,27 @@
 | `robo_bench` | 29 | EXCLUDED |
 | `rsi_index` | 0 | EXCLUDED |
 | `sage` | 32 | EXCLUDED |
-| `science_index` | 32 | EXCLUDED |
+| `science_index` | 33 | EXCLUDED |
 | `skillsbench` | 37 | APPROVED |
 | `srebench` | 40 | EXCLUDED |
 | `swarm_speed` | 0 | EXCLUDED |
 | `swebench` | 88 | APPROVED |
 | `swebench-multimodal` | 25 | EXCLUDED |
-| `tax_agent_bench` | 96 | EXCLUDED |
+| `tax_agent_bench` | 97 | EXCLUDED |
 | `tax_eval_v2` | 145 | APPROVED |
 | `terminal-bench-2` | 67 | EXCLUDED |
 | `terminal-bench-2-1` | 76 | APPROVED |
 | `terminal-bench-4` | 75 | APPROVED |
-| `terminal-bench-4-1` | 42 | APPROVED |
-| `terminal-bench-science` | 51 | EXCLUDED |
+| `terminal-bench-4-1` | 43 | APPROVED |
+| `terminal-bench-science` | 52 | EXCLUDED |
 | `time_horizon_index` | 13 | EXCLUDED |
-| `vals_index` | 31 | EXCLUDED |
+| `vals_index` | 32 | EXCLUDED |
 | `vals_multimodal_index` | 33 | EXCLUDED |
 | `vals_router_index` | 0 | EXCLUDED |
 | `vcb-1-100` | 26 | EXCLUDED |
 | `vcb-1-100-v1-1` | 13 | APPROVED |
 | `vibe-code-v1-1` | 134 | APPROVED |
-| `vibe-code-v1-1-1` | 56 | APPROVED |
+| `vibe-code-v1-1-1` | 57 | APPROVED |
 | `voice-code-bench` | 20 | EXCLUDED |
 | `web_search` | 16 | EXCLUDED |
 
@@ -259,6 +259,7 @@ Effort uses the first source-declared value (`reasoning_effort`, otherwise `comp
 - alibaba/qwen3.8-max-0902
 - alibaba/qwen3.8-max::high
 - alibaba/qwen3.8-max::low
+- amazon/ergo-1.0-2026-12-11
 - ant/ling-3.0-flash-2607
 - ant/ling-3.0-flash-fin
 - anthropic/claude-3-5-haiku-20241022
@@ -574,9 +575,9 @@ The N3a user ruling remains authoritative. The deferred multimodal watchlist inc
 | Check | Previous | Refreshed | Delta |
 |---|---:|---:|---:|
 | Benchmark slugs discovered from index | 76 | 76 | +0 |
-| CandidateResults | 4032 | 4032 | +0 |
-| CostRecords retained | 3877 | 3877 | +0 |
-| Canonically unresolved rows | 1897 | 1897 | +0 |
+| CandidateResults | 4032 | 4047 | +15 |
+| CostRecords retained | 3877 | 3892 | +15 |
+| Canonically unresolved rows | 1897 | 1912 | +15 |
 
 Previous content-addressed artifacts remain preserved; this report compares the prior tracked snapshot with the refreshed snapshot.
 

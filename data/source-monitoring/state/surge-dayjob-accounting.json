@@ -97,21 +97,21 @@
       "version": null
     }
   ],
-  "checkedAt": "2026-12-12T03:03:00.666Z",
+  "checkedAt": "2026-12-13T09:27:16.726Z",
   "evidence": {
-    "artifactPath": "artifacts/sha256/a8/a8ff8f4788cb1d03e631e84621fae42aaa4f900ab0019e00439d7351305d8fee.html",
-    "byteLength": 1346780,
+    "artifactPath": "artifacts/sha256/dd/dd094504587ec58c18c251ebe9e9d05ca113066ecb00a6d3d5470d41d6bc8cc3.html",
+    "byteLength": 1371592,
     "finalUrl": "https://surgehq.ai/benchmarks",
-    "id": "sha256:a8ff8f4788cb1d03e631e84621fae42aaa4f900ab0019e00439d7351305d8fee",
+    "id": "sha256:dd094504587ec58c18c251ebe9e9d05ca113066ecb00a6d3d5470d41d6bc8cc3",
     "mediaType": "text/html",
     "metadata": {
       "captureScope": "benchmark directory change detection"
     },
     "method": "DOM",
     "requestUrl": "https://surgehq.ai/benchmarks",
-    "retrievedAt": "2026-12-12T03:03:00.666Z",
+    "retrievedAt": "2026-12-13T09:27:16.726Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:a8ff8f4788cb1d03e631e84621fae42aaa4f900ab0019e00439d7351305d8fee",
+    "sha256": "sha256:dd094504587ec58c18c251ebe9e9d05ca113066ecb00a6d3d5470d41d6bc8cc3",
     "sourceId": "surge-dayjob-accounting"
   },
   "schemaVersion": "source-monitor-state-v1",
@@ -120,7 +120,7 @@
       {
         "id": "dayjob-accounting",
         "includedRetainedRows": 0,
-        "includedRows": 25,
+        "includedRows": 26,
         "metrics": ["pass-at-1:percent:true"],
         "models": [
           "alibaba-qwen4-max",
@@ -142,6 +142,7 @@
           "openai-gpt-6-1-sol",
           "openai-gpt-6-2-astra",
           "openai-gpt-6-2-sol",
+          "openai-gpt-6-3-astra",
           "openai-gpt-6-astra",
           "reflection-beam-1-0",
           "thinking-machines-inkling-2-small",
@@ -160,6 +161,7 @@
           "[\"GPT 6.1 Sol (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
           "[\"GPT 6.2 Astra (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
           "[\"GPT 6.2 Sol (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
+          "[\"GPT 6.3 Astra (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
           "[\"Gemini 4 Argon (High reasoning)\",\"high\",\"High reasoning\",null,null,null,5,null]",
           "[\"Gemini 4 Carbon (High reasoning)\",\"high\",\"High reasoning\",null,null,null,5,null]",
           "[\"Gemini 4 Hydrogen (xHigh reasoning)\",\"xhigh\",\"xHigh reasoning\",null,null,null,5,null]",
@@ -187,6 +189,7 @@
           "GPT 6.1 Sol (Max reasoning)",
           "GPT 6.2 Astra (Max reasoning)",
           "GPT 6.2 Sol (Max reasoning)",
+          "GPT 6.3 Astra (Max reasoning)",
           "Gemini 4 Argon (High reasoning)",
           "Gemini 4 Carbon (High reasoning)",
           "Gemini 4 Hydrogen (xHigh reasoning)",
@@ -202,12 +205,12 @@
           "Muse Wonder 1.0 (Max reasoning)",
           "Qwen 4 Max (xHigh reasoning)"
         ],
-        "rows": 25,
+        "rows": 26,
         "sourceUrls": ["https://surgehq.ai/benchmarks/dayjob-accounting"],
         "versions": ["(unknown)"]
       }
     ],
-    "observedAt": "2026-12-12T03:03:00.398Z",
+    "observedAt": "2026-12-13T09:27:16.490Z",
     "sourceId": "surge-dayjob-accounting"
   }
 }

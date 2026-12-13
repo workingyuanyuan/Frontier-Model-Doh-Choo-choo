@@ -1,6 +1,6 @@
 {
   "catalog": null,
-  "checkedAt": "2026-12-12T03:02:50.670Z",
+  "checkedAt": "2026-12-13T09:32:16.237Z",
   "evidence": null,
   "schemaVersion": "source-monitor-state-v1",
   "snapshot": {
@@ -8,7 +8,7 @@
       {
         "id": "terminal-bench-4-1",
         "includedRetainedRows": 0,
-        "includedRows": 71,
+        "includedRows": 72,
         "metrics": ["resolution-rate:percent:true"],
         "models": [
           "alibaba-qwen4-max",
@@ -47,6 +47,7 @@
           "openai-gpt-6-1-terra",
           "openai-gpt-6-2-astra",
           "openai-gpt-6-2-sol",
+          "openai-gpt-6-3-astra",
           "openai-gpt-6-astra",
           "openai-gpt-6-luna",
           "openai-gpt-6-sol",
@@ -94,6 +95,7 @@
           "[\"GPT-6.1 Terra\",\"max\",null,\"Codex\",true,null,5,null]",
           "[\"GPT-6.2 Astra\",\"max\",null,\"Codex\",true,null,5,null]",
           "[\"GPT-6.2 Sol\",\"max\",null,\"Codex\",true,null,5,null]",
+          "[\"GPT-6.3 Astra\",\"max\",null,\"Codex\",true,null,5,null]",
           "[\"Gemini 3.1 Pro\",\"high\",null,\"Antigravity CLI\",true,null,5,null]",
           "[\"Gemini 3.7 Flash\",\"high\",null,\"mini-SWE-agent\",true,null,5,null]",
           "[\"Gemini 3.8 Flash\",\"high\",null,\"mini-SWE-agent\",true,null,5,null]",
@@ -158,6 +160,7 @@
           "GPT-6.1 Terra",
           "GPT-6.2 Astra",
           "GPT-6.2 Sol",
+          "GPT-6.3 Astra",
           "Gemini 3.1 Pro",
           "Gemini 3.7 Flash",
           "Gemini 3.8 Flash",
@@ -194,12 +197,12 @@
           "Sonnet 5",
           "Sonnet 5.5"
         ],
-        "rows": 71,
+        "rows": 72,
         "sourceUrls": ["https://www.tbench.ai/leaderboard"],
         "versions": ["4.1"]
       }
     ],
-    "observedAt": "2026-12-12T03:02:48.199Z",
+    "observedAt": "2026-12-13T09:32:14.074Z",
     "sourceId": "terminal-bench"
   }
 }

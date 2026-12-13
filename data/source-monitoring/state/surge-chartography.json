@@ -97,21 +97,21 @@
       "version": null
     }
   ],
-  "checkedAt": "2026-12-12T03:01:50.572Z",
+  "checkedAt": "2026-12-13T09:24:23.496Z",
   "evidence": {
-    "artifactPath": "artifacts/sha256/a8/a8ff8f4788cb1d03e631e84621fae42aaa4f900ab0019e00439d7351305d8fee.html",
-    "byteLength": 1346780,
+    "artifactPath": "artifacts/sha256/dd/dd094504587ec58c18c251ebe9e9d05ca113066ecb00a6d3d5470d41d6bc8cc3.html",
+    "byteLength": 1371592,
     "finalUrl": "https://surgehq.ai/benchmarks",
-    "id": "sha256:a8ff8f4788cb1d03e631e84621fae42aaa4f900ab0019e00439d7351305d8fee",
+    "id": "sha256:dd094504587ec58c18c251ebe9e9d05ca113066ecb00a6d3d5470d41d6bc8cc3",
     "mediaType": "text/html",
     "metadata": {
       "captureScope": "benchmark directory change detection"
     },
     "method": "DOM",
     "requestUrl": "https://surgehq.ai/benchmarks",
-    "retrievedAt": "2026-12-12T03:01:50.572Z",
+    "retrievedAt": "2026-12-13T09:24:23.496Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:a8ff8f4788cb1d03e631e84621fae42aaa4f900ab0019e00439d7351305d8fee",
+    "sha256": "sha256:dd094504587ec58c18c251ebe9e9d05ca113066ecb00a6d3d5470d41d6bc8cc3",
     "sourceId": "surge-chartography"
   },
   "schemaVersion": "source-monitor-state-v1",
@@ -120,7 +120,7 @@
       {
         "id": "chartography",
         "includedRetainedRows": 0,
-        "includedRows": 45,
+        "includedRows": 46,
         "metrics": ["pass-at-1:percent:true"],
         "models": [
           "alibaba-qwen3-8-max",
@@ -152,6 +152,7 @@
           "openai-gpt-5-6-terra",
           "openai-gpt-6-2-astra",
           "openai-gpt-6-2-sol",
+          "openai-gpt-6-3-astra",
           "openai-gpt-6-astra",
           "openai-gpt-6-luna",
           "openai-gpt-6-sol",
@@ -185,6 +186,7 @@
           "[\"GPT 6 Sol (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,null,null]",
           "[\"GPT 6.2 Astra (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,null,null]",
           "[\"GPT 6.2 Sol (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,null,null]",
+          "[\"GPT 6.3 Astra (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,null,null]",
           "[\"Gemini 3.1 Pro (High reasoning)\",\"high\",\"High reasoning\",null,null,null,null,null]",
           "[\"Gemini 3.7 Flash (High reasoning)\",\"high\",\"High reasoning\",null,null,null,null,null]",
           "[\"Gemini 3.8 Flash (High reasoning)\",\"high\",\"High reasoning\",null,null,null,null,null]",
@@ -232,6 +234,7 @@
           "GPT 6 Sol (Max reasoning)",
           "GPT 6.2 Astra (Max reasoning)",
           "GPT 6.2 Sol (Max reasoning)",
+          "GPT 6.3 Astra (Max reasoning)",
           "Gemini 3.1 Pro (High reasoning)",
           "Gemini 3.7 Flash (High reasoning)",
           "Gemini 3.8 Flash (High reasoning)",
@@ -257,12 +260,12 @@
           "Qwen 3.8 Max (xHigh reasoning)",
           "Qwen 4 Max (xHigh reasoning)"
         ],
-        "rows": 45,
+        "rows": 46,
         "sourceUrls": ["https://surgehq.ai/benchmarks/chartography"],
         "versions": ["(unknown)"]
       }
     ],
-    "observedAt": "2026-12-12T03:01:50.308Z",
+    "observedAt": "2026-12-13T09:24:23.269Z",
     "sourceId": "surge-chartography"
   }
 }

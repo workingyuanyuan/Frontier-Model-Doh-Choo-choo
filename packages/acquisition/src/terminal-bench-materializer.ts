@@ -115,16 +115,35 @@ const isNumber = (value: unknown, max = Infinity): value is number =>
   value >= 0 &&
   value <= max;
 
+const countOf = (text: string, marker: string): number =>
+  text.split(marker).length - 1;
+
+/**
+ * Find the leaderboard payload. The query is either dehydrated with its data
+ * inline, or (since 2026-12-13) dehydrated as pending with a `$@<id>` promise
+ * whose data is streamed as the separate flight row `<id>:{…}`.
+ */
+function locatePayload(flight: string): number {
+  const inline = '"state":{"data":{"leaderboard":';
+  const inlineCount = countOf(flight, inline);
+  if (inlineCount === 1)
+    return flight.indexOf(inline) + '"state":{"data":'.length;
+  const streamed = [
+    ...flight.matchAll(
+      /"state":\{"data":"\$undefined"[^{}]*"status":"pending"[^{}]*\},"queryKey":\["leaderboard","terminal-bench\/terminal-bench","[^"]+"\],"queryHash":"(?:[^"\\]|\\.)*","promise":"\$@([0-9a-f]+)"/gu,
+    ),
+  ];
+  if (inlineCount === 0 && streamed.length === 1) {
+    const row = `\n${streamed[0]![1]}:{"leaderboard":`;
+    if (countOf(flight, row) === 1)
+      return flight.indexOf(row) + row.indexOf('{');
+  }
+  throw new Error('Expected exactly one Terminal-Bench leaderboard query');
+}
+
 function readPayload(html: string): Payload {
   const flight = decodeNextFlight(html);
-  const marker = '"state":{"data":{"leaderboard":';
-  const at = flight.indexOf(marker);
-  if (at < 0 || flight.indexOf(marker, at + 1) >= 0)
-    throw new Error('Expected exactly one Terminal-Bench leaderboard query');
-  const payload = readJsonObject(
-    flight,
-    at + '"state":{"data":'.length,
-  ) as Payload;
+  const payload = readJsonObject(flight, locatePayload(flight)) as Payload;
   const { leaderboard, rows } = payload;
   if (
     leaderboard?.package !== LEADERBOARD.package ||

@@ -1,8 +1,8 @@
 # Surge DAYJOB Law acquisition validation
 
 - Source: <https://surgehq.ai/benchmarks/dayjob-law>
-- Evidence: `sha256:50acddc9dcab974957c80ed698de4858494e002af3e625d3391b1120bad752c0`
-- Main leaderboard: 30 rows; rendered browser count: 30.
+- Evidence: `sha256:fc37a722a4ce02653bf64fc43c33202e0181332d72a28da10893e63af284d3e9`
+- Main leaderboard: 31 rows; rendered browser count: 31.
 - Every row contains one numeric score; empty score attributes require the published percent marker. Numeric attributes agree with displayed text; no pagination.
 - Unresolved catalog identities (3): GLM 5.3 (Max reasoning); Hy Hy4 (High reasoning); Hy Hy4 Preview (High reasoning).
 

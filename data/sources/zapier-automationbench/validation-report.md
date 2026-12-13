@@ -4,7 +4,7 @@
 - Discovered route module: <https://framerusercontent.com/sites/4WTSl4BNjd1q9QFEFibC6h/MNsf504AbrREP6SvJr34fgVxXDRwbazdBMGdg53E1is.Cg76imtw.mjs>
 - Module evidence: `sha256:ac569a20f1ae377a6c65aec98a6f427ce7a0553cbc8c8d7f7dd6d58486f539fd`
 - Page evidence: `sha256:78fe52a25e855a6d82b477e0053e1d0c611feb66bc6380e0a0a830b22f44ead0`
-- Observed at: 2026-12-12T03:02:11.933Z
+- Observed at: 2026-12-13T09:24:43.822Z
 - Framer .mjs modules discovered from page HTML: 10
 
 ## Exact counts
@@ -107,6 +107,18 @@
 - DeepSeek V4.1 Flash (High)
 - DeepSeek V4.1 Flash (Max)
 - DeepSeek V4.1 Flash (None)
+
+## Snapshot delta
+
+| Check | Previous | Refreshed | Delta |
+|---|---:|---:|---:|
+| Candidate rows | 274 | 274 | +0 |
+| Candidate rows (automationbench) | 151 | 151 | +0 |
+| Candidate rows (automationbench-1-5) | 123 | 123 | +0 |
+| Cost records | 273 | 273 | +0 |
+| Canonically unresolved rows | 11 | 11 | +0 |
+
+Previous content-addressed artifacts remain preserved; this report compares the prior tracked snapshot with the refreshed snapshot.
 
 <!-- C6-EFFORT-INFERENCE:START -->
 ## C6 effort inference — PENDING USER REVIEW

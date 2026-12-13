@@ -1,0 +1,138 @@
+{
+  "date": "2026-12-13",
+  "baselineCommit": "a6bbe02b6502d0abc343c48238c133efa386da3d",
+  "baselineVersion": "sha256:8a4b7c254531e766eca164190bf0d984f41fffaa0a8c25fb419e31dc898fab68",
+  "newVersionId": "sha256:a8d8aed7823ba1d635db18956ed15fad4e5937d91022d88939ec1778aeb46fe3",
+  "releaseRunId": "2026-12-13T09-51-15-896Z",
+  "failedReleaseRunIds": [
+    "2026-12-13T09-32-41-794Z",
+    "2026-12-13T09-33-07-137Z"
+  ],
+  "supersededReleaseRunIds": [
+    "2026-12-13T09-48-41-115Z"
+  ],
+  "host": "aruru-x3d",
+  "comparedWithCapture": "2026-12-12",
+  "manifestVerification": {
+    "vendorUrls": 62,
+    "leadUrls": 57,
+    "changedFiles": 79,
+    "fetchedAt": "2026-12-13T09:06:10Z..2026-12-13T09:06:18Z",
+    "httpErrors": [
+      {
+        "url": "https://ai.meta.com/blog/",
+        "httpStatus": 400,
+        "error": "HTTP 400"
+      },
+      {
+        "url": "https://api-docs.deepseek.com/news/news1106",
+        "httpStatus": 404,
+        "error": "HTTP 404"
+      },
+      {
+        "url": "https://www.perplexity.ai/hub/blog/wandr-benchmark-evaluating-research-agents-that-must-search-wide-and-deep",
+        "httpStatus": 403,
+        "error": "HTTP 403"
+      },
+      {
+        "url": "https://livebench.ai/static/js/main.8a7822ea.js",
+        "httpStatus": 404,
+        "error": "HTTP 404"
+      }
+    ]
+  },
+  "officialEvidence": [
+    {
+      "file": "artifacts/research/2026-12-13-benchmark-check/web/evidence/developers_openai_com_api_docs_changelog.html",
+      "sha256": "de5f8b8ce02ba9667323a4ef6fed412ed622a3753f9262866c49352f2a50ef27"
+    },
+    {
+      "file": "artifacts/research/2026-12-13-benchmark-check/web/evidence/developers_openai_com_api_docs_guides_latest-model.html",
+      "sha256": "56c69d5890568a0cfbe1954f2bf216cad80e8dd01f1cb2080dedc76a6a45f45b"
+    },
+    {
+      "file": "artifacts/research/2026-12-13-benchmark-check/web/evidence/developers_openai_com_api_docs_guides_persistent-reasoning.html",
+      "sha256": "8ff86c031c908540cccca9de48fdc3e4d53260fcc49e6832d056e465c8799874"
+    },
+    {
+      "file": "artifacts/research/2026-12-13-benchmark-check/web/evidence/learn_chatgpt_com_docs_whats-new_gpt-63-astra.html",
+      "sha256": "2f2629fa247002b3e5718afc7f3183dafa61fcd56d19e4d2e2a4e7b514e8d9a4"
+    }
+  ],
+  "newModels": [],
+  "newRows": {
+    "openai-gpt-6-3-astra": {
+      "terminal-bench": 1,
+      "cwe-bench": 1,
+      "surge-chartography": 1,
+      "surge-complex-constraints": 1,
+      "surge-riemann": 1,
+      "surge-dayjob-finance": 1,
+      "surge-dayjob-healthcare": 1,
+      "surge-dayjob-tax": 1,
+      "surge-dayjob-law": 1,
+      "surge-dayjob-accounting": 1,
+      "surge-gdp-xlsx": 1
+    },
+    "zhipu GLM 5.4 (registered)": {
+      "surge-riemann": 1,
+      "surge-gdp-xlsx": 1,
+      "cwe-bench": 1
+    }
+  },
+  "notRegistered": [
+    {
+      "name": "Ergo 1.0 (12/11/26)",
+      "key": "amazon/ergo-1.0-2026-12-11",
+      "source": "vals-ai",
+      "reason": "no official Amazon evidence; not fuzzy-matched to amazon-ergo-1-0"
+    },
+    {
+      "name": "gpt-6.3-astra-healthcare",
+      "source": "OpenAI API changelog 2026-12-11",
+      "reason": "vendor model configuration"
+    },
+    {
+      "name": "GLiDE v1.3",
+      "source": "artificial-analysis nav",
+      "reason": "decision model, not a language-model evaluation"
+    }
+  ],
+  "userDecisions": [],
+  "codeChanges": [
+    "packages/acquisition/src/terminal-bench-materializer.ts: read the leaderboard from a streamed RSC row when the query is dehydrated as pending",
+    "playwright.config.ts: launch Chromium with --disable-gpu (headless GPU compositor hang on aruru-x3d)"
+  ],
+  "benchmarkLeads": [
+    "Terminal-Bench-Science task count 100 -> 108 (version 0.1 unchanged)",
+    "Surge unadopted boards (Newtonometry, sudo L7, Tuesday@Work) list GPT-6.3 Astra"
+  ],
+  "fetchListFollowUps": [
+    "LiveBench bundle main.cc7b26fc.js (list still fetches main.8a7822ea.js)",
+    "MiniMax pricing URL now serves the overview page"
+  ],
+  "upstreamUnavailable": [
+    {
+      "url": "https://ai.meta.com/blog/",
+      "httpStatus": 400,
+      "error": "HTTP 400"
+    },
+    {
+      "url": "https://api-docs.deepseek.com/news/news1106",
+      "httpStatus": 404,
+      "error": "HTTP 404"
+    },
+    {
+      "url": "https://www.perplexity.ai/hub/blog/wandr-benchmark-evaluating-research-agents-that-must-search-wide-and-deep",
+      "httpStatus": 403,
+      "error": "HTTP 403"
+    },
+    {
+      "url": "https://livebench.ai/static/js/main.8a7822ea.js",
+      "httpStatus": 404,
+      "error": "HTTP 404"
+    }
+  ],
+  "evidenceStore": "main checkout store (schema v3), not copied",
+  "evidenceSeed": "not exported: aruru-x3d has no Google Drive mount"
+}

@@ -1,6 +1,6 @@
 {
   "catalog": null,
-  "checkedAt": "2026-12-12T03:02:54.315Z",
+  "checkedAt": "2026-12-13T09:27:11.099Z",
   "evidence": null,
   "schemaVersion": "source-monitor-state-v1",
   "snapshot": {
@@ -317,7 +317,7 @@
         "versions": ["(unknown)"]
       }
     ],
-    "observedAt": "2026-12-12T03:02:52.031Z",
+    "observedAt": "2026-12-13T09:27:09.157Z",
     "sourceId": "gbench"
   }
 }
