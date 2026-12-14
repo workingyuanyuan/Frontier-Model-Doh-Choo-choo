@@ -1,9 +1,9 @@
 [
   {
-    "artifactPath": "artifacts/sha256/76/7604637e12de07ef5f618f703db49789efc583d1eb357b4e6ff089314c806248.json",
-    "byteLength": 10259648,
+    "artifactPath": "artifacts/sha256/9e/9efa0c9ef697ad8aa8224df6de8758b85d6dc7ddbe380e048ae1cef1b57edbce.json",
+    "byteLength": 10260869,
     "finalUrl": "https://gertlabs.com/api/v1/global/rankings?mode=agentic_coding&limit=500",
-    "id": "sha256:7604637e12de07ef5f618f703db49789efc583d1eb357b4e6ff089314c806248",
+    "id": "sha256:9efa0c9ef697ad8aa8224df6de8758b85d6dc7ddbe380e048ae1cef1b57edbce",
     "mediaType": "application/json",
     "metadata": {
       "captureScope": "complete Agentic Coding rankings JSON",
@@ -15,9 +15,9 @@
     },
     "method": "API_RESPONSE",
     "requestUrl": "https://gertlabs.com/api/v1/global/rankings?mode=agentic_coding&limit=500",
-    "retrievedAt": "2026-12-14T00:31:39.285Z",
+    "retrievedAt": "2026-12-14T13:34:06.234Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:7604637e12de07ef5f618f703db49789efc583d1eb357b4e6ff089314c806248",
+    "sha256": "sha256:9efa0c9ef697ad8aa8224df6de8758b85d6dc7ddbe380e048ae1cef1b57edbce",
     "sourceId": "gbench"
   }
 ]

@@ -97,7 +97,7 @@
       "version": null
     }
   ],
-  "checkedAt": "2026-12-14T00:30:51.663Z",
+  "checkedAt": "2026-12-14T13:33:03.015Z",
   "evidence": {
     "artifactPath": "artifacts/sha256/b2/b2f6eafd7ff82f3b2d1ff1c4182813f9a2301cb2c912afb6c05991726a834f2e.html",
     "byteLength": 1371572,
@@ -109,7 +109,7 @@
     },
     "method": "DOM",
     "requestUrl": "https://surgehq.ai/benchmarks",
-    "retrievedAt": "2026-12-14T00:30:51.663Z",
+    "retrievedAt": "2026-12-14T13:33:03.015Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:b2f6eafd7ff82f3b2d1ff1c4182813f9a2301cb2c912afb6c05991726a834f2e",
     "sourceId": "surge-corecraft"
@@ -305,7 +305,7 @@
         "versions": ["(unknown)"]
       }
     ],
-    "observedAt": "2026-12-14T00:30:51.447Z",
+    "observedAt": "2026-12-14T13:33:02.794Z",
     "sourceId": "surge-corecraft"
   }
 }

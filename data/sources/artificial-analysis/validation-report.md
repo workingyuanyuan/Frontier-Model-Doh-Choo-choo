@@ -9,11 +9,11 @@
 | Check | Count |
 |---|---:|
 | Unique profile rows across all captured page payloads | 426 |
-| Unique profile rows in evaluation-page payloads | 139 |
+| Unique profile rows in evaluation-page payloads | 138 |
 | Unique profile rows in model-detail payloads | 426 |
 | Profile rows in the /models payload | 30 |
 | Eligible profile rows (2025-08-17 cutoff, including deprecated) | 326 |
-| Generated CandidateResults | 4018 |
+| Generated CandidateResults | 4035 |
 | Intelligence Index candidates (EXCLUDED) | 169 |
 | GDPval-AA normalized candidates | 215 |
 | Canonically unresolved candidates | 565 |
@@ -23,7 +23,7 @@
 ## Page composition finding
 
 - The rendered `/models` catalog total is checked separately by the refresh command; its RSC payload exposes 30 selected profile rows in this capture.
-- The evaluation-page payload union exposes 139 profiles. `/evaluations/gdpval-aa` carries 0 `gdpvalNormalized` values, so normalized GDPval-AA is read from the model-detail payload that actually carries the field.
+- The evaluation-page payload union exposes 138 profiles. `/evaluations/gdpval-aa` carries 0 `gdpvalNormalized` values, so normalized GDPval-AA is read from the model-detail payload that actually carries the field.
 - The model-detail payload union exposes 426 profiles and is the source for Intelligence Index, normalized GDPval-AA, task cost, and token-price fields when present.
 - Missing Index, score, or cost remains absent; it is not estimated or filled with zero.
 
@@ -59,7 +59,7 @@ Integrated for scoring on 2026-10-28 (user decision: AA v5 additions are scored)
 
 ## FrontierPhysics
 
-- Integrated for scoring on 2026-11-26 (user decision). `frontierphysics` field candidates: 47; canonically resolved: 45.
+- Integrated for scoring on 2026-11-26 (user decision). `frontierphysics` field candidates: 63; canonically resolved: 61.
 - Standalone evaluation, not part of the Intelligence Index. Score is the mean over three runs per task; Pass@1 and the verifier pass rate in `frontierphysicsBreakdown` are not materialized.
 
 ## AA-CalendarBench
@@ -149,7 +149,7 @@ Integrated for scoring on 2026-10-28 (user decision: AA v5 additions are scored)
 |---|---:|---:|---:|
 | Unique source profiles | 426 | 426 | +0 |
 | Active source profiles | 326 | 326 | +0 |
-| Candidate results | 4064 | 4068 | +4 |
+| Candidate results | 4068 | 4085 | +17 |
 | Materialized costs | 451 | 451 | +0 |
 
 Previous content-addressed artifacts remain preserved; this report compares the prior tracked snapshot with the refreshed snapshot.
