@@ -27,7 +27,9 @@
     "data:verify-fresh": "pnpm --filter @llm-bench/benchmark-data data:verify-fresh",
     "data:release": "node scripts/data-release.mjs",
     "data:refresh-diff": "node scripts/source-refresh-diff.mjs",
-    "data:discard-refresh": "node scripts/source-refresh-diff.mjs --discard"
+    "data:discard-refresh": "node scripts/source-refresh-diff.mjs --discard",
+    "source:rerun": "node scripts/source-rerun.mjs",
+    "worktree:setup": "node scripts/worktree-setup.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.12.1",

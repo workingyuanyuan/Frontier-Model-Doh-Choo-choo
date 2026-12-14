@@ -1,10 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
+import { clearTimeout, setTimeout } from 'node:timers';
 
 import {
   computeReleaseState,
@@ -219,6 +220,31 @@ test('the stop hook blocks when release inputs cannot be read', async () => {
     const released = JSON.parse(run({ stop_hook_active: true }));
     assert.equal(released.decision, undefined);
     assert.match(released.systemMessage, /Data release still missing/u);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test('the stop hook does not wait for stdin that never closes', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'stop-gate-'));
+  try {
+    execFileSync('git', ['init', '-q'], { cwd: root });
+    await mkdir(join(root, 'data/mappings'), { recursive: true });
+    await writeFile(join(root, 'data/mappings/sources.json'), '{ not json');
+    const gate = resolve(import.meta.dirname, 'agent-stop-gate.mjs');
+    // Run by hand: stdin is an open pipe nobody writes to.
+    const child = spawn(process.execPath, [gate], {
+      env: { ...process.env, CLAUDE_PROJECT_DIR: root },
+      stdio: ['pipe', 'pipe', 'inherit'],
+    });
+    let output = '';
+    child.stdout.on('data', (chunk) => (output += chunk));
+    const guard = setTimeout(() => child.kill(), 15_000);
+    const code = await new Promise((done) => child.once('exit', done));
+    clearTimeout(guard);
+    child.stdin.destroy();
+    assert.equal(code, 0);
+    assert.equal(JSON.parse(output).decision, 'block');
   } finally {
     await rm(root, { recursive: true, force: true });
   }

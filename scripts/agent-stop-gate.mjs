@@ -7,8 +7,10 @@
  * steps before the agent reports "done".
  */
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { Buffer } from 'node:buffer';
+import { fstatSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
+import { clearTimeout, setTimeout } from 'node:timers';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import {
@@ -38,16 +40,61 @@ export const evaluateStopGate = ({ changedPaths, receipt, state }) => {
   return { block: true, reason };
 };
 
-const readHookInput = () => {
+/**
+ * Claude Code writes the hook input to stdin and closes it. Run by hand, stdin
+ * is a terminal or a pipe nobody writes to, so stop waiting after `idleMs`
+ * without data and treat the input as empty.
+ */
+export const readHookInput = async (
+  stream = process.stdin,
+  { idleMs = 2000 } = {},
+) => {
+  if (stream.isTTY) return {};
+  const text = await readText(stream, idleMs);
   try {
-    return JSON.parse(readFileSync(0, 'utf8') || '{}');
+    return JSON.parse(text || '{}');
   } catch {
     return {};
   }
 };
 
+const readText = (stream, idleMs) => {
+  // Files and /dev/null end on their own; only a pipe or socket can stay open.
+  if (stream.fd !== undefined) {
+    const kind = fstatSync(stream.fd);
+    if (!kind.isFIFO() && !kind.isSocket())
+      return Promise.resolve(readFileSync(stream.fd, 'utf8'));
+  }
+  return new Promise((resolveText) => {
+    const chunks = [];
+    let timer;
+    const finish = () => {
+      clearTimeout(timer);
+      stream.off('data', onData);
+      stream.off('end', finish);
+      stream.off('error', finish);
+      resolveText(Buffer.concat(chunks).toString('utf8'));
+    };
+    const idle = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        stream.destroy();
+        finish();
+      }, idleMs);
+    };
+    const onData = (chunk) => {
+      chunks.push(Buffer.from(chunk));
+      idle();
+    };
+    stream.on('data', onData);
+    stream.once('end', finish);
+    stream.once('error', finish);
+    idle();
+  });
+};
+
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
-  const input = readHookInput();
+  const input = await readHookInput();
   const root =
     process.env.CLAUDE_PROJECT_DIR ??
     resolve(dirname(fileURLToPath(import.meta.url)), '..');

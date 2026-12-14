@@ -15,7 +15,10 @@ import {
 } from './refresh-utils.js';
 
 async function main() {
-  const root = resolve(process.argv[2] ?? getWorkspaceRoot());
+  const rootArgument = process.argv
+    .slice(2)
+    .find((argument) => !argument.startsWith('--'));
+  const root = resolve(rootArgument ?? getWorkspaceRoot());
   const observedAt = new Date().toISOString();
   const page = await captureArtifact({
     root,
