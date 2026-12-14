@@ -1,8 +1,8 @@
 # GBENCH acquisition validation
 
 - Source https://gertlabs.com/rankings?mode=agentic_coding; data https://gertlabs.com/api/v1/global/rankings?mode=agentic_coding&limit=500
-- Observed 2026-12-14T00:31:39.285Z
-- Evidence `sha256:7604637e12de07ef5f618f703db49789efc583d1eb357b4e6ff089314c806248`
+- Observed 2026-12-14T13:34:06.234Z
+- Evidence `sha256:9efa0c9ef697ad8aa8224df6de8758b85d6dc7ddbe380e048ae1cef1b57edbce`
 - Ranked rows 112; rendered Agentic Coding rows 100 (the page shows the first 100); non-model rows excluded 2 (custom/human, baseline/random); rows without a published score 0 (none); candidates 110; resolved identities 76.
 - Only the Agentic Coding GScore is scored, as `gbench-agentic-coding` (2026-11-21 user decision). The combined, one-shot and decision-making scores remain in the raw artifact.
 - GScore is published on 0–1 and multiplied by 100. It is a relative score: population-adjusted percentiles against the other ranked models, so earlier models move when models or games are added. GBENCH publishes no benchmark version, so `benchmarkVersion` is null.

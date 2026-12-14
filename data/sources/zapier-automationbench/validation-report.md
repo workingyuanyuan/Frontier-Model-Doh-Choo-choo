@@ -4,7 +4,7 @@
 - Discovered route module: <https://framerusercontent.com/sites/4WTSl4BNjd1q9QFEFibC6h/MNsf504AbrREP6SvJr34fgVxXDRwbazdBMGdg53E1is.Cg76imtw.mjs>
 - Module evidence: `sha256:ac569a20f1ae377a6c65aec98a6f427ce7a0553cbc8c8d7f7dd6d58486f539fd`
 - Page evidence: `sha256:78fe52a25e855a6d82b477e0053e1d0c611feb66bc6380e0a0a830b22f44ead0`
-- Observed at: 2026-12-14T00:31:07.102Z
+- Observed at: 2026-12-14T13:33:24.778Z
 - Framer .mjs modules discovered from page HTML: 10
 
 ## Exact counts

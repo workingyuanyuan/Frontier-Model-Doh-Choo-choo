@@ -11,7 +11,7 @@
     },
     "method": "DOM",
     "requestUrl": "https://surgehq.ai/benchmarks/enterprisebench-corecraft",
-    "retrievedAt": "2026-12-14T00:30:51.447Z",
+    "retrievedAt": "2026-12-14T13:33:02.794Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:53a7162716081a42665a74e0075d0d023628be40f8f2569ab2b8c2e792bb35ae",
     "sourceId": "surge-corecraft"

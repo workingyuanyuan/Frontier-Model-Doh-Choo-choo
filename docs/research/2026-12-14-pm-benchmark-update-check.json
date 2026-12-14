@@ -1,0 +1,124 @@
+{
+  "date": "2026-12-14",
+  "run": "pm",
+  "previousRun": "docs/research/2026-12-14-benchmark-update-check.json",
+  "baselineCommit": "edda233",
+  "baselineVersion": "sha256:36aba8c225d5931224725ff907a108999713116bd00ebc7e9d904bb6cc6bffc8",
+  "newVersionId": "sha256:0986855d8a1a18dab744959a85788d5b02b05204be2e5609f682b1c18b57d398",
+  "releaseRunId": "2026-12-14T13-36-34-347Z",
+  "failedReleaseRunIds": [],
+  "supersededReleaseRunIds": [],
+  "host": "aruru-x3d",
+  "comparedWithCapture": "2026-12-14 (00:26 UTC)",
+  "manifestVerification": {
+    "vendorUrls": 62,
+    "leadUrls": 57,
+    "changedFiles": 65,
+    "fetchedAt": "2026-12-14T13:27:45Z..2026-12-14T13:27:52Z",
+    "httpErrors": [
+      {
+        "url": "https://ai.meta.com/blog/",
+        "httpStatus": 400
+      },
+      {
+        "url": "https://api-docs.deepseek.com/news/news1106",
+        "httpStatus": 404
+      },
+      {
+        "url": "https://www.perplexity.ai/hub/blog/wandr-benchmark-evaluating-research-agents-that-must-search-wide-and-deep",
+        "httpStatus": 403
+      }
+    ]
+  },
+  "officialEvidence": [
+    {
+      "file": "artifacts/research/2026-12-14b-benchmark-check/web/evidence/api-docs_deepseek_com_updates.html",
+      "sha256": "71b978d962f5f04dd8894fedf39cc079ded6a900800a89aee1e99d7a8b2ced1c"
+    },
+    {
+      "file": "artifacts/research/2026-12-14b-benchmark-check/web/evidence/api-docs_deepseek_com_zh-cn_updates.html",
+      "sha256": "58d701f9f517edbc337b0f426af4068a332a7d4a0bd8a765b39d04520b5e6cee"
+    },
+    {
+      "file": "artifacts/research/2026-12-14b-benchmark-check/web/evidence/huggingface_co_api_models_deepseek-ai_DeepSeek-V4.1-Flash-1214.json",
+      "sha256": "9eb44ff980478cd5f68211f8f98a19074d30d8084445447d9e131169a2a122a3"
+    },
+    {
+      "file": "artifacts/research/2026-12-14b-benchmark-check/web/evidence/huggingface_co_deepseek-ai_DeepSeek-V4.1-Flash-1214_README.md",
+      "sha256": "9afb50d448fbd94d31d23001e567a54957e7f45e6056e8459766ef60ec5577fb"
+    },
+    {
+      "file": "artifacts/research/2026-12-14b-benchmark-check/web/evidence/platform_minimax_cn_docs_guides_models-intro.html",
+      "sha256": "30deb75027a12ed32c33ff3d202de5a216be6cb1c9c5af9d262b24867d725e87"
+    },
+    {
+      "file": "artifacts/research/2026-12-14b-benchmark-check/web/evidence/platform_minimax_io_docs_pricing_overview.html",
+      "sha256": "d041d2cebcd5a94102a9493d3742c357a4ad5cc5b8355b8525e9b5c2a77613cb"
+    }
+  ],
+  "newModels": [],
+  "newRows": {
+    "artificial-analysis": {
+      "frontierphysics": 16,
+      "mka": 1
+    },
+    "openai-gpt-6-3-astra": {
+      "artificial-analysis:frontierphysics": 2,
+      "artificial-analysis:mka": 1
+    }
+  },
+  "changedValues": {
+    "artificial-analysis:gdpval-aa": 11
+  },
+  "presetChanges": {
+    "aa-top-2": "18->20 (+frontierphysics,+mka)",
+    "aa-top-3": "17->19 (+frontierphysics,+mka)",
+    "aa-top-4": "8->10",
+    "aa-top-5": "8->10",
+    "aa-top-6": "8->10; Gemini 4 Neon 5->4, Claude Opus 5.5 4->5",
+    "aa-top-7": "8->9 (+frontierphysics); GPT-6.2 Sol 7->6, Gemini 4 Carbon 6->7",
+    "aa-top-10 (default)": "unchanged"
+  },
+  "notRegistered": [
+    {
+      "name": "DeepSeek-V4.1-Flash-1214",
+      "source": "DeepSeek change log 2026-12-14",
+      "reason": "official new checkpoint, but no adopted source lists it yet; register as its own identity when one does"
+    },
+    {
+      "name": "MiniMax-M4-Highspeed",
+      "source": "MiniMax pricing",
+      "reason": "serving tier of MiniMax-M4 (same quality, faster)"
+    },
+    {
+      "name": "Ergo 1.0 (12/11/26)",
+      "key": "amazon/ergo-1.0-2026-12-11",
+      "source": "vals-ai",
+      "reason": "still no official Amazon evidence"
+    }
+  ],
+  "userDecisions": [],
+  "codeChanges": [],
+  "benchmarkLeads": [
+    "Fireworks SII (third party, not adopted): GPT-6.3 Astra DeepSWE v1.1 76.11, tau3-Banking 53.61, HealthBench Professional 62.88, SapienBench 63.3",
+    "Terminal-Bench-Science README task count 112 -> 113",
+    "AA /evaluations page markup changed (465 KB -> 267 KB), parsed catalog unchanged"
+  ],
+  "fetchListFollowUps": [],
+  "upstreamUnavailable": [
+    {
+      "url": "https://ai.meta.com/blog/",
+      "httpStatus": 400
+    },
+    {
+      "url": "https://api-docs.deepseek.com/news/news1106",
+      "httpStatus": 404
+    },
+    {
+      "url": "https://www.perplexity.ai/hub/blog/wandr-benchmark-evaluating-research-agents-that-must-search-wide-and-deep",
+      "httpStatus": 403
+    }
+  ],
+  "evidenceStore": "main checkout store (schema v3), not copied",
+  "evidenceSeed": "exported 418 files (270 new) to the Google Drive seed directory"
+}
