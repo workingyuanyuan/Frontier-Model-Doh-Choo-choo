@@ -1,0 +1,112 @@
+{
+  "date": "2026-12-14",
+  "baselineCommit": "5275932755e60987cbeeeb7fddb26dfad42a019f",
+  "baselineVersion": "sha256:a8d8aed7823ba1d635db18956ed15fad4e5937d91022d88939ec1778aeb46fe3",
+  "newVersionId": "sha256:36aba8c225d5931224725ff907a108999713116bd00ebc7e9d904bb6cc6bffc8",
+  "releaseRunId": "2026-12-14T00-33-39-697Z",
+  "failedReleaseRunIds": [],
+  "supersededReleaseRunIds": [],
+  "host": "aruru-x3d",
+  "comparedWithCapture": "2026-12-13",
+  "manifestVerification": {
+    "vendorUrls": 62,
+    "leadUrls": 57,
+    "changedFiles": 60,
+    "newBaselineFiles": [
+      "minimax-pricing.html",
+      "livebench-bundle.js"
+    ],
+    "fetchedAt": "2026-12-14T00:26:38Z..2026-12-14T00:26:48Z",
+    "httpErrors": [
+      {
+        "url": "https://ai.meta.com/blog/",
+        "httpStatus": 400,
+        "error": "HTTP 400"
+      },
+      {
+        "url": "https://api-docs.deepseek.com/news/news1106",
+        "httpStatus": 404,
+        "error": "HTTP 404"
+      },
+      {
+        "url": "https://www.perplexity.ai/hub/blog/wandr-benchmark-evaluating-research-agents-that-must-search-wide-and-deep",
+        "httpStatus": 403,
+        "error": "HTTP 403"
+      }
+    ]
+  },
+  "officialEvidence": [
+    {
+      "file": "artifacts/research/2026-12-14-benchmark-check/web/evidence/aws_amazon_com_about-aws_whats-new_2026_12_openai-gpt-6-3-astra-on-amazon-bedrock.html",
+      "sha256": "83a04900a62ced9006c6a1eee9b9f1825515b98044a18df90fc8f47d7e253c76"
+    },
+    {
+      "file": "artifacts/research/2026-12-14-benchmark-check/web/evidence/docs_aws_amazon_com_bedrock_latest_userguide_doc-history.html",
+      "sha256": "f9e3514477070f34ec0719b7be322074a0020ae2d27c196ce9013e2f4323b2a2"
+    },
+    {
+      "file": "artifacts/research/2026-12-14-benchmark-check/web/evidence/docs_aws_amazon_com_bedrock_latest_userguide_model-card-amazon-ergo-1-0.html",
+      "sha256": "bdebec2b9101a573c477ebe318c7429e5b7ed7e6f173fa3c3f2f502058335224"
+    },
+    {
+      "file": "artifacts/research/2026-12-14-benchmark-check/web/evidence/aws_amazon_com_about-aws_whats-new_recent_feed.xml",
+      "sha256": "f7d47e2ce9660506701cb344bbbe93171823c486f00b51c807bef862084d8221"
+    }
+  ],
+  "newModels": [],
+  "newRows": {
+    "openai-gpt-6-3-astra": {
+      "artificial-analysis:frontierphysics": 3
+    },
+    "openai-gpt-6-luna": {
+      "artificial-analysis:frontierphysics": 1
+    }
+  },
+  "changedValues": [
+    {
+      "id": "artificial-analysis:gdpval-aa:gpt-6-luna-xhigh",
+      "from": 0.438935,
+      "to": 0.438975
+    }
+  ],
+  "notRegistered": [
+    {
+      "name": "Ergo 1.0 (12/11/26)",
+      "key": "amazon/ergo-1.0-2026-12-11",
+      "source": "vals-ai",
+      "reason": "still no official Amazon evidence (Bedrock card, doc history, What's New feed and HF name only the 2026-12-01 amazon.ergo-1.0); not fuzzy-matched to amazon-ergo-1-0"
+    },
+    {
+      "name": "Drex Max v1.2",
+      "source": "artificial-analysis nav",
+      "reason": "decision model, not a language-model evaluation"
+    }
+  ],
+  "userDecisions": [],
+  "codeChanges": [],
+  "benchmarkLeads": [
+    "Terminal-Bench-Science README task count 108 -> 112 (version unchanged)",
+    "Surge Tuesday@Work Index (unadopted) recomputed, GPT-6.3 Astra 73.6 -> 73.1"
+  ],
+  "fetchListFollowUps": [],
+  "fetchListChanges": [
+    "LiveBench bundle now main.cc7b26fc.js",
+    "MiniMax pricing now https://platform.minimax.cn/docs/pricing/overview"
+  ],
+  "upstreamUnavailable": [
+    {
+      "url": "https://ai.meta.com/blog/",
+      "httpStatus": 400
+    },
+    {
+      "url": "https://api-docs.deepseek.com/news/news1106",
+      "httpStatus": 404
+    },
+    {
+      "url": "https://www.perplexity.ai/hub/blog/wandr-benchmark-evaluating-research-agents-that-must-search-wide-and-deep",
+      "httpStatus": 403
+    }
+  ],
+  "evidenceStore": "main checkout store (schema v3), not copied",
+  "evidenceSeed": "exported 426 files (304 new) to the Google Drive seed directory (G: mounted on aruru-x3d before release)"
+}

@@ -4,8 +4,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## agents-last-exam
 
-- Checked: 2026-12-13T09:24:47.055Z
-- Stored score snapshot: 2026-12-13T09:24:46.191Z
+- Checked: 2026-12-14T00:31:10.614Z
+- Stored score snapshot: 2026-12-14T00:31:09.035Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |
@@ -14,8 +14,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## anthropic-releases
 
-- Checked: 2026-12-13T09:26:58.397Z
-- Stored score snapshot: 2026-12-13T09:26:55.828Z
+- Checked: 2026-12-14T00:31:28.346Z
+- Stored score snapshot: 2026-12-14T00:31:23.919Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |
@@ -24,8 +24,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## arc-prize
 
-- Checked: 2026-12-13T09:24:42.533Z
-- Stored score snapshot: 2026-12-13T09:24:39.031Z
+- Checked: 2026-12-14T00:31:05.790Z
+- Stored score snapshot: 2026-12-14T00:31:03.982Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |
@@ -34,8 +34,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## artificial-analysis
 
-- Checked: 2026-12-13T09:24:04.393Z
-- Stored score snapshot: 2026-12-13T09:22:45.411Z
+- Checked: 2026-12-14T00:30:28.799Z
+- Stored score snapshot: 2026-12-14T00:28:36.631Z
 - Scope: live-catalog-and-snapshot
 
 | Finding                           | Benchmark             | Detail                                                          |
@@ -118,8 +118,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## cwe-bench
 
-- Checked: 2026-12-13T09:27:04.853Z
-- Stored score snapshot: 2026-12-13T09:27:03.987Z
+- Checked: 2026-12-14T00:31:34.542Z
+- Stored score snapshot: 2026-12-14T00:31:33.656Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |
@@ -128,8 +128,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## deepswe
 
-- Checked: 2026-12-13T09:24:10.064Z
-- Stored score snapshot: 2026-12-13T09:24:09.820Z
+- Checked: 2026-12-14T00:30:34.758Z
+- Stored score snapshot: 2026-12-14T00:30:34.502Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |
@@ -138,8 +138,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## epoch-ai
 
-- Checked: 2026-12-13T09:24:37.481Z
-- Stored score snapshot: 2026-12-13T09:24:35.774Z
+- Checked: 2026-12-14T00:31:02.450Z
+- Stored score snapshot: 2026-12-14T00:31:00.810Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |
@@ -148,8 +148,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## frontier-code
 
-- Checked: 2026-12-13T09:24:17.408Z
-- Stored score snapshot: 2026-12-13T09:24:17.089Z
+- Checked: 2026-12-14T00:30:42.307Z
+- Stored score snapshot: 2026-12-14T00:30:41.967Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |
@@ -158,8 +158,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## frontier-swe
 
-- Checked: 2026-12-13T09:24:22.087Z
-- Stored score snapshot: 2026-12-13T09:24:18.687Z
+- Checked: 2026-12-14T00:30:47.035Z
+- Stored score snapshot: 2026-12-14T00:30:43.532Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |
@@ -168,8 +168,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## gbench
 
-- Checked: 2026-12-13T09:27:11.099Z
-- Stored score snapshot: 2026-12-13T09:27:09.157Z
+- Checked: 2026-12-14T00:31:41.194Z
+- Stored score snapshot: 2026-12-14T00:31:39.285Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |
@@ -188,8 +188,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## livebench
 
-- Checked: 2026-12-13T09:24:08.447Z
-- Stored score snapshot: 2026-12-13T09:24:07.033Z
+- Checked: 2026-12-14T00:30:33.204Z
+- Stored score snapshot: 2026-12-14T00:30:31.527Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |
@@ -198,8 +198,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## maxxbench
 
-- Checked: 2026-12-13T09:24:12.950Z
-- Stored score snapshot: 2026-12-13T09:24:11.311Z
+- Checked: 2026-12-14T00:30:37.705Z
+- Stored score snapshot: 2026-12-14T00:30:35.956Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |
@@ -208,7 +208,7 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## openai-releases
 
-- Checked: 2026-12-13T09:26:58.397Z
+- Checked: 2026-12-14T00:31:28.346Z
 - Stored score snapshot: 2026-10-04T04:31:17.114Z
 - Scope: snapshot-only
 
@@ -218,8 +218,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## scale-ai4sci-bench
 
-- Checked: 2026-12-13T09:27:15.349Z
-- Stored score snapshot: 2026-12-13T09:27:14.431Z
+- Checked: 2026-12-14T00:31:45.045Z
+- Stored score snapshot: 2026-12-14T00:31:44.100Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |
@@ -228,8 +228,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## scale-rsi-bench
 
-- Checked: 2026-12-13T09:27:13.203Z
-- Stored score snapshot: 2026-12-13T09:27:12.286Z
+- Checked: 2026-12-14T00:31:42.923Z
+- Stored score snapshot: 2026-12-14T00:31:42.425Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |
@@ -238,8 +238,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## scale-swe-atlas
 
-- Checked: 2026-12-13T09:24:14.786Z
-- Stored score snapshot: 2026-12-13T09:24:14.126Z
+- Checked: 2026-12-14T00:30:39.749Z
+- Stored score snapshot: 2026-12-14T00:30:38.871Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |
@@ -248,8 +248,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## surge-chartography
 
-- Checked: 2026-12-13T09:24:23.496Z
-- Stored score snapshot: 2026-12-13T09:24:23.269Z
+- Checked: 2026-12-14T00:30:48.488Z
+- Stored score snapshot: 2026-12-14T00:30:48.239Z
 - Scope: live-catalog-and-snapshot
 
 | Finding      | Benchmark    | Detail                                     |
@@ -279,8 +279,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## surge-complex-constraints
 
-- Checked: 2026-12-13T09:24:25.072Z
-- Stored score snapshot: 2026-12-13T09:24:24.856Z
+- Checked: 2026-12-14T00:30:50.113Z
+- Stored score snapshot: 2026-12-14T00:30:49.858Z
 - Scope: live-catalog-and-snapshot
 
 | Finding      | Benchmark    | Detail                                     |
@@ -310,8 +310,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## surge-corecraft
 
-- Checked: 2026-12-13T09:24:26.655Z
-- Stored score snapshot: 2026-12-13T09:24:26.439Z
+- Checked: 2026-12-14T00:30:51.663Z
+- Stored score snapshot: 2026-12-14T00:30:51.447Z
 - Scope: live-catalog-and-snapshot
 
 | Finding      | Benchmark    | Detail                                     |
@@ -341,8 +341,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## surge-dayjob-accounting
 
-- Checked: 2026-12-13T09:27:16.726Z
-- Stored score snapshot: 2026-12-13T09:27:16.490Z
+- Checked: 2026-12-14T00:31:46.418Z
+- Stored score snapshot: 2026-12-14T00:31:46.192Z
 - Scope: live-catalog-and-snapshot
 
 | Finding      | Benchmark    | Detail                                     |
@@ -372,8 +372,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## surge-dayjob-finance
 
-- Checked: 2026-12-13T09:24:29.739Z
-- Stored score snapshot: 2026-12-13T09:24:29.504Z
+- Checked: 2026-12-14T00:30:54.783Z
+- Stored score snapshot: 2026-12-14T00:30:54.573Z
 - Scope: live-catalog-and-snapshot
 
 | Finding      | Benchmark    | Detail                                     |
@@ -403,8 +403,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## surge-dayjob-healthcare
 
-- Checked: 2026-12-13T09:24:31.292Z
-- Stored score snapshot: 2026-12-13T09:24:31.083Z
+- Checked: 2026-12-14T00:30:56.293Z
+- Stored score snapshot: 2026-12-14T00:30:56.077Z
 - Scope: live-catalog-and-snapshot
 
 | Finding      | Benchmark    | Detail                                     |
@@ -434,8 +434,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## surge-dayjob-law
 
-- Checked: 2026-12-13T09:27:02.570Z
-- Stored score snapshot: 2026-12-13T09:27:02.299Z
+- Checked: 2026-12-14T00:31:32.333Z
+- Stored score snapshot: 2026-12-14T00:31:32.117Z
 - Scope: live-catalog-and-snapshot
 
 | Finding      | Benchmark    | Detail                                     |
@@ -465,8 +465,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## surge-dayjob-tax
 
-- Checked: 2026-12-13T09:24:32.819Z
-- Stored score snapshot: 2026-12-13T09:24:32.601Z
+- Checked: 2026-12-14T00:30:57.813Z
+- Stored score snapshot: 2026-12-14T00:30:57.602Z
 - Scope: live-catalog-and-snapshot
 
 | Finding      | Benchmark    | Detail                                     |
@@ -496,8 +496,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## surge-gdp-xlsx
 
-- Checked: 2026-12-13T09:24:34.374Z
-- Stored score snapshot: 2026-12-13T09:24:34.157Z
+- Checked: 2026-12-14T00:30:59.377Z
+- Stored score snapshot: 2026-12-14T00:30:59.150Z
 - Scope: live-catalog-and-snapshot
 
 | Finding      | Benchmark    | Detail                                     |
@@ -527,8 +527,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## surge-riemann
 
-- Checked: 2026-12-13T09:24:28.204Z
-- Stored score snapshot: 2026-12-13T09:24:27.992Z
+- Checked: 2026-12-14T00:30:53.222Z
+- Stored score snapshot: 2026-12-14T00:30:53.014Z
 - Scope: live-catalog-and-snapshot
 
 | Finding      | Benchmark    | Detail                                     |
@@ -558,8 +558,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## terminal-bench
 
-- Checked: 2026-12-13T09:32:16.237Z
-- Stored score snapshot: 2026-12-13T09:32:14.074Z
+- Checked: 2026-12-14T00:31:38.103Z
+- Stored score snapshot: 2026-12-14T00:31:35.708Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |
@@ -568,8 +568,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## vals-ai
 
-- Checked: 2026-12-13T09:28:12.049Z
-- Stored score snapshot: 2026-12-13T09:28:03.193Z
+- Checked: 2026-12-14T00:31:20.872Z
+- Stored score snapshot: 2026-12-14T00:31:12.102Z
 - Scope: live-catalog-and-snapshot
 
 | Finding             | Benchmark                            | Detail                                                   |
@@ -706,8 +706,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## zapier-automationbench
 
-- Checked: 2026-12-13T09:24:44.924Z
-- Stored score snapshot: 2026-12-13T09:24:43.822Z
+- Checked: 2026-12-14T00:31:07.784Z
+- Stored score snapshot: 2026-12-14T00:31:07.102Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |

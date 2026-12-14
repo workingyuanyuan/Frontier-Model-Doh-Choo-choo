@@ -1,9 +1,9 @@
 [
   {
-    "artifactPath": "artifacts/sha256/88/881d1276fc9fc75f43ed9d0112269c49c23fccf5601d8b3a98a01de9e21bffda.html",
+    "artifactPath": "artifacts/sha256/a3/a349e6af0651f07fb66910af53dd64b77c8d2bc3f3acbbfe521be40421988b27.html",
     "byteLength": 87189,
     "finalUrl": "https://labs.scale.com/leaderboard/ai4sci",
-    "id": "sha256:881d1276fc9fc75f43ed9d0112269c49c23fccf5601d8b3a98a01de9e21bffda",
+    "id": "sha256:a349e6af0651f07fb66910af53dd64b77c8d2bc3f3acbbfe521be40421988b27",
     "mediaType": "text/html",
     "metadata": {
       "captureScope": "complete HTML with Next RSC leaderboard entries",
@@ -64,9 +64,9 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://labs.scale.com/leaderboard/ai4sci",
-    "retrievedAt": "2026-12-13T09:27:14.431Z",
+    "retrievedAt": "2026-12-14T00:31:44.100Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:881d1276fc9fc75f43ed9d0112269c49c23fccf5601d8b3a98a01de9e21bffda",
+    "sha256": "sha256:a349e6af0651f07fb66910af53dd64b77c8d2bc3f3acbbfe521be40421988b27",
     "sourceId": "scale-ai4sci-bench"
   },
   {
@@ -80,7 +80,7 @@
     },
     "method": "DOM",
     "requestUrl": "https://raw.githubusercontent.com/scaleapi/ai4sci-benchmark-public/main/assets/charts/leaderboard_light.svg",
-    "retrievedAt": "2026-12-13T09:27:14.431Z",
+    "retrievedAt": "2026-12-14T00:31:44.100Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:e7e790bb5fca70b4d319ffd63ed4ee03fef6e9ae5033ea30646a5429ffc80969",
     "sourceId": "scale-ai4sci-bench"

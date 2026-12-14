@@ -2294,7 +2294,7 @@
     "sha256": "sha256:b408dbffdabb64f17648ddb4e6b1cae2a0765f8010bd80924a3ae20b853dff8a",
     "sourceId": "anthropic-releases"
   },
-  "cursorFallbackNote": "Cursor's live chart now shows CursorBench 4.1 (sha256:4d88e81be3b1b2f5aef4d99487a0000366288f9c6dec906bc2b4419215e7a652, retrieved 2026-12-13T09:26:55.828Z). CursorBench 4.0 rows are cross-checked against the last reviewed 4.0 capture (sha256:b408dbffdabb64f17648ddb4e6b1cae2a0765f8010bd80924a3ae20b853dff8a, retrieved 2026-11-18T04:58:48.889Z).",
+  "cursorFallbackNote": "Cursor's live chart now shows CursorBench 4.1 (sha256:4d88e81be3b1b2f5aef4d99487a0000366288f9c6dec906bc2b4419215e7a652, retrieved 2026-12-14T00:31:23.919Z). CursorBench 4.0 rows are cross-checked against the last reviewed 4.0 capture (sha256:b408dbffdabb64f17648ddb4e6b1cae2a0765f8010bd80924a3ae20b853dff8a, retrieved 2026-11-18T04:58:48.889Z).",
   "liveCursorEvidence": {
     "artifactPath": "artifacts/sha256/4d/4d88e81be3b1b2f5aef4d99487a0000366288f9c6dec906bc2b4419215e7a652.html",
     "byteLength": 250376,
@@ -2306,12 +2306,12 @@
     },
     "method": "DOM",
     "requestUrl": "https://prod.cursor.com/evals",
-    "retrievedAt": "2026-12-13T09:26:55.828Z",
+    "retrievedAt": "2026-12-14T00:31:23.919Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:4d88e81be3b1b2f5aef4d99487a0000366288f9c6dec906bc2b4419215e7a652",
     "sourceId": "anthropic-releases"
   },
-  "observedAt": "2026-12-13T09:26:55.828Z",
+  "observedAt": "2026-12-14T00:31:23.919Z",
   "references": [
     {
       "evidence": [
@@ -2329,7 +2329,7 @@
           },
           "method": "DOM",
           "requestUrl": "https://deepswe.datacurve.ai/",
-          "retrievedAt": "2026-12-13T09:24:09.820Z",
+          "retrievedAt": "2026-12-14T00:30:34.502Z",
           "schemaVersion": "evidence-record-v1",
           "sha256": "sha256:4ad6365bf7625f9fe176a5c6c709855ecaa74d3c829dadfb407546d0aefcfae2",
           "sourceId": "deepswe"
@@ -2349,7 +2349,7 @@
           },
           "method": "API_RESPONSE",
           "requestUrl": "https://deepswe.datacurve.ai/artifacts/v1.1/leaderboard-live.json",
-          "retrievedAt": "2026-12-13T09:24:09.820Z",
+          "retrievedAt": "2026-12-14T00:30:34.502Z",
           "schemaVersion": "evidence-record-v1",
           "sha256": "sha256:a7c15d66288fd249c020b9931c017b92d1a3b90e480b3ff34974b752bd030019",
           "sourceId": "deepswe"
@@ -2378,7 +2378,7 @@
           },
           "method": "EMBEDDED_JSON",
           "requestUrl": "https://framerusercontent.com/sites/4WTSl4BNjd1q9QFEFibC6h/MNsf504AbrREP6SvJr34fgVxXDRwbazdBMGdg53E1is.Cg76imtw.mjs",
-          "retrievedAt": "2026-12-13T09:24:43.822Z",
+          "retrievedAt": "2026-12-14T00:31:07.102Z",
           "schemaVersion": "evidence-record-v1",
           "sha256": "sha256:ac569a20f1ae377a6c65aec98a6f427ce7a0553cbc8c8d7f7dd6d58486f539fd",
           "sourceId": "zapier-automationbench"
@@ -2396,7 +2396,7 @@
           },
           "method": "DOM",
           "requestUrl": "https://zapier.com/benchmarks",
-          "retrievedAt": "2026-12-13T09:24:43.822Z",
+          "retrievedAt": "2026-12-14T00:31:07.102Z",
           "schemaVersion": "evidence-record-v1",
           "sha256": "sha256:78fe52a25e855a6d82b477e0053e1d0c611feb66bc6380e0a0a830b22f44ead0",
           "sourceId": "zapier-automationbench"
@@ -2423,7 +2423,7 @@
           },
           "method": "EXPORT",
           "requestUrl": "https://cognition.com/data/frontier-code-2.0/data.json",
-          "retrievedAt": "2026-12-13T09:24:17.089Z",
+          "retrievedAt": "2026-12-14T00:30:41.967Z",
           "schemaVersion": "evidence-record-v1",
           "sha256": "sha256:431a7ec7490bdaebc5bafd0f2154a5a20af7c3e2afcb27d1cdd297bc2275ca65",
           "sourceId": "frontier-code"
@@ -2530,7 +2530,7 @@
           },
           "method": "EMBEDDED_JSON",
           "requestUrl": "https://cognition.com/frontiercode",
-          "retrievedAt": "2026-12-13T09:24:17.089Z",
+          "retrievedAt": "2026-12-14T00:30:41.967Z",
           "schemaVersion": "evidence-record-v1",
           "sha256": "sha256:9f1bed290bf53ec3356ad3ac0959dab2a0a78bdf84e5e838fcb548f94ccf9db9",
           "sourceId": "frontier-code"

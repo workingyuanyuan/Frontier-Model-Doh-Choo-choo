@@ -457,7 +457,7 @@
       "version": null
     }
   ],
-  "checkedAt": "2026-12-13T09:28:12.049Z",
+  "checkedAt": "2026-12-14T00:31:20.872Z",
   "evidence": {
     "artifactPath": "artifacts/sha256/e4/e417bfaeb83fc02ec7c81a1f036a405a46fb963eb9e699db6f3c4b1fefedbf32.html",
     "byteLength": 341789,
@@ -469,7 +469,7 @@
     },
     "method": "DOM",
     "requestUrl": "https://www.vals.ai/benchmarks",
-    "retrievedAt": "2026-12-13T09:28:12.049Z",
+    "retrievedAt": "2026-12-14T00:31:20.872Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:e417bfaeb83fc02ec7c81a1f036a405a46fb963eb9e699db6f3c4b1fefedbf32",
     "sourceId": "vals-ai"
@@ -11716,7 +11716,7 @@
         "versions": ["1"]
       }
     ],
-    "observedAt": "2026-12-13T09:28:03.193Z",
+    "observedAt": "2026-12-14T00:31:12.102Z",
     "sourceId": "vals-ai"
   }
 }

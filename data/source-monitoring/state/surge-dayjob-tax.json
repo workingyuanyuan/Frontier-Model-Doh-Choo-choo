@@ -97,21 +97,21 @@
       "version": null
     }
   ],
-  "checkedAt": "2026-12-13T09:24:32.819Z",
+  "checkedAt": "2026-12-14T00:30:57.813Z",
   "evidence": {
-    "artifactPath": "artifacts/sha256/dd/dd094504587ec58c18c251ebe9e9d05ca113066ecb00a6d3d5470d41d6bc8cc3.html",
-    "byteLength": 1371592,
+    "artifactPath": "artifacts/sha256/b2/b2f6eafd7ff82f3b2d1ff1c4182813f9a2301cb2c912afb6c05991726a834f2e.html",
+    "byteLength": 1371572,
     "finalUrl": "https://surgehq.ai/benchmarks",
-    "id": "sha256:dd094504587ec58c18c251ebe9e9d05ca113066ecb00a6d3d5470d41d6bc8cc3",
+    "id": "sha256:b2f6eafd7ff82f3b2d1ff1c4182813f9a2301cb2c912afb6c05991726a834f2e",
     "mediaType": "text/html",
     "metadata": {
       "captureScope": "benchmark directory change detection"
     },
     "method": "DOM",
     "requestUrl": "https://surgehq.ai/benchmarks",
-    "retrievedAt": "2026-12-13T09:24:32.819Z",
+    "retrievedAt": "2026-12-14T00:30:57.813Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:dd094504587ec58c18c251ebe9e9d05ca113066ecb00a6d3d5470d41d6bc8cc3",
+    "sha256": "sha256:b2f6eafd7ff82f3b2d1ff1c4182813f9a2301cb2c912afb6c05991726a834f2e",
     "sourceId": "surge-dayjob-tax"
   },
   "schemaVersion": "source-monitor-state-v1",
@@ -223,7 +223,7 @@
         "versions": ["(unknown)"]
       }
     ],
-    "observedAt": "2026-12-13T09:24:32.601Z",
+    "observedAt": "2026-12-14T00:30:57.602Z",
     "sourceId": "surge-dayjob-tax"
   }
 }

@@ -11,7 +11,7 @@
     },
     "method": "DOM",
     "requestUrl": "https://surgehq.ai/benchmarks/dayjob-accounting",
-    "retrievedAt": "2026-12-13T09:27:16.490Z",
+    "retrievedAt": "2026-12-14T00:31:46.192Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:66992afdc121fd1fcd0916f164210dc4ef1bcd0175a8f98d3713d0319b7d574e",
     "sourceId": "surge-dayjob-accounting"

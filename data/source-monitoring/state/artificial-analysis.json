@@ -259,21 +259,21 @@
       "version": null
     }
   ],
-  "checkedAt": "2026-12-13T09:24:04.393Z",
+  "checkedAt": "2026-12-14T00:30:28.799Z",
   "evidence": {
-    "artifactPath": "artifacts/sha256/27/27f16073564623cc89d3844d3ee907039798b3239f635ae8c69104ab21900178.html",
-    "byteLength": 464514,
+    "artifactPath": "artifacts/sha256/79/795a27e6da5e548deb526c43cfcdc0a8105cd5344c903fba6ea6d56e6987c7c4.html",
+    "byteLength": 464681,
     "finalUrl": "https://artificialanalysis.ai/evaluations",
-    "id": "sha256:27f16073564623cc89d3844d3ee907039798b3239f635ae8c69104ab21900178",
+    "id": "sha256:795a27e6da5e548deb526c43cfcdc0a8105cd5344c903fba6ea6d56e6987c7c4",
     "mediaType": "text/html",
     "metadata": {
       "captureScope": "benchmark directory change detection"
     },
     "method": "DOM",
     "requestUrl": "https://artificialanalysis.ai/evaluations",
-    "retrievedAt": "2026-12-13T09:24:04.393Z",
+    "retrievedAt": "2026-12-14T00:30:28.799Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:27f16073564623cc89d3844d3ee907039798b3239f635ae8c69104ab21900178",
+    "sha256": "sha256:795a27e6da5e548deb526c43cfcdc0a8105cd5344c903fba6ea6d56e6987c7c4",
     "sourceId": "artificial-analysis"
   },
   "schemaVersion": "source-monitor-state-v1",
@@ -5365,7 +5365,7 @@
       {
         "id": "frontierphysics",
         "includedRetainedRows": 0,
-        "includedRows": 43,
+        "includedRows": 47,
         "metrics": ["score:percent:true"],
         "models": [
           "alibaba-qwen4-max",
@@ -5388,6 +5388,7 @@
           "openai-gpt-6-1-terra",
           "openai-gpt-6-2-astra",
           "openai-gpt-6-2-sol",
+          "openai-gpt-6-3-astra",
           "openai-gpt-6-luna",
           "tencent-hy4",
           "thinking-machines-inkling-2-small",
@@ -5406,6 +5407,7 @@
           "[\"GLM-5.3-Flash (Max)\",\"max\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1000000]",
           "[\"GLM-5.4 (Max)\",\"max\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1000000]",
           "[\"GPT-6 Luna (Max)\",\"max\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1000000]",
+          "[\"GPT-6 Luna (Xhigh)\",\"xhigh\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1000000]",
           "[\"GPT-6.1 Sol (Max)\",\"max\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1000000]",
           "[\"GPT-6.1 Terra (Max)\",\"max\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1000000]",
           "[\"GPT-6.2 Astra (High)\",\"high\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1000000]",
@@ -5418,6 +5420,9 @@
           "[\"GPT-6.2 Sol (Max)\",\"max\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1000000]",
           "[\"GPT-6.2 Sol (Medium)\",\"medium\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1000000]",
           "[\"GPT-6.2 Sol (Xhigh)\",\"xhigh\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1000000]",
+          "[\"GPT-6.3 Astra (High)\",\"high\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1000000]",
+          "[\"GPT-6.3 Astra (Low)\",\"low\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1000000]",
+          "[\"GPT-6.3 Astra (Medium)\",\"medium\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1000000]",
           "[\"Gemini 4 Carbon (High)\",\"high\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1000000]",
           "[\"Gemini 4 Hydrogen (High)\",\"high\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1000000]",
           "[\"Gemini 4 Hydrogen (Low)\",\"low\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1000000]",
@@ -5451,6 +5456,7 @@
           "GLM-5.3-Flash (Max)",
           "GLM-5.4 (Max)",
           "GPT-6 Luna (Max)",
+          "GPT-6 Luna (Xhigh)",
           "GPT-6.1 Sol (Max)",
           "GPT-6.1 Terra (Max)",
           "GPT-6.2 Astra (High)",
@@ -5463,6 +5469,9 @@
           "GPT-6.2 Sol (Max)",
           "GPT-6.2 Sol (Medium)",
           "GPT-6.2 Sol (Xhigh)",
+          "GPT-6.3 Astra (High)",
+          "GPT-6.3 Astra (Low)",
+          "GPT-6.3 Astra (Medium)",
           "Gemini 4 Carbon (High)",
           "Gemini 4 Hydrogen (High)",
           "Gemini 4 Hydrogen (Low)",
@@ -5485,7 +5494,7 @@
           "Qwen4 Max",
           "Tencent Hy4"
         ],
-        "rows": 43,
+        "rows": 47,
         "sourceUrls": [
           "https://artificialanalysis.ai/models/amazon-ergo",
           "https://artificialanalysis.ai/models/claude-fable-5-2",
@@ -5517,7 +5526,11 @@
           "https://artificialanalysis.ai/models/gpt-6-2-sol-low",
           "https://artificialanalysis.ai/models/gpt-6-2-sol-medium",
           "https://artificialanalysis.ai/models/gpt-6-2-sol-xhigh",
+          "https://artificialanalysis.ai/models/gpt-6-3-astra-high",
+          "https://artificialanalysis.ai/models/gpt-6-3-astra-low",
+          "https://artificialanalysis.ai/models/gpt-6-3-astra-medium",
           "https://artificialanalysis.ai/models/gpt-6-luna",
+          "https://artificialanalysis.ai/models/gpt-6-luna-xhigh",
           "https://artificialanalysis.ai/models/grok-4-7",
           "https://artificialanalysis.ai/models/inkling-2-small",
           "https://artificialanalysis.ai/models/kimi-k3-1-pro",
@@ -13876,7 +13889,7 @@
         "versions": ["v0.1"]
       }
     ],
-    "observedAt": "2026-12-13T09:22:45.411Z",
+    "observedAt": "2026-12-14T00:28:36.631Z",
     "sourceId": "artificial-analysis"
   }
 }
