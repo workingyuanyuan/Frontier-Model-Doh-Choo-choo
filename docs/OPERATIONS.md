@@ -70,6 +70,17 @@ pnpm data:release
 
 種子包只含延續每日作業所需的檔案，不含採集歷史、舊快照與 `artifacts/research/`。兩台裝置不可同時做資料更新：換手前，原機先完成提交與匯出。
 
+### 在 git worktree 作業
+
+worktree 沒有受 Git 忽略的 `artifacts/`。建立 worktree 後，在主目錄執行：
+
+```bash
+git worktree add <worktree 路徑> -b <分支> origin/main
+pnpm worktree:setup <worktree 路徑>
+```
+
+命令從主目錄把 `artifacts/sha256` 與 `artifacts/research` 以硬連結帶入（缺少時證據庫回報 missing blob；符號連結會被證據庫以 `Path escapes root through a symlink` 拒絕），以 SQLite 備份複製 `artifacts/evidence/store.sqlite`（不可硬連結：兩個 checkout 各自的 WAL 會寫壞同一個檔案），再在 worktree 安裝依賴、編譯 packages 並執行 `pnpm evidence init`。證據庫 schema 只能升級，worktree 的程式不支援主目錄證據庫的 schema 時命令拒絕執行，所以 worktree 要從目前的 main 建立。worktree 與主目錄須在同一個檔案系統；已設定過或 `artifacts/` 是符號連結時命令也會停止並說明原因。
+
 Linux 瀏覽器測試首次執行前，安裝 Chromium 與系統函式庫；系統套件安裝可能要求 sudo 密碼：
 
 ```bash
@@ -253,6 +264,14 @@ Frontier Code 來源有兩個不同的 benchmark：FrontierCode 2.0（`frontier-
 
 本次範圍內各站完成後執行 `materialize:effort-reports`；它只替換 validation report 中
 標記過的推測區段，保留每站刷新產生的可見母體核對與前後 delta。
+
+同一任務內要重跑某個已刷新過的線上來源時，使用：
+
+```bash
+pnpm source:rerun <source-id> [--baseline=<目錄>] [materializer 參數，例如 --visual-row-count=<count>]
+```
+
+命令先以本任務匯入前保存的來源目錄取代 `data/sources/<source-id>`，再執行該來源的 `materialize:*`（含來源變更監測），最後執行 `materialize:effort-reports` 寫回重跑時被拿掉的 C6 區段。直接重跑 materializer 時，監測比較的是第一次與第二次刷新，第一次已遺失的列不會出現在報告中。基準預設取 `artifacts/research/` 下當天最新、含該來源的 `import-baseline/`（`data/sources/<source-id>` 或 `sources/<source-id>`）；不是當天保存的基準要以 `--baseline` 明確指定。一個命令寫入多個來源（例如 `materialize:vendor-releases`）時，這些來源都會還原基準後重跑。
 
 Chartography 先核對主榜的渲染列數，再傳入 `--visual-row-count=<count>`。解析器限定主榜區塊，逐列比對 `data-score` 與文字百分比；相關評測卡片及另一份成本圖資料不屬於該主榜快照。來源 HTML 保存於 artifact store，可由 `materialize:snapshots` 離線重建。
 
@@ -473,7 +492,7 @@ pnpm audit --audit-level high  # CI 的相依套件公告門檻
 資料更新的可重現性與完整性由三層機制共同把關，各自分工如下：
 
 - **Release Receipt（`artifacts/releases/<run-id>/receipt.json` 與 `latest.json`）**：`pnpm data:release` 的本機執行憑證，記錄 `status`（`complete`／`failed`）、各步驟退出碼與耗時、新舊 `versionId`，以及 `inputs`、`outputs`、`implementation` 與靜態匯出的雜湊摘要。若執行期間輸入或程式被改動，release 會直接判定失敗。
-- **Claude Code Stop Hook（`.claude/settings.json` → `scripts/agent-stop-gate.mjs`）**：本機代理提醒機制。當工作區改動了產品會讀取的來源快照、mapping、產品輸出或 `packages/benchmark-data/src/`，卻沒有與目前檔案雜湊相符的 receipt 時，會阻止代理結束回合。若 receipt 為 `failed` 則放行，讓代理能如實向使用者交付失敗原因；連續第二次阻擋時也會改為放行並提示使用者，避免無限迴圈。
+- **Claude Code Stop Hook（`.claude/settings.json` → `scripts/agent-stop-gate.mjs`）**：本機代理提醒機制。當工作區改動了產品會讀取的來源快照、mapping、產品輸出或 `packages/benchmark-data/src/`，卻沒有與目前檔案雜湊相符的 receipt 時，會阻止代理結束回合。若 receipt 為 `failed` 則放行，讓代理能如實向使用者交付失敗原因；連續第二次阻擋時也會改為放行並提示使用者，避免無限迴圈。手動檢查可直接執行 `node scripts/agent-stop-gate.mjs`：stdin 是終端機或沒有寫入的 pipe 時不等待輸入，最多約 2 秒後輸出結果（沒有輸出代表放行）。
 - **CI 檢查（`pnpm data:verify-fresh`）**：排在 CI 的 `pnpm test` 之後執行，不寫入任何檔案，直接以已提交的 `generatedAt` 重算 frontier 集合、selection audit 與 `current.json`；三者任何一項與工作區（已提交）檔案不同即失敗。Stop hook 只是本機開發階段的防漏提醒，CI 的 `pnpm data:verify-fresh` 才是最終的權威檢查。
 
 ### AA 指數分版報告

@@ -61,7 +61,10 @@ if (
   process.argv[1] &&
   import.meta.url === pathToFileURL(resolve(process.argv[1])).href
 ) {
-  const [sourceList, script, ...args] = process.argv.slice(2);
+  // pnpm passes a `--` separator through; it is not a script argument.
+  const [sourceList, script, ...args] = process.argv
+    .slice(2)
+    .filter((arg) => arg !== '--');
   if (!sourceList || !script) {
     console.error(
       'Usage: refresh-with-audit <source-id[,source-id]> <script> [arguments...]',
