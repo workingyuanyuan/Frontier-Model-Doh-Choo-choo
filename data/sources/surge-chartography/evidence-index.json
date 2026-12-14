@@ -11,7 +11,7 @@
     },
     "method": "DOM",
     "requestUrl": "https://surgehq.ai/benchmarks/chartography",
-    "retrievedAt": "2026-12-13T09:24:23.269Z",
+    "retrievedAt": "2026-12-14T00:30:48.239Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:b1da4937cadecff858ec68e75ea7b204259c49203b33a7f70faeb536ecd286c4",
     "sourceId": "surge-chartography"

@@ -4,7 +4,7 @@
     "benchmarkId": "ai4sci-bench",
     "benchmarkVersion": null,
     "evidenceIds": [
-      "sha256:881d1276fc9fc75f43ed9d0112269c49c23fccf5601d8b3a98a01de9e21bffda",
+      "sha256:a349e6af0651f07fb66910af53dd64b77c8d2bc3f3acbbfe521be40421988b27",
       "sha256:e7e790bb5fca70b4d319ffd63ed4ee03fef6e9ae5033ea30646a5429ffc80969"
     ],
     "exclusionReason": null,
@@ -22,7 +22,7 @@
       "rawName": "Fable-5.1"
     },
     "normalizedScore": 3.7,
-    "observedAt": "2026-12-13T09:27:14.431Z",
+    "observedAt": "2026-12-14T00:31:44.100Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -34,12 +34,12 @@
     },
     "provenance": {
       "confidenceIntervalUpper": {
-        "evidenceId": "sha256:881d1276fc9fc75f43ed9d0112269c49c23fccf5601d8b3a98a01de9e21bffda",
+        "evidenceId": "sha256:a349e6af0651f07fb66910af53dd64b77c8d2bc3f3acbbfe521be40421988b27",
         "locator": "Next RSC 1c[3].children[3].entries[9].confidenceInterval_upper",
         "method": "NEXT_RSC"
       },
       "model.rawName": {
-        "evidenceId": "sha256:881d1276fc9fc75f43ed9d0112269c49c23fccf5601d8b3a98a01de9e21bffda",
+        "evidenceId": "sha256:a349e6af0651f07fb66910af53dd64b77c8d2bc3f3acbbfe521be40421988b27",
         "locator": "Next RSC 1c[3].children[3].entries[9].model",
         "method": "NEXT_RSC"
       },
@@ -54,12 +54,12 @@
         "method": "DOM"
       },
       "rawScore": {
-        "evidenceId": "sha256:881d1276fc9fc75f43ed9d0112269c49c23fccf5601d8b3a98a01de9e21bffda",
+        "evidenceId": "sha256:a349e6af0651f07fb66910af53dd64b77c8d2bc3f3acbbfe521be40421988b27",
         "locator": "Next RSC 1c[3].children[3].entries[9].score",
         "method": "NEXT_RSC"
       },
       "sourceCreatedAt": {
-        "evidenceId": "sha256:881d1276fc9fc75f43ed9d0112269c49c23fccf5601d8b3a98a01de9e21bffda",
+        "evidenceId": "sha256:a349e6af0651f07fb66910af53dd64b77c8d2bc3f3acbbfe521be40421988b27",
         "locator": "Next RSC 1c[3].children[3].entries[9].createdAt",
         "method": "NEXT_RSC"
       }
@@ -76,7 +76,7 @@
     "benchmarkId": "ai4sci-bench",
     "benchmarkVersion": null,
     "evidenceIds": [
-      "sha256:881d1276fc9fc75f43ed9d0112269c49c23fccf5601d8b3a98a01de9e21bffda",
+      "sha256:a349e6af0651f07fb66910af53dd64b77c8d2bc3f3acbbfe521be40421988b27",
       "sha256:e7e790bb5fca70b4d319ffd63ed4ee03fef6e9ae5033ea30646a5429ffc80969"
     ],
     "exclusionReason": null,
@@ -94,7 +94,7 @@
       "rawName": "Fable-5.2"
     },
     "normalizedScore": 16.7,
-    "observedAt": "2026-12-13T09:27:14.431Z",
+    "observedAt": "2026-12-14T00:31:44.100Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -106,12 +106,12 @@
     },
     "provenance": {
       "confidenceIntervalUpper": {
-        "evidenceId": "sha256:881d1276fc9fc75f43ed9d0112269c49c23fccf5601d8b3a98a01de9e21bffda",
+        "evidenceId": "sha256:a349e6af0651f07fb66910af53dd64b77c8d2bc3f3acbbfe521be40421988b27",
         "locator": "Next RSC 1c[3].children[3].entries[3].confidenceInterval_upper",
         "method": "NEXT_RSC"
       },
       "model.rawName": {
-        "evidenceId": "sha256:881d1276fc9fc75f43ed9d0112269c49c23fccf5601d8b3a98a01de9e21bffda",
+        "evidenceId": "sha256:a349e6af0651f07fb66910af53dd64b77c8d2bc3f3acbbfe521be40421988b27",
         "locator": "Next RSC 1c[3].children[3].entries[3].model",
         "method": "NEXT_RSC"
       },
@@ -126,12 +126,12 @@
         "method": "DOM"
       },
       "rawScore": {
-        "evidenceId": "sha256:881d1276fc9fc75f43ed9d0112269c49c23fccf5601d8b3a98a01de9e21bffda",
+        "evidenceId": "sha256:a349e6af0651f07fb66910af53dd64b77c8d2bc3f3acbbfe521be40421988b27",
         "locator": "Next RSC 1c[3].children[3].entries[3].score",
         "method": "NEXT_RSC"
       },
       "sourceCreatedAt": {
-        "evidenceId": "sha256:881d1276fc9fc75f43ed9d0112269c49c23fccf5601d8b3a98a01de9e21bffda",
+        "evidenceId": "sha256:a349e6af0651f07fb66910af53dd64b77c8d2bc3f3acbbfe521be40421988b27",
         "locator": "Next RSC 1c[3].children[3].entries[3].createdAt",
         "method": "NEXT_RSC"
       }
@@ -148,7 +148,7 @@
     "benchmarkId": "ai4sci-bench",
     "benchmarkVersion": null,
     "evidenceIds": [
-      "sha256:881d1276fc9fc75f43ed9d0112269c49c23fccf5601d8b3a98a01de9e21bffda",
+      "sha256:a349e6af0651f07fb66910af53dd64b77c8d2bc3f3acbbfe521be40421988b27",
       "sha256:e7e790bb5fca70b4d319ffd63ed4ee03fef6e9ae5033ea30646a5429ffc80969"
     ],
     "exclusionReason": null,
@@ -166,7 +166,7 @@
       "rawName": "Fable-5.2"
     },
     "normalizedScore": 20.3,
-    "observedAt": "2026-12-13T09:27:14.431Z",
+    "observedAt": "2026-12-14T00:31:44.100Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -178,12 +178,12 @@
     },
     "provenance": {
       "confidenceIntervalUpper": {
-        "evidenceId": "sha256:881d1276fc9fc75f43ed9d0112269c49c23fccf5601d8b3a98a01de9e21bffda",
+        "evidenceId": "sha256:a349e6af0651f07fb66910af53dd64b77c8d2bc3f3acbbfe521be40421988b27",
         "locator": "Next RSC 1c[3].children[3].entries[2].confidenceInterval_upper",
         "method": "NEXT_RSC"
       },
       "model.rawName": {
-        "evidenceId": "sha256:881d1276fc9fc75f43ed9d0112269c49c23fccf5601d8b3a98a01de9e21bffda",
+        "evidenceId": "sha256:a349e6af0651f07fb66910af53dd64b77c8d2bc3f3acbbfe521be40421988b27",
         "locator": "Next RSC 1c[3].children[3].entries[2].model",
         "method": "NEXT_RSC"
       },
@@ -198,12 +198,12 @@
         "method": "DOM"
       },
       "rawScore": {
-        "evidenceId": "sha256:881d1276fc9fc75f43ed9d0112269c49c23fccf5601d8b3a98a01de9e21bffda",
+        "evidenceId": "sha256:a349e6af0651f07fb66910af53dd64b77c8d2bc3f3acbbfe521be40421988b27",
         "locator": "Next RSC 1c[3].children[3].entries[2].score",
         "method": "NEXT_RSC"
       },
       "sourceCreatedAt": {
-        "evidenceId": "sha256:881d1276fc9fc75f43ed9d0112269c49c23fccf5601d8b3a98a01de9e21bffda",
+        "evidenceId": "sha256:a349e6af0651f07fb66910af53dd64b77c8d2bc3f3acbbfe521be40421988b27",
         "locator": "Next RSC 1c[3].children[3].entries[2].createdAt",
         "method": "NEXT_RSC"
       }
@@ -220,7 +220,7 @@
     "benchmarkId": "ai4sci-bench",
     "benchmarkVersion": null,
     "evidenceIds": [
-      "sha256:881d1276fc9fc75f43ed9d0112269c49c23fccf5601d8b3a98a01de9e21bffda",
+      "sha256:a349e6af0651f07fb66910af53dd64b77c8d2bc3f3acbbfe521be40421988b27",
       "sha256:e7e790bb5fca70b4d319ffd63ed4ee03fef6e9ae5033ea30646a5429ffc80969"
     ],
     "exclusionReason": null,
@@ -238,7 +238,7 @@
       "rawName": "Gemini-4 Carbon"
     },
     "normalizedScore": 11.7,
-    "observedAt": "2026-12-13T09:27:14.431Z",
+    "observedAt": "2026-12-14T00:31:44.100Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -250,12 +250,12 @@
     },
     "provenance": {
       "confidenceIntervalUpper": {
-        "evidenceId": "sha256:881d1276fc9fc75f43ed9d0112269c49c23fccf5601d8b3a98a01de9e21bffda",
+        "evidenceId": "sha256:a349e6af0651f07fb66910af53dd64b77c8d2bc3f3acbbfe521be40421988b27",
         "locator": "Next RSC 1c[3].children[3].entries[5].confidenceInterval_upper",
         "method": "NEXT_RSC"
       },
       "model.rawName": {
-        "evidenceId": "sha256:881d1276fc9fc75f43ed9d0112269c49c23fccf5601d8b3a98a01de9e21bffda",
+        "evidenceId": "sha256:a349e6af0651f07fb66910af53dd64b77c8d2bc3f3acbbfe521be40421988b27",
         "locator": "Next RSC 1c[3].children[3].entries[5].model",
         "method": "NEXT_RSC"
       },
@@ -270,12 +270,12 @@
         "method": "DOM"
       },
       "rawScore": {
-        "evidenceId": "sha256:881d1276fc9fc75f43ed9d0112269c49c23fccf5601d8b3a98a01de9e21bffda",
+        "evidenceId": "sha256:a349e6af0651f07fb66910af53dd64b77c8d2bc3f3acbbfe521be40421988b27",
         "locator": "Next RSC 1c[3].children[3].entries[5].score",
         "method": "NEXT_RSC"
       },
       "sourceCreatedAt": {
-        "evidenceId": "sha256:881d1276fc9fc75f43ed9d0112269c49c23fccf5601d8b3a98a01de9e21bffda",
+        "evidenceId": "sha256:a349e6af0651f07fb66910af53dd64b77c8d2bc3f3acbbfe521be40421988b27",
         "locator": "Next RSC 1c[3].children[3].entries[5].createdAt",
         "method": "NEXT_RSC"
       }
@@ -292,7 +292,7 @@
     "benchmarkId": "ai4sci-bench",
     "benchmarkVersion": null,
     "evidenceIds": [
-      "sha256:881d1276fc9fc75f43ed9d0112269c49c23fccf5601d8b3a98a01de9e21bffda",
+      "sha256:a349e6af0651f07fb66910af53dd64b77c8d2bc3f3acbbfe521be40421988b27",
       "sha256:e7e790bb5fca70b4d319ffd63ed4ee03fef6e9ae5033ea30646a5429ffc80969"
     ],
     "exclusionReason": null,
@@ -310,7 +310,7 @@
       "rawName": "Gemini-4 Neon"
     },
     "normalizedScore": 11.7,
-    "observedAt": "2026-12-13T09:27:14.431Z",
+    "observedAt": "2026-12-14T00:31:44.100Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -322,12 +322,12 @@
     },
     "provenance": {
       "confidenceIntervalUpper": {
-        "evidenceId": "sha256:881d1276fc9fc75f43ed9d0112269c49c23fccf5601d8b3a98a01de9e21bffda",
+        "evidenceId": "sha256:a349e6af0651f07fb66910af53dd64b77c8d2bc3f3acbbfe521be40421988b27",
         "locator": "Next RSC 1c[3].children[3].entries[6].confidenceInterval_upper",
         "method": "NEXT_RSC"
       },
       "model.rawName": {
-        "evidenceId": "sha256:881d1276fc9fc75f43ed9d0112269c49c23fccf5601d8b3a98a01de9e21bffda",
+        "evidenceId": "sha256:a349e6af0651f07fb66910af53dd64b77c8d2bc3f3acbbfe521be40421988b27",
         "locator": "Next RSC 1c[3].children[3].entries[6].model",
         "method": "NEXT_RSC"
       },
@@ -342,12 +342,12 @@
         "method": "DOM"
       },
       "rawScore": {
-        "evidenceId": "sha256:881d1276fc9fc75f43ed9d0112269c49c23fccf5601d8b3a98a01de9e21bffda",
+        "evidenceId": "sha256:a349e6af0651f07fb66910af53dd64b77c8d2bc3f3acbbfe521be40421988b27",
         "locator": "Next RSC 1c[3].children[3].entries[6].score",
         "method": "NEXT_RSC"
       },
       "sourceCreatedAt": {
-        "evidenceId": "sha256:881d1276fc9fc75f43ed9d0112269c49c23fccf5601d8b3a98a01de9e21bffda",
+        "evidenceId": "sha256:a349e6af0651f07fb66910af53dd64b77c8d2bc3f3acbbfe521be40421988b27",
         "locator": "Next RSC 1c[3].children[3].entries[6].createdAt",
         "method": "NEXT_RSC"
       }
@@ -364,7 +364,7 @@
     "benchmarkId": "ai4sci-bench",
     "benchmarkVersion": null,
     "evidenceIds": [
-      "sha256:881d1276fc9fc75f43ed9d0112269c49c23fccf5601d8b3a98a01de9e21bffda",
+      "sha256:a349e6af0651f07fb66910af53dd64b77c8d2bc3f3acbbfe521be40421988b27",
       "sha256:e7e790bb5fca70b4d319ffd63ed4ee03fef6e9ae5033ea30646a5429ffc80969"
     ],
     "exclusionReason": null,
@@ -382,7 +382,7 @@
       "rawName": "Gemini-4 Neon"
     },
     "normalizedScore": 14.3,
-    "observedAt": "2026-12-13T09:27:14.431Z",
+    "observedAt": "2026-12-14T00:31:44.100Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -394,12 +394,12 @@
     },
     "provenance": {
       "confidenceIntervalUpper": {
-        "evidenceId": "sha256:881d1276fc9fc75f43ed9d0112269c49c23fccf5601d8b3a98a01de9e21bffda",
+        "evidenceId": "sha256:a349e6af0651f07fb66910af53dd64b77c8d2bc3f3acbbfe521be40421988b27",
         "locator": "Next RSC 1c[3].children[3].entries[4].confidenceInterval_upper",
         "method": "NEXT_RSC"
       },
       "model.rawName": {
-        "evidenceId": "sha256:881d1276fc9fc75f43ed9d0112269c49c23fccf5601d8b3a98a01de9e21bffda",
+        "evidenceId": "sha256:a349e6af0651f07fb66910af53dd64b77c8d2bc3f3acbbfe521be40421988b27",
         "locator": "Next RSC 1c[3].children[3].entries[4].model",
         "method": "NEXT_RSC"
       },
@@ -414,12 +414,12 @@
         "method": "DOM"
       },
       "rawScore": {
-        "evidenceId": "sha256:881d1276fc9fc75f43ed9d0112269c49c23fccf5601d8b3a98a01de9e21bffda",
+        "evidenceId": "sha256:a349e6af0651f07fb66910af53dd64b77c8d2bc3f3acbbfe521be40421988b27",
         "locator": "Next RSC 1c[3].children[3].entries[4].score",
         "method": "NEXT_RSC"
       },
       "sourceCreatedAt": {
-        "evidenceId": "sha256:881d1276fc9fc75f43ed9d0112269c49c23fccf5601d8b3a98a01de9e21bffda",
+        "evidenceId": "sha256:a349e6af0651f07fb66910af53dd64b77c8d2bc3f3acbbfe521be40421988b27",
         "locator": "Next RSC 1c[3].children[3].entries[4].createdAt",
         "method": "NEXT_RSC"
       }
@@ -436,7 +436,7 @@
     "benchmarkId": "ai4sci-bench",
     "benchmarkVersion": null,
     "evidenceIds": [
-      "sha256:881d1276fc9fc75f43ed9d0112269c49c23fccf5601d8b3a98a01de9e21bffda",
+      "sha256:a349e6af0651f07fb66910af53dd64b77c8d2bc3f3acbbfe521be40421988b27",
       "sha256:e7e790bb5fca70b4d319ffd63ed4ee03fef6e9ae5033ea30646a5429ffc80969"
     ],
     "exclusionReason": null,
@@ -454,7 +454,7 @@
       "rawName": "GPT-6.2 Astra"
     },
     "normalizedScore": 24.3,
-    "observedAt": "2026-12-13T09:27:14.431Z",
+    "observedAt": "2026-12-14T00:31:44.100Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -466,12 +466,12 @@
     },
     "provenance": {
       "confidenceIntervalUpper": {
-        "evidenceId": "sha256:881d1276fc9fc75f43ed9d0112269c49c23fccf5601d8b3a98a01de9e21bffda",
+        "evidenceId": "sha256:a349e6af0651f07fb66910af53dd64b77c8d2bc3f3acbbfe521be40421988b27",
         "locator": "Next RSC 1c[3].children[3].entries[0].confidenceInterval_upper",
         "method": "NEXT_RSC"
       },
       "model.rawName": {
-        "evidenceId": "sha256:881d1276fc9fc75f43ed9d0112269c49c23fccf5601d8b3a98a01de9e21bffda",
+        "evidenceId": "sha256:a349e6af0651f07fb66910af53dd64b77c8d2bc3f3acbbfe521be40421988b27",
         "locator": "Next RSC 1c[3].children[3].entries[0].model",
         "method": "NEXT_RSC"
       },
@@ -486,12 +486,12 @@
         "method": "DOM"
       },
       "rawScore": {
-        "evidenceId": "sha256:881d1276fc9fc75f43ed9d0112269c49c23fccf5601d8b3a98a01de9e21bffda",
+        "evidenceId": "sha256:a349e6af0651f07fb66910af53dd64b77c8d2bc3f3acbbfe521be40421988b27",
         "locator": "Next RSC 1c[3].children[3].entries[0].score",
         "method": "NEXT_RSC"
       },
       "sourceCreatedAt": {
-        "evidenceId": "sha256:881d1276fc9fc75f43ed9d0112269c49c23fccf5601d8b3a98a01de9e21bffda",
+        "evidenceId": "sha256:a349e6af0651f07fb66910af53dd64b77c8d2bc3f3acbbfe521be40421988b27",
         "locator": "Next RSC 1c[3].children[3].entries[0].createdAt",
         "method": "NEXT_RSC"
       }
@@ -508,7 +508,7 @@
     "benchmarkId": "ai4sci-bench",
     "benchmarkVersion": null,
     "evidenceIds": [
-      "sha256:881d1276fc9fc75f43ed9d0112269c49c23fccf5601d8b3a98a01de9e21bffda",
+      "sha256:a349e6af0651f07fb66910af53dd64b77c8d2bc3f3acbbfe521be40421988b27",
       "sha256:e7e790bb5fca70b4d319ffd63ed4ee03fef6e9ae5033ea30646a5429ffc80969"
     ],
     "exclusionReason": null,
@@ -526,7 +526,7 @@
       "rawName": "GPT-6.2 Astra"
     },
     "normalizedScore": 24.3,
-    "observedAt": "2026-12-13T09:27:14.431Z",
+    "observedAt": "2026-12-14T00:31:44.100Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -538,12 +538,12 @@
     },
     "provenance": {
       "confidenceIntervalUpper": {
-        "evidenceId": "sha256:881d1276fc9fc75f43ed9d0112269c49c23fccf5601d8b3a98a01de9e21bffda",
+        "evidenceId": "sha256:a349e6af0651f07fb66910af53dd64b77c8d2bc3f3acbbfe521be40421988b27",
         "locator": "Next RSC 1c[3].children[3].entries[1].confidenceInterval_upper",
         "method": "NEXT_RSC"
       },
       "model.rawName": {
-        "evidenceId": "sha256:881d1276fc9fc75f43ed9d0112269c49c23fccf5601d8b3a98a01de9e21bffda",
+        "evidenceId": "sha256:a349e6af0651f07fb66910af53dd64b77c8d2bc3f3acbbfe521be40421988b27",
         "locator": "Next RSC 1c[3].children[3].entries[1].model",
         "method": "NEXT_RSC"
       },
@@ -558,12 +558,12 @@
         "method": "DOM"
       },
       "rawScore": {
-        "evidenceId": "sha256:881d1276fc9fc75f43ed9d0112269c49c23fccf5601d8b3a98a01de9e21bffda",
+        "evidenceId": "sha256:a349e6af0651f07fb66910af53dd64b77c8d2bc3f3acbbfe521be40421988b27",
         "locator": "Next RSC 1c[3].children[3].entries[1].score",
         "method": "NEXT_RSC"
       },
       "sourceCreatedAt": {
-        "evidenceId": "sha256:881d1276fc9fc75f43ed9d0112269c49c23fccf5601d8b3a98a01de9e21bffda",
+        "evidenceId": "sha256:a349e6af0651f07fb66910af53dd64b77c8d2bc3f3acbbfe521be40421988b27",
         "locator": "Next RSC 1c[3].children[3].entries[1].createdAt",
         "method": "NEXT_RSC"
       }
@@ -580,7 +580,7 @@
     "benchmarkId": "ai4sci-bench",
     "benchmarkVersion": null,
     "evidenceIds": [
-      "sha256:881d1276fc9fc75f43ed9d0112269c49c23fccf5601d8b3a98a01de9e21bffda",
+      "sha256:a349e6af0651f07fb66910af53dd64b77c8d2bc3f3acbbfe521be40421988b27",
       "sha256:e7e790bb5fca70b4d319ffd63ed4ee03fef6e9ae5033ea30646a5429ffc80969"
     ],
     "exclusionReason": null,
@@ -598,7 +598,7 @@
       "rawName": "GPT-6 Astra"
     },
     "normalizedScore": 5.7,
-    "observedAt": "2026-12-13T09:27:14.431Z",
+    "observedAt": "2026-12-14T00:31:44.100Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -610,12 +610,12 @@
     },
     "provenance": {
       "confidenceIntervalUpper": {
-        "evidenceId": "sha256:881d1276fc9fc75f43ed9d0112269c49c23fccf5601d8b3a98a01de9e21bffda",
+        "evidenceId": "sha256:a349e6af0651f07fb66910af53dd64b77c8d2bc3f3acbbfe521be40421988b27",
         "locator": "Next RSC 1c[3].children[3].entries[8].confidenceInterval_upper",
         "method": "NEXT_RSC"
       },
       "model.rawName": {
-        "evidenceId": "sha256:881d1276fc9fc75f43ed9d0112269c49c23fccf5601d8b3a98a01de9e21bffda",
+        "evidenceId": "sha256:a349e6af0651f07fb66910af53dd64b77c8d2bc3f3acbbfe521be40421988b27",
         "locator": "Next RSC 1c[3].children[3].entries[8].model",
         "method": "NEXT_RSC"
       },
@@ -630,12 +630,12 @@
         "method": "DOM"
       },
       "rawScore": {
-        "evidenceId": "sha256:881d1276fc9fc75f43ed9d0112269c49c23fccf5601d8b3a98a01de9e21bffda",
+        "evidenceId": "sha256:a349e6af0651f07fb66910af53dd64b77c8d2bc3f3acbbfe521be40421988b27",
         "locator": "Next RSC 1c[3].children[3].entries[8].score",
         "method": "NEXT_RSC"
       },
       "sourceCreatedAt": {
-        "evidenceId": "sha256:881d1276fc9fc75f43ed9d0112269c49c23fccf5601d8b3a98a01de9e21bffda",
+        "evidenceId": "sha256:a349e6af0651f07fb66910af53dd64b77c8d2bc3f3acbbfe521be40421988b27",
         "locator": "Next RSC 1c[3].children[3].entries[8].createdAt",
         "method": "NEXT_RSC"
       }
@@ -652,7 +652,7 @@
     "benchmarkId": "ai4sci-bench",
     "benchmarkVersion": null,
     "evidenceIds": [
-      "sha256:881d1276fc9fc75f43ed9d0112269c49c23fccf5601d8b3a98a01de9e21bffda",
+      "sha256:a349e6af0651f07fb66910af53dd64b77c8d2bc3f3acbbfe521be40421988b27",
       "sha256:e7e790bb5fca70b4d319ffd63ed4ee03fef6e9ae5033ea30646a5429ffc80969"
     ],
     "exclusionReason": null,
@@ -670,7 +670,7 @@
       "rawName": "Opus-5.5"
     },
     "normalizedScore": 7.3,
-    "observedAt": "2026-12-13T09:27:14.431Z",
+    "observedAt": "2026-12-14T00:31:44.100Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -682,12 +682,12 @@
     },
     "provenance": {
       "confidenceIntervalUpper": {
-        "evidenceId": "sha256:881d1276fc9fc75f43ed9d0112269c49c23fccf5601d8b3a98a01de9e21bffda",
+        "evidenceId": "sha256:a349e6af0651f07fb66910af53dd64b77c8d2bc3f3acbbfe521be40421988b27",
         "locator": "Next RSC 1c[3].children[3].entries[7].confidenceInterval_upper",
         "method": "NEXT_RSC"
       },
       "model.rawName": {
-        "evidenceId": "sha256:881d1276fc9fc75f43ed9d0112269c49c23fccf5601d8b3a98a01de9e21bffda",
+        "evidenceId": "sha256:a349e6af0651f07fb66910af53dd64b77c8d2bc3f3acbbfe521be40421988b27",
         "locator": "Next RSC 1c[3].children[3].entries[7].model",
         "method": "NEXT_RSC"
       },
@@ -702,12 +702,12 @@
         "method": "DOM"
       },
       "rawScore": {
-        "evidenceId": "sha256:881d1276fc9fc75f43ed9d0112269c49c23fccf5601d8b3a98a01de9e21bffda",
+        "evidenceId": "sha256:a349e6af0651f07fb66910af53dd64b77c8d2bc3f3acbbfe521be40421988b27",
         "locator": "Next RSC 1c[3].children[3].entries[7].score",
         "method": "NEXT_RSC"
       },
       "sourceCreatedAt": {
-        "evidenceId": "sha256:881d1276fc9fc75f43ed9d0112269c49c23fccf5601d8b3a98a01de9e21bffda",
+        "evidenceId": "sha256:a349e6af0651f07fb66910af53dd64b77c8d2bc3f3acbbfe521be40421988b27",
         "locator": "Next RSC 1c[3].children[3].entries[7].createdAt",
         "method": "NEXT_RSC"
       }

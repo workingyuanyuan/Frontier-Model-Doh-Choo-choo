@@ -47,7 +47,7 @@
     "BenchmarkView.tasks.overall.*.reasoning_effort / compute_effort": "profile.effort when legal",
     "index /benchmarks/<slug> and /community/<slug> links": "complete page enumeration; community pages are keyed community/<slug>"
   },
-  "lastVerifiedAt": "2026-12-13T09:28:03.193Z",
+  "lastVerifiedAt": "2026-12-14T00:31:12.102Z",
   "notes": [
     "76 benchmark slugs were discovered dynamically; 70 exposed BenchmarkView data.",
     "Only the explicit approved benchmark table may produce INCLUDED capability scores; new pages are visible in validation but remain EXCLUDED.",

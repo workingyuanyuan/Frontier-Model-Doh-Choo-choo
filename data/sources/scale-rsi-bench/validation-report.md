@@ -1,8 +1,8 @@
 # Scale RSI Bench acquisition validation
 
 - Source https://labs.scale.com/leaderboard/rsi-bench
-- Observed 2026-12-13T09:27:12.286Z
-- Evidence `sha256:0c2408eff052c34deb89ce6bfdb86ac03a141a615a93ee65e0bebf6f8cdac151`
+- Observed 2026-12-14T00:31:42.425Z
+- Evidence `sha256:06b62ade15d4c8ab69ae079362df52c4864483bf3bd3f8d33f4fdc86274f2f31`
 - Rendered rows 13; embedded rows 13; candidates 13.
 - Unresolved catalog identities (2): DeepSeek V4.1 Flash (terminus-2) max; GLM-5.3 (terminus-2) max.
 - Methodology: 45 LLM R&D tasks. Each attempt's normalized score is the share of the gap closed between the task's calibrated baseline and its theoretical best on a hidden test; the headline averages a model's attempts within each task, then across tasks. Scale schedules three attempts per model and task (a few model-task results use two while reruns are pending), so attempts is 3. No benchmark version is published, so it remains null.

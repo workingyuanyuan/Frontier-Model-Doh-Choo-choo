@@ -11,7 +11,7 @@
     },
     "method": "DOM",
     "requestUrl": "https://surgehq.ai/benchmarks/dayjob-tax",
-    "retrievedAt": "2026-12-13T09:24:32.601Z",
+    "retrievedAt": "2026-12-14T00:30:57.602Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:d3ea28d9ad971e12ea6f1bc69a4bc1bb5dee2d20973ccfd83f47864ced8c5fb4",
     "sourceId": "surge-dayjob-tax"
