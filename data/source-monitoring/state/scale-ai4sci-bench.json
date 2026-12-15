@@ -1,6 +1,6 @@
 {
   "catalog": null,
-  "checkedAt": "2026-12-14T13:34:13.678Z",
+  "checkedAt": "2026-12-15T02:24:59.371Z",
   "evidence": null,
   "schemaVersion": "source-monitor-state-v1",
   "snapshot": {
@@ -45,7 +45,7 @@
         "versions": ["(unknown)"]
       }
     ],
-    "observedAt": "2026-12-14T13:34:12.385Z",
+    "observedAt": "2026-12-15T02:24:58.306Z",
     "sourceId": "scale-ai4sci-bench"
   }
 }

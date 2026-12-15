@@ -1,0 +1,138 @@
+{
+  "date": "2026-12-15",
+  "run": "am",
+  "previousRun": "docs/research/2026-12-14-pm-benchmark-update-check.json",
+  "baselineCommit": "23a57fb",
+  "baselineVersion": "sha256:0986855d8a1a18dab744959a85788d5b02b05204be2e5609f682b1c18b57d398",
+  "newVersionId": "sha256:145f7acc81b44200dd3a80d1de507c99697107adc9a0896d5c8d6cb75cd93521",
+  "releaseRunId": "2026-12-15T02-29-40-785Z",
+  "failedReleaseRunIds": [],
+  "supersededReleaseRunIds": [],
+  "host": "aruru-x3d",
+  "comparedWithCapture": "2026-12-14 second run (13:27 UTC)",
+  "manifestVerification": {
+    "vendorUrls": 62,
+    "leadUrls": 57,
+    "changedFiles": 87,
+    "fetchedAt": "2026-12-15T02:19:00Z",
+    "httpErrors": [
+      {
+        "url": "https://ai.meta.com/blog/",
+        "httpStatus": 400
+      },
+      {
+        "url": "https://api-docs.deepseek.com/news/news1106",
+        "httpStatus": 404
+      },
+      {
+        "url": "https://www.perplexity.ai/hub/blog/wandr-benchmark-evaluating-research-agents-that-must-search-wide-and-deep",
+        "httpStatus": 403
+      },
+      {
+        "url": "https://livebench.ai/static/js/main.cc7b26fc.js",
+        "httpStatus": 404,
+        "note": "bundle rotated to main.e1431949.js; fetched off-list and fixed in fetch_all.py"
+      }
+    ]
+  },
+  "officialEvidence": [
+    {
+      "file": "artifacts/research/2026-12-15-benchmark-check/web/evidence/api-docs_deepseek_com_news_news261214.html",
+      "sha256": "1a5a4cc06299cd35ee3cfdc415d49e1b2faec909aa2008ce9b3ee71267f9eac7"
+    },
+    {
+      "file": "artifacts/research/2026-12-15-benchmark-check/web/evidence/api-docs_deepseek_com_zh-cn_news_news261214.html",
+      "sha256": "279734ac6e461227e2ee4c0a4131c864a134cc9367ebd5e8aaedecf89eeec49e"
+    },
+    {
+      "file": "artifacts/research/2026-12-15-benchmark-check/web/evidence/openai_com_index_meet-skydive.html",
+      "sha256": "73e36268c45c4391bf6295b68a79fd6015b22be4a68db737a0962265511b904f"
+    }
+  ],
+  "newModels": [
+    {
+      "modelId": "deepseek-deepseek-v4-1-flash-1214",
+      "displayName": "DeepSeek-V4.1-Flash-1214",
+      "releaseDate": "2026-12-14",
+      "evidence": [
+        "https://api-docs.deepseek.com/news/news261214",
+        "https://api-docs.deepseek.com/updates/",
+        "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+      ],
+      "firstSource": "livebench",
+      "note": "separate identity from deepseek-deepseek-v4-1-flash-1017; exact aliases only"
+    }
+  ],
+  "newRows": {
+    "artificial-analysis": {
+      "frontierphysics": 17
+    },
+    "epoch-ai": {
+      "openai-gpt-6-3-astra": 9,
+      "meta-muse-wonder:chess-puzzles": 1
+    },
+    "livebench": {
+      "deepseek-deepseek-v4-1-flash-1214": 7,
+      "costs": 2
+    },
+    "vals-ai": {
+      "claimbench (EXCLUDED, unmapped decision/clef-2)": 1
+    }
+  },
+  "changedValues": {
+    "artificial-analysis:gdpval-aa": 16,
+    "surge-chartography:hy-hy4-high (unmapped)": 1
+  },
+  "presetChanges": {
+    "default": "aa-top-10 -> aa-top-8 (common tests 8->16; adding a 9th model drops the count to 15)",
+    "aa-top-2": "20->28",
+    "aa-top-3": "19->27",
+    "aa-top-4": "10->18",
+    "aa-top-5": "10->18",
+    "aa-top-6": "10->18",
+    "aa-top-7": "9->17; Gemini 4 Neon 5->4, GPT-6.2 Sol 6->5, Claude Opus 5.5 4->6",
+    "aa-top-8": "8->16; Gemini 4 Neon 5->4, GPT-6.2 Sol 8->5, Claude Opus 5.5 4->6, Gemini 4 Carbon 6->8",
+    "aa-top-9": "8->15; Neon 5->4, GPT-6.2 Sol 8->5, Opus 5.5 4->7, GPT-6 Astra 7->8",
+    "aa-top-10": "8->15; same as aa-top-9",
+    "coverage-10..18": "members changed: GPT-6.3 Astra enters most; see docs/refresh/2026-12-15.md",
+    "coverage-2..9, 19, 20": "unchanged"
+  },
+  "notRegistered": [
+    {
+      "name": "Ergo 1.0 (12/11/26)",
+      "key": "amazon/ergo-1.0-2026-12-11",
+      "source": "vals-ai",
+      "reason": "still no official Amazon evidence"
+    }
+  ],
+  "userDecisions": [
+    {
+      "item": "AA ATLAS-Finance-AA",
+      "detail": "new AA benchmark launched 2026-12-14, 17 models, Pass Rate headline, not in the Intelligence Index; not imported",
+      "blocking": false
+    }
+  ],
+  "codeChanges": [],
+  "benchmarkLeads": [
+    "Fireworks SII (third party, not adopted): GPT-6.3 Astra DeepFinance 64.7, TaxCalcBench 82, VCX 93.54",
+    "Vals research article (2026-12-11): GPT-6.3 Astra Vals Index per effort Low 56.3 / Medium 66.1 / High 68.0 / Xhigh 69.2 / Max 71.7; only Max is on the leaderboard",
+    "Vals community benchmarks renamed (SalesBench -> SalesBench Finance etc.), unscored"
+  ],
+  "fetchListFollowUps": [
+    "LiveBench bundle URL updated to main.e1431949.js in artifacts/research/2026-12-15-benchmark-check/web/fetch_all.py"
+  ],
+  "spotCheck": {
+    "samples": 81,
+    "match": 81,
+    "live": 78,
+    "savedArtifact": 3
+  },
+  "effortInferences": {
+    "total": 1528,
+    "crossSource": 936,
+    "default": 592,
+    "usedByDefaultPreset": 0
+  },
+  "evidenceStore": "main checkout store (schema v3), not copied",
+  "evidenceSeed": "exported 418 files (288 new) to the Google Drive seed directory"
+}

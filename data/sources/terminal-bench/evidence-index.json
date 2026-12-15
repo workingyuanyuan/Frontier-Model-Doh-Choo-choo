@@ -1,23 +1,23 @@
 [
   {
-    "artifactPath": "artifacts/sha256/85/85184e47dc118505ef0921fc97fb4356bce26b375c897cfca6f95552a88ba0c6.html",
-    "byteLength": 219216,
+    "artifactPath": "artifacts/sha256/5a/5a2c7f03b2313c8feaa2e8bba0048e479f913ebe736d6398a243b4852782d0a9.html",
+    "byteLength": 219314,
     "finalUrl": "https://www.tbench.ai/",
-    "id": "sha256:85184e47dc118505ef0921fc97fb4356bce26b375c897cfca6f95552a88ba0c6",
+    "id": "sha256:5a2c7f03b2313c8feaa2e8bba0048e479f913ebe736d6398a243b4852782d0a9",
     "mediaType": "text/html",
     "metadata": {
       "captureScope": "leaderboard page with embedded Terminal-Bench 4.1 query",
       "configurations": 72,
       "distinctModels": 59,
-      "leaderboardUpdatedAt": "2026-12-12T05:30:27.410Z",
+      "leaderboardUpdatedAt": "2026-12-14T21:50:32.985Z",
       "renderedRows": 59,
       "visibleComparisonMatched": true
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://www.tbench.ai/leaderboard",
-    "retrievedAt": "2026-12-14T13:34:02.180Z",
+    "retrievedAt": "2026-12-15T02:24:49.719Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:85184e47dc118505ef0921fc97fb4356bce26b375c897cfca6f95552a88ba0c6",
+    "sha256": "sha256:5a2c7f03b2313c8feaa2e8bba0048e479f913ebe736d6398a243b4852782d0a9",
     "sourceId": "terminal-bench"
   }
 ]

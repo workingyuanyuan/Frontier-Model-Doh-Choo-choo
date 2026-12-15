@@ -1,8 +1,8 @@
 # Scale AI4Sci-Bench acquisition validation
 
 - Source https://labs.scale.com/leaderboard/ai4sci (scores); https://raw.githubusercontent.com/scaleapi/ai4sci-benchmark-public/main/assets/charts/leaderboard_light.svg (effort and harness)
-- Observed 2026-12-14T13:34:12.385Z
-- Evidence page `sha256:b9f1333213373111ed74cc6035726be88ab1315fe638f60fcdcd8cecb664b457`; chart `sha256:e7e790bb5fca70b4d319ffd63ed4ee03fef6e9ae5033ea30646a5429ffc80969`
+- Observed 2026-12-15T02:24:58.306Z
+- Evidence page `sha256:49d452e8b946587d8eebd50299f0dea2323526018391300847056c882520b31c`; chart `sha256:e7e790bb5fca70b4d319ffd63ed4ee03fef6e9ae5033ea30646a5429ffc80969`
 - Rendered rows 10; embedded rows 10; chart arms 10; candidates 10.
 - Unresolved catalog identities (0): none.
 - Methodology: Pass@1, the share of single attempts that pass, over 100 end-to-end scientific analysis tasks with three attempts per task. Each model runs in its developer's harness; three models also ran at a higher reasoning effort. No benchmark version is published, so it remains null.

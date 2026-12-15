@@ -16,7 +16,7 @@
     "leaderboard_light.svg agent label effort": "profile.effort",
     "leaderboard_light.svg harness line": "profile.harness"
   },
-  "lastVerifiedAt": "2026-12-14T13:34:12.385Z",
+  "lastVerifiedAt": "2026-12-15T02:24:58.306Z",
   "notes": [
     "Headline Pass@1: share of single attempts that pass, over 100 end-to-end scientific analysis tasks with three attempts per task. No benchmark version is published.",
     "Each model runs in its developer's harness; three models also ran at a higher reasoning effort, so one model name can appear twice on the page.",

@@ -1,6 +1,6 @@
 {
   "catalog": null,
-  "checkedAt": "2026-12-14T13:33:18.025Z",
+  "checkedAt": "2026-12-15T02:24:17.447Z",
   "evidence": null,
   "schemaVersion": "source-monitor-state-v1",
   "snapshot": {
@@ -8,7 +8,7 @@
       {
         "id": "aime",
         "includedRetainedRows": 0,
-        "includedRows": 333,
+        "includedRows": 334,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "alibaba-qwen3-6-27b",
@@ -76,6 +76,7 @@
           "openai-gpt-6-1-terra",
           "openai-gpt-6-2-astra",
           "openai-gpt-6-2-sol",
+          "openai-gpt-6-3-astra",
           "openai-gpt-6-astra",
           "openai-gpt-6-luna",
           "openai-gpt-6-sol",
@@ -228,6 +229,7 @@
           "[\"GPT-6.1 Terra (max)\",\"max\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"GPT-6.2 Astra (max)\",\"max\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"GPT-6.2 Sol (max)\",\"max\",null,\"Epoch AI Inspect\",null,null,1,null]",
+          "[\"GPT-6.3 Astra (max)\",\"max\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Gemini 1.5 Flash (May 2024)\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Gemini 2.0 Flash (Feb 2025)\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Gemini 2.0 Flash Thinking Exp\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
@@ -557,6 +559,7 @@
           "GPT-6.1 Terra (max)",
           "GPT-6.2 Astra (max)",
           "GPT-6.2 Sol (max)",
+          "GPT-6.3 Astra (max)",
           "Gemini 1.5 Flash (May 2024)",
           "Gemini 2.0 Flash (Feb 2025)",
           "Gemini 2.0 Flash Thinking Exp",
@@ -737,14 +740,14 @@
           "qwen3.5-4b_none",
           "seed-oss-36b-instruct"
         ],
-        "rows": 333,
+        "rows": 334,
         "sourceUrls": ["https://epoch.ai/data/benchmark_data.zip"],
         "versions": ["(unknown)"]
       },
       {
         "id": "chess-puzzles",
         "includedRetainedRows": 0,
-        "includedRows": 178,
+        "includedRows": 180,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "alibaba-qwen3-7-max",
@@ -785,6 +788,7 @@
           "meta-muse-spark-1-1",
           "meta-muse-spark-1-2",
           "meta-muse-spark-1-3",
+          "meta-muse-wonder",
           "minimax-minimax-m3",
           "mistral-mistral-large-4",
           "mistral-mistral-large-4-preview",
@@ -807,6 +811,7 @@
           "openai-gpt-6-1-terra",
           "openai-gpt-6-2-astra",
           "openai-gpt-6-2-sol",
+          "openai-gpt-6-3-astra",
           "openai-gpt-6-astra",
           "openai-gpt-6-luna",
           "openai-gpt-6-sol",
@@ -934,6 +939,7 @@
           "[\"GPT-6.1 Terra (max)\",\"max\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"GPT-6.2 Astra (max)\",\"max\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"GPT-6.2 Sol (max)\",\"max\",null,\"Epoch AI Inspect\",null,null,1,null]",
+          "[\"GPT-6.3 Astra (max)\",\"max\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Gemini 3 Flash Preview\",\"high\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Gemini 3.1 Pro Preview\",\"high\",\"pro\",\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Gemini 3.5 Flash\",\"high\",null,\"Epoch AI Inspect\",null,null,1,null]",
@@ -974,6 +980,7 @@
           "[\"Muse Spark 1.2 (xhigh)\",\"xhigh\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Muse Spark 1.3 (max)\",\"max\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Muse Spark 1.3 (xhigh)\",\"xhigh\",null,\"Epoch AI Inspect\",null,null,1,null]",
+          "[\"Muse Wonder (max)\",\"max\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Qwen 3.6 Flash (2026-04-16)\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Qwen 3.6 Plus (2026-04-02)\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Qwen3.5 Flash\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
@@ -1112,6 +1119,7 @@
           "GPT-6.1 Terra (max)",
           "GPT-6.2 Astra (max)",
           "GPT-6.2 Sol (max)",
+          "GPT-6.3 Astra (max)",
           "Gemini 3 Flash Preview",
           "Gemini 3.1 Pro Preview",
           "Gemini 3.5 Flash",
@@ -1146,6 +1154,7 @@
           "Muse Spark 1.2 (xhigh)",
           "Muse Spark 1.3 (max)",
           "Muse Spark 1.3 (xhigh)",
+          "Muse Wonder (max)",
           "Qwen 3.6 Flash (2026-04-16)",
           "Qwen 3.6 Plus (2026-04-02)",
           "Qwen3.5 Flash",
@@ -1175,14 +1184,14 @@
           "o4-mini (low)",
           "o4-mini (medium)"
         ],
-        "rows": 180,
+        "rows": 182,
         "sourceUrls": ["https://epoch.ai/data/benchmark_data.zip"],
         "versions": ["(unknown)"]
       },
       {
         "id": "ebr-bench-before-practice",
         "includedRetainedRows": 0,
-        "includedRows": 26,
+        "includedRows": 27,
         "metrics": ["topline-score:percent:true"],
         "models": [
           "alibaba-qwen4-max",
@@ -1207,6 +1216,7 @@
           "openai-gpt-6-1-terra",
           "openai-gpt-6-2-astra",
           "openai-gpt-6-2-sol",
+          "openai-gpt-6-3-astra",
           "openai-gpt-6-astra",
           "openai-gpt-6-sol",
           "tencent-hy4",
@@ -1228,6 +1238,7 @@
           "[\"GPT-6.1 Terra (max)\",\"max\",null,null,null,null,null,null]",
           "[\"GPT-6.2 Astra (max)\",\"max\",null,null,null,null,null,null]",
           "[\"GPT-6.2 Sol (max)\",\"max\",null,null,null,null,null,null]",
+          "[\"GPT-6.3 Astra (max)\",\"max\",null,null,null,null,null,null]",
           "[\"Gemini 4 Argon (high)\",\"high\",null,null,null,null,null,null]",
           "[\"Gemini 4 Carbon (high)\",\"high\",null,null,null,null,null,null]",
           "[\"Gemini 4 Hydrogen (xhigh)\",\"xhigh\",null,null,null,null,null,null]",
@@ -1256,6 +1267,7 @@
           "GPT-6.1 Terra (max)",
           "GPT-6.2 Astra (max)",
           "GPT-6.2 Sol (max)",
+          "GPT-6.3 Astra (max)",
           "Gemini 4 Argon (high)",
           "Gemini 4 Carbon (high)",
           "Gemini 4 Hydrogen (xhigh)",
@@ -1268,7 +1280,7 @@
           "Qwen4-Max (xhigh)",
           "Tencent Hy4 (FP8, high)"
         ],
-        "rows": 26,
+        "rows": 27,
         "sourceUrls": ["https://epoch.ai/data/benchmarks.csv"],
         "versions": ["(unknown)"]
       },
@@ -2319,7 +2331,7 @@
       {
         "id": "frontiermath-tier-4-v2",
         "includedRetainedRows": 0,
-        "includedRows": 92,
+        "includedRows": 93,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "alibaba-qwen3-7-max",
@@ -2377,6 +2389,7 @@
           "openai-gpt-6-1-terra",
           "openai-gpt-6-2-astra",
           "openai-gpt-6-2-sol",
+          "openai-gpt-6-3-astra",
           "openai-gpt-6-astra",
           "openai-gpt-6-luna",
           "openai-gpt-6-sol",
@@ -2445,6 +2458,7 @@
           "[\"GPT-6.1 Terra (max)\",\"max\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"GPT-6.2 Astra (max)\",\"max\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"GPT-6.2 Sol (max)\",\"max\",null,\"Epoch AI Inspect\",null,null,1,null]",
+          "[\"GPT-6.3 Astra (max)\",\"max\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Gemini 3 Flash Preview\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Gemini 3.1 Pro Preview\",null,\"pro\",\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Gemini 3.5 Flash\",\"high\",null,\"Epoch AI Inspect\",null,null,1,null]",
@@ -2540,6 +2554,7 @@
           "GPT-6.1 Terra (max)",
           "GPT-6.2 Astra (max)",
           "GPT-6.2 Sol (max)",
+          "GPT-6.3 Astra (max)",
           "Gemini 3 Flash Preview",
           "Gemini 3.1 Pro Preview",
           "Gemini 3.5 Flash",
@@ -2581,14 +2596,14 @@
           "o3-mini (high)",
           "o4-mini (high)"
         ],
-        "rows": 93,
+        "rows": 94,
         "sourceUrls": ["https://epoch.ai/data/benchmark_data.zip"],
         "versions": ["Tier 4 v2"]
       },
       {
         "id": "frontiermath-v2",
         "includedRetainedRows": 0,
-        "includedRows": 136,
+        "includedRows": 137,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "alibaba-qwen3-6-27b",
@@ -2649,6 +2664,7 @@
           "openai-gpt-6-1-terra",
           "openai-gpt-6-2-astra",
           "openai-gpt-6-2-sol",
+          "openai-gpt-6-3-astra",
           "openai-gpt-6-astra",
           "openai-gpt-6-luna",
           "openai-gpt-6-sol",
@@ -2729,6 +2745,7 @@
           "[\"GPT-6.1 Terra (max)\",\"max\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"GPT-6.2 Astra (max)\",\"max\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"GPT-6.2 Sol (max)\",\"max\",null,\"Epoch AI Inspect\",null,null,1,null]",
+          "[\"GPT-6.3 Astra (max)\",\"max\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Gemini 3 Flash Preview\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Gemini 3.1 Flash-Lite\",\"high\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Gemini 3.1 Flash-Lite\",\"low\",null,\"Epoch AI Inspect\",null,null,1,null]",
@@ -2865,6 +2882,7 @@
           "GPT-6.1 Terra (max)",
           "GPT-6.2 Astra (max)",
           "GPT-6.2 Sol (max)",
+          "GPT-6.3 Astra (max)",
           "Gemini 3 Flash Preview",
           "Gemini 3.1 Flash-Lite",
           "Gemini 3.1 Pro Preview",
@@ -2928,14 +2946,14 @@
           "o4-mini (low)",
           "o4-mini (medium)"
         ],
-        "rows": 136,
+        "rows": 137,
         "sourceUrls": ["https://epoch.ai/data/benchmark_data.zip"],
         "versions": ["Tiers 1-3 v2"]
       },
       {
         "id": "furniture-assembly",
         "includedRetainedRows": 0,
-        "includedRows": 51,
+        "includedRows": 52,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "alibaba-qwen3-8-27b",
@@ -2979,6 +2997,7 @@
           "openai-gpt-6-1-terra",
           "openai-gpt-6-2-astra",
           "openai-gpt-6-2-sol",
+          "openai-gpt-6-3-astra",
           "openai-gpt-6-astra",
           "openai-gpt-6-luna",
           "openai-gpt-6-sol",
@@ -3016,6 +3035,7 @@
           "[\"GPT-6.1 Terra (max)\",\"max\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"GPT-6.2 Astra (max)\",\"max\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"GPT-6.2 Sol (max)\",\"max\",null,\"Epoch AI Inspect\",null,null,1,null]",
+          "[\"GPT-6.3 Astra (max)\",\"max\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Gemini 3.1 Pro Preview\",\"high\",\"pro\",\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Gemini 3.6 Flash\",\"high\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Gemini 3.7 Flash (high)\",\"high\",null,\"Epoch AI Inspect\",null,null,1,null]",
@@ -3069,6 +3089,7 @@
           "GPT-6.1 Terra (max)",
           "GPT-6.2 Astra (max)",
           "GPT-6.2 Sol (max)",
+          "GPT-6.3 Astra (max)",
           "Gemini 3.1 Pro Preview",
           "Gemini 3.6 Flash",
           "Gemini 3.7 Flash (high)",
@@ -3095,14 +3116,14 @@
           "Qwen4-Max (xhigh)",
           "Tencent Hy4 (FP8, high)"
         ],
-        "rows": 51,
+        "rows": 52,
         "sourceUrls": ["https://epoch.ai/data/benchmark_data.zip"],
         "versions": ["(unknown)"]
       },
       {
         "id": "gpqa-diamond",
         "includedRetainedRows": 0,
-        "includedRows": 355,
+        "includedRows": 356,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "alibaba-qwen3-6-27b",
@@ -3167,6 +3188,7 @@
           "openai-gpt-6-1-terra",
           "openai-gpt-6-2-astra",
           "openai-gpt-6-2-sol",
+          "openai-gpt-6-3-astra",
           "openai-gpt-6-astra",
           "openai-gpt-6-luna",
           "openai-gpt-6-sol",
@@ -3324,6 +3346,7 @@
           "[\"GPT-6.1 Terra (max)\",\"max\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"GPT-6.2 Astra (max)\",\"max\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"GPT-6.2 Sol (max)\",\"max\",null,\"Epoch AI Inspect\",null,null,1,null]",
+          "[\"GPT-6.3 Astra (max)\",\"max\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Gemini 1.5 Flash (May 2024)\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Gemini 2.0 Flash (Feb 2025)\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Gemini 2.0 Flash Thinking Exp\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
@@ -3675,6 +3698,7 @@
           "GPT-6.1 Terra (max)",
           "GPT-6.2 Astra (max)",
           "GPT-6.2 Sol (max)",
+          "GPT-6.3 Astra (max)",
           "Gemini 1.5 Flash (May 2024)",
           "Gemini 2.0 Flash (Feb 2025)",
           "Gemini 2.0 Flash Thinking Exp",
@@ -3872,7 +3896,7 @@
           "qwq-plus",
           "seed-oss-36b-instruct"
         ],
-        "rows": 355,
+        "rows": 356,
         "sourceUrls": ["https://epoch.ai/data/benchmark_data.zip"],
         "versions": ["(unknown)"]
       },
@@ -4109,7 +4133,7 @@
       {
         "id": "mystery-game-puzzles",
         "includedRetainedRows": 0,
-        "includedRows": 161,
+        "includedRows": 162,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "alibaba-qwen3-6-27b",
@@ -4170,6 +4194,7 @@
           "openai-gpt-6-1-terra",
           "openai-gpt-6-2-astra",
           "openai-gpt-6-2-sol",
+          "openai-gpt-6-3-astra",
           "openai-gpt-6-astra",
           "openai-gpt-6-luna",
           "openai-gpt-6-sol",
@@ -4271,6 +4296,7 @@
           "[\"GPT-6.1 Terra (max)\",\"max\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"GPT-6.2 Astra (max)\",\"max\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"GPT-6.2 Sol (max)\",\"max\",null,\"Epoch AI Inspect\",null,null,1,null]",
+          "[\"GPT-6.3 Astra (max)\",\"max\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Gemini 3 Flash Preview\",\"high\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Gemini 3 Flash Preview\",\"low\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Gemini 3 Flash Preview\",\"minimal\",null,\"Epoch AI Inspect\",null,null,1,null]",
@@ -4431,6 +4457,7 @@
           "GPT-6.1 Terra (max)",
           "GPT-6.2 Astra (max)",
           "GPT-6.2 Sol (max)",
+          "GPT-6.3 Astra (max)",
           "Gemini 3 Flash Preview",
           "Gemini 3.1 Pro Preview",
           "Gemini 3.5 Flash",
@@ -4491,14 +4518,14 @@
           "qwen3.5-122b-a10b_none",
           "qwen3.7-max_none"
         ],
-        "rows": 161,
+        "rows": 162,
         "sourceUrls": ["https://epoch.ai/data/benchmark_data.zip"],
         "versions": ["(unknown)"]
       },
       {
         "id": "simpleqa-verified",
         "includedRetainedRows": 0,
-        "includedRows": 118,
+        "includedRows": 119,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "alibaba-qwen3-7-max",
@@ -4556,6 +4583,7 @@
           "openai-gpt-6-1-terra",
           "openai-gpt-6-2-astra",
           "openai-gpt-6-2-sol",
+          "openai-gpt-6-3-astra",
           "openai-gpt-6-astra",
           "openai-gpt-6-luna",
           "openai-gpt-6-sol",
@@ -4635,6 +4663,7 @@
           "[\"GPT-6.1 Terra (max)\",\"max\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"GPT-6.2 Astra (max)\",\"max\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"GPT-6.2 Sol (max)\",\"max\",null,\"Epoch AI Inspect\",null,null,1,null]",
+          "[\"GPT-6.3 Astra (max)\",\"max\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Gemini 3 Flash Preview\",\"high\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Gemini 3.1 Pro Preview\",\"high\",\"pro\",\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Gemini 3.5 Flash\",\"high\",null,\"Epoch AI Inspect\",null,null,1,null]",
@@ -4755,6 +4784,7 @@
           "GPT-6.1 Terra (max)",
           "GPT-6.2 Astra (max)",
           "GPT-6.2 Sol (max)",
+          "GPT-6.3 Astra (max)",
           "Gemini 3 Flash Preview",
           "Gemini 3.1 Pro Preview",
           "Gemini 3.5 Flash",
@@ -4810,7 +4840,7 @@
           "o4-mini (high)",
           "o4-mini (low)"
         ],
-        "rows": 118,
+        "rows": 119,
         "sourceUrls": ["https://epoch.ai/data/benchmark_data.zip"],
         "versions": ["(unknown)"]
       },
@@ -4912,7 +4942,7 @@
         "versions": ["(unknown)"]
       }
     ],
-    "observedAt": "2026-12-14T13:33:16.144Z",
+    "observedAt": "2026-12-15T02:24:15.437Z",
     "sourceId": "epoch-ai"
   }
 }
