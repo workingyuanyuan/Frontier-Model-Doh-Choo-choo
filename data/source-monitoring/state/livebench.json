@@ -1,6 +1,6 @@
 {
   "catalog": null,
-  "checkedAt": "2026-12-14T13:32:44.430Z",
+  "checkedAt": "2026-12-15T02:23:45.199Z",
   "evidence": null,
   "schemaVersion": "source-monitor-state-v1",
   "snapshot": {
@@ -8,7 +8,7 @@
       {
         "id": "livebench-browser",
         "includedRetainedRows": 0,
-        "includedRows": 47,
+        "includedRows": 48,
         "metrics": ["suite-score:percent:true"],
         "models": [
           "alibaba-qwen3-8-27b",
@@ -60,6 +60,7 @@
           "[\"claude-opus-5.5\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"claude-sonnet-5.5\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"deepseek-v4.1-flash-1017\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
+          "[\"deepseek-v4.1-flash-1214\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"ergo-1.0\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"gemini-3.8-flash\",\"high\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"gemini-4-argon\",\"high\",null,\"LiveBench 2.0\",true,null,1,null]",
@@ -109,6 +110,7 @@
           "claude-opus-5.5",
           "claude-sonnet-5.5",
           "deepseek-v4.1-flash-1017",
+          "deepseek-v4.1-flash-1214",
           "ergo-1.0",
           "gemini-3.8-flash",
           "gemini-4-argon",
@@ -151,16 +153,16 @@
           "smaug-nemotron-3.5-nvfp4",
           "step-5-preview"
         ],
-        "rows": 47,
+        "rows": 48,
         "sourceUrls": [
-          "https://livebench.ai/data/20261106/table.csv?v=1797037307"
+          "https://livebench.ai/data/20261106/table.csv?v=1797278676"
         ],
         "versions": ["2026-11-06"]
       },
       {
         "id": "livebench-coding",
         "includedRetainedRows": 0,
-        "includedRows": 47,
+        "includedRows": 48,
         "metrics": ["suite-score:percent:true"],
         "models": [
           "alibaba-qwen3-8-27b",
@@ -212,6 +214,7 @@
           "[\"claude-opus-5.5\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"claude-sonnet-5.5\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"deepseek-v4.1-flash-1017\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
+          "[\"deepseek-v4.1-flash-1214\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"ergo-1.0\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"gemini-3.8-flash\",\"high\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"gemini-4-argon\",\"high\",null,\"LiveBench 2.0\",true,null,1,null]",
@@ -261,6 +264,7 @@
           "claude-opus-5.5",
           "claude-sonnet-5.5",
           "deepseek-v4.1-flash-1017",
+          "deepseek-v4.1-flash-1214",
           "ergo-1.0",
           "gemini-3.8-flash",
           "gemini-4-argon",
@@ -303,16 +307,16 @@
           "smaug-nemotron-3.5-nvfp4",
           "step-5-preview"
         ],
-        "rows": 47,
+        "rows": 48,
         "sourceUrls": [
-          "https://livebench.ai/data/20261106/table.csv?v=1797037307"
+          "https://livebench.ai/data/20261106/table.csv?v=1797278676"
         ],
         "versions": ["2026-11-06"]
       },
       {
         "id": "livebench-data-analysis",
         "includedRetainedRows": 0,
-        "includedRows": 47,
+        "includedRows": 48,
         "metrics": ["suite-score:percent:true"],
         "models": [
           "alibaba-qwen3-8-27b",
@@ -364,6 +368,7 @@
           "[\"claude-opus-5.5\",\"max\",null,\"LiveBench 2.0\",false,null,1,null]",
           "[\"claude-sonnet-5.5\",\"max\",null,\"LiveBench 2.0\",false,null,1,null]",
           "[\"deepseek-v4.1-flash-1017\",\"max\",null,\"LiveBench 2.0\",false,null,1,null]",
+          "[\"deepseek-v4.1-flash-1214\",\"max\",null,\"LiveBench 2.0\",false,null,1,null]",
           "[\"ergo-1.0\",\"max\",null,\"LiveBench 2.0\",false,null,1,null]",
           "[\"gemini-3.8-flash\",\"high\",null,\"LiveBench 2.0\",false,null,1,null]",
           "[\"gemini-4-argon\",\"high\",null,\"LiveBench 2.0\",false,null,1,null]",
@@ -413,6 +418,7 @@
           "claude-opus-5.5",
           "claude-sonnet-5.5",
           "deepseek-v4.1-flash-1017",
+          "deepseek-v4.1-flash-1214",
           "ergo-1.0",
           "gemini-3.8-flash",
           "gemini-4-argon",
@@ -455,16 +461,16 @@
           "smaug-nemotron-3.5-nvfp4",
           "step-5-preview"
         ],
-        "rows": 47,
+        "rows": 48,
         "sourceUrls": [
-          "https://livebench.ai/data/20261106/table.csv?v=1797037307"
+          "https://livebench.ai/data/20261106/table.csv?v=1797278676"
         ],
         "versions": ["2026-11-06"]
       },
       {
         "id": "livebench-design",
         "includedRetainedRows": 0,
-        "includedRows": 47,
+        "includedRows": 48,
         "metrics": ["suite-score:percent:true"],
         "models": [
           "alibaba-qwen3-8-27b",
@@ -516,6 +522,7 @@
           "[\"claude-opus-5.5\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"claude-sonnet-5.5\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"deepseek-v4.1-flash-1017\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
+          "[\"deepseek-v4.1-flash-1214\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"ergo-1.0\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"gemini-3.8-flash\",\"high\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"gemini-4-argon\",\"high\",null,\"LiveBench 2.0\",true,null,1,null]",
@@ -565,6 +572,7 @@
           "claude-opus-5.5",
           "claude-sonnet-5.5",
           "deepseek-v4.1-flash-1017",
+          "deepseek-v4.1-flash-1214",
           "ergo-1.0",
           "gemini-3.8-flash",
           "gemini-4-argon",
@@ -607,9 +615,9 @@
           "smaug-nemotron-3.5-nvfp4",
           "step-5-preview"
         ],
-        "rows": 47,
+        "rows": 48,
         "sourceUrls": [
-          "https://livebench.ai/data/20261106/table.csv?v=1797037307"
+          "https://livebench.ai/data/20261106/table.csv?v=1797278676"
         ],
         "versions": ["2026-11-06"]
       },
@@ -827,7 +835,7 @@
         ],
         "rows": 71,
         "sourceUrls": [
-          "https://livebench.ai/v1/table_2026_06_25.csv?v=1797037307"
+          "https://livebench.ai/v1/table_2026_06_25.csv?v=1797278676"
         ],
         "versions": ["2026-06-25"]
       },
@@ -1045,14 +1053,14 @@
         ],
         "rows": 71,
         "sourceUrls": [
-          "https://livebench.ai/v1/table_2026_06_25.csv?v=1797037307"
+          "https://livebench.ai/v1/table_2026_06_25.csv?v=1797278676"
         ],
         "versions": ["2026-06-25"]
       },
       {
         "id": "livebench-long-agentic",
         "includedRetainedRows": 0,
-        "includedRows": 47,
+        "includedRows": 48,
         "metrics": ["suite-score:percent:true"],
         "models": [
           "alibaba-qwen3-8-27b",
@@ -1104,6 +1112,7 @@
           "[\"claude-opus-5.5\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"claude-sonnet-5.5\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"deepseek-v4.1-flash-1017\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
+          "[\"deepseek-v4.1-flash-1214\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"ergo-1.0\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"gemini-3.8-flash\",\"high\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"gemini-4-argon\",\"high\",null,\"LiveBench 2.0\",true,null,1,null]",
@@ -1153,6 +1162,7 @@
           "claude-opus-5.5",
           "claude-sonnet-5.5",
           "deepseek-v4.1-flash-1017",
+          "deepseek-v4.1-flash-1214",
           "ergo-1.0",
           "gemini-3.8-flash",
           "gemini-4-argon",
@@ -1195,9 +1205,9 @@
           "smaug-nemotron-3.5-nvfp4",
           "step-5-preview"
         ],
-        "rows": 47,
+        "rows": 48,
         "sourceUrls": [
-          "https://livebench.ai/data/20261106/table.csv?v=1797037307"
+          "https://livebench.ai/data/20261106/table.csv?v=1797278676"
         ],
         "versions": ["2026-11-06"]
       },
@@ -1415,14 +1425,14 @@
         ],
         "rows": 71,
         "sourceUrls": [
-          "https://livebench.ai/v1/table_2026_06_25.csv?v=1797037307"
+          "https://livebench.ai/v1/table_2026_06_25.csv?v=1797278676"
         ],
         "versions": ["2026-06-25"]
       },
       {
         "id": "livebench-reasoning",
         "includedRetainedRows": 0,
-        "includedRows": 47,
+        "includedRows": 48,
         "metrics": [
           "category-average:percent:true",
           "suite-score:percent:true"
@@ -1538,6 +1548,7 @@
           "[\"deepseek-v4-pro\",null,null,null,false,null,1,null]",
           "[\"deepseek-v4-pro-0813\",null,null,null,false,null,1,null]",
           "[\"deepseek-v4.1-flash-1017\",\"max\",null,\"LiveBench 2.0\",false,null,1,null]",
+          "[\"deepseek-v4.1-flash-1214\",\"max\",null,\"LiveBench 2.0\",false,null,1,null]",
           "[\"deepseek-v4.1-flash-max\",null,null,null,false,null,1,null]",
           "[\"ergo-1.0\",\"max\",null,\"LiveBench 2.0\",false,null,1,null]",
           "[\"gemini-3.1-pro-preview-high\",\"high\",null,null,false,null,1,null]",
@@ -1658,6 +1669,7 @@
           "deepseek-v4-pro",
           "deepseek-v4-pro-0813",
           "deepseek-v4.1-flash-1017",
+          "deepseek-v4.1-flash-1214",
           "deepseek-v4.1-flash-max",
           "ergo-1.0",
           "gemini-3.1-pro-preview-high",
@@ -1746,17 +1758,17 @@
           "smaug-nemotron-3.5-nvfp4",
           "step-5-preview"
         ],
-        "rows": 118,
+        "rows": 119,
         "sourceUrls": [
-          "https://livebench.ai/data/20261106/table.csv?v=1797037307",
-          "https://livebench.ai/v1/table_2026_06_25.csv?v=1797037307"
+          "https://livebench.ai/data/20261106/table.csv?v=1797278676",
+          "https://livebench.ai/v1/table_2026_06_25.csv?v=1797278676"
         ],
         "versions": ["2026-06-25", "2026-11-06"]
       },
       {
         "id": "livebench-research",
         "includedRetainedRows": 0,
-        "includedRows": 47,
+        "includedRows": 48,
         "metrics": ["suite-score:percent:true"],
         "models": [
           "alibaba-qwen3-8-27b",
@@ -1808,6 +1820,7 @@
           "[\"claude-opus-5.5\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"claude-sonnet-5.5\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"deepseek-v4.1-flash-1017\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
+          "[\"deepseek-v4.1-flash-1214\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"ergo-1.0\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"gemini-3.8-flash\",\"high\",null,\"LiveBench 2.0\",true,null,1,null]",
           "[\"gemini-4-argon\",\"high\",null,\"LiveBench 2.0\",true,null,1,null]",
@@ -1857,6 +1870,7 @@
           "claude-opus-5.5",
           "claude-sonnet-5.5",
           "deepseek-v4.1-flash-1017",
+          "deepseek-v4.1-flash-1214",
           "ergo-1.0",
           "gemini-3.8-flash",
           "gemini-4-argon",
@@ -1899,14 +1913,14 @@
           "smaug-nemotron-3.5-nvfp4",
           "step-5-preview"
         ],
-        "rows": 47,
+        "rows": 48,
         "sourceUrls": [
-          "https://livebench.ai/data/20261106/table.csv?v=1797037307"
+          "https://livebench.ai/data/20261106/table.csv?v=1797278676"
         ],
         "versions": ["2026-11-06"]
       }
     ],
-    "observedAt": "2026-12-14T13:32:43.122Z",
+    "observedAt": "2026-12-15T02:23:43.429Z",
     "sourceId": "livebench"
   }
 }

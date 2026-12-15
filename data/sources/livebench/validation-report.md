@@ -6,13 +6,13 @@ LiveBench now publishes two generations. Release 2026-11-06 (LiveBench 2.0) supp
 
 | Check | Count |
 |---|---:|
-| 2.0 model rows (`https://livebench.ai/data/20261106/table.csv?v=1797037307`) | 47 |
-| 2.0 suite candidates | 329 |
+| 2.0 model rows (`https://livebench.ai/data/20261106/table.csv?v=1797278676`) | 48 |
+| 2.0 suite candidates | 336 |
 | 2.0 blank (still running) cells | 0 |
-| 1.0 model rows (`https://livebench.ai/v1/table_2026_06_25.csv?v=1797037307`) | 71 |
+| 1.0 model rows (`https://livebench.ai/v1/table_2026_06_25.csv?v=1797278676`) | 71 |
 | 1.0 retained candidates (Language, IF, Mathematics) | 213 |
 | 1.0 Reasoning candidates excluded as superseded | 71 |
-| Cost records | 197 |
+| Cost records | 199 |
 | Distinct unresolved raw model names | 14 |
 
 ## LiveBench 2.0 suites
@@ -50,22 +50,6 @@ LiveBench now publishes two generations. Release 2026-11-06 (LiveBench 2.0) supp
 - `smaug-agentic`
 - `smaug-nemotron-3.5-nvfp4`
 - `step-5-preview`
-
-## Visible comparison
-
-- LiveBench 2.0 rendered leaderboard rows: 47; table rows: 47.
-- LiveBench 1.0 release 2026-06-25 rendered rows with Include finetunes enabled: 65; export rows 71 minus superseded export-only names (deepseek-v4-flash, deepseek-v4-pro) and 4 collapsed variant rows.
-- Result: both rendered counts matched.
-
-## Snapshot delta
-
-| Check | Previous | Refreshed | Delta |
-|---|---:|---:|---:|
-| Raw model profiles | 113 | 113 | +0 |
-| Candidate results | 613 | 613 | +0 |
-| Materialized costs | 197 | 197 | +0 |
-
-Previous content-addressed artifacts remain preserved; this report compares the prior tracked snapshot with the refreshed snapshot.
 
 <!-- C6-EFFORT-INFERENCE:START -->
 ## C6 effort inference — PENDING USER REVIEW

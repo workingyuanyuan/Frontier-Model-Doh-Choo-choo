@@ -11,7 +11,7 @@
     },
     "method": "DOM",
     "requestUrl": "https://surgehq.ai/benchmarks/dayjob-healthcare",
-    "retrievedAt": "2026-12-14T13:33:09.655Z",
+    "retrievedAt": "2026-12-15T02:24:10.596Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:53ae12be7f86da865f9187ea80bf70572f89f8e88c0d98b6e89ca352a5f993f0",
     "sourceId": "surge-dayjob-healthcare"

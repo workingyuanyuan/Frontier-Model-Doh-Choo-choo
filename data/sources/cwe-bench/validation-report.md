@@ -1,7 +1,7 @@
 # CWE-bench v2 acquisition validation
 
 - Source: <https://cwe-bench.com/>
-- Evidence: `sha256:6a20bfeee9f4629f68e24585a63ec5f027218362776aad79af48cd6f4cb040f7`
+- Evidence: `sha256:609810d9bc9a5957f713b173ca56fd7aa69c2db5537965bab7bf08ed17f05961`
 - Results as of 2026-12-12; leaderboard rows: 25; rendered browser count: 25.
 - Each row's Combined Pass@1 attribute equals the displayed default column, and Pass@4 is never below Pass@1.
 - Unresolved catalog identities (5): GLM-5.3; GPT-5.6 Cyber; Hy4 Preview; MiniMax-M3.1-Flash (max); Qwen3.8-Max (0902).

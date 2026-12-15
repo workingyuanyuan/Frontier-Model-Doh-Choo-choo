@@ -1,7 +1,7 @@
 # FrontierSWE V2 acquisition validation
 
 - Source: <https://www.frontierswe.com/>
-- Evidence: `sha256:53a733814f5b11f88f74521328851d58325247add3a12e95a22c04a4401dc6bd`
+- Evidence: `sha256:4633efa2e9ea78da1250b7ba5c015905a4148abdcd3150271a5e897ec159a7f1`
 - Complete mean@5 configurations: 28; coverage matrix identities matched.
 - Server-rendered leaderboard rows cross-checked at displayed precision: 10.
 - Methodology: Scores across all 34 tasks. Each model runs 5 trials per task with a 20-hour budget.

@@ -1,38 +1,43 @@
 {
-  "checkedAt": "2026-12-14T13:34:15.627Z",
+  "checkedAt": "2026-12-15T02:25:00.772Z",
   "schemaVersion": "source-change-report-v1",
   "sources": [
     {
-      "checkedAt": "2026-12-14T13:33:28.635Z",
+      "checkedAt": "2026-12-15T02:24:26.841Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-14T13:33:27.772Z",
+      "snapshotObservedAt": "2026-12-15T02:24:25.901Z",
       "sourceId": "agents-last-exam"
     },
     {
-      "checkedAt": "2026-12-14T13:33:50.359Z",
+      "checkedAt": "2026-12-15T02:24:41.537Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-14T13:33:46.678Z",
+      "snapshotObservedAt": "2026-12-15T02:24:38.969Z",
       "sourceId": "anthropic-releases"
     },
     {
-      "checkedAt": "2026-12-14T13:33:22.847Z",
+      "checkedAt": "2026-12-15T02:24:22.234Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-14T13:33:20.195Z",
+      "snapshotObservedAt": "2026-12-15T02:24:19.049Z",
       "sourceId": "arc-prize"
     },
     {
-      "checkedAt": "2026-12-14T13:32:40.428Z",
+      "checkedAt": "2026-12-15T02:23:40.814Z",
       "error": null,
       "findings": [
+        {
+          "benchmarkId": "atlas-finance-aa",
+          "detail": "https://artificialanalysis.ai/evaluations/atlas-finance-aa",
+          "kind": "catalog-added"
+        },
         {
           "benchmarkId": "aa-3d",
           "detail": "https://artificialanalysis.ai/evaluations/aa-3d",
@@ -51,6 +56,11 @@
         {
           "benchmarkId": "aime-2025",
           "detail": "https://artificialanalysis.ai/evaluations/aime-2025",
+          "kind": "unintegrated"
+        },
+        {
+          "benchmarkId": "atlas-finance-aa",
+          "detail": "https://artificialanalysis.ai/evaluations/atlas-finance-aa",
           "kind": "unintegrated"
         },
         {
@@ -219,6 +229,16 @@
           "title": "AA-LCR v1.1",
           "url": "https://artificialanalysis.ai/evaluations/artificial-analysis-long-context-reasoning",
           "version": "v1.1"
+        },
+        {
+          "benchmarkId": null,
+          "captureRegistered": false,
+          "id": "atlas-finance-aa",
+          "reason": null,
+          "status": "unintegrated",
+          "title": "ATLAS-Finance-AA",
+          "url": "https://artificialanalysis.ai/evaluations/atlas-finance-aa",
+          "version": null
         },
         {
           "benchmarkId": null,
@@ -562,7 +582,7 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-14T13:31:57.301Z",
+      "snapshotObservedAt": "2026-12-15T02:22:25.444Z",
       "sourceId": "artificial-analysis"
     },
     {
@@ -575,57 +595,57 @@
       "sourceId": "biobasicsbench"
     },
     {
-      "checkedAt": "2026-12-14T13:34:00.446Z",
+      "checkedAt": "2026-12-15T02:24:48.488Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-14T13:33:59.506Z",
+      "snapshotObservedAt": "2026-12-15T02:24:47.008Z",
       "sourceId": "cwe-bench"
     },
     {
-      "checkedAt": "2026-12-14T13:32:46.077Z",
+      "checkedAt": "2026-12-15T02:23:46.828Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-14T13:32:45.827Z",
+      "snapshotObservedAt": "2026-12-15T02:23:46.551Z",
       "sourceId": "deepswe"
     },
     {
-      "checkedAt": "2026-12-14T13:33:18.025Z",
+      "checkedAt": "2026-12-15T02:24:17.447Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-14T13:33:16.144Z",
+      "snapshotObservedAt": "2026-12-15T02:24:15.437Z",
       "sourceId": "epoch-ai"
     },
     {
-      "checkedAt": "2026-12-14T13:32:53.624Z",
+      "checkedAt": "2026-12-15T02:23:54.649Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-14T13:32:53.293Z",
+      "snapshotObservedAt": "2026-12-15T02:23:54.284Z",
       "sourceId": "frontier-code"
     },
     {
-      "checkedAt": "2026-12-14T13:32:58.228Z",
+      "checkedAt": "2026-12-15T02:24:01.123Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-14T13:32:54.899Z",
+      "snapshotObservedAt": "2026-12-15T02:23:55.942Z",
       "sourceId": "frontier-swe"
     },
     {
-      "checkedAt": "2026-12-14T13:34:08.427Z",
+      "checkedAt": "2026-12-15T02:24:55.324Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-14T13:34:06.234Z",
+      "snapshotObservedAt": "2026-12-15T02:24:53.145Z",
       "sourceId": "gbench"
     },
     {
@@ -638,25 +658,25 @@
       "sourceId": "google-releases"
     },
     {
-      "checkedAt": "2026-12-14T13:32:44.430Z",
+      "checkedAt": "2026-12-15T02:23:45.199Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-14T13:32:43.122Z",
+      "snapshotObservedAt": "2026-12-15T02:23:43.429Z",
       "sourceId": "livebench"
     },
     {
-      "checkedAt": "2026-12-14T13:32:48.999Z",
+      "checkedAt": "2026-12-15T02:23:50.066Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-14T13:32:47.342Z",
+      "snapshotObservedAt": "2026-12-15T02:23:48.068Z",
       "sourceId": "maxxbench"
     },
     {
-      "checkedAt": "2026-12-14T13:33:50.359Z",
+      "checkedAt": "2026-12-15T02:24:41.537Z",
       "error": null,
       "findings": [],
       "inventory": [],
@@ -665,34 +685,34 @@
       "sourceId": "openai-releases"
     },
     {
-      "checkedAt": "2026-12-14T13:34:13.678Z",
+      "checkedAt": "2026-12-15T02:24:59.371Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-14T13:34:12.385Z",
+      "snapshotObservedAt": "2026-12-15T02:24:58.306Z",
       "sourceId": "scale-ai4sci-bench"
     },
     {
-      "checkedAt": "2026-12-14T13:34:10.794Z",
+      "checkedAt": "2026-12-15T02:24:57.108Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-14T13:34:10.118Z",
+      "snapshotObservedAt": "2026-12-15T02:24:56.554Z",
       "sourceId": "scale-rsi-bench"
     },
     {
-      "checkedAt": "2026-12-14T13:32:51.036Z",
+      "checkedAt": "2026-12-15T02:23:51.978Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-14T13:32:50.275Z",
+      "snapshotObservedAt": "2026-12-15T02:23:51.276Z",
       "sourceId": "scale-swe-atlas"
     },
     {
-      "checkedAt": "2026-12-14T13:32:59.728Z",
+      "checkedAt": "2026-12-15T02:24:02.596Z",
       "error": null,
       "findings": [
         {
@@ -874,11 +894,11 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-14T13:32:59.494Z",
+      "snapshotObservedAt": "2026-12-15T02:24:02.329Z",
       "sourceId": "surge-chartography"
     },
     {
-      "checkedAt": "2026-12-14T13:33:01.381Z",
+      "checkedAt": "2026-12-15T02:24:04.443Z",
       "error": null,
       "findings": [
         {
@@ -1060,11 +1080,11 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-14T13:33:01.157Z",
+      "snapshotObservedAt": "2026-12-15T02:24:04.018Z",
       "sourceId": "surge-complex-constraints"
     },
     {
-      "checkedAt": "2026-12-14T13:33:03.015Z",
+      "checkedAt": "2026-12-15T02:24:06.034Z",
       "error": null,
       "findings": [
         {
@@ -1246,11 +1266,11 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-14T13:33:02.794Z",
+      "snapshotObservedAt": "2026-12-15T02:24:05.816Z",
       "sourceId": "surge-corecraft"
     },
     {
-      "checkedAt": "2026-12-14T13:34:15.627Z",
+      "checkedAt": "2026-12-15T02:25:00.772Z",
       "error": null,
       "findings": [
         {
@@ -1432,11 +1452,11 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-14T13:34:15.381Z",
+      "snapshotObservedAt": "2026-12-15T02:25:00.536Z",
       "sourceId": "surge-dayjob-accounting"
     },
     {
-      "checkedAt": "2026-12-14T13:33:07.833Z",
+      "checkedAt": "2026-12-15T02:24:09.260Z",
       "error": null,
       "findings": [
         {
@@ -1618,11 +1638,11 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-14T13:33:07.590Z",
+      "snapshotObservedAt": "2026-12-15T02:24:09.017Z",
       "sourceId": "surge-dayjob-finance"
     },
     {
-      "checkedAt": "2026-12-14T13:33:09.910Z",
+      "checkedAt": "2026-12-15T02:24:10.823Z",
       "error": null,
       "findings": [
         {
@@ -1804,11 +1824,11 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-14T13:33:09.655Z",
+      "snapshotObservedAt": "2026-12-15T02:24:10.596Z",
       "sourceId": "surge-dayjob-healthcare"
     },
     {
-      "checkedAt": "2026-12-14T13:33:57.692Z",
+      "checkedAt": "2026-12-15T02:24:45.607Z",
       "error": null,
       "findings": [
         {
@@ -1990,11 +2010,11 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-14T13:33:57.442Z",
+      "snapshotObservedAt": "2026-12-15T02:24:45.389Z",
       "sourceId": "surge-dayjob-law"
     },
     {
-      "checkedAt": "2026-12-14T13:33:12.083Z",
+      "checkedAt": "2026-12-15T02:24:12.393Z",
       "error": null,
       "findings": [
         {
@@ -2176,11 +2196,11 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-14T13:33:11.824Z",
+      "snapshotObservedAt": "2026-12-15T02:24:12.172Z",
       "sourceId": "surge-dayjob-tax"
     },
     {
-      "checkedAt": "2026-12-14T13:33:14.314Z",
+      "checkedAt": "2026-12-15T02:24:13.994Z",
       "error": null,
       "findings": [
         {
@@ -2362,11 +2382,11 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-14T13:33:14.074Z",
+      "snapshotObservedAt": "2026-12-15T02:24:13.772Z",
       "sourceId": "surge-gdp-xlsx"
     },
     {
-      "checkedAt": "2026-12-14T13:33:05.514Z",
+      "checkedAt": "2026-12-15T02:24:07.626Z",
       "error": null,
       "findings": [
         {
@@ -2548,22 +2568,37 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-14T13:33:05.279Z",
+      "snapshotObservedAt": "2026-12-15T02:24:07.407Z",
       "sourceId": "surge-riemann"
     },
     {
-      "checkedAt": "2026-12-14T13:34:04.659Z",
+      "checkedAt": "2026-12-15T02:24:51.921Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-14T13:34:02.180Z",
+      "snapshotObservedAt": "2026-12-15T02:24:49.719Z",
       "sourceId": "terminal-bench"
     },
     {
-      "checkedAt": "2026-12-14T13:33:42.133Z",
+      "checkedAt": "2026-12-15T02:24:35.684Z",
       "error": null,
       "findings": [
+        {
+          "benchmarkId": "community/audio_deepfake_detection",
+          "detail": "Audio Deepfake Detection [unknown] -> Audio Deepfake Detection Voice [unknown]",
+          "kind": "catalog-metadata-changed"
+        },
+        {
+          "benchmarkId": "community/collaborative_intelligence",
+          "detail": "Collaborative Intelligence Benchmark [unknown] -> Collaborative Intelligence Benchmark Academic [unknown]",
+          "kind": "catalog-metadata-changed"
+        },
+        {
+          "benchmarkId": "community/salesbench",
+          "detail": "SalesBench [unknown] -> SalesBench Finance [unknown]",
+          "kind": "catalog-metadata-changed"
+        },
         {
           "benchmarkId": "aime",
           "detail": "https://www.vals.ai/benchmarks/aime",
@@ -2852,7 +2887,7 @@
           "id": "community/audio_deepfake_detection",
           "reason": null,
           "status": "captured-not-scored",
-          "title": "Audio Deepfake Detection",
+          "title": "Audio Deepfake Detection Voice",
           "url": "https://www.vals.ai/community/audio_deepfake_detection",
           "version": null
         },
@@ -2862,7 +2897,7 @@
           "id": "community/collaborative_intelligence",
           "reason": null,
           "status": "captured-not-scored",
-          "title": "Collaborative Intelligence Benchmark",
+          "title": "Collaborative Intelligence Benchmark Academic",
           "url": "https://www.vals.ai/community/collaborative_intelligence",
           "version": null
         },
@@ -2872,7 +2907,7 @@
           "id": "community/salesbench",
           "reason": "2026-12-10 user decision: score the Vals Community benchmark SalesBench (built by Actively AI, hosted on Vals; 275 sales tasks: deal review, buyer emails, internal and external artifacts) accuracy as salesbench; primary agentic, secondary language and reasoning. The version is taken from the page. Other community pages are not adopted.",
           "status": "scored",
-          "title": "SalesBench",
+          "title": "SalesBench Finance",
           "url": "https://www.vals.ai/community/salesbench",
           "version": null
         },
@@ -3528,7 +3563,7 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-14T13:33:30.720Z",
+      "snapshotObservedAt": "2026-12-15T02:24:28.446Z",
       "sourceId": "vals-ai"
     },
     {
@@ -3541,12 +3576,12 @@
       "sourceId": "xai-releases"
     },
     {
-      "checkedAt": "2026-12-14T13:33:25.926Z",
+      "checkedAt": "2026-12-15T02:24:24.628Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-14T13:33:24.778Z",
+      "snapshotObservedAt": "2026-12-15T02:24:23.561Z",
       "sourceId": "zapier-automationbench"
     }
   ]

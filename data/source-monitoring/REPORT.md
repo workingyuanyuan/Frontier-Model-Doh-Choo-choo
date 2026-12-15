@@ -4,8 +4,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## agents-last-exam
 
-- Checked: 2026-12-14T13:33:28.635Z
-- Stored score snapshot: 2026-12-14T13:33:27.772Z
+- Checked: 2026-12-15T02:24:26.841Z
+- Stored score snapshot: 2026-12-15T02:24:25.901Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |
@@ -14,8 +14,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## anthropic-releases
 
-- Checked: 2026-12-14T13:33:50.359Z
-- Stored score snapshot: 2026-12-14T13:33:46.678Z
+- Checked: 2026-12-15T02:24:41.537Z
+- Stored score snapshot: 2026-12-15T02:24:38.969Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |
@@ -24,8 +24,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## arc-prize
 
-- Checked: 2026-12-14T13:33:22.847Z
-- Stored score snapshot: 2026-12-14T13:33:20.195Z
+- Checked: 2026-12-15T02:24:22.234Z
+- Stored score snapshot: 2026-12-15T02:24:19.049Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |
@@ -34,16 +34,18 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## artificial-analysis
 
-- Checked: 2026-12-14T13:32:40.428Z
-- Stored score snapshot: 2026-12-14T13:31:57.301Z
+- Checked: 2026-12-15T02:23:40.814Z
+- Stored score snapshot: 2026-12-15T02:22:25.444Z
 - Scope: live-catalog-and-snapshot
 
 | Finding                           | Benchmark             | Detail                                                          |
 | --------------------------------- | --------------------- | --------------------------------------------------------------- |
+| catalog-added                     | atlas-finance-aa      | https://artificialanalysis.ai/evaluations/atlas-finance-aa      |
 | unintegrated                      | aa-3d                 | https://artificialanalysis.ai/evaluations/aa-3d                 |
 | unintegrated                      | aa-analyst-agent      | https://artificialanalysis.ai/evaluations/aa-analyst-agent      |
 | unintegrated                      | aa-personalitybench   | https://artificialanalysis.ai/evaluations/aa-personalitybench   |
 | unintegrated                      | aime-2025             | https://artificialanalysis.ai/evaluations/aime-2025             |
+| unintegrated                      | atlas-finance-aa      | https://artificialanalysis.ai/evaluations/atlas-finance-aa      |
 | unintegrated                      | code2video-aa         | https://artificialanalysis.ai/evaluations/code2video-aa         |
 | unintegrated                      | enterprise-ops-gym-aa | https://artificialanalysis.ai/evaluations/enterprise-ops-gym-aa |
 | unintegrated                      | frontiercode          | https://artificialanalysis.ai/evaluations/frontiercode          |
@@ -71,6 +73,7 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 | [APEX-Agents-AA](https://artificialanalysis.ai/evaluations/apex-agents-aa)                                                        | yes                | scored              | apex-agents                            |                                                                                                                                                                                                                                                                                                      |
 | [Artificial Analysis Intelligence Index v5.0.2](https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index) | yes                | reviewed-deferred   | artificial-analysis-intelligence-index | Composite retained separately; excluded from capability scoring by existing policy.                                                                                                                                                                                                                  |
 | [AA-LCR v1.1](https://artificialanalysis.ai/evaluations/artificial-analysis-long-context-reasoning)                               | yes                | scored              | aa-lcr                                 |                                                                                                                                                                                                                                                                                                      |
+| [ATLAS-Finance-AA](https://artificialanalysis.ai/evaluations/atlas-finance-aa)                                                    | no                 | unintegrated        | —                                      |                                                                                                                                                                                                                                                                                                      |
 | [AutomationBench-AA](https://artificialanalysis.ai/evaluations/automationbench-aa)                                                | yes                | reviewed-deferred   | —                                      | 2026-10-29 user decision: not scored. AA's headline (automationBenchPartialScore) is the average share of objectives completed, while Zapier's organizer leaderboard (automationbench) scores strict task completion; the metrics differ.                                                            |
 | [Code2Video-AA](https://artificialanalysis.ai/evaluations/code2video-aa)                                                          | no                 | unintegrated        | —                                      |                                                                                                                                                                                                                                                                                                      |
 | [CritPt](https://artificialanalysis.ai/evaluations/critpt)                                                                        | yes                | scored              | critpt                                 |                                                                                                                                                                                                                                                                                                      |
@@ -118,8 +121,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## cwe-bench
 
-- Checked: 2026-12-14T13:34:00.446Z
-- Stored score snapshot: 2026-12-14T13:33:59.506Z
+- Checked: 2026-12-15T02:24:48.488Z
+- Stored score snapshot: 2026-12-15T02:24:47.008Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |
@@ -128,8 +131,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## deepswe
 
-- Checked: 2026-12-14T13:32:46.077Z
-- Stored score snapshot: 2026-12-14T13:32:45.827Z
+- Checked: 2026-12-15T02:23:46.828Z
+- Stored score snapshot: 2026-12-15T02:23:46.551Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |
@@ -138,8 +141,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## epoch-ai
 
-- Checked: 2026-12-14T13:33:18.025Z
-- Stored score snapshot: 2026-12-14T13:33:16.144Z
+- Checked: 2026-12-15T02:24:17.447Z
+- Stored score snapshot: 2026-12-15T02:24:15.437Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |
@@ -148,8 +151,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## frontier-code
 
-- Checked: 2026-12-14T13:32:53.624Z
-- Stored score snapshot: 2026-12-14T13:32:53.293Z
+- Checked: 2026-12-15T02:23:54.649Z
+- Stored score snapshot: 2026-12-15T02:23:54.284Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |
@@ -158,8 +161,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## frontier-swe
 
-- Checked: 2026-12-14T13:32:58.228Z
-- Stored score snapshot: 2026-12-14T13:32:54.899Z
+- Checked: 2026-12-15T02:24:01.123Z
+- Stored score snapshot: 2026-12-15T02:23:55.942Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |
@@ -168,8 +171,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## gbench
 
-- Checked: 2026-12-14T13:34:08.427Z
-- Stored score snapshot: 2026-12-14T13:34:06.234Z
+- Checked: 2026-12-15T02:24:55.324Z
+- Stored score snapshot: 2026-12-15T02:24:53.145Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |
@@ -188,8 +191,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## livebench
 
-- Checked: 2026-12-14T13:32:44.430Z
-- Stored score snapshot: 2026-12-14T13:32:43.122Z
+- Checked: 2026-12-15T02:23:45.199Z
+- Stored score snapshot: 2026-12-15T02:23:43.429Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |
@@ -198,8 +201,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## maxxbench
 
-- Checked: 2026-12-14T13:32:48.999Z
-- Stored score snapshot: 2026-12-14T13:32:47.342Z
+- Checked: 2026-12-15T02:23:50.066Z
+- Stored score snapshot: 2026-12-15T02:23:48.068Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |
@@ -208,7 +211,7 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## openai-releases
 
-- Checked: 2026-12-14T13:33:50.359Z
+- Checked: 2026-12-15T02:24:41.537Z
 - Stored score snapshot: 2026-10-04T04:31:17.114Z
 - Scope: snapshot-only
 
@@ -218,8 +221,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## scale-ai4sci-bench
 
-- Checked: 2026-12-14T13:34:13.678Z
-- Stored score snapshot: 2026-12-14T13:34:12.385Z
+- Checked: 2026-12-15T02:24:59.371Z
+- Stored score snapshot: 2026-12-15T02:24:58.306Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |
@@ -228,8 +231,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## scale-rsi-bench
 
-- Checked: 2026-12-14T13:34:10.794Z
-- Stored score snapshot: 2026-12-14T13:34:10.118Z
+- Checked: 2026-12-15T02:24:57.108Z
+- Stored score snapshot: 2026-12-15T02:24:56.554Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |
@@ -238,8 +241,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## scale-swe-atlas
 
-- Checked: 2026-12-14T13:32:51.036Z
-- Stored score snapshot: 2026-12-14T13:32:50.275Z
+- Checked: 2026-12-15T02:23:51.978Z
+- Stored score snapshot: 2026-12-15T02:23:51.276Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |
@@ -248,8 +251,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## surge-chartography
 
-- Checked: 2026-12-14T13:32:59.728Z
-- Stored score snapshot: 2026-12-14T13:32:59.494Z
+- Checked: 2026-12-15T02:24:02.596Z
+- Stored score snapshot: 2026-12-15T02:24:02.329Z
 - Scope: live-catalog-and-snapshot
 
 | Finding      | Benchmark    | Detail                                     |
@@ -279,8 +282,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## surge-complex-constraints
 
-- Checked: 2026-12-14T13:33:01.381Z
-- Stored score snapshot: 2026-12-14T13:33:01.157Z
+- Checked: 2026-12-15T02:24:04.443Z
+- Stored score snapshot: 2026-12-15T02:24:04.018Z
 - Scope: live-catalog-and-snapshot
 
 | Finding      | Benchmark    | Detail                                     |
@@ -310,8 +313,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## surge-corecraft
 
-- Checked: 2026-12-14T13:33:03.015Z
-- Stored score snapshot: 2026-12-14T13:33:02.794Z
+- Checked: 2026-12-15T02:24:06.034Z
+- Stored score snapshot: 2026-12-15T02:24:05.816Z
 - Scope: live-catalog-and-snapshot
 
 | Finding      | Benchmark    | Detail                                     |
@@ -341,8 +344,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## surge-dayjob-accounting
 
-- Checked: 2026-12-14T13:34:15.627Z
-- Stored score snapshot: 2026-12-14T13:34:15.381Z
+- Checked: 2026-12-15T02:25:00.772Z
+- Stored score snapshot: 2026-12-15T02:25:00.536Z
 - Scope: live-catalog-and-snapshot
 
 | Finding      | Benchmark    | Detail                                     |
@@ -372,8 +375,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## surge-dayjob-finance
 
-- Checked: 2026-12-14T13:33:07.833Z
-- Stored score snapshot: 2026-12-14T13:33:07.590Z
+- Checked: 2026-12-15T02:24:09.260Z
+- Stored score snapshot: 2026-12-15T02:24:09.017Z
 - Scope: live-catalog-and-snapshot
 
 | Finding      | Benchmark    | Detail                                     |
@@ -403,8 +406,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## surge-dayjob-healthcare
 
-- Checked: 2026-12-14T13:33:09.910Z
-- Stored score snapshot: 2026-12-14T13:33:09.655Z
+- Checked: 2026-12-15T02:24:10.823Z
+- Stored score snapshot: 2026-12-15T02:24:10.596Z
 - Scope: live-catalog-and-snapshot
 
 | Finding      | Benchmark    | Detail                                     |
@@ -434,8 +437,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## surge-dayjob-law
 
-- Checked: 2026-12-14T13:33:57.692Z
-- Stored score snapshot: 2026-12-14T13:33:57.442Z
+- Checked: 2026-12-15T02:24:45.607Z
+- Stored score snapshot: 2026-12-15T02:24:45.389Z
 - Scope: live-catalog-and-snapshot
 
 | Finding      | Benchmark    | Detail                                     |
@@ -465,8 +468,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## surge-dayjob-tax
 
-- Checked: 2026-12-14T13:33:12.083Z
-- Stored score snapshot: 2026-12-14T13:33:11.824Z
+- Checked: 2026-12-15T02:24:12.393Z
+- Stored score snapshot: 2026-12-15T02:24:12.172Z
 - Scope: live-catalog-and-snapshot
 
 | Finding      | Benchmark    | Detail                                     |
@@ -496,8 +499,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## surge-gdp-xlsx
 
-- Checked: 2026-12-14T13:33:14.314Z
-- Stored score snapshot: 2026-12-14T13:33:14.074Z
+- Checked: 2026-12-15T02:24:13.994Z
+- Stored score snapshot: 2026-12-15T02:24:13.772Z
 - Scope: live-catalog-and-snapshot
 
 | Finding      | Benchmark    | Detail                                     |
@@ -527,8 +530,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## surge-riemann
 
-- Checked: 2026-12-14T13:33:05.514Z
-- Stored score snapshot: 2026-12-14T13:33:05.279Z
+- Checked: 2026-12-15T02:24:07.626Z
+- Stored score snapshot: 2026-12-15T02:24:07.407Z
 - Scope: live-catalog-and-snapshot
 
 | Finding      | Benchmark    | Detail                                     |
@@ -558,8 +561,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## terminal-bench
 
-- Checked: 2026-12-14T13:34:04.659Z
-- Stored score snapshot: 2026-12-14T13:34:02.180Z
+- Checked: 2026-12-15T02:24:51.921Z
+- Stored score snapshot: 2026-12-15T02:24:49.719Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |
@@ -568,131 +571,134 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## vals-ai
 
-- Checked: 2026-12-14T13:33:42.133Z
-- Stored score snapshot: 2026-12-14T13:33:30.720Z
+- Checked: 2026-12-15T02:24:35.684Z
+- Stored score snapshot: 2026-12-15T02:24:28.446Z
 - Scope: live-catalog-and-snapshot
 
-| Finding             | Benchmark                            | Detail                                                   |
-| ------------------- | ------------------------------------ | -------------------------------------------------------- |
-| captured-not-scored | aime                                 | https://www.vals.ai/benchmarks/aime                      |
-| captured-not-scored | biomysterybench                      | https://www.vals.ai/benchmarks/biomysterybench           |
-| captured-not-scored | case_law_v2                          | https://www.vals.ai/benchmarks/case_law_v2               |
-| captured-not-scored | claimbench                           | https://www.vals.ai/benchmarks/claimbench                |
-| captured-not-scored | code-migration-v1-1                  | https://www.vals.ai/benchmarks/code-migration-v1-1       |
-| captured-not-scored | community/audio_deepfake_detection   | https://www.vals.ai/community/audio_deepfake_detection   |
-| captured-not-scored | community/collaborative_intelligence | https://www.vals.ai/community/collaborative_intelligence |
-| captured-not-scored | cua_bench                            | https://www.vals.ai/benchmarks/cua_bench                 |
-| unintegrated        | cyber_offense                        | https://www.vals.ai/benchmarks/cyber_offense             |
-| captured-not-scored | emb-v1-1                             | https://www.vals.ai/benchmarks/emb-v1-1                  |
-| captured-not-scored | fabv2-1                              | https://www.vals.ai/benchmarks/fabv2-1                   |
-| captured-not-scored | financial-coaching-bench             | https://www.vals.ai/benchmarks/financial-coaching-bench  |
-| captured-not-scored | harness-benchmark                    | https://www.vals.ai/benchmarks/harness-benchmark         |
-| captured-not-scored | hlab-v1                              | https://www.vals.ai/benchmarks/hlab-v1                   |
-| captured-not-scored | immigration                          | https://www.vals.ai/benchmarks/immigration               |
-| unintegrated        | inference_provider                   | https://www.vals.ai/benchmarks/inference_provider        |
-| captured-not-scored | legal_research_v1                    | https://www.vals.ai/benchmarks/legal_research_v1         |
-| captured-not-scored | math500                              | https://www.vals.ai/benchmarks/math500                   |
-| captured-not-scored | medqa                                | https://www.vals.ai/benchmarks/medqa                     |
-| unintegrated        | mental-health                        | https://www.vals.ai/benchmarks/mental-health             |
-| captured-not-scored | mgsm                                 | https://www.vals.ai/benchmarks/mgsm                      |
-| captured-not-scored | mmmu                                 | https://www.vals.ai/benchmarks/mmmu                      |
-| captured-not-scored | mortgage_tax                         | https://www.vals.ai/benchmarks/mortgage_tax              |
-| captured-not-scored | mysterymechanism                     | https://www.vals.ai/benchmarks/mysterymechanism          |
-| captured-not-scored | poker_agent                          | https://www.vals.ai/benchmarks/poker_agent               |
-| captured-not-scored | public-benefits-bench-v1             | https://www.vals.ai/benchmarks/public-benefits-bench-v1  |
-| captured-not-scored | rctbench                             | https://www.vals.ai/benchmarks/rctbench                  |
-| captured-not-scored | robo_bench                           | https://www.vals.ai/benchmarks/robo_bench                |
-| unintegrated        | rsi_index                            | https://www.vals.ai/benchmarks/rsi_index                 |
-| captured-not-scored | sage                                 | https://www.vals.ai/benchmarks/sage                      |
-| captured-not-scored | science_index                        | https://www.vals.ai/benchmarks/science_index             |
-| captured-not-scored | srebench                             | https://www.vals.ai/benchmarks/srebench                  |
-| unintegrated        | swarm_speed                          | https://www.vals.ai/benchmarks/swarm_speed               |
-| captured-not-scored | swebench-multimodal                  | https://www.vals.ai/benchmarks/swebench-multimodal       |
-| captured-not-scored | tax_agent_bench                      | https://www.vals.ai/benchmarks/tax_agent_bench           |
-| captured-not-scored | terminal-bench-2                     | https://www.vals.ai/benchmarks/terminal-bench-2          |
-| captured-not-scored | terminal-bench-science               | https://www.vals.ai/benchmarks/terminal-bench-science    |
-| unintegrated        | vals_router_index                    | https://www.vals.ai/benchmarks/vals_router_index         |
-| captured-not-scored | vcb-1-100                            | https://www.vals.ai/benchmarks/vcb-1-100                 |
-| captured-not-scored | voice-code-bench                     | https://www.vals.ai/benchmarks/voice-code-bench          |
+| Finding                  | Benchmark                            | Detail                                                                                                         |
+| ------------------------ | ------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| catalog-metadata-changed | community/audio_deepfake_detection   | Audio Deepfake Detection \[unknown\] -\> Audio Deepfake Detection Voice \[unknown\]                            |
+| catalog-metadata-changed | community/collaborative_intelligence | Collaborative Intelligence Benchmark \[unknown\] -\> Collaborative Intelligence Benchmark Academic \[unknown\] |
+| catalog-metadata-changed | community/salesbench                 | SalesBench \[unknown\] -\> SalesBench Finance \[unknown\]                                                      |
+| captured-not-scored      | aime                                 | https://www.vals.ai/benchmarks/aime                                                                            |
+| captured-not-scored      | biomysterybench                      | https://www.vals.ai/benchmarks/biomysterybench                                                                 |
+| captured-not-scored      | case_law_v2                          | https://www.vals.ai/benchmarks/case_law_v2                                                                     |
+| captured-not-scored      | claimbench                           | https://www.vals.ai/benchmarks/claimbench                                                                      |
+| captured-not-scored      | code-migration-v1-1                  | https://www.vals.ai/benchmarks/code-migration-v1-1                                                             |
+| captured-not-scored      | community/audio_deepfake_detection   | https://www.vals.ai/community/audio_deepfake_detection                                                         |
+| captured-not-scored      | community/collaborative_intelligence | https://www.vals.ai/community/collaborative_intelligence                                                       |
+| captured-not-scored      | cua_bench                            | https://www.vals.ai/benchmarks/cua_bench                                                                       |
+| unintegrated             | cyber_offense                        | https://www.vals.ai/benchmarks/cyber_offense                                                                   |
+| captured-not-scored      | emb-v1-1                             | https://www.vals.ai/benchmarks/emb-v1-1                                                                        |
+| captured-not-scored      | fabv2-1                              | https://www.vals.ai/benchmarks/fabv2-1                                                                         |
+| captured-not-scored      | financial-coaching-bench             | https://www.vals.ai/benchmarks/financial-coaching-bench                                                        |
+| captured-not-scored      | harness-benchmark                    | https://www.vals.ai/benchmarks/harness-benchmark                                                               |
+| captured-not-scored      | hlab-v1                              | https://www.vals.ai/benchmarks/hlab-v1                                                                         |
+| captured-not-scored      | immigration                          | https://www.vals.ai/benchmarks/immigration                                                                     |
+| unintegrated             | inference_provider                   | https://www.vals.ai/benchmarks/inference_provider                                                              |
+| captured-not-scored      | legal_research_v1                    | https://www.vals.ai/benchmarks/legal_research_v1                                                               |
+| captured-not-scored      | math500                              | https://www.vals.ai/benchmarks/math500                                                                         |
+| captured-not-scored      | medqa                                | https://www.vals.ai/benchmarks/medqa                                                                           |
+| unintegrated             | mental-health                        | https://www.vals.ai/benchmarks/mental-health                                                                   |
+| captured-not-scored      | mgsm                                 | https://www.vals.ai/benchmarks/mgsm                                                                            |
+| captured-not-scored      | mmmu                                 | https://www.vals.ai/benchmarks/mmmu                                                                            |
+| captured-not-scored      | mortgage_tax                         | https://www.vals.ai/benchmarks/mortgage_tax                                                                    |
+| captured-not-scored      | mysterymechanism                     | https://www.vals.ai/benchmarks/mysterymechanism                                                                |
+| captured-not-scored      | poker_agent                          | https://www.vals.ai/benchmarks/poker_agent                                                                     |
+| captured-not-scored      | public-benefits-bench-v1             | https://www.vals.ai/benchmarks/public-benefits-bench-v1                                                        |
+| captured-not-scored      | rctbench                             | https://www.vals.ai/benchmarks/rctbench                                                                        |
+| captured-not-scored      | robo_bench                           | https://www.vals.ai/benchmarks/robo_bench                                                                      |
+| unintegrated             | rsi_index                            | https://www.vals.ai/benchmarks/rsi_index                                                                       |
+| captured-not-scored      | sage                                 | https://www.vals.ai/benchmarks/sage                                                                            |
+| captured-not-scored      | science_index                        | https://www.vals.ai/benchmarks/science_index                                                                   |
+| captured-not-scored      | srebench                             | https://www.vals.ai/benchmarks/srebench                                                                        |
+| unintegrated             | swarm_speed                          | https://www.vals.ai/benchmarks/swarm_speed                                                                     |
+| captured-not-scored      | swebench-multimodal                  | https://www.vals.ai/benchmarks/swebench-multimodal                                                             |
+| captured-not-scored      | tax_agent_bench                      | https://www.vals.ai/benchmarks/tax_agent_bench                                                                 |
+| captured-not-scored      | terminal-bench-2                     | https://www.vals.ai/benchmarks/terminal-bench-2                                                                |
+| captured-not-scored      | terminal-bench-science               | https://www.vals.ai/benchmarks/terminal-bench-science                                                          |
+| unintegrated             | vals_router_index                    | https://www.vals.ai/benchmarks/vals_router_index                                                               |
+| captured-not-scored      | vcb-1-100                            | https://www.vals.ai/benchmarks/vcb-1-100                                                                       |
+| captured-not-scored      | voice-code-bench                     | https://www.vals.ai/benchmarks/voice-code-bench                                                                |
 
-| Source catalog entry                                                                             | Capture registered | Integration         | Benchmark ID                         | Review note                                                                                                                                                                                                                                                                                                                                       |
-| ------------------------------------------------------------------------------------------------ | ------------------ | ------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Access to Justice Benchmark](https://www.vals.ai/benchmarks/a2j)                                | yes                | scored              | a2j                                  | 2026-11-12 user decision: score Access to Justice source accuracy as a2j; primary knowledge, secondary reasoning and language.                                                                                                                                                                                                                    |
-| [AIME](https://www.vals.ai/benchmarks/aime)                                                      | yes                | captured-not-scored | aime                                 |                                                                                                                                                                                                                                                                                                                                                   |
-| [Autoform-Hard](https://www.vals.ai/benchmarks/autoform_hard)                                    | yes                | scored              | autoform-hard                        |                                                                                                                                                                                                                                                                                                                                                   |
-| [BioMysteryBench](https://www.vals.ai/benchmarks/biomysterybench)                                | yes                | captured-not-scored | biomysterybench                      |                                                                                                                                                                                                                                                                                                                                                   |
-| [CaseLaw v2](https://www.vals.ai/benchmarks/case_law_v2)                                         | yes                | captured-not-scored | case-law-v2                          |                                                                                                                                                                                                                                                                                                                                                   |
-| [ClaimBench](https://www.vals.ai/benchmarks/claimbench)                                          | yes                | captured-not-scored | claimbench                           |                                                                                                                                                                                                                                                                                                                                                   |
-| [Code Migration](https://www.vals.ai/benchmarks/code-migration)                                  | yes                | scored              | code-migration                       |                                                                                                                                                                                                                                                                                                                                                   |
-| [Code Migration v1.1](https://www.vals.ai/benchmarks/code-migration-v1-1)                        | yes                | captured-not-scored | code-migration-v1-1                  |                                                                                                                                                                                                                                                                                                                                                   |
-| [Audio Deepfake Detection](https://www.vals.ai/community/audio_deepfake_detection)               | yes                | captured-not-scored | community-audio-deepfake-detection   |                                                                                                                                                                                                                                                                                                                                                   |
-| [Collaborative Intelligence Benchmark](https://www.vals.ai/community/collaborative_intelligence) | yes                | captured-not-scored | community-collaborative-intelligence |                                                                                                                                                                                                                                                                                                                                                   |
-| [SalesBench](https://www.vals.ai/community/salesbench)                                           | yes                | scored              | salesbench                           | 2026-12-10 user decision: score the Vals Community benchmark SalesBench (built by Actively AI, hosted on Vals; 275 sales tasks: deal review, buyer emails, internal and external artifacts) accuracy as salesbench; primary agentic, secondary language and reasoning. The version is taken from the page. Other community pages are not adopted. |
-| [CorpFin v2](https://www.vals.ai/benchmarks/corp_fin_v2)                                         | yes                | scored              | corpfin                              |                                                                                                                                                                                                                                                                                                                                                   |
-| [CUA-bench Game](https://www.vals.ai/benchmarks/cua_bench)                                       | yes                | captured-not-scored | cua-bench                            |                                                                                                                                                                                                                                                                                                                                                   |
-| [CUA-bench Work](https://www.vals.ai/benchmarks/cua_work)                                        | yes                | scored              | cua-bench-work                       | 2026-12-08 user decision: score CUA-bench Work accuracy (share of valid tasks passed; 40 desktop-application tasks, one attempt) as cua-bench-work v1; primary agentic, secondary reasoning, like OSWorld. CUA-bench Game (cua_bench) is not adopted.                                                                                             |
-| [CyberBench v1.1](https://www.vals.ai/benchmarks/cyber)                                          | yes                | scored              | cyber                                |                                                                                                                                                                                                                                                                                                                                                   |
-| [CyberOffense](https://www.vals.ai/benchmarks/cyber_offense)                                     | yes                | unintegrated        | —                                    |                                                                                                                                                                                                                                                                                                                                                   |
-| [Excel Modeling Benchmark](https://www.vals.ai/benchmarks/emb)                                   | yes                | scored              | emb                                  |                                                                                                                                                                                                                                                                                                                                                   |
-| [Excel Modeling Benchmark v1.1](https://www.vals.ai/benchmarks/emb-v1-1)                         | yes                | captured-not-scored | emb-v1-1                             |                                                                                                                                                                                                                                                                                                                                                   |
-| [Finance Agent v2](https://www.vals.ai/benchmarks/fabv2)                                         | yes                | scored              | finance-agent-v2                     |                                                                                                                                                                                                                                                                                                                                                   |
-| [Finance Agent v2.1](https://www.vals.ai/benchmarks/fabv2-1)                                     | yes                | captured-not-scored | fabv2-1                              |                                                                                                                                                                                                                                                                                                                                                   |
-| [Vals Finance Index](https://www.vals.ai/benchmarks/finance_index)                               | yes                | reviewed-deferred   | finance-index                        | Composite retained separately; excluded from capability scoring by existing policy.                                                                                                                                                                                                                                                               |
-| [Financial Coaching Bench](https://www.vals.ai/benchmarks/financial-coaching-bench)              | yes                | captured-not-scored | financial-coaching-bench             |                                                                                                                                                                                                                                                                                                                                                   |
-| [GPQA Diamond](https://www.vals.ai/benchmarks/gpqa)                                              | yes                | scored              | gpqa-diamond                         |                                                                                                                                                                                                                                                                                                                                                   |
-| [Harness Benchmark](https://www.vals.ai/benchmarks/harness-benchmark)                            | yes                | captured-not-scored | harness-benchmark                    |                                                                                                                                                                                                                                                                                                                                                   |
-| [HLAB-Vals-1.1](https://www.vals.ai/benchmarks/hlab)                                             | yes                | scored              | hlab                                 |                                                                                                                                                                                                                                                                                                                                                   |
-| [Harvey's Legal Agent Benchmark v1](https://www.vals.ai/benchmarks/hlab-v1)                      | yes                | captured-not-scored | hlab-v1                              |                                                                                                                                                                                                                                                                                                                                                   |
-| [Immigration Bench](https://www.vals.ai/benchmarks/immigration)                                  | yes                | captured-not-scored | immigration                          |                                                                                                                                                                                                                                                                                                                                                   |
-| [Vals Inference Provider Index](https://www.vals.ai/benchmarks/inference_provider)               | yes                | unintegrated        | —                                    |                                                                                                                                                                                                                                                                                                                                                   |
-| [IOI v2](https://www.vals.ai/benchmarks/ioi)                                                     | yes                | scored              | ioi                                  |                                                                                                                                                                                                                                                                                                                                                   |
-| [LiveCodeBench](https://www.vals.ai/benchmarks/lcb)                                              | yes                | scored              | livecodebench                        |                                                                                                                                                                                                                                                                                                                                                   |
-| [LegalBench](https://www.vals.ai/benchmarks/legal_bench)                                         | yes                | scored              | legal-bench                          |                                                                                                                                                                                                                                                                                                                                                   |
-| [Vals Legal Index](https://www.vals.ai/benchmarks/legal_index)                                   | yes                | reviewed-deferred   | legal-index                          | Composite retained separately; excluded from capability scoring by existing policy.                                                                                                                                                                                                                                                               |
-| [Legal Research Bench v2](https://www.vals.ai/benchmarks/legal_research)                         | yes                | scored              | legal-research                       |                                                                                                                                                                                                                                                                                                                                                   |
-| [Legal Research Bench](https://www.vals.ai/benchmarks/legal_research_v1)                         | yes                | captured-not-scored | legal-research-v1                    |                                                                                                                                                                                                                                                                                                                                                   |
-| [MATH 500](https://www.vals.ai/benchmarks/math500)                                               | yes                | captured-not-scored | math500                              |                                                                                                                                                                                                                                                                                                                                                   |
-| [MedCode](https://www.vals.ai/benchmarks/medcode)                                                | yes                | scored              | medcode                              |                                                                                                                                                                                                                                                                                                                                                   |
-| [MedQA](https://www.vals.ai/benchmarks/medqa)                                                    | yes                | captured-not-scored | medqa                                |                                                                                                                                                                                                                                                                                                                                                   |
-| [MedScribe](https://www.vals.ai/benchmarks/medscribe)                                            | yes                | scored              | medscribe                            |                                                                                                                                                                                                                                                                                                                                                   |
-| [SAFE-Teen](https://www.vals.ai/benchmarks/mental-health)                                        | yes                | unintegrated        | —                                    |                                                                                                                                                                                                                                                                                                                                                   |
-| [MGSM](https://www.vals.ai/benchmarks/mgsm)                                                      | yes                | captured-not-scored | mgsm                                 |                                                                                                                                                                                                                                                                                                                                                   |
-| [MMLU Pro](https://www.vals.ai/benchmarks/mmlu_pro)                                              | yes                | scored              | mmlu-pro                             |                                                                                                                                                                                                                                                                                                                                                   |
-| [MMMU Pro](https://www.vals.ai/benchmarks/mmmu)                                                  | yes                | captured-not-scored | mmmu                                 |                                                                                                                                                                                                                                                                                                                                                   |
-| [MortgageTax](https://www.vals.ai/benchmarks/mortgage_tax)                                       | yes                | captured-not-scored | mortgage-tax                         |                                                                                                                                                                                                                                                                                                                                                   |
-| [MysteryMechanism](https://www.vals.ai/benchmarks/mysterymechanism)                              | yes                | captured-not-scored | mysterymechanism                     |                                                                                                                                                                                                                                                                                                                                                   |
-| [Poker Agent](https://www.vals.ai/benchmarks/poker_agent)                                        | yes                | captured-not-scored | poker-agent                          |                                                                                                                                                                                                                                                                                                                                                   |
-| [ProgramBench](https://www.vals.ai/benchmarks/programbench)                                      | yes                | scored              | programbench                         |                                                                                                                                                                                                                                                                                                                                                   |
-| [ProofBench v1.1](https://www.vals.ai/benchmarks/proof_bench)                                    | yes                | scored              | proofbench                           |                                                                                                                                                                                                                                                                                                                                                   |
-| [Public Benefits Bench v1.1](https://www.vals.ai/benchmarks/public-benefits-bench)               | yes                | scored              | public-benefits-bench                |                                                                                                                                                                                                                                                                                                                                                   |
-| [Public Benefits Bench v1](https://www.vals.ai/benchmarks/public-benefits-bench-v1)              | yes                | captured-not-scored | public-benefits-bench-v1             |                                                                                                                                                                                                                                                                                                                                                   |
-| [RollerCoasterTycoonBench](https://www.vals.ai/benchmarks/rctbench)                              | yes                | captured-not-scored | rctbench                             |                                                                                                                                                                                                                                                                                                                                                   |
-| [Robo-bench](https://www.vals.ai/benchmarks/robo_bench)                                          | yes                | captured-not-scored | robo-bench                           |                                                                                                                                                                                                                                                                                                                                                   |
-| [Vals RSI Index](https://www.vals.ai/benchmarks/rsi_index)                                       | yes                | unintegrated        | —                                    |                                                                                                                                                                                                                                                                                                                                                   |
-| [SAGE](https://www.vals.ai/benchmarks/sage)                                                      | yes                | captured-not-scored | sage                                 |                                                                                                                                                                                                                                                                                                                                                   |
-| [Vals Science Index](https://www.vals.ai/benchmarks/science_index)                               | yes                | captured-not-scored | science-index                        |                                                                                                                                                                                                                                                                                                                                                   |
-| [SkillsBench](https://www.vals.ai/benchmarks/skillsbench)                                        | yes                | scored              | skillsbench                          |                                                                                                                                                                                                                                                                                                                                                   |
-| [SRE Bench](https://www.vals.ai/benchmarks/srebench)                                             | yes                | captured-not-scored | srebench                             |                                                                                                                                                                                                                                                                                                                                                   |
-| [Vals Swarm Speed](https://www.vals.ai/benchmarks/swarm_speed)                                   | yes                | unintegrated        | —                                    |                                                                                                                                                                                                                                                                                                                                                   |
-| [SWE-bench Verified](https://www.vals.ai/benchmarks/swebench)                                    | yes                | scored              | swe-bench                            |                                                                                                                                                                                                                                                                                                                                                   |
-| [SWE-bench Multimodal](https://www.vals.ai/benchmarks/swebench-multimodal)                       | yes                | captured-not-scored | swebench-multimodal                  |                                                                                                                                                                                                                                                                                                                                                   |
-| [Tax Agent Bench](https://www.vals.ai/benchmarks/tax_agent_bench)                                | yes                | captured-not-scored | tax-agent-bench                      |                                                                                                                                                                                                                                                                                                                                                   |
-| [TaxEval v2](https://www.vals.ai/benchmarks/tax_eval_v2)                                         | yes                | scored              | tax-eval-v2                          |                                                                                                                                                                                                                                                                                                                                                   |
-| [Terminal-Bench 2.0](https://www.vals.ai/benchmarks/terminal-bench-2)                            | yes                | captured-not-scored | terminal-bench-2                     |                                                                                                                                                                                                                                                                                                                                                   |
-| [Terminal-Bench 2.1](https://www.vals.ai/benchmarks/terminal-bench-2-1)                          | yes                | scored              | terminal-bench-2-1                   |                                                                                                                                                                                                                                                                                                                                                   |
-| [Terminal-Bench 4.0](https://www.vals.ai/benchmarks/terminal-bench-4)                            | yes                | scored              | terminal-bench-4-0                   |                                                                                                                                                                                                                                                                                                                                                   |
-| [Terminal-Bench 4.1](https://www.vals.ai/benchmarks/terminal-bench-4-1)                          | yes                | scored              | terminal-bench-4-1                   |                                                                                                                                                                                                                                                                                                                                                   |
-| [Terminal-Bench-Science](https://www.vals.ai/benchmarks/terminal-bench-science)                  | yes                | captured-not-scored | terminal-bench-science               |                                                                                                                                                                                                                                                                                                                                                   |
-| [Time Horizon Index: KSP](https://www.vals.ai/benchmarks/time_horizon_index)                     | yes                | reviewed-deferred   | time-horizon-index                   | Composite retained separately; excluded from capability scoring by existing policy.                                                                                                                                                                                                                                                               |
-| [Vals Index](https://www.vals.ai/benchmarks/vals_index)                                          | yes                | reviewed-deferred   | vals-index                           | Composite retained separately; excluded from capability scoring by existing policy.                                                                                                                                                                                                                                                               |
-| [Vals Multimodal Index](https://www.vals.ai/benchmarks/vals_multimodal_index)                    | yes                | reviewed-deferred   | vals-multimodal-index                | Composite retained separately; excluded from capability scoring by existing policy.                                                                                                                                                                                                                                                               |
-| [Vals Router Index](https://www.vals.ai/benchmarks/vals_router_index)                            | yes                | unintegrated        | —                                    |                                                                                                                                                                                                                                                                                                                                                   |
-| [Vibe Code Bench 1-100](https://www.vals.ai/benchmarks/vcb-1-100)                                | yes                | captured-not-scored | vcb-1-100                            |                                                                                                                                                                                                                                                                                                                                                   |
-| [Vibe Code Bench 1-100 v1.1](https://www.vals.ai/benchmarks/vcb-1-100-v1-1)                      | yes                | scored              | vibe-code-bench-1-100-v1-1           |                                                                                                                                                                                                                                                                                                                                                   |
-| [Vibe Code Bench v1.1](https://www.vals.ai/benchmarks/vibe-code-v1-1)                            | yes                | scored              | vibe-code-bench                      |                                                                                                                                                                                                                                                                                                                                                   |
-| [Vibe Code Bench v1.1.1](https://www.vals.ai/benchmarks/vibe-code-v1-1-1)                        | yes                | scored              | vibe-code-bench-v1-1-1               |                                                                                                                                                                                                                                                                                                                                                   |
-| [VoiceCodeBench](https://www.vals.ai/benchmarks/voice-code-bench)                                | yes                | captured-not-scored | voice-code-bench                     |                                                                                                                                                                                                                                                                                                                                                   |
-| [Vals Web Search Index](https://www.vals.ai/benchmarks/web_search)                               | yes                | reviewed-deferred   | web-search                           | Composite retained separately; excluded from capability scoring by existing policy.                                                                                                                                                                                                                                                               |
+| Source catalog entry                                                                                      | Capture registered | Integration         | Benchmark ID                         | Review note                                                                                                                                                                                                                                                                                                                                       |
+| --------------------------------------------------------------------------------------------------------- | ------------------ | ------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Access to Justice Benchmark](https://www.vals.ai/benchmarks/a2j)                                         | yes                | scored              | a2j                                  | 2026-11-12 user decision: score Access to Justice source accuracy as a2j; primary knowledge, secondary reasoning and language.                                                                                                                                                                                                                    |
+| [AIME](https://www.vals.ai/benchmarks/aime)                                                               | yes                | captured-not-scored | aime                                 |                                                                                                                                                                                                                                                                                                                                                   |
+| [Autoform-Hard](https://www.vals.ai/benchmarks/autoform_hard)                                             | yes                | scored              | autoform-hard                        |                                                                                                                                                                                                                                                                                                                                                   |
+| [BioMysteryBench](https://www.vals.ai/benchmarks/biomysterybench)                                         | yes                | captured-not-scored | biomysterybench                      |                                                                                                                                                                                                                                                                                                                                                   |
+| [CaseLaw v2](https://www.vals.ai/benchmarks/case_law_v2)                                                  | yes                | captured-not-scored | case-law-v2                          |                                                                                                                                                                                                                                                                                                                                                   |
+| [ClaimBench](https://www.vals.ai/benchmarks/claimbench)                                                   | yes                | captured-not-scored | claimbench                           |                                                                                                                                                                                                                                                                                                                                                   |
+| [Code Migration](https://www.vals.ai/benchmarks/code-migration)                                           | yes                | scored              | code-migration                       |                                                                                                                                                                                                                                                                                                                                                   |
+| [Code Migration v1.1](https://www.vals.ai/benchmarks/code-migration-v1-1)                                 | yes                | captured-not-scored | code-migration-v1-1                  |                                                                                                                                                                                                                                                                                                                                                   |
+| [Audio Deepfake Detection Voice](https://www.vals.ai/community/audio_deepfake_detection)                  | yes                | captured-not-scored | community-audio-deepfake-detection   |                                                                                                                                                                                                                                                                                                                                                   |
+| [Collaborative Intelligence Benchmark Academic](https://www.vals.ai/community/collaborative_intelligence) | yes                | captured-not-scored | community-collaborative-intelligence |                                                                                                                                                                                                                                                                                                                                                   |
+| [SalesBench Finance](https://www.vals.ai/community/salesbench)                                            | yes                | scored              | salesbench                           | 2026-12-10 user decision: score the Vals Community benchmark SalesBench (built by Actively AI, hosted on Vals; 275 sales tasks: deal review, buyer emails, internal and external artifacts) accuracy as salesbench; primary agentic, secondary language and reasoning. The version is taken from the page. Other community pages are not adopted. |
+| [CorpFin v2](https://www.vals.ai/benchmarks/corp_fin_v2)                                                  | yes                | scored              | corpfin                              |                                                                                                                                                                                                                                                                                                                                                   |
+| [CUA-bench Game](https://www.vals.ai/benchmarks/cua_bench)                                                | yes                | captured-not-scored | cua-bench                            |                                                                                                                                                                                                                                                                                                                                                   |
+| [CUA-bench Work](https://www.vals.ai/benchmarks/cua_work)                                                 | yes                | scored              | cua-bench-work                       | 2026-12-08 user decision: score CUA-bench Work accuracy (share of valid tasks passed; 40 desktop-application tasks, one attempt) as cua-bench-work v1; primary agentic, secondary reasoning, like OSWorld. CUA-bench Game (cua_bench) is not adopted.                                                                                             |
+| [CyberBench v1.1](https://www.vals.ai/benchmarks/cyber)                                                   | yes                | scored              | cyber                                |                                                                                                                                                                                                                                                                                                                                                   |
+| [CyberOffense](https://www.vals.ai/benchmarks/cyber_offense)                                              | yes                | unintegrated        | —                                    |                                                                                                                                                                                                                                                                                                                                                   |
+| [Excel Modeling Benchmark](https://www.vals.ai/benchmarks/emb)                                            | yes                | scored              | emb                                  |                                                                                                                                                                                                                                                                                                                                                   |
+| [Excel Modeling Benchmark v1.1](https://www.vals.ai/benchmarks/emb-v1-1)                                  | yes                | captured-not-scored | emb-v1-1                             |                                                                                                                                                                                                                                                                                                                                                   |
+| [Finance Agent v2](https://www.vals.ai/benchmarks/fabv2)                                                  | yes                | scored              | finance-agent-v2                     |                                                                                                                                                                                                                                                                                                                                                   |
+| [Finance Agent v2.1](https://www.vals.ai/benchmarks/fabv2-1)                                              | yes                | captured-not-scored | fabv2-1                              |                                                                                                                                                                                                                                                                                                                                                   |
+| [Vals Finance Index](https://www.vals.ai/benchmarks/finance_index)                                        | yes                | reviewed-deferred   | finance-index                        | Composite retained separately; excluded from capability scoring by existing policy.                                                                                                                                                                                                                                                               |
+| [Financial Coaching Bench](https://www.vals.ai/benchmarks/financial-coaching-bench)                       | yes                | captured-not-scored | financial-coaching-bench             |                                                                                                                                                                                                                                                                                                                                                   |
+| [GPQA Diamond](https://www.vals.ai/benchmarks/gpqa)                                                       | yes                | scored              | gpqa-diamond                         |                                                                                                                                                                                                                                                                                                                                                   |
+| [Harness Benchmark](https://www.vals.ai/benchmarks/harness-benchmark)                                     | yes                | captured-not-scored | harness-benchmark                    |                                                                                                                                                                                                                                                                                                                                                   |
+| [HLAB-Vals-1.1](https://www.vals.ai/benchmarks/hlab)                                                      | yes                | scored              | hlab                                 |                                                                                                                                                                                                                                                                                                                                                   |
+| [Harvey's Legal Agent Benchmark v1](https://www.vals.ai/benchmarks/hlab-v1)                               | yes                | captured-not-scored | hlab-v1                              |                                                                                                                                                                                                                                                                                                                                                   |
+| [Immigration Bench](https://www.vals.ai/benchmarks/immigration)                                           | yes                | captured-not-scored | immigration                          |                                                                                                                                                                                                                                                                                                                                                   |
+| [Vals Inference Provider Index](https://www.vals.ai/benchmarks/inference_provider)                        | yes                | unintegrated        | —                                    |                                                                                                                                                                                                                                                                                                                                                   |
+| [IOI v2](https://www.vals.ai/benchmarks/ioi)                                                              | yes                | scored              | ioi                                  |                                                                                                                                                                                                                                                                                                                                                   |
+| [LiveCodeBench](https://www.vals.ai/benchmarks/lcb)                                                       | yes                | scored              | livecodebench                        |                                                                                                                                                                                                                                                                                                                                                   |
+| [LegalBench](https://www.vals.ai/benchmarks/legal_bench)                                                  | yes                | scored              | legal-bench                          |                                                                                                                                                                                                                                                                                                                                                   |
+| [Vals Legal Index](https://www.vals.ai/benchmarks/legal_index)                                            | yes                | reviewed-deferred   | legal-index                          | Composite retained separately; excluded from capability scoring by existing policy.                                                                                                                                                                                                                                                               |
+| [Legal Research Bench v2](https://www.vals.ai/benchmarks/legal_research)                                  | yes                | scored              | legal-research                       |                                                                                                                                                                                                                                                                                                                                                   |
+| [Legal Research Bench](https://www.vals.ai/benchmarks/legal_research_v1)                                  | yes                | captured-not-scored | legal-research-v1                    |                                                                                                                                                                                                                                                                                                                                                   |
+| [MATH 500](https://www.vals.ai/benchmarks/math500)                                                        | yes                | captured-not-scored | math500                              |                                                                                                                                                                                                                                                                                                                                                   |
+| [MedCode](https://www.vals.ai/benchmarks/medcode)                                                         | yes                | scored              | medcode                              |                                                                                                                                                                                                                                                                                                                                                   |
+| [MedQA](https://www.vals.ai/benchmarks/medqa)                                                             | yes                | captured-not-scored | medqa                                |                                                                                                                                                                                                                                                                                                                                                   |
+| [MedScribe](https://www.vals.ai/benchmarks/medscribe)                                                     | yes                | scored              | medscribe                            |                                                                                                                                                                                                                                                                                                                                                   |
+| [SAFE-Teen](https://www.vals.ai/benchmarks/mental-health)                                                 | yes                | unintegrated        | —                                    |                                                                                                                                                                                                                                                                                                                                                   |
+| [MGSM](https://www.vals.ai/benchmarks/mgsm)                                                               | yes                | captured-not-scored | mgsm                                 |                                                                                                                                                                                                                                                                                                                                                   |
+| [MMLU Pro](https://www.vals.ai/benchmarks/mmlu_pro)                                                       | yes                | scored              | mmlu-pro                             |                                                                                                                                                                                                                                                                                                                                                   |
+| [MMMU Pro](https://www.vals.ai/benchmarks/mmmu)                                                           | yes                | captured-not-scored | mmmu                                 |                                                                                                                                                                                                                                                                                                                                                   |
+| [MortgageTax](https://www.vals.ai/benchmarks/mortgage_tax)                                                | yes                | captured-not-scored | mortgage-tax                         |                                                                                                                                                                                                                                                                                                                                                   |
+| [MysteryMechanism](https://www.vals.ai/benchmarks/mysterymechanism)                                       | yes                | captured-not-scored | mysterymechanism                     |                                                                                                                                                                                                                                                                                                                                                   |
+| [Poker Agent](https://www.vals.ai/benchmarks/poker_agent)                                                 | yes                | captured-not-scored | poker-agent                          |                                                                                                                                                                                                                                                                                                                                                   |
+| [ProgramBench](https://www.vals.ai/benchmarks/programbench)                                               | yes                | scored              | programbench                         |                                                                                                                                                                                                                                                                                                                                                   |
+| [ProofBench v1.1](https://www.vals.ai/benchmarks/proof_bench)                                             | yes                | scored              | proofbench                           |                                                                                                                                                                                                                                                                                                                                                   |
+| [Public Benefits Bench v1.1](https://www.vals.ai/benchmarks/public-benefits-bench)                        | yes                | scored              | public-benefits-bench                |                                                                                                                                                                                                                                                                                                                                                   |
+| [Public Benefits Bench v1](https://www.vals.ai/benchmarks/public-benefits-bench-v1)                       | yes                | captured-not-scored | public-benefits-bench-v1             |                                                                                                                                                                                                                                                                                                                                                   |
+| [RollerCoasterTycoonBench](https://www.vals.ai/benchmarks/rctbench)                                       | yes                | captured-not-scored | rctbench                             |                                                                                                                                                                                                                                                                                                                                                   |
+| [Robo-bench](https://www.vals.ai/benchmarks/robo_bench)                                                   | yes                | captured-not-scored | robo-bench                           |                                                                                                                                                                                                                                                                                                                                                   |
+| [Vals RSI Index](https://www.vals.ai/benchmarks/rsi_index)                                                | yes                | unintegrated        | —                                    |                                                                                                                                                                                                                                                                                                                                                   |
+| [SAGE](https://www.vals.ai/benchmarks/sage)                                                               | yes                | captured-not-scored | sage                                 |                                                                                                                                                                                                                                                                                                                                                   |
+| [Vals Science Index](https://www.vals.ai/benchmarks/science_index)                                        | yes                | captured-not-scored | science-index                        |                                                                                                                                                                                                                                                                                                                                                   |
+| [SkillsBench](https://www.vals.ai/benchmarks/skillsbench)                                                 | yes                | scored              | skillsbench                          |                                                                                                                                                                                                                                                                                                                                                   |
+| [SRE Bench](https://www.vals.ai/benchmarks/srebench)                                                      | yes                | captured-not-scored | srebench                             |                                                                                                                                                                                                                                                                                                                                                   |
+| [Vals Swarm Speed](https://www.vals.ai/benchmarks/swarm_speed)                                            | yes                | unintegrated        | —                                    |                                                                                                                                                                                                                                                                                                                                                   |
+| [SWE-bench Verified](https://www.vals.ai/benchmarks/swebench)                                             | yes                | scored              | swe-bench                            |                                                                                                                                                                                                                                                                                                                                                   |
+| [SWE-bench Multimodal](https://www.vals.ai/benchmarks/swebench-multimodal)                                | yes                | captured-not-scored | swebench-multimodal                  |                                                                                                                                                                                                                                                                                                                                                   |
+| [Tax Agent Bench](https://www.vals.ai/benchmarks/tax_agent_bench)                                         | yes                | captured-not-scored | tax-agent-bench                      |                                                                                                                                                                                                                                                                                                                                                   |
+| [TaxEval v2](https://www.vals.ai/benchmarks/tax_eval_v2)                                                  | yes                | scored              | tax-eval-v2                          |                                                                                                                                                                                                                                                                                                                                                   |
+| [Terminal-Bench 2.0](https://www.vals.ai/benchmarks/terminal-bench-2)                                     | yes                | captured-not-scored | terminal-bench-2                     |                                                                                                                                                                                                                                                                                                                                                   |
+| [Terminal-Bench 2.1](https://www.vals.ai/benchmarks/terminal-bench-2-1)                                   | yes                | scored              | terminal-bench-2-1                   |                                                                                                                                                                                                                                                                                                                                                   |
+| [Terminal-Bench 4.0](https://www.vals.ai/benchmarks/terminal-bench-4)                                     | yes                | scored              | terminal-bench-4-0                   |                                                                                                                                                                                                                                                                                                                                                   |
+| [Terminal-Bench 4.1](https://www.vals.ai/benchmarks/terminal-bench-4-1)                                   | yes                | scored              | terminal-bench-4-1                   |                                                                                                                                                                                                                                                                                                                                                   |
+| [Terminal-Bench-Science](https://www.vals.ai/benchmarks/terminal-bench-science)                           | yes                | captured-not-scored | terminal-bench-science               |                                                                                                                                                                                                                                                                                                                                                   |
+| [Time Horizon Index: KSP](https://www.vals.ai/benchmarks/time_horizon_index)                              | yes                | reviewed-deferred   | time-horizon-index                   | Composite retained separately; excluded from capability scoring by existing policy.                                                                                                                                                                                                                                                               |
+| [Vals Index](https://www.vals.ai/benchmarks/vals_index)                                                   | yes                | reviewed-deferred   | vals-index                           | Composite retained separately; excluded from capability scoring by existing policy.                                                                                                                                                                                                                                                               |
+| [Vals Multimodal Index](https://www.vals.ai/benchmarks/vals_multimodal_index)                             | yes                | reviewed-deferred   | vals-multimodal-index                | Composite retained separately; excluded from capability scoring by existing policy.                                                                                                                                                                                                                                                               |
+| [Vals Router Index](https://www.vals.ai/benchmarks/vals_router_index)                                     | yes                | unintegrated        | —                                    |                                                                                                                                                                                                                                                                                                                                                   |
+| [Vibe Code Bench 1-100](https://www.vals.ai/benchmarks/vcb-1-100)                                         | yes                | captured-not-scored | vcb-1-100                            |                                                                                                                                                                                                                                                                                                                                                   |
+| [Vibe Code Bench 1-100 v1.1](https://www.vals.ai/benchmarks/vcb-1-100-v1-1)                               | yes                | scored              | vibe-code-bench-1-100-v1-1           |                                                                                                                                                                                                                                                                                                                                                   |
+| [Vibe Code Bench v1.1](https://www.vals.ai/benchmarks/vibe-code-v1-1)                                     | yes                | scored              | vibe-code-bench                      |                                                                                                                                                                                                                                                                                                                                                   |
+| [Vibe Code Bench v1.1.1](https://www.vals.ai/benchmarks/vibe-code-v1-1-1)                                 | yes                | scored              | vibe-code-bench-v1-1-1               |                                                                                                                                                                                                                                                                                                                                                   |
+| [VoiceCodeBench](https://www.vals.ai/benchmarks/voice-code-bench)                                         | yes                | captured-not-scored | voice-code-bench                     |                                                                                                                                                                                                                                                                                                                                                   |
+| [Vals Web Search Index](https://www.vals.ai/benchmarks/web_search)                                        | yes                | reviewed-deferred   | web-search                           | Composite retained separately; excluded from capability scoring by existing policy.                                                                                                                                                                                                                                                               |
 
 ## xai-releases
 
@@ -706,8 +712,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## zapier-automationbench
 
-- Checked: 2026-12-14T13:33:25.926Z
-- Stored score snapshot: 2026-12-14T13:33:24.778Z
+- Checked: 2026-12-15T02:24:24.628Z
+- Stored score snapshot: 2026-12-15T02:24:23.561Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |

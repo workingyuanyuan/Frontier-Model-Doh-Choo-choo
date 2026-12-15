@@ -71,6 +71,22 @@
       "profilePricing": {}
     },
     {
+      "modelId": "deepseek-deepseek-v4-1-flash-1214",
+      "providerId": "deepseek",
+      "displayName": "DeepSeek-V4.1-Flash-1214",
+      "aliases": [
+        "DeepSeek V4.1 Flash 1214",
+        "DeepSeek-V4.1-Flash-1214",
+        "deepseek-v4-1-flash-1214",
+        "deepseek-v4.1-flash-1214",
+        "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+        "deepseek/deepseek-v4.1-flash-1214"
+      ],
+      "releaseDate": "2026-12-14",
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
       "modelId": "thinking-machines-inkling-2-small",
       "providerId": "thinking-machines",
       "displayName": "Inkling 2 Small",

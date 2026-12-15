@@ -1,7 +1,7 @@
 # Vals AI acquisition validation
 
-- Index evidence: `sha256:ad396e57fea6bfdb2aab051403072c3887c9469e827c4ac03cba9bc49ded7228`
-- Observed at: 2026-12-14T13:33:30.720Z
+- Index evidence: `sha256:df4a7e9a8aa799ce4bb0bdf51fd598f3d7d65a0dbbaae5f4b9f52662e356e835`
+- Observed at: 2026-12-15T02:24:28.446Z
 
 ## Exact counts
 
@@ -9,14 +9,14 @@
 |---|---:|
 | Benchmark slugs discovered from index | 76 |
 | Benchmark pages with BenchmarkView data | 70 |
-| CandidateResults | 4047 |
+| CandidateResults | 4048 |
 | Included CandidateResults | 2274 |
-| Excluded CandidateResults | 1773 |
+| Excluded CandidateResults | 1774 |
 | Non-percent raw scores retained without normalization | 17 |
-| CostRecords retained | 3892 |
+| CostRecords retained | 3893 |
 | Included vals_index CostRecords | 31 |
-| Canonically unresolved rows | 1912 |
-| Distinct canonically unresolved models | 287 |
+| Canonically unresolved rows | 1913 |
+| Distinct canonically unresolved models | 288 |
 
 ## Per-page completeness
 
@@ -27,7 +27,7 @@
 | `autoform_hard` | 11 | APPROVED |
 | `biomysterybench` | 39 | EXCLUDED |
 | `case_law_v2` | 54 | EXCLUDED |
-| `claimbench` | 38 | EXCLUDED |
+| `claimbench` | 39 | EXCLUDED |
 | `code-migration` | 79 | APPROVED |
 | `code-migration-v1-1` | 33 | EXCLUDED |
 | `community/audio_deepfake_detection` | 10 | EXCLUDED |
@@ -310,6 +310,7 @@ Effort uses the first source-declared value (`reasoning_effort`, otherwise `comp
 - decision/bison-1
 - decision/classify-1
 - decision/clef
+- decision/clef-2
 - decision/clef-flash
 - decision/clef-omni
 - decision/d1
@@ -575,9 +576,9 @@ The N3a user ruling remains authoritative. The deferred multimodal watchlist inc
 | Check | Previous | Refreshed | Delta |
 |---|---:|---:|---:|
 | Benchmark slugs discovered from index | 76 | 76 | +0 |
-| CandidateResults | 4047 | 4047 | +0 |
-| CostRecords retained | 3892 | 3892 | +0 |
-| Canonically unresolved rows | 1912 | 1912 | +0 |
+| CandidateResults | 4048 | 4048 | +0 |
+| CostRecords retained | 3893 | 3893 | +0 |
+| Canonically unresolved rows | 1913 | 1913 | +0 |
 
 Previous content-addressed artifacts remain preserved; this report compares the prior tracked snapshot with the refreshed snapshot.
 

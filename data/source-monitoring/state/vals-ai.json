@@ -50,19 +50,19 @@
     },
     {
       "id": "community/audio_deepfake_detection",
-      "title": "Audio Deepfake Detection",
+      "title": "Audio Deepfake Detection Voice",
       "url": "https://www.vals.ai/community/audio_deepfake_detection",
       "version": null
     },
     {
       "id": "community/collaborative_intelligence",
-      "title": "Collaborative Intelligence Benchmark",
+      "title": "Collaborative Intelligence Benchmark Academic",
       "url": "https://www.vals.ai/community/collaborative_intelligence",
       "version": null
     },
     {
       "id": "community/salesbench",
-      "title": "SalesBench",
+      "title": "SalesBench Finance",
       "url": "https://www.vals.ai/community/salesbench",
       "version": null
     },
@@ -457,21 +457,21 @@
       "version": null
     }
   ],
-  "checkedAt": "2026-12-14T13:33:42.133Z",
+  "checkedAt": "2026-12-15T02:24:35.684Z",
   "evidence": {
-    "artifactPath": "artifacts/sha256/ad/ad396e57fea6bfdb2aab051403072c3887c9469e827c4ac03cba9bc49ded7228.html",
-    "byteLength": 341789,
+    "artifactPath": "artifacts/sha256/df/df4a7e9a8aa799ce4bb0bdf51fd598f3d7d65a0dbbaae5f4b9f52662e356e835.html",
+    "byteLength": 352821,
     "finalUrl": "https://www.vals.ai/benchmarks",
-    "id": "sha256:ad396e57fea6bfdb2aab051403072c3887c9469e827c4ac03cba9bc49ded7228",
+    "id": "sha256:df4a7e9a8aa799ce4bb0bdf51fd598f3d7d65a0dbbaae5f4b9f52662e356e835",
     "mediaType": "text/html",
     "metadata": {
       "captureScope": "benchmark directory change detection"
     },
     "method": "DOM",
     "requestUrl": "https://www.vals.ai/benchmarks",
-    "retrievedAt": "2026-12-14T13:33:42.133Z",
+    "retrievedAt": "2026-12-15T02:24:35.684Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:ad396e57fea6bfdb2aab051403072c3887c9469e827c4ac03cba9bc49ded7228",
+    "sha256": "sha256:df4a7e9a8aa799ce4bb0bdf51fd598f3d7d65a0dbbaae5f4b9f52662e356e835",
     "sourceId": "vals-ai"
   },
   "schemaVersion": "source-monitor-state-v1",
@@ -1108,6 +1108,7 @@
           "[\"decision/bison-1\",null,null,null,null,null,null,null]",
           "[\"decision/classify-1\",null,null,null,null,null,null,null]",
           "[\"decision/clef\",null,null,null,null,null,null,null]",
+          "[\"decision/clef-2\",null,null,null,null,null,null,null]",
           "[\"decision/clef-flash\",null,null,null,null,null,null,null]",
           "[\"decision/clef-omni\",null,null,null,null,null,null,null]",
           "[\"decision/d1\",null,null,null,null,null,null,null]",
@@ -1148,6 +1149,7 @@
           "decision/bison-1",
           "decision/classify-1",
           "decision/clef",
+          "decision/clef-2",
           "decision/clef-flash",
           "decision/clef-omni",
           "decision/d1",
@@ -1181,7 +1183,7 @@
           "openai/gpt-6-luna",
           "openai/gpt-6.1-sol"
         ],
-        "rows": 38,
+        "rows": 39,
         "sourceUrls": ["https://www.vals.ai/benchmarks/claimbench"],
         "versions": ["1"]
       },
@@ -11716,7 +11718,7 @@
         "versions": ["1"]
       }
     ],
-    "observedAt": "2026-12-14T13:33:30.720Z",
+    "observedAt": "2026-12-15T02:24:28.446Z",
     "sourceId": "vals-ai"
   }
 }
