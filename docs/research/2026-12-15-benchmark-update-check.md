@@ -4,7 +4,7 @@
 
 - **Epoch 首次收錄 GPT-6.3 Astra**：max 檔位 9 項成績，包括 GPQA Diamond 96.5%、FrontierMath Tiers 1-3 94.4%、Tier 4 100%、AIME 100%。這些測試因此進入前幾名集合的共同測試，**預設集合由 `aa-top-10` 縮為 `aa-top-8`**，名次也有變動。詳見[刷新報告](../refresh/2026-12-15.md)。
 - **LiveBench 2.0 收錄 `DeepSeek-V4.1-Flash-1214`**，7 個子項都有成績。依 12-14 起的官方證據把它登記為獨立模型，不併入 1017。
-- **AA 推出新 benchmark ATLAS-Finance-AA**（12-14，不在 Intelligence Index 內）。是否採用由使用者決定，這次沒有匯入。
+- **AA 推出新 benchmark ATLAS-Finance-AA**（12-14，不在 Intelligence Index 內）。早上的刷新沒有匯入；使用者同日決定採用，整合見[ATLAS-Finance-AA 刷新報告](../refresh/2026-12-15-aa-atlas-finance.md)。
 - **AA 另有 17 筆 FrontierPhysics 新成績與 16 筆 GDPval-AA 小幅修訂**，都不是 GPT-6.3 Astra。
 - **`Ergo 1.0 (12/11/26)`（Vals）仍沒有 Amazon 官方證據**，繼續不對應。
 
@@ -42,7 +42,7 @@ Epoch 的 `benchmarks.csv` 新增 11 列「GPT-6.3 Astra (max)」，版本日期
 
 ### 其他
 
-- **AA ATLAS-Finance-AA**（新 benchmark，未採用）：GPT-6.3 Astra (Max) Pass Rate 29.3%、Rubric Score 73.6%，17 個模型中第 1。
+- **AA ATLAS-Finance-AA**（新 benchmark，12-15 決定採用）：GPT-6.3 Astra (Max) Pass Rate 29.3%、Rubric Score 73.6%，17 個模型中第 1。
 - **Vals 研究文章**（12-11 發表，今天首次從新的網站導覽連到）：Astra 在 Vals Index 的成績依檔位為 Low 56.3%、Medium 66.1%、High 68.0%、Extra High 69.2%、Max 71.7%。Max 值與 Vals 榜單上已收錄的相同；其他檔位文章說明不在榜單上，不匯入。
 - **Fireworks SII**（第三方，未採用）：新增 4 筆 Astra 成績（DeepFinance 64.7 等），只作線索。
 - **OpenAI 官方頁**：沒有新的成績、價格或 system card 更新。
@@ -95,11 +95,11 @@ Epoch 的 `benchmarks.csv` 新增 11 列「GPT-6.3 Astra (max)」，版本日期
 
 ## 新 benchmark／版本與待查線索
 
-| 線索                    | 內容                                                                                                                                                                                                                                                                                                                  |
-| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **AA ATLAS-Finance-AA** | AA 對 Handshake AI 的 ATLAS-Finance 的實作，12-14 推出：100 題（50 題公開、50 題保留），每題 3 次，主指標 Pass Rate，Stirrup harness，評審模型 Claude Sonnet 5.5。17 個模型，前幾名 GPT-6.3 Astra 29.3、Claude Fable 5.2 24.7、Claude Opus 5.5 24.0。不在 Intelligence Index 內。**是否採用、如何計分由使用者決定。** |
-| Vals 社群 benchmark     | 三個標題改名（SalesBench → SalesBench Finance 等），從目錄頁消失但個別頁面仍在。都是未計分的社群 benchmark。                                                                                                                                                                                                          |
-| Fireworks SII           | 第三方彙整，GPT-6.3 Astra 的 DeepFinance 64.7 等。只作線索。                                                                                                                                                                                                                                                          |
+| 線索                    | 內容                                                                                                                                                                                                                                                                                                                                                                      |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **AA ATLAS-Finance-AA** | AA 對 Handshake AI 的 ATLAS-Finance 的實作，12-14 推出：100 題（50 題公開、50 題保留），每題 3 次，主指標 Pass Rate，Stirrup harness，評審模型 Claude Sonnet 5.5。17 個模型，前幾名 GPT-6.3 Astra 29.3、Claude Fable 5.2 24.7、Claude Opus 5.5 24.0。不在 Intelligence Index 內。**使用者 12-15 決定採用**，整合見[刷新報告](../refresh/2026-12-15-aa-atlas-finance.md)。 |
+| Vals 社群 benchmark     | 三個標題改名（SalesBench → SalesBench Finance 等），從目錄頁消失但個別頁面仍在。都是未計分的社群 benchmark。                                                                                                                                                                                                                                                              |
+| Fireworks SII           | 第三方彙整，GPT-6.3 Astra 的 DeepFinance 64.7 等。只作線索。                                                                                                                                                                                                                                                                                                              |
 
 ## 證據與覆蓋限制
 

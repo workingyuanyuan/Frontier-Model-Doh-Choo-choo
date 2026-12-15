@@ -1,6 +1,6 @@
 # Artificial Analysis acquisition validation
 
-- Evaluation pages combined: `omniscience`, `gdpval-aa`, `gdp-pdf`, `apex-agents-aa`, `aa-briefcase`, `mka`, `critpt`, `tau3-banking`, `gpqa-diamond`, `humanitys-last-exam`, `ifbench`, `scicode`, `terminalbench-v2-1`, `artificial-analysis-long-context-reasoning`, `mmmu-pro`, `aa-analyst-agent`, `automationbench-aa`, `enterprise-ops-gym-aa`, `harvey-lab-aa`, `itbench-aa`, `hle-diamond`, `terminal-bench-science`, `critpt-v2`, `frontiercode-2-0`, `terminalbench-4-0`, `terminalbench-4-1`, `frontierphysics`, `aa-calendarbench`
+- Evaluation pages combined: `omniscience`, `gdpval-aa`, `gdp-pdf`, `apex-agents-aa`, `aa-briefcase`, `mka`, `critpt`, `tau3-banking`, `gpqa-diamond`, `humanitys-last-exam`, `ifbench`, `scicode`, `terminalbench-v2-1`, `artificial-analysis-long-context-reasoning`, `mmmu-pro`, `aa-analyst-agent`, `automationbench-aa`, `enterprise-ops-gym-aa`, `harvey-lab-aa`, `itbench-aa`, `hle-diamond`, `terminal-bench-science`, `critpt-v2`, `frontiercode-2-0`, `terminalbench-4-0`, `terminalbench-4-1`, `frontierphysics`, `aa-calendarbench`, `atlas-finance-aa`
 - Model-set composition: union every page row, keep non-deleted rows released on or after 2025-08-17 including deprecated models, then fetch `/models/<slug>` detail payloads for task cost and token-price fields.
 - `$undefined` is treated as missing data together with `null`; it never creates a CandidateResult or CostRecord.
 
@@ -13,10 +13,10 @@
 | Unique profile rows in model-detail payloads | 425 |
 | Profile rows in the /models payload | 30 |
 | Eligible profile rows (2025-08-17 cutoff, including deprecated) | 326 |
-| Generated CandidateResults | 4052 |
+| Generated CandidateResults | 4071 |
 | Intelligence Index candidates (EXCLUDED) | 169 |
 | GDPval-AA normalized candidates | 215 |
-| Canonically unresolved candidates | 565 |
+| Canonically unresolved candidates | 566 |
 | MEASURED_TASK cost rows | 160 |
 | API_STANDARDIZED token-price rows | 291 |
 
@@ -31,7 +31,7 @@
 
 - API source unavailable; page pipeline remains authoritative.
 - No real API differences recorded beyond rounding.
-- Warning: API cross-validation was not attempted.
+- Warning: API cross-validation failed; page pipeline continued: Error: https://artificialanalysis.ai/api/v2/data/llms/models returned HTTP 410
 
 ## Scope and semantics
 
@@ -59,13 +59,19 @@ Integrated for scoring on 2026-10-28 (user decision: AA v5 additions are scored)
 
 ## FrontierPhysics
 
-- Integrated for scoring on 2026-11-26 (user decision). `frontierphysics` field candidates: 80; canonically resolved: 78.
+- Integrated for scoring on 2026-11-26 (user decision). `frontierphysics` field candidates: 82; canonically resolved: 80.
 - Standalone evaluation, not part of the Intelligence Index. Score is the mean over three runs per task; Pass@1 and the verifier pass rate in `frontierphysicsBreakdown` are not materialized.
 
 ## AA-CalendarBench
 
 - Integrated for scoring on 2026-12-12 (user decision). `calendarbench` field candidates: 45; canonically resolved: 44; EXCLUDED: 0.
 - Standalone evaluation, not part of the Intelligence Index. Headline pass^5: share of the 13 scenarios where all five runs pass. Mean Score, Hard Fail Rate and run-to-run SD are not materialized.
+
+## ATLAS-Finance-AA
+
+- Integrated for scoring on 2026-12-15 (user decision). `atlasFinance` field candidates: 17; canonically resolved: 16; EXCLUDED: 0.
+- `/evaluations/atlas-finance-aa` rows with a Pass Rate `score`: 17; equal to the candidate value: 17; without a candidate or with a different value: none.
+- Standalone evaluation, not part of the Intelligence Index. Headline Pass Rate: share of the attempts (100 tasks, three each) that meet every critical check and trigger no penalty. Rubric Score (partial credit) and the check-category and task-family breakdowns are not materialized.
 
 ## AA-Briefcase leaderboard join
 
@@ -136,6 +142,23 @@ Integrated for scoring on 2026-10-28 (user decision: AA v5 additions are scored)
 - artificial-analysis:critpt-v2:step-5: 0.671428571428571; observed 2026-12-08T14:51:11.882Z; Evidence sha256:0bac6322dbe540e43e85d85e52aa5c6ac8f7c37ce7948b2861359536854f7c2b.
 - artificial-analysis:critpt-v2:step-5-preview: 0.545714285714286; observed 2026-12-08T14:51:11.882Z; Evidence sha256:757ec2f52c00028da7a8bf1146aeae2b7af8f6c364369f2d9cafb645847a7b4c.
 - Retained rows re-resolved against the current model catalog (score and Evidence unchanged): none.
+
+## Visible comparison
+
+- Fresh rendered models page catalog total: 800
+- Unique profiles across the captured models, evaluation, and model-detail payloads: 425
+- Result: scopes differ. The catalog total includes models outside the selected evaluation pages; it is recorded for visual validation but is not used to synthesize missing score rows.
+
+## Snapshot delta
+
+| Check | Previous | Refreshed | Delta |
+|---|---:|---:|---:|
+| Unique source profiles | 425 | 425 | +0 |
+| Active source profiles | 326 | 326 | +0 |
+| Candidate results | 4102 | 4121 | +19 |
+| Materialized costs | 451 | 451 | +0 |
+
+Previous content-addressed artifacts remain preserved; this report compares the prior tracked snapshot with the refreshed snapshot.
 
 <!-- C6-EFFORT-INFERENCE:START -->
 ## C6 effort inference — PENDING USER REVIEW

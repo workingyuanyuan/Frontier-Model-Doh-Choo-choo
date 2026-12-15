@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-15T02:25:00.772Z",
+  "checkedAt": "2026-12-15T02:52:54.144Z",
   "schemaVersion": "source-change-report-v1",
   "sources": [
     {
@@ -30,13 +30,13 @@
       "sourceId": "arc-prize"
     },
     {
-      "checkedAt": "2026-12-15T02:23:40.814Z",
+      "checkedAt": "2026-12-15T02:52:54.144Z",
       "error": null,
       "findings": [
         {
           "benchmarkId": "atlas-finance-aa",
-          "detail": "https://artificialanalysis.ai/evaluations/atlas-finance-aa",
-          "kind": "catalog-added"
+          "detail": "17 rows; 17 included",
+          "kind": "benchmark-materialized"
         },
         {
           "benchmarkId": "aa-3d",
@@ -56,11 +56,6 @@
         {
           "benchmarkId": "aime-2025",
           "detail": "https://artificialanalysis.ai/evaluations/aime-2025",
-          "kind": "unintegrated"
-        },
-        {
-          "benchmarkId": "atlas-finance-aa",
-          "detail": "https://artificialanalysis.ai/evaluations/atlas-finance-aa",
           "kind": "unintegrated"
         },
         {
@@ -231,11 +226,11 @@
           "version": "v1.1"
         },
         {
-          "benchmarkId": null,
-          "captureRegistered": false,
+          "benchmarkId": "atlas-finance-aa",
+          "captureRegistered": true,
           "id": "atlas-finance-aa",
-          "reason": null,
-          "status": "unintegrated",
+          "reason": "2026-12-15 user decision: score ATLAS-Finance-AA Pass Rate (share of attempts that meet every critical rubric check with no penalty; 100 investment-banking modeling tasks, three attempts each in Stirrup) as atlas-finance-aa; primary agentic, secondary knowledge and reasoning, like dayjob-finance. Field atlasFinance on the model pages; the evaluation page's generic score is only cross-checked. Rubric Score is not scored. No version is published.",
+          "status": "scored",
           "title": "ATLAS-Finance-AA",
           "url": "https://artificialanalysis.ai/evaluations/atlas-finance-aa",
           "version": null
@@ -582,7 +577,7 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-15T02:22:25.444Z",
+      "snapshotObservedAt": "2026-12-15T02:51:42.097Z",
       "sourceId": "artificial-analysis"
     },
     {

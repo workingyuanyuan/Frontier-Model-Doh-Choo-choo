@@ -1018,6 +1018,64 @@ describe('Artificial Analysis RSC materializer', () => {
     );
   });
 
+  it('maps ATLAS-Finance-AA Pass Rate and reports page rows without it', () => {
+    const base = {
+      slug: 'grok-4-7',
+      name: 'Grok 4.7 (Xhigh)',
+      releaseDate: '2026-09-21',
+      deprecated: false,
+    };
+    const onlyListed = {
+      slug: 'muse-wonder',
+      name: 'Muse Wonder (Max)',
+      releaseDate: '2026-10-12',
+      deprecated: false,
+    };
+    const result = materializeArtificialAnalysisRsc([
+      {
+        kind: 'model-detail',
+        slug: 'grok-4-7',
+        sourceUrl: 'https://artificialanalysis.ai/models/grok-4-7',
+        evidenceId,
+        retrievedAt: '2026-12-15T00:00:00.000Z',
+        rows: [{ ...base, atlasFinance: 0.25 }],
+      },
+      {
+        // The evaluation page lists a generic score and the rubric score.
+        kind: 'evaluation',
+        slug: 'atlas-finance-aa',
+        sourceUrl: 'https://artificialanalysis.ai/evaluations/atlas-finance-aa',
+        evidenceId,
+        retrievedAt: '2026-12-15T00:00:00.000Z',
+        rows: [
+          { ...base, score: 0.25, rubricScore: 0.75, gpqa: 0.9 },
+          { ...onlyListed, score: 0.125, rubricScore: 0.5 },
+        ],
+      },
+    ]);
+    expect(result.candidates).toHaveLength(1);
+    expect(result.candidates[0]).toMatchObject({
+      benchmarkId: 'atlas-finance-aa',
+      rawScore: 0.25,
+      normalizedScore: 25,
+      benchmarkVersion: null,
+      sourceRole: 'INDEPENDENT',
+      metric: { id: 'pass-rate', name: 'Pass rate', unit: 'percent' },
+      profile: {
+        harness: 'Artificial Analysis Stirrup',
+        attempts: 3,
+        tools: true,
+      },
+      inclusion: 'INCLUDED',
+    });
+    expect(result.candidates[0]?.provenance.rawScore?.locator).toContain(
+      'field=atlasFinance',
+    );
+    expect(result.validationReport).toContain(
+      'rows with a Pass Rate `score`: 2; equal to the candidate value: 1; without a candidate or with a different value: `muse-wonder`.',
+    );
+  });
+
   it('keeps missing sentinels out of candidates and emits separate cost semantics', () => {
     const html =
       '<script>self.__next_f.push([1,"21:[{\\"model_creator_id\\":\\"creator\\",\\"slug\\":\\"gpt-5-6-sol\\",\\"name\\":\\"GPT-5.6 Sol (max)\\",\\"release_date\\":\\"2026-08-01\\",\\"deprecated\\":false,\\"gpqa\\":0.9,\\"hle\\":\\"$undefined\\",\\"lcr\\":0.8,\\"omniscience\\":42,\\"omniscience_breakdown\\":{\\"total\\":{\\"accuracy\\":0.7}},\\"intelligenceIndexCostPerTask\\":{\\"cost\\":{\\"total\\":1.25}},\\"price1mInputTokens\\":5,\\"price1mOutputTokens\\":30}]")])</script>';

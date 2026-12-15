@@ -461,6 +461,11 @@
       "secondaryDimensions": ["language", "reasoning"]
     },
     {
+      "id": "atlas-finance-aa",
+      "primaryDimension": "agentic",
+      "secondaryDimensions": ["knowledge", "reasoning"]
+    },
+    {
       "id": "agents-last-exam",
       "primaryDimension": "agentic",
       "secondaryDimensions": ["reasoning", "knowledge"]
