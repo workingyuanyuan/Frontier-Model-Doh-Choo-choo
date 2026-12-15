@@ -109,7 +109,8 @@
     {
       "item": "AA ATLAS-Finance-AA",
       "detail": "new AA benchmark launched 2026-12-14, 17 models, Pass Rate headline, not in the Intelligence Index; not imported",
-      "blocking": false
+      "blocking": false,
+      "decision": "adopted 2026-12-15; see docs/refresh/2026-12-15-aa-atlas-finance.md"
     }
   ],
   "codeChanges": [],

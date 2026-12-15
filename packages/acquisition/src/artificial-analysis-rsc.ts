@@ -53,6 +53,8 @@ export const ARTIFICIAL_ANALYSIS_EVALUATION_SLUGS = [
   'frontierphysics',
   // Adopted on 2026-12-12 (user decision): the standalone AA-CalendarBench.
   'aa-calendarbench',
+  // Adopted on 2026-12-15 (user decision): the standalone ATLAS-Finance-AA.
+  'atlas-finance-aa',
 ] as const;
 
 export type ArtificialAnalysisRow = Record<string, unknown>;
@@ -179,6 +181,7 @@ const EVALUATION_PRIORITY = new Map<string, number>([
   ['terminalbench-4-1', 200],
   ['frontierphysics', 200],
   ['aa-calendarbench', 200],
+  ['atlas-finance-aa', 200],
 ]);
 
 /**
@@ -195,6 +198,10 @@ const OWN_FIELD_PAGES = new Map<string, readonly string[]>([
   // carry the Intelligence Index and CalendarBench cost and token breakdowns;
   // the `calendarbench` value is read from the model pages that carry it.
   ['aa-calendarbench', ['calendarbench']],
+  // Likewise: its `initialModels` rows carry the Pass Rate as a generic
+  // `score` beside `rubricScore`, costs, telemetry and breakdowns; the
+  // `atlasFinance` value is read from the model pages that carry it.
+  ['atlas-finance-aa', ['atlasFinance']],
 ]);
 // Kept although numeric or object-valued: the context window, and the
 // `effort` object, which states the row's tier rather than a score.
@@ -279,6 +286,7 @@ const APPROVED_SCORE_FIELDS = [
   'terminalBench41',
   'frontierphysics',
   'calendarbench',
+  'atlasFinance',
 ] as const;
 
 interface ScoreMapping {
@@ -618,6 +626,29 @@ export const SCORE_MAPPING: readonly ScoreMapping[] = [
     preferredPage: 'aa-calendarbench',
     harness: 'Artificial Analysis Stirrup',
     attempts: 5,
+    tools: true,
+  },
+  {
+    // ATLAS-Finance-AA (adopted 2026-12-15, user decision): AA's run of
+    // Handshake AI's ATLAS-Finance, 100 investment-banking modeling tasks (50
+    // public, 50 held out) set in simulated firms whose email, chat, files,
+    // calendar and notes hold the inputs; three attempts per task in AA's
+    // Stirrup harness. The headline Pass Rate is the share of attempts that
+    // meet every critical rubric check and trigger no penalty. Rubric Score
+    // (`rubricScore` on the evaluation page, partial credit) and the check
+    // category and task family breakdowns are not materialized. Standalone:
+    // not part of the Intelligence Index. The page states no version.
+    field: 'atlasFinance',
+    aliases: ['atlasFinance'],
+    benchmarkId: 'atlas-finance-aa',
+    metricId: 'pass-rate',
+    metricName: 'Pass rate',
+    unit: 'percent',
+    sourceRole: 'INDEPENDENT' as const,
+    normalize: true,
+    preferredPage: 'atlas-finance-aa',
+    harness: 'Artificial Analysis Stirrup',
+    attempts: 3,
     tools: true,
   },
 ];
@@ -1973,6 +2004,47 @@ const BRIEFCASE_RUBRIC_MAPPING: ScoreMapping = {
   preferredPage: 'aa-briefcase',
 };
 
+/**
+ * The ATLAS-Finance-AA page publishes its Pass Rate only as a generic `score`,
+ * which is not read (own-field page); candidates come from the model pages'
+ * `atlasFinance`. Report every listed row whose candidate is missing or holds
+ * a different value, so a profile only the evaluation page shows is not lost
+ * silently.
+ */
+const atlasFinanceCrossCheck = (
+  pages: readonly ArtificialAnalysisPage[],
+  candidates: readonly CandidateResult[],
+) => {
+  const rows = candidates.filter(
+    (candidate) => candidate.benchmarkId === 'atlas-finance-aa',
+  );
+  const byId = new Map(rows.map((candidate) => [candidate.id, candidate]));
+  let pageRows = 0;
+  let matched = 0;
+  const mismatched: string[] = [];
+  for (const page of pages) {
+    if (page.kind !== 'evaluation' || page.slug !== 'atlas-finance-aa')
+      continue;
+    for (const row of page.rows ??
+      extractArtificialAnalysisRscRows(page.html ?? '')) {
+      const score = readNumber(row.score);
+      const key = pageRowKey(row);
+      if (score === null || !key) continue;
+      pageRows += 1;
+      const candidate = byId.get(
+        `${SOURCE_ID}:atlas-finance-aa:${slugify(key)}`,
+      );
+      if (
+        candidate &&
+        Math.abs(candidate.rawScore - score) <= API_COMPARISON_FLOAT_EPSILON
+      )
+        matched += 1;
+      else mismatched.push(`\`${key}\``);
+    }
+  }
+  return { rows, pageRows, matched, mismatched: mismatched.toSorted() };
+};
+
 export const materializeArtificialAnalysisRsc = (
   pages: readonly ArtificialAnalysisPage[],
   api: ArtificialAnalysisApiPage | null = null,
@@ -2254,6 +2326,7 @@ export const materializeArtificialAnalysisRsc = (
   const calendarBenchRows = candidates.filter(
     (candidate) => candidate.benchmarkId === 'aa-calendarbench',
   );
+  const atlasFinance = atlasFinanceCrossCheck(pages, candidates);
   const validationReport = [
     '# Artificial Analysis acquisition validation',
     '',
@@ -2342,6 +2415,12 @@ export const materializeArtificialAnalysisRsc = (
     '',
     `- Integrated for scoring on 2026-12-12 (user decision). \`calendarbench\` field candidates: ${calendarBenchRows.length}; canonically resolved: ${calendarBenchRows.filter(({ model }) => model.canonicalModelId !== null).length}; EXCLUDED: ${calendarBenchRows.filter(({ inclusion }) => inclusion === 'EXCLUDED').length}.`,
     '- Standalone evaluation, not part of the Intelligence Index. Headline pass^5: share of the 13 scenarios where all five runs pass. Mean Score, Hard Fail Rate and run-to-run SD are not materialized.',
+    '',
+    '## ATLAS-Finance-AA',
+    '',
+    `- Integrated for scoring on 2026-12-15 (user decision). \`atlasFinance\` field candidates: ${atlasFinance.rows.length}; canonically resolved: ${atlasFinance.rows.filter(({ model }) => model.canonicalModelId !== null).length}; EXCLUDED: ${atlasFinance.rows.filter(({ inclusion }) => inclusion === 'EXCLUDED').length}.`,
+    `- \`/evaluations/atlas-finance-aa\` rows with a Pass Rate \`score\`: ${atlasFinance.pageRows}; equal to the candidate value: ${atlasFinance.matched}; without a candidate or with a different value: ${atlasFinance.mismatched.length ? atlasFinance.mismatched.join(', ') : 'none'}.`,
+    '- Standalone evaluation, not part of the Intelligence Index. Headline Pass Rate: share of the attempts (100 tasks, three each) that meet every critical check and trigger no penalty. Rubric Score (partial credit) and the check-category and task-family breakdowns are not materialized.',
     '',
     '## AA-Briefcase leaderboard join',
     '',

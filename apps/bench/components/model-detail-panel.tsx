@@ -126,6 +126,7 @@ const BENCHMARK_DISPLAY_NAMES: Record<string, string> = {
   'ebr-bench-before-practice': 'EBR-bench (before practice)',
   'aa-briefcase': 'AA-Briefcase',
   'aa-calendarbench': 'AA-CalendarBench',
+  'atlas-finance-aa': 'ATLAS-Finance-AA',
   'apex-agents': 'APEX-Agents',
   'gdpval-aa': 'GDPval-AA',
   'gdp-pdf': 'GDP.pdf',
