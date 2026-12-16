@@ -30,6 +30,12 @@ import {
   type ArtificialAnalysisPage,
   type ArtificialAnalysisRow,
 } from './artificial-analysis-rsc.js';
+import {
+  ARTIFICIAL_ANALYSIS_DECISION_SLUGS,
+  DECISION_INDEX_SLUG,
+  decisionPageUrl,
+  extractDecisionContestants,
+} from './artificial-analysis-decision.js';
 import { writeContentAddressedArtifact } from './index.js';
 import {
   readBaselineSnapshot,
@@ -287,6 +293,22 @@ const main = async () => {
       'A verified --visual-profile-count=<integer> is required for Artificial Analysis refresh',
     );
   }
+  // The Decision Index page shows "<default> of <N> models" for its decision
+  // models; language-model contestants are listed apart and not counted.
+  const visualDecisionArgument = process.argv.find((argument) =>
+    argument.startsWith('--visual-decision-model-count='),
+  );
+  const visualDecisionModelCount = visualDecisionArgument
+    ? Number(visualDecisionArgument.split('=', 2)[1])
+    : null;
+  if (
+    !Number.isInteger(visualDecisionModelCount) ||
+    visualDecisionModelCount === null
+  ) {
+    throw new Error(
+      'A verified --visual-decision-model-count=<integer> (the Decision Index page\'s "of N models") is required for Artificial Analysis refresh',
+    );
+  }
   const retrievedAt = new Date().toISOString();
   const sourceDirectory = join(root, 'data', 'sources', SOURCE_ID);
   const previousManifest = await readJson<{ notes?: string[] }>(
@@ -357,6 +379,42 @@ const main = async () => {
     });
     console.log(
       `Captured evaluation ${slug}: ${pages.at(-1)?.rows?.length ?? 0} rows`,
+    );
+  }
+
+  // Decision Index and its evaluations (adopted 2026-12-16): their
+  // `contestants` arrays are read from the HTML and stay out of the
+  // language-model row pipeline, detail-page discovery included.
+  let capturedDecisionModels: number | null = null;
+  for (const slug of ARTIFICIAL_ANALYSIS_DECISION_SLUGS) {
+    const sourceUrl = decisionPageUrl(slug);
+    const result = await capture(root, sourceUrl, retrievedAt, 'NEXT_RSC', {
+      captureScope: 'complete evaluation response',
+      kind: 'decision',
+      slug,
+    });
+    records.push(result.record);
+    pages.push({
+      kind: 'decision',
+      slug,
+      sourceUrl,
+      evidenceId: result.record.id,
+      retrievedAt,
+      rows: [],
+      html: result.body,
+    });
+    const contestants = extractDecisionContestants(result.body);
+    if (slug === DECISION_INDEX_SLUG)
+      capturedDecisionModels = contestants.filter(
+        ({ kind }) => kind === 'decisionModel',
+      ).length;
+    console.log(
+      `Captured decision page ${slug}: ${contestants.length} contestants`,
+    );
+  }
+  if (capturedDecisionModels !== visualDecisionModelCount) {
+    throw new Error(
+      `Visible Decision Index decision-model count ${visualDecisionModelCount} differs from the ${capturedDecisionModels ?? 0} decisionModel contestants captured`,
     );
   }
 
@@ -450,6 +508,7 @@ const main = async () => {
     `- Fresh rendered models page catalog total: ${visualProfileCount}`,
     `- Unique profiles across the captured models, evaluation, and model-detail payloads: ${result.pageRows}`,
     '- Result: scopes differ. The catalog total includes models outside the selected evaluation pages; it is recorded for visual validation but is not used to synthesize missing score rows.',
+    `- Fresh rendered Decision Index decision models (the page's "of N models"): ${visualDecisionModelCount}; \`decisionModel\` contestants captured: ${capturedDecisionModels}. Result: equal.`,
     '',
     snapshotDeltaMarkdown([
       {
