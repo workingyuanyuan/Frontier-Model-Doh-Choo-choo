@@ -8,11 +8,13 @@
 
 最後一次 release `2026-12-16T14-26-17-756Z` 為 `complete`，獨立抽查 31 筆成績與 8 個模型身分全部相符。**預設集合 `aa-top-8` 與所有 `aa-top-N` 完全不變。**
 
-這次**停在審核階段**，原因有三，詳見文末：
+這次先**停在審核階段**，原因有三，詳見文末：
 
 - 新增了一組產品集合；
 - `coverage-3` 換了一個成員；
 - 8 項 benchmark 的維度對應是代理提出的，依 AGENTS.md 屬於使用者決定的計分政策。
+
+使用者看過後於同日核准：照目前內容上線，ClaimBench 照常計分。
 
 ## 使用者決定與代理決定
 
@@ -25,13 +27,13 @@
    - 綜合指數本身不計分，依專案規則只用來排名。
 3. 有官方證據的決策模型全部登記。
 
-**代理決定（待使用者確認的標 ★）：**
+**代理提出、使用者同日核准的標 ★：**
 
 - ★ **維度對應**：見 [BENCHMARK_DIMENSION_MAPPING.md](../BENCHMARK_DIMENSION_MAPPING.md#2026-12-16-decision-benchmarks)。
   - AA-Paperclip、EvalSafe-O\*NET-AA、AA-Symmetry、ClaimBench：主 Comprehension。
   - When2Call、rctbench：主 Agentic。
   - AA-Omniscience-Decision、HLE-MultiChoice：主 Knowledge，比照 `aa-omniscience` 與 HLE。
-  - `source-monitoring.json` 的註記已標明「dimensions proposed by the agent (pending user review)」。
+  - `source-monitoring.json` 的註記寫明「dimensions proposed by the agent and approved by the user the same day」。
 - **指標**：AA 每項評測自己的主指標 Decision Score，也就是正確率扣掉所選答案機率的 Brier 分數（0–100）；AA-Symmetry 用 Symmetry Score。Vals 用 accuracy。正確率、Brier、拒答率等次要指標不物化。
 - ★ **集合規則**，見 [FRONTIER_POLICY.md](../FRONTIER_POLICY.md)：
   - 排名依同一份 AA 快照的 Decision Index，決策模型與語言模型一起排，每個模型取名次最好的 profile。
@@ -147,7 +149,7 @@ Overall 是本站六維加權後的分數，與 AA 的指數加權不同，所�
   - `coverage-2`：共同測試 58 → 59（多了 ClaimBench），成員與名次不變。Opus 5.5 66.81 → 67.56，Sonnet 5.5 61.96 → 62.81。
   - **`coverage-3` 換了一個成員**：GPT-6 Astra (max) 移出，Claude Sonnet 5.5 (max) 加入。共同測試 54 → 55：多了 a2j、ClaimBench、FrontierPhysics、Public Benefits Bench，少了 ARC-AGI-2、DAYJOB Accounting、EBR-bench。原因是 ClaimBench 讓 Opus/Sonnet 5.5 與 GPT-6.1 Sol 多了一項共同測試。
   - `coverage-4`～`coverage-20` 不變。
-- **ClaimBench 接近飽和**：5 個語言模型 profile 是 100 分，決策模型大多在 95～100。已依核准計分，在維度文件的 Limits 註明；要不要以品質政策限制，由使用者決定。
+- **ClaimBench 接近飽和**：5 個語言模型 profile 是 100 分，決策模型大多在 95～100。使用者核准照常計分，不列入品質政策限制；維度文件的 Limits 註明飽和。
 
 ## 獨立抽查
 
@@ -163,9 +165,9 @@ Overall 是本站六維加權後的分數，與 AA 的指數加權不同，所�
   - 抽查的是 Gemini Decision 2、bison-1、GLiDE v1.3、Microsoft-Decision-1.1、Clef 2、Drex Max v2、d1.3-ultra、Solar Decide。
   - 23 段引文今天都在廠商自己網域的頁面上找到，14 個證據檔與 `SHA256SUMS` 一致。
 
-## 為什麼停在審核
+## 審核與核准
 
-依 AGENTS.md，以下屬於需要使用者確認的變更：
+依 AGENTS.md，以下屬於需要使用者確認的變更，使用者已於同日核准上線：
 
 1. **新的產品集合 Decision**：使用者已同意方向，但窗口 10、不要求兩個組織、混排語言模型、成本保持 null 等規則是代理決定的。
 2. **維度對應 ★**：新 benchmark 的計分政策由使用者決定。
