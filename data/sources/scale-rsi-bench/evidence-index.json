@@ -1,9 +1,9 @@
 [
   {
-    "artifactPath": "artifacts/sha256/9e/9edb5ca289f5745599819cb7380b55337281b1fc1d4d2aa54221018de26b4254.html",
+    "artifactPath": "artifacts/sha256/f5/f5cf313535515c57ea86d27c658670be6abcbaa5052128ddc6cd4c237e89558d.html",
     "byteLength": 113698,
     "finalUrl": "https://labs.scale.com/leaderboard/rsi-bench",
-    "id": "sha256:9edb5ca289f5745599819cb7380b55337281b1fc1d4d2aa54221018de26b4254",
+    "id": "sha256:f5cf313535515c57ea86d27c658670be6abcbaa5052128ddc6cd4c237e89558d",
     "mediaType": "text/html",
     "metadata": {
       "captureScope": "complete HTML with Next RSC leaderboard entries",
@@ -66,9 +66,9 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://labs.scale.com/leaderboard/rsi-bench",
-    "retrievedAt": "2026-12-15T02:24:56.554Z",
+    "retrievedAt": "2026-12-16T07:48:11.215Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:9edb5ca289f5745599819cb7380b55337281b1fc1d4d2aa54221018de26b4254",
+    "sha256": "sha256:f5cf313535515c57ea86d27c658670be6abcbaa5052128ddc6cd4c237e89558d",
     "sourceId": "scale-rsi-bench"
   }
 ]

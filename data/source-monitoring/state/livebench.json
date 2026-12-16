@@ -1,6 +1,6 @@
 {
   "catalog": null,
-  "checkedAt": "2026-12-15T02:23:45.199Z",
+  "checkedAt": "2026-12-16T07:46:57.234Z",
   "evidence": null,
   "schemaVersion": "source-monitor-state-v1",
   "snapshot": {
@@ -22,6 +22,7 @@
           "anthropic-claude-opus-5-5",
           "anthropic-claude-sonnet-5-5",
           "deepseek-deepseek-v4-1-flash-1017",
+          "deepseek-deepseek-v4-1-flash-1214",
           "google-gemini-3-8-flash",
           "google-gemini-4-argon",
           "google-gemini-4-carbon",
@@ -176,6 +177,7 @@
           "anthropic-claude-opus-5-5",
           "anthropic-claude-sonnet-5-5",
           "deepseek-deepseek-v4-1-flash-1017",
+          "deepseek-deepseek-v4-1-flash-1214",
           "google-gemini-3-8-flash",
           "google-gemini-4-argon",
           "google-gemini-4-carbon",
@@ -330,6 +332,7 @@
           "anthropic-claude-opus-5-5",
           "anthropic-claude-sonnet-5-5",
           "deepseek-deepseek-v4-1-flash-1017",
+          "deepseek-deepseek-v4-1-flash-1214",
           "google-gemini-3-8-flash",
           "google-gemini-4-argon",
           "google-gemini-4-carbon",
@@ -484,6 +487,7 @@
           "anthropic-claude-opus-5-5",
           "anthropic-claude-sonnet-5-5",
           "deepseek-deepseek-v4-1-flash-1017",
+          "deepseek-deepseek-v4-1-flash-1214",
           "google-gemini-3-8-flash",
           "google-gemini-4-argon",
           "google-gemini-4-carbon",
@@ -1074,6 +1078,7 @@
           "anthropic-claude-opus-5-5",
           "anthropic-claude-sonnet-5-5",
           "deepseek-deepseek-v4-1-flash-1017",
+          "deepseek-deepseek-v4-1-flash-1214",
           "google-gemini-3-8-flash",
           "google-gemini-4-argon",
           "google-gemini-4-carbon",
@@ -1463,6 +1468,7 @@
           "anthropic-claude-sonnet-5",
           "anthropic-claude-sonnet-5-5",
           "deepseek-deepseek-v4-1-flash-1017",
+          "deepseek-deepseek-v4-1-flash-1214",
           "deepseek-deepseek-v4-flash",
           "deepseek-deepseek-v4-pro",
           "google-gemini-3-1-pro-preview",
@@ -1782,6 +1788,7 @@
           "anthropic-claude-opus-5-5",
           "anthropic-claude-sonnet-5-5",
           "deepseek-deepseek-v4-1-flash-1017",
+          "deepseek-deepseek-v4-1-flash-1214",
           "google-gemini-3-8-flash",
           "google-gemini-4-argon",
           "google-gemini-4-carbon",
@@ -1920,7 +1927,7 @@
         "versions": ["2026-11-06"]
       }
     ],
-    "observedAt": "2026-12-15T02:23:43.429Z",
+    "observedAt": "2026-12-16T07:46:56.107Z",
     "sourceId": "livebench"
   }
 }

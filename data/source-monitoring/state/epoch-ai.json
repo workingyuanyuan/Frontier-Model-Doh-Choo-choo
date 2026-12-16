@@ -1,6 +1,6 @@
 {
   "catalog": null,
-  "checkedAt": "2026-12-15T02:24:17.447Z",
+  "checkedAt": "2026-12-16T07:47:27.348Z",
   "evidence": null,
   "schemaVersion": "source-monitor-state-v1",
   "snapshot": {
@@ -1357,10 +1357,12 @@
           "openai-gpt-6-1-terra",
           "openai-gpt-6-2-astra",
           "openai-gpt-6-2-sol",
+          "openai-gpt-6-3-astra",
           "openai-gpt-6-astra",
           "openai-gpt-6-luna",
           "openai-gpt-6-sol",
           "reflection-beam-1-0",
+          "tencent-hy4",
           "thinking-machines-inkling",
           "thinking-machines-inkling-2-mini",
           "thinking-machines-inkling-2-small",
@@ -1475,6 +1477,7 @@
           "[\"GPT-6.1 Terra\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"GPT-6.2 Astra\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"GPT-6.2 Sol\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
+          "[\"GPT-6.3 Astra\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Gemini 1.5 Flash (May 2024)\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Gemini 1.5 Flash (Sep 2024)\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Gemini 1.5 Pro (May 2024)\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
@@ -1623,6 +1626,7 @@
           "[\"StarCoder 2 15B\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"StarCoder 2 3B\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"StarCoder 2 7B\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
+          "[\"Tencent Hy4\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"XGen-7B\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Yi 6B\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Yi-9B\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
@@ -1746,6 +1750,7 @@
           "GPT-6.1 Terra",
           "GPT-6.2 Astra",
           "GPT-6.2 Sol",
+          "GPT-6.3 Astra",
           "Gemini 1.5 Flash (May 2024)",
           "Gemini 1.5 Flash (Sep 2024)",
           "Gemini 1.5 Pro (May 2024)",
@@ -1894,6 +1899,7 @@
           "StarCoder 2 15B",
           "StarCoder 2 3B",
           "StarCoder 2 7B",
+          "Tencent Hy4",
           "XGen-7B",
           "Yi 6B",
           "Yi-9B",
@@ -1915,7 +1921,7 @@
           "phi-3-small 7.4B",
           "vicuna-13b-v1.1"
         ],
-        "rows": 269,
+        "rows": 271,
         "sourceUrls": ["https://epoch.ai/data/benchmark_data.zip"],
         "versions": ["(unknown)"]
       },
@@ -2953,7 +2959,7 @@
       {
         "id": "furniture-assembly",
         "includedRetainedRows": 0,
-        "includedRows": 52,
+        "includedRows": 53,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "alibaba-qwen3-8-27b",
@@ -2971,6 +2977,7 @@
           "anthropic-claude-opus-5",
           "anthropic-claude-opus-5-5",
           "anthropic-claude-sonnet-5-5",
+          "deepseek-deepseek-v4-1-flash-1017",
           "google-gemini-3-1-pro-preview",
           "google-gemini-3-6-flash",
           "google-gemini-3-7-flash",
@@ -3021,6 +3028,7 @@
           "[\"Claude Opus 5.5 (max)\",\"max\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Claude Sonnet 5.5 (max)\",\"max\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"DeepSeek V4.1 Flash (max)\",\"max\",null,\"Epoch AI Inspect\",null,null,1,null]",
+          "[\"DeepSeek V4.1 Flash 1017 (max)\",\"max\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"GLM-5.4 (max)\",\"max\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"GPT-5.2 (xhigh)\",\"xhigh\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"GPT-5.4 (xhigh)\",\"xhigh\",null,\"Epoch AI Inspect\",null,null,1,null]",
@@ -3075,6 +3083,7 @@
           "Claude Opus 5.5 (max)",
           "Claude Sonnet 5.5 (max)",
           "DeepSeek V4.1 Flash (max)",
+          "DeepSeek V4.1 Flash 1017 (max)",
           "GLM-5.4 (max)",
           "GPT-5.2 (xhigh)",
           "GPT-5.4 (xhigh)",
@@ -3116,7 +3125,7 @@
           "Qwen4-Max (xhigh)",
           "Tencent Hy4 (FP8, high)"
         ],
-        "rows": 52,
+        "rows": 53,
         "sourceUrls": ["https://epoch.ai/data/benchmark_data.zip"],
         "versions": ["(unknown)"]
       },
@@ -4942,7 +4951,7 @@
         "versions": ["(unknown)"]
       }
     ],
-    "observedAt": "2026-12-15T02:24:15.437Z",
+    "observedAt": "2026-12-16T07:47:25.639Z",
     "sourceId": "epoch-ai"
   }
 }

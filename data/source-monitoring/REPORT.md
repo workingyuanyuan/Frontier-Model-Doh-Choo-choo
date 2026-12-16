@@ -4,8 +4,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## agents-last-exam
 
-- Checked: 2026-12-15T02:24:26.841Z
-- Stored score snapshot: 2026-12-15T02:24:25.901Z
+- Checked: 2026-12-16T07:47:35.960Z
+- Stored score snapshot: 2026-12-16T07:47:35.019Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |
@@ -14,8 +14,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## anthropic-releases
 
-- Checked: 2026-12-15T02:24:41.537Z
-- Stored score snapshot: 2026-12-15T02:24:38.969Z
+- Checked: 2026-12-16T07:47:56.719Z
+- Stored score snapshot: 2026-12-16T07:47:53.852Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |
@@ -24,8 +24,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## arc-prize
 
-- Checked: 2026-12-15T02:24:22.234Z
-- Stored score snapshot: 2026-12-15T02:24:19.049Z
+- Checked: 2026-12-16T07:47:30.713Z
+- Stored score snapshot: 2026-12-16T07:47:28.949Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |
@@ -34,32 +34,32 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## artificial-analysis
 
-- Checked: 2026-12-15T02:52:54.144Z
-- Stored score snapshot: 2026-12-15T02:51:42.097Z
+- Checked: 2026-12-16T07:46:53.412Z
+- Stored score snapshot: 2026-12-16T07:46:04.549Z
 - Scope: live-catalog-and-snapshot
 
-| Finding                           | Benchmark             | Detail                                                          |
-| --------------------------------- | --------------------- | --------------------------------------------------------------- |
-| benchmark-materialized            | atlas-finance-aa      | 17 rows; 17 included                                            |
-| unintegrated                      | aa-3d                 | https://artificialanalysis.ai/evaluations/aa-3d                 |
-| unintegrated                      | aa-analyst-agent      | https://artificialanalysis.ai/evaluations/aa-analyst-agent      |
-| unintegrated                      | aa-personalitybench   | https://artificialanalysis.ai/evaluations/aa-personalitybench   |
-| unintegrated                      | aime-2025             | https://artificialanalysis.ai/evaluations/aime-2025             |
-| unintegrated                      | code2video-aa         | https://artificialanalysis.ai/evaluations/code2video-aa         |
-| unintegrated                      | enterprise-ops-gym-aa | https://artificialanalysis.ai/evaluations/enterprise-ops-gym-aa |
-| unintegrated                      | frontiercode          | https://artificialanalysis.ai/evaluations/frontiercode          |
-| unintegrated                      | global-mmlu-lite      | https://artificialanalysis.ai/evaluations/global-mmlu-lite      |
-| unintegrated                      | harvey-lab-aa         | https://artificialanalysis.ai/evaluations/harvey-lab-aa         |
-| unintegrated                      | healthbench           | https://artificialanalysis.ai/evaluations/healthbench           |
-| unintegrated                      | itbench-aa            | https://artificialanalysis.ai/evaluations/itbench-aa            |
-| unintegrated                      | math-500              | https://artificialanalysis.ai/evaluations/math-500              |
-| unintegrated                      | mlcr-aa               | https://artificialanalysis.ai/evaluations/mlcr-aa               |
-| supported-no-scores               | mmlu-pro              | https://artificialanalysis.ai/evaluations/mmlu-pro              |
-| unintegrated                      | mmmu-pro              | https://artificialanalysis.ai/evaluations/mmmu-pro              |
-| catalog-snapshot-version-mismatch | omniscience           | Directory v1.1; stored scores (unknown)                         |
-| unintegrated                      | tau2-bench            | https://artificialanalysis.ai/evaluations/tau2-bench            |
-| unintegrated                      | terminalbench-hard    | https://artificialanalysis.ai/evaluations/terminalbench-hard    |
-| unintegrated                      | vials-aa              | https://artificialanalysis.ai/evaluations/vials-aa              |
+| Finding                           | Benchmark             | Detail                                                                                                 |
+| --------------------------------- | --------------------- | ------------------------------------------------------------------------------------------------------ |
+| retained-rows-increased           | critpt-v2             | 50 -\> 51 included rows carried forward from earlier observations (31 of 82 observed in this snapshot) |
+| unintegrated                      | aa-3d                 | https://artificialanalysis.ai/evaluations/aa-3d                                                        |
+| unintegrated                      | aa-analyst-agent      | https://artificialanalysis.ai/evaluations/aa-analyst-agent                                             |
+| unintegrated                      | aa-personalitybench   | https://artificialanalysis.ai/evaluations/aa-personalitybench                                          |
+| unintegrated                      | aime-2025             | https://artificialanalysis.ai/evaluations/aime-2025                                                    |
+| unintegrated                      | code2video-aa         | https://artificialanalysis.ai/evaluations/code2video-aa                                                |
+| unintegrated                      | enterprise-ops-gym-aa | https://artificialanalysis.ai/evaluations/enterprise-ops-gym-aa                                        |
+| unintegrated                      | frontiercode          | https://artificialanalysis.ai/evaluations/frontiercode                                                 |
+| unintegrated                      | global-mmlu-lite      | https://artificialanalysis.ai/evaluations/global-mmlu-lite                                             |
+| unintegrated                      | harvey-lab-aa         | https://artificialanalysis.ai/evaluations/harvey-lab-aa                                                |
+| unintegrated                      | healthbench           | https://artificialanalysis.ai/evaluations/healthbench                                                  |
+| unintegrated                      | itbench-aa            | https://artificialanalysis.ai/evaluations/itbench-aa                                                   |
+| unintegrated                      | math-500              | https://artificialanalysis.ai/evaluations/math-500                                                     |
+| unintegrated                      | mlcr-aa               | https://artificialanalysis.ai/evaluations/mlcr-aa                                                      |
+| supported-no-scores               | mmlu-pro              | https://artificialanalysis.ai/evaluations/mmlu-pro                                                     |
+| unintegrated                      | mmmu-pro              | https://artificialanalysis.ai/evaluations/mmmu-pro                                                     |
+| catalog-snapshot-version-mismatch | omniscience           | Directory v1.1; stored scores (unknown)                                                                |
+| unintegrated                      | tau2-bench            | https://artificialanalysis.ai/evaluations/tau2-bench                                                   |
+| unintegrated                      | terminalbench-hard    | https://artificialanalysis.ai/evaluations/terminalbench-hard                                           |
+| unintegrated                      | vials-aa              | https://artificialanalysis.ai/evaluations/vials-aa                                                     |
 
 | Source catalog entry                                                                                                              | Capture registered | Integration         | Benchmark ID                           | Review note                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | --------------------------------------------------------------------------------------------------------------------------------- | ------------------ | ------------------- | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -120,8 +120,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## cwe-bench
 
-- Checked: 2026-12-15T02:24:48.488Z
-- Stored score snapshot: 2026-12-15T02:24:47.008Z
+- Checked: 2026-12-16T07:48:03.115Z
+- Stored score snapshot: 2026-12-16T07:48:02.270Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |
@@ -130,8 +130,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## deepswe
 
-- Checked: 2026-12-15T02:23:46.828Z
-- Stored score snapshot: 2026-12-15T02:23:46.551Z
+- Checked: 2026-12-16T07:46:58.838Z
+- Stored score snapshot: 2026-12-16T07:46:58.579Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |
@@ -140,8 +140,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## epoch-ai
 
-- Checked: 2026-12-15T02:24:17.447Z
-- Stored score snapshot: 2026-12-15T02:24:15.437Z
+- Checked: 2026-12-16T07:47:27.348Z
+- Stored score snapshot: 2026-12-16T07:47:25.639Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |
@@ -150,8 +150,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## frontier-code
 
-- Checked: 2026-12-15T02:23:54.649Z
-- Stored score snapshot: 2026-12-15T02:23:54.284Z
+- Checked: 2026-12-16T07:47:06.340Z
+- Stored score snapshot: 2026-12-16T07:47:06.082Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |
@@ -160,8 +160,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## frontier-swe
 
-- Checked: 2026-12-15T02:24:01.123Z
-- Stored score snapshot: 2026-12-15T02:23:55.942Z
+- Checked: 2026-12-16T07:47:11.281Z
+- Stored score snapshot: 2026-12-16T07:47:07.615Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |
@@ -170,8 +170,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## gbench
 
-- Checked: 2026-12-15T02:24:55.324Z
-- Stored score snapshot: 2026-12-15T02:24:53.145Z
+- Checked: 2026-12-16T07:48:09.976Z
+- Stored score snapshot: 2026-12-16T07:48:07.919Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |
@@ -190,8 +190,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## livebench
 
-- Checked: 2026-12-15T02:23:45.199Z
-- Stored score snapshot: 2026-12-15T02:23:43.429Z
+- Checked: 2026-12-16T07:46:57.234Z
+- Stored score snapshot: 2026-12-16T07:46:56.107Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |
@@ -200,8 +200,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## maxxbench
 
-- Checked: 2026-12-15T02:23:50.066Z
-- Stored score snapshot: 2026-12-15T02:23:48.068Z
+- Checked: 2026-12-16T07:47:01.754Z
+- Stored score snapshot: 2026-12-16T07:47:00.074Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |
@@ -210,7 +210,7 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## openai-releases
 
-- Checked: 2026-12-15T02:24:41.537Z
+- Checked: 2026-12-16T07:47:56.719Z
 - Stored score snapshot: 2026-10-04T04:31:17.114Z
 - Scope: snapshot-only
 
@@ -220,8 +220,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## scale-ai4sci-bench
 
-- Checked: 2026-12-15T02:24:59.371Z
-- Stored score snapshot: 2026-12-15T02:24:58.306Z
+- Checked: 2026-12-16T07:48:14.267Z
+- Stored score snapshot: 2026-12-16T07:48:13.225Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |
@@ -230,8 +230,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## scale-rsi-bench
 
-- Checked: 2026-12-15T02:24:57.108Z
-- Stored score snapshot: 2026-12-15T02:24:56.554Z
+- Checked: 2026-12-16T07:48:11.978Z
+- Stored score snapshot: 2026-12-16T07:48:11.215Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |
@@ -240,8 +240,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## scale-swe-atlas
 
-- Checked: 2026-12-15T02:23:51.978Z
-- Stored score snapshot: 2026-12-15T02:23:51.276Z
+- Checked: 2026-12-16T07:47:03.745Z
+- Stored score snapshot: 2026-12-16T07:47:02.960Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |
@@ -250,8 +250,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## surge-chartography
 
-- Checked: 2026-12-15T02:24:02.596Z
-- Stored score snapshot: 2026-12-15T02:24:02.329Z
+- Checked: 2026-12-16T07:47:12.737Z
+- Stored score snapshot: 2026-12-16T07:47:12.505Z
 - Scope: live-catalog-and-snapshot
 
 | Finding      | Benchmark    | Detail                                     |
@@ -281,8 +281,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## surge-complex-constraints
 
-- Checked: 2026-12-15T02:24:04.443Z
-- Stored score snapshot: 2026-12-15T02:24:04.018Z
+- Checked: 2026-12-16T07:47:14.389Z
+- Stored score snapshot: 2026-12-16T07:47:14.166Z
 - Scope: live-catalog-and-snapshot
 
 | Finding      | Benchmark    | Detail                                     |
@@ -312,8 +312,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## surge-corecraft
 
-- Checked: 2026-12-15T02:24:06.034Z
-- Stored score snapshot: 2026-12-15T02:24:05.816Z
+- Checked: 2026-12-16T07:47:16.152Z
+- Stored score snapshot: 2026-12-16T07:47:15.898Z
 - Scope: live-catalog-and-snapshot
 
 | Finding      | Benchmark    | Detail                                     |
@@ -343,8 +343,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## surge-dayjob-accounting
 
-- Checked: 2026-12-15T02:25:00.772Z
-- Stored score snapshot: 2026-12-15T02:25:00.536Z
+- Checked: 2026-12-16T07:48:15.689Z
+- Stored score snapshot: 2026-12-16T07:48:15.451Z
 - Scope: live-catalog-and-snapshot
 
 | Finding      | Benchmark    | Detail                                     |
@@ -374,8 +374,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## surge-dayjob-finance
 
-- Checked: 2026-12-15T02:24:09.260Z
-- Stored score snapshot: 2026-12-15T02:24:09.017Z
+- Checked: 2026-12-16T07:47:19.412Z
+- Stored score snapshot: 2026-12-16T07:47:19.198Z
 - Scope: live-catalog-and-snapshot
 
 | Finding      | Benchmark    | Detail                                     |
@@ -405,8 +405,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## surge-dayjob-healthcare
 
-- Checked: 2026-12-15T02:24:10.823Z
-- Stored score snapshot: 2026-12-15T02:24:10.596Z
+- Checked: 2026-12-16T07:47:20.990Z
+- Stored score snapshot: 2026-12-16T07:47:20.773Z
 - Scope: live-catalog-and-snapshot
 
 | Finding      | Benchmark    | Detail                                     |
@@ -436,8 +436,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## surge-dayjob-law
 
-- Checked: 2026-12-15T02:24:45.607Z
-- Stored score snapshot: 2026-12-15T02:24:45.389Z
+- Checked: 2026-12-16T07:48:00.876Z
+- Stored score snapshot: 2026-12-16T07:48:00.647Z
 - Scope: live-catalog-and-snapshot
 
 | Finding      | Benchmark    | Detail                                     |
@@ -467,8 +467,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## surge-dayjob-tax
 
-- Checked: 2026-12-15T02:24:12.393Z
-- Stored score snapshot: 2026-12-15T02:24:12.172Z
+- Checked: 2026-12-16T07:47:22.582Z
+- Stored score snapshot: 2026-12-16T07:47:22.345Z
 - Scope: live-catalog-and-snapshot
 
 | Finding      | Benchmark    | Detail                                     |
@@ -498,8 +498,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## surge-gdp-xlsx
 
-- Checked: 2026-12-15T02:24:13.994Z
-- Stored score snapshot: 2026-12-15T02:24:13.772Z
+- Checked: 2026-12-16T07:47:24.180Z
+- Stored score snapshot: 2026-12-16T07:47:23.958Z
 - Scope: live-catalog-and-snapshot
 
 | Finding      | Benchmark    | Detail                                     |
@@ -529,8 +529,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## surge-riemann
 
-- Checked: 2026-12-15T02:24:07.626Z
-- Stored score snapshot: 2026-12-15T02:24:07.407Z
+- Checked: 2026-12-16T07:47:17.808Z
+- Stored score snapshot: 2026-12-16T07:47:17.591Z
 - Scope: live-catalog-and-snapshot
 
 | Finding      | Benchmark    | Detail                                     |
@@ -560,8 +560,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## terminal-bench
 
-- Checked: 2026-12-15T02:24:51.921Z
-- Stored score snapshot: 2026-12-15T02:24:49.719Z
+- Checked: 2026-12-16T07:48:06.544Z
+- Stored score snapshot: 2026-12-16T07:48:04.426Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |
@@ -570,55 +570,52 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## vals-ai
 
-- Checked: 2026-12-15T02:24:35.684Z
-- Stored score snapshot: 2026-12-15T02:24:28.446Z
+- Checked: 2026-12-16T07:47:50.602Z
+- Stored score snapshot: 2026-12-16T07:47:37.532Z
 - Scope: live-catalog-and-snapshot
 
-| Finding                  | Benchmark                            | Detail                                                                                                         |
-| ------------------------ | ------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
-| catalog-metadata-changed | community/audio_deepfake_detection   | Audio Deepfake Detection \[unknown\] -\> Audio Deepfake Detection Voice \[unknown\]                            |
-| catalog-metadata-changed | community/collaborative_intelligence | Collaborative Intelligence Benchmark \[unknown\] -\> Collaborative Intelligence Benchmark Academic \[unknown\] |
-| catalog-metadata-changed | community/salesbench                 | SalesBench \[unknown\] -\> SalesBench Finance \[unknown\]                                                      |
-| captured-not-scored      | aime                                 | https://www.vals.ai/benchmarks/aime                                                                            |
-| captured-not-scored      | biomysterybench                      | https://www.vals.ai/benchmarks/biomysterybench                                                                 |
-| captured-not-scored      | case_law_v2                          | https://www.vals.ai/benchmarks/case_law_v2                                                                     |
-| captured-not-scored      | claimbench                           | https://www.vals.ai/benchmarks/claimbench                                                                      |
-| captured-not-scored      | code-migration-v1-1                  | https://www.vals.ai/benchmarks/code-migration-v1-1                                                             |
-| captured-not-scored      | community/audio_deepfake_detection   | https://www.vals.ai/community/audio_deepfake_detection                                                         |
-| captured-not-scored      | community/collaborative_intelligence | https://www.vals.ai/community/collaborative_intelligence                                                       |
-| captured-not-scored      | cua_bench                            | https://www.vals.ai/benchmarks/cua_bench                                                                       |
-| unintegrated             | cyber_offense                        | https://www.vals.ai/benchmarks/cyber_offense                                                                   |
-| captured-not-scored      | emb-v1-1                             | https://www.vals.ai/benchmarks/emb-v1-1                                                                        |
-| captured-not-scored      | fabv2-1                              | https://www.vals.ai/benchmarks/fabv2-1                                                                         |
-| captured-not-scored      | financial-coaching-bench             | https://www.vals.ai/benchmarks/financial-coaching-bench                                                        |
-| captured-not-scored      | harness-benchmark                    | https://www.vals.ai/benchmarks/harness-benchmark                                                               |
-| captured-not-scored      | hlab-v1                              | https://www.vals.ai/benchmarks/hlab-v1                                                                         |
-| captured-not-scored      | immigration                          | https://www.vals.ai/benchmarks/immigration                                                                     |
-| unintegrated             | inference_provider                   | https://www.vals.ai/benchmarks/inference_provider                                                              |
-| captured-not-scored      | legal_research_v1                    | https://www.vals.ai/benchmarks/legal_research_v1                                                               |
-| captured-not-scored      | math500                              | https://www.vals.ai/benchmarks/math500                                                                         |
-| captured-not-scored      | medqa                                | https://www.vals.ai/benchmarks/medqa                                                                           |
-| unintegrated             | mental-health                        | https://www.vals.ai/benchmarks/mental-health                                                                   |
-| captured-not-scored      | mgsm                                 | https://www.vals.ai/benchmarks/mgsm                                                                            |
-| captured-not-scored      | mmmu                                 | https://www.vals.ai/benchmarks/mmmu                                                                            |
-| captured-not-scored      | mortgage_tax                         | https://www.vals.ai/benchmarks/mortgage_tax                                                                    |
-| captured-not-scored      | mysterymechanism                     | https://www.vals.ai/benchmarks/mysterymechanism                                                                |
-| captured-not-scored      | poker_agent                          | https://www.vals.ai/benchmarks/poker_agent                                                                     |
-| captured-not-scored      | public-benefits-bench-v1             | https://www.vals.ai/benchmarks/public-benefits-bench-v1                                                        |
-| captured-not-scored      | rctbench                             | https://www.vals.ai/benchmarks/rctbench                                                                        |
-| captured-not-scored      | robo_bench                           | https://www.vals.ai/benchmarks/robo_bench                                                                      |
-| unintegrated             | rsi_index                            | https://www.vals.ai/benchmarks/rsi_index                                                                       |
-| captured-not-scored      | sage                                 | https://www.vals.ai/benchmarks/sage                                                                            |
-| captured-not-scored      | science_index                        | https://www.vals.ai/benchmarks/science_index                                                                   |
-| captured-not-scored      | srebench                             | https://www.vals.ai/benchmarks/srebench                                                                        |
-| unintegrated             | swarm_speed                          | https://www.vals.ai/benchmarks/swarm_speed                                                                     |
-| captured-not-scored      | swebench-multimodal                  | https://www.vals.ai/benchmarks/swebench-multimodal                                                             |
-| captured-not-scored      | tax_agent_bench                      | https://www.vals.ai/benchmarks/tax_agent_bench                                                                 |
-| captured-not-scored      | terminal-bench-2                     | https://www.vals.ai/benchmarks/terminal-bench-2                                                                |
-| captured-not-scored      | terminal-bench-science               | https://www.vals.ai/benchmarks/terminal-bench-science                                                          |
-| unintegrated             | vals_router_index                    | https://www.vals.ai/benchmarks/vals_router_index                                                               |
-| captured-not-scored      | vcb-1-100                            | https://www.vals.ai/benchmarks/vcb-1-100                                                                       |
-| captured-not-scored      | voice-code-bench                     | https://www.vals.ai/benchmarks/voice-code-bench                                                                |
+| Finding             | Benchmark                            | Detail                                                   |
+| ------------------- | ------------------------------------ | -------------------------------------------------------- |
+| captured-not-scored | aime                                 | https://www.vals.ai/benchmarks/aime                      |
+| captured-not-scored | biomysterybench                      | https://www.vals.ai/benchmarks/biomysterybench           |
+| captured-not-scored | case_law_v2                          | https://www.vals.ai/benchmarks/case_law_v2               |
+| captured-not-scored | claimbench                           | https://www.vals.ai/benchmarks/claimbench                |
+| captured-not-scored | code-migration-v1-1                  | https://www.vals.ai/benchmarks/code-migration-v1-1       |
+| captured-not-scored | community/audio_deepfake_detection   | https://www.vals.ai/community/audio_deepfake_detection   |
+| captured-not-scored | community/collaborative_intelligence | https://www.vals.ai/community/collaborative_intelligence |
+| captured-not-scored | cua_bench                            | https://www.vals.ai/benchmarks/cua_bench                 |
+| unintegrated        | cyber_offense                        | https://www.vals.ai/benchmarks/cyber_offense             |
+| captured-not-scored | emb-v1-1                             | https://www.vals.ai/benchmarks/emb-v1-1                  |
+| captured-not-scored | fabv2-1                              | https://www.vals.ai/benchmarks/fabv2-1                   |
+| captured-not-scored | financial-coaching-bench             | https://www.vals.ai/benchmarks/financial-coaching-bench  |
+| captured-not-scored | harness-benchmark                    | https://www.vals.ai/benchmarks/harness-benchmark         |
+| captured-not-scored | hlab-v1                              | https://www.vals.ai/benchmarks/hlab-v1                   |
+| captured-not-scored | immigration                          | https://www.vals.ai/benchmarks/immigration               |
+| unintegrated        | inference_provider                   | https://www.vals.ai/benchmarks/inference_provider        |
+| captured-not-scored | legal_research_v1                    | https://www.vals.ai/benchmarks/legal_research_v1         |
+| captured-not-scored | math500                              | https://www.vals.ai/benchmarks/math500                   |
+| captured-not-scored | medqa                                | https://www.vals.ai/benchmarks/medqa                     |
+| unintegrated        | mental-health                        | https://www.vals.ai/benchmarks/mental-health             |
+| captured-not-scored | mgsm                                 | https://www.vals.ai/benchmarks/mgsm                      |
+| captured-not-scored | mmmu                                 | https://www.vals.ai/benchmarks/mmmu                      |
+| captured-not-scored | mortgage_tax                         | https://www.vals.ai/benchmarks/mortgage_tax              |
+| captured-not-scored | mysterymechanism                     | https://www.vals.ai/benchmarks/mysterymechanism          |
+| captured-not-scored | poker_agent                          | https://www.vals.ai/benchmarks/poker_agent               |
+| captured-not-scored | public-benefits-bench-v1             | https://www.vals.ai/benchmarks/public-benefits-bench-v1  |
+| captured-not-scored | rctbench                             | https://www.vals.ai/benchmarks/rctbench                  |
+| captured-not-scored | robo_bench                           | https://www.vals.ai/benchmarks/robo_bench                |
+| unintegrated        | rsi_index                            | https://www.vals.ai/benchmarks/rsi_index                 |
+| captured-not-scored | sage                                 | https://www.vals.ai/benchmarks/sage                      |
+| captured-not-scored | science_index                        | https://www.vals.ai/benchmarks/science_index             |
+| captured-not-scored | srebench                             | https://www.vals.ai/benchmarks/srebench                  |
+| unintegrated        | swarm_speed                          | https://www.vals.ai/benchmarks/swarm_speed               |
+| captured-not-scored | swebench-multimodal                  | https://www.vals.ai/benchmarks/swebench-multimodal       |
+| captured-not-scored | tax_agent_bench                      | https://www.vals.ai/benchmarks/tax_agent_bench           |
+| captured-not-scored | terminal-bench-2                     | https://www.vals.ai/benchmarks/terminal-bench-2          |
+| captured-not-scored | terminal-bench-science               | https://www.vals.ai/benchmarks/terminal-bench-science    |
+| unintegrated        | vals_router_index                    | https://www.vals.ai/benchmarks/vals_router_index         |
+| captured-not-scored | vcb-1-100                            | https://www.vals.ai/benchmarks/vcb-1-100                 |
+| captured-not-scored | voice-code-bench                     | https://www.vals.ai/benchmarks/voice-code-bench          |
 
 | Source catalog entry                                                                                      | Capture registered | Integration         | Benchmark ID                         | Review note                                                                                                                                                                                                                                                                                                                                       |
 | --------------------------------------------------------------------------------------------------------- | ------------------ | ------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -711,8 +708,8 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## zapier-automationbench
 
-- Checked: 2026-12-15T02:24:24.628Z
-- Stored score snapshot: 2026-12-15T02:24:23.561Z
+- Checked: 2026-12-16T07:47:33.718Z
+- Stored score snapshot: 2026-12-16T07:47:32.032Z
 - Scope: snapshot-only
 
 | Finding | Benchmark | Detail                                           |
