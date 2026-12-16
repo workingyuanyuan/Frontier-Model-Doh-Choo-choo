@@ -167,14 +167,16 @@ const computeWorkspace = async (
   const displaySet = {
     schemaVersion: 'display-set-v2' as const,
     defaultPresetId: artifact.defaultPresetId,
-    presets: [...artifact.cohorts, ...artifact.coverageCohorts].map(
-      (cohort) => ({
-        id: cohort.id,
-        targetModelCount: cohort.targetModelCount,
-        family: cohort.family,
-        benchmarkIds: cohort.benchmarkIds,
-      }),
-    ),
+    presets: [
+      ...artifact.cohorts,
+      ...artifact.coverageCohorts,
+      ...artifact.decisionCohorts,
+    ].map((cohort) => ({
+      id: cohort.id,
+      targetModelCount: cohort.targetModelCount,
+      family: cohort.family,
+      benchmarkIds: cohort.benchmarkIds,
+    })),
   };
   validateDisplaySet(displaySet, benchmarkMapping, quality);
 
@@ -201,10 +203,32 @@ const computeWorkspace = async (
       ],
       externalCompositeScores: { 'artificial-analysis': row.score },
     })),
+    // Only the Decision window models a published preset scores; none when
+    // fewer than two models are eligible.
+    ...(artifact.decisionCohorts.length
+      ? {
+          decisionWindow: artifact.decision.leaders
+            .slice(
+              0,
+              Math.max(
+                ...artifact.decisionCohorts.map(
+                  ({ targetModelCount }) => targetModelCount,
+                ),
+              ),
+            )
+            .map(({ modelId, profileId, score }) => ({
+              modelId,
+              profileId: profileId!,
+              decisionIndexScore: score,
+            })),
+        }
+      : {}),
     presetProfileIds: new Map(
-      [...artifact.cohorts, ...artifact.coverageCohorts].map(
-        ({ id, profileIds }) => [id, profileIds],
-      ),
+      [
+        ...artifact.cohorts,
+        ...artifact.coverageCohorts,
+        ...artifact.decisionCohorts,
+      ].map(({ id, profileIds }) => [id, profileIds]),
     ),
     benchmarkQuality: quality,
     costRecords,

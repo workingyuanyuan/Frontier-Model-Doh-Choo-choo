@@ -471,7 +471,7 @@ export type BenchmarkQualityPolicy = z.infer<
   typeof BenchmarkQualityPolicySchema
 >;
 
-export const PRESET_FAMILIES = ['aa-frontier', 'coverage'] as const;
+export const PRESET_FAMILIES = ['aa-frontier', 'coverage', 'decision'] as const;
 export const PresetFamilySchema = z.enum(PRESET_FAMILIES);
 export type PresetFamily = z.infer<typeof PresetFamilySchema>;
 
@@ -486,7 +486,8 @@ export const DisplaySetPresetSchema = z
     /**
      * How the preset's models were chosen: `aa-frontier` takes the top N of the
      * AA frontier window; `coverage` takes the N window models whose
-     * representative profiles share the most scoring-eligible benchmarks.
+     * representative profiles share the most scoring-eligible benchmarks;
+     * `decision` takes the top N of the AA Decision Index window.
      */
     family: PresetFamilySchema,
     benchmarkIds: z.array(SlugSchema).min(1),
@@ -1102,6 +1103,22 @@ export const ProductVersionSchema = z.object({
     }),
   ),
   profiles: z.array(ModelProfileSchema),
+  /**
+   * The Decision group's window, best first: models ranked by the AA Decision
+   * Index at their best-ranked profile (user decision 2026-12-16). It is
+   * separate from `frontier`, the AA Intelligence Index window.
+   */
+  decisionWindow: z
+    .array(
+      z
+        .object({
+          modelId: SlugSchema,
+          profileId: z.string().min(1),
+          decisionIndexScore: z.number(),
+        })
+        .strict(),
+    )
+    .optional(),
   defaultPresetId: SlugSchema,
   /**
    * One scored leaderboard per display-set preset. Ruling R1: the selected
@@ -1617,6 +1634,8 @@ export interface ProductInput {
   comparisonOnlyBenchmarkIds?: ReadonlySet<string> | undefined;
   /** AA-selected models for the live product. */
   frontier?: FrontierModel[] | undefined;
+  /** The Decision group's window, best first; omitted when it has no presets. */
+  decisionWindow?: ProductVersion['decisionWindow'];
   /** Exact approved profile IDs for each preset; comparison evidence is broader. */
   presetProfileIds?: ReadonlyMap<string, readonly string[]> | undefined;
   benchmarkQuality?: BenchmarkQualityPolicy | undefined;
@@ -1815,6 +1834,7 @@ export const buildProduct = (input: ProductInput): ProductVersion => {
     costs,
     evidence: productEvidence,
     comparisonEvidenceIds: comparisonResults.map(({ id }) => id).toSorted(),
+    ...(input.decisionWindow ? { decisionWindow: input.decisionWindow } : {}),
     ...(input.benchmarkQuality
       ? { benchmarkQuality: input.benchmarkQuality }
       : {}),

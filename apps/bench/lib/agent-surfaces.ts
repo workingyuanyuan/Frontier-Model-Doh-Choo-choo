@@ -69,7 +69,7 @@ const table = (headers: string[], rows: string[][]): string =>
     ...rows.map(markdownLine),
   ].join('\n');
 
-/** "2 to N" for the presets of one family, read from the data version. */
+/** "2 to N" (or "2" when only one size) for the presets of one family, read from the data version. */
 const familySizes = (
   product: Pick<ProductVersion, 'presets'>,
   family: ProductVersion['presets'][number]['family'],
@@ -77,7 +77,8 @@ const familySizes = (
   const counts = product.presets
     .filter((preset) => preset.family === family)
     .map(({ targetModelCount }) => targetModelCount);
-  return `${Math.min(...counts)} to ${Math.max(...counts)}`;
+  const [smallest, largest] = [Math.min(...counts), Math.max(...counts)];
+  return smallest === largest ? `${smallest}` : `${smallest} to ${largest}`;
 };
 
 const versionLines = (product: {
@@ -92,7 +93,7 @@ const SCORE_NOTE =
   'Scores are 0–100 and higher is better. A missing score is written N/A; it is never zero and never imputed.';
 
 export const LEADERBOARD_NOTE =
-  'One row per base model, at its representative reasoning effort (the qualifying effort holding the most scoring-eligible benchmarks); a coverage preset may use another qualifying effort, and its scope line names each one. Overall is the weighted mean of the dimension scores; a dimension backed by a single benchmark counts half. Economy is 100 minus the cost index explained under Quality vs. cost, so higher is cheaper; it does not enter Overall, and N/A means the model has no comparable task cost.';
+  'One row per base model, at its representative reasoning effort (the qualifying effort holding the most scoring-eligible benchmarks); a coverage preset may use another qualifying effort, and its scope line names each one; a decision preset uses the effort ranked highest on the AA Decision Index. Overall is the weighted mean of the dimension scores; a dimension backed by a single benchmark counts half. Economy is 100 minus the cost index explained under Quality vs. cost, so higher is cheaper; it does not enter Overall, and N/A means the model has no comparable task cost.';
 
 export const COST_SOURCES_TITLE = 'Task costs by source';
 export const COST_SOURCES_NOTE =
@@ -215,7 +216,7 @@ export const presetMarkdown = (
   return [
     `# FM-DCC leaderboard — preset \`${preset.id}\``,
     '',
-    `Frontier language models ranked on the benchmarks every model in this set has in common.${
+    `${preset.family === 'decision' ? 'Models from the AA Decision Index' : 'Frontier language models'} ranked on the benchmarks every model in this set has in common.${
       preset.isDefault ? ' This is the default view of the dashboard.' : ''
     }`,
     '',
@@ -416,8 +417,11 @@ export const costsJson = (product: ProductVersion): string =>
 export const llmsTxt = (
   product: ProductVersion,
   presets: readonly PresetProjection[],
-): string =>
-  [
+): string => {
+  const hasDecision = product.presets.some(
+    ({ family }) => family === 'decision',
+  );
+  return [
     '# FM-DCC — Frontier Model Doh Choo-choo',
     '',
     '> A static leaderboard comparing frontier language models on capability dimensions (agentic, coding, reasoning, knowledge, comprehension) and on task cost, computed from publicly published benchmark results.',
@@ -428,10 +432,15 @@ export const llmsTxt = (
     '',
     '## Leaderboards',
     '',
-    `Two model sets, each with one preset per size (${familySizes(product, 'aa-frontier')} models for \`aa-top-N\`, ${familySizes(product, 'coverage')} for \`coverage-N\`). Each preset has the ranking, dimension scores, task costs and benchmark list in three formats with the same content: Markdown, JSON (unrounded numbers) and a static HTML page that needs no JavaScript.`,
+    `${hasDecision ? 'Three' : 'Two'} model sets, each with one preset per size (${familySizes(product, 'aa-frontier')} models for \`aa-top-N\`, ${familySizes(product, 'coverage')} for \`coverage-N\`${hasDecision ? `, ${familySizes(product, 'decision')} for \`decision-N\`` : ''}). Each preset has the ranking, dimension scores, task costs and benchmark list in three formats with the same content: Markdown, JSON (unrounded numbers) and a static HTML page that needs no JavaScript.`,
     '',
     `- \`aa-top-N\` (${PRESET_FAMILY_INFO['aa-frontier'].name}): ${PRESET_FAMILY_INFO['aa-frontier'].rule}. Use it for "the best N models".`,
     `- \`coverage-N\` (${PRESET_FAMILY_INFO.coverage.name}): ${PRESET_FAMILY_INFO.coverage.rule}. Use it to compare on the most benchmarks; it can leave out top-ranked models or score a model at another qualifying effort than its representative one, and each file names both.`,
+    ...(hasDecision
+      ? [
+          `- \`decision-N\` (${PRESET_FAMILY_INFO.decision.name}): ${PRESET_FAMILY_INFO.decision.rule}. Use it to compare models for classification and routing decisions. It ranks another population than the other two sets, so its sizes do not match theirs.`,
+        ]
+      : []),
     '',
     'Read the Markdown or JSON file when the table structure matters. The Markdown files are served as Markdown and their tables are complete; a tool that converts an HTML page to text can drop the separator row under a table header.',
     '',
@@ -455,6 +464,7 @@ export const llmsTxt = (
     `- [Source repository](${REPOSITORY_URL}): code, source snapshots and the full methodology (Traditional Chinese)`,
     '',
   ].join('\n');
+};
 
 const hostOf = (url: string): string => {
   try {
@@ -608,7 +618,12 @@ export const methodologyMarkdown = (
     '- A model qualifies when it is ranked there and has results from at least two independent organisations.',
     `- The frontier window is the first ${product.frontier.length} qualifying models in that ranking. \`aa-top-N\` draws from its first ten; \`coverage-N\` from the whole window.`,
     '- Each model is represented by one reasoning-effort profile: among its qualifying efforts, the one holding the most scoring-eligible benchmarks (ties: more independent organisations, then the higher AA score, then the profile ID). The choice is recomputed with every data version, so it follows the effort the sources measured most.',
-    `- Two model sets, one preset per size: N = ${familySizes(product, 'aa-frontier')} for \`aa-top-N\` and ${familySizes(product, 'coverage')} for \`coverage-N\`. \`aa-top-N\` (${PRESET_FAMILY_INFO['aa-frontier'].name}) takes ${PRESET_FAMILY_INFO['aa-frontier'].rule.replace('the top N models', 'the top N')}. \`coverage-N\` (${PRESET_FAMILY_INFO.coverage.name}) takes ${PRESET_FAMILY_INFO.coverage.rule}; it can leave out top-ranked models, and it may score a model at another qualifying effort than its representative one when that shares more benchmarks, or as many benchmarks across more dimensions.`,
+    `- Two frontier model sets, one preset per size: N = ${familySizes(product, 'aa-frontier')} for \`aa-top-N\` and ${familySizes(product, 'coverage')} for \`coverage-N\`. \`aa-top-N\` (${PRESET_FAMILY_INFO['aa-frontier'].name}) takes ${PRESET_FAMILY_INFO['aa-frontier'].rule.replace('the top N models', 'the top N')}. \`coverage-N\` (${PRESET_FAMILY_INFO.coverage.name}) takes ${PRESET_FAMILY_INFO.coverage.rule}; it can leave out top-ranked models, and it may score a model at another qualifying effort than its representative one when that shares more benchmarks, or as many benchmarks across more dimensions.`,
+    ...(product.presets.some(({ family }) => family === 'decision')
+      ? [
+          `- A third set, \`decision-N\` (N = ${familySizes(product, 'decision')}), follows the Artificial Analysis Decision Index instead: ${PRESET_FAMILY_INFO.decision.rule}. A model qualifies when it is registered and that profile has a result on at least one of the index's evaluations; two independent organisations are not required. The window is the first ${product.decisionWindow?.length ?? 0} qualifying models that share a benchmark, at most ten. The Decision Index only ranks; it is not scored.`,
+        ]
+      : []),
     `- The default preset is \`${product.defaultPresetId}\`.`,
     '- A model can have several profiles, one per reasoning effort. Results from different efforts are never merged. Each preset scores one row per base model: its representative profile in `aa-top-N`, and in `coverage-N` the qualifying effort the search chose, named in the scope line of the preset. On the dashboard a reader can switch a row to another effort, and the scores are recomputed for that selection.',
     '',

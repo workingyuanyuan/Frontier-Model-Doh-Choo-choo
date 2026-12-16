@@ -15,6 +15,11 @@ export const PRESET_FAMILY_INFO: Record<
     name: 'Max coverage',
     rule: 'the N models of the whole frontier window, each at one qualifying reasoning effort, that share the most scoring-eligible benchmarks after the quality rules (ties: more scored dimensions, then fewer efforts other than the representative, then higher AA ranks, then efforts earlier in representative order)',
   },
+  decision: {
+    label: 'Decision',
+    name: 'AA decision',
+    rule: 'the top N registered models by Artificial Analysis Decision Index, decision models (which return a probability for each option of a fixed answer set and write no text) and language models alike, each at its best-ranked profile',
+  },
 };
 
 export interface PresetWindowModel {
@@ -26,12 +31,16 @@ export interface PresetWindowModel {
 
 export interface PresetScope {
   family: PresetFamily;
+  /** The family's window: the AA frontier window, or the Decision window. */
   windowSize: number;
   /** The largest AA-family preset: the AA top N the coverage family is read against. */
   aaWindowSize: number;
   /** Window models this preset leaves out, in window order. */
   omitted: PresetWindowModel[];
-  /** The other family's preset with the same model count, if any. */
+  /**
+   * The other frontier-window family's preset with the same model count, if
+   * any. The Decision group ranks another population, so it has none.
+   */
   counterpartId: string | null;
   /** Whether that counterpart scores exactly the same models. */
   sameModelsAsCounterpart: boolean;
@@ -51,7 +60,10 @@ export interface PresetEffortChange {
   representativeEffort: string;
 }
 
-type ScopeProduct = Pick<ProductVersion, 'frontier' | 'presets' | 'profiles'>;
+type ScopeProduct = Pick<
+  ProductVersion,
+  'frontier' | 'presets' | 'profiles' | 'decisionWindow'
+>;
 type PresetLike = Pick<
   ProductVersion['presets'][number],
   'id' | 'family' | 'targetModelCount'
@@ -131,20 +143,28 @@ export const presetScope = (
           },
         ];
   });
-  const omitted = product.frontier.flatMap(({ modelId }, index) =>
+  const window =
+    preset.family === 'decision'
+      ? (product.decisionWindow ?? [])
+      : product.frontier;
+  const omitted = window.flatMap(({ modelId }, index) =>
     members.has(modelId)
       ? []
       : [{ modelId, modelName: nameOf(modelId), windowRank: index + 1 }],
   );
-  const counterpart = product.presets.find(
-    (other) =>
-      other.family !== preset.family &&
-      other.targetModelCount === preset.targetModelCount,
-  );
+  const counterpart =
+    preset.family === 'decision'
+      ? undefined
+      : product.presets.find(
+          (other) =>
+            other.family !== preset.family &&
+            other.family !== 'decision' &&
+            other.targetModelCount === preset.targetModelCount,
+        );
   const counterpartMembers = counterpart ? modelIdsOf(counterpart) : null;
   return {
     family: preset.family,
-    windowSize: product.frontier.length,
+    windowSize: window.length,
     aaWindowSize: Math.max(
       0,
       ...product.presets
@@ -169,7 +189,9 @@ export const presetScopeSentence = (
   const base =
     scope.family === 'coverage'
       ? `Max coverage: ${modelCount} of the ${scope.windowSize} frontier-window models and their reasoning efforts, chosen to share the most benchmarks.`
-      : `AA frontier: the top ${modelCount} frontier-window models by AA Intelligence Index.`;
+      : scope.family === 'decision'
+        ? `AA decision: the top ${modelCount} registered models by AA Decision Index, decision models and language models alike.`
+        : `AA frontier: the top ${modelCount} frontier-window models by AA Intelligence Index.`;
   // Only top-ranked omissions are news; listing every lower-ranked window
   // model a small preset leaves out would bury them.
   const topOmitted = scope.omitted.filter(

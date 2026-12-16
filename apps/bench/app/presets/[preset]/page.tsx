@@ -73,9 +73,12 @@ export default async function PresetPage({ params }: Props) {
         <p className="eyebrow">Preset {preset.id}</p>
         <h1>Frontier model leaderboard</h1>
         <p>
-          {preset.modelCount} frontier language models ranked on the{' '}
-          {preset.benchmarkCount} benchmarks every model in this set has in
-          common.
+          {preset.modelCount}{' '}
+          {preset.family === 'decision'
+            ? 'models from the AA Decision Index'
+            : 'frontier language models'}{' '}
+          ranked on the {preset.benchmarkCount} benchmarks every model in this
+          set has in common.
           {preset.isDefault
             ? ' This is the default view of the dashboard.'
             : ''}{' '}
