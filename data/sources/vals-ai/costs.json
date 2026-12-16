@@ -9959,7 +9959,7 @@
     "metricId": "cost-per-test",
     "metricName": "ClaimBench cost per test",
     "model": {
-      "canonicalModelId": null,
+      "canonicalModelId": "baselabs-bison-1",
       "profileId": null,
       "rawName": "decision/bison-1"
     },
@@ -10003,7 +10003,7 @@
     "metricId": "cost-per-test",
     "metricName": "ClaimBench cost per test",
     "model": {
-      "canonicalModelId": null,
+      "canonicalModelId": "scaledown-classify-1",
       "profileId": null,
       "rawName": "decision/classify-1"
     },
@@ -10047,7 +10047,7 @@
     "metricId": "cost-per-test",
     "metricName": "ClaimBench cost per test",
     "model": {
-      "canonicalModelId": null,
+      "canonicalModelId": "cloudflare-clef",
       "profileId": null,
       "rawName": "decision/clef"
     },
@@ -10091,7 +10091,7 @@
     "metricId": "cost-per-test",
     "metricName": "ClaimBench cost per test",
     "model": {
-      "canonicalModelId": null,
+      "canonicalModelId": "cloudflare-clef-2",
       "profileId": null,
       "rawName": "decision/clef-2"
     },
@@ -10135,7 +10135,7 @@
     "metricId": "cost-per-test",
     "metricName": "ClaimBench cost per test",
     "model": {
-      "canonicalModelId": null,
+      "canonicalModelId": "cloudflare-clef-flash",
       "profileId": null,
       "rawName": "decision/clef-flash"
     },
@@ -10179,7 +10179,7 @@
     "metricId": "cost-per-test",
     "metricName": "ClaimBench cost per test",
     "model": {
-      "canonicalModelId": null,
+      "canonicalModelId": "cloudflare-clef-omni",
       "profileId": null,
       "rawName": "decision/clef-omni"
     },
@@ -10223,7 +10223,7 @@
     "metricId": "cost-per-test",
     "metricName": "ClaimBench cost per test",
     "model": {
-      "canonicalModelId": null,
+      "canonicalModelId": "liquid-d1",
       "profileId": null,
       "rawName": "decision/d1"
     },
@@ -10267,7 +10267,7 @@
     "metricId": "cost-per-test",
     "metricName": "ClaimBench cost per test",
     "model": {
-      "canonicalModelId": null,
+      "canonicalModelId": "liquid-d1-2",
       "profileId": null,
       "rawName": "decision/d1.2"
     },
@@ -10311,7 +10311,7 @@
     "metricId": "cost-per-test",
     "metricName": "ClaimBench cost per test",
     "model": {
-      "canonicalModelId": null,
+      "canonicalModelId": "liquid-d1-2-ultra",
       "profileId": null,
       "rawName": "decision/d1.2-ultra"
     },
@@ -10355,7 +10355,7 @@
     "metricId": "cost-per-test",
     "metricName": "ClaimBench cost per test",
     "model": {
-      "canonicalModelId": null,
+      "canonicalModelId": "liquid-d1-3-ultra",
       "profileId": null,
       "rawName": "decision/d1.3-ultra"
     },
@@ -10399,7 +10399,7 @@
     "metricId": "cost-per-test",
     "metricName": "ClaimBench cost per test",
     "model": {
-      "canonicalModelId": null,
+      "canonicalModelId": "liquid-d1-ultra",
       "profileId": null,
       "rawName": "decision/d1-ultra"
     },
@@ -10443,7 +10443,7 @@
     "metricId": "cost-per-test",
     "metricName": "ClaimBench cost per test",
     "model": {
-      "canonicalModelId": null,
+      "canonicalModelId": "perplexity-decider-flash-v1-2",
       "profileId": null,
       "rawName": "decision/decider-flash-v1.2"
     },
@@ -10487,7 +10487,7 @@
     "metricId": "cost-per-test",
     "metricName": "ClaimBench cost per test",
     "model": {
-      "canonicalModelId": null,
+      "canonicalModelId": "perplexity-decider-flash-v1-3",
       "profileId": null,
       "rawName": "decision/decider-flash-v1.3"
     },
@@ -10575,7 +10575,7 @@
     "metricId": "cost-per-test",
     "metricName": "ClaimBench cost per test",
     "model": {
-      "canonicalModelId": null,
+      "canonicalModelId": "perplexity-decider-v1-2",
       "profileId": null,
       "rawName": "decision/decider-v1.2"
     },
@@ -10619,7 +10619,7 @@
     "metricId": "cost-per-test",
     "metricName": "ClaimBench cost per test",
     "model": {
-      "canonicalModelId": null,
+      "canonicalModelId": "perplexity-decider-v1-3",
       "profileId": null,
       "rawName": "decision/decider-v1.3"
     },
@@ -10707,7 +10707,7 @@
     "metricId": "cost-per-test",
     "metricName": "ClaimBench cost per test",
     "model": {
-      "canonicalModelId": null,
+      "canonicalModelId": "nace-drex-max-v2",
       "profileId": null,
       "rawName": "decision/drex-max-v2"
     },
@@ -10839,7 +10839,7 @@
     "metricId": "cost-per-test",
     "metricName": "ClaimBench cost per test",
     "model": {
-      "canonicalModelId": null,
+      "canonicalModelId": "baselabs-elephant-1",
       "profileId": null,
       "rawName": "decision/elephant-1"
     },
@@ -10883,7 +10883,7 @@
     "metricId": "cost-per-test",
     "metricName": "ClaimBench cost per test",
     "model": {
-      "canonicalModelId": null,
+      "canonicalModelId": "google-gemini-decision-1",
       "profileId": null,
       "rawName": "decision/gemini-decision-1"
     },
@@ -10971,7 +10971,7 @@
     "metricId": "cost-per-test",
     "metricName": "ClaimBench cost per test",
     "model": {
-      "canonicalModelId": null,
+      "canonicalModelId": "baselabs-groundhog-1",
       "profileId": null,
       "rawName": "decision/groundhog-1"
     },
@@ -11015,7 +11015,7 @@
     "metricId": "cost-per-test",
     "metricName": "ClaimBench cost per test",
     "model": {
-      "canonicalModelId": null,
+      "canonicalModelId": "typesafe-jev-1-13",
       "profileId": null,
       "rawName": "decision/jev-1.13.0"
     },
@@ -11059,7 +11059,7 @@
     "metricId": "cost-per-test",
     "metricName": "ClaimBench cost per test",
     "model": {
-      "canonicalModelId": null,
+      "canonicalModelId": "typesafe-jev-1-14",
       "profileId": null,
       "rawName": "decision/jev-1.14"
     },
@@ -11103,7 +11103,7 @@
     "metricId": "cost-per-test",
     "metricName": "ClaimBench cost per test",
     "model": {
-      "canonicalModelId": null,
+      "canonicalModelId": "baselabs-joey-1",
       "profileId": null,
       "rawName": "decision/joey-1"
     },
@@ -11147,7 +11147,7 @@
     "metricId": "cost-per-test",
     "metricName": "ClaimBench cost per test",
     "model": {
-      "canonicalModelId": null,
+      "canonicalModelId": "baselabs-mammoth-1",
       "profileId": null,
       "rawName": "decision/mammoth-1"
     },
@@ -11191,7 +11191,7 @@
     "metricId": "cost-per-test",
     "metricName": "ClaimBench cost per test",
     "model": {
-      "canonicalModelId": null,
+      "canonicalModelId": "inception-mercury-decide",
       "profileId": null,
       "rawName": "decision/mercury-decide"
     },
@@ -11235,7 +11235,7 @@
     "metricId": "cost-per-test",
     "metricName": "ClaimBench cost per test",
     "model": {
-      "canonicalModelId": null,
+      "canonicalModelId": "microsoft-microsoft-decision-1",
       "profileId": null,
       "rawName": "decision/microsoft-decision-1"
     },
@@ -11279,7 +11279,7 @@
     "metricId": "cost-per-test",
     "metricName": "ClaimBench cost per test",
     "model": {
-      "canonicalModelId": null,
+      "canonicalModelId": "microsoft-microsoft-decision-1-1",
       "profileId": null,
       "rawName": "decision/microsoft-decision-1.1"
     },
@@ -11367,7 +11367,7 @@
     "metricId": "cost-per-test",
     "metricName": "ClaimBench cost per test",
     "model": {
-      "canonicalModelId": null,
+      "canonicalModelId": "upstage-solar-decide",
       "profileId": null,
       "rawName": "decision/solar-decide"
     },
@@ -11411,7 +11411,7 @@
     "metricId": "cost-per-test",
     "metricName": "ClaimBench cost per test",
     "model": {
-      "canonicalModelId": null,
+      "canonicalModelId": "upstage-solar-decide-flash",
       "profileId": null,
       "rawName": "decision/solar-decide-flash"
     },
@@ -118815,7 +118815,7 @@
     "metricId": "cost-per-test",
     "metricName": "RollerCoasterTycoonBench cost per test",
     "model": {
-      "canonicalModelId": null,
+      "canonicalModelId": "baselabs-bison-1",
       "profileId": null,
       "rawName": "decision/bison-1"
     },
@@ -118859,7 +118859,7 @@
     "metricId": "cost-per-test",
     "metricName": "RollerCoasterTycoonBench cost per test",
     "model": {
-      "canonicalModelId": null,
+      "canonicalModelId": "scaledown-classify-1",
       "profileId": null,
       "rawName": "decision/classify-1"
     },
@@ -118903,7 +118903,7 @@
     "metricId": "cost-per-test",
     "metricName": "RollerCoasterTycoonBench cost per test",
     "model": {
-      "canonicalModelId": null,
+      "canonicalModelId": "cloudflare-clef",
       "profileId": null,
       "rawName": "decision/clef"
     },
@@ -118947,7 +118947,7 @@
     "metricId": "cost-per-test",
     "metricName": "RollerCoasterTycoonBench cost per test",
     "model": {
-      "canonicalModelId": null,
+      "canonicalModelId": "cloudflare-clef-omni",
       "profileId": null,
       "rawName": "decision/clef-omni"
     },
@@ -118991,7 +118991,7 @@
     "metricId": "cost-per-test",
     "metricName": "RollerCoasterTycoonBench cost per test",
     "model": {
-      "canonicalModelId": null,
+      "canonicalModelId": "liquid-d1-2",
       "profileId": null,
       "rawName": "decision/d1.2"
     },
@@ -119035,7 +119035,7 @@
     "metricId": "cost-per-test",
     "metricName": "RollerCoasterTycoonBench cost per test",
     "model": {
-      "canonicalModelId": null,
+      "canonicalModelId": "liquid-d1-2-ultra",
       "profileId": null,
       "rawName": "decision/d1.2-ultra"
     },
@@ -119079,7 +119079,7 @@
     "metricId": "cost-per-test",
     "metricName": "RollerCoasterTycoonBench cost per test",
     "model": {
-      "canonicalModelId": null,
+      "canonicalModelId": "liquid-d1-3-ultra",
       "profileId": null,
       "rawName": "decision/d1.3-ultra"
     },
@@ -119123,7 +119123,7 @@
     "metricId": "cost-per-test",
     "metricName": "RollerCoasterTycoonBench cost per test",
     "model": {
-      "canonicalModelId": null,
+      "canonicalModelId": "perplexity-decider-flash-v1-2",
       "profileId": null,
       "rawName": "decision/decider-flash-v1.2"
     },
@@ -119167,7 +119167,7 @@
     "metricId": "cost-per-test",
     "metricName": "RollerCoasterTycoonBench cost per test",
     "model": {
-      "canonicalModelId": null,
+      "canonicalModelId": "perplexity-decider-flash-v1-3",
       "profileId": null,
       "rawName": "decision/decider-flash-v1.3"
     },
@@ -119211,7 +119211,7 @@
     "metricId": "cost-per-test",
     "metricName": "RollerCoasterTycoonBench cost per test",
     "model": {
-      "canonicalModelId": null,
+      "canonicalModelId": "perplexity-decider-v1-2",
       "profileId": null,
       "rawName": "decision/decider-v1.2"
     },
@@ -119255,7 +119255,7 @@
     "metricId": "cost-per-test",
     "metricName": "RollerCoasterTycoonBench cost per test",
     "model": {
-      "canonicalModelId": null,
+      "canonicalModelId": "perplexity-decider-v1-3",
       "profileId": null,
       "rawName": "decision/decider-v1.3"
     },
@@ -119431,7 +119431,7 @@
     "metricId": "cost-per-test",
     "metricName": "RollerCoasterTycoonBench cost per test",
     "model": {
-      "canonicalModelId": null,
+      "canonicalModelId": "google-gemini-decision-1",
       "profileId": null,
       "rawName": "decision/gemini-decision-1"
     },
@@ -119519,7 +119519,7 @@
     "metricId": "cost-per-test",
     "metricName": "RollerCoasterTycoonBench cost per test",
     "model": {
-      "canonicalModelId": null,
+      "canonicalModelId": "baselabs-groundhog-1",
       "profileId": null,
       "rawName": "decision/groundhog-1"
     },
@@ -119563,7 +119563,7 @@
     "metricId": "cost-per-test",
     "metricName": "RollerCoasterTycoonBench cost per test",
     "model": {
-      "canonicalModelId": null,
+      "canonicalModelId": "typesafe-jev-1-13",
       "profileId": null,
       "rawName": "decision/jev-1.13.0"
     },
@@ -119607,7 +119607,7 @@
     "metricId": "cost-per-test",
     "metricName": "RollerCoasterTycoonBench cost per test",
     "model": {
-      "canonicalModelId": null,
+      "canonicalModelId": "typesafe-jev-1-14",
       "profileId": null,
       "rawName": "decision/jev-1.14"
     },

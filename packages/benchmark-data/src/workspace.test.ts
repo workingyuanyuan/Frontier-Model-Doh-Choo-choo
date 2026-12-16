@@ -229,6 +229,11 @@ describe('buildWorkspaceProduct', () => {
         profileIds: string[];
         modelIds: string[];
       }[];
+      decisionCohorts: {
+        id: string;
+        profileIds: string[];
+        modelIds: string[];
+      }[];
     };
     // The frontier is the first AA-ranked models that pass eligibility, up to
     // the coverage window; the AA family uses the first ten.
@@ -264,6 +269,25 @@ describe('buildWorkspaceProduct', () => {
           ),
         );
     expect(chooseDefaultCohort(aaPresets).id).toBe(product.defaultPresetId);
+    // The Decision group, when present, runs from 2 without gaps over the top
+    // of its window, which lists exactly the models its largest preset scores.
+    const decisionPresets = family('decision');
+    expect(
+      decisionPresets.map(({ targetModelCount }) => targetModelCount),
+    ).toEqual(decisionPresets.length ? sizes(decisionPresets.length + 1) : []);
+    expect(product.decisionWindow?.length ?? 0).toBe(
+      decisionPresets.length ? decisionPresets.length + 1 : 0,
+    );
+    decisionPresets.forEach((preset) =>
+      expect(
+        preset.leaderboard.map(({ profileId }) => profileId).sort(),
+      ).toEqual(
+        product
+          .decisionWindow!.slice(0, preset.targetModelCount)
+          .map(({ profileId }) => profileId)
+          .sort(),
+      ),
+    );
     // A coverage preset shares at least as many tests as the AA prefix of the
     // same size. On the whole window it scores every frontier model, though
     // it may pick other qualifying efforts.
@@ -290,9 +314,11 @@ describe('buildWorkspaceProduct', () => {
     for (const preset of product.presets) {
       const completeModels = completeModelsFor(preset.benchmarkIds);
       expect(preset.leaderboard).toHaveLength(preset.targetModelCount);
-      const cohort = [...artifact.cohorts, ...artifact.coverageCohorts].find(
-        ({ id }) => id === preset.id,
-      )!;
+      const cohort = [
+        ...artifact.cohorts,
+        ...artifact.coverageCohorts,
+        ...artifact.decisionCohorts,
+      ].find(({ id }) => id === preset.id)!;
       expect(
         preset.leaderboard.map(({ profileId }) => profileId).sort(),
       ).toEqual(cohort.profileIds.toSorted());

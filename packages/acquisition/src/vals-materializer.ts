@@ -109,6 +109,12 @@ export const APPROVED_VALS_BENCHMARKS: Readonly<
   // Approved 2026-12-10: Community benchmark built by Actively AI and hosted
   // on Vals (275 sales tasks). Other community pages stay unapproved.
   'community/salesbench': { benchmarkId: 'salesbench', role: 'ORGANIZER' },
+  // Approved 2026-12-16 with the Decision group: Vals' own decision-model
+  // benchmarks. ClaimBench (1,960 claims, supports / contradicts / says nothing
+  // about a 10-K excerpt) and RollerCoasterTycoonBench (a RollerCoaster Tycoon
+  // 2 park run for 96 weekly turns, mean score over three runs) accuracy.
+  claimbench: { benchmarkId: 'claimbench', role: 'ORGANIZER' },
+  rctbench: { benchmarkId: 'rctbench', role: 'ORGANIZER' },
 };
 
 /**

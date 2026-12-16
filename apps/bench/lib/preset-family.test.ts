@@ -30,7 +30,7 @@ const profiles = [
 ] as never;
 const preset = (
   id: string,
-  family: 'aa-frontier' | 'coverage',
+  family: 'aa-frontier' | 'coverage' | 'decision',
   modelIds: string[],
   profileOf: (modelId: string) => string = (modelId) => `${modelId}-max`,
 ) => ({
@@ -130,5 +130,44 @@ describe('preset families', () => {
     expect(
       presetForFamily(presets, active('coverage-4'), 'aa-frontier')!.id,
     ).toBe('aa-top-4');
+  });
+
+  it('reads a decision preset against its own window and gives it no counterpart', () => {
+    // d1 is a decision model outside the frontier window; m2 is in both.
+    const decision = preset(
+      'decision-2',
+      'decision',
+      ['d1', 'm2'],
+      (modelId) => (modelId === 'd1' ? 'd1-default' : `${modelId}-max`),
+    );
+    const withDecision = {
+      ...product,
+      presets: [...presets, decision],
+      decisionWindow: [
+        { modelId: 'd1', profileId: 'd1-default', decisionIndexScore: 80 },
+        { modelId: 'm2', profileId: 'm2-max', decisionIndexScore: 70 },
+      ],
+    };
+    const scope = presetScope(withDecision, 'decision-2')!;
+    expect(scope).toMatchObject({
+      family: 'decision',
+      windowSize: 2,
+      omitted: [],
+      counterpartId: null,
+      effortChanges: [],
+    });
+    expect(presetScopeSentence(scope, 2)).toMatch(/^AA decision: the top 2 /u);
+    // The frontier families never point at the decision group.
+    expect(presetScope(withDecision, 'aa-top-2')!.counterpartId).toBe(
+      'coverage-2',
+    );
+    // Switching keeps the nearest count the decision group has.
+    expect(
+      presetForFamily(
+        withDecision.presets,
+        presets.find((p) => p.id === 'aa-top-4')!,
+        'decision',
+      )!.id,
+    ).toBe('decision-2');
   });
 });

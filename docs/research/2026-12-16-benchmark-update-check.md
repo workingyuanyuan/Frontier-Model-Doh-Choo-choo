@@ -5,7 +5,7 @@
 - **AA 與 Vals 首次收錄 `DeepSeek-V4.1-Flash-1214`**：AA Intelligence Index 40.64，Vals Index 61.46%（35 個模型中第 14）。全部解析到 12-15 登記的 1214。
 - **AA Intelligence Index 出現 `Gemma 4 12B (Reasoning)`**：依 Google 官方模型卡與發布文登記為 `google-gemma-4-12b`。
 - **集合都沒有變**：新成績的模型都不在前幾名，預設集合 `aa-top-8` 的名次與分數不變。詳見[刷新報告](../refresh/2026-12-16.md)。
-- **Google 推出 Gemini Decision 2**（決策模型）：同類模型沒有追蹤，沒有登記，是否追蹤由使用者決定。
+- **Google 推出 Gemini Decision 2**（決策模型）：使用者當天決定追蹤決策模型，另開 Decision 集合，見[決策模型刷新報告](../refresh/2026-12-16-decision-models.md)。
 - **ATLAS-Finance-AA 沒有變化**；**`Ergo 1.0 (12/11/26)` 仍沒有 Amazon 官方證據**。
 
 ## 範圍與基準
@@ -43,7 +43,7 @@
   - AA 有「Gemma 4 12B (Reasoning)」與「(Non-reasoning)」的成績，今天第一次出現在 Intelligence Index（3.43）。AGENTS.md 要求 Index 上的名稱都要登記或記錄決定。
   - 官方證據：Google 官方 HF 模型卡 `google/gemma-4-12B-it`（Gemma 4 有 E2B、E4B、12B、26B A4B、31B 五種尺寸），以及 Google 部落格〈Introducing Gemma 4 12B〉（`datePublished` 2026-06-03）。已存到 `web/evidence/`。
   - 已在 `models.json` 新增 `google-gemma-4-12b`，AA 45 列因此解析到它。它不在前幾名，不影響集合。
-- **Gemini Decision 2（Google，2026-12-15）**：Google 部落格「Today, we're releasing Gemini Decision 2, our latest decision model」，在 AA Decision Index 79 分並列第一，輸入每百萬 token $0.10、輸出不收費。這是決策（分類型）模型，同類的 Gemini Decision 1、Clef 2 都沒有追蹤，這次沒有登記；是否追蹤由使用者決定。官方頁已存到 `web/evidence/`。
+- **Gemini Decision 2（Google，2026-12-15）**：Google 部落格「Today, we're releasing Gemini Decision 2, our latest decision model」，在 AA Decision Index 79 分並列第一，輸入每百萬 token $0.10、輸出不收費。這是決策（分類型）模型，同類的 Gemini Decision 1、Clef 2 都沒有追蹤，早上沒有登記；使用者同日決定追蹤，見[決策模型刷新報告](../refresh/2026-12-16-decision-models.md)。官方頁已存到 `web/evidence/`。
 - **`Ergo 1.0 (12/11/26)`（Vals）**：Bedrock model card 仍寫「Model launch date: December 1, 2026」，只新增固定推理檔位的說明；AWS What's New 已沒有 Ergo 的項目；HF `Amazon-FMR` 沒有更新。繼續不對應。
 - **不是新的追蹤對象**：Lyria 4（Google 音樂模型）、Nemotron 3.5 Decision（NVIDIA 決策模型）、Drex Max v2（Nace.AI，Vals ClaimBench）。Qwen3.8 Flash Next 今天上 OpenRouter，但早已登記。Muse Ember 1.1、Muse Spark Open 是既有模型，今天新出現在 Vals Index。
 

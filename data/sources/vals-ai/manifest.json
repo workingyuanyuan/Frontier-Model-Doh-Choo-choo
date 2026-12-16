@@ -4,6 +4,7 @@
   "benchmarkIds": [
     "a2j",
     "autoform-hard",
+    "claimbench",
     "code-migration",
     "corpfin",
     "cua-bench-work",
@@ -22,6 +23,7 @@
     "programbench",
     "proofbench",
     "public-benefits-bench",
+    "rctbench",
     "salesbench",
     "skillsbench",
     "swe-bench",

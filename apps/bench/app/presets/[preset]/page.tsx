@@ -53,6 +53,7 @@ export default async function PresetPage({ params }: Props) {
   const { benchmarkDimensions, product } = loadProductVersion();
   const presets = projectPresets(product, benchmarkDimensions);
   const projection = presets.find(({ preset }) => preset.id === presetId)!;
+  const isDecision = projection.preset.family === 'decision';
   const { preset, dimensionIds } = projection;
   const dashboard = preset.isDefault
     ? sitePath('')
@@ -73,9 +74,12 @@ export default async function PresetPage({ params }: Props) {
         <p className="eyebrow">Preset {preset.id}</p>
         <h1>Frontier model leaderboard</h1>
         <p>
-          {preset.modelCount} frontier language models ranked on the{' '}
-          {preset.benchmarkCount} benchmarks every model in this set has in
-          common.
+          {preset.modelCount}{' '}
+          {preset.family === 'decision'
+            ? 'models from the AA Decision Index'
+            : 'frontier language models'}{' '}
+          ranked on the {preset.benchmarkCount} benchmarks every model in this
+          set has in common.
           {preset.isDefault
             ? ' This is the default view of the dashboard.'
             : ''}{' '}
@@ -116,10 +120,12 @@ export default async function PresetPage({ params }: Props) {
         <section className="panel static-panel" aria-labelledby="leaderboard">
           <h2 id="leaderboard">Leaderboard</h2>
           <p>
-            {LEADERBOARD_NOTE} Scores are 0–100 and higher is better. Frontier #
-            is the model&apos;s position in the AA-ordered frontier window. Each
-            evidence file lists every measurement behind the row with its source
-            URL.
+            {LEADERBOARD_NOTE} Scores are 0–100 and higher is better.{' '}
+            {isDecision
+              ? 'Decision # is the model\u2019s position in the window ordered by AA Decision Index.'
+              : 'Frontier # is the model\u2019s position in the AA-ordered frontier window.'}{' '}
+            Each evidence file lists every measurement behind the row with its
+            source URL.
           </p>
           <div className="table-scroll">
             <table className="static-table" data-static-table="leaderboard">
@@ -127,7 +133,9 @@ export default async function PresetPage({ params }: Props) {
                 <tr>
                   <th scope="col">Rank</th>
                   <th scope="col">Model</th>
-                  <th scope="col">Frontier #</th>
+                  <th scope="col">
+                    {isDecision ? 'Decision #' : 'Frontier #'}
+                  </th>
                   <th scope="col">Provider</th>
                   <th scope="col">Reasoning effort</th>
                   <th scope="col">Overall</th>
@@ -145,7 +153,11 @@ export default async function PresetPage({ params }: Props) {
                   <tr key={row.profileId} data-profile-id={row.profileId}>
                     <td>{row.rank ?? 'N/A'}</td>
                     <th scope="row">{row.modelName}</th>
-                    <td>{row.frontierWindowRank ?? 'N/A'}</td>
+                    <td>
+                      {(isDecision
+                        ? row.decisionWindowRank
+                        : row.frontierWindowRank) ?? 'N/A'}
+                    </td>
                     <td>{row.providerId}</td>
                     <td>{row.reasoningEffort}</td>
                     <td>

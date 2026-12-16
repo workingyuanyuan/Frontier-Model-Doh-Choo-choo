@@ -38,6 +38,16 @@ preset ID 依模型數固定為 `aa-top-N`（使用者 2026-11-18 裁決：前 8
 - **預設**：網站預設仍是前沿集合（`defaultPresetId` 依上節規則）；切換集合時保留模型數；另一組沒有該模型數時（例如從 `coverage-20` 切到前沿集合），改用最接近的模型數，同距時取較大者。
 - 產物：`frontier-set.json` 的 `coverageCohorts`，每組保存模型、實際使用的 profiles、各模型的代表 profiles、benchmark 與逐列 evidence。
 
+## Decision 集合
+
+使用者 2026-12-16 裁決新增第三組集合，追蹤 decision model（對固定答案集的每個選項回傳機率、不寫文字的模型），排行榜以 Frontier／Coverage／Decision 切換。
+
+- **排名依據**：同一次 AA 快照的 Artificial Analysis Decision Index（目前 v2.1），所有參賽者一起排名，decision model 與語言模型都算。同一模型取 Decision Index 最高的 profile（最佳名次的 profile）。指數只用來排名，不計分；計分用它的六項組成測試（見 [BENCHMARK_DIMENSION_MAPPING.md](BENCHMARK_DIMENSION_MAPPING.md#2026-12-16-decision-benchmarks)）。
+- **資格**：名稱解析到已登記的模型身分，且該 profile 至少有一項可計分的 AA decision 組成成績。**不**套用前沿集合的「2 個獨立組織」條件。未解析身分的名稱記錄在 audit 的 `decision.unresolved`（連同指數分數），不合格的已解析模型記錄在 `decision.skipped`；兩者都不停止建置，因為 decision model 的身分由使用者另行登記。
+- **窗口與 ID**：依指數名次取最多前 10 個合格模型。`decision-N`，N 從 2 起逐一建立，每個 N 是窗口前 N 名，各有自己的共同合格測試（包括六項 decision 測試以外、所有成員共有的測試）。遇到第一個沒有共同合格測試的 N 即停止，之後的 N 不建立；合格模型少於 2 個時不建立 Decision 集合，畫面不出現 Decision 切換。
+- **預設與切換**：網站預設不變（前沿集合，`defaultPresetId` 依「模型資格」規則）。切換集合沿用最接近模型數的規則；Decision 集合不標示「與前沿集合相同模型」。
+- 產物：`frontier-set.json` 的 `decision`（窗口、略過與未解析）與 `decisionCohorts`；audit 的 `decision` 另記各 cohort 的模型數及停止原因；產品的 `decisionWindow` 保存窗口中已有集合的模型及指數分數。
+
 資料缺少可比較版本、前十名身分未解析或樣本不足時，停止產品建置。
 AA 綜合指標用於選模，不作為能力維度的計分測試。預設 profile 採該模型的代表 profile；
 不同來源的成績經既有 profile 政策對齊，每個 profile 必須自身持有全部共同測試。

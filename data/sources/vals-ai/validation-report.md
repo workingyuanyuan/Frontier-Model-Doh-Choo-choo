@@ -10,13 +10,13 @@
 | Benchmark slugs discovered from index | 76 |
 | Benchmark pages with BenchmarkView data | 70 |
 | CandidateResults | 4065 |
-| Included CandidateResults | 2280 |
-| Excluded CandidateResults | 1785 |
+| Included CandidateResults | 2340 |
+| Excluded CandidateResults | 1725 |
 | Non-percent raw scores retained without normalization | 17 |
 | CostRecords retained | 3910 |
 | Included vals_index CostRecords | 34 |
-| Canonically unresolved rows | 1914 |
-| Distinct canonically unresolved models | 289 |
+| Canonically unresolved rows | 1871 |
+| Distinct canonically unresolved models | 261 |
 
 ## Per-page completeness
 
@@ -27,7 +27,7 @@
 | `autoform_hard` | 11 | APPROVED |
 | `biomysterybench` | 39 | EXCLUDED |
 | `case_law_v2` | 54 | EXCLUDED |
-| `claimbench` | 40 | EXCLUDED |
+| `claimbench` | 40 | APPROVED |
 | `code-migration` | 79 | APPROVED |
 | `code-migration-v1-1` | 33 | EXCLUDED |
 | `community/audio_deepfake_detection` | 10 | EXCLUDED |
@@ -71,7 +71,7 @@
 | `proof_bench` | 57 | APPROVED |
 | `public-benefits-bench` | 52 | APPROVED |
 | `public-benefits-bench-v1` | 13 | EXCLUDED |
-| `rctbench` | 20 | EXCLUDED |
+| `rctbench` | 20 | APPROVED |
 | `robo_bench` | 29 | EXCLUDED |
 | `rsi_index` | 0 | EXCLUDED |
 | `sage` | 32 | EXCLUDED |
@@ -107,6 +107,7 @@ Every parsed page passed the strict `metadata.total_models === Object.keys(tasks
 |---|---|---|
 | `a2j` | `a2j` | ORGANIZER |
 | `autoform_hard` | `autoform-hard` | ORGANIZER |
+| `claimbench` | `claimbench` | ORGANIZER |
 | `code-migration` | `code-migration` | ORGANIZER |
 | `community/salesbench` | `salesbench` | ORGANIZER |
 | `corp_fin_v2` | `corpfin` | ORGANIZER |
@@ -126,6 +127,7 @@ Every parsed page passed the strict `metadata.total_models === Object.keys(tasks
 | `programbench` | `programbench` | ORGANIZER |
 | `proof_bench` | `proofbench` | ORGANIZER |
 | `public-benefits-bench` | `public-benefits-bench` | ORGANIZER |
+| `rctbench` | `rctbench` | ORGANIZER |
 | `reverse_eng` | `reverse-eng` | ORGANIZER |
 | `skillsbench` | `skillsbench` | INDEPENDENT |
 | `swebench` | `swe-bench` | INDEPENDENT |
@@ -145,7 +147,6 @@ Roles are decided benchmark by benchmark: Vals-owned benchmark programs are ORGA
 - `aime`
 - `biomysterybench`
 - `case_law_v2`
-- `claimbench`
 - `code-migration-v1-1`
 - `community/audio_deepfake_detection`
 - `community/collaborative_intelligence`
@@ -170,7 +171,6 @@ Roles are decided benchmark by benchmark: Vals-owned benchmark programs are ORGA
 - `mysterymechanism`
 - `poker_agent`
 - `public-benefits-bench-v1`
-- `rctbench`
 - `robo_bench`
 - `rsi_index`
 - `sage`
@@ -199,7 +199,6 @@ Unapproved pages whose `accuracy` field is not a 0–100 percentage (currently A
 ## Newly discovered since the reviewed table
 
 - `biomysterybench` (not auto-promoted)
-- `claimbench` (not auto-promoted)
 - `code-migration-v1-1` (not auto-promoted)
 - `community/audio_deepfake_detection` (not auto-promoted)
 - `community/collaborative_intelligence` (not auto-promoted)
@@ -216,7 +215,6 @@ Unapproved pages whose `accuracy` field is not a 0–100 percentage (currently A
 - `mental-health` (not auto-promoted)
 - `mysterymechanism` (not auto-promoted)
 - `public-benefits-bench-v1` (not auto-promoted)
-- `rctbench` (not auto-promoted)
 - `robo_bench` (not auto-promoted)
 - `rsi_index` (not auto-promoted)
 - `science_index` (not auto-promoted)
@@ -307,40 +305,12 @@ Effort uses the first source-declared value (`reasoning_effort`, otherwise `comp
 - cohere/command-r
 - cohere/command-r-plus
 - cursor/composer-2.5
-- decision/bison-1
-- decision/classify-1
-- decision/clef
-- decision/clef-2
-- decision/clef-flash
-- decision/clef-omni
-- decision/d1
-- decision/d1-ultra
-- decision/d1.2
-- decision/d1.2-ultra
-- decision/d1.3-ultra
-- decision/decider-flash-v1.2
-- decision/decider-flash-v1.3
 - decision/decider-v1.1-27b
-- decision/decider-v1.2
-- decision/decider-v1.3
 - decision/drex-max
-- decision/drex-max-v2
 - decision/drex-v1.5
 - decision/drex-v2.0
-- decision/elephant-1
-- decision/gemini-decision-1
 - decision/gpt-6-luna
-- decision/groundhog-1
-- decision/jev-1.13.0
-- decision/jev-1.14
-- decision/joey-1
-- decision/mammoth-1
-- decision/mercury-decide
-- decision/microsoft-decision-1
-- decision/microsoft-decision-1.1
 - decision/qwen-decision-model
-- decision/solar-decide
-- decision/solar-decide-flash
 - decision/tev1-4b-experimental
 - deepgram/flux-general-en
 - deepgram/nova-3-streaming
@@ -540,6 +510,7 @@ Effort uses the first source-declared value (`reasoning_effort`, otherwise `comp
 |---|---|---|---|
 | `a2j` | `a2j` | knowledge | reasoning, language |
 | `autoform_hard` | `autoform-hard` | reasoning | coding |
+| `claimbench` | `claimbench` | comprehension | knowledge |
 | `code-migration` | `code-migration` | coding | agentic, reasoning |
 | `community/salesbench` | `salesbench` | agentic | language, reasoning |
 | `corp_fin_v2` | `corpfin` | comprehension | reasoning, knowledge |
@@ -559,6 +530,7 @@ Effort uses the first source-declared value (`reasoning_effort`, otherwise `comp
 | `programbench` | `programbench` | coding | agentic, reasoning |
 | `proof_bench` | `proofbench` | reasoning | coding |
 | `public-benefits-bench` | `public-benefits-bench` | agentic | knowledge, language |
+| `rctbench` | `rctbench` | agentic | reasoning |
 | `reverse_eng` | `reverse-eng` | agentic | reasoning, coding |
 | `skillsbench` | `skillsbench` | agentic | coding, language |
 | `swebench` | `swe-bench` | coding | agentic, reasoning |
@@ -579,7 +551,7 @@ The N3a user ruling remains authoritative. The deferred multimodal watchlist inc
 | Benchmark slugs discovered from index | 76 | 76 | +0 |
 | CandidateResults | 4065 | 4065 | +0 |
 | CostRecords retained | 3910 | 3910 | +0 |
-| Canonically unresolved rows | 1914 | 1914 | +0 |
+| Canonically unresolved rows | 1914 | 1871 | -43 |
 
 Previous content-addressed artifacts remain preserved; this report compares the prior tracked snapshot with the refreshed snapshot.
 
@@ -1010,6 +982,49 @@ This tagged section is generated deterministically for `vals-ai`. Raw `profile.e
 | alibaba/qwen3.7-plus | `vals-ai:terminal-bench-2-1:alibaba-qwen3-7-plus` | — | `default` | — | — |
 | alibaba/qwen3.7-plus | `vals-ai:vals-multimodal-index:alibaba-qwen3-7-plus` | — | `default` | — | — |
 | alibaba/qwen3.7-plus | `vals-ai:vibe-code-bench:alibaba-qwen3-7-plus` | — | `default` | — | — |
+| decision/bison-1 | `vals-ai:claimbench:decision-bison-1` | — | `default` | — | — |
+| decision/bison-1 | `vals-ai:rctbench:decision-bison-1` | — | `default` | — | — |
+| decision/classify-1 | `vals-ai:claimbench:decision-classify-1` | — | `default` | — | — |
+| decision/classify-1 | `vals-ai:rctbench:decision-classify-1` | — | `default` | — | — |
+| decision/clef | `vals-ai:claimbench:decision-clef` | — | `default` | — | — |
+| decision/clef | `vals-ai:rctbench:decision-clef` | — | `default` | — | — |
+| decision/clef-2 | `vals-ai:claimbench:decision-clef-2` | — | `default` | — | — |
+| decision/clef-flash | `vals-ai:claimbench:decision-clef-flash` | — | `default` | — | — |
+| decision/clef-omni | `vals-ai:claimbench:decision-clef-omni` | — | `default` | — | — |
+| decision/clef-omni | `vals-ai:rctbench:decision-clef-omni` | — | `default` | — | — |
+| decision/d1 | `vals-ai:claimbench:decision-d1` | — | `default` | — | — |
+| decision/d1-ultra | `vals-ai:claimbench:decision-d1-ultra` | — | `default` | — | — |
+| decision/d1.2 | `vals-ai:claimbench:decision-d1-2` | — | `default` | — | — |
+| decision/d1.2 | `vals-ai:rctbench:decision-d1-2` | — | `default` | — | — |
+| decision/d1.2-ultra | `vals-ai:claimbench:decision-d1-2-ultra` | — | `default` | — | — |
+| decision/d1.2-ultra | `vals-ai:rctbench:decision-d1-2-ultra` | — | `default` | — | — |
+| decision/d1.3-ultra | `vals-ai:claimbench:decision-d1-3-ultra` | — | `default` | — | — |
+| decision/d1.3-ultra | `vals-ai:rctbench:decision-d1-3-ultra` | — | `default` | — | — |
+| decision/decider-flash-v1.2 | `vals-ai:claimbench:decision-decider-flash-v1-2` | — | `default` | — | — |
+| decision/decider-flash-v1.2 | `vals-ai:rctbench:decision-decider-flash-v1-2` | — | `default` | — | — |
+| decision/decider-flash-v1.3 | `vals-ai:claimbench:decision-decider-flash-v1-3` | — | `default` | — | — |
+| decision/decider-flash-v1.3 | `vals-ai:rctbench:decision-decider-flash-v1-3` | — | `default` | — | — |
+| decision/decider-v1.2 | `vals-ai:claimbench:decision-decider-v1-2` | — | `default` | — | — |
+| decision/decider-v1.2 | `vals-ai:rctbench:decision-decider-v1-2` | — | `default` | — | — |
+| decision/decider-v1.3 | `vals-ai:claimbench:decision-decider-v1-3` | — | `default` | — | — |
+| decision/decider-v1.3 | `vals-ai:rctbench:decision-decider-v1-3` | — | `default` | — | — |
+| decision/drex-max-v2 | `vals-ai:claimbench:decision-drex-max-v2` | — | `default` | — | — |
+| decision/elephant-1 | `vals-ai:claimbench:decision-elephant-1` | — | `default` | — | — |
+| decision/gemini-decision-1 | `vals-ai:claimbench:decision-gemini-decision-1` | — | `default` | — | — |
+| decision/gemini-decision-1 | `vals-ai:rctbench:decision-gemini-decision-1` | — | `default` | — | — |
+| decision/groundhog-1 | `vals-ai:claimbench:decision-groundhog-1` | — | `default` | — | — |
+| decision/groundhog-1 | `vals-ai:rctbench:decision-groundhog-1` | — | `default` | — | — |
+| decision/jev-1.13.0 | `vals-ai:claimbench:decision-jev-1-13-0` | — | `default` | — | — |
+| decision/jev-1.13.0 | `vals-ai:rctbench:decision-jev-1-13-0` | — | `default` | — | — |
+| decision/jev-1.14 | `vals-ai:claimbench:decision-jev-1-14` | — | `default` | — | — |
+| decision/jev-1.14 | `vals-ai:rctbench:decision-jev-1-14` | — | `default` | — | — |
+| decision/joey-1 | `vals-ai:claimbench:decision-joey-1` | — | `default` | — | — |
+| decision/mammoth-1 | `vals-ai:claimbench:decision-mammoth-1` | — | `default` | — | — |
+| decision/mercury-decide | `vals-ai:claimbench:decision-mercury-decide` | — | `default` | — | — |
+| decision/microsoft-decision-1 | `vals-ai:claimbench:decision-microsoft-decision-1` | — | `default` | — | — |
+| decision/microsoft-decision-1.1 | `vals-ai:claimbench:decision-microsoft-decision-1-1` | — | `default` | — | — |
+| decision/solar-decide | `vals-ai:claimbench:decision-solar-decide` | — | `default` | — | — |
+| decision/solar-decide-flash | `vals-ai:claimbench:decision-solar-decide-flash` | — | `default` | — | — |
 | google/gemini-3-pro-preview | `vals-ai:livecodebench:google-gemini-3-pro-preview` | — | `default` | — | — |
 | google/gemini-3-pro-preview | `vals-ai:mmlu-pro:google-gemini-3-pro-preview` | — | `default` | — | — |
 | google/gemini-3-pro-preview | `vals-ai:poker-agent:google-gemini-3-pro-preview` | — | `default` | — | — |

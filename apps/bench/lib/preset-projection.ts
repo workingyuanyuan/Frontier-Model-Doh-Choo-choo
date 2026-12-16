@@ -77,6 +77,8 @@ export interface PresetLeaderboardRow {
   modelName: string;
   /** 1-based position in the AA-ordered frontier window. */
   frontierWindowRank: number | null;
+  /** 1-based position in the AA Decision Index-ordered decision window. */
+  decisionWindowRank: number | null;
   providerId: string;
   profileId: string;
   reasoningEffort: string;
@@ -131,10 +133,14 @@ export const projectPreset = (
 ): PresetProjection | null => {
   const scope = presetScope(product, presetId);
   if (!scope) return null;
-  const windowRankOf = (modelId: string): number | null => {
-    const index = product.frontier.findIndex((row) => row.modelId === modelId);
-    return index === -1 ? null : index + 1;
-  };
+  const rankIn =
+    (window: readonly { modelId: string }[]) =>
+    (modelId: string): number | null => {
+      const index = window.findIndex((row) => row.modelId === modelId);
+      return index === -1 ? null : index + 1;
+    };
+  const windowRankOf = rankIn(product.frontier);
+  const decisionRankOf = rankIn(product.decisionWindow ?? []);
   const main = mainScreenProduct(
     withActivePreset(toDashboardProduct(product), presetId),
   );
@@ -173,6 +179,7 @@ export const projectPreset = (
         modelId: row.modelId,
         modelName: profile?.baseModelName ?? row.modelId,
         frontierWindowRank: windowRankOf(row.modelId),
+        decisionWindowRank: decisionRankOf(row.modelId),
         providerId: profile?.providerId ?? 'unknown',
         profileId: row.profileId,
         reasoningEffort: profile ? getProfileIdentity(profile) : 'unknown',

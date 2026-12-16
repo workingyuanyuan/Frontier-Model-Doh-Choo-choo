@@ -111,7 +111,7 @@
     "id": "sha256:79d882ee241876b20836f932bbb53ee92dbcf54a78af18dc138387a218283deb",
     "mediaType": "application/json",
     "metadata": {
-      "approvedForScoring": false,
+      "approvedForScoring": true,
       "benchmarkSlug": "claimbench",
       "benchmarkViewAvailable": true,
       "captureScope": "official BenchmarkViewLoader JSON",
@@ -888,7 +888,7 @@
     "id": "sha256:c912c7374ce3c2c78f8f747a8500377ff7382e5b3b720ab63017819a4ba10c4d",
     "mediaType": "application/json",
     "metadata": {
-      "approvedForScoring": false,
+      "approvedForScoring": true,
       "benchmarkSlug": "rctbench",
       "benchmarkViewAvailable": true,
       "captureScope": "official BenchmarkViewLoader JSON",
@@ -1534,7 +1534,7 @@
     "id": "sha256:08a17dbd342db342a5bee4785ef27597009913b148c92653922df6dc02044338",
     "mediaType": "text/html",
     "metadata": {
-      "approvedForScoring": false,
+      "approvedForScoring": true,
       "benchmarkSlug": "claimbench",
       "benchmarkViewAvailable": true,
       "captureScope": "official Vals BenchmarkView Astro island and visible methodology page"
@@ -2313,7 +2313,7 @@
     "id": "sha256:1750f9ce7adcbd482407c5323278a9d5898ca1f1d5baab9a0f6694970e695745",
     "mediaType": "text/html",
     "metadata": {
-      "approvedForScoring": false,
+      "approvedForScoring": true,
       "benchmarkSlug": "rctbench",
       "benchmarkViewAvailable": true,
       "captureScope": "official Vals BenchmarkView Astro island and visible methodology page"

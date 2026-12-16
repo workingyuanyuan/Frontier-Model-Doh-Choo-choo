@@ -2,7 +2,7 @@
 
 ## 前沿集合政策產物
 
-正式產品使用 `pnpm data:build-current` 建置。此指令會重新判定 AA 前沿集合並套用 v2 分類及品質政策，產生兩組拉桿集合：前沿 `aa-top-N`（2～10 個模型）與測試覆蓋最佳化 `coverage-N`（2～窗口大小，窗口最多 20 個模型）；預設集合從前沿集合前 8 名（`aa-top-8`）開始，共同測試數相同時延伸，規則見[前沿政策](FRONTIER_POLICY.md#模型資格)。排名資料驗證失敗時停止。
+正式產品使用 `pnpm data:build-current` 建置。此指令會重新判定 AA 前沿集合並套用 v2 分類及品質政策，產生三組拉桿集合：前沿 `aa-top-N`（2～10 個模型）、測試覆蓋最佳化 `coverage-N`（2～窗口大小，窗口最多 20 個模型）與 Decision `decision-N`（依 AA Decision Index，2～最多 10 個模型）；預設集合從前沿集合前 8 名（`aa-top-8`）開始，共同測試數相同時延伸，規則見[前沿政策](FRONTIER_POLICY.md#模型資格)。排名資料驗證失敗時停止。
 
 依 [前沿政策](FRONTIER_POLICY.md)，`pnpm data:generate-frontier-set` 會產生 `data/derived/frontier-set.json` 及同目錄的 `frontier-selection-audit.json`。`data/mappings/` 只放人工審核的政策，`data/derived/` 只放生成結果。產品建置在記憶體中重算同一份集合，由本次 cohorts 建立 display set 並算出產品，全部成功後才一起寫入這兩份檔案與 `current.json`。日常資料發布統一透過 `pnpm data:release` 依序執行來源與證據核對、前沿集合產生與 audit 狀態檢查、產品重建、可重現性驗證、靜態網站建置與 e2e 測試；集合與產品差異的人工審閱移至事後的刷新報告。完整輸入、寫入範圍與停止條件見 §3。
 
@@ -130,7 +130,7 @@ HTML。ESLint 會攔截 adapter 直接使用 fetch 或底層網路／ZIP 套件�
 來源快照與成本使用相同 materializer：
 
 ```bash
-pnpm --filter @llm-bench/acquisition materialize:artificial-analysis -- --visual-profile-count=<count>
+pnpm --filter @llm-bench/acquisition materialize:artificial-analysis -- --visual-profile-count=<count> --visual-decision-model-count=<count>
 pnpm --filter @llm-bench/acquisition materialize:livebench -- --visual-profile-count=<2.0 rows> --visual-v1-profile-count=<1.0 rows>
 pnpm --filter @llm-bench/acquisition materialize:deepswe -- --visual-model-count=<count>
 pnpm --filter @llm-bench/acquisition materialize:maxxbench -- --visual-row-count=<count>
@@ -228,6 +228,8 @@ pnpm --filter @llm-bench/acquisition materialize:vendor-releases -- --openai-cap
 `/models/<slug>` detail payload；`ARTIFICIAL_ANALYSIS_API_KEY` 僅從 gitignored
 `.env.local` 讀取，官方 API 失效時記錄 warning，不阻斷頁面管道。
 
+AA Decision Index（2026-12-16 起）：同一命令另擷取 `/evaluations/artificial-analysis-decision-index` 與六個組成評測頁，讀取頁面 payload 的 `contestants` 陣列。`--visual-decision-model-count` 是渲染後 Decision Index 頁 Models 選單「N of M models」中的 M（decision model 總數，語言模型不計入）；腳本比對 index 頁 `kind` 為 `decisionModel` 的 contestants 數，不符即停止。每項組成成績取自該評測自己的頁面，並與 index 頁同一欄位逐值核對，結果寫入 validation report 的「Decision Index and decision evaluations」一節（含未解析身分的名稱）。語言模型依名稱與 effort 後綴解析；decision model 只做名稱完全相同的對應，不帶 effort，例如「GPT-6 Luna (Decisions)」不會對到 GPT-6 Luna。未解析的名稱由使用者以官方證據登記，不阻斷匯入。
+
 AA-Briefcase 排行榜與保留：2026-11-14 起 AA 的 model detail payload 只提供 Briefcase Elo（`briefcaseBreakdown.overall`），不再有 `rubricPassRate`。`/evaluations/aa-briefcase` 的 profile 列只有部分帶 `briefcaseBreakdown.rubricPassRate`，完整 rubric 在同頁的排行榜表（`"models":[{id, name, rubricPassRate, releaseDate…}]`），每列只有內部 UUID、沒有 slug。解析器另外擷取這張表（`extractArtificialAnalysisLeaderboardRows`），profile 列沒有 rubric 時，才以 AA 自己的顯示名稱做**完全相同**比對：恰好對到一個已擷取的 profile slug、且雙方都有發布日時日期相同，才採用排行榜的值，`sourceUrl` 與 Evidence 指向該評測頁；同名多個 slug、同一 slug 被列兩次、日期不符或對不到的列一律不採用，也不推論身分。採用、不一致與未對上的數量寫入 validation report 的「AA-Briefcase leaderboard join」一節。排行榜仍沒有值時，依「來源移除欄位時保留既有資料」，刷新會把前一份快照中的 `aa-briefcase` rubric 列原樣帶入（分數、`observedAt`、Evidence 不變，Evidence 記錄一併留在 evidence index），條件是：本次擷取沒有同 ID 的列、同一 profile slug 本次仍是現役 profile（未刪除、在 release-date 範圍內、通過 newest-build 篩選），且本次沒有其他 rubric 列已涵蓋同一 canonical model 與 effort。本次有值一律採本次；AA 已不列出或已篩除的 profile 不保留。2026-12-10 起 `critpt-v2`（Full Set accuracy）也套用同一規則：AA 改版後每個 evaluation 頁只為自己的 benchmark 提供通用的 `score`，其他頁不再附具名欄位 `critptAgentic`，只有 CritPt 頁的 `initialModels` 清單（`slug=critpt-v2`；`critpt-v2-hard` 為 Hard Subset，不讀）仍有 Full Set 成績，未列在該清單的現役 profile 因此沿用前一份快照的列。只適用 `aa-briefcase` 與 `critpt-v2`，其他 AA benchmark 缺值仍保持缺值。預設以工作區前一份快照為基準；若本任務已先跑過一次 AA 而覆蓋快照，加 `--baseline-directory=<匯入前保存的 data/sources/artificial-analysis 目錄>`。本次觀測與保留列數寫入 manifest notes 與 validation report 的「AA-Briefcase rows retained」「CritPt v2 rows retained」兩節；離線重播（`materialize:snapshots`）套用相同保留並重寫這兩節。
 
 Frontier Code 來源有兩個不同的 benchmark：FrontierCode 2.0（`frontier-code-2-0`）
@@ -303,7 +305,7 @@ EBR-bench (before practice) 沒有 export 檔，`materialize:epoch` 直接從同
 
 ## 3. 重產集合與建立目前版本
 
-正式流程依 [前沿政策](FRONTIER_POLICY.md) 從已保存快照依同版 AA Intelligence Index 排名，取最多前二十個具備至少 2 個獨立組織成績的合格模型作為窗口，對前 2～10 名各自求共同合格測試，並為每個 N（2～窗口大小）從整個窗口挑出共同合格測試最多的 N 個模型及其合格 effort。每組 cohort 保存模型、所用 profiles、benchmark 與逐列 evidence，產品以這些 cohorts 建立 presets，ID 為 `aa-top-N` 與 `coverage-N`；實際預設集合記錄在 `defaultPresetId`。
+正式流程依 [前沿政策](FRONTIER_POLICY.md) 從已保存快照依同版 AA Intelligence Index 排名，取最多前二十個具備至少 2 個獨立組織成績的合格模型作為窗口，對前 2～10 名各自求共同合格測試，並為每個 N（2～窗口大小）從整個窗口挑出共同合格測試最多的 N 個模型及其合格 effort。每組 cohort 保存模型、所用 profiles、benchmark 與逐列 evidence，另依同一快照的 AA Decision Index 取最多前十個已登記、有 AA decision 成績的模型（不要求 2 個獨立組織），對前 2～N 名各自求共同合格測試，到第一個沒有共同測試的 N 為止（[前沿政策](FRONTIER_POLICY.md#decision-集合)）。產品以這些 cohorts 建立 presets，ID 為 `aa-top-N`、`coverage-N` 與 `decision-N`；實際預設集合記錄在 `defaultPresetId`。
 
 前沿集合的模型數範圍 2～10、測試覆蓋最佳化集合 2～窗口大小（最多 20），以及預設從 8 開始延伸，是目前核准設定；2026-10-04 基準資料的預設集合含 17 項共同測試，是快照與品質政策計算的結果。後續依本次輸入重算，報告實際增減及 evidence，不把 17 當成固定門檻。
 

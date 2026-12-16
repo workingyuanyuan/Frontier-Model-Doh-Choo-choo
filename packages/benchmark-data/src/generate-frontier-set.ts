@@ -36,6 +36,14 @@ import {
   type ProfilePolicy,
 } from './index.js';
 
+/** Thrown when a set of profiles shares no scoring-eligible test after the quality rules. */
+export class NoCommonTestsError extends Error {
+  constructor() {
+    super('Frontier profiles have no common quality-feasible tests');
+    this.name = 'NoCommonTestsError';
+  }
+}
+
 /** A single profile must own each result; evidence is never unioned across efforts. */
 export function commonQualityBenchmarks(
   candidates: CandidateResult[],
@@ -93,8 +101,7 @@ function commonQualityBenchmarksFromCurrentResults(
     known,
     quality,
   );
-  if (!benchmarkIds.length)
-    throw new Error('Frontier profiles have no common quality-feasible tests');
+  if (!benchmarkIds.length) throw new NoCommonTestsError();
   return {
     commonBeforeQuality: common,
     excludedBenchmarkIds: excluded,
@@ -375,6 +382,198 @@ export function selectEligibleFrontier(
   };
 }
 
+/**
+ * The Decision group (user decision 2026-12-16): models ranked by the
+ * Artificial Analysis Decision Index from the same AA snapshot, decision
+ * models and language models alike, each at its best-ranked index profile.
+ * A model is eligible when it resolves to a registered identity and that
+ * profile holds a scoring-eligible result on at least one of the index's
+ * evaluations. Unlike the frontier, results from two independent
+ * organizations are not required: Vals covers only part of the field. The
+ * Decision Index itself is never scored. Unresolved index names are recorded,
+ * not blocking: decision models are registered as their evidence arrives.
+ */
+export const DECISION_GROUP_POLICY = {
+  sourceId: 'artificial-analysis',
+  benchmarkId: 'artificial-analysis-decision-index',
+  componentBenchmarkIds: [
+    'aa-paperclip',
+    'evalsafe-onet-aa',
+    'when2call',
+    'aa-omniscience-decision',
+    'hle-multichoice',
+    'aa-symmetry',
+  ],
+  windowModels: 10,
+  minModels: 2,
+} as const;
+
+export interface DecisionLeader {
+  /** 1-based position among resolved models by best Decision Index score. */
+  rank: number;
+  modelId: string;
+  profileId: string | null;
+  score: number;
+  resultId: string;
+  evidenceIds: string[];
+}
+
+/**
+ * Ranks every resolved model by its best Decision Index row and keeps the
+ * first DECISION_GROUP_POLICY.windowModels eligible ones. Throws when the
+ * index rows mix or lack versions, like the AA frontier ranking.
+ */
+export function selectDecisionWindow(
+  candidates: readonly CandidateResult[],
+  mapping: BenchmarkDimensionMapping,
+  quality: BenchmarkQualityPolicy,
+) {
+  const rows = candidates.filter(
+    (row) =>
+      row.sourceId === DECISION_GROUP_POLICY.sourceId &&
+      row.benchmarkId === DECISION_GROUP_POLICY.benchmarkId,
+  );
+  const versions = [...new Set(rows.map((row) => row.benchmarkVersion))];
+  if (rows.length && (versions.length !== 1 || !versions[0]?.trim()))
+    throw new Error(
+      `Decision Index rows need one known version; found ${versions.map((version) => version ?? 'null').join(', ')}`,
+    );
+  if (rows.some(({ rawScore }) => !Number.isFinite(rawScore)))
+    throw new Error('Decision Index rows need finite scores');
+  const held = scoringEligibleBenchmarksByProfile(
+    selectCurrentResults([...candidates]),
+    mapping,
+    quality,
+  );
+  const componentsOf = (profileId: string | null) =>
+    DECISION_GROUP_POLICY.componentBenchmarkIds.filter((id) =>
+      held.get(profileId ?? '')?.has(id),
+    );
+  const best = new Map<string, CandidateResult>();
+  for (const row of rows) {
+    const modelId = row.model.canonicalModelId;
+    if (modelId === null) continue;
+    const prior = best.get(modelId);
+    if (
+      !prior ||
+      row.rawScore > prior.rawScore ||
+      (row.rawScore === prior.rawScore && row.id.localeCompare(prior.id) < 0)
+    )
+      best.set(modelId, row);
+  }
+  const ranked = [...best.values()].toSorted(
+    (left, right) =>
+      right.rawScore - left.rawScore ||
+      left.model.canonicalModelId!.localeCompare(right.model.canonicalModelId!),
+  );
+  const leaders: (DecisionLeader & { componentBenchmarkIds: string[] })[] = [];
+  const skipped: (DecisionLeader & { reason: string })[] = [];
+  for (const [index, row] of ranked.entries()) {
+    if (leaders.length === DECISION_GROUP_POLICY.windowModels) break;
+    const leader: DecisionLeader = {
+      rank: index + 1,
+      modelId: row.model.canonicalModelId!,
+      profileId: row.model.profileId,
+      score: row.rawScore,
+      resultId: row.id,
+      evidenceIds: row.evidenceIds,
+    };
+    const components = componentsOf(row.model.profileId);
+    if (row.model.profileId !== null && components.length)
+      leaders.push({ ...leader, componentBenchmarkIds: components });
+    else
+      skipped.push({
+        ...leader,
+        reason:
+          row.model.profileId === null
+            ? 'The best-ranked Decision Index row has no product profile.'
+            : 'The best-ranked profile holds no scoring-eligible Decision Index evaluation.',
+      });
+  }
+  const unresolved = rows
+    .filter(({ model }) => model.canonicalModelId === null)
+    .map((row) => ({
+      rawName: row.model.rawName,
+      score: row.rawScore,
+      resultId: row.id,
+    }))
+    .toSorted(
+      (left, right) =>
+        right.score - left.score || left.resultId.localeCompare(right.resultId),
+    );
+  return {
+    policy: DECISION_GROUP_POLICY,
+    benchmarkVersion: versions[0] ?? null,
+    resolvedModelCount: ranked.length,
+    leaders,
+    skipped,
+    /**
+     * Index names without a registered identity, best first. They are not
+     * ranked; any of them may belong in the window once registered.
+     */
+    unresolved,
+  };
+}
+
+/**
+ * One cohort per size N = 2..window size, each the top N of the window at
+ * their best-ranked profiles with its own common tests. Shared tests only
+ * shrink as N grows, so the family stops at the first N without one; fewer
+ * than two eligible models give no cohort at all.
+ */
+export function createDecisionCohorts(
+  candidates: CandidateResult[],
+  window: readonly Pick<DecisionLeader, 'modelId' | 'profileId'>[],
+  mapping: BenchmarkDimensionMapping,
+  quality: BenchmarkQualityPolicy,
+) {
+  const current = selectCurrentResults(candidates);
+  const cohorts = [];
+  let stoppedAt: { targetModelCount: number; reason: string } | null =
+    window.length < DECISION_GROUP_POLICY.minModels
+      ? {
+          targetModelCount: DECISION_GROUP_POLICY.minModels,
+          reason: `Only ${window.length} eligible Decision Index model${window.length === 1 ? '' : 's'}.`,
+        }
+      : null;
+  for (
+    let targetModelCount = DECISION_GROUP_POLICY.minModels;
+    targetModelCount <= window.length;
+    targetModelCount++
+  ) {
+    const leaders = window.slice(0, targetModelCount);
+    const profileIds = leaders.map(({ profileId }) => {
+      if (!profileId) throw new Error('Expected resolved Decision leaders');
+      return profileId;
+    });
+    let common: ReturnType<typeof commonQualityBenchmarksFromCurrentResults>;
+    try {
+      common = commonQualityBenchmarksFromCurrentResults(
+        current,
+        profileIds,
+        mapping,
+        quality,
+      );
+    } catch (error) {
+      if (!(error instanceof NoCommonTestsError)) throw error;
+      stoppedAt = {
+        targetModelCount,
+        reason: `The top ${targetModelCount} share no quality-feasible test.`,
+      };
+      break;
+    }
+    cohorts.push({
+      id: `decision-${targetModelCount}`,
+      family: 'decision' as const,
+      targetModelCount,
+      modelIds: leaders.map(({ modelId }) => modelId),
+      profileIds,
+      ...common,
+    });
+  }
+  return { cohorts, stoppedAt };
+}
+
 export const serializeFrontierJson = async (value: unknown): Promise<string> =>
   format(JSON.stringify(value), { parser: 'json', endOfLine: 'lf' });
 
@@ -495,6 +694,8 @@ export async function computeFrontierSet(
   let eligibility: ReturnType<typeof selectEligibleFrontier>;
   let cohorts: ReturnType<typeof createAaCohorts>;
   let coverageCohorts: ReturnType<typeof createCoverageCohorts>;
+  let decisionWindow: ReturnType<typeof selectDecisionWindow>;
+  let decision: ReturnType<typeof createDecisionCohorts>;
   try {
     eligibility = selectEligibleFrontier(
       candidates,
@@ -515,6 +716,13 @@ export async function computeFrontierSet(
       mapping,
       quality,
     );
+    decisionWindow = selectDecisionWindow(candidates, mapping, quality);
+    decision = createDecisionCohorts(
+      candidates,
+      decisionWindow.leaders,
+      mapping,
+      quality,
+    );
   } catch (error) {
     return {
       status: 'needs-review' as const,
@@ -527,7 +735,14 @@ export async function computeFrontierSet(
     };
   }
   const defaultCohort = chooseDefaultCohort(cohorts);
-  const audit = { ...selection, eligibility };
+  const decisionAudit = {
+    ...decisionWindow,
+    cohortModelCounts: decision.cohorts.map(
+      ({ targetModelCount }) => targetModelCount,
+    ),
+    stoppedAt: decision.stoppedAt,
+  };
+  const audit = { ...selection, eligibility, decision: decisionAudit };
   const artifact = {
     schemaVersion: 'frontier-set-v3',
     selection,
@@ -540,6 +755,9 @@ export async function computeFrontierSet(
       defaultSelection: 'largest-cohort-keeping-base-test-count',
       coverageSelection:
         'most-common-tests-over-models-and-qualifying-efforts-then-active-dimensions-then-fewest-non-representative-efforts-then-aa-rank-within-window',
+      decisionMaxModels: DECISION_GROUP_POLICY.windowModels,
+      decisionSelection:
+        'top-n-by-aa-decision-index-best-ranked-profile-until-no-common-test',
     },
     defaultPresetId: defaultCohort.id,
     benchmarkQuality: quality,
@@ -552,6 +770,8 @@ export async function computeFrontierSet(
     ...defaultCohort,
     cohorts,
     coverageCohorts,
+    decision: decisionAudit,
+    decisionCohorts: decision.cohorts,
   };
   return { status: 'selected' as const, audit, artifact };
 }

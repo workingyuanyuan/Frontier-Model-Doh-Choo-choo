@@ -521,6 +521,40 @@ export function resolveModel(
   };
 }
 
+/**
+ * A model whose whole source name is a reviewed exact mapping or a catalog
+ * alias, with nothing stripped. For names whose parenthetical is part of the
+ * model's identity rather than a configuration: AA's decision contestant
+ * `GPT-6 Luna (Decisions)` is GPT-6 Luna served through OpenAI's Decisions API,
+ * and stripping the parenthetical would credit its scores to the language
+ * model's profile. No effort tier is read from the
+ * name, so the profile is the model's tierless AA profile.
+ */
+export function resolveExactModelName(
+  rawName: string,
+  sourceId: 'artificial-analysis',
+): { canonicalModelId: string | null; profileId: string | null } {
+  loadModelsCatalog();
+  const exact = (
+    exactModelMappings[sourceId] as Record<
+      string,
+      { readonly canonicalModelId: string; readonly profileId: string }
+    >
+  )[rawName];
+  if (exact)
+    return {
+      canonicalModelId: exact.canonicalModelId,
+      profileId: exact.profileId,
+    };
+  const model = modelAliasIndex.get(slugify(rawName));
+  return model
+    ? {
+        canonicalModelId: model.modelId,
+        profileId: `${model.modelId}-aa-index`,
+      }
+    : { canonicalModelId: null, profileId: null };
+}
+
 export function resolveCatalogModel(
   rawName: string,
   sourceId?: string,

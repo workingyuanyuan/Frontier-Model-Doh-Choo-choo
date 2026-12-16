@@ -13,7 +13,7 @@
 | Unique profile rows in model-detail payloads | 427 |
 | Profile rows in the /models payload | 30 |
 | Eligible profile rows (2025-08-17 cutoff, including deprecated) | 327 |
-| Generated CandidateResults | 4085 |
+| Generated CandidateResults | 4351 |
 | Intelligence Index candidates (EXCLUDED) | 171 |
 | GDPval-AA normalized candidates | 215 |
 | Canonically unresolved candidates | 546 |
@@ -72,6 +72,23 @@ Integrated for scoring on 2026-10-28 (user decision: AA v5 additions are scored)
 - Integrated for scoring on 2026-12-15 (user decision). `atlasFinance` field candidates: 17; canonically resolved: 16; EXCLUDED: 0.
 - `/evaluations/atlas-finance-aa` rows with a Pass Rate `score`: 17; equal to the candidate value: 17; without a candidate or with a different value: none.
 - Standalone evaluation, not part of the Intelligence Index. Headline Pass Rate: share of the attempts (100 tasks, three each) that meet every critical check and trigger no penalty. Rubric Score (partial credit) and the check-category and task-family breakdowns are not materialized.
+
+## Decision Index and decision evaluations
+
+- Integrated on 2026-12-16 (user decision). `/evaluations/artificial-analysis-decision-index` (Artificial Analysis Decision Index v2.1) contestants with an index score: 38 (decisionModel 34, llm 4). The index is `EXCLUDED` and only ranks the Decision preset group.
+- Contestants without a catalog identity (language models by name and effort suffix, other kinds by exact whole name): 1 (GPT-6 Luna (Decisions)).
+- Each evaluation is read from its own page, where the field is the headline chart, and compared with the same contestant on the index page.
+
+| Evaluation page | Version | Headline field | Candidates | Equal on the index page | Differs or missing |
+|---|---|---|---:|---:|---|
+| `aa-paperclip` | none stated | `documentDecisionDecisionScore` | 38 | 38 | none |
+| `evalsafe-onet-aa` | none stated | `evalsafeOnetDecisionScore` | 38 | 38 | none |
+| `when2call` | none stated | `when2callDecisionScore` | 38 | 38 | none |
+| `aa-omniscience-decision` | v1.1 | `omniscienceDecisionScore` | 38 | 38 | none |
+| `hle-multichoice` | v1.1 | `hleDecisionScore` | 38 | 38 | none |
+| `aa-symmetry` | v1.1 | `invarianceSymmetry` | 38 | 38 | none |
+
+- Accuracy, all-pass, non-hallucination rates, calibration bins and per-contestant cost and time are not materialized.
 
 ## AA-Briefcase leaderboard join
 
@@ -448,6 +465,153 @@ This tagged section is generated deterministically for `artificial-analysis`. Ra
 | Apodex 1.1 | `artificial-analysis:terminal-bench-4-0:apodex-1-1` | — | `default` | — | — |
 | Apodex 1.1 | `artificial-analysis:terminal-bench-4-1:apodex-1-1` | — | `default` | — | — |
 | Apodex 1.1 | `artificial-analysis:terminal-bench-science:apodex-1-1` | — | `default` | — | — |
+| Bison 31B | `artificial-analysis:aa-omniscience-decision:bison-31b` | — | `default` | — | — |
+| Bison 31B | `artificial-analysis:aa-paperclip:bison-31b` | — | `default` | — | — |
+| Bison 31B | `artificial-analysis:aa-symmetry:bison-31b` | — | `default` | — | — |
+| Bison 31B | `artificial-analysis:bison-31b:decision-index-v2-1` | — | `default` | — | — |
+| Bison 31B | `artificial-analysis:evalsafe-onet-aa:bison-31b` | — | `default` | — | — |
+| Bison 31B | `artificial-analysis:hle-multichoice:bison-31b` | — | `default` | — | — |
+| Bison 31B | `artificial-analysis:when2call:bison-31b` | — | `default` | — | — |
+| Celeris-1.1 Decision | `artificial-analysis:aa-omniscience-decision:celeris-1-1-decision` | — | `default` | — | — |
+| Celeris-1.1 Decision | `artificial-analysis:aa-paperclip:celeris-1-1-decision` | — | `default` | — | — |
+| Celeris-1.1 Decision | `artificial-analysis:aa-symmetry:celeris-1-1-decision` | — | `default` | — | — |
+| Celeris-1.1 Decision | `artificial-analysis:celeris-1-1-decision:decision-index-v2-1` | — | `default` | — | — |
+| Celeris-1.1 Decision | `artificial-analysis:evalsafe-onet-aa:celeris-1-1-decision` | — | `default` | — | — |
+| Celeris-1.1 Decision | `artificial-analysis:hle-multichoice:celeris-1-1-decision` | — | `default` | — | — |
+| Celeris-1.1 Decision | `artificial-analysis:when2call:celeris-1-1-decision` | — | `default` | — | — |
+| Clef | `artificial-analysis:aa-omniscience-decision:clef` | — | `default` | — | — |
+| Clef | `artificial-analysis:aa-paperclip:clef` | — | `default` | — | — |
+| Clef | `artificial-analysis:aa-symmetry:clef` | — | `default` | — | — |
+| Clef | `artificial-analysis:clef:decision-index-v2-1` | — | `default` | — | — |
+| Clef | `artificial-analysis:evalsafe-onet-aa:clef` | — | `default` | — | — |
+| Clef | `artificial-analysis:hle-multichoice:clef` | — | `default` | — | — |
+| Clef | `artificial-analysis:when2call:clef` | — | `default` | — | — |
+| Clef-Omni | `artificial-analysis:aa-omniscience-decision:clef-omni` | — | `default` | — | — |
+| Clef-Omni | `artificial-analysis:aa-paperclip:clef-omni` | — | `default` | — | — |
+| Clef-Omni | `artificial-analysis:aa-symmetry:clef-omni` | — | `default` | — | — |
+| Clef-Omni | `artificial-analysis:clef-omni:decision-index-v2-1` | — | `default` | — | — |
+| Clef-Omni | `artificial-analysis:evalsafe-onet-aa:clef-omni` | — | `default` | — | — |
+| Clef-Omni | `artificial-analysis:hle-multichoice:clef-omni` | — | `default` | — | — |
+| Clef-Omni | `artificial-analysis:when2call:clef-omni` | — | `default` | — | — |
+| d1 | `artificial-analysis:aa-omniscience-decision:d1` | — | `default` | — | — |
+| d1 | `artificial-analysis:aa-paperclip:d1` | — | `default` | — | — |
+| d1 | `artificial-analysis:aa-symmetry:d1` | — | `default` | — | — |
+| d1 | `artificial-analysis:d1:decision-index-v2-1` | — | `default` | — | — |
+| d1 | `artificial-analysis:evalsafe-onet-aa:d1` | — | `default` | — | — |
+| d1 | `artificial-analysis:hle-multichoice:d1` | — | `default` | — | — |
+| d1 | `artificial-analysis:when2call:d1` | — | `default` | — | — |
+| d1-ultra | `artificial-analysis:aa-omniscience-decision:d1-ultra` | — | `default` | — | — |
+| d1-ultra | `artificial-analysis:aa-paperclip:d1-ultra` | — | `default` | — | — |
+| d1-ultra | `artificial-analysis:aa-symmetry:d1-ultra` | — | `default` | — | — |
+| d1-ultra | `artificial-analysis:d1-ultra:decision-index-v2-1` | — | `default` | — | — |
+| d1-ultra | `artificial-analysis:evalsafe-onet-aa:d1-ultra` | — | `default` | — | — |
+| d1-ultra | `artificial-analysis:hle-multichoice:d1-ultra` | — | `default` | — | — |
+| d1-ultra | `artificial-analysis:when2call:d1-ultra` | — | `default` | — | — |
+| d1.1 | `artificial-analysis:aa-omniscience-decision:d1-1` | — | `default` | — | — |
+| d1.1 | `artificial-analysis:aa-paperclip:d1-1` | — | `default` | — | — |
+| d1.1 | `artificial-analysis:aa-symmetry:d1-1` | — | `default` | — | — |
+| d1.1 | `artificial-analysis:d1-1:decision-index-v2-1` | — | `default` | — | — |
+| d1.1 | `artificial-analysis:evalsafe-onet-aa:d1-1` | — | `default` | — | — |
+| d1.1 | `artificial-analysis:hle-multichoice:d1-1` | — | `default` | — | — |
+| d1.1 | `artificial-analysis:when2call:d1-1` | — | `default` | — | — |
+| d1.2 | `artificial-analysis:aa-omniscience-decision:d1-2` | — | `default` | — | — |
+| d1.2 | `artificial-analysis:aa-paperclip:d1-2` | — | `default` | — | — |
+| d1.2 | `artificial-analysis:aa-symmetry:d1-2` | — | `default` | — | — |
+| d1.2 | `artificial-analysis:d1-2:decision-index-v2-1` | — | `default` | — | — |
+| d1.2 | `artificial-analysis:evalsafe-onet-aa:d1-2` | — | `default` | — | — |
+| d1.2 | `artificial-analysis:hle-multichoice:d1-2` | — | `default` | — | — |
+| d1.2 | `artificial-analysis:when2call:d1-2` | — | `default` | — | — |
+| d1.2-ultra | `artificial-analysis:aa-omniscience-decision:d1-2-ultra` | — | `default` | — | — |
+| d1.2-ultra | `artificial-analysis:aa-paperclip:d1-2-ultra` | — | `default` | — | — |
+| d1.2-ultra | `artificial-analysis:aa-symmetry:d1-2-ultra` | — | `default` | — | — |
+| d1.2-ultra | `artificial-analysis:d1-2-ultra:decision-index-v2-1` | — | `default` | — | — |
+| d1.2-ultra | `artificial-analysis:evalsafe-onet-aa:d1-2-ultra` | — | `default` | — | — |
+| d1.2-ultra | `artificial-analysis:hle-multichoice:d1-2-ultra` | — | `default` | — | — |
+| d1.2-ultra | `artificial-analysis:when2call:d1-2-ultra` | — | `default` | — | — |
+| d1.3-ultra | `artificial-analysis:aa-omniscience-decision:d1-3-ultra` | — | `default` | — | — |
+| d1.3-ultra | `artificial-analysis:aa-paperclip:d1-3-ultra` | — | `default` | — | — |
+| d1.3-ultra | `artificial-analysis:aa-symmetry:d1-3-ultra` | — | `default` | — | — |
+| d1.3-ultra | `artificial-analysis:d1-3-ultra:decision-index-v2-1` | — | `default` | — | — |
+| d1.3-ultra | `artificial-analysis:evalsafe-onet-aa:d1-3-ultra` | — | `default` | — | — |
+| d1.3-ultra | `artificial-analysis:hle-multichoice:d1-3-ultra` | — | `default` | — | — |
+| d1.3-ultra | `artificial-analysis:when2call:d1-3-ultra` | — | `default` | — | — |
+| Decider Flash v1.2 | `artificial-analysis:aa-omniscience-decision:pplx-decider-flash-v1-2` | — | `default` | — | — |
+| Decider Flash v1.2 | `artificial-analysis:aa-paperclip:pplx-decider-flash-v1-2` | — | `default` | — | — |
+| Decider Flash v1.2 | `artificial-analysis:aa-symmetry:pplx-decider-flash-v1-2` | — | `default` | — | — |
+| Decider Flash v1.2 | `artificial-analysis:evalsafe-onet-aa:pplx-decider-flash-v1-2` | — | `default` | — | — |
+| Decider Flash v1.2 | `artificial-analysis:hle-multichoice:pplx-decider-flash-v1-2` | — | `default` | — | — |
+| Decider Flash v1.2 | `artificial-analysis:pplx-decider-flash-v1-2:decision-index-v2-1` | — | `default` | — | — |
+| Decider Flash v1.2 | `artificial-analysis:when2call:pplx-decider-flash-v1-2` | — | `default` | — | — |
+| Decider Flash v1.3 | `artificial-analysis:aa-omniscience-decision:pplx-decider-flash-v1-3` | — | `default` | — | — |
+| Decider Flash v1.3 | `artificial-analysis:aa-paperclip:pplx-decider-flash-v1-3` | — | `default` | — | — |
+| Decider Flash v1.3 | `artificial-analysis:aa-symmetry:pplx-decider-flash-v1-3` | — | `default` | — | — |
+| Decider Flash v1.3 | `artificial-analysis:evalsafe-onet-aa:pplx-decider-flash-v1-3` | — | `default` | — | — |
+| Decider Flash v1.3 | `artificial-analysis:hle-multichoice:pplx-decider-flash-v1-3` | — | `default` | — | — |
+| Decider Flash v1.3 | `artificial-analysis:pplx-decider-flash-v1-3:decision-index-v2-1` | — | `default` | — | — |
+| Decider Flash v1.3 | `artificial-analysis:when2call:pplx-decider-flash-v1-3` | — | `default` | — | — |
+| Decider v1.2 | `artificial-analysis:aa-omniscience-decision:pplx-decider-v1-2` | — | `default` | — | — |
+| Decider v1.2 | `artificial-analysis:aa-paperclip:pplx-decider-v1-2` | — | `default` | — | — |
+| Decider v1.2 | `artificial-analysis:aa-symmetry:pplx-decider-v1-2` | — | `default` | — | — |
+| Decider v1.2 | `artificial-analysis:evalsafe-onet-aa:pplx-decider-v1-2` | — | `default` | — | — |
+| Decider v1.2 | `artificial-analysis:hle-multichoice:pplx-decider-v1-2` | — | `default` | — | — |
+| Decider v1.2 | `artificial-analysis:pplx-decider-v1-2:decision-index-v2-1` | — | `default` | — | — |
+| Decider v1.2 | `artificial-analysis:when2call:pplx-decider-v1-2` | — | `default` | — | — |
+| Decider v1.3 | `artificial-analysis:aa-omniscience-decision:pplx-decider-v1-3` | — | `default` | — | — |
+| Decider v1.3 | `artificial-analysis:aa-paperclip:pplx-decider-v1-3` | — | `default` | — | — |
+| Decider v1.3 | `artificial-analysis:aa-symmetry:pplx-decider-v1-3` | — | `default` | — | — |
+| Decider v1.3 | `artificial-analysis:evalsafe-onet-aa:pplx-decider-v1-3` | — | `default` | — | — |
+| Decider v1.3 | `artificial-analysis:hle-multichoice:pplx-decider-v1-3` | — | `default` | — | — |
+| Decider v1.3 | `artificial-analysis:pplx-decider-v1-3:decision-index-v2-1` | — | `default` | — | — |
+| Decider v1.3 | `artificial-analysis:when2call:pplx-decider-v1-3` | — | `default` | — | — |
+| Drex 2.0 | `artificial-analysis:aa-omniscience-decision:drex-v2-0` | — | `default` | — | — |
+| Drex 2.0 | `artificial-analysis:aa-paperclip:drex-v2-0` | — | `default` | — | — |
+| Drex 2.0 | `artificial-analysis:aa-symmetry:drex-v2-0` | — | `default` | — | — |
+| Drex 2.0 | `artificial-analysis:drex-v2-0:decision-index-v2-1` | — | `default` | — | — |
+| Drex 2.0 | `artificial-analysis:evalsafe-onet-aa:drex-v2-0` | — | `default` | — | — |
+| Drex 2.0 | `artificial-analysis:hle-multichoice:drex-v2-0` | — | `default` | — | — |
+| Drex 2.0 | `artificial-analysis:when2call:drex-v2-0` | — | `default` | — | — |
+| Drex Max v1.1 | `artificial-analysis:aa-omniscience-decision:drex-max-v1-1` | — | `default` | — | — |
+| Drex Max v1.1 | `artificial-analysis:aa-paperclip:drex-max-v1-1` | — | `default` | — | — |
+| Drex Max v1.1 | `artificial-analysis:aa-symmetry:drex-max-v1-1` | — | `default` | — | — |
+| Drex Max v1.1 | `artificial-analysis:drex-max-v1-1:decision-index-v2-1` | — | `default` | — | — |
+| Drex Max v1.1 | `artificial-analysis:evalsafe-onet-aa:drex-max-v1-1` | — | `default` | — | — |
+| Drex Max v1.1 | `artificial-analysis:hle-multichoice:drex-max-v1-1` | — | `default` | — | — |
+| Drex Max v1.1 | `artificial-analysis:when2call:drex-max-v1-1` | — | `default` | — | — |
+| Drex Max v1.2 | `artificial-analysis:aa-omniscience-decision:drex-max-v1-2` | — | `default` | — | — |
+| Drex Max v1.2 | `artificial-analysis:aa-paperclip:drex-max-v1-2` | — | `default` | — | — |
+| Drex Max v1.2 | `artificial-analysis:aa-symmetry:drex-max-v1-2` | — | `default` | — | — |
+| Drex Max v1.2 | `artificial-analysis:drex-max-v1-2:decision-index-v2-1` | — | `default` | — | — |
+| Drex Max v1.2 | `artificial-analysis:evalsafe-onet-aa:drex-max-v1-2` | — | `default` | — | — |
+| Drex Max v1.2 | `artificial-analysis:hle-multichoice:drex-max-v1-2` | — | `default` | — | — |
+| Drex Max v1.2 | `artificial-analysis:when2call:drex-max-v1-2` | — | `default` | — | — |
+| Drex Max v2 | `artificial-analysis:aa-omniscience-decision:drex-max-v2` | — | `default` | — | — |
+| Drex Max v2 | `artificial-analysis:aa-paperclip:drex-max-v2` | — | `default` | — | — |
+| Drex Max v2 | `artificial-analysis:aa-symmetry:drex-max-v2` | — | `default` | — | — |
+| Drex Max v2 | `artificial-analysis:drex-max-v2:decision-index-v2-1` | — | `default` | — | — |
+| Drex Max v2 | `artificial-analysis:evalsafe-onet-aa:drex-max-v2` | — | `default` | — | — |
+| Drex Max v2 | `artificial-analysis:hle-multichoice:drex-max-v2` | — | `default` | — | — |
+| Drex Max v2 | `artificial-analysis:when2call:drex-max-v2` | — | `default` | — | — |
+| Elephant 9B | `artificial-analysis:aa-omniscience-decision:elephant-9b` | — | `default` | — | — |
+| Elephant 9B | `artificial-analysis:aa-paperclip:elephant-9b` | — | `default` | — | — |
+| Elephant 9B | `artificial-analysis:aa-symmetry:elephant-9b` | — | `default` | — | — |
+| Elephant 9B | `artificial-analysis:elephant-9b:decision-index-v2-1` | — | `default` | — | — |
+| Elephant 9B | `artificial-analysis:evalsafe-onet-aa:elephant-9b` | — | `default` | — | — |
+| Elephant 9B | `artificial-analysis:hle-multichoice:elephant-9b` | — | `default` | — | — |
+| Elephant 9B | `artificial-analysis:when2call:elephant-9b` | — | `default` | — | — |
+| Gemini Decision 1 | `artificial-analysis:aa-omniscience-decision:gemini-decision-1` | — | `default` | — | — |
+| Gemini Decision 1 | `artificial-analysis:aa-paperclip:gemini-decision-1` | — | `default` | — | — |
+| Gemini Decision 1 | `artificial-analysis:aa-symmetry:gemini-decision-1` | — | `default` | — | — |
+| Gemini Decision 1 | `artificial-analysis:evalsafe-onet-aa:gemini-decision-1` | — | `default` | — | — |
+| Gemini Decision 1 | `artificial-analysis:gemini-decision-1:decision-index-v2-1` | — | `default` | — | — |
+| Gemini Decision 1 | `artificial-analysis:hle-multichoice:gemini-decision-1` | — | `default` | — | — |
+| Gemini Decision 1 | `artificial-analysis:when2call:gemini-decision-1` | — | `default` | — | — |
+| Gemini Decision 2 | `artificial-analysis:aa-omniscience-decision:gemini-decision-2` | — | `default` | — | — |
+| Gemini Decision 2 | `artificial-analysis:aa-paperclip:gemini-decision-2` | — | `default` | — | — |
+| Gemini Decision 2 | `artificial-analysis:aa-symmetry:gemini-decision-2` | — | `default` | — | — |
+| Gemini Decision 2 | `artificial-analysis:evalsafe-onet-aa:gemini-decision-2` | — | `default` | — | — |
+| Gemini Decision 2 | `artificial-analysis:gemini-decision-2:decision-index-v2-1` | — | `default` | — | — |
+| Gemini Decision 2 | `artificial-analysis:hle-multichoice:gemini-decision-2` | — | `default` | — | — |
+| Gemini Decision 2 | `artificial-analysis:when2call:gemini-decision-2` | — | `default` | — | — |
 | Gemma 4 12B (Reasoning) | `artificial-analysis:aa-briefcase:gemma-4-12b` | — | `default` | — | — |
 | Gemma 4 12B (Reasoning) | `artificial-analysis:aa-lcr:gemma-4-12b` | — | `default` | — | — |
 | Gemma 4 12B (Reasoning) | `artificial-analysis:aa-omniscience:gemma-4-12b` | — | `default` | — | — |
@@ -483,6 +647,20 @@ This tagged section is generated deterministically for `artificial-analysis`. Ra
 | Gemma 4 E4B (Reasoning) | `artificial-analysis:terminal-bench-4-0:gemma-4-e4b` | — | `default` | — | — |
 | Gemma 4 E4B (Reasoning) | `artificial-analysis:terminal-bench-4-1:gemma-4-e4b` | — | `default` | — | — |
 | Gemma 4 E4B (Reasoning) | `artificial-analysis:terminal-bench-science:gemma-4-e4b` | — | `default` | — | — |
+| GLiDE v1.2 | `artificial-analysis:aa-omniscience-decision:glide-v1-2` | — | `default` | — | — |
+| GLiDE v1.2 | `artificial-analysis:aa-paperclip:glide-v1-2` | — | `default` | — | — |
+| GLiDE v1.2 | `artificial-analysis:aa-symmetry:glide-v1-2` | — | `default` | — | — |
+| GLiDE v1.2 | `artificial-analysis:evalsafe-onet-aa:glide-v1-2` | — | `default` | — | — |
+| GLiDE v1.2 | `artificial-analysis:glide-v1-2:decision-index-v2-1` | — | `default` | — | — |
+| GLiDE v1.2 | `artificial-analysis:hle-multichoice:glide-v1-2` | — | `default` | — | — |
+| GLiDE v1.2 | `artificial-analysis:when2call:glide-v1-2` | — | `default` | — | — |
+| GLiDE v1.3 | `artificial-analysis:aa-omniscience-decision:glide-v1-3` | — | `default` | — | — |
+| GLiDE v1.3 | `artificial-analysis:aa-paperclip:glide-v1-3` | — | `default` | — | — |
+| GLiDE v1.3 | `artificial-analysis:aa-symmetry:glide-v1-3` | — | `default` | — | — |
+| GLiDE v1.3 | `artificial-analysis:evalsafe-onet-aa:glide-v1-3` | — | `default` | — | — |
+| GLiDE v1.3 | `artificial-analysis:glide-v1-3:decision-index-v2-1` | — | `default` | — | — |
+| GLiDE v1.3 | `artificial-analysis:hle-multichoice:glide-v1-3` | — | `default` | — | — |
+| GLiDE v1.3 | `artificial-analysis:when2call:glide-v1-3` | — | `default` | — | — |
 | Granite 4.2 30B | `artificial-analysis:aa-briefcase:granite-4-2-30b` | — | `default` | — | — |
 | Granite 4.2 30B | `artificial-analysis:aa-lcr:granite-4-2-30b` | — | `default` | — | — |
 | Granite 4.2 30B | `artificial-analysis:aa-omniscience:granite-4-2-30b` | — | `default` | — | — |
@@ -515,6 +693,13 @@ This tagged section is generated deterministically for `artificial-analysis`. Ra
 | Granite 4.2 8B | `artificial-analysis:terminal-bench-4-0:granite-4-2-8b` | — | `default` | — | — |
 | Granite 4.2 8B | `artificial-analysis:terminal-bench-4-1:granite-4-2-8b` | — | `default` | — | — |
 | Granite 4.2 8B | `artificial-analysis:terminal-bench-science:granite-4-2-8b` | — | `default` | — | — |
+| Jev 1.14 | `artificial-analysis:aa-omniscience-decision:jev-1-14` | — | `default` | — | — |
+| Jev 1.14 | `artificial-analysis:aa-paperclip:jev-1-14` | — | `default` | — | — |
+| Jev 1.14 | `artificial-analysis:aa-symmetry:jev-1-14` | — | `default` | — | — |
+| Jev 1.14 | `artificial-analysis:evalsafe-onet-aa:jev-1-14` | — | `default` | — | — |
+| Jev 1.14 | `artificial-analysis:hle-multichoice:jev-1-14` | — | `default` | — | — |
+| Jev 1.14 | `artificial-analysis:jev-1-14:decision-index-v2-1` | — | `default` | — | — |
+| Jev 1.14 | `artificial-analysis:when2call:jev-1-14` | — | `default` | — | — |
 | K2 Horizon 32B | `artificial-analysis:aa-briefcase:k2-horizon-32b` | — | `default` | — | — |
 | K2 Horizon 32B | `artificial-analysis:aa-omniscience:k2-horizon-32b` | — | `default` | — | — |
 | K2 Horizon 32B | `artificial-analysis:aa-omniscience:k2-horizon-32b:index` | — | `default` | — | — |
@@ -612,6 +797,34 @@ This tagged section is generated deterministically for `artificial-analysis`. Ra
 | Ling-3.2-air | `artificial-analysis:terminal-bench-4-0:ling-3-2-air` | — | `default` | — | — |
 | Ling-3.2-air | `artificial-analysis:terminal-bench-4-1:ling-3-2-air` | — | `default` | — | — |
 | Ling-3.2-air | `artificial-analysis:terminal-bench-science:ling-3-2-air` | — | `default` | — | — |
+| Mammoth 27B | `artificial-analysis:aa-omniscience-decision:mammoth-27b` | — | `default` | — | — |
+| Mammoth 27B | `artificial-analysis:aa-paperclip:mammoth-27b` | — | `default` | — | — |
+| Mammoth 27B | `artificial-analysis:aa-symmetry:mammoth-27b` | — | `default` | — | — |
+| Mammoth 27B | `artificial-analysis:evalsafe-onet-aa:mammoth-27b` | — | `default` | — | — |
+| Mammoth 27B | `artificial-analysis:hle-multichoice:mammoth-27b` | — | `default` | — | — |
+| Mammoth 27B | `artificial-analysis:mammoth-27b:decision-index-v2-1` | — | `default` | — | — |
+| Mammoth 27B | `artificial-analysis:when2call:mammoth-27b` | — | `default` | — | — |
+| Mercury Decide | `artificial-analysis:aa-omniscience-decision:mercury-decide` | — | `default` | — | — |
+| Mercury Decide | `artificial-analysis:aa-paperclip:mercury-decide` | — | `default` | — | — |
+| Mercury Decide | `artificial-analysis:aa-symmetry:mercury-decide` | — | `default` | — | — |
+| Mercury Decide | `artificial-analysis:evalsafe-onet-aa:mercury-decide` | — | `default` | — | — |
+| Mercury Decide | `artificial-analysis:hle-multichoice:mercury-decide` | — | `default` | — | — |
+| Mercury Decide | `artificial-analysis:mercury-decide:decision-index-v2-1` | — | `default` | — | — |
+| Mercury Decide | `artificial-analysis:when2call:mercury-decide` | — | `default` | — | — |
+| Microsoft-Decision-1 | `artificial-analysis:aa-omniscience-decision:microsoft-decision-1` | — | `default` | — | — |
+| Microsoft-Decision-1 | `artificial-analysis:aa-paperclip:microsoft-decision-1` | — | `default` | — | — |
+| Microsoft-Decision-1 | `artificial-analysis:aa-symmetry:microsoft-decision-1` | — | `default` | — | — |
+| Microsoft-Decision-1 | `artificial-analysis:evalsafe-onet-aa:microsoft-decision-1` | — | `default` | — | — |
+| Microsoft-Decision-1 | `artificial-analysis:hle-multichoice:microsoft-decision-1` | — | `default` | — | — |
+| Microsoft-Decision-1 | `artificial-analysis:microsoft-decision-1:decision-index-v2-1` | — | `default` | — | — |
+| Microsoft-Decision-1 | `artificial-analysis:when2call:microsoft-decision-1` | — | `default` | — | — |
+| Microsoft-Decision-1.1 | `artificial-analysis:aa-omniscience-decision:microsoft-decision-1-1` | — | `default` | — | — |
+| Microsoft-Decision-1.1 | `artificial-analysis:aa-paperclip:microsoft-decision-1-1` | — | `default` | — | — |
+| Microsoft-Decision-1.1 | `artificial-analysis:aa-symmetry:microsoft-decision-1-1` | — | `default` | — | — |
+| Microsoft-Decision-1.1 | `artificial-analysis:evalsafe-onet-aa:microsoft-decision-1-1` | — | `default` | — | — |
+| Microsoft-Decision-1.1 | `artificial-analysis:hle-multichoice:microsoft-decision-1-1` | — | `default` | — | — |
+| Microsoft-Decision-1.1 | `artificial-analysis:microsoft-decision-1-1:decision-index-v2-1` | — | `default` | — | — |
+| Microsoft-Decision-1.1 | `artificial-analysis:when2call:microsoft-decision-1-1` | — | `default` | — | — |
 | MiMo-V2.5-Pro (Reasoning) | `artificial-analysis:aa-briefcase:mimo-v2-5-pro` | — | `default` | — | — |
 | MiMo-V2.5-Pro (Reasoning) | `artificial-analysis:aa-lcr:mimo-v2-5-pro` | — | `default` | — | — |
 | MiMo-V2.5-Pro (Reasoning) | `artificial-analysis:apex-agents:mimo-v2-5-pro` | — | `default` | — | — |
@@ -678,6 +891,13 @@ This tagged section is generated deterministically for `artificial-analysis`. Ra
 | Nanbeige4.3-33B | `artificial-analysis:terminal-bench-4-0:nanbeige4-3-33b` | — | `default` | — | — |
 | Nanbeige4.3-33B | `artificial-analysis:terminal-bench-4-1:nanbeige4-3-33b` | — | `default` | — | — |
 | Nanbeige4.3-33B | `artificial-analysis:terminal-bench-science:nanbeige4-3-33b` | — | `default` | — | — |
+| Nemotron 3.5 Decision | `artificial-analysis:aa-omniscience-decision:nemotron-3-5-decision` | — | `default` | — | — |
+| Nemotron 3.5 Decision | `artificial-analysis:aa-paperclip:nemotron-3-5-decision` | — | `default` | — | — |
+| Nemotron 3.5 Decision | `artificial-analysis:aa-symmetry:nemotron-3-5-decision` | — | `default` | — | — |
+| Nemotron 3.5 Decision | `artificial-analysis:evalsafe-onet-aa:nemotron-3-5-decision` | — | `default` | — | — |
+| Nemotron 3.5 Decision | `artificial-analysis:hle-multichoice:nemotron-3-5-decision` | — | `default` | — | — |
+| Nemotron 3.5 Decision | `artificial-analysis:nemotron-3-5-decision:decision-index-v2-1` | — | `default` | — | — |
+| Nemotron 3.5 Decision | `artificial-analysis:when2call:nemotron-3-5-decision` | — | `default` | — | — |
 | Nemotron 3.5 Lightning | `artificial-analysis:aa-briefcase:nemotron-3-5-lightning` | — | `default` | — | — |
 | Nemotron 3.5 Lightning | `artificial-analysis:aa-lcr:nemotron-3-5-lightning` | — | `default` | — | — |
 | Nemotron 3.5 Lightning | `artificial-analysis:aa-omniscience:nemotron-3-5-lightning` | — | `default` | — | — |
@@ -771,6 +991,13 @@ This tagged section is generated deterministically for `artificial-analysis`. Ra
 | Solar Pro 4 | `artificial-analysis:terminal-bench-4-1:solar-pro4` | — | `default` | — | — |
 | Solar Pro 4 | `artificial-analysis:terminal-bench-science:solar-pro4` | — | `default` | — | — |
 | Solar Pro 4 | `artificial-analysis:upstage-solar-pro-4-aa-index:intelligence-index-v5-0-2` | — | `default` | — | — |
+| Solon 1.0 | `artificial-analysis:aa-omniscience-decision:solon-1-0` | — | `default` | — | — |
+| Solon 1.0 | `artificial-analysis:aa-paperclip:solon-1-0` | — | `default` | — | — |
+| Solon 1.0 | `artificial-analysis:aa-symmetry:solon-1-0` | — | `default` | — | — |
+| Solon 1.0 | `artificial-analysis:evalsafe-onet-aa:solon-1-0` | — | `default` | — | — |
+| Solon 1.0 | `artificial-analysis:hle-multichoice:solon-1-0` | — | `default` | — | — |
+| Solon 1.0 | `artificial-analysis:solon-1-0:decision-index-v2-1` | — | `default` | — | — |
+| Solon 1.0 | `artificial-analysis:when2call:solon-1-0` | — | `default` | — | — |
 | Step 5 | `artificial-analysis:aa-briefcase:step-5` | — | `default` | — | — |
 | Step 5 | `artificial-analysis:aa-calendarbench:step-5` | — | `default` | — | — |
 | Step 5 | `artificial-analysis:aa-omniscience:step-5` | — | `default` | — | — |
@@ -782,5 +1009,26 @@ This tagged section is generated deterministically for `artificial-analysis`. Ra
 | Step 5 | `artificial-analysis:stepfun-step-5-aa-index:intelligence-index-v5-0-2` | — | `default` | — | — |
 | Step 5 | `artificial-analysis:terminal-bench-4-1:step-5` | — | `default` | — | — |
 | Step 5 | `artificial-analysis:terminal-bench-science:step-5` | — | `default` | — | — |
+| SubQ Snap 1.1 | `artificial-analysis:aa-omniscience-decision:subq-snap-1-1` | — | `default` | — | — |
+| SubQ Snap 1.1 | `artificial-analysis:aa-paperclip:subq-snap-1-1` | — | `default` | — | — |
+| SubQ Snap 1.1 | `artificial-analysis:aa-symmetry:subq-snap-1-1` | — | `default` | — | — |
+| SubQ Snap 1.1 | `artificial-analysis:evalsafe-onet-aa:subq-snap-1-1` | — | `default` | — | — |
+| SubQ Snap 1.1 | `artificial-analysis:hle-multichoice:subq-snap-1-1` | — | `default` | — | — |
+| SubQ Snap 1.1 | `artificial-analysis:subq-snap-1-1:decision-index-v2-1` | — | `default` | — | — |
+| SubQ Snap 1.1 | `artificial-analysis:when2call:subq-snap-1-1` | — | `default` | — | — |
+| SubQ Snap 1.2 | `artificial-analysis:aa-omniscience-decision:subq-snap-1-2` | — | `default` | — | — |
+| SubQ Snap 1.2 | `artificial-analysis:aa-paperclip:subq-snap-1-2` | — | `default` | — | — |
+| SubQ Snap 1.2 | `artificial-analysis:aa-symmetry:subq-snap-1-2` | — | `default` | — | — |
+| SubQ Snap 1.2 | `artificial-analysis:evalsafe-onet-aa:subq-snap-1-2` | — | `default` | — | — |
+| SubQ Snap 1.2 | `artificial-analysis:hle-multichoice:subq-snap-1-2` | — | `default` | — | — |
+| SubQ Snap 1.2 | `artificial-analysis:subq-snap-1-2:decision-index-v2-1` | — | `default` | — | — |
+| SubQ Snap 1.2 | `artificial-analysis:when2call:subq-snap-1-2` | — | `default` | — | — |
+| SubQ Snap 1.3 | `artificial-analysis:aa-omniscience-decision:subq-snap-1-3` | — | `default` | — | — |
+| SubQ Snap 1.3 | `artificial-analysis:aa-paperclip:subq-snap-1-3` | — | `default` | — | — |
+| SubQ Snap 1.3 | `artificial-analysis:aa-symmetry:subq-snap-1-3` | — | `default` | — | — |
+| SubQ Snap 1.3 | `artificial-analysis:evalsafe-onet-aa:subq-snap-1-3` | — | `default` | — | — |
+| SubQ Snap 1.3 | `artificial-analysis:hle-multichoice:subq-snap-1-3` | — | `default` | — | — |
+| SubQ Snap 1.3 | `artificial-analysis:subq-snap-1-3:decision-index-v2-1` | — | `default` | — | — |
+| SubQ Snap 1.3 | `artificial-analysis:when2call:subq-snap-1-3` | — | `default` | — | — |
 
 <!-- C6-EFFORT-INFERENCE:END -->

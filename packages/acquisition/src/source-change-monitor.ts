@@ -1,3 +1,4 @@
+import { ARTIFICIAL_ANALYSIS_DECISION_SLUGS } from './artificial-analysis-decision.js';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { format } from 'prettier';
@@ -391,6 +392,7 @@ function integratedIds(sourceId: string): Record<string, string> {
         'artificial-analysis-intelligence-index',
         'artificial-analysis-intelligence-index',
       ],
+      ...ARTIFICIAL_ANALYSIS_DECISION_SLUGS.map((slug) => [slug, slug]),
     ]);
   if (sourceId === 'vals-ai')
     return Object.fromEntries(

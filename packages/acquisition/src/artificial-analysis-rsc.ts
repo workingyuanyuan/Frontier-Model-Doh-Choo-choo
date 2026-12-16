@@ -18,6 +18,10 @@ import {
   type CurrentIdentity,
   type ModelIdentity,
 } from './materializer-utils.js';
+import {
+  isArtificialAnalysisDecisionSlug,
+  materializeArtificialAnalysisDecision,
+} from './artificial-analysis-decision.js';
 
 export const ARTIFICIAL_ANALYSIS_EVALUATION_SLUGS = [
   'omniscience',
@@ -60,7 +64,12 @@ export const ARTIFICIAL_ANALYSIS_EVALUATION_SLUGS = [
 export type ArtificialAnalysisRow = Record<string, unknown>;
 
 export interface ArtificialAnalysisPage {
-  kind: 'evaluation' | 'models' | 'model-detail';
+  /**
+   * `decision`: the Decision Index and its evaluation pages, whose
+   * `contestants` arrays are read from `html` by the decision materializer and
+   * never enter the language-model row pipeline.
+   */
+  kind: 'evaluation' | 'models' | 'model-detail' | 'decision';
   slug: string;
   sourceUrl: string;
   evidenceId: string;
@@ -2046,11 +2055,21 @@ const atlasFinanceCrossCheck = (
 };
 
 export const materializeArtificialAnalysisRsc = (
-  pages: readonly ArtificialAnalysisPage[],
+  allPages: readonly ArtificialAnalysisPage[],
   api: ArtificialAnalysisApiPage | null = null,
 ): ArtificialAnalysisMaterializeResult => {
+  const pages = allPages.filter(({ kind }) => kind !== 'decision');
   if (pages.length === 0)
     throw new Error('Artificial Analysis pages are empty');
+  const decision = materializeArtificialAnalysisDecision(
+    allPages
+      .filter(({ kind }) => kind === 'decision')
+      .map(({ slug, sourceUrl, evidenceId, retrievedAt, html }) => {
+        if (html === undefined)
+          throw new Error(`Decision page ${slug} has no captured HTML`);
+        return { slug, sourceUrl, evidenceId, retrievedAt, html };
+      }),
+  );
   const observationsByKey = uniqueRows(pages);
   const rowsByKey = newestBuildRows(observationsByKey);
   const briefcaseLeaderboard = joinLeaderboardRows(
@@ -2316,6 +2335,12 @@ export const materializeArtificialAnalysisRsc = (
     );
   }
 
+  for (const candidate of decision.candidates) {
+    if (candidateIds.has(candidate.id))
+      throw new Error(`Duplicate AA candidate ${candidate.id}`);
+    candidateIds.add(candidate.id);
+    candidates.push(candidate);
+  }
   candidates.sort((left, right) => left.id.localeCompare(right.id));
   const costs = [...costsById.values()].toSorted((left, right) =>
     left.id.localeCompare(right.id),
@@ -2422,6 +2447,7 @@ export const materializeArtificialAnalysisRsc = (
     `- \`/evaluations/atlas-finance-aa\` rows with a Pass Rate \`score\`: ${atlasFinance.pageRows}; equal to the candidate value: ${atlasFinance.matched}; without a candidate or with a different value: ${atlasFinance.mismatched.length ? atlasFinance.mismatched.join(', ') : 'none'}.`,
     '- Standalone evaluation, not part of the Intelligence Index. Headline Pass Rate: share of the attempts (100 tasks, three each) that meet every critical check and trigger no penalty. Rubric Score (partial credit) and the check-category and task-family breakdowns are not materialized.',
     '',
+    ...decision.report,
     '## AA-Briefcase leaderboard join',
     '',
     `- \`/evaluations/aa-briefcase\` leaderboard rows (display name and internal UUID, no slug): ${briefcaseLeaderboard.total}.`,
@@ -2488,7 +2514,10 @@ export const readCapturedPageReferences = (
     const page = asRecord(entry);
     const { kind, slug, sourceUrl, evidenceId } = page ?? {};
     if (
-      (kind !== 'models' && kind !== 'evaluation' && kind !== 'model-detail') ||
+      (kind !== 'models' &&
+        kind !== 'evaluation' &&
+        kind !== 'model-detail' &&
+        kind !== 'decision') ||
       typeof slug !== 'string' ||
       typeof sourceUrl !== 'string' ||
       typeof evidenceId !== 'string'
@@ -2547,7 +2576,9 @@ export const currentArtificialAnalysisCapture = (
       ? -1
       : page.kind === 'evaluation'
         ? evaluationOrder(page.slug)
-        : ARTIFICIAL_ANALYSIS_EVALUATION_SLUGS.length;
+        : page.kind === 'decision'
+          ? ARTIFICIAL_ANALYSIS_EVALUATION_SLUGS.length
+          : ARTIFICIAL_ANALYSIS_EVALUATION_SLUGS.length + 1;
   const references =
     (modelsRecord ? readCapturedPageReferences(modelsRecord.metadata) : null) ??
     currentRecords
@@ -2556,7 +2587,13 @@ export const currentArtificialAnalysisCapture = (
         const isModels = requestUrl === MODELS_PAGE_URL;
         const isDetail = requestUrl.startsWith(`${MODELS_PAGE_URL}/`);
         return {
-          kind: isModels ? 'models' : isDetail ? 'model-detail' : 'evaluation',
+          kind: isModels
+            ? 'models'
+            : isDetail
+              ? 'model-detail'
+              : isArtificialAnalysisDecisionSlug(segment)
+                ? 'decision'
+                : 'evaluation',
           slug: isModels
             ? 'models'
             : isDetail
@@ -2577,9 +2614,16 @@ export const currentArtificialAnalysisCapture = (
         throw new Error(
           `Artificial Analysis page ${page.sourceUrl} cites Evidence outside the current capture: ${page.evidenceId}`,
         );
+      const record = currentRecords.find(({ id }) => id === page.evidenceId)!;
+      if (page.kind === 'decision')
+        return {
+          ...page,
+          retrievedAt: capturedAt,
+          rows: [],
+          html: readArtifact(record),
+        };
       if (page.kind !== 'evaluation')
         return { ...page, retrievedAt: capturedAt, rows };
-      const record = currentRecords.find(({ id }) => id === page.evidenceId)!;
       return {
         ...page,
         retrievedAt: capturedAt,

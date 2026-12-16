@@ -13,6 +13,7 @@ import {
   getPartialCoverageRows,
   isMainEligibleRow,
 } from '../lib/view-model';
+import { presetForFamily } from '../lib/preset-family';
 
 const currentProduct = JSON.parse(
   readFileSync('data/product/current.json', 'utf8'),
@@ -1084,6 +1085,50 @@ test('switches between the AA frontier and max-coverage model sets', async ({
   ).toHaveAttribute('aria-pressed', 'true');
   await switcher.getByRole('button', { name: 'Frontier' }).click();
   await expect(page).toHaveURL(/preset=aa-top-2/);
+});
+
+test('switches to the AA decision model set', async ({ page }) => {
+  const decision = currentProduct.presets.filter(
+    (p) => p.family === 'decision',
+  );
+  test.skip(decision.length === 0, 'this product has no decision presets');
+  const landing = presetForFamily(
+    currentProduct.presets,
+    currentProduct.presets.find(
+      ({ id }) => id === currentProduct.defaultPresetId,
+    )!,
+    'decision',
+  )!;
+  await page.goto('/');
+  await page.getByRole('switch', { name: 'Developer mode' }).click();
+  const switcher = page.getByRole('group', { name: 'How models are chosen' });
+  await switcher.getByRole('button', { name: 'Decision' }).click();
+  await expect(page).toHaveURL(new RegExp(`preset=${landing.id}(&|$)`));
+  await expect(page.getByTestId('preset-scope')).toContainText('AA decision');
+  await expect(page.locator('[data-ranked-row]')).toHaveCount(
+    landing.leaderboard.length,
+  );
+  expect(
+    await page
+      .locator('[data-ranked-row]')
+      .evaluateAll((rows) =>
+        rows.map((r) => r.getAttribute('data-profile-id')).sort(),
+      ),
+  ).toEqual(landing.leaderboard.map((r) => r.profileId).sort());
+
+  // The static preset page ranks the window by the Decision Index, not the
+  // frontier window.
+  const basePath = (process.env.NEXT_PUBLIC_BASE_PATH ?? '').replace(
+    /\/+$/,
+    '',
+  );
+  await page.goto(`${basePath}/presets/${landing.id}.html`);
+  await expect(
+    page.getByRole('columnheader', { name: 'Decision #' }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole('columnheader', { name: 'Frontier #' }),
+  ).toHaveCount(0);
 });
 
 test('restores the frontier profiles after a manual effort comparison', async ({
