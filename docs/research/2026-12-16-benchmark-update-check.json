@@ -4,10 +4,13 @@
  "previousRun": "docs/research/2026-12-15-benchmark-update-check.json",
  "baselineCommit": "465e570",
  "baselineVersion": "sha256:4feb6fcfb6ebcc4566881566550c800968a96a79ce82d58c811902a2d46d7ab0",
- "newVersionId": "sha256:a094f007f91c77da722c81e69beb10ab7123305e830685c52c0e3f4f580b1a26",
- "releaseRunId": "2026-12-16T07-54-13-999Z",
+ "newVersionId": "sha256:1f926770eff1cc0c09702105e55d889e0a721cb34e53e3f68ed7808b22d31a4b",
+ "releaseRunId": "2026-12-16T08-20-16-717Z",
  "failedReleaseRunIds": [],
- "supersededReleaseRunIds": [],
+ "supersededReleaseRunIds": [
+  "2026-12-16T07-54-13-999Z",
+  "2026-12-16T08-16-02-297Z"
+ ],
  "host": "aruru-x3d",
  "comparedWithCapture": "2026-12-15 (02:19 UTC)",
  "manifestVerification": {
@@ -153,5 +156,6 @@
   "usedByDefaultPreset": 0
  },
  "evidenceStore": "main checkout store (schema v3), not copied",
- "evidenceSeed": "exported 421 files (305 new) to the Google Drive seed directory"
+ "evidenceSeed": "exported 421 files (305 new) to the Google Drive seed directory",
+ "supersededNote": "first run complete; reruns only after prettier reformatted models.json (no content change); products differ only in generatedAt/versionId (first: sha256:a094f007f91c77da722c81e69beb10ab7123305e830685c52c0e3f4f580b1a26)"
 }

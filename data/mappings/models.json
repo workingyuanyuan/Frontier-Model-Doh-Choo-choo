@@ -1244,7 +1244,11 @@
       "modelId": "google-gemma-4-12b",
       "providerId": "google",
       "displayName": "Gemma 4 12B",
-      "aliases": ["Gemma 4 12B IT", "Gemma 4 12B Unified", "google/gemma-4-12B-it"],
+      "aliases": [
+        "Gemma 4 12B IT",
+        "Gemma 4 12B Unified",
+        "google/gemma-4-12B-it"
+      ],
       "releaseDate": "2026-06-03",
       "pricing": [],
       "profilePricing": {}

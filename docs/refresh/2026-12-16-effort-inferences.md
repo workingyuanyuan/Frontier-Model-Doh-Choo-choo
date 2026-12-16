@@ -1,6 +1,6 @@
 # 2026-12-16 檔位推測逐列明細
 
-共 1548 筆：跨來源推測 939 筆，未標示且無可用跨來源依據而採用 default 609 筆。逐列取自各來源 `validation-report.md` 的 C6 標記區段；欄位與依據列另存於 [JSON](2026-12-16-effort-inferences.json)。產品 `versionId`：`sha256:a094f007f91c77da722c81e69beb10ab7123305e830685c52c0e3f4f580b1a26`。
+共 1548 筆：跨來源推測 939 筆，未標示且無可用跨來源依據而採用 default 609 筆。逐列取自各來源 `validation-report.md` 的 C6 標記區段；欄位與依據列另存於 [JSON](2026-12-16-effort-inferences.json)。產品 `versionId`：`sha256:1f926770eff1cc0c09702105e55d889e0a721cb34e53e3f68ed7808b22d31a4b`。
 
 相對前一份附件（1528 筆）新增 106 筆、移除 86 筆。按 ID 的增減大多是 Epoch 列號位移；去掉列號比對後新增 20 筆、移除 0 筆：Gemma 4 12B 的 AA 17 筆（登記後由未解析變為 `default`）、Inkling 2 Mini 的 AA FrontierPhysics 1 筆，以及 Epoch ECI 的 GPT-6.3 Astra 與 Tencent Hy4 各 1 筆。
 
