@@ -1118,7 +1118,11 @@ test('switches to the AA decision model set', async ({ page }) => {
 
   // The static preset page ranks the window by the Decision Index, not the
   // frontier window.
-  await page.goto(`/presets/${landing.id}.html`);
+  const basePath = (process.env.NEXT_PUBLIC_BASE_PATH ?? '').replace(
+    /\/+$/,
+    '',
+  );
+  await page.goto(`${basePath}/presets/${landing.id}.html`);
   await expect(
     page.getByRole('columnheader', { name: 'Decision #' }),
   ).toBeVisible();
