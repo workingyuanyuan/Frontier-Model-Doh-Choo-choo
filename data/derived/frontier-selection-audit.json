@@ -1167,10 +1167,82 @@
       "minModels": 2
     },
     "benchmarkVersion": "v2.1",
-    "resolvedModelCount": 2,
+    "resolvedModelCount": 35,
     "leaders": [
       {
         "rank": 1,
+        "modelId": "fastino-glide-v1-3",
+        "profileId": "fastino-glide-v1-3-default",
+        "score": 79.13752266889156,
+        "resultId": "artificial-analysis:glide-v1-3:decision-index-v2-1",
+        "evidenceIds": [
+          "sha256:e29b354ba39516f07761af00bbe012e528a140aa2a4605bd2de3c742ccaac44f"
+        ],
+        "componentBenchmarkIds": [
+          "aa-paperclip",
+          "evalsafe-onet-aa",
+          "when2call",
+          "aa-omniscience-decision",
+          "hle-multichoice",
+          "aa-symmetry"
+        ]
+      },
+      {
+        "rank": 2,
+        "modelId": "google-gemini-decision-2",
+        "profileId": "google-gemini-decision-2-default",
+        "score": 78.62782653271947,
+        "resultId": "artificial-analysis:gemini-decision-2:decision-index-v2-1",
+        "evidenceIds": [
+          "sha256:e29b354ba39516f07761af00bbe012e528a140aa2a4605bd2de3c742ccaac44f"
+        ],
+        "componentBenchmarkIds": [
+          "aa-paperclip",
+          "evalsafe-onet-aa",
+          "when2call",
+          "aa-omniscience-decision",
+          "hle-multichoice",
+          "aa-symmetry"
+        ]
+      },
+      {
+        "rank": 3,
+        "modelId": "subquadratic-subq-snap-1-3",
+        "profileId": "subquadratic-subq-snap-1-3-default",
+        "score": 76.94864049413225,
+        "resultId": "artificial-analysis:subq-snap-1-3:decision-index-v2-1",
+        "evidenceIds": [
+          "sha256:e29b354ba39516f07761af00bbe012e528a140aa2a4605bd2de3c742ccaac44f"
+        ],
+        "componentBenchmarkIds": [
+          "aa-paperclip",
+          "evalsafe-onet-aa",
+          "when2call",
+          "aa-omniscience-decision",
+          "hle-multichoice",
+          "aa-symmetry"
+        ]
+      },
+      {
+        "rank": 4,
+        "modelId": "nace-drex-max-v2",
+        "profileId": "nace-drex-max-v2-default",
+        "score": 76.8878370188659,
+        "resultId": "artificial-analysis:drex-max-v2:decision-index-v2-1",
+        "evidenceIds": [
+          "sha256:e29b354ba39516f07761af00bbe012e528a140aa2a4605bd2de3c742ccaac44f"
+        ],
+        "componentBenchmarkIds": [
+          "aa-paperclip",
+          "evalsafe-onet-aa",
+          "when2call",
+          "aa-omniscience-decision",
+          "hle-multichoice",
+          "aa-symmetry"
+        ]
+      },
+      {
+        "rank": 5,
         "modelId": "anthropic-claude-haiku-5-5",
         "profileId": "anthropic-claude-haiku-5-5-max",
         "score": 76.49216258405318,
@@ -1188,11 +1260,83 @@
         ]
       },
       {
-        "rank": 2,
+        "rank": 6,
+        "modelId": "liquid-d1-3-ultra",
+        "profileId": "liquid-d1-3-ultra-default",
+        "score": 76.4336305255827,
+        "resultId": "artificial-analysis:d1-3-ultra:decision-index-v2-1",
+        "evidenceIds": [
+          "sha256:e29b354ba39516f07761af00bbe012e528a140aa2a4605bd2de3c742ccaac44f"
+        ],
+        "componentBenchmarkIds": [
+          "aa-paperclip",
+          "evalsafe-onet-aa",
+          "when2call",
+          "aa-omniscience-decision",
+          "hle-multichoice",
+          "aa-symmetry"
+        ]
+      },
+      {
+        "rank": 7,
+        "modelId": "baselabs-bison-1",
+        "profileId": "baselabs-bison-1-default",
+        "score": 75.8802821227317,
+        "resultId": "artificial-analysis:bison-31b:decision-index-v2-1",
+        "evidenceIds": [
+          "sha256:e29b354ba39516f07761af00bbe012e528a140aa2a4605bd2de3c742ccaac44f"
+        ],
+        "componentBenchmarkIds": [
+          "aa-paperclip",
+          "evalsafe-onet-aa",
+          "when2call",
+          "aa-omniscience-decision",
+          "hle-multichoice",
+          "aa-symmetry"
+        ]
+      },
+      {
+        "rank": 8,
         "modelId": "openai-gpt-6-luna",
         "profileId": "openai-gpt-6-luna-max",
         "score": 75.67452818327847,
         "resultId": "artificial-analysis:gpt-6-luna:decision-index-v2-1",
+        "evidenceIds": [
+          "sha256:e29b354ba39516f07761af00bbe012e528a140aa2a4605bd2de3c742ccaac44f"
+        ],
+        "componentBenchmarkIds": [
+          "aa-paperclip",
+          "evalsafe-onet-aa",
+          "when2call",
+          "aa-omniscience-decision",
+          "hle-multichoice",
+          "aa-symmetry"
+        ]
+      },
+      {
+        "rank": 9,
+        "modelId": "nace-drex-max-v1-2",
+        "profileId": "nace-drex-max-v1-2-default",
+        "score": 75.11987834822659,
+        "resultId": "artificial-analysis:drex-max-v1-2:decision-index-v2-1",
+        "evidenceIds": [
+          "sha256:e29b354ba39516f07761af00bbe012e528a140aa2a4605bd2de3c742ccaac44f"
+        ],
+        "componentBenchmarkIds": [
+          "aa-paperclip",
+          "evalsafe-onet-aa",
+          "when2call",
+          "aa-omniscience-decision",
+          "hle-multichoice",
+          "aa-symmetry"
+        ]
+      },
+      {
+        "rank": 10,
+        "modelId": "liquid-d1-2-ultra",
+        "profileId": "liquid-d1-2-ultra-default",
+        "score": 74.84596115693908,
+        "resultId": "artificial-analysis:d1-2-ultra:decision-index-v2-1",
         "evidenceIds": [
           "sha256:e29b354ba39516f07761af00bbe012e528a140aa2a4605bd2de3c742ccaac44f"
         ],
@@ -1209,177 +1353,12 @@
     "skipped": [],
     "unresolved": [
       {
-        "rawName": "GLiDE v1.3",
-        "score": 79.13752266889156,
-        "resultId": "artificial-analysis:glide-v1-3:decision-index-v2-1"
-      },
-      {
-        "rawName": "Gemini Decision 2",
-        "score": 78.62782653271947,
-        "resultId": "artificial-analysis:gemini-decision-2:decision-index-v2-1"
-      },
-      {
-        "rawName": "SubQ Snap 1.3",
-        "score": 76.94864049413225,
-        "resultId": "artificial-analysis:subq-snap-1-3:decision-index-v2-1"
-      },
-      {
-        "rawName": "Drex Max v2",
-        "score": 76.8878370188659,
-        "resultId": "artificial-analysis:drex-max-v2:decision-index-v2-1"
-      },
-      {
-        "rawName": "d1.3-ultra",
-        "score": 76.4336305255827,
-        "resultId": "artificial-analysis:d1-3-ultra:decision-index-v2-1"
-      },
-      {
-        "rawName": "Bison 31B",
-        "score": 75.8802821227317,
-        "resultId": "artificial-analysis:bison-31b:decision-index-v2-1"
-      },
-      {
-        "rawName": "Drex Max v1.2",
-        "score": 75.11987834822659,
-        "resultId": "artificial-analysis:drex-max-v1-2:decision-index-v2-1"
-      },
-      {
-        "rawName": "d1.2-ultra",
-        "score": 74.84596115693908,
-        "resultId": "artificial-analysis:d1-2-ultra:decision-index-v2-1"
-      },
-      {
-        "rawName": "Solon 1.0",
-        "score": 74.41476735416649,
-        "resultId": "artificial-analysis:solon-1-0:decision-index-v2-1"
-      },
-      {
-        "rawName": "Drex Max v1.1",
-        "score": 72.62416891718618,
-        "resultId": "artificial-analysis:drex-max-v1-1:decision-index-v2-1"
-      },
-      {
-        "rawName": "SubQ Snap 1.2",
-        "score": 72.58051127736282,
-        "resultId": "artificial-analysis:subq-snap-1-2:decision-index-v2-1"
-      },
-      {
-        "rawName": "GLiDE v1.2",
-        "score": 72.51518604270153,
-        "resultId": "artificial-analysis:glide-v1-2:decision-index-v2-1"
-      },
-      {
-        "rawName": "Mammoth 27B",
-        "score": 71.3606271722313,
-        "resultId": "artificial-analysis:mammoth-27b:decision-index-v2-1"
-      },
-      {
-        "rawName": "d1-ultra",
-        "score": 70.57640821306735,
-        "resultId": "artificial-analysis:d1-ultra:decision-index-v2-1"
-      },
-      {
-        "rawName": "Decider v1.3",
-        "score": 70.40812045623149,
-        "resultId": "artificial-analysis:pplx-decider-v1-3:decision-index-v2-1"
-      },
-      {
-        "rawName": "Decider v1.2",
-        "score": 69.76625551837046,
-        "resultId": "artificial-analysis:pplx-decider-v1-2:decision-index-v2-1"
-      },
-      {
-        "rawName": "d1.2",
-        "score": 68.69494812821019,
-        "resultId": "artificial-analysis:d1-2:decision-index-v2-1"
-      },
-      {
-        "rawName": "SubQ Snap 1.1",
-        "score": 67.92112781109881,
-        "resultId": "artificial-analysis:subq-snap-1-1:decision-index-v2-1"
-      },
-      {
-        "rawName": "Microsoft-Decision-1.1",
-        "score": 67.77851391780439,
-        "resultId": "artificial-analysis:microsoft-decision-1-1:decision-index-v2-1"
-      },
-      {
-        "rawName": "d1.1",
-        "score": 66.48747882133873,
-        "resultId": "artificial-analysis:d1-1:decision-index-v2-1"
-      },
-      {
-        "rawName": "Elephant 9B",
-        "score": 66.38927973293856,
-        "resultId": "artificial-analysis:elephant-9b:decision-index-v2-1"
-      },
-      {
-        "rawName": "Nemotron 3.5 Decision",
-        "score": 66.38784996316868,
-        "resultId": "artificial-analysis:nemotron-3-5-decision:decision-index-v2-1"
-      },
-      {
-        "rawName": "Jev 1.14",
-        "score": 66.23416034232282,
-        "resultId": "artificial-analysis:jev-1-14:decision-index-v2-1"
-      },
-      {
-        "rawName": "Gemini Decision 1",
-        "score": 65.97704607379173,
-        "resultId": "artificial-analysis:gemini-decision-1:decision-index-v2-1"
-      },
-      {
-        "rawName": "Decider Flash v1.3",
-        "score": 64.07164965378,
-        "resultId": "artificial-analysis:pplx-decider-flash-v1-3:decision-index-v2-1"
-      },
-      {
-        "rawName": "Microsoft-Decision-1",
-        "score": 62.071841900952585,
-        "resultId": "artificial-analysis:microsoft-decision-1:decision-index-v2-1"
-      },
-      {
-        "rawName": "Mercury Decide",
-        "score": 62.06671054636425,
-        "resultId": "artificial-analysis:mercury-decide:decision-index-v2-1"
-      },
-      {
-        "rawName": "Celeris-1.1 Decision",
-        "score": 61.984155702822896,
-        "resultId": "artificial-analysis:celeris-1-1-decision:decision-index-v2-1"
-      },
-      {
-        "rawName": "Drex 2.0",
-        "score": 61.56239461370923,
-        "resultId": "artificial-analysis:drex-v2-0:decision-index-v2-1"
-      },
-      {
-        "rawName": "d1",
-        "score": 60.7814283497953,
-        "resultId": "artificial-analysis:d1:decision-index-v2-1"
-      },
-      {
-        "rawName": "Clef",
-        "score": 60.333283101183866,
-        "resultId": "artificial-analysis:clef:decision-index-v2-1"
-      },
-      {
         "rawName": "GPT-6 Luna (Decisions)",
         "score": 60.246412746474554,
         "resultId": "artificial-analysis:gpt-6-luna-decisions:decision-index-v2-1"
-      },
-      {
-        "rawName": "Decider Flash v1.2",
-        "score": 60.083745412105394,
-        "resultId": "artificial-analysis:pplx-decider-flash-v1-2:decision-index-v2-1"
-      },
-      {
-        "rawName": "Clef-Omni",
-        "score": 57.75003536430474,
-        "resultId": "artificial-analysis:clef-omni:decision-index-v2-1"
       }
     ],
-    "cohortModelCounts": [2],
+    "cohortModelCounts": [2, 3, 4, 5, 6, 7, 8, 9, 10],
     "stoppedAt": null
   }
 }

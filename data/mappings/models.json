@@ -1454,6 +1454,489 @@
       "releaseDate": "2026-09-03",
       "pricing": [],
       "profilePricing": {}
+    },
+    {
+      "modelId": "google-gemini-decision-1",
+      "providerId": "google",
+      "displayName": "Gemini Decision 1",
+      "aliases": [
+        "Gemini Decision 1",
+        "gemini-decision-1",
+        "decision/gemini-decision-1"
+      ],
+      "releaseDate": "2026-11-11",
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
+      "modelId": "google-gemini-decision-2",
+      "providerId": "google",
+      "displayName": "Gemini Decision 2",
+      "aliases": ["Gemini Decision 2", "gemini-decision-2"],
+      "releaseDate": "2026-12-15",
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
+      "modelId": "baselabs-bison-1",
+      "providerId": "baselabs",
+      "displayName": "bison-1",
+      "aliases": [
+        "Bison 31B",
+        "bison-31b",
+        "decision/bison-1",
+        "baselabs/bison-1"
+      ],
+      "releaseDate": "2026-11-20",
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
+      "modelId": "baselabs-mammoth-1",
+      "providerId": "baselabs",
+      "displayName": "mammoth-1",
+      "aliases": [
+        "Mammoth 27B",
+        "mammoth-27b",
+        "decision/mammoth-1",
+        "baselabs/mammoth-1"
+      ],
+      "releaseDate": "2026-10-21",
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
+      "modelId": "baselabs-elephant-1",
+      "providerId": "baselabs",
+      "displayName": "elephant-1",
+      "aliases": [
+        "Elephant 9B",
+        "elephant-9b",
+        "decision/elephant-1",
+        "baselabs/elephant-1"
+      ],
+      "releaseDate": "2026-10-21",
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
+      "modelId": "baselabs-groundhog-1",
+      "providerId": "baselabs",
+      "displayName": "groundhog-1",
+      "aliases": ["decision/groundhog-1", "baselabs/groundhog-1"],
+      "releaseDate": "2026-11-20",
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
+      "modelId": "cloudflare-clef",
+      "providerId": "cloudflare",
+      "displayName": "Clef",
+      "aliases": [
+        "Clef",
+        "clef",
+        "decision/clef",
+        "@cf/cloudflare/clef",
+        "Cloudflare/clef"
+      ],
+      "releaseDate": "2026-10-01",
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
+      "modelId": "cloudflare-clef-flash",
+      "providerId": "cloudflare",
+      "displayName": "Clef-flash",
+      "aliases": [
+        "clef-flash",
+        "decision/clef-flash",
+        "@cf/cloudflare/clef-flash",
+        "Cloudflare/clef-flash"
+      ],
+      "releaseDate": "2026-10-01",
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
+      "modelId": "cloudflare-clef-omni",
+      "providerId": "cloudflare",
+      "displayName": "Clef-omni",
+      "aliases": [
+        "Clef-Omni",
+        "clef-omni",
+        "decision/clef-omni",
+        "@cf/cloudflare/clef-omni",
+        "Cloudflare/clef-omni"
+      ],
+      "releaseDate": "2026-10-09",
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
+      "modelId": "cloudflare-clef-2",
+      "providerId": "cloudflare",
+      "displayName": "Clef 2",
+      "aliases": [
+        "clef-2",
+        "decision/clef-2",
+        "@cf/cloudflare/clef-2",
+        "Cloudflare/clef-2"
+      ],
+      "releaseDate": "2026-12-11",
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
+      "modelId": "microsoft-microsoft-decision-1",
+      "providerId": "microsoft",
+      "displayName": "Microsoft-Decision-1",
+      "aliases": [
+        "Microsoft-Decision-1",
+        "microsoft-decision-1",
+        "decision/microsoft-decision-1"
+      ],
+      "releaseDate": "2026-10-09",
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
+      "modelId": "microsoft-microsoft-decision-1-1",
+      "providerId": "microsoft",
+      "displayName": "Microsoft-Decision-1.1",
+      "aliases": [
+        "Microsoft-Decision-1.1",
+        "microsoft-decision-1-1",
+        "decision/microsoft-decision-1.1"
+      ],
+      "releaseDate": "2026-11-17",
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
+      "modelId": "liquid-d1",
+      "providerId": "liquid",
+      "displayName": "d1",
+      "aliases": ["d1", "decision/d1", "liquid/d1"],
+      "releaseDate": "2026-10-05",
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
+      "modelId": "liquid-d1-1",
+      "providerId": "liquid",
+      "displayName": "d1.1",
+      "aliases": ["d1.1", "d1-1", "liquid/d1.1"],
+      "releaseDate": null,
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
+      "modelId": "liquid-d1-ultra",
+      "providerId": "liquid",
+      "displayName": "d1-ultra",
+      "aliases": ["d1-ultra", "decision/d1-ultra", "liquid/d1-ultra"],
+      "releaseDate": "2026-10-15",
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
+      "modelId": "liquid-d1-2",
+      "providerId": "liquid",
+      "displayName": "d1.2",
+      "aliases": ["d1.2", "d1-2", "decision/d1.2", "liquid/d1.2"],
+      "releaseDate": "2026-11-16",
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
+      "modelId": "liquid-d1-2-ultra",
+      "providerId": "liquid",
+      "displayName": "d1.2-ultra",
+      "aliases": [
+        "d1.2-ultra",
+        "d1-2-ultra",
+        "decision/d1.2-ultra",
+        "liquid/d1.2-ultra"
+      ],
+      "releaseDate": "2026-11-16",
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
+      "modelId": "liquid-d1-3-ultra",
+      "providerId": "liquid",
+      "displayName": "d1.3-ultra",
+      "aliases": [
+        "d1.3-ultra",
+        "d1-3-ultra",
+        "decision/d1.3-ultra",
+        "liquid/d1.3-ultra"
+      ],
+      "releaseDate": null,
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
+      "modelId": "perplexity-decider-v1-3",
+      "providerId": "perplexity",
+      "displayName": "Decider v1.3",
+      "aliases": [
+        "Decider v1.3",
+        "pplx-decider-v1-3",
+        "pplx-decider-v1.3",
+        "decision/decider-v1.3",
+        "perplexity-ai/pplx-decider-v1.3",
+        "Perplexity Decider v1.3"
+      ],
+      "releaseDate": null,
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
+      "modelId": "perplexity-decider-flash-v1-3",
+      "providerId": "perplexity",
+      "displayName": "Decider Flash v1.3",
+      "aliases": [
+        "Decider Flash v1.3",
+        "pplx-decider-flash-v1-3",
+        "pplx-decider-flash-v1.3",
+        "decision/decider-flash-v1.3",
+        "perplexity-ai/pplx-decider-flash-v1.3"
+      ],
+      "releaseDate": null,
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
+      "modelId": "perplexity-decider-v1-2",
+      "providerId": "perplexity",
+      "displayName": "Decider v1.2",
+      "aliases": [
+        "Decider v1.2",
+        "pplx-decider-v1-2",
+        "pplx-decider-v1.2",
+        "decision/decider-v1.2",
+        "perplexity-ai/pplx-decider-v1.2"
+      ],
+      "releaseDate": null,
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
+      "modelId": "perplexity-decider-flash-v1-2",
+      "providerId": "perplexity",
+      "displayName": "Decider Flash v1.2",
+      "aliases": [
+        "Decider Flash v1.2",
+        "pplx-decider-flash-v1-2",
+        "pplx-decider-flash-v1.2",
+        "decision/decider-flash-v1.2",
+        "perplexity-ai/pplx-decider-flash-v1.2"
+      ],
+      "releaseDate": null,
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
+      "modelId": "nace-drex-max-v2",
+      "providerId": "nace",
+      "displayName": "Drex Max v2",
+      "aliases": ["Drex Max v2", "drex-max-v2", "decision/drex-max-v2"],
+      "releaseDate": "2026-12-11",
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
+      "modelId": "nace-drex-max-v1-2",
+      "providerId": "nace",
+      "displayName": "Drex Max v1.2",
+      "aliases": ["Drex Max v1.2", "drex-max-v1-2", "drex-max-v1.2"],
+      "releaseDate": "2026-11-25",
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
+      "modelId": "nace-drex-max-v1-1",
+      "providerId": "nace",
+      "displayName": "Drex Max v1.1",
+      "aliases": ["Drex Max v1.1", "drex-max-v1-1", "drex-max-v1.1"],
+      "releaseDate": null,
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
+      "modelId": "nace-drex-v2-0",
+      "providerId": "nace",
+      "displayName": "Drex 2.0",
+      "aliases": ["Drex 2.0", "drex-v2-0", "drex-v2.0", "nace-ai/drex-v2.0"],
+      "releaseDate": null,
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
+      "modelId": "celeris-celeris-1-1-decision",
+      "providerId": "celeris",
+      "displayName": "Celeris-1.1 Decision",
+      "aliases": [
+        "Celeris-1.1 Decision",
+        "celeris-1-1-decision",
+        "celeris-1.1-decision"
+      ],
+      "releaseDate": "2026-11-05",
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
+      "modelId": "nvidia-nemotron-3-5-decision",
+      "providerId": "nvidia",
+      "displayName": "Nemotron 3.5 Decision",
+      "aliases": [
+        "Nemotron 3.5 Decision",
+        "nemotron-3-5-decision",
+        "NVIDIA Nemotron 3.5 Decision",
+        "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+        "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4",
+        "nvidia/nemotron-3.5-decision-8b"
+      ],
+      "releaseDate": "2026-12-15",
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
+      "modelId": "fastino-glide-v1-2",
+      "providerId": "fastino",
+      "displayName": "GLiDE v1.2",
+      "aliases": ["GLiDE v1.2", "glide-v1-2"],
+      "releaseDate": "2026-10-22",
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
+      "modelId": "fastino-glide-v1-3",
+      "providerId": "fastino",
+      "displayName": "GLiDE v1.3",
+      "aliases": ["GLiDE v1.3", "glide-v1-3"],
+      "releaseDate": null,
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
+      "modelId": "inception-mercury-decide",
+      "providerId": "inception",
+      "displayName": "Mercury Decide",
+      "aliases": [
+        "Mercury Decide",
+        "mercury-decide",
+        "decision/mercury-decide"
+      ],
+      "releaseDate": null,
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
+      "modelId": "sciforium-solon-1-0",
+      "providerId": "sciforium",
+      "displayName": "Solon 1.0",
+      "aliases": ["Solon 1.0", "solon-1-0", "sciforium/Solon-1.0"],
+      "releaseDate": null,
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
+      "modelId": "subquadratic-subq-snap-1-1",
+      "providerId": "subquadratic",
+      "displayName": "SubQ Snap 1.1",
+      "aliases": ["SubQ Snap 1.1", "subq-snap-1-1", "subq-snap-1.1"],
+      "releaseDate": "2026-10-22",
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
+      "modelId": "subquadratic-subq-snap-1-2",
+      "providerId": "subquadratic",
+      "displayName": "SubQ Snap 1.2",
+      "aliases": ["SubQ Snap 1.2", "subq-snap-1-2", "subq-snap-1.2"],
+      "releaseDate": "2026-11-11",
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
+      "modelId": "subquadratic-subq-snap-1-3",
+      "providerId": "subquadratic",
+      "displayName": "SubQ Snap 1.3",
+      "aliases": ["SubQ Snap 1.3", "subq-snap-1-3", "subq-snap-1.3"],
+      "releaseDate": "2026-12-07",
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
+      "modelId": "typesafe-jev-1-14",
+      "providerId": "typesafe",
+      "displayName": "Jev 1.14",
+      "aliases": ["Jev 1.14", "jev-1-14", "jev-1.14.0", "decision/jev-1.14"],
+      "releaseDate": "2026-10-14",
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
+      "modelId": "typesafe-jev-1-13",
+      "providerId": "typesafe",
+      "displayName": "Jev 1.13",
+      "aliases": ["Jev 1.13", "jev-1.13.0", "decision/jev-1.13.0"],
+      "releaseDate": null,
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
+      "modelId": "upstage-solar-decide",
+      "providerId": "upstage",
+      "displayName": "Solar Decide",
+      "aliases": [
+        "Solar Decide",
+        "solar-decide",
+        "upstage/solar-decide",
+        "decision/solar-decide"
+      ],
+      "releaseDate": "2026-09-22",
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
+      "modelId": "upstage-solar-decide-flash",
+      "providerId": "upstage",
+      "displayName": "Solar Decide Flash",
+      "aliases": [
+        "Solar Decide Flash",
+        "solar-decide-flash",
+        "upstage/solar-decide-flash",
+        "decision/solar-decide-flash"
+      ],
+      "releaseDate": "2026-10-08",
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
+      "modelId": "baselabs-joey-1",
+      "providerId": "baselabs",
+      "displayName": "joey-1",
+      "aliases": [
+        "joey-1",
+        "Joey 1",
+        "decision-models/baseten-joey-2b-latest",
+        "decision/joey-1"
+      ],
+      "releaseDate": "2026-11-02",
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
+      "modelId": "scaledown-classify-1",
+      "providerId": "scaledown",
+      "displayName": "Classify-1",
+      "aliases": ["Classify-1", "classify-1", "decision/classify-1"],
+      "releaseDate": null,
+      "pricing": [],
+      "profilePricing": {}
     }
   ]
 }

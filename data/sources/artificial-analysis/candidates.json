@@ -28678,8 +28678,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "baselabs-bison-1",
+      "profileId": "baselabs-bison-1-aa-index",
       "rawName": "Bison 31B"
     },
     "normalizedScore": 60.09194445870899,
@@ -28729,8 +28729,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "celeris-celeris-1-1-decision",
+      "profileId": "celeris-celeris-1-1-decision-aa-index",
       "rawName": "Celeris-1.1 Decision"
     },
     "normalizedScore": 57.59126666666667,
@@ -28882,8 +28882,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "cloudflare-clef",
+      "profileId": "cloudflare-clef-aa-index",
       "rawName": "Clef"
     },
     "normalizedScore": 57.08337484,
@@ -28933,8 +28933,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "cloudflare-clef-omni",
+      "profileId": "cloudflare-clef-omni-aa-index",
       "rawName": "Clef-Omni"
     },
     "normalizedScore": 56.758224032,
@@ -28984,8 +28984,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "liquid-d1",
+      "profileId": "liquid-d1-aa-index",
       "rawName": "d1"
     },
     "normalizedScore": 58.30646769693019,
@@ -29035,8 +29035,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "liquid-d1-1",
+      "profileId": "liquid-d1-1-aa-index",
       "rawName": "d1.1"
     },
     "normalizedScore": 59.34404608169582,
@@ -29086,8 +29086,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "liquid-d1-2",
+      "profileId": "liquid-d1-2-aa-index",
       "rawName": "d1.2"
     },
     "normalizedScore": 60.93903566735519,
@@ -29137,8 +29137,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "liquid-d1-2-ultra",
+      "profileId": "liquid-d1-2-ultra-aa-index",
       "rawName": "d1.2-ultra"
     },
     "normalizedScore": 60.79730320702544,
@@ -29188,8 +29188,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "liquid-d1-3-ultra",
+      "profileId": "liquid-d1-3-ultra-aa-index",
       "rawName": "d1.3-ultra"
     },
     "normalizedScore": 66.24627089311106,
@@ -29239,8 +29239,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "liquid-d1-ultra",
+      "profileId": "liquid-d1-ultra-aa-index",
       "rawName": "d1-ultra"
     },
     "normalizedScore": 64.39093371629295,
@@ -29290,8 +29290,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "nace-drex-max-v1-1",
+      "profileId": "nace-drex-max-v1-1-aa-index",
       "rawName": "Drex Max v1.1"
     },
     "normalizedScore": 60.2656888214681,
@@ -29341,8 +29341,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "nace-drex-max-v1-2",
+      "profileId": "nace-drex-max-v1-2-aa-index",
       "rawName": "Drex Max v1.2"
     },
     "normalizedScore": 60.324383678533025,
@@ -29392,8 +29392,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "nace-drex-max-v2",
+      "profileId": "nace-drex-max-v2-aa-index",
       "rawName": "Drex Max v2"
     },
     "normalizedScore": 60.169636909047796,
@@ -29443,8 +29443,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "nace-drex-v2-0",
+      "profileId": "nace-drex-v2-0-aa-index",
       "rawName": "Drex 2.0"
     },
     "normalizedScore": 60.46395984614848,
@@ -29494,8 +29494,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "baselabs-elephant-1",
+      "profileId": "baselabs-elephant-1-aa-index",
       "rawName": "Elephant 9B"
     },
     "normalizedScore": 56.004376206077225,
@@ -29545,8 +29545,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "google-gemini-decision-1",
+      "profileId": "google-gemini-decision-1-aa-index",
       "rawName": "Gemini Decision 1"
     },
     "normalizedScore": 66.28347402034416,
@@ -29596,8 +29596,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "google-gemini-decision-2",
+      "profileId": "google-gemini-decision-2-aa-index",
       "rawName": "Gemini Decision 2"
     },
     "normalizedScore": 79.43733261754765,
@@ -29647,8 +29647,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "fastino-glide-v1-2",
+      "profileId": "fastino-glide-v1-2-aa-index",
       "rawName": "GLiDE v1.2"
     },
     "normalizedScore": 60.855228861955645,
@@ -29698,8 +29698,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "fastino-glide-v1-3",
+      "profileId": "fastino-glide-v1-3-aa-index",
       "rawName": "GLiDE v1.3"
     },
     "normalizedScore": 61.70613281610395,
@@ -29902,8 +29902,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "typesafe-jev-1-14",
+      "profileId": "typesafe-jev-1-14-aa-index",
       "rawName": "Jev 1.14"
     },
     "normalizedScore": 60.1385,
@@ -29953,8 +29953,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "baselabs-mammoth-1",
+      "profileId": "baselabs-mammoth-1-aa-index",
       "rawName": "Mammoth 27B"
     },
     "normalizedScore": 58.88353039229446,
@@ -30004,8 +30004,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "inception-mercury-decide",
+      "profileId": "inception-mercury-decide-aa-index",
       "rawName": "Mercury Decide"
     },
     "normalizedScore": 56.65285234775091,
@@ -30055,8 +30055,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "microsoft-microsoft-decision-1",
+      "profileId": "microsoft-microsoft-decision-1-aa-index",
       "rawName": "Microsoft-Decision-1"
     },
     "normalizedScore": 54.88546132884275,
@@ -30106,8 +30106,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "microsoft-microsoft-decision-1-1",
+      "profileId": "microsoft-microsoft-decision-1-1-aa-index",
       "rawName": "Microsoft-Decision-1.1"
     },
     "normalizedScore": 60.46440386968949,
@@ -30157,8 +30157,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "nvidia-nemotron-3-5-decision",
+      "profileId": "nvidia-nemotron-3-5-decision-aa-index",
       "rawName": "Nemotron 3.5 Decision"
     },
     "normalizedScore": 56.51008171115637,
@@ -30208,8 +30208,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "perplexity-decider-flash-v1-2",
+      "profileId": "perplexity-decider-flash-v1-2-aa-index",
       "rawName": "Decider Flash v1.2"
     },
     "normalizedScore": 54.93977734565561,
@@ -30259,8 +30259,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "perplexity-decider-flash-v1-3",
+      "profileId": "perplexity-decider-flash-v1-3-aa-index",
       "rawName": "Decider Flash v1.3"
     },
     "normalizedScore": 55.3832058703462,
@@ -30310,8 +30310,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "perplexity-decider-v1-2",
+      "profileId": "perplexity-decider-v1-2-aa-index",
       "rawName": "Decider v1.2"
     },
     "normalizedScore": 60.11070279194134,
@@ -30361,8 +30361,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "perplexity-decider-v1-3",
+      "profileId": "perplexity-decider-v1-3-aa-index",
       "rawName": "Decider v1.3"
     },
     "normalizedScore": 58.93412558183307,
@@ -30412,8 +30412,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "sciforium-solon-1-0",
+      "profileId": "sciforium-solon-1-0-aa-index",
       "rawName": "Solon 1.0"
     },
     "normalizedScore": 61.42506724627196,
@@ -30463,8 +30463,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "subquadratic-subq-snap-1-1",
+      "profileId": "subquadratic-subq-snap-1-1-aa-index",
       "rawName": "SubQ Snap 1.1"
     },
     "normalizedScore": 59.918402490027155,
@@ -30514,8 +30514,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "subquadratic-subq-snap-1-2",
+      "profileId": "subquadratic-subq-snap-1-2-aa-index",
       "rawName": "SubQ Snap 1.2"
     },
     "normalizedScore": 60.96811383149468,
@@ -30565,8 +30565,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "subquadratic-subq-snap-1-3",
+      "profileId": "subquadratic-subq-snap-1-3-aa-index",
       "rawName": "SubQ Snap 1.3"
     },
     "normalizedScore": 60.7194180810083,
@@ -48173,8 +48173,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "baselabs-bison-1",
+      "profileId": "baselabs-bison-1-aa-index",
       "rawName": "Bison 31B"
     },
     "normalizedScore": 73.32894356038054,
@@ -48224,8 +48224,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "celeris-celeris-1-1-decision",
+      "profileId": "celeris-celeris-1-1-decision-aa-index",
       "rawName": "Celeris-1.1 Decision"
     },
     "normalizedScore": 54.53681922493536,
@@ -48377,8 +48377,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "cloudflare-clef",
+      "profileId": "cloudflare-clef-aa-index",
       "rawName": "Clef"
     },
     "normalizedScore": 54.38784592476576,
@@ -48428,8 +48428,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "cloudflare-clef-omni",
+      "profileId": "cloudflare-clef-omni-aa-index",
       "rawName": "Clef-Omni"
     },
     "normalizedScore": 50.64306737309512,
@@ -48479,8 +48479,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "liquid-d1",
+      "profileId": "liquid-d1-aa-index",
       "rawName": "d1"
     },
     "normalizedScore": 54.91661531254378,
@@ -48530,8 +48530,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "liquid-d1-1",
+      "profileId": "liquid-d1-1-aa-index",
       "rawName": "d1.1"
     },
     "normalizedScore": 58.53683845226987,
@@ -48581,8 +48581,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "liquid-d1-2",
+      "profileId": "liquid-d1-2-aa-index",
       "rawName": "d1.2"
     },
     "normalizedScore": 62.60331696687199,
@@ -48632,8 +48632,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "liquid-d1-2-ultra",
+      "profileId": "liquid-d1-2-ultra-aa-index",
       "rawName": "d1.2-ultra"
     },
     "normalizedScore": 75.81032496505048,
@@ -48683,8 +48683,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "liquid-d1-3-ultra",
+      "profileId": "liquid-d1-3-ultra-aa-index",
       "rawName": "d1.3-ultra"
     },
     "normalizedScore": 77.22732092166396,
@@ -48734,8 +48734,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "liquid-d1-ultra",
+      "profileId": "liquid-d1-ultra-aa-index",
       "rawName": "d1-ultra"
     },
     "normalizedScore": 64.68528517269463,
@@ -48785,8 +48785,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "nace-drex-max-v1-1",
+      "profileId": "nace-drex-max-v1-1-aa-index",
       "rawName": "Drex Max v1.1"
     },
     "normalizedScore": 72.81702548506749,
@@ -48836,8 +48836,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "nace-drex-max-v1-2",
+      "profileId": "nace-drex-max-v1-2-aa-index",
       "rawName": "Drex Max v1.2"
     },
     "normalizedScore": 78.06944689572833,
@@ -48887,8 +48887,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "nace-drex-max-v2",
+      "profileId": "nace-drex-max-v2-aa-index",
       "rawName": "Drex Max v2"
     },
     "normalizedScore": 79.28440121014604,
@@ -48938,8 +48938,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "nace-drex-v2-0",
+      "profileId": "nace-drex-v2-0-aa-index",
       "rawName": "Drex 2.0"
     },
     "normalizedScore": 51.899889979251654,
@@ -48989,8 +48989,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "baselabs-elephant-1",
+      "profileId": "baselabs-elephant-1-aa-index",
       "rawName": "Elephant 9B"
     },
     "normalizedScore": 52.42712444755182,
@@ -49040,8 +49040,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "google-gemini-decision-1",
+      "profileId": "google-gemini-decision-1-aa-index",
       "rawName": "Gemini Decision 1"
     },
     "normalizedScore": 56.83228096497687,
@@ -49091,8 +49091,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "google-gemini-decision-2",
+      "profileId": "google-gemini-decision-2-aa-index",
       "rawName": "Gemini Decision 2"
     },
     "normalizedScore": 80.4208810864939,
@@ -49142,8 +49142,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "fastino-glide-v1-2",
+      "profileId": "fastino-glide-v1-2-aa-index",
       "rawName": "GLiDE v1.2"
     },
     "normalizedScore": 71.4073765713997,
@@ -49193,8 +49193,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "fastino-glide-v1-3",
+      "profileId": "fastino-glide-v1-3-aa-index",
       "rawName": "GLiDE v1.3"
     },
     "normalizedScore": 85.77553827896013,
@@ -49397,8 +49397,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "typesafe-jev-1-14",
+      "profileId": "typesafe-jev-1-14-aa-index",
       "rawName": "Jev 1.14"
     },
     "normalizedScore": 57.525818181964674,
@@ -49448,8 +49448,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "baselabs-mammoth-1",
+      "profileId": "baselabs-mammoth-1-aa-index",
       "rawName": "Mammoth 27B"
     },
     "normalizedScore": 64.24483282974656,
@@ -49499,8 +49499,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "inception-mercury-decide",
+      "profileId": "inception-mercury-decide-aa-index",
       "rawName": "Mercury Decide"
     },
     "normalizedScore": 56.91248787259222,
@@ -49550,8 +49550,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "microsoft-microsoft-decision-1",
+      "profileId": "microsoft-microsoft-decision-1-aa-index",
       "rawName": "Microsoft-Decision-1"
     },
     "normalizedScore": 51.815781880889226,
@@ -49601,8 +49601,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "microsoft-microsoft-decision-1-1",
+      "profileId": "microsoft-microsoft-decision-1-1-aa-index",
       "rawName": "Microsoft-Decision-1.1"
     },
     "normalizedScore": 58.66674067946965,
@@ -49652,8 +49652,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "nvidia-nemotron-3-5-decision",
+      "profileId": "nvidia-nemotron-3-5-decision-aa-index",
       "rawName": "Nemotron 3.5 Decision"
     },
     "normalizedScore": 58.405870362840645,
@@ -49703,8 +49703,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "perplexity-decider-flash-v1-2",
+      "profileId": "perplexity-decider-flash-v1-2-aa-index",
       "rawName": "Decider Flash v1.2"
     },
     "normalizedScore": 51.47049233412034,
@@ -49754,8 +49754,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "perplexity-decider-flash-v1-3",
+      "profileId": "perplexity-decider-flash-v1-3-aa-index",
       "rawName": "Decider Flash v1.3"
     },
     "normalizedScore": 53.2158816220859,
@@ -49805,8 +49805,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "perplexity-decider-v1-2",
+      "profileId": "perplexity-decider-v1-2-aa-index",
       "rawName": "Decider v1.2"
     },
     "normalizedScore": 67.30635399423069,
@@ -49856,8 +49856,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "perplexity-decider-v1-3",
+      "profileId": "perplexity-decider-v1-3-aa-index",
       "rawName": "Decider v1.3"
     },
     "normalizedScore": 68.73575907905622,
@@ -49907,8 +49907,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "sciforium-solon-1-0",
+      "profileId": "sciforium-solon-1-0-aa-index",
       "rawName": "Solon 1.0"
     },
     "normalizedScore": 74.25515678761458,
@@ -49958,8 +49958,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "subquadratic-subq-snap-1-1",
+      "profileId": "subquadratic-subq-snap-1-1-aa-index",
       "rawName": "SubQ Snap 1.1"
     },
     "normalizedScore": 63.30437899084103,
@@ -50009,8 +50009,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "subquadratic-subq-snap-1-2",
+      "profileId": "subquadratic-subq-snap-1-2-aa-index",
       "rawName": "SubQ Snap 1.2"
     },
     "normalizedScore": 71.58026660817681,
@@ -50060,8 +50060,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "subquadratic-subq-snap-1-3",
+      "profileId": "subquadratic-subq-snap-1-3-aa-index",
       "rawName": "SubQ Snap 1.3"
     },
     "normalizedScore": 77.09081316487516,
@@ -50111,8 +50111,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "baselabs-bison-1",
+      "profileId": "baselabs-bison-1-aa-index",
       "rawName": "Bison 31B"
     },
     "normalizedScore": 89.21088707618038,
@@ -50162,8 +50162,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "celeris-celeris-1-1-decision",
+      "profileId": "celeris-celeris-1-1-decision-aa-index",
       "rawName": "Celeris-1.1 Decision"
     },
     "normalizedScore": 62.5201388888889,
@@ -50315,8 +50315,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "cloudflare-clef",
+      "profileId": "cloudflare-clef-aa-index",
       "rawName": "Clef"
     },
     "normalizedScore": 56.602374999999995,
@@ -50366,8 +50366,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "cloudflare-clef-omni",
+      "profileId": "cloudflare-clef-omni-aa-index",
       "rawName": "Clef-Omni"
     },
     "normalizedScore": 56.40145833333333,
@@ -50417,8 +50417,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "liquid-d1",
+      "profileId": "liquid-d1-aa-index",
       "rawName": "d1"
     },
     "normalizedScore": 58.66702922469034,
@@ -50468,8 +50468,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "liquid-d1-1",
+      "profileId": "liquid-d1-1-aa-index",
       "rawName": "d1.1"
     },
     "normalizedScore": 72.6697090555652,
@@ -50519,8 +50519,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "liquid-d1-2",
+      "profileId": "liquid-d1-2-aa-index",
       "rawName": "d1.2"
     },
     "normalizedScore": 76.52044616468409,
@@ -50570,8 +50570,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "liquid-d1-2-ultra",
+      "profileId": "liquid-d1-2-ultra-aa-index",
       "rawName": "d1.2-ultra"
     },
     "normalizedScore": 86.33505597033255,
@@ -50621,8 +50621,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "liquid-d1-3-ultra",
+      "profileId": "liquid-d1-3-ultra-aa-index",
       "rawName": "d1.3-ultra"
     },
     "normalizedScore": 86.17365875519216,
@@ -50672,8 +50672,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "liquid-d1-ultra",
+      "profileId": "liquid-d1-ultra-aa-index",
       "rawName": "d1-ultra"
     },
     "normalizedScore": 78.66061862226445,
@@ -50723,8 +50723,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "nace-drex-max-v1-1",
+      "profileId": "nace-drex-max-v1-1-aa-index",
       "rawName": "Drex Max v1.1"
     },
     "normalizedScore": 79.82207830213727,
@@ -50774,8 +50774,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "nace-drex-max-v1-2",
+      "profileId": "nace-drex-max-v1-2-aa-index",
       "rawName": "Drex Max v1.2"
     },
     "normalizedScore": 82.71777103834897,
@@ -50825,8 +50825,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "nace-drex-max-v2",
+      "profileId": "nace-drex-max-v2-aa-index",
       "rawName": "Drex Max v2"
     },
     "normalizedScore": 90.64320037138856,
@@ -50876,8 +50876,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "nace-drex-v2-0",
+      "profileId": "nace-drex-v2-0-aa-index",
       "rawName": "Drex 2.0"
     },
     "normalizedScore": 58.08985416666667,
@@ -50927,8 +50927,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "baselabs-elephant-1",
+      "profileId": "baselabs-elephant-1-aa-index",
       "rawName": "Elephant 9B"
     },
     "normalizedScore": 84.8900891526484,
@@ -50978,8 +50978,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "google-gemini-decision-1",
+      "profileId": "google-gemini-decision-1-aa-index",
       "rawName": "Gemini Decision 1"
     },
     "normalizedScore": 70.47412401354585,
@@ -51029,8 +51029,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "google-gemini-decision-2",
+      "profileId": "google-gemini-decision-2-aa-index",
       "rawName": "Gemini Decision 2"
     },
     "normalizedScore": 81.45114888934883,
@@ -51080,8 +51080,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "fastino-glide-v1-2",
+      "profileId": "fastino-glide-v1-2-aa-index",
       "rawName": "GLiDE v1.2"
     },
     "normalizedScore": 82.09495242598014,
@@ -51131,8 +51131,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "fastino-glide-v1-3",
+      "profileId": "fastino-glide-v1-3-aa-index",
       "rawName": "GLiDE v1.3"
     },
     "normalizedScore": 92.89200871452188,
@@ -51335,8 +51335,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "typesafe-jev-1-14",
+      "profileId": "typesafe-jev-1-14-aa-index",
       "rawName": "Jev 1.14"
     },
     "normalizedScore": 74.49583333333332,
@@ -51386,8 +51386,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "baselabs-mammoth-1",
+      "profileId": "baselabs-mammoth-1-aa-index",
       "rawName": "Mammoth 27B"
     },
     "normalizedScore": 88.24986048745002,
@@ -51437,8 +51437,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "inception-mercury-decide",
+      "profileId": "inception-mercury-decide-aa-index",
       "rawName": "Mercury Decide"
     },
     "normalizedScore": 67.62061786229971,
@@ -51488,8 +51488,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "microsoft-microsoft-decision-1",
+      "profileId": "microsoft-microsoft-decision-1-aa-index",
       "rawName": "Microsoft-Decision-1"
     },
     "normalizedScore": 70.41912332394735,
@@ -51539,8 +51539,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "microsoft-microsoft-decision-1-1",
+      "profileId": "microsoft-microsoft-decision-1-1-aa-index",
       "rawName": "Microsoft-Decision-1.1"
     },
     "normalizedScore": 75.71527024042693,
@@ -51590,8 +51590,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "nvidia-nemotron-3-5-decision",
+      "profileId": "nvidia-nemotron-3-5-decision-aa-index",
       "rawName": "Nemotron 3.5 Decision"
     },
     "normalizedScore": 74.54542931920771,
@@ -51641,8 +51641,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "perplexity-decider-flash-v1-2",
+      "profileId": "perplexity-decider-flash-v1-2-aa-index",
       "rawName": "Decider Flash v1.2"
     },
     "normalizedScore": 68.02502630689261,
@@ -51692,8 +51692,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "perplexity-decider-flash-v1-3",
+      "profileId": "perplexity-decider-flash-v1-3-aa-index",
       "rawName": "Decider Flash v1.3"
     },
     "normalizedScore": 80.37222849243243,
@@ -51743,8 +51743,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "perplexity-decider-v1-2",
+      "profileId": "perplexity-decider-v1-2-aa-index",
       "rawName": "Decider v1.2"
     },
     "normalizedScore": 77.61685824496577,
@@ -51794,8 +51794,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "perplexity-decider-v1-3",
+      "profileId": "perplexity-decider-v1-3-aa-index",
       "rawName": "Decider v1.3"
     },
     "normalizedScore": 77.93141134024653,
@@ -51845,8 +51845,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "sciforium-solon-1-0",
+      "profileId": "sciforium-solon-1-0-aa-index",
       "rawName": "Solon 1.0"
     },
     "normalizedScore": 86.34713814491256,
@@ -51896,8 +51896,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "subquadratic-subq-snap-1-1",
+      "profileId": "subquadratic-subq-snap-1-1-aa-index",
       "rawName": "SubQ Snap 1.1"
     },
     "normalizedScore": 73.7142687582592,
@@ -51947,8 +51947,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "subquadratic-subq-snap-1-2",
+      "profileId": "subquadratic-subq-snap-1-2-aa-index",
       "rawName": "SubQ Snap 1.2"
     },
     "normalizedScore": 81.40418017308951,
@@ -51998,8 +51998,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "subquadratic-subq-snap-1-3",
+      "profileId": "subquadratic-subq-snap-1-3-aa-index",
       "rawName": "SubQ Snap 1.3"
     },
     "normalizedScore": 92.24811764834968,
@@ -56537,8 +56537,8 @@
       "unit": "index points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "baselabs-bison-1",
+      "profileId": "baselabs-bison-1-aa-index",
       "rawName": "Bison 31B"
     },
     "normalizedScore": null,
@@ -56588,8 +56588,8 @@
       "unit": "index points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "celeris-celeris-1-1-decision",
+      "profileId": "celeris-celeris-1-1-decision-aa-index",
       "rawName": "Celeris-1.1 Decision"
     },
     "normalizedScore": null,
@@ -56741,8 +56741,8 @@
       "unit": "index points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "cloudflare-clef-omni",
+      "profileId": "cloudflare-clef-omni-aa-index",
       "rawName": "Clef-Omni"
     },
     "normalizedScore": null,
@@ -56792,8 +56792,8 @@
       "unit": "index points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "cloudflare-clef",
+      "profileId": "cloudflare-clef-aa-index",
       "rawName": "Clef"
     },
     "normalizedScore": null,
@@ -74642,8 +74642,8 @@
       "unit": "index points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "liquid-d1-1",
+      "profileId": "liquid-d1-1-aa-index",
       "rawName": "d1.1"
     },
     "normalizedScore": null,
@@ -74693,8 +74693,8 @@
       "unit": "index points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "liquid-d1-2-ultra",
+      "profileId": "liquid-d1-2-ultra-aa-index",
       "rawName": "d1.2-ultra"
     },
     "normalizedScore": null,
@@ -74744,8 +74744,8 @@
       "unit": "index points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "liquid-d1-2",
+      "profileId": "liquid-d1-2-aa-index",
       "rawName": "d1.2"
     },
     "normalizedScore": null,
@@ -74795,8 +74795,8 @@
       "unit": "index points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "liquid-d1-3-ultra",
+      "profileId": "liquid-d1-3-ultra-aa-index",
       "rawName": "d1.3-ultra"
     },
     "normalizedScore": null,
@@ -74846,8 +74846,8 @@
       "unit": "index points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "liquid-d1-ultra",
+      "profileId": "liquid-d1-ultra-aa-index",
       "rawName": "d1-ultra"
     },
     "normalizedScore": null,
@@ -74897,8 +74897,8 @@
       "unit": "index points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "liquid-d1",
+      "profileId": "liquid-d1-aa-index",
       "rawName": "d1"
     },
     "normalizedScore": null,
@@ -75305,8 +75305,8 @@
       "unit": "index points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "nace-drex-max-v1-1",
+      "profileId": "nace-drex-max-v1-1-aa-index",
       "rawName": "Drex Max v1.1"
     },
     "normalizedScore": null,
@@ -75356,8 +75356,8 @@
       "unit": "index points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "nace-drex-max-v1-2",
+      "profileId": "nace-drex-max-v1-2-aa-index",
       "rawName": "Drex Max v1.2"
     },
     "normalizedScore": null,
@@ -75407,8 +75407,8 @@
       "unit": "index points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "nace-drex-max-v2",
+      "profileId": "nace-drex-max-v2-aa-index",
       "rawName": "Drex Max v2"
     },
     "normalizedScore": null,
@@ -75458,8 +75458,8 @@
       "unit": "index points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "nace-drex-v2-0",
+      "profileId": "nace-drex-v2-0-aa-index",
       "rawName": "Drex 2.0"
     },
     "normalizedScore": null,
@@ -75509,8 +75509,8 @@
       "unit": "index points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "baselabs-elephant-1",
+      "profileId": "baselabs-elephant-1-aa-index",
       "rawName": "Elephant 9B"
     },
     "normalizedScore": null,
@@ -75560,8 +75560,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "baselabs-bison-1",
+      "profileId": "baselabs-bison-1-aa-index",
       "rawName": "Bison 31B"
     },
     "normalizedScore": 93.48375299170836,
@@ -75611,8 +75611,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "celeris-celeris-1-1-decision",
+      "profileId": "celeris-celeris-1-1-decision-aa-index",
       "rawName": "Celeris-1.1 Decision"
     },
     "normalizedScore": 84.57114326952295,
@@ -75764,8 +75764,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "cloudflare-clef",
+      "profileId": "cloudflare-clef-aa-index",
       "rawName": "Clef"
     },
     "normalizedScore": 85.7488099840474,
@@ -75815,8 +75815,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "cloudflare-clef-omni",
+      "profileId": "cloudflare-clef-omni-aa-index",
       "rawName": "Clef-Omni"
     },
     "normalizedScore": 80.95772890063812,
@@ -75866,8 +75866,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "liquid-d1",
+      "profileId": "liquid-d1-aa-index",
       "rawName": "d1"
     },
     "normalizedScore": 84.20736793726314,
@@ -75917,8 +75917,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "liquid-d1-1",
+      "profileId": "liquid-d1-1-aa-index",
       "rawName": "d1.1"
     },
     "normalizedScore": 87.08507542826739,
@@ -75968,8 +75968,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "liquid-d1-2",
+      "profileId": "liquid-d1-2-aa-index",
       "rawName": "d1.2"
     },
     "normalizedScore": 86.55422450478918,
@@ -76019,8 +76019,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "liquid-d1-2-ultra",
+      "profileId": "liquid-d1-2-ultra-aa-index",
       "rawName": "d1.2-ultra"
     },
     "normalizedScore": 89.5322794677324,
@@ -76070,8 +76070,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "liquid-d1-3-ultra",
+      "profileId": "liquid-d1-3-ultra-aa-index",
       "rawName": "d1.3-ultra"
     },
     "normalizedScore": 89.6743107868696,
@@ -76121,8 +76121,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "liquid-d1-ultra",
+      "profileId": "liquid-d1-ultra-aa-index",
       "rawName": "d1-ultra"
     },
     "normalizedScore": 88.1480716965904,
@@ -76172,8 +76172,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "nace-drex-max-v1-1",
+      "profileId": "nace-drex-max-v1-1-aa-index",
       "rawName": "Drex Max v1.1"
     },
     "normalizedScore": 88.32254334748073,
@@ -76223,8 +76223,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "nace-drex-max-v1-2",
+      "profileId": "nace-drex-max-v1-2-aa-index",
       "rawName": "Drex Max v1.2"
     },
     "normalizedScore": 87.92642159693678,
@@ -76274,8 +76274,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "nace-drex-max-v2",
+      "profileId": "nace-drex-max-v2-aa-index",
       "rawName": "Drex Max v2"
     },
     "normalizedScore": 89.00325795595688,
@@ -76325,8 +76325,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "nace-drex-v2-0",
+      "profileId": "nace-drex-v2-0-aa-index",
       "rawName": "Drex 2.0"
     },
     "normalizedScore": 81.8811698484242,
@@ -76376,8 +76376,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "baselabs-elephant-1",
+      "profileId": "baselabs-elephant-1-aa-index",
       "rawName": "Elephant 9B"
     },
     "normalizedScore": 87.39516221066194,
@@ -76427,8 +76427,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "google-gemini-decision-1",
+      "profileId": "google-gemini-decision-1-aa-index",
       "rawName": "Gemini Decision 1"
     },
     "normalizedScore": 87.05230435875058,
@@ -76478,8 +76478,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "google-gemini-decision-2",
+      "profileId": "google-gemini-decision-2-aa-index",
       "rawName": "Gemini Decision 2"
     },
     "normalizedScore": 91.0565587120081,
@@ -76529,8 +76529,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "fastino-glide-v1-2",
+      "profileId": "fastino-glide-v1-2-aa-index",
       "rawName": "GLiDE v1.2"
     },
     "normalizedScore": 89.67473320886444,
@@ -76580,8 +76580,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "fastino-glide-v1-3",
+      "profileId": "fastino-glide-v1-3-aa-index",
       "rawName": "GLiDE v1.3"
     },
     "normalizedScore": 92.19976196763733,
@@ -76784,8 +76784,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "typesafe-jev-1-14",
+      "profileId": "typesafe-jev-1-14-aa-index",
       "rawName": "Jev 1.14"
     },
     "normalizedScore": 91.14313658462473,
@@ -76835,8 +76835,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "baselabs-mammoth-1",
+      "profileId": "baselabs-mammoth-1-aa-index",
       "rawName": "Mammoth 27B"
     },
     "normalizedScore": 88.8164933801491,
@@ -76886,8 +76886,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "inception-mercury-decide",
+      "profileId": "inception-mercury-decide-aa-index",
       "rawName": "Mercury Decide"
     },
     "normalizedScore": 86.60403265490996,
@@ -76937,8 +76937,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "microsoft-microsoft-decision-1",
+      "profileId": "microsoft-microsoft-decision-1-aa-index",
       "rawName": "Microsoft-Decision-1"
     },
     "normalizedScore": 86.8219254284902,
@@ -76988,8 +76988,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "microsoft-microsoft-decision-1-1",
+      "profileId": "microsoft-microsoft-decision-1-1-aa-index",
       "rawName": "Microsoft-Decision-1.1"
     },
     "normalizedScore": 88.84698167472595,
@@ -77039,8 +77039,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "nvidia-nemotron-3-5-decision",
+      "profileId": "nvidia-nemotron-3-5-decision-aa-index",
       "rawName": "Nemotron 3.5 Decision"
     },
     "normalizedScore": 83.38526698652706,
@@ -77090,8 +77090,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "perplexity-decider-flash-v1-2",
+      "profileId": "perplexity-decider-flash-v1-2-aa-index",
       "rawName": "Decider Flash v1.2"
     },
     "normalizedScore": 83.39101263209037,
@@ -77141,8 +77141,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "perplexity-decider-flash-v1-3",
+      "profileId": "perplexity-decider-flash-v1-3-aa-index",
       "rawName": "Decider Flash v1.3"
     },
     "normalizedScore": 84.13378343260538,
@@ -77192,8 +77192,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "perplexity-decider-v1-2",
+      "profileId": "perplexity-decider-v1-2-aa-index",
       "rawName": "Decider v1.2"
     },
     "normalizedScore": 88.44035445175123,
@@ -77243,8 +77243,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "perplexity-decider-v1-3",
+      "profileId": "perplexity-decider-v1-3-aa-index",
       "rawName": "Decider v1.3"
     },
     "normalizedScore": 89.08669227908551,
@@ -77294,8 +77294,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "sciforium-solon-1-0",
+      "profileId": "sciforium-solon-1-0-aa-index",
       "rawName": "Solon 1.0"
     },
     "normalizedScore": 89.98795360402877,
@@ -77345,8 +77345,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "subquadratic-subq-snap-1-1",
+      "profileId": "subquadratic-subq-snap-1-1-aa-index",
       "rawName": "SubQ Snap 1.1"
     },
     "normalizedScore": 86.22472374201703,
@@ -77396,8 +77396,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "subquadratic-subq-snap-1-2",
+      "profileId": "subquadratic-subq-snap-1-2-aa-index",
       "rawName": "SubQ Snap 1.2"
     },
     "normalizedScore": 88.62424907149278,
@@ -77447,8 +77447,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "subquadratic-subq-snap-1-3",
+      "profileId": "subquadratic-subq-snap-1-3-aa-index",
       "rawName": "SubQ Snap 1.3"
     },
     "normalizedScore": 91.82383069740355,
@@ -114218,8 +114218,8 @@
       "unit": "index points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "google-gemini-decision-1",
+      "profileId": "google-gemini-decision-1-aa-index",
       "rawName": "Gemini Decision 1"
     },
     "normalizedScore": null,
@@ -114269,8 +114269,8 @@
       "unit": "index points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "google-gemini-decision-2",
+      "profileId": "google-gemini-decision-2-aa-index",
       "rawName": "Gemini Decision 2"
     },
     "normalizedScore": null,
@@ -114320,8 +114320,8 @@
       "unit": "index points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "fastino-glide-v1-2",
+      "profileId": "fastino-glide-v1-2-aa-index",
       "rawName": "GLiDE v1.2"
     },
     "normalizedScore": null,
@@ -114371,8 +114371,8 @@
       "unit": "index points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "fastino-glide-v1-3",
+      "profileId": "fastino-glide-v1-3-aa-index",
       "rawName": "GLiDE v1.3"
     },
     "normalizedScore": null,
@@ -135383,8 +135383,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "baselabs-bison-1",
+      "profileId": "baselabs-bison-1-aa-index",
       "rawName": "Bison 31B"
     },
     "normalizedScore": 50.80571015497997,
@@ -135434,8 +135434,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "celeris-celeris-1-1-decision",
+      "profileId": "celeris-celeris-1-1-decision-aa-index",
       "rawName": "Celeris-1.1 Decision"
     },
     "normalizedScore": 40.31114931237721,
@@ -135587,8 +135587,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "cloudflare-clef",
+      "profileId": "cloudflare-clef-aa-index",
       "rawName": "Clef"
     },
     "normalizedScore": 42.55621595579568,
@@ -135638,8 +135638,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "cloudflare-clef-omni",
+      "profileId": "cloudflare-clef-omni-aa-index",
       "rawName": "Clef-Omni"
     },
     "normalizedScore": 42.4330721394892,
@@ -135689,8 +135689,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "liquid-d1",
+      "profileId": "liquid-d1-aa-index",
       "rawName": "d1"
     },
     "normalizedScore": 39.802441603637696,
@@ -135740,8 +135740,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "liquid-d1-1",
+      "profileId": "liquid-d1-1-aa-index",
       "rawName": "d1.1"
     },
     "normalizedScore": 44.53599212898853,
@@ -135791,8 +135791,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "liquid-d1-2",
+      "profileId": "liquid-d1-2-aa-index",
       "rawName": "d1.2"
     },
     "normalizedScore": 44.688574813134956,
@@ -135842,8 +135842,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "liquid-d1-2-ultra",
+      "profileId": "liquid-d1-2-ultra-aa-index",
       "rawName": "d1.2-ultra"
     },
     "normalizedScore": 46.361576795108995,
@@ -135893,8 +135893,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "liquid-d1-3-ultra",
+      "profileId": "liquid-d1-3-ultra-aa-index",
       "rawName": "d1.3-ultra"
     },
     "normalizedScore": 48.335523599182174,
@@ -135944,8 +135944,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "liquid-d1-ultra",
+      "profileId": "liquid-d1-ultra-aa-index",
       "rawName": "d1-ultra"
     },
     "normalizedScore": 47.38593388998584,
@@ -135995,8 +135995,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "nace-drex-max-v1-1",
+      "profileId": "nace-drex-max-v1-1-aa-index",
       "rawName": "Drex Max v1.1"
     },
     "normalizedScore": 46.61196911323978,
@@ -136046,8 +136046,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "nace-drex-max-v1-2",
+      "profileId": "nace-drex-max-v1-2-aa-index",
       "rawName": "Drex Max v1.2"
     },
     "normalizedScore": 50.575060434453114,
@@ -136097,8 +136097,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "nace-drex-max-v2",
+      "profileId": "nace-drex-max-v2-aa-index",
       "rawName": "Drex Max v2"
     },
     "normalizedScore": 50.31555026753964,
@@ -136148,8 +136148,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "nace-drex-v2-0",
+      "profileId": "nace-drex-v2-0-aa-index",
       "rawName": "Drex 2.0"
     },
     "normalizedScore": 47.074178405502195,
@@ -136199,8 +136199,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "baselabs-elephant-1",
+      "profileId": "baselabs-elephant-1-aa-index",
       "rawName": "Elephant 9B"
     },
     "normalizedScore": 45.80429135375515,
@@ -136250,8 +136250,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "google-gemini-decision-1",
+      "profileId": "google-gemini-decision-1-aa-index",
       "rawName": "Gemini Decision 1"
     },
     "normalizedScore": 48.708146487393435,
@@ -136301,8 +136301,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "google-gemini-decision-2",
+      "profileId": "google-gemini-decision-2-aa-index",
       "rawName": "Gemini Decision 2"
     },
     "normalizedScore": 47.345364782669435,
@@ -136352,8 +136352,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "fastino-glide-v1-2",
+      "profileId": "fastino-glide-v1-2-aa-index",
       "rawName": "GLiDE v1.2"
     },
     "normalizedScore": 44.62741222539781,
@@ -136403,8 +136403,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "fastino-glide-v1-3",
+      "profileId": "fastino-glide-v1-3-aa-index",
       "rawName": "GLiDE v1.3"
     },
     "normalizedScore": 45.196458817235076,
@@ -136607,8 +136607,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "typesafe-jev-1-14",
+      "profileId": "typesafe-jev-1-14-aa-index",
       "rawName": "Jev 1.14"
     },
     "normalizedScore": 44.473310412573674,
@@ -136658,8 +136658,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "baselabs-mammoth-1",
+      "profileId": "baselabs-mammoth-1-aa-index",
       "rawName": "Mammoth 27B"
     },
     "normalizedScore": 47.43285257936116,
@@ -136709,8 +136709,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "inception-mercury-decide",
+      "profileId": "inception-mercury-decide-aa-index",
       "rawName": "Mercury Decide"
     },
     "normalizedScore": 34.794111143945685,
@@ -136760,8 +136760,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "microsoft-microsoft-decision-1",
+      "profileId": "microsoft-microsoft-decision-1-aa-index",
       "rawName": "Microsoft-Decision-1"
     },
     "normalizedScore": 39.4221076638546,
@@ -136811,8 +136811,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "microsoft-microsoft-decision-1-1",
+      "profileId": "microsoft-microsoft-decision-1-1-aa-index",
       "rawName": "Microsoft-Decision-1.1"
     },
     "normalizedScore": 46.10754749020895,
@@ -136862,8 +136862,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "nvidia-nemotron-3-5-decision",
+      "profileId": "nvidia-nemotron-3-5-decision-aa-index",
       "rawName": "Nemotron 3.5 Decision"
     },
     "normalizedScore": 47.835270711137156,
@@ -136913,8 +136913,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "perplexity-decider-flash-v1-2",
+      "profileId": "perplexity-decider-flash-v1-2-aa-index",
       "rawName": "Decider Flash v1.2"
     },
     "normalizedScore": 39.5260149229347,
@@ -136964,8 +136964,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "perplexity-decider-flash-v1-3",
+      "profileId": "perplexity-decider-flash-v1-3-aa-index",
       "rawName": "Decider Flash v1.3"
     },
     "normalizedScore": 40.73233333139194,
@@ -137015,8 +137015,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "perplexity-decider-v1-2",
+      "profileId": "perplexity-decider-v1-2-aa-index",
       "rawName": "Decider v1.2"
     },
     "normalizedScore": 44.35606593530906,
@@ -137066,8 +137066,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "perplexity-decider-v1-3",
+      "profileId": "perplexity-decider-v1-3-aa-index",
       "rawName": "Decider v1.3"
     },
     "normalizedScore": 42.88615682038503,
@@ -137117,8 +137117,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "sciforium-solon-1-0",
+      "profileId": "sciforium-solon-1-0-aa-index",
       "rawName": "Solon 1.0"
     },
     "normalizedScore": 48.598954045809485,
@@ -137168,8 +137168,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "subquadratic-subq-snap-1-1",
+      "profileId": "subquadratic-subq-snap-1-1-aa-index",
       "rawName": "SubQ Snap 1.1"
     },
     "normalizedScore": 42.77551426886982,
@@ -137219,8 +137219,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "subquadratic-subq-snap-1-2",
+      "profileId": "subquadratic-subq-snap-1-2-aa-index",
       "rawName": "SubQ Snap 1.2"
     },
     "normalizedScore": 45.64923520036298,
@@ -137270,8 +137270,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "subquadratic-subq-snap-1-3",
+      "profileId": "subquadratic-subq-snap-1-3-aa-index",
       "rawName": "SubQ Snap 1.3"
     },
     "normalizedScore": 49.48642104483785,
@@ -157211,8 +157211,8 @@
       "unit": "index points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "typesafe-jev-1-14",
+      "profileId": "typesafe-jev-1-14-aa-index",
       "rawName": "Jev 1.14"
     },
     "normalizedScore": null,
@@ -158333,8 +158333,8 @@
       "unit": "index points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "baselabs-mammoth-1",
+      "profileId": "baselabs-mammoth-1-aa-index",
       "rawName": "Mammoth 27B"
     },
     "normalizedScore": null,
@@ -158384,8 +158384,8 @@
       "unit": "index points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "inception-mercury-decide",
+      "profileId": "inception-mercury-decide-aa-index",
       "rawName": "Mercury Decide"
     },
     "normalizedScore": null,
@@ -158894,8 +158894,8 @@
       "unit": "index points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "microsoft-microsoft-decision-1-1",
+      "profileId": "microsoft-microsoft-decision-1-1-aa-index",
       "rawName": "Microsoft-Decision-1.1"
     },
     "normalizedScore": null,
@@ -158945,8 +158945,8 @@
       "unit": "index points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "microsoft-microsoft-decision-1",
+      "profileId": "microsoft-microsoft-decision-1-aa-index",
       "rawName": "Microsoft-Decision-1"
     },
     "normalizedScore": null,
@@ -161240,8 +161240,8 @@
       "unit": "index points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "nvidia-nemotron-3-5-decision",
+      "profileId": "nvidia-nemotron-3-5-decision-aa-index",
       "rawName": "Nemotron 3.5 Decision"
     },
     "normalizedScore": null,
@@ -163535,8 +163535,8 @@
       "unit": "index points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "perplexity-decider-flash-v1-2",
+      "profileId": "perplexity-decider-flash-v1-2-aa-index",
       "rawName": "Decider Flash v1.2"
     },
     "normalizedScore": null,
@@ -163586,8 +163586,8 @@
       "unit": "index points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "perplexity-decider-flash-v1-3",
+      "profileId": "perplexity-decider-flash-v1-3-aa-index",
       "rawName": "Decider Flash v1.3"
     },
     "normalizedScore": null,
@@ -163637,8 +163637,8 @@
       "unit": "index points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "perplexity-decider-v1-2",
+      "profileId": "perplexity-decider-v1-2-aa-index",
       "rawName": "Decider v1.2"
     },
     "normalizedScore": null,
@@ -163688,8 +163688,8 @@
       "unit": "index points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "perplexity-decider-v1-3",
+      "profileId": "perplexity-decider-v1-3-aa-index",
       "rawName": "Decider v1.3"
     },
     "normalizedScore": null,
@@ -173429,8 +173429,8 @@
       "unit": "index points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "sciforium-solon-1-0",
+      "profileId": "sciforium-solon-1-0-aa-index",
       "rawName": "Solon 1.0"
     },
     "normalizedScore": null,
@@ -173582,8 +173582,8 @@
       "unit": "index points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "subquadratic-subq-snap-1-1",
+      "profileId": "subquadratic-subq-snap-1-1-aa-index",
       "rawName": "SubQ Snap 1.1"
     },
     "normalizedScore": null,
@@ -173633,8 +173633,8 @@
       "unit": "index points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "subquadratic-subq-snap-1-2",
+      "profileId": "subquadratic-subq-snap-1-2-aa-index",
       "rawName": "SubQ Snap 1.2"
     },
     "normalizedScore": null,
@@ -173684,8 +173684,8 @@
       "unit": "index points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "subquadratic-subq-snap-1-3",
+      "profileId": "subquadratic-subq-snap-1-3-aa-index",
       "rawName": "SubQ Snap 1.3"
     },
     "normalizedScore": null,
@@ -221216,8 +221216,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "baselabs-bison-1",
+      "profileId": "baselabs-bison-1-aa-index",
       "rawName": "Bison 31B"
     },
     "normalizedScore": 98.42754852380882,
@@ -221267,8 +221267,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "celeris-celeris-1-1-decision",
+      "profileId": "celeris-celeris-1-1-decision-aa-index",
       "rawName": "Celeris-1.1 Decision"
     },
     "normalizedScore": 88.74055214723926,
@@ -221420,8 +221420,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "cloudflare-clef",
+      "profileId": "cloudflare-clef-aa-index",
       "rawName": "Clef"
     },
     "normalizedScore": 77.1831295677768,
@@ -221471,8 +221471,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "cloudflare-clef-omni",
+      "profileId": "cloudflare-clef-omni-aa-index",
       "rawName": "Clef-Omni"
     },
     "normalizedScore": 70.74542641557113,
@@ -221522,8 +221522,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "liquid-d1",
+      "profileId": "liquid-d1-aa-index",
       "rawName": "d1"
     },
     "normalizedScore": 81.58947786653958,
@@ -221573,8 +221573,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "liquid-d1-1",
+      "profileId": "liquid-d1-1-aa-index",
       "rawName": "d1.1"
     },
     "normalizedScore": 93.81203881480228,
@@ -221624,8 +221624,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "liquid-d1-2",
+      "profileId": "liquid-d1-2-aa-index",
       "rawName": "d1.2"
     },
     "normalizedScore": 96.08610865654072,
@@ -221675,8 +221675,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "liquid-d1-2-ultra",
+      "profileId": "liquid-d1-2-ultra-aa-index",
       "rawName": "d1.2-ultra"
     },
     "normalizedScore": 96.48931351394027,
@@ -221726,8 +221726,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "liquid-d1-3-ultra",
+      "profileId": "liquid-d1-3-ultra-aa-index",
       "rawName": "d1.3-ultra"
     },
     "normalizedScore": 97.00969643930256,
@@ -221777,8 +221777,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "liquid-d1-ultra",
+      "profileId": "liquid-d1-ultra-aa-index",
       "rawName": "d1-ultra"
     },
     "normalizedScore": 93.82988972488918,
@@ -221828,8 +221828,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "nace-drex-max-v1-1",
+      "profileId": "nace-drex-max-v1-1-aa-index",
       "rawName": "Drex Max v1.1"
     },
     "normalizedScore": 95.25719334017057,
@@ -221879,8 +221879,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "nace-drex-max-v1-2",
+      "profileId": "nace-drex-max-v1-2-aa-index",
       "rawName": "Drex Max v1.2"
     },
     "normalizedScore": 94.67498767267305,
@@ -221930,8 +221930,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "nace-drex-max-v2",
+      "profileId": "nace-drex-max-v2-aa-index",
       "rawName": "Drex Max v2"
     },
     "normalizedScore": 95.82769830232154,
@@ -221981,8 +221981,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "nace-drex-v2-0",
+      "profileId": "nace-drex-v2-0-aa-index",
       "rawName": "Drex 2.0"
     },
     "normalizedScore": 88.660532799225,
@@ -222032,8 +222032,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "baselabs-elephant-1",
+      "profileId": "baselabs-elephant-1-aa-index",
       "rawName": "Elephant 9B"
     },
     "normalizedScore": 95.47054560201606,
@@ -222083,8 +222083,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "google-gemini-decision-1",
+      "profileId": "google-gemini-decision-1-aa-index",
       "rawName": "Gemini Decision 1"
     },
     "normalizedScore": 80.49654452293561,
@@ -222134,8 +222134,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "google-gemini-decision-2",
+      "profileId": "google-gemini-decision-2-aa-index",
       "rawName": "Gemini Decision 2"
     },
     "normalizedScore": 96.08001456535196,
@@ -222185,8 +222185,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "fastino-glide-v1-2",
+      "profileId": "fastino-glide-v1-2-aa-index",
       "rawName": "GLiDE v1.2"
     },
     "normalizedScore": 95.05124062951914,
@@ -222236,8 +222236,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "fastino-glide-v1-3",
+      "profileId": "fastino-glide-v1-3-aa-index",
       "rawName": "GLiDE v1.3"
     },
     "normalizedScore": 96.05706837878782,
@@ -222440,8 +222440,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "typesafe-jev-1-14",
+      "profileId": "typesafe-jev-1-14-aa-index",
       "rawName": "Jev 1.14"
     },
     "normalizedScore": 84.38797838153666,
@@ -222491,8 +222491,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "baselabs-mammoth-1",
+      "profileId": "baselabs-mammoth-1-aa-index",
       "rawName": "Mammoth 27B"
     },
     "normalizedScore": 95.7976679741913,
@@ -222542,8 +222542,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "inception-mercury-decide",
+      "profileId": "inception-mercury-decide-aa-index",
       "rawName": "Mercury Decide"
     },
     "normalizedScore": 81.4222208325064,
@@ -222593,8 +222593,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "microsoft-microsoft-decision-1",
+      "profileId": "microsoft-microsoft-decision-1-aa-index",
       "rawName": "Microsoft-Decision-1"
     },
     "normalizedScore": 87.94814674915585,
@@ -222644,8 +222644,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "microsoft-microsoft-decision-1-1",
+      "profileId": "microsoft-microsoft-decision-1-1-aa-index",
       "rawName": "Microsoft-Decision-1.1"
     },
     "normalizedScore": 95.08361222705793,
@@ -222695,8 +222695,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "nvidia-nemotron-3-5-decision",
+      "profileId": "nvidia-nemotron-3-5-decision-aa-index",
       "rawName": "Nemotron 3.5 Decision"
     },
     "normalizedScore": 95.24681545112236,
@@ -222746,8 +222746,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "perplexity-decider-flash-v1-2",
+      "profileId": "perplexity-decider-flash-v1-2-aa-index",
       "rawName": "Decider Flash v1.2"
     },
     "normalizedScore": 77.60323030733296,
@@ -222797,8 +222797,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "perplexity-decider-flash-v1-3",
+      "profileId": "perplexity-decider-flash-v1-3-aa-index",
       "rawName": "Decider Flash v1.3"
     },
     "normalizedScore": 90.13652498137844,
@@ -222848,8 +222848,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "perplexity-decider-v1-2",
+      "profileId": "perplexity-decider-v1-2-aa-index",
       "rawName": "Decider v1.2"
     },
     "normalizedScore": 89.95752106506136,
@@ -222899,8 +222899,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "perplexity-decider-v1-3",
+      "profileId": "perplexity-decider-v1-3-aa-index",
       "rawName": "Decider v1.3"
     },
     "normalizedScore": 94.61634829282099,
@@ -222950,8 +222950,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "sciforium-solon-1-0",
+      "profileId": "sciforium-solon-1-0-aa-index",
       "rawName": "Solon 1.0"
     },
     "normalizedScore": 91.8435336172869,
@@ -223001,8 +223001,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "subquadratic-subq-snap-1-1",
+      "profileId": "subquadratic-subq-snap-1-1-aa-index",
       "rawName": "SubQ Snap 1.1"
     },
     "normalizedScore": 95.3487772497053,
@@ -223052,8 +223052,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "subquadratic-subq-snap-1-2",
+      "profileId": "subquadratic-subq-snap-1-2-aa-index",
       "rawName": "SubQ Snap 1.2"
     },
     "normalizedScore": 96.09564553443788,
@@ -223103,8 +223103,8 @@
       "unit": "points"
     },
     "model": {
-      "canonicalModelId": null,
-      "profileId": null,
+      "canonicalModelId": "subquadratic-subq-snap-1-3",
+      "profileId": "subquadratic-subq-snap-1-3-aa-index",
       "rawName": "SubQ Snap 1.3"
     },
     "normalizedScore": 96.79728423929795,
