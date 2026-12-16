@@ -111,11 +111,13 @@ test('the default table states provider and effort as text', async ({
 
 interface PublishedPreset {
   versionId: string;
+  preset: { family: string };
   dimensionIds: string[];
   leaderboard: Array<{
     rank: number | null;
     modelName: string;
     frontierWindowRank: number | null;
+    decisionWindowRank: number | null;
     providerId: string;
     reasoningEffort: string;
     overallScore: number | null;
@@ -139,7 +141,12 @@ const leaderboardCells = (preset: PublishedPreset): string[][] =>
   preset.leaderboard.map((row) => [
     row.rank === null ? 'N/A' : String(row.rank),
     row.modelName,
-    row.frontierWindowRank === null ? 'N/A' : String(row.frontierWindowRank),
+    // Decision presets rank the Decision Index window instead.
+    String(
+      (preset.preset.family === 'decision'
+        ? row.decisionWindowRank
+        : row.frontierWindowRank) ?? 'N/A',
+    ),
     row.providerId,
     row.reasoningEffort,
     shown(row.overallScore),

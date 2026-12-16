@@ -219,7 +219,10 @@ const scoreOf = (row: DecisionContestant, field: string): number | null => {
  * Language models carry their effort in the name, read as for every AA row.
  * Any other kind (AA labels decision models `decisionModel`) has no effort and
  * resolves only on its whole name, so `GPT-6 Luna (Decisions)` never falls
- * back to the language model GPT-6 Luna.
+ * back to the language model GPT-6 Luna. OpenAI documents it as GPT-6 Luna
+ * served through the Decisions API, not a separate model, but profiles have no
+ * serving-mode dimension, so it stays unresolved rather than being credited to
+ * a language-model profile.
  */
 export const decisionContestantIdentity = (row: DecisionContestant) => {
   const rawName = stringField(row, 'name');

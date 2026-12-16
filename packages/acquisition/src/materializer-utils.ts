@@ -524,9 +524,10 @@ export function resolveModel(
 /**
  * A model whose whole source name is a reviewed exact mapping or a catalog
  * alias, with nothing stripped. For names whose parenthetical is part of the
- * model's identity rather than a configuration: AA's decision model
- * `GPT-6 Luna (Decisions)` is a separate model, and stripping it would credit
- * its scores to the language model GPT-6 Luna. No effort tier is read from the
+ * model's identity rather than a configuration: AA's decision contestant
+ * `GPT-6 Luna (Decisions)` is GPT-6 Luna served through OpenAI's Decisions API,
+ * and stripping the parenthetical would credit its scores to the language
+ * model's profile. No effort tier is read from the
  * name, so the profile is the model's tierless AA profile.
  */
 export function resolveExactModelName(

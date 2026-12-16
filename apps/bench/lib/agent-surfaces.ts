@@ -140,6 +140,7 @@ export const presetMarkdown = (
   presets: readonly PresetProjection[],
 ): string => {
   const { preset, dimensionIds } = projection;
+  const isDecision = preset.family === 'decision';
   const link = (to: string): string =>
     relativeTo(presetMarkdownPath(preset.id), to);
 
@@ -147,7 +148,7 @@ export const presetMarkdown = (
     [
       'Rank',
       'Model',
-      'Frontier #',
+      isDecision ? 'Decision #' : 'Frontier #',
       'Provider',
       'Reasoning effort',
       'Overall',
@@ -158,7 +159,9 @@ export const presetMarkdown = (
     projection.leaderboard.map((row) => [
       row.rank === null ? 'N/A' : String(row.rank),
       escapeCell(row.modelName),
-      row.frontierWindowRank === null ? 'N/A' : String(row.frontierWindowRank),
+      (isDecision ? row.decisionWindowRank : row.frontierWindowRank) === null
+        ? 'N/A'
+        : String(isDecision ? row.decisionWindowRank : row.frontierWindowRank),
       escapeCell(row.providerId),
       escapeCell(row.reasoningEffort),
       formatScore(row.overallScore),
@@ -235,7 +238,7 @@ export const presetMarkdown = (
     '',
     '## Leaderboard',
     '',
-    `${LEADERBOARD_NOTE} ${SCORE_NOTE} Frontier # is the model's position in the AA-ordered frontier window. Each Evidence file lists every measurement behind the row with its source URL.`,
+    `${LEADERBOARD_NOTE} ${SCORE_NOTE} ${isDecision ? "Decision # is the model's position in the window ordered by AA Decision Index." : "Frontier # is the model's position in the AA-ordered frontier window."} Each Evidence file lists every measurement behind the row with its source URL.`,
     '',
     leaderboard,
     '',
@@ -308,6 +311,8 @@ export const presetJson = (projection: PresetProjection): string => {
       costs: COST_NOTE,
       frontierWindowRank:
         "The model's 1-based position in the AA-ordered frontier window.",
+      decisionWindowRank:
+        "The model's 1-based position in the decision window ordered by AA Decision Index.",
     },
     dimensionIds: projection.dimensionIds,
     leaderboard: projection.leaderboard.map(({ evidencePath, ...row }) => ({

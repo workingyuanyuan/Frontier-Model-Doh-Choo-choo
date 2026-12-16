@@ -18,7 +18,7 @@ export const PRESET_FAMILY_INFO: Record<
   decision: {
     label: 'Decision',
     name: 'AA decision',
-    rule: 'the top N registered models by Artificial Analysis Decision Index, decision models (which return a probability for each option of a fixed answer set and write no text) and language models alike, each at its best-ranked profile',
+    rule: 'the top N eligible models by Artificial Analysis Decision Index (registered, with its decision scores), decision models (which return a probability for each option of a fixed answer set and write no text) and language models alike, each at its best-ranked profile',
   },
 };
 
@@ -190,7 +190,7 @@ export const presetScopeSentence = (
     scope.family === 'coverage'
       ? `Max coverage: ${modelCount} of the ${scope.windowSize} frontier-window models and their reasoning efforts, chosen to share the most benchmarks.`
       : scope.family === 'decision'
-        ? `AA decision: the top ${modelCount} registered models by AA Decision Index, decision models and language models alike.`
+        ? `AA decision: the top ${modelCount} eligible models by AA Decision Index, decision models and language models alike.`
         : `AA frontier: the top ${modelCount} frontier-window models by AA Intelligence Index.`;
   // Only top-ranked omissions are news; listing every lower-ranked window
   // model a small preset leaves out would bury them.
