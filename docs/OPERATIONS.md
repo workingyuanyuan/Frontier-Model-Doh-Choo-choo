@@ -332,7 +332,7 @@ EBR-bench (before practice) 沒有 export 檔，`materialize:epoch` 直接從同
    - `fresh`：執行 `pnpm data:verify-fresh`，確認工作區的 frontier 集合、audit 與 `current.json` 可由目前輸入完全重現。
    - `tests`：執行 `pnpm test`。單元測試與 e2e 不寫死當期資料值，純資料刷新不應需要修改測試；若測試只因資料變動而失敗，視為測試設計缺陷，見[測試原則](#測試原則)。
    - `site`：執行 `pnpm --filter @llm-bench/bench build`，並確認靜態匯出 `apps/bench/out/index.html` 顯示新的 `versionId`。
-   - `e2e`：設定 `DATA_RELEASE=1` 執行 `pnpm e2e`（讓 Playwright 不沿用既有伺服器），驗證靜態建置成果。
+   - `e2e`：執行 `pnpm e2e`，驗證靜態建置成果。Playwright 每次都自行啟動靜態伺服器、不沿用既有的；3910 埠已被占用時直接失敗。
 
 ```bash
 pnpm data:release

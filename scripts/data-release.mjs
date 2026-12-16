@@ -123,9 +123,8 @@ const STEPS = [
   {
     id: 'e2e',
     title: 'Run browser and accessibility tests on this export',
+    // playwright.config.ts starts its own server and never reuses one.
     command: ['pnpm', 'e2e'],
-    // Never reuse a server that may be serving another build.
-    env: { DATA_RELEASE: '1' },
   },
 ];
 
