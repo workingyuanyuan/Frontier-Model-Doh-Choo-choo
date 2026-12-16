@@ -35,9 +35,15 @@ export default defineConfig({
   ],
   webServer: {
     command: 'node scripts/serve-static.mjs apps/bench/out 3910',
-    // `pnpm data:release` must test the export it just built.
-    reuseExistingServer: !process.env.CI && !process.env.DATA_RELEASE,
+    // Ready when the server says so, not when a URL answers. Given `url` or
+    // `port`, Playwright first connects to see whether a server is already
+    // up, before it starts the command. Under WSL2 mirrored networking a
+    // connect to a closed loopback port is dropped instead of refused, so
+    // that probe sat out the kernel's two-minute TCP timeout on every run.
+    // With neither set nothing is probed and no running server is reused: a
+    // port that is already bound fails the run (EADDRINUSE), so the suite
+    // always tests the export that was just built.
+    wait: { stdout: /^Serving .+ on http:\/\/127\.0\.0\.1:3910\r?$/m },
     timeout: 120_000,
-    url: `http://127.0.0.1:3910${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/`,
   },
 });
