@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-16T07:48:15.689Z",
+  "checkedAt": "2026-12-16T13:33:43.574Z",
   "schemaVersion": "source-change-report-v1",
   "sources": [
     {
@@ -30,13 +30,43 @@
       "sourceId": "arc-prize"
     },
     {
-      "checkedAt": "2026-12-16T07:46:53.412Z",
+      "checkedAt": "2026-12-16T13:33:43.574Z",
       "error": null,
       "findings": [
         {
-          "benchmarkId": "critpt-v2",
-          "detail": "50 -> 51 included rows carried forward from earlier observations (31 of 82 observed in this snapshot)",
-          "kind": "retained-rows-increased"
+          "benchmarkId": "aa-omniscience-decision",
+          "detail": "38 rows; 38 included",
+          "kind": "benchmark-materialized"
+        },
+        {
+          "benchmarkId": "aa-paperclip",
+          "detail": "38 rows; 38 included",
+          "kind": "benchmark-materialized"
+        },
+        {
+          "benchmarkId": "aa-symmetry",
+          "detail": "38 rows; 38 included",
+          "kind": "benchmark-materialized"
+        },
+        {
+          "benchmarkId": "artificial-analysis-decision-index",
+          "detail": "38 rows; 0 included",
+          "kind": "benchmark-materialized"
+        },
+        {
+          "benchmarkId": "evalsafe-onet-aa",
+          "detail": "38 rows; 38 included",
+          "kind": "benchmark-materialized"
+        },
+        {
+          "benchmarkId": "hle-multichoice",
+          "detail": "38 rows; 38 included",
+          "kind": "benchmark-materialized"
+        },
+        {
+          "benchmarkId": "when2call",
+          "detail": "38 rows; 38 included",
+          "kind": "benchmark-materialized"
         },
         {
           "benchmarkId": "aa-3d",
@@ -577,7 +607,7 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-16T07:46:04.549Z",
+      "snapshotObservedAt": "2026-12-16T13:32:32.899Z",
       "sourceId": "artificial-analysis"
     },
     {

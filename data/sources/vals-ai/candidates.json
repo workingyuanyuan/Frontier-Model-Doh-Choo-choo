@@ -12606,9 +12606,9 @@
     "evidenceIds": [
       "sha256:79d882ee241876b20836f932bbb53ee92dbcf54a78af18dc138387a218283deb"
     ],
-    "exclusionReason": "Vals benchmark has not been approved for capability scoring.",
+    "exclusionReason": null,
     "id": "vals-ai:claimbench:anthropic-claude-haiku-5-5",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -12652,7 +12652,7 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "vals-ai",
     "sourcePublishedAt": "2026-12-15T00:00:00.000Z",
-    "sourceRole": "INDEPENDENT",
+    "sourceRole": "ORGANIZER",
     "sourceUrl": "https://www.vals.ai/benchmarks/claimbench"
   },
   {
@@ -12662,9 +12662,9 @@
     "evidenceIds": [
       "sha256:79d882ee241876b20836f932bbb53ee92dbcf54a78af18dc138387a218283deb"
     ],
-    "exclusionReason": "Vals benchmark has not been approved for capability scoring.",
+    "exclusionReason": null,
     "id": "vals-ai:claimbench:anthropic-claude-opus-5-5",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -12708,7 +12708,7 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "vals-ai",
     "sourcePublishedAt": "2026-12-15T00:00:00.000Z",
-    "sourceRole": "INDEPENDENT",
+    "sourceRole": "ORGANIZER",
     "sourceUrl": "https://www.vals.ai/benchmarks/claimbench"
   },
   {
@@ -12718,9 +12718,9 @@
     "evidenceIds": [
       "sha256:79d882ee241876b20836f932bbb53ee92dbcf54a78af18dc138387a218283deb"
     ],
-    "exclusionReason": "Vals benchmark has not been approved for capability scoring.",
+    "exclusionReason": null,
     "id": "vals-ai:claimbench:anthropic-claude-sonnet-5-5",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -12764,7 +12764,7 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "vals-ai",
     "sourcePublishedAt": "2026-12-15T00:00:00.000Z",
-    "sourceRole": "INDEPENDENT",
+    "sourceRole": "ORGANIZER",
     "sourceUrl": "https://www.vals.ai/benchmarks/claimbench"
   },
   {
@@ -12774,9 +12774,9 @@
     "evidenceIds": [
       "sha256:79d882ee241876b20836f932bbb53ee92dbcf54a78af18dc138387a218283deb"
     ],
-    "exclusionReason": "Vals benchmark has not been approved for capability scoring.",
+    "exclusionReason": null,
     "id": "vals-ai:claimbench:decision-bison-1",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -12820,7 +12820,7 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "vals-ai",
     "sourcePublishedAt": "2026-12-15T00:00:00.000Z",
-    "sourceRole": "INDEPENDENT",
+    "sourceRole": "ORGANIZER",
     "sourceUrl": "https://www.vals.ai/benchmarks/claimbench"
   },
   {
@@ -12830,9 +12830,9 @@
     "evidenceIds": [
       "sha256:79d882ee241876b20836f932bbb53ee92dbcf54a78af18dc138387a218283deb"
     ],
-    "exclusionReason": "Vals benchmark has not been approved for capability scoring.",
+    "exclusionReason": null,
     "id": "vals-ai:claimbench:decision-classify-1",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -12876,7 +12876,7 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "vals-ai",
     "sourcePublishedAt": "2026-12-15T00:00:00.000Z",
-    "sourceRole": "INDEPENDENT",
+    "sourceRole": "ORGANIZER",
     "sourceUrl": "https://www.vals.ai/benchmarks/claimbench"
   },
   {
@@ -12886,9 +12886,9 @@
     "evidenceIds": [
       "sha256:79d882ee241876b20836f932bbb53ee92dbcf54a78af18dc138387a218283deb"
     ],
-    "exclusionReason": "Vals benchmark has not been approved for capability scoring.",
+    "exclusionReason": null,
     "id": "vals-ai:claimbench:decision-clef",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -12932,7 +12932,7 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "vals-ai",
     "sourcePublishedAt": "2026-12-15T00:00:00.000Z",
-    "sourceRole": "INDEPENDENT",
+    "sourceRole": "ORGANIZER",
     "sourceUrl": "https://www.vals.ai/benchmarks/claimbench"
   },
   {
@@ -12942,9 +12942,9 @@
     "evidenceIds": [
       "sha256:79d882ee241876b20836f932bbb53ee92dbcf54a78af18dc138387a218283deb"
     ],
-    "exclusionReason": "Vals benchmark has not been approved for capability scoring.",
+    "exclusionReason": null,
     "id": "vals-ai:claimbench:decision-clef-2",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -12988,7 +12988,7 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "vals-ai",
     "sourcePublishedAt": "2026-12-15T00:00:00.000Z",
-    "sourceRole": "INDEPENDENT",
+    "sourceRole": "ORGANIZER",
     "sourceUrl": "https://www.vals.ai/benchmarks/claimbench"
   },
   {
@@ -12998,9 +12998,9 @@
     "evidenceIds": [
       "sha256:79d882ee241876b20836f932bbb53ee92dbcf54a78af18dc138387a218283deb"
     ],
-    "exclusionReason": "Vals benchmark has not been approved for capability scoring.",
+    "exclusionReason": null,
     "id": "vals-ai:claimbench:decision-clef-flash",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -13044,7 +13044,7 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "vals-ai",
     "sourcePublishedAt": "2026-12-15T00:00:00.000Z",
-    "sourceRole": "INDEPENDENT",
+    "sourceRole": "ORGANIZER",
     "sourceUrl": "https://www.vals.ai/benchmarks/claimbench"
   },
   {
@@ -13054,9 +13054,9 @@
     "evidenceIds": [
       "sha256:79d882ee241876b20836f932bbb53ee92dbcf54a78af18dc138387a218283deb"
     ],
-    "exclusionReason": "Vals benchmark has not been approved for capability scoring.",
+    "exclusionReason": null,
     "id": "vals-ai:claimbench:decision-clef-omni",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -13100,7 +13100,7 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "vals-ai",
     "sourcePublishedAt": "2026-12-15T00:00:00.000Z",
-    "sourceRole": "INDEPENDENT",
+    "sourceRole": "ORGANIZER",
     "sourceUrl": "https://www.vals.ai/benchmarks/claimbench"
   },
   {
@@ -13110,9 +13110,9 @@
     "evidenceIds": [
       "sha256:79d882ee241876b20836f932bbb53ee92dbcf54a78af18dc138387a218283deb"
     ],
-    "exclusionReason": "Vals benchmark has not been approved for capability scoring.",
+    "exclusionReason": null,
     "id": "vals-ai:claimbench:decision-d1",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -13156,7 +13156,7 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "vals-ai",
     "sourcePublishedAt": "2026-12-15T00:00:00.000Z",
-    "sourceRole": "INDEPENDENT",
+    "sourceRole": "ORGANIZER",
     "sourceUrl": "https://www.vals.ai/benchmarks/claimbench"
   },
   {
@@ -13166,9 +13166,9 @@
     "evidenceIds": [
       "sha256:79d882ee241876b20836f932bbb53ee92dbcf54a78af18dc138387a218283deb"
     ],
-    "exclusionReason": "Vals benchmark has not been approved for capability scoring.",
+    "exclusionReason": null,
     "id": "vals-ai:claimbench:decision-d1-2",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -13212,7 +13212,7 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "vals-ai",
     "sourcePublishedAt": "2026-12-15T00:00:00.000Z",
-    "sourceRole": "INDEPENDENT",
+    "sourceRole": "ORGANIZER",
     "sourceUrl": "https://www.vals.ai/benchmarks/claimbench"
   },
   {
@@ -13222,9 +13222,9 @@
     "evidenceIds": [
       "sha256:79d882ee241876b20836f932bbb53ee92dbcf54a78af18dc138387a218283deb"
     ],
-    "exclusionReason": "Vals benchmark has not been approved for capability scoring.",
+    "exclusionReason": null,
     "id": "vals-ai:claimbench:decision-d1-2-ultra",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -13268,7 +13268,7 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "vals-ai",
     "sourcePublishedAt": "2026-12-15T00:00:00.000Z",
-    "sourceRole": "INDEPENDENT",
+    "sourceRole": "ORGANIZER",
     "sourceUrl": "https://www.vals.ai/benchmarks/claimbench"
   },
   {
@@ -13278,9 +13278,9 @@
     "evidenceIds": [
       "sha256:79d882ee241876b20836f932bbb53ee92dbcf54a78af18dc138387a218283deb"
     ],
-    "exclusionReason": "Vals benchmark has not been approved for capability scoring.",
+    "exclusionReason": null,
     "id": "vals-ai:claimbench:decision-d1-3-ultra",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -13324,7 +13324,7 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "vals-ai",
     "sourcePublishedAt": "2026-12-15T00:00:00.000Z",
-    "sourceRole": "INDEPENDENT",
+    "sourceRole": "ORGANIZER",
     "sourceUrl": "https://www.vals.ai/benchmarks/claimbench"
   },
   {
@@ -13334,9 +13334,9 @@
     "evidenceIds": [
       "sha256:79d882ee241876b20836f932bbb53ee92dbcf54a78af18dc138387a218283deb"
     ],
-    "exclusionReason": "Vals benchmark has not been approved for capability scoring.",
+    "exclusionReason": null,
     "id": "vals-ai:claimbench:decision-d1-ultra",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -13380,7 +13380,7 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "vals-ai",
     "sourcePublishedAt": "2026-12-15T00:00:00.000Z",
-    "sourceRole": "INDEPENDENT",
+    "sourceRole": "ORGANIZER",
     "sourceUrl": "https://www.vals.ai/benchmarks/claimbench"
   },
   {
@@ -13390,9 +13390,9 @@
     "evidenceIds": [
       "sha256:79d882ee241876b20836f932bbb53ee92dbcf54a78af18dc138387a218283deb"
     ],
-    "exclusionReason": "Vals benchmark has not been approved for capability scoring.",
+    "exclusionReason": null,
     "id": "vals-ai:claimbench:decision-decider-flash-v1-2",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -13436,7 +13436,7 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "vals-ai",
     "sourcePublishedAt": "2026-12-15T00:00:00.000Z",
-    "sourceRole": "INDEPENDENT",
+    "sourceRole": "ORGANIZER",
     "sourceUrl": "https://www.vals.ai/benchmarks/claimbench"
   },
   {
@@ -13446,9 +13446,9 @@
     "evidenceIds": [
       "sha256:79d882ee241876b20836f932bbb53ee92dbcf54a78af18dc138387a218283deb"
     ],
-    "exclusionReason": "Vals benchmark has not been approved for capability scoring.",
+    "exclusionReason": null,
     "id": "vals-ai:claimbench:decision-decider-flash-v1-3",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -13492,7 +13492,7 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "vals-ai",
     "sourcePublishedAt": "2026-12-15T00:00:00.000Z",
-    "sourceRole": "INDEPENDENT",
+    "sourceRole": "ORGANIZER",
     "sourceUrl": "https://www.vals.ai/benchmarks/claimbench"
   },
   {
@@ -13502,9 +13502,9 @@
     "evidenceIds": [
       "sha256:79d882ee241876b20836f932bbb53ee92dbcf54a78af18dc138387a218283deb"
     ],
-    "exclusionReason": "Vals benchmark has not been approved for capability scoring.",
+    "exclusionReason": null,
     "id": "vals-ai:claimbench:decision-decider-v1-1-27b",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -13548,7 +13548,7 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "vals-ai",
     "sourcePublishedAt": "2026-12-15T00:00:00.000Z",
-    "sourceRole": "INDEPENDENT",
+    "sourceRole": "ORGANIZER",
     "sourceUrl": "https://www.vals.ai/benchmarks/claimbench"
   },
   {
@@ -13558,9 +13558,9 @@
     "evidenceIds": [
       "sha256:79d882ee241876b20836f932bbb53ee92dbcf54a78af18dc138387a218283deb"
     ],
-    "exclusionReason": "Vals benchmark has not been approved for capability scoring.",
+    "exclusionReason": null,
     "id": "vals-ai:claimbench:decision-decider-v1-2",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -13604,7 +13604,7 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "vals-ai",
     "sourcePublishedAt": "2026-12-15T00:00:00.000Z",
-    "sourceRole": "INDEPENDENT",
+    "sourceRole": "ORGANIZER",
     "sourceUrl": "https://www.vals.ai/benchmarks/claimbench"
   },
   {
@@ -13614,9 +13614,9 @@
     "evidenceIds": [
       "sha256:79d882ee241876b20836f932bbb53ee92dbcf54a78af18dc138387a218283deb"
     ],
-    "exclusionReason": "Vals benchmark has not been approved for capability scoring.",
+    "exclusionReason": null,
     "id": "vals-ai:claimbench:decision-decider-v1-3",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -13660,7 +13660,7 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "vals-ai",
     "sourcePublishedAt": "2026-12-15T00:00:00.000Z",
-    "sourceRole": "INDEPENDENT",
+    "sourceRole": "ORGANIZER",
     "sourceUrl": "https://www.vals.ai/benchmarks/claimbench"
   },
   {
@@ -13670,9 +13670,9 @@
     "evidenceIds": [
       "sha256:79d882ee241876b20836f932bbb53ee92dbcf54a78af18dc138387a218283deb"
     ],
-    "exclusionReason": "Vals benchmark has not been approved for capability scoring.",
+    "exclusionReason": null,
     "id": "vals-ai:claimbench:decision-drex-max",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -13716,7 +13716,7 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "vals-ai",
     "sourcePublishedAt": "2026-12-15T00:00:00.000Z",
-    "sourceRole": "INDEPENDENT",
+    "sourceRole": "ORGANIZER",
     "sourceUrl": "https://www.vals.ai/benchmarks/claimbench"
   },
   {
@@ -13726,9 +13726,9 @@
     "evidenceIds": [
       "sha256:79d882ee241876b20836f932bbb53ee92dbcf54a78af18dc138387a218283deb"
     ],
-    "exclusionReason": "Vals benchmark has not been approved for capability scoring.",
+    "exclusionReason": null,
     "id": "vals-ai:claimbench:decision-drex-max-v2",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -13772,7 +13772,7 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "vals-ai",
     "sourcePublishedAt": "2026-12-15T00:00:00.000Z",
-    "sourceRole": "INDEPENDENT",
+    "sourceRole": "ORGANIZER",
     "sourceUrl": "https://www.vals.ai/benchmarks/claimbench"
   },
   {
@@ -13782,9 +13782,9 @@
     "evidenceIds": [
       "sha256:79d882ee241876b20836f932bbb53ee92dbcf54a78af18dc138387a218283deb"
     ],
-    "exclusionReason": "Vals benchmark has not been approved for capability scoring.",
+    "exclusionReason": null,
     "id": "vals-ai:claimbench:decision-drex-v1-5",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -13828,7 +13828,7 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "vals-ai",
     "sourcePublishedAt": "2026-12-15T00:00:00.000Z",
-    "sourceRole": "INDEPENDENT",
+    "sourceRole": "ORGANIZER",
     "sourceUrl": "https://www.vals.ai/benchmarks/claimbench"
   },
   {
@@ -13838,9 +13838,9 @@
     "evidenceIds": [
       "sha256:79d882ee241876b20836f932bbb53ee92dbcf54a78af18dc138387a218283deb"
     ],
-    "exclusionReason": "Vals benchmark has not been approved for capability scoring.",
+    "exclusionReason": null,
     "id": "vals-ai:claimbench:decision-drex-v2-0",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -13884,7 +13884,7 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "vals-ai",
     "sourcePublishedAt": "2026-12-15T00:00:00.000Z",
-    "sourceRole": "INDEPENDENT",
+    "sourceRole": "ORGANIZER",
     "sourceUrl": "https://www.vals.ai/benchmarks/claimbench"
   },
   {
@@ -13894,9 +13894,9 @@
     "evidenceIds": [
       "sha256:79d882ee241876b20836f932bbb53ee92dbcf54a78af18dc138387a218283deb"
     ],
-    "exclusionReason": "Vals benchmark has not been approved for capability scoring.",
+    "exclusionReason": null,
     "id": "vals-ai:claimbench:decision-elephant-1",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -13940,7 +13940,7 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "vals-ai",
     "sourcePublishedAt": "2026-12-15T00:00:00.000Z",
-    "sourceRole": "INDEPENDENT",
+    "sourceRole": "ORGANIZER",
     "sourceUrl": "https://www.vals.ai/benchmarks/claimbench"
   },
   {
@@ -13950,9 +13950,9 @@
     "evidenceIds": [
       "sha256:79d882ee241876b20836f932bbb53ee92dbcf54a78af18dc138387a218283deb"
     ],
-    "exclusionReason": "Vals benchmark has not been approved for capability scoring.",
+    "exclusionReason": null,
     "id": "vals-ai:claimbench:decision-gemini-decision-1",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -13996,7 +13996,7 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "vals-ai",
     "sourcePublishedAt": "2026-12-15T00:00:00.000Z",
-    "sourceRole": "INDEPENDENT",
+    "sourceRole": "ORGANIZER",
     "sourceUrl": "https://www.vals.ai/benchmarks/claimbench"
   },
   {
@@ -14006,9 +14006,9 @@
     "evidenceIds": [
       "sha256:79d882ee241876b20836f932bbb53ee92dbcf54a78af18dc138387a218283deb"
     ],
-    "exclusionReason": "Vals benchmark has not been approved for capability scoring.",
+    "exclusionReason": null,
     "id": "vals-ai:claimbench:decision-gpt-6-luna",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -14052,7 +14052,7 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "vals-ai",
     "sourcePublishedAt": "2026-12-15T00:00:00.000Z",
-    "sourceRole": "INDEPENDENT",
+    "sourceRole": "ORGANIZER",
     "sourceUrl": "https://www.vals.ai/benchmarks/claimbench"
   },
   {
@@ -14062,9 +14062,9 @@
     "evidenceIds": [
       "sha256:79d882ee241876b20836f932bbb53ee92dbcf54a78af18dc138387a218283deb"
     ],
-    "exclusionReason": "Vals benchmark has not been approved for capability scoring.",
+    "exclusionReason": null,
     "id": "vals-ai:claimbench:decision-groundhog-1",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -14108,7 +14108,7 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "vals-ai",
     "sourcePublishedAt": "2026-12-15T00:00:00.000Z",
-    "sourceRole": "INDEPENDENT",
+    "sourceRole": "ORGANIZER",
     "sourceUrl": "https://www.vals.ai/benchmarks/claimbench"
   },
   {
@@ -14118,9 +14118,9 @@
     "evidenceIds": [
       "sha256:79d882ee241876b20836f932bbb53ee92dbcf54a78af18dc138387a218283deb"
     ],
-    "exclusionReason": "Vals benchmark has not been approved for capability scoring.",
+    "exclusionReason": null,
     "id": "vals-ai:claimbench:decision-jev-1-13-0",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -14164,7 +14164,7 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "vals-ai",
     "sourcePublishedAt": "2026-12-15T00:00:00.000Z",
-    "sourceRole": "INDEPENDENT",
+    "sourceRole": "ORGANIZER",
     "sourceUrl": "https://www.vals.ai/benchmarks/claimbench"
   },
   {
@@ -14174,9 +14174,9 @@
     "evidenceIds": [
       "sha256:79d882ee241876b20836f932bbb53ee92dbcf54a78af18dc138387a218283deb"
     ],
-    "exclusionReason": "Vals benchmark has not been approved for capability scoring.",
+    "exclusionReason": null,
     "id": "vals-ai:claimbench:decision-jev-1-14",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -14220,7 +14220,7 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "vals-ai",
     "sourcePublishedAt": "2026-12-15T00:00:00.000Z",
-    "sourceRole": "INDEPENDENT",
+    "sourceRole": "ORGANIZER",
     "sourceUrl": "https://www.vals.ai/benchmarks/claimbench"
   },
   {
@@ -14230,9 +14230,9 @@
     "evidenceIds": [
       "sha256:79d882ee241876b20836f932bbb53ee92dbcf54a78af18dc138387a218283deb"
     ],
-    "exclusionReason": "Vals benchmark has not been approved for capability scoring.",
+    "exclusionReason": null,
     "id": "vals-ai:claimbench:decision-joey-1",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -14276,7 +14276,7 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "vals-ai",
     "sourcePublishedAt": "2026-12-15T00:00:00.000Z",
-    "sourceRole": "INDEPENDENT",
+    "sourceRole": "ORGANIZER",
     "sourceUrl": "https://www.vals.ai/benchmarks/claimbench"
   },
   {
@@ -14286,9 +14286,9 @@
     "evidenceIds": [
       "sha256:79d882ee241876b20836f932bbb53ee92dbcf54a78af18dc138387a218283deb"
     ],
-    "exclusionReason": "Vals benchmark has not been approved for capability scoring.",
+    "exclusionReason": null,
     "id": "vals-ai:claimbench:decision-mammoth-1",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -14332,7 +14332,7 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "vals-ai",
     "sourcePublishedAt": "2026-12-15T00:00:00.000Z",
-    "sourceRole": "INDEPENDENT",
+    "sourceRole": "ORGANIZER",
     "sourceUrl": "https://www.vals.ai/benchmarks/claimbench"
   },
   {
@@ -14342,9 +14342,9 @@
     "evidenceIds": [
       "sha256:79d882ee241876b20836f932bbb53ee92dbcf54a78af18dc138387a218283deb"
     ],
-    "exclusionReason": "Vals benchmark has not been approved for capability scoring.",
+    "exclusionReason": null,
     "id": "vals-ai:claimbench:decision-mercury-decide",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -14388,7 +14388,7 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "vals-ai",
     "sourcePublishedAt": "2026-12-15T00:00:00.000Z",
-    "sourceRole": "INDEPENDENT",
+    "sourceRole": "ORGANIZER",
     "sourceUrl": "https://www.vals.ai/benchmarks/claimbench"
   },
   {
@@ -14398,9 +14398,9 @@
     "evidenceIds": [
       "sha256:79d882ee241876b20836f932bbb53ee92dbcf54a78af18dc138387a218283deb"
     ],
-    "exclusionReason": "Vals benchmark has not been approved for capability scoring.",
+    "exclusionReason": null,
     "id": "vals-ai:claimbench:decision-microsoft-decision-1",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -14444,7 +14444,7 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "vals-ai",
     "sourcePublishedAt": "2026-12-15T00:00:00.000Z",
-    "sourceRole": "INDEPENDENT",
+    "sourceRole": "ORGANIZER",
     "sourceUrl": "https://www.vals.ai/benchmarks/claimbench"
   },
   {
@@ -14454,9 +14454,9 @@
     "evidenceIds": [
       "sha256:79d882ee241876b20836f932bbb53ee92dbcf54a78af18dc138387a218283deb"
     ],
-    "exclusionReason": "Vals benchmark has not been approved for capability scoring.",
+    "exclusionReason": null,
     "id": "vals-ai:claimbench:decision-microsoft-decision-1-1",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -14500,7 +14500,7 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "vals-ai",
     "sourcePublishedAt": "2026-12-15T00:00:00.000Z",
-    "sourceRole": "INDEPENDENT",
+    "sourceRole": "ORGANIZER",
     "sourceUrl": "https://www.vals.ai/benchmarks/claimbench"
   },
   {
@@ -14510,9 +14510,9 @@
     "evidenceIds": [
       "sha256:79d882ee241876b20836f932bbb53ee92dbcf54a78af18dc138387a218283deb"
     ],
-    "exclusionReason": "Vals benchmark has not been approved for capability scoring.",
+    "exclusionReason": null,
     "id": "vals-ai:claimbench:decision-qwen-decision-model",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -14556,7 +14556,7 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "vals-ai",
     "sourcePublishedAt": "2026-12-15T00:00:00.000Z",
-    "sourceRole": "INDEPENDENT",
+    "sourceRole": "ORGANIZER",
     "sourceUrl": "https://www.vals.ai/benchmarks/claimbench"
   },
   {
@@ -14566,9 +14566,9 @@
     "evidenceIds": [
       "sha256:79d882ee241876b20836f932bbb53ee92dbcf54a78af18dc138387a218283deb"
     ],
-    "exclusionReason": "Vals benchmark has not been approved for capability scoring.",
+    "exclusionReason": null,
     "id": "vals-ai:claimbench:decision-solar-decide",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -14612,7 +14612,7 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "vals-ai",
     "sourcePublishedAt": "2026-12-15T00:00:00.000Z",
-    "sourceRole": "INDEPENDENT",
+    "sourceRole": "ORGANIZER",
     "sourceUrl": "https://www.vals.ai/benchmarks/claimbench"
   },
   {
@@ -14622,9 +14622,9 @@
     "evidenceIds": [
       "sha256:79d882ee241876b20836f932bbb53ee92dbcf54a78af18dc138387a218283deb"
     ],
-    "exclusionReason": "Vals benchmark has not been approved for capability scoring.",
+    "exclusionReason": null,
     "id": "vals-ai:claimbench:decision-solar-decide-flash",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -14668,7 +14668,7 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "vals-ai",
     "sourcePublishedAt": "2026-12-15T00:00:00.000Z",
-    "sourceRole": "INDEPENDENT",
+    "sourceRole": "ORGANIZER",
     "sourceUrl": "https://www.vals.ai/benchmarks/claimbench"
   },
   {
@@ -14678,9 +14678,9 @@
     "evidenceIds": [
       "sha256:79d882ee241876b20836f932bbb53ee92dbcf54a78af18dc138387a218283deb"
     ],
-    "exclusionReason": "Vals benchmark has not been approved for capability scoring.",
+    "exclusionReason": null,
     "id": "vals-ai:claimbench:decision-tev1-4b-experimental",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -14724,7 +14724,7 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "vals-ai",
     "sourcePublishedAt": "2026-12-15T00:00:00.000Z",
-    "sourceRole": "INDEPENDENT",
+    "sourceRole": "ORGANIZER",
     "sourceUrl": "https://www.vals.ai/benchmarks/claimbench"
   },
   {
@@ -14734,9 +14734,9 @@
     "evidenceIds": [
       "sha256:79d882ee241876b20836f932bbb53ee92dbcf54a78af18dc138387a218283deb"
     ],
-    "exclusionReason": "Vals benchmark has not been approved for capability scoring.",
+    "exclusionReason": null,
     "id": "vals-ai:claimbench:openai-gpt-6-1-sol",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -14780,7 +14780,7 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "vals-ai",
     "sourcePublishedAt": "2026-12-15T00:00:00.000Z",
-    "sourceRole": "INDEPENDENT",
+    "sourceRole": "ORGANIZER",
     "sourceUrl": "https://www.vals.ai/benchmarks/claimbench"
   },
   {
@@ -14790,9 +14790,9 @@
     "evidenceIds": [
       "sha256:79d882ee241876b20836f932bbb53ee92dbcf54a78af18dc138387a218283deb"
     ],
-    "exclusionReason": "Vals benchmark has not been approved for capability scoring.",
+    "exclusionReason": null,
     "id": "vals-ai:claimbench:openai-gpt-6-luna",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -14836,7 +14836,7 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "vals-ai",
     "sourcePublishedAt": "2026-12-15T00:00:00.000Z",
-    "sourceRole": "INDEPENDENT",
+    "sourceRole": "ORGANIZER",
     "sourceUrl": "https://www.vals.ai/benchmarks/claimbench"
   },
   {
@@ -158374,9 +158374,9 @@
     "evidenceIds": [
       "sha256:c912c7374ce3c2c78f8f747a8500377ff7382e5b3b720ab63017819a4ba10c4d"
     ],
-    "exclusionReason": "Vals benchmark has not been approved for capability scoring.",
+    "exclusionReason": null,
     "id": "vals-ai:rctbench:decision-bison-1",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -158420,7 +158420,7 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "vals-ai",
     "sourcePublishedAt": "2026-12-02T00:00:00.000Z",
-    "sourceRole": "INDEPENDENT",
+    "sourceRole": "ORGANIZER",
     "sourceUrl": "https://www.vals.ai/benchmarks/rctbench"
   },
   {
@@ -158430,9 +158430,9 @@
     "evidenceIds": [
       "sha256:c912c7374ce3c2c78f8f747a8500377ff7382e5b3b720ab63017819a4ba10c4d"
     ],
-    "exclusionReason": "Vals benchmark has not been approved for capability scoring.",
+    "exclusionReason": null,
     "id": "vals-ai:rctbench:decision-classify-1",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -158476,7 +158476,7 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "vals-ai",
     "sourcePublishedAt": "2026-12-02T00:00:00.000Z",
-    "sourceRole": "INDEPENDENT",
+    "sourceRole": "ORGANIZER",
     "sourceUrl": "https://www.vals.ai/benchmarks/rctbench"
   },
   {
@@ -158486,9 +158486,9 @@
     "evidenceIds": [
       "sha256:c912c7374ce3c2c78f8f747a8500377ff7382e5b3b720ab63017819a4ba10c4d"
     ],
-    "exclusionReason": "Vals benchmark has not been approved for capability scoring.",
+    "exclusionReason": null,
     "id": "vals-ai:rctbench:decision-clef",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -158532,7 +158532,7 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "vals-ai",
     "sourcePublishedAt": "2026-12-02T00:00:00.000Z",
-    "sourceRole": "INDEPENDENT",
+    "sourceRole": "ORGANIZER",
     "sourceUrl": "https://www.vals.ai/benchmarks/rctbench"
   },
   {
@@ -158542,9 +158542,9 @@
     "evidenceIds": [
       "sha256:c912c7374ce3c2c78f8f747a8500377ff7382e5b3b720ab63017819a4ba10c4d"
     ],
-    "exclusionReason": "Vals benchmark has not been approved for capability scoring.",
+    "exclusionReason": null,
     "id": "vals-ai:rctbench:decision-clef-omni",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -158588,7 +158588,7 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "vals-ai",
     "sourcePublishedAt": "2026-12-02T00:00:00.000Z",
-    "sourceRole": "INDEPENDENT",
+    "sourceRole": "ORGANIZER",
     "sourceUrl": "https://www.vals.ai/benchmarks/rctbench"
   },
   {
@@ -158598,9 +158598,9 @@
     "evidenceIds": [
       "sha256:c912c7374ce3c2c78f8f747a8500377ff7382e5b3b720ab63017819a4ba10c4d"
     ],
-    "exclusionReason": "Vals benchmark has not been approved for capability scoring.",
+    "exclusionReason": null,
     "id": "vals-ai:rctbench:decision-d1-2",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -158644,7 +158644,7 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "vals-ai",
     "sourcePublishedAt": "2026-12-02T00:00:00.000Z",
-    "sourceRole": "INDEPENDENT",
+    "sourceRole": "ORGANIZER",
     "sourceUrl": "https://www.vals.ai/benchmarks/rctbench"
   },
   {
@@ -158654,9 +158654,9 @@
     "evidenceIds": [
       "sha256:c912c7374ce3c2c78f8f747a8500377ff7382e5b3b720ab63017819a4ba10c4d"
     ],
-    "exclusionReason": "Vals benchmark has not been approved for capability scoring.",
+    "exclusionReason": null,
     "id": "vals-ai:rctbench:decision-d1-2-ultra",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -158700,7 +158700,7 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "vals-ai",
     "sourcePublishedAt": "2026-12-02T00:00:00.000Z",
-    "sourceRole": "INDEPENDENT",
+    "sourceRole": "ORGANIZER",
     "sourceUrl": "https://www.vals.ai/benchmarks/rctbench"
   },
   {
@@ -158710,9 +158710,9 @@
     "evidenceIds": [
       "sha256:c912c7374ce3c2c78f8f747a8500377ff7382e5b3b720ab63017819a4ba10c4d"
     ],
-    "exclusionReason": "Vals benchmark has not been approved for capability scoring.",
+    "exclusionReason": null,
     "id": "vals-ai:rctbench:decision-d1-3-ultra",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -158756,7 +158756,7 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "vals-ai",
     "sourcePublishedAt": "2026-12-02T00:00:00.000Z",
-    "sourceRole": "INDEPENDENT",
+    "sourceRole": "ORGANIZER",
     "sourceUrl": "https://www.vals.ai/benchmarks/rctbench"
   },
   {
@@ -158766,9 +158766,9 @@
     "evidenceIds": [
       "sha256:c912c7374ce3c2c78f8f747a8500377ff7382e5b3b720ab63017819a4ba10c4d"
     ],
-    "exclusionReason": "Vals benchmark has not been approved for capability scoring.",
+    "exclusionReason": null,
     "id": "vals-ai:rctbench:decision-decider-flash-v1-2",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -158812,7 +158812,7 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "vals-ai",
     "sourcePublishedAt": "2026-12-02T00:00:00.000Z",
-    "sourceRole": "INDEPENDENT",
+    "sourceRole": "ORGANIZER",
     "sourceUrl": "https://www.vals.ai/benchmarks/rctbench"
   },
   {
@@ -158822,9 +158822,9 @@
     "evidenceIds": [
       "sha256:c912c7374ce3c2c78f8f747a8500377ff7382e5b3b720ab63017819a4ba10c4d"
     ],
-    "exclusionReason": "Vals benchmark has not been approved for capability scoring.",
+    "exclusionReason": null,
     "id": "vals-ai:rctbench:decision-decider-flash-v1-3",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -158868,7 +158868,7 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "vals-ai",
     "sourcePublishedAt": "2026-12-02T00:00:00.000Z",
-    "sourceRole": "INDEPENDENT",
+    "sourceRole": "ORGANIZER",
     "sourceUrl": "https://www.vals.ai/benchmarks/rctbench"
   },
   {
@@ -158878,9 +158878,9 @@
     "evidenceIds": [
       "sha256:c912c7374ce3c2c78f8f747a8500377ff7382e5b3b720ab63017819a4ba10c4d"
     ],
-    "exclusionReason": "Vals benchmark has not been approved for capability scoring.",
+    "exclusionReason": null,
     "id": "vals-ai:rctbench:decision-decider-v1-2",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -158924,7 +158924,7 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "vals-ai",
     "sourcePublishedAt": "2026-12-02T00:00:00.000Z",
-    "sourceRole": "INDEPENDENT",
+    "sourceRole": "ORGANIZER",
     "sourceUrl": "https://www.vals.ai/benchmarks/rctbench"
   },
   {
@@ -158934,9 +158934,9 @@
     "evidenceIds": [
       "sha256:c912c7374ce3c2c78f8f747a8500377ff7382e5b3b720ab63017819a4ba10c4d"
     ],
-    "exclusionReason": "Vals benchmark has not been approved for capability scoring.",
+    "exclusionReason": null,
     "id": "vals-ai:rctbench:decision-decider-v1-3",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -158980,7 +158980,7 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "vals-ai",
     "sourcePublishedAt": "2026-12-02T00:00:00.000Z",
-    "sourceRole": "INDEPENDENT",
+    "sourceRole": "ORGANIZER",
     "sourceUrl": "https://www.vals.ai/benchmarks/rctbench"
   },
   {
@@ -158990,9 +158990,9 @@
     "evidenceIds": [
       "sha256:c912c7374ce3c2c78f8f747a8500377ff7382e5b3b720ab63017819a4ba10c4d"
     ],
-    "exclusionReason": "Vals benchmark has not been approved for capability scoring.",
+    "exclusionReason": null,
     "id": "vals-ai:rctbench:decision-drex-max",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -159036,7 +159036,7 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "vals-ai",
     "sourcePublishedAt": "2026-12-02T00:00:00.000Z",
-    "sourceRole": "INDEPENDENT",
+    "sourceRole": "ORGANIZER",
     "sourceUrl": "https://www.vals.ai/benchmarks/rctbench"
   },
   {
@@ -159046,9 +159046,9 @@
     "evidenceIds": [
       "sha256:c912c7374ce3c2c78f8f747a8500377ff7382e5b3b720ab63017819a4ba10c4d"
     ],
-    "exclusionReason": "Vals benchmark has not been approved for capability scoring.",
+    "exclusionReason": null,
     "id": "vals-ai:rctbench:decision-drex-v1-5",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -159092,7 +159092,7 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "vals-ai",
     "sourcePublishedAt": "2026-12-02T00:00:00.000Z",
-    "sourceRole": "INDEPENDENT",
+    "sourceRole": "ORGANIZER",
     "sourceUrl": "https://www.vals.ai/benchmarks/rctbench"
   },
   {
@@ -159102,9 +159102,9 @@
     "evidenceIds": [
       "sha256:c912c7374ce3c2c78f8f747a8500377ff7382e5b3b720ab63017819a4ba10c4d"
     ],
-    "exclusionReason": "Vals benchmark has not been approved for capability scoring.",
+    "exclusionReason": null,
     "id": "vals-ai:rctbench:decision-drex-v2-0",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -159148,7 +159148,7 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "vals-ai",
     "sourcePublishedAt": "2026-12-02T00:00:00.000Z",
-    "sourceRole": "INDEPENDENT",
+    "sourceRole": "ORGANIZER",
     "sourceUrl": "https://www.vals.ai/benchmarks/rctbench"
   },
   {
@@ -159158,9 +159158,9 @@
     "evidenceIds": [
       "sha256:c912c7374ce3c2c78f8f747a8500377ff7382e5b3b720ab63017819a4ba10c4d"
     ],
-    "exclusionReason": "Vals benchmark has not been approved for capability scoring.",
+    "exclusionReason": null,
     "id": "vals-ai:rctbench:decision-gemini-decision-1",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -159204,7 +159204,7 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "vals-ai",
     "sourcePublishedAt": "2026-12-02T00:00:00.000Z",
-    "sourceRole": "INDEPENDENT",
+    "sourceRole": "ORGANIZER",
     "sourceUrl": "https://www.vals.ai/benchmarks/rctbench"
   },
   {
@@ -159214,9 +159214,9 @@
     "evidenceIds": [
       "sha256:c912c7374ce3c2c78f8f747a8500377ff7382e5b3b720ab63017819a4ba10c4d"
     ],
-    "exclusionReason": "Vals benchmark has not been approved for capability scoring.",
+    "exclusionReason": null,
     "id": "vals-ai:rctbench:decision-gpt-6-luna",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -159260,7 +159260,7 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "vals-ai",
     "sourcePublishedAt": "2026-12-02T00:00:00.000Z",
-    "sourceRole": "INDEPENDENT",
+    "sourceRole": "ORGANIZER",
     "sourceUrl": "https://www.vals.ai/benchmarks/rctbench"
   },
   {
@@ -159270,9 +159270,9 @@
     "evidenceIds": [
       "sha256:c912c7374ce3c2c78f8f747a8500377ff7382e5b3b720ab63017819a4ba10c4d"
     ],
-    "exclusionReason": "Vals benchmark has not been approved for capability scoring.",
+    "exclusionReason": null,
     "id": "vals-ai:rctbench:decision-groundhog-1",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -159316,7 +159316,7 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "vals-ai",
     "sourcePublishedAt": "2026-12-02T00:00:00.000Z",
-    "sourceRole": "INDEPENDENT",
+    "sourceRole": "ORGANIZER",
     "sourceUrl": "https://www.vals.ai/benchmarks/rctbench"
   },
   {
@@ -159326,9 +159326,9 @@
     "evidenceIds": [
       "sha256:c912c7374ce3c2c78f8f747a8500377ff7382e5b3b720ab63017819a4ba10c4d"
     ],
-    "exclusionReason": "Vals benchmark has not been approved for capability scoring.",
+    "exclusionReason": null,
     "id": "vals-ai:rctbench:decision-jev-1-13-0",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -159372,7 +159372,7 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "vals-ai",
     "sourcePublishedAt": "2026-12-02T00:00:00.000Z",
-    "sourceRole": "INDEPENDENT",
+    "sourceRole": "ORGANIZER",
     "sourceUrl": "https://www.vals.ai/benchmarks/rctbench"
   },
   {
@@ -159382,9 +159382,9 @@
     "evidenceIds": [
       "sha256:c912c7374ce3c2c78f8f747a8500377ff7382e5b3b720ab63017819a4ba10c4d"
     ],
-    "exclusionReason": "Vals benchmark has not been approved for capability scoring.",
+    "exclusionReason": null,
     "id": "vals-ai:rctbench:decision-jev-1-14",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -159428,7 +159428,7 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "vals-ai",
     "sourcePublishedAt": "2026-12-02T00:00:00.000Z",
-    "sourceRole": "INDEPENDENT",
+    "sourceRole": "ORGANIZER",
     "sourceUrl": "https://www.vals.ai/benchmarks/rctbench"
   },
   {
@@ -159438,9 +159438,9 @@
     "evidenceIds": [
       "sha256:c912c7374ce3c2c78f8f747a8500377ff7382e5b3b720ab63017819a4ba10c4d"
     ],
-    "exclusionReason": "Vals benchmark has not been approved for capability scoring.",
+    "exclusionReason": null,
     "id": "vals-ai:rctbench:decision-qwen-decision-model",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -159484,7 +159484,7 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "vals-ai",
     "sourcePublishedAt": "2026-12-02T00:00:00.000Z",
-    "sourceRole": "INDEPENDENT",
+    "sourceRole": "ORGANIZER",
     "sourceUrl": "https://www.vals.ai/benchmarks/rctbench"
   },
   {

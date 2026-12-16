@@ -34,32 +34,38 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## artificial-analysis
 
-- Checked: 2026-12-16T07:46:53.412Z
-- Stored score snapshot: 2026-12-16T07:46:04.549Z
+- Checked: 2026-12-16T13:33:43.574Z
+- Stored score snapshot: 2026-12-16T13:32:32.899Z
 - Scope: live-catalog-and-snapshot
 
-| Finding                           | Benchmark             | Detail                                                                                                 |
-| --------------------------------- | --------------------- | ------------------------------------------------------------------------------------------------------ |
-| retained-rows-increased           | critpt-v2             | 50 -\> 51 included rows carried forward from earlier observations (31 of 82 observed in this snapshot) |
-| unintegrated                      | aa-3d                 | https://artificialanalysis.ai/evaluations/aa-3d                                                        |
-| unintegrated                      | aa-analyst-agent      | https://artificialanalysis.ai/evaluations/aa-analyst-agent                                             |
-| unintegrated                      | aa-personalitybench   | https://artificialanalysis.ai/evaluations/aa-personalitybench                                          |
-| unintegrated                      | aime-2025             | https://artificialanalysis.ai/evaluations/aime-2025                                                    |
-| unintegrated                      | code2video-aa         | https://artificialanalysis.ai/evaluations/code2video-aa                                                |
-| unintegrated                      | enterprise-ops-gym-aa | https://artificialanalysis.ai/evaluations/enterprise-ops-gym-aa                                        |
-| unintegrated                      | frontiercode          | https://artificialanalysis.ai/evaluations/frontiercode                                                 |
-| unintegrated                      | global-mmlu-lite      | https://artificialanalysis.ai/evaluations/global-mmlu-lite                                             |
-| unintegrated                      | harvey-lab-aa         | https://artificialanalysis.ai/evaluations/harvey-lab-aa                                                |
-| unintegrated                      | healthbench           | https://artificialanalysis.ai/evaluations/healthbench                                                  |
-| unintegrated                      | itbench-aa            | https://artificialanalysis.ai/evaluations/itbench-aa                                                   |
-| unintegrated                      | math-500              | https://artificialanalysis.ai/evaluations/math-500                                                     |
-| unintegrated                      | mlcr-aa               | https://artificialanalysis.ai/evaluations/mlcr-aa                                                      |
-| supported-no-scores               | mmlu-pro              | https://artificialanalysis.ai/evaluations/mmlu-pro                                                     |
-| unintegrated                      | mmmu-pro              | https://artificialanalysis.ai/evaluations/mmmu-pro                                                     |
-| catalog-snapshot-version-mismatch | omniscience           | Directory v1.1; stored scores (unknown)                                                                |
-| unintegrated                      | tau2-bench            | https://artificialanalysis.ai/evaluations/tau2-bench                                                   |
-| unintegrated                      | terminalbench-hard    | https://artificialanalysis.ai/evaluations/terminalbench-hard                                           |
-| unintegrated                      | vials-aa              | https://artificialanalysis.ai/evaluations/vials-aa                                                     |
+| Finding                           | Benchmark                          | Detail                                                          |
+| --------------------------------- | ---------------------------------- | --------------------------------------------------------------- |
+| benchmark-materialized            | aa-omniscience-decision            | 38 rows; 38 included                                            |
+| benchmark-materialized            | aa-paperclip                       | 38 rows; 38 included                                            |
+| benchmark-materialized            | aa-symmetry                        | 38 rows; 38 included                                            |
+| benchmark-materialized            | artificial-analysis-decision-index | 38 rows; 0 included                                             |
+| benchmark-materialized            | evalsafe-onet-aa                   | 38 rows; 38 included                                            |
+| benchmark-materialized            | hle-multichoice                    | 38 rows; 38 included                                            |
+| benchmark-materialized            | when2call                          | 38 rows; 38 included                                            |
+| unintegrated                      | aa-3d                              | https://artificialanalysis.ai/evaluations/aa-3d                 |
+| unintegrated                      | aa-analyst-agent                   | https://artificialanalysis.ai/evaluations/aa-analyst-agent      |
+| unintegrated                      | aa-personalitybench                | https://artificialanalysis.ai/evaluations/aa-personalitybench   |
+| unintegrated                      | aime-2025                          | https://artificialanalysis.ai/evaluations/aime-2025             |
+| unintegrated                      | code2video-aa                      | https://artificialanalysis.ai/evaluations/code2video-aa         |
+| unintegrated                      | enterprise-ops-gym-aa              | https://artificialanalysis.ai/evaluations/enterprise-ops-gym-aa |
+| unintegrated                      | frontiercode                       | https://artificialanalysis.ai/evaluations/frontiercode          |
+| unintegrated                      | global-mmlu-lite                   | https://artificialanalysis.ai/evaluations/global-mmlu-lite      |
+| unintegrated                      | harvey-lab-aa                      | https://artificialanalysis.ai/evaluations/harvey-lab-aa         |
+| unintegrated                      | healthbench                        | https://artificialanalysis.ai/evaluations/healthbench           |
+| unintegrated                      | itbench-aa                         | https://artificialanalysis.ai/evaluations/itbench-aa            |
+| unintegrated                      | math-500                           | https://artificialanalysis.ai/evaluations/math-500              |
+| unintegrated                      | mlcr-aa                            | https://artificialanalysis.ai/evaluations/mlcr-aa               |
+| supported-no-scores               | mmlu-pro                           | https://artificialanalysis.ai/evaluations/mmlu-pro              |
+| unintegrated                      | mmmu-pro                           | https://artificialanalysis.ai/evaluations/mmmu-pro              |
+| catalog-snapshot-version-mismatch | omniscience                        | Directory v1.1; stored scores (unknown)                         |
+| unintegrated                      | tau2-bench                         | https://artificialanalysis.ai/evaluations/tau2-bench            |
+| unintegrated                      | terminalbench-hard                 | https://artificialanalysis.ai/evaluations/terminalbench-hard    |
+| unintegrated                      | vials-aa                           | https://artificialanalysis.ai/evaluations/vials-aa              |
 
 | Source catalog entry                                                                                                              | Capture registered | Integration         | Benchmark ID                           | Review note                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | --------------------------------------------------------------------------------------------------------------------------------- | ------------------ | ------------------- | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

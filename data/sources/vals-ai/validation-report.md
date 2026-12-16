@@ -10,8 +10,8 @@
 | Benchmark slugs discovered from index | 76 |
 | Benchmark pages with BenchmarkView data | 70 |
 | CandidateResults | 4065 |
-| Included CandidateResults | 2280 |
-| Excluded CandidateResults | 1785 |
+| Included CandidateResults | 2340 |
+| Excluded CandidateResults | 1725 |
 | Non-percent raw scores retained without normalization | 17 |
 | CostRecords retained | 3910 |
 | Included vals_index CostRecords | 34 |
@@ -27,7 +27,7 @@
 | `autoform_hard` | 11 | APPROVED |
 | `biomysterybench` | 39 | EXCLUDED |
 | `case_law_v2` | 54 | EXCLUDED |
-| `claimbench` | 40 | EXCLUDED |
+| `claimbench` | 40 | APPROVED |
 | `code-migration` | 79 | APPROVED |
 | `code-migration-v1-1` | 33 | EXCLUDED |
 | `community/audio_deepfake_detection` | 10 | EXCLUDED |
@@ -71,7 +71,7 @@
 | `proof_bench` | 57 | APPROVED |
 | `public-benefits-bench` | 52 | APPROVED |
 | `public-benefits-bench-v1` | 13 | EXCLUDED |
-| `rctbench` | 20 | EXCLUDED |
+| `rctbench` | 20 | APPROVED |
 | `robo_bench` | 29 | EXCLUDED |
 | `rsi_index` | 0 | EXCLUDED |
 | `sage` | 32 | EXCLUDED |
@@ -107,6 +107,7 @@ Every parsed page passed the strict `metadata.total_models === Object.keys(tasks
 |---|---|---|
 | `a2j` | `a2j` | ORGANIZER |
 | `autoform_hard` | `autoform-hard` | ORGANIZER |
+| `claimbench` | `claimbench` | ORGANIZER |
 | `code-migration` | `code-migration` | ORGANIZER |
 | `community/salesbench` | `salesbench` | ORGANIZER |
 | `corp_fin_v2` | `corpfin` | ORGANIZER |
@@ -126,6 +127,7 @@ Every parsed page passed the strict `metadata.total_models === Object.keys(tasks
 | `programbench` | `programbench` | ORGANIZER |
 | `proof_bench` | `proofbench` | ORGANIZER |
 | `public-benefits-bench` | `public-benefits-bench` | ORGANIZER |
+| `rctbench` | `rctbench` | ORGANIZER |
 | `reverse_eng` | `reverse-eng` | ORGANIZER |
 | `skillsbench` | `skillsbench` | INDEPENDENT |
 | `swebench` | `swe-bench` | INDEPENDENT |
@@ -145,7 +147,6 @@ Roles are decided benchmark by benchmark: Vals-owned benchmark programs are ORGA
 - `aime`
 - `biomysterybench`
 - `case_law_v2`
-- `claimbench`
 - `code-migration-v1-1`
 - `community/audio_deepfake_detection`
 - `community/collaborative_intelligence`
@@ -170,7 +171,6 @@ Roles are decided benchmark by benchmark: Vals-owned benchmark programs are ORGA
 - `mysterymechanism`
 - `poker_agent`
 - `public-benefits-bench-v1`
-- `rctbench`
 - `robo_bench`
 - `rsi_index`
 - `sage`
@@ -199,7 +199,6 @@ Unapproved pages whose `accuracy` field is not a 0–100 percentage (currently A
 ## Newly discovered since the reviewed table
 
 - `biomysterybench` (not auto-promoted)
-- `claimbench` (not auto-promoted)
 - `code-migration-v1-1` (not auto-promoted)
 - `community/audio_deepfake_detection` (not auto-promoted)
 - `community/collaborative_intelligence` (not auto-promoted)
@@ -216,7 +215,6 @@ Unapproved pages whose `accuracy` field is not a 0–100 percentage (currently A
 - `mental-health` (not auto-promoted)
 - `mysterymechanism` (not auto-promoted)
 - `public-benefits-bench-v1` (not auto-promoted)
-- `rctbench` (not auto-promoted)
 - `robo_bench` (not auto-promoted)
 - `rsi_index` (not auto-promoted)
 - `science_index` (not auto-promoted)
@@ -540,6 +538,7 @@ Effort uses the first source-declared value (`reasoning_effort`, otherwise `comp
 |---|---|---|---|
 | `a2j` | `a2j` | knowledge | reasoning, language |
 | `autoform_hard` | `autoform-hard` | reasoning | coding |
+| `claimbench` | `claimbench` | comprehension | knowledge |
 | `code-migration` | `code-migration` | coding | agentic, reasoning |
 | `community/salesbench` | `salesbench` | agentic | language, reasoning |
 | `corp_fin_v2` | `corpfin` | comprehension | reasoning, knowledge |
@@ -559,6 +558,7 @@ Effort uses the first source-declared value (`reasoning_effort`, otherwise `comp
 | `programbench` | `programbench` | coding | agentic, reasoning |
 | `proof_bench` | `proofbench` | reasoning | coding |
 | `public-benefits-bench` | `public-benefits-bench` | agentic | knowledge, language |
+| `rctbench` | `rctbench` | agentic | reasoning |
 | `reverse_eng` | `reverse-eng` | agentic | reasoning, coding |
 | `skillsbench` | `skillsbench` | agentic | coding, language |
 | `swebench` | `swe-bench` | coding | agentic, reasoning |

@@ -6,17 +6,23 @@
     "aa-calendarbench",
     "aa-lcr",
     "aa-omniscience",
+    "aa-omniscience-decision",
+    "aa-paperclip",
+    "aa-symmetry",
     "apex-agents",
+    "artificial-analysis-decision-index",
     "artificial-analysis-intelligence-index",
     "atlas-finance-aa",
     "critpt",
     "critpt-v2",
+    "evalsafe-onet-aa",
     "frontier-code-2-0",
     "frontierphysics",
     "gdp-pdf",
     "gdpval-aa",
     "gpqa-diamond",
     "hle-diamond",
+    "hle-multichoice",
     "humanitys-last-exam",
     "ifbench",
     "livecodebench",
@@ -27,7 +33,8 @@
     "terminal-bench-2-1",
     "terminal-bench-4-0",
     "terminal-bench-4-1",
-    "terminal-bench-science"
+    "terminal-bench-science",
+    "when2call"
   ],
   "completeness": {
     "expectedCountMethod": "Union every listed evaluation page by profile slug, filter eligible non-deleted profiles including deprecated models, then compare score coverage and detail-page task costs; $undefined and null are missing.",
@@ -42,7 +49,7 @@
     "named model/profile": "model.rawName and profile.effort",
     "stated score": "rawScore"
   },
-  "lastVerifiedAt": "2026-12-16T07:46:04.549Z",
+  "lastVerifiedAt": "2026-12-16T13:32:32.899Z",
   "notes": [
     "Evaluation pages are unioned by profile slug; current active and previously discovered detail pages are re-fetched to obtain intelligenceIndexCostPerTask and token prices. Deleted and release-date filters still apply; deprecated models are included.",
     "The API response is used only for overlap validation. Credentials are never written to artifacts or ProductVersion.",

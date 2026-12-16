@@ -13,7 +13,7 @@
 | Unique profile rows in model-detail payloads | 427 |
 | Profile rows in the /models payload | 30 |
 | Eligible profile rows (2025-08-17 cutoff, including deprecated) | 327 |
-| Generated CandidateResults | 4085 |
+| Generated CandidateResults | 4351 |
 | Intelligence Index candidates (EXCLUDED) | 171 |
 | GDPval-AA normalized candidates | 215 |
 | Canonically unresolved candidates | 546 |
@@ -31,7 +31,7 @@
 
 - API source unavailable; page pipeline remains authoritative.
 - No real API differences recorded beyond rounding.
-- Warning: API cross-validation was not attempted.
+- Warning: API cross-validation failed; page pipeline continued: Error: https://artificialanalysis.ai/api/v2/data/llms/models returned HTTP 410
 
 ## Scope and semantics
 
@@ -72,6 +72,23 @@ Integrated for scoring on 2026-10-28 (user decision: AA v5 additions are scored)
 - Integrated for scoring on 2026-12-15 (user decision). `atlasFinance` field candidates: 17; canonically resolved: 16; EXCLUDED: 0.
 - `/evaluations/atlas-finance-aa` rows with a Pass Rate `score`: 17; equal to the candidate value: 17; without a candidate or with a different value: none.
 - Standalone evaluation, not part of the Intelligence Index. Headline Pass Rate: share of the attempts (100 tasks, three each) that meet every critical check and trigger no penalty. Rubric Score (partial credit) and the check-category and task-family breakdowns are not materialized.
+
+## Decision Index and decision evaluations
+
+- Integrated on 2026-12-16 (user decision). `/evaluations/artificial-analysis-decision-index` (Artificial Analysis Decision Index v2.1) contestants with an index score: 38 (decisionModel 34, llm 4). The index is `EXCLUDED` and only ranks the Decision preset group.
+- Contestants without a catalog identity (language models by name and effort suffix, other kinds by exact whole name): 34 (Bison 31B, Celeris-1.1 Decision, Clef, Clef-Omni, Decider Flash v1.2, Decider Flash v1.3, Decider v1.2, Decider v1.3, Drex 2.0, Drex Max v1.1, Drex Max v1.2, Drex Max v2, Elephant 9B, GLiDE v1.2, GLiDE v1.3, GPT-6 Luna (Decisions), Gemini Decision 1, Gemini Decision 2, Jev 1.14, Mammoth 27B, Mercury Decide, Microsoft-Decision-1, Microsoft-Decision-1.1, Nemotron 3.5 Decision, Solon 1.0, SubQ Snap 1.1, SubQ Snap 1.2, SubQ Snap 1.3, d1, d1-ultra, d1.1, d1.2, d1.2-ultra, d1.3-ultra).
+- Each evaluation is read from its own page, where the field is the headline chart, and compared with the same contestant on the index page.
+
+| Evaluation page | Version | Headline field | Candidates | Equal on the index page | Differs or missing |
+|---|---|---|---:|---:|---|
+| `aa-paperclip` | none stated | `documentDecisionDecisionScore` | 38 | 38 | none |
+| `evalsafe-onet-aa` | none stated | `evalsafeOnetDecisionScore` | 38 | 38 | none |
+| `when2call` | none stated | `when2callDecisionScore` | 38 | 38 | none |
+| `aa-omniscience-decision` | v1.1 | `omniscienceDecisionScore` | 38 | 38 | none |
+| `hle-multichoice` | v1.1 | `hleDecisionScore` | 38 | 38 | none |
+| `aa-symmetry` | v1.1 | `invarianceSymmetry` | 38 | 38 | none |
+
+- Accuracy, all-pass, non-hallucination rates, calibration bins and per-contestant cost and time are not materialized.
 
 ## AA-Briefcase leaderboard join
 
@@ -143,6 +160,24 @@ Integrated for scoring on 2026-10-28 (user decision: AA v5 additions are scored)
 - artificial-analysis:critpt-v2:step-5: 0.671428571428571; observed 2026-12-08T14:51:11.882Z; Evidence sha256:0bac6322dbe540e43e85d85e52aa5c6ac8f7c37ce7948b2861359536854f7c2b.
 - artificial-analysis:critpt-v2:step-5-preview: 0.545714285714286; observed 2026-12-08T14:51:11.882Z; Evidence sha256:757ec2f52c00028da7a8bf1146aeae2b7af8f6c364369f2d9cafb645847a7b4c.
 - Retained rows re-resolved against the current model catalog (score and Evidence unchanged): none.
+
+## Visible comparison
+
+- Fresh rendered models page catalog total: 801
+- Unique profiles across the captured models, evaluation, and model-detail payloads: 427
+- Result: scopes differ. The catalog total includes models outside the selected evaluation pages; it is recorded for visual validation but is not used to synthesize missing score rows.
+- Fresh rendered Decision Index decision models (the page's "of N models"): 34; `decisionModel` contestants captured: 34. Result: equal.
+
+## Snapshot delta
+
+| Check | Previous | Refreshed | Delta |
+|---|---:|---:|---:|
+| Unique source profiles | 427 | 427 | +0 |
+| Active source profiles | 327 | 327 | +0 |
+| Candidate results | 4136 | 4402 | +266 |
+| Materialized costs | 453 | 453 | +0 |
+
+Previous content-addressed artifacts remain preserved; this report compares the prior tracked snapshot with the refreshed snapshot.
 
 <!-- C6-EFFORT-INFERENCE:START -->
 ## C6 effort inference — PENDING USER REVIEW

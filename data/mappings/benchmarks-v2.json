@@ -416,6 +416,16 @@
       "secondaryDimensions": ["reasoning"]
     },
     {
+      "id": "claimbench",
+      "primaryDimension": "comprehension",
+      "secondaryDimensions": ["knowledge"]
+    },
+    {
+      "id": "rctbench",
+      "primaryDimension": "agentic",
+      "secondaryDimensions": ["reasoning"]
+    },
+    {
       "id": "salesbench",
       "primaryDimension": "agentic",
       "secondaryDimensions": ["language", "reasoning"]
@@ -464,6 +474,36 @@
       "id": "atlas-finance-aa",
       "primaryDimension": "agentic",
       "secondaryDimensions": ["knowledge", "reasoning"]
+    },
+    {
+      "id": "aa-paperclip",
+      "primaryDimension": "comprehension",
+      "secondaryDimensions": ["knowledge"]
+    },
+    {
+      "id": "evalsafe-onet-aa",
+      "primaryDimension": "comprehension",
+      "secondaryDimensions": ["knowledge"]
+    },
+    {
+      "id": "when2call",
+      "primaryDimension": "agentic",
+      "secondaryDimensions": ["reasoning"]
+    },
+    {
+      "id": "aa-omniscience-decision",
+      "primaryDimension": "knowledge",
+      "secondaryDimensions": ["reasoning"]
+    },
+    {
+      "id": "hle-multichoice",
+      "primaryDimension": "knowledge",
+      "secondaryDimensions": ["reasoning"]
+    },
+    {
+      "id": "aa-symmetry",
+      "primaryDimension": "comprehension",
+      "secondaryDimensions": ["reasoning"]
     },
     {
       "id": "agents-last-exam",
