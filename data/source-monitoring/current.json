@@ -1,42 +1,42 @@
 {
-  "checkedAt": "2026-12-15T02:52:54.144Z",
+  "checkedAt": "2026-12-16T07:48:15.689Z",
   "schemaVersion": "source-change-report-v1",
   "sources": [
     {
-      "checkedAt": "2026-12-15T02:24:26.841Z",
+      "checkedAt": "2026-12-16T07:47:35.960Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-15T02:24:25.901Z",
+      "snapshotObservedAt": "2026-12-16T07:47:35.019Z",
       "sourceId": "agents-last-exam"
     },
     {
-      "checkedAt": "2026-12-15T02:24:41.537Z",
+      "checkedAt": "2026-12-16T07:47:56.719Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-15T02:24:38.969Z",
+      "snapshotObservedAt": "2026-12-16T07:47:53.852Z",
       "sourceId": "anthropic-releases"
     },
     {
-      "checkedAt": "2026-12-15T02:24:22.234Z",
+      "checkedAt": "2026-12-16T07:47:30.713Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-15T02:24:19.049Z",
+      "snapshotObservedAt": "2026-12-16T07:47:28.949Z",
       "sourceId": "arc-prize"
     },
     {
-      "checkedAt": "2026-12-15T02:52:54.144Z",
+      "checkedAt": "2026-12-16T07:46:53.412Z",
       "error": null,
       "findings": [
         {
-          "benchmarkId": "atlas-finance-aa",
-          "detail": "17 rows; 17 included",
-          "kind": "benchmark-materialized"
+          "benchmarkId": "critpt-v2",
+          "detail": "50 -> 51 included rows carried forward from earlier observations (31 of 82 observed in this snapshot)",
+          "kind": "retained-rows-increased"
         },
         {
           "benchmarkId": "aa-3d",
@@ -577,7 +577,7 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-15T02:51:42.097Z",
+      "snapshotObservedAt": "2026-12-16T07:46:04.549Z",
       "sourceId": "artificial-analysis"
     },
     {
@@ -590,57 +590,57 @@
       "sourceId": "biobasicsbench"
     },
     {
-      "checkedAt": "2026-12-15T02:24:48.488Z",
+      "checkedAt": "2026-12-16T07:48:03.115Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-15T02:24:47.008Z",
+      "snapshotObservedAt": "2026-12-16T07:48:02.270Z",
       "sourceId": "cwe-bench"
     },
     {
-      "checkedAt": "2026-12-15T02:23:46.828Z",
+      "checkedAt": "2026-12-16T07:46:58.838Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-15T02:23:46.551Z",
+      "snapshotObservedAt": "2026-12-16T07:46:58.579Z",
       "sourceId": "deepswe"
     },
     {
-      "checkedAt": "2026-12-15T02:24:17.447Z",
+      "checkedAt": "2026-12-16T07:47:27.348Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-15T02:24:15.437Z",
+      "snapshotObservedAt": "2026-12-16T07:47:25.639Z",
       "sourceId": "epoch-ai"
     },
     {
-      "checkedAt": "2026-12-15T02:23:54.649Z",
+      "checkedAt": "2026-12-16T07:47:06.340Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-15T02:23:54.284Z",
+      "snapshotObservedAt": "2026-12-16T07:47:06.082Z",
       "sourceId": "frontier-code"
     },
     {
-      "checkedAt": "2026-12-15T02:24:01.123Z",
+      "checkedAt": "2026-12-16T07:47:11.281Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-15T02:23:55.942Z",
+      "snapshotObservedAt": "2026-12-16T07:47:07.615Z",
       "sourceId": "frontier-swe"
     },
     {
-      "checkedAt": "2026-12-15T02:24:55.324Z",
+      "checkedAt": "2026-12-16T07:48:09.976Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-15T02:24:53.145Z",
+      "snapshotObservedAt": "2026-12-16T07:48:07.919Z",
       "sourceId": "gbench"
     },
     {
@@ -653,25 +653,25 @@
       "sourceId": "google-releases"
     },
     {
-      "checkedAt": "2026-12-15T02:23:45.199Z",
+      "checkedAt": "2026-12-16T07:46:57.234Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-15T02:23:43.429Z",
+      "snapshotObservedAt": "2026-12-16T07:46:56.107Z",
       "sourceId": "livebench"
     },
     {
-      "checkedAt": "2026-12-15T02:23:50.066Z",
+      "checkedAt": "2026-12-16T07:47:01.754Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-15T02:23:48.068Z",
+      "snapshotObservedAt": "2026-12-16T07:47:00.074Z",
       "sourceId": "maxxbench"
     },
     {
-      "checkedAt": "2026-12-15T02:24:41.537Z",
+      "checkedAt": "2026-12-16T07:47:56.719Z",
       "error": null,
       "findings": [],
       "inventory": [],
@@ -680,34 +680,34 @@
       "sourceId": "openai-releases"
     },
     {
-      "checkedAt": "2026-12-15T02:24:59.371Z",
+      "checkedAt": "2026-12-16T07:48:14.267Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-15T02:24:58.306Z",
+      "snapshotObservedAt": "2026-12-16T07:48:13.225Z",
       "sourceId": "scale-ai4sci-bench"
     },
     {
-      "checkedAt": "2026-12-15T02:24:57.108Z",
+      "checkedAt": "2026-12-16T07:48:11.978Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-15T02:24:56.554Z",
+      "snapshotObservedAt": "2026-12-16T07:48:11.215Z",
       "sourceId": "scale-rsi-bench"
     },
     {
-      "checkedAt": "2026-12-15T02:23:51.978Z",
+      "checkedAt": "2026-12-16T07:47:03.745Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-15T02:23:51.276Z",
+      "snapshotObservedAt": "2026-12-16T07:47:02.960Z",
       "sourceId": "scale-swe-atlas"
     },
     {
-      "checkedAt": "2026-12-15T02:24:02.596Z",
+      "checkedAt": "2026-12-16T07:47:12.737Z",
       "error": null,
       "findings": [
         {
@@ -889,11 +889,11 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-15T02:24:02.329Z",
+      "snapshotObservedAt": "2026-12-16T07:47:12.505Z",
       "sourceId": "surge-chartography"
     },
     {
-      "checkedAt": "2026-12-15T02:24:04.443Z",
+      "checkedAt": "2026-12-16T07:47:14.389Z",
       "error": null,
       "findings": [
         {
@@ -1075,11 +1075,11 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-15T02:24:04.018Z",
+      "snapshotObservedAt": "2026-12-16T07:47:14.166Z",
       "sourceId": "surge-complex-constraints"
     },
     {
-      "checkedAt": "2026-12-15T02:24:06.034Z",
+      "checkedAt": "2026-12-16T07:47:16.152Z",
       "error": null,
       "findings": [
         {
@@ -1261,11 +1261,11 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-15T02:24:05.816Z",
+      "snapshotObservedAt": "2026-12-16T07:47:15.898Z",
       "sourceId": "surge-corecraft"
     },
     {
-      "checkedAt": "2026-12-15T02:25:00.772Z",
+      "checkedAt": "2026-12-16T07:48:15.689Z",
       "error": null,
       "findings": [
         {
@@ -1447,11 +1447,11 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-15T02:25:00.536Z",
+      "snapshotObservedAt": "2026-12-16T07:48:15.451Z",
       "sourceId": "surge-dayjob-accounting"
     },
     {
-      "checkedAt": "2026-12-15T02:24:09.260Z",
+      "checkedAt": "2026-12-16T07:47:19.412Z",
       "error": null,
       "findings": [
         {
@@ -1633,11 +1633,11 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-15T02:24:09.017Z",
+      "snapshotObservedAt": "2026-12-16T07:47:19.198Z",
       "sourceId": "surge-dayjob-finance"
     },
     {
-      "checkedAt": "2026-12-15T02:24:10.823Z",
+      "checkedAt": "2026-12-16T07:47:20.990Z",
       "error": null,
       "findings": [
         {
@@ -1819,11 +1819,11 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-15T02:24:10.596Z",
+      "snapshotObservedAt": "2026-12-16T07:47:20.773Z",
       "sourceId": "surge-dayjob-healthcare"
     },
     {
-      "checkedAt": "2026-12-15T02:24:45.607Z",
+      "checkedAt": "2026-12-16T07:48:00.876Z",
       "error": null,
       "findings": [
         {
@@ -2005,11 +2005,11 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-15T02:24:45.389Z",
+      "snapshotObservedAt": "2026-12-16T07:48:00.647Z",
       "sourceId": "surge-dayjob-law"
     },
     {
-      "checkedAt": "2026-12-15T02:24:12.393Z",
+      "checkedAt": "2026-12-16T07:47:22.582Z",
       "error": null,
       "findings": [
         {
@@ -2191,11 +2191,11 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-15T02:24:12.172Z",
+      "snapshotObservedAt": "2026-12-16T07:47:22.345Z",
       "sourceId": "surge-dayjob-tax"
     },
     {
-      "checkedAt": "2026-12-15T02:24:13.994Z",
+      "checkedAt": "2026-12-16T07:47:24.180Z",
       "error": null,
       "findings": [
         {
@@ -2377,11 +2377,11 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-15T02:24:13.772Z",
+      "snapshotObservedAt": "2026-12-16T07:47:23.958Z",
       "sourceId": "surge-gdp-xlsx"
     },
     {
-      "checkedAt": "2026-12-15T02:24:07.626Z",
+      "checkedAt": "2026-12-16T07:47:17.808Z",
       "error": null,
       "findings": [
         {
@@ -2563,37 +2563,22 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-15T02:24:07.407Z",
+      "snapshotObservedAt": "2026-12-16T07:47:17.591Z",
       "sourceId": "surge-riemann"
     },
     {
-      "checkedAt": "2026-12-15T02:24:51.921Z",
+      "checkedAt": "2026-12-16T07:48:06.544Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-15T02:24:49.719Z",
+      "snapshotObservedAt": "2026-12-16T07:48:04.426Z",
       "sourceId": "terminal-bench"
     },
     {
-      "checkedAt": "2026-12-15T02:24:35.684Z",
+      "checkedAt": "2026-12-16T07:47:50.602Z",
       "error": null,
       "findings": [
-        {
-          "benchmarkId": "community/audio_deepfake_detection",
-          "detail": "Audio Deepfake Detection [unknown] -> Audio Deepfake Detection Voice [unknown]",
-          "kind": "catalog-metadata-changed"
-        },
-        {
-          "benchmarkId": "community/collaborative_intelligence",
-          "detail": "Collaborative Intelligence Benchmark [unknown] -> Collaborative Intelligence Benchmark Academic [unknown]",
-          "kind": "catalog-metadata-changed"
-        },
-        {
-          "benchmarkId": "community/salesbench",
-          "detail": "SalesBench [unknown] -> SalesBench Finance [unknown]",
-          "kind": "catalog-metadata-changed"
-        },
         {
           "benchmarkId": "aime",
           "detail": "https://www.vals.ai/benchmarks/aime",
@@ -3558,7 +3543,7 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-15T02:24:28.446Z",
+      "snapshotObservedAt": "2026-12-16T07:47:37.532Z",
       "sourceId": "vals-ai"
     },
     {
@@ -3571,12 +3556,12 @@
       "sourceId": "xai-releases"
     },
     {
-      "checkedAt": "2026-12-15T02:24:24.628Z",
+      "checkedAt": "2026-12-16T07:47:33.718Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-15T02:24:23.561Z",
+      "snapshotObservedAt": "2026-12-16T07:47:32.032Z",
       "sourceId": "zapier-automationbench"
     }
   ]

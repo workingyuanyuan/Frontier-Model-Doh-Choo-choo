@@ -1,9 +1,9 @@
 [
   {
-    "artifactPath": "artifacts/sha256/d3/d3ea28d9ad971e12ea6f1bc69a4bc1bb5dee2d20973ccfd83f47864ced8c5fb4.html",
+    "artifactPath": "artifacts/sha256/d0/d0b0a2bab4f68450e3f7a4db61e97955101e0af9439317c0b99ce46043028a2a.html",
     "byteLength": 1058742,
     "finalUrl": "https://surgehq.ai/benchmarks/dayjob-tax",
-    "id": "sha256:d3ea28d9ad971e12ea6f1bc69a4bc1bb5dee2d20973ccfd83f47864ced8c5fb4",
+    "id": "sha256:d0b0a2bab4f68450e3f7a4db61e97955101e0af9439317c0b99ce46043028a2a",
     "mediaType": "text/html",
     "metadata": {
       "renderedRows": 31,
@@ -11,9 +11,9 @@
     },
     "method": "DOM",
     "requestUrl": "https://surgehq.ai/benchmarks/dayjob-tax",
-    "retrievedAt": "2026-12-15T02:24:12.172Z",
+    "retrievedAt": "2026-12-16T07:47:22.345Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:d3ea28d9ad971e12ea6f1bc69a4bc1bb5dee2d20973ccfd83f47864ced8c5fb4",
+    "sha256": "sha256:d0b0a2bab4f68450e3f7a4db61e97955101e0af9439317c0b99ce46043028a2a",
     "sourceId": "surge-dayjob-tax"
   }
 ]

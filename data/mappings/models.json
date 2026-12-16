@@ -1241,6 +1241,15 @@
       "profilePricing": {}
     },
     {
+      "modelId": "google-gemma-4-12b",
+      "providerId": "google",
+      "displayName": "Gemma 4 12B",
+      "aliases": ["Gemma 4 12B IT", "Gemma 4 12B Unified", "google/gemma-4-12B-it"],
+      "releaseDate": "2026-06-03",
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
       "modelId": "baidu-ernie-5-5-flash-preview",
       "providerId": "baidu",
       "displayName": "ERNIE 5.5 Flash Preview",

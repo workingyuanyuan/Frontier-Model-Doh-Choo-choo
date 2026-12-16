@@ -1,7 +1,7 @@
 # Vals AI acquisition validation
 
-- Index evidence: `sha256:df4a7e9a8aa799ce4bb0bdf51fd598f3d7d65a0dbbaae5f4b9f52662e356e835`
-- Observed at: 2026-12-15T02:24:28.446Z
+- Index evidence: `sha256:71ced5ba7451603d14b6293a2c9f906298dc545f17fab6508a424421d7018849`
+- Observed at: 2026-12-16T07:47:37.532Z
 
 ## Exact counts
 
@@ -9,14 +9,14 @@
 |---|---:|
 | Benchmark slugs discovered from index | 76 |
 | Benchmark pages with BenchmarkView data | 70 |
-| CandidateResults | 4048 |
-| Included CandidateResults | 2274 |
-| Excluded CandidateResults | 1774 |
+| CandidateResults | 4065 |
+| Included CandidateResults | 2280 |
+| Excluded CandidateResults | 1785 |
 | Non-percent raw scores retained without normalization | 17 |
-| CostRecords retained | 3893 |
-| Included vals_index CostRecords | 31 |
-| Canonically unresolved rows | 1913 |
-| Distinct canonically unresolved models | 288 |
+| CostRecords retained | 3910 |
+| Included vals_index CostRecords | 34 |
+| Canonically unresolved rows | 1914 |
+| Distinct canonically unresolved models | 289 |
 
 ## Per-page completeness
 
@@ -27,7 +27,7 @@
 | `autoform_hard` | 11 | APPROVED |
 | `biomysterybench` | 39 | EXCLUDED |
 | `case_law_v2` | 54 | EXCLUDED |
-| `claimbench` | 39 | EXCLUDED |
+| `claimbench` | 40 | EXCLUDED |
 | `code-migration` | 79 | APPROVED |
 | `code-migration-v1-1` | 33 | EXCLUDED |
 | `community/audio_deepfake_detection` | 10 | EXCLUDED |
@@ -39,22 +39,22 @@
 | `cyber` | 50 | APPROVED |
 | `cyber_offense` | 0 | EXCLUDED |
 | `emb` | 77 | APPROVED |
-| `emb-v1-1` | 54 | EXCLUDED |
+| `emb-v1-1` | 55 | EXCLUDED |
 | `fabv2` | 81 | APPROVED |
-| `fabv2-1` | 52 | EXCLUDED |
-| `finance_index` | 52 | EXCLUDED |
+| `fabv2-1` | 53 | EXCLUDED |
+| `finance_index` | 53 | EXCLUDED |
 | `financial-coaching-bench` | 28 | EXCLUDED |
 | `gpqa` | 138 | APPROVED |
 | `harness-benchmark` | 9 | EXCLUDED |
-| `hlab` | 50 | APPROVED |
+| `hlab` | 51 | APPROVED |
 | `hlab-v1` | 81 | EXCLUDED |
 | `immigration` | 27 | EXCLUDED |
 | `inference_provider` | 0 | EXCLUDED |
 | `ioi` | 49 | APPROVED |
 | `lcb` | 143 | APPROVED |
 | `legal_bench` | 153 | APPROVED |
-| `legal_index` | 41 | EXCLUDED |
-| `legal_research` | 43 | APPROVED |
+| `legal_index` | 44 | EXCLUDED |
+| `legal_research` | 46 | APPROVED |
 | `legal_research_v1` | 107 | EXCLUDED |
 | `math500` | 60 | EXCLUDED |
 | `medcode` | 110 | APPROVED |
@@ -81,21 +81,21 @@
 | `swarm_speed` | 0 | EXCLUDED |
 | `swebench` | 88 | APPROVED |
 | `swebench-multimodal` | 25 | EXCLUDED |
-| `tax_agent_bench` | 97 | EXCLUDED |
+| `tax_agent_bench` | 98 | EXCLUDED |
 | `tax_eval_v2` | 145 | APPROVED |
 | `terminal-bench-2` | 67 | EXCLUDED |
 | `terminal-bench-2-1` | 76 | APPROVED |
 | `terminal-bench-4` | 75 | APPROVED |
-| `terminal-bench-4-1` | 43 | APPROVED |
+| `terminal-bench-4-1` | 44 | APPROVED |
 | `terminal-bench-science` | 52 | EXCLUDED |
 | `time_horizon_index` | 13 | EXCLUDED |
-| `vals_index` | 32 | EXCLUDED |
+| `vals_index` | 35 | EXCLUDED |
 | `vals_multimodal_index` | 33 | EXCLUDED |
 | `vals_router_index` | 0 | EXCLUDED |
 | `vcb-1-100` | 26 | EXCLUDED |
 | `vcb-1-100-v1-1` | 13 | APPROVED |
 | `vibe-code-v1-1` | 134 | APPROVED |
-| `vibe-code-v1-1-1` | 57 | APPROVED |
+| `vibe-code-v1-1-1` | 58 | APPROVED |
 | `voice-code-bench` | 20 | EXCLUDED |
 | `web_search` | 16 | EXCLUDED |
 
@@ -324,6 +324,7 @@ Effort uses the first source-declared value (`reasoning_effort`, otherwise `comp
 - decision/decider-v1.2
 - decision/decider-v1.3
 - decision/drex-max
+- decision/drex-max-v2
 - decision/drex-v1.5
 - decision/drex-v2.0
 - decision/elephant-1
@@ -576,9 +577,9 @@ The N3a user ruling remains authoritative. The deferred multimodal watchlist inc
 | Check | Previous | Refreshed | Delta |
 |---|---:|---:|---:|
 | Benchmark slugs discovered from index | 76 | 76 | +0 |
-| CandidateResults | 4048 | 4048 | +0 |
-| CostRecords retained | 3893 | 3893 | +0 |
-| Canonically unresolved rows | 1913 | 1913 | +0 |
+| CandidateResults | 4065 | 4065 | +0 |
+| CostRecords retained | 3910 | 3910 | +0 |
+| Canonically unresolved rows | 1914 | 1914 | +0 |
 
 Previous content-addressed artifacts remain preserved; this report compares the prior tracked snapshot with the refreshed snapshot.
 

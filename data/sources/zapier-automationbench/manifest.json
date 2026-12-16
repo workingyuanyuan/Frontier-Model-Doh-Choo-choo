@@ -16,7 +16,7 @@
     "route module leaderboard model": "model.rawName / profile.effort",
     "route module version": "benchmarkVersion"
   },
-  "lastVerifiedAt": "2026-12-15T02:24:23.561Z",
+  "lastVerifiedAt": "2026-12-16T07:47:32.032Z",
   "notes": [
     "AutomationBench version 1.0.6 (automationbench); 151 rows and maximum rank 151.",
     "AutomationBench version 1.5.3 (automationbench-1-5); 100 tasks x 5 trials; 123 rows and maximum rank 123.",
@@ -33,6 +33,6 @@
   "sourceId": "zapier-automationbench",
   "targetUrls": [
     "https://zapier.com/benchmarks",
-    "https://framerusercontent.com/sites/4WTSl4BNjd1q9QFEFibC6h/MNsf504AbrREP6SvJr34fgVxXDRwbazdBMGdg53E1is.Cg76imtw.mjs"
+    "https://framerusercontent.com/sites/4WTSl4BNjd1q9QFEFibC6h/MNsf504AbrREP6SvJr34fgVxXDRwbazdBMGdg53E1is.BMS7EHFM.mjs"
   ]
 }

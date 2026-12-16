@@ -1,0 +1,157 @@
+{
+ "date": "2026-12-16",
+ "run": "am",
+ "previousRun": "docs/research/2026-12-15-benchmark-update-check.json",
+ "baselineCommit": "465e570",
+ "baselineVersion": "sha256:4feb6fcfb6ebcc4566881566550c800968a96a79ce82d58c811902a2d46d7ab0",
+ "newVersionId": "sha256:a094f007f91c77da722c81e69beb10ab7123305e830685c52c0e3f4f580b1a26",
+ "releaseRunId": "2026-12-16T07-54-13-999Z",
+ "failedReleaseRunIds": [],
+ "supersededReleaseRunIds": [],
+ "host": "aruru-x3d",
+ "comparedWithCapture": "2026-12-15 (02:19 UTC)",
+ "manifestVerification": {
+  "vendorUrls": 62,
+  "leadUrls": 57,
+  "changedFiles": 95,
+  "fetchedAt": "2026-12-16T07:42:50Z",
+  "httpErrors": [
+   {
+    "url": "https://ai.meta.com/blog/",
+    "httpStatus": 400
+   },
+   {
+    "url": "https://api-docs.deepseek.com/news/news1106",
+    "httpStatus": 404
+   },
+   {
+    "url": "https://www.perplexity.ai/hub/blog/wandr-benchmark-evaluating-research-agents-that-must-search-wide-and-deep",
+    "httpStatus": 403
+   },
+   {
+    "url": "https://livebench.ai/static/js/main.cc7b26fc.js",
+    "httpStatus": 404,
+    "note": "replaced by main.e1431949.js in URL_FIXES; unchanged vs 12-15 off-list copy"
+   }
+  ]
+ },
+ "officialEvidence": [
+  {
+   "file": "artifacts/research/2026-12-16-benchmark-check/web/evidence/blog_google_gemini-decision-2.html",
+   "sha256": "94185f738d3c16023fb584636b5f016485f4e5afca4f678ca262680b76a802a5"
+  },
+  {
+   "file": "artifacts/research/2026-12-16-benchmark-check/web/evidence/blog_google_lyria-4.html",
+   "sha256": "061f36262b6c17f219ea3b4d5d2431c51ac307bc8f01ab5bd9666fada290d868"
+  },
+  {
+   "file": "artifacts/research/2026-12-16-benchmark-check/web/evidence/hf-api-google-gemma-4-12B-it.json",
+   "sha256": "9ab9fb8063f065f49380eb4e2a5e44e378d36478ce53cbdd4d7e0260f00fdaff"
+  },
+  {
+   "file": "artifacts/research/2026-12-16-benchmark-check/web/evidence/hf-google-gemma-4-12B-it-README.md",
+   "sha256": "04a06469e3d83b941eaa776a3647b8690b5a7cc5c833af2381e5345bb1bb45c0"
+  },
+  {
+   "file": "artifacts/research/2026-12-16-benchmark-check/web/evidence/google-blog-introducing-gemma-4-12B.html",
+   "sha256": "342a83c60ae43b427ad35b2c7e6b6b8bce0b78a29c9899506df7d9b2d2127ebb"
+  }
+ ],
+ "newModels": [
+  {
+   "modelId": "google-gemma-4-12b",
+   "displayName": "Gemma 4 12B",
+   "releaseDate": "2026-06-03",
+   "evidence": [
+    "https://huggingface.co/google/gemma-4-12B-it",
+    "https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemma-4-12B/"
+   ],
+   "firstSource": "artificial-analysis",
+   "note": "new unresolved AA Intelligence Index name 'Gemma 4 12B (Reasoning)'; exact aliases only; 45 AA rows resolved"
+  }
+ ],
+ "newRows": {
+  "artificial-analysis": {
+   "deepseek-deepseek-v4-1-flash-1214": 10,
+   "frontierphysics": 3,
+   "google-gemma-4-12b (new IDs)": 2,
+   "unversioned DeepSeek V4.1 Flash on -0910 slug (unmapped)": 11
+  },
+  "vals-ai": {
+   "deepseek-deepseek-v4-1-flash-1214": 10,
+   "meta-muse-ember-1-1": 3,
+   "meta-muse-spark-open": 3,
+   "claimbench (EXCLUDED, unmapped decision/drex-max-v2)": 1
+  },
+  "epoch-ai": {
+   "deepseek-deepseek-v4-1-flash-1017:furniture-assembly": 1,
+   "epoch-capabilities-index (EXCLUDED)": 2
+  },
+  "costs": {
+   "artificial-analysis:1214 cost-per-intelligence-index-task": 1,
+   "vals-ai:vals-index cost-per-test": 3
+  }
+ },
+ "changedValues": {
+  "artificial-analysis:gdpval-aa": 116,
+  "epoch-ai:epoch-capabilities-index (EXCLUDED)": 254,
+  "surge-complex-constraints:hy-hy4-high (unmapped)": 1,
+  "surge-gdp-xlsx:hy-hy4-high (unmapped)": 1,
+  "artificial-analysis:cost gemma-4-26b-a4b-low": 1,
+  "artificial-analysis: IDs re-pointed from unversioned DeepSeek row to 1214": 5,
+  "artificial-analysis: rows newly resolved to google-gemma-4-12b": 20
+ },
+ "presetChanges": {
+  "default": "aa-top-8 unchanged",
+  "all 28 presets": "members, common tests, ranks and scores unchanged (only Epoch evidence-ID row numbers differ)"
+ },
+ "notRegistered": [
+  {
+   "name": "Ergo 1.0 (12/11/26)",
+   "key": "amazon/ergo-1.0-2026-12-11",
+   "source": "vals-ai",
+   "reason": "still no official Amazon evidence"
+  },
+  {
+   "name": "DeepSeek V4.1 Flash (Max) on AA slug deepseek-v4-1-flash-0910",
+   "source": "artificial-analysis",
+   "reason": "slug suggests a 0910 checkpoint; no official evidence"
+  },
+  {
+   "name": "Gemini Decision 2",
+   "source": "Google blog 2026-12-15",
+   "reason": "decision (classifier-type) model family not tracked; user decision"
+  }
+ ],
+ "userDecisions": [
+  {
+   "item": "Gemini Decision 2",
+   "detail": "Google decision model released 2026-12-15 (AA Decision Index 79); Gemini Decision 1 and Clef 2 are not tracked; not registered",
+   "blocking": false
+  }
+ ],
+ "codeChanges": [],
+ "benchmarkLeads": [
+  "Epoch SpireClimb (unscored): GPT-6.3 Astra 0.683",
+  "Scale Cooperation Bench (not adopted): GPT-6.3 Astra 48.00, #1",
+  "Fireworks SII (not adopted): GPT-6.3 Astra BioBench refusal 34.4",
+  "AA ATLAS-Finance-AA unchanged: 17 models; GPT-6.2 Astra, Gemini 4 Carbon, GPT-6 Astra still not listed"
+ ],
+ "fetchListFollowUps": [
+  "LiveBench bundle URL fix kept in artifacts/research/2026-12-16-benchmark-check/web/fetch_all.py URL_FIXES"
+ ],
+ "spotCheck": {
+  "samples": 77,
+  "match": 77,
+  "live": 76,
+  "savedArtifact": 1
+ },
+ "effortInferences": {
+  "total": 1548,
+  "crossSource": 939,
+  "default": 609,
+  "usedByDefaultPreset": 0
+ },
+ "evidenceStore": "main checkout store (schema v3), not copied",
+ "evidenceSeed": "exported 421 files (305 new) to the Google Drive seed directory"
+}

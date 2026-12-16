@@ -1,6 +1,6 @@
 {
   "catalog": null,
-  "checkedAt": "2026-12-15T02:24:57.108Z",
+  "checkedAt": "2026-12-16T07:48:11.978Z",
   "evidence": null,
   "schemaVersion": "source-monitor-state-v1",
   "snapshot": {
@@ -58,7 +58,7 @@
         "versions": ["(unknown)"]
       }
     ],
-    "observedAt": "2026-12-15T02:24:56.554Z",
+    "observedAt": "2026-12-16T07:48:11.215Z",
     "sourceId": "scale-rsi-bench"
   }
 }

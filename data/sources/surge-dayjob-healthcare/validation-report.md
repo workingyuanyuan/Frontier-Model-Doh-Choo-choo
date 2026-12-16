@@ -1,7 +1,7 @@
 # Surge DAYJOB Healthcare acquisition validation
 
 - Source: <https://surgehq.ai/benchmarks/dayjob-healthcare>
-- Evidence: `sha256:53ae12be7f86da865f9187ea80bf70572f89f8e88c0d98b6e89ca352a5f993f0`
+- Evidence: `sha256:54a23e44020986501d97ea777fb7313d70cb99b4f269cad6b2793d26fcf3b1e4`
 - Main leaderboard: 53 rows; rendered browser count: 53.
 - Every row contains one numeric score; empty score attributes require the published percent marker. Numeric attributes agree with displayed text; no pagination.
 - Unresolved catalog identities (6): Gemini 3.1 Pro (High reasoning); GLM 5.3 (Max reasoning); Hy Hy3 (High reasoning); Hy Hy4 (High reasoning); Hy Hy4 Preview (High reasoning); mistral Large 3.
