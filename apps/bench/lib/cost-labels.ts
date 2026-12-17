@@ -17,6 +17,30 @@ export const SOURCE_NAMES: Record<string, string> = {
 };
 
 /**
+ * Derived from COST_SOURCE_WEIGHTS rather than written out. The hand-written
+ * version silently kept claiming six sources at 16.7% after Zapier was adopted
+ * and the table became seven at 14.3%.
+ */
+export const weightNote = (
+  weights: Readonly<Record<string, number>>,
+): string => {
+  const entries = Object.entries(weights);
+  const firstWeight = entries[0]?.[1] ?? 0;
+  const equalWeights = entries.every(
+    ([, weight]) => Math.abs(weight - firstWeight) < Number.EPSILON,
+  );
+
+  return equalWeights
+    ? `Source weights: ${(firstWeight * 100).toFixed(1)}% each.`
+    : `Source weights: ${entries
+        .map(
+          ([sourceId, weight]) =>
+            `${SOURCE_NAMES[sourceId] ?? sourceId} ${(weight * 100).toFixed(1)}%`,
+        )
+        .join(' · ')}.`;
+};
+
+/**
  * What each source's contributed score actually is. A cost source without a
  * basis says so out loud: it contributed cost and nothing else.
  */

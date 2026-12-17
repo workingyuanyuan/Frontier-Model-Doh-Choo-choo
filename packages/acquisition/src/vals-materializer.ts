@@ -24,9 +24,16 @@ export const VALS_COMMUNITY_PREFIX = 'community/';
 
 /** The page URL of an enumerated slug: `/community/<slug>` or `/benchmarks/<slug>`. */
 export function valsPageUrl(slug: string): string {
-  return slug.startsWith(VALS_COMMUNITY_PREFIX)
-    ? `https://www.vals.ai/community/${encodeURIComponent(slug.slice(VALS_COMMUNITY_PREFIX.length))}`
-    : `https://www.vals.ai/benchmarks/${encodeURIComponent(slug)}`;
+  const community = slug.startsWith(VALS_COMMUNITY_PREFIX);
+  const segment = community ? slug.slice(VALS_COMMUNITY_PREFIX.length) : slug;
+  // URL parsing resolves `.` and `..` even when percent-encoded, and an empty
+  // segment is the index page, so none of them names a benchmark page.
+  if (segment === '' || segment === '.' || segment === '..') {
+    throw new Error(
+      `Vals slug ${JSON.stringify(slug)} names no benchmark page`,
+    );
+  }
+  return `https://www.vals.ai/${community ? 'community' : 'benchmarks'}/${encodeURIComponent(segment)}`;
 }
 
 export type ValsSourceRole = 'ORGANIZER' | 'INDEPENDENT';
@@ -262,10 +269,13 @@ export function extractValsBenchmarkSlugs(indexHtml: string): string[] {
   for (const match of indexHtml.matchAll(
     /href=["']\/(benchmarks|community)\/([^"'/?#]+)["']/gu,
   )) {
-    if (match[2])
-      slugs.add(
-        `${match[1] === 'community' ? VALS_COMMUNITY_PREFIX : ''}${decodeURIComponent(match[2])}`,
-      );
+    const segment = match[2] ? decodeURIComponent(match[2]) : '';
+    // A `.` or `..` link names the index or the site root, not a benchmark
+    // page, and valsPageUrl refuses it.
+    if (segment === '' || segment === '.' || segment === '..') continue;
+    slugs.add(
+      `${match[1] === 'community' ? VALS_COMMUNITY_PREFIX : ''}${segment}`,
+    );
   }
   return [...slugs].toSorted((left, right) => left.localeCompare(right));
 }

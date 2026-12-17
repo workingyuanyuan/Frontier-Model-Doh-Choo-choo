@@ -275,6 +275,34 @@ const saveBaseline = (directory) => {
   );
 };
 
+/**
+ * The product this release is compared with: the committed one, since a
+ * failed earlier run may already have rewritten the working copy, which would
+ * hide this run's changes. The working copy is used only when HEAD has none;
+ * null when neither can be read (the product is still rebuilt, the diff is
+ * skipped).
+ */
+export const readPreviousProduct = (rootDir) => {
+  try {
+    return JSON.parse(
+      execFileSync('git', ['show', 'HEAD:data/product/current.json'], {
+        cwd: rootDir,
+        encoding: 'utf8',
+        maxBuffer: 256 * 1024 * 1024,
+        stdio: ['ignore', 'pipe', 'ignore'],
+      }),
+    );
+  } catch {
+    try {
+      return JSON.parse(
+        readFileSync(join(rootDir, 'data/product/current.json'), 'utf8'),
+      );
+    } catch {
+      return null;
+    }
+  }
+};
+
 export const runRelease = async () => {
   const releaseLock = acquireLock();
   const startedAt = new Date().toISOString();
@@ -284,25 +312,7 @@ export const runRelease = async () => {
   const baselineDir = `${runDir}/baseline`;
   saveBaseline(join(root, baselineDir));
 
-  // Compare with the committed product: a failed earlier run may already have
-  // rewritten the working copy, which would hide this run's changes.
-  let previous = null;
-  try {
-    previous = JSON.parse(
-      execFileSync('git', ['show', 'HEAD:data/product/current.json'], {
-        cwd: root,
-        encoding: 'utf8',
-        maxBuffer: 256 * 1024 * 1024,
-        stdio: ['ignore', 'pipe', 'ignore'],
-      }),
-    );
-  } catch {
-    try {
-      previous = readJson('data/product/current.json');
-    } catch {
-      // A missing or unreadable product still gets rebuilt; the diff is skipped.
-    }
-  }
+  const previous = readPreviousProduct(root);
   const startState = computeReleaseState(root);
   const receipt = {
     schemaVersion: 'data-release-receipt-v1',

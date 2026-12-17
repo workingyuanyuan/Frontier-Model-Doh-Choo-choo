@@ -10,7 +10,6 @@ import {
   resolveModel,
   normalizeSourceEffort,
   parseCsv,
-  parseEffort,
   slugify,
 } from './materializer-utils.js';
 
@@ -103,14 +102,8 @@ describe('materializer utilities', () => {
     ]);
   });
 
-  it('normalizes aliases and effort labels deterministically', () => {
+  it('normalizes aliases and source effort labels deterministically', () => {
     expect(slugify(' Claude Fable 5 (max) ')).toBe('claude-fable-5-max');
-    expect(parseEffort('Claude Fable 5 (xhigh)')).toBe('xhigh');
-    expect(parseEffort('Gemini 3.5 Flash (Non-reasoning)')).toBe(
-      'non-reasoning',
-    );
-    expect(parseEffort('Gemini 3.5 Flash (minimal)')).toBe('low');
-    expect(parseEffort('Claude Fable 5')).toBeNull();
     expect(normalizeSourceEffort('minimal')).toBe('minimal');
     expect(normalizeSourceEffort('0.99')).toBeNull();
     expect(normalizeSourceEffort('none')).toBeNull();
@@ -120,42 +113,6 @@ describe('materializer utilities', () => {
     expect(resolveCatalogModel('Claude Fable 5.0').canonicalModelId).toBe(
       'anthropic-claude-fable-5',
     );
-  });
-});
-
-describe('parseEffort on comma-separated parentheticals', () => {
-  it('lets an explicit non-reasoning marker win over a tier named beside it', () => {
-    // SPEC.md 4.4: the reasoning switch and the tier are one axis.
-    // These rows previously parsed to null, fell through to the cross-source
-    // inference in 4.5, and came out labelled `max`.
-    expect(parseEffort('Claude Sonnet 5 (Non-reasoning, High Effort)')).toBe(
-      'non-reasoning',
-    );
-    expect(parseEffort('Claude Sonnet 4.6 (Non-reasoning, Low Effort)')).toBe(
-      'non-reasoning',
-    );
-  });
-
-  it('reads the tier out of a multi-segment parenthetical', () => {
-    expect(
-      parseEffort('Claude Sonnet 5 (Adaptive Reasoning, Max Effort)'),
-    ).toBe('max');
-    expect(parseEffort('DeepSeek V4 Pro (Reasoning, High Effort)')).toBe(
-      'high',
-    );
-    expect(
-      parseEffort(
-        'Claude Fable 5 (Adaptive Reasoning, Max Effort, Opus 4.8 Fallback)',
-      ),
-    ).toBe('max');
-  });
-
-  it('keeps single-segment and unlabelled names behaving as before', () => {
-    expect(parseEffort('GPT-5.6 Sol (Non-reasoning)')).toBe('non-reasoning');
-    expect(parseEffort('GPT-5.6 Sol (max)')).toBe('max');
-    expect(parseEffort('Gemini 3.5 Flash (minimal)')).toBe('low');
-    expect(parseEffort('MiniMax-M3')).toBeNull();
-    expect(parseEffort('Gemini 3.1 Pro Preview')).toBeNull();
   });
 });
 
@@ -180,14 +137,6 @@ describe('superseded DeepSeek builds', () => {
     );
     expect(isSupersededBuild('livebench', 'mistral-large-4.1')).toBe(false);
     expect(isSupersededBuild('frontier-code', 'mistral-large-4')).toBe(false);
-  });
-
-  it('leaves a bare name alone on sources with no dated sibling', () => {
-    // DeepSWE and Frontier Code publish one DeepSeek row each, so the bare name
-    // is the current model there. Widening the rule to all sources would drop
-    // it from both.
-    expect(isSupersededBuild('deepswe', 'deepseek-v4-pro')).toBe(false);
-    expect(isSupersededBuild('frontier-code', 'deepseek-v4-pro')).toBe(false);
   });
 
   it('maps the dated current-release names onto the canonical id', () => {

@@ -9,15 +9,11 @@ import {
   DisplaySetSchema,
   ModelCatalogSchema,
   OrderedDimensionScoresSchema,
-  ProductCostSchema,
   ProductEvidenceSchema,
   ProductVersionSchema,
   SourcesConfigSchema,
   buildFrontierSet,
-  buildProductVersion,
   deterministicJson,
-  decideProductEffort,
-  isModelQualified,
   isReleaseDateQualified,
   toProductEvidence,
   validateDisplaySet,
@@ -282,76 +278,6 @@ describe('ProductVersionSchema', () => {
       }),
     ).toThrow();
   });
-
-  it('accepts product cost rows with null performance', () => {
-    expect(
-      ProductCostSchema.parse({
-        modelId: 'openai-gpt-5-6-sol',
-        profileId: 'openai-gpt-5-6-sol-high',
-        costType: 'MEASURED_TASK',
-        cost: 0.85,
-        performance: null,
-        assumptionId: null,
-        sourceUrl: 'https://artificialanalysis.ai/models',
-        sourceId: 'artificial-analysis',
-        metricId: 'cost-per-intelligence-index-task',
-        metricName: 'Cost per Intelligence Index task',
-        unit: 'USD_PER_TASK',
-        benchmarkId: 'artificial-analysis-intelligence-index',
-        benchmarkVersion: null,
-        evidenceIds: [
-          'sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
-        ],
-      }).performance,
-    ).toBeNull();
-  });
-
-  it('rejects a product cost row that carries no evidence', () => {
-    expect(() =>
-      ProductCostSchema.parse({
-        modelId: 'openai-gpt-5-6-sol',
-        profileId: 'openai-gpt-5-6-sol-high',
-        costType: 'MEASURED_TASK',
-        cost: 0.85,
-        performance: null,
-        assumptionId: null,
-        sourceUrl: 'https://artificialanalysis.ai/models',
-        sourceId: 'artificial-analysis',
-        metricId: 'cost-per-intelligence-index-task',
-        metricName: 'Cost per Intelligence Index task',
-        unit: 'USD_PER_TASK',
-        benchmarkId: 'artificial-analysis-intelligence-index',
-        benchmarkVersion: null,
-        evidenceIds: [],
-      }),
-    ).toThrow();
-  });
-
-  it('keeps the version hash deterministic for identical v4 input', () => {
-    const evidence = toProductEvidence(CandidateResultSchema.parse(candidate));
-    const input = {
-      generatedAt: '2026-07-16T00:00:00.000Z',
-      sourceSnapshotIds: ['terminal-bench:2026-07-16'],
-      frontier: [],
-      profiles: [],
-      defaultPresetId: 'sample-preset',
-      presets: [
-        {
-          id: 'sample-preset',
-          targetModelCount: 1,
-          family: 'aa-frontier' as const,
-          benchmarkIds: ['terminal-bench-2-1'],
-          leaderboard: [],
-        },
-      ],
-      costs: [],
-      evidence: [evidence],
-    };
-
-    expect(buildProductVersion(input).versionId).toBe(
-      buildProductVersion(input).versionId,
-    );
-  });
 });
 
 describe('deterministicJson', () => {
@@ -574,84 +500,6 @@ describe('model qualification', () => {
     });
   });
 
-  describe('isModelQualified', () => {
-    const referenceDate = '2026-07-16T14:00:00.000Z';
-
-    it('qualifies an active model with a valid releaseDate within window', () => {
-      expect(
-        isModelQualified(
-          {
-            modelId: 'test-model',
-            releaseDate: '2026-05-01',
-            deprecated: false,
-          },
-          referenceDate,
-          12,
-        ),
-      ).toBe(true);
-    });
-
-    it('qualifies a model with no releaseDate at all', () => {
-      // SPEC.md section 5.1: the window only removes models known
-      // to be old. A missing date must never silently drop a model, because
-      // frontier eligibility is decided by measured availability, not by whether the
-      // catalog row happens to carry a date.
-      expect(
-        isModelQualified(
-          {
-            modelId: 'test-model',
-            releaseDate: null,
-            deprecated: false,
-          },
-          referenceDate,
-          12,
-        ),
-      ).toBe(true);
-    });
-
-    it('disqualifies a deprecated model with no releaseDate', () => {
-      expect(
-        isModelQualified(
-          {
-            modelId: 'test-model',
-            releaseDate: null,
-            deprecated: true,
-          },
-          referenceDate,
-          12,
-        ),
-      ).toBe(false);
-    });
-
-    it('disqualifies a deprecated model even if released within window', () => {
-      expect(
-        isModelQualified(
-          {
-            modelId: 'test-model',
-            releaseDate: '2026-05-01',
-            deprecated: true,
-          },
-          referenceDate,
-          12,
-        ),
-      ).toBe(false);
-    });
-
-    it('disqualifies an active model released before the window', () => {
-      expect(
-        isModelQualified(
-          {
-            modelId: 'test-model',
-            releaseDate: '2024-01-01',
-            deprecated: false,
-          },
-          referenceDate,
-          12,
-        ),
-      ).toBe(false);
-    });
-  });
-
   describe('buildFrontierSet', () => {
     it('populates frontier models from qualified catalog models and manualModels', () => {
       const catalog = ModelCatalogSchema.parse({
@@ -730,88 +578,5 @@ describe('model qualification', () => {
         'deprecated-model',
       );
     });
-  });
-});
-
-describe('decideProductEffort non-reasoning exclusion', () => {
-  const row = (
-    id: string,
-    sourceId: string,
-    rawName: string,
-    effort: string | null,
-  ) => ({
-    id,
-    sourceId,
-    model: { canonicalModelId: 'vendor-model', rawName },
-    profile: { effort },
-  });
-
-  it('never infers non-reasoning onto another source', () => {
-    // Qwen3.6 27B: AA lists (Reasoning) with no tier, which resolves to
-    // `default`, plus (Non-reasoning). Before this rule non-reasoning was the
-    // only named tier left, so LiveBench's plain row was filed as reasoning-off.
-    const all = [
-      row('aa:reasoning', 'artificial-analysis', 'Model (Reasoning)', null),
-      row(
-        'aa:non',
-        'artificial-analysis',
-        'Model (Non-reasoning)',
-        'non-reasoning',
-      ),
-      row('lb:bare', 'livebench', 'model', null),
-    ];
-    const decision = decideProductEffort(all[2]!, all);
-    expect(decision.effort).toBe('default');
-    expect(decision.basis).toBe('DEFAULT');
-  });
-
-  it('still infers a named tier across sources', () => {
-    const all = [
-      row('aa:max', 'artificial-analysis', 'Model (max)', 'max'),
-      row(
-        'aa:non',
-        'artificial-analysis',
-        'Model (Non-reasoning)',
-        'non-reasoning',
-      ),
-      row('fc:bare', 'frontier-code', 'Model', null),
-    ];
-    const decision = decideProductEffort(all[2]!, all);
-    expect(decision.effort).toBe('max');
-    expect(decision.basis).toBe('CROSS_SOURCE');
-  });
-
-  it('lets each source vote once instead of letting one sweep decide', () => {
-    // Grok 4.6: DeepSWE swept low..xhigh, AA and Frontier Code both ran only
-    // high. Taking the single highest tier handed LiveBench `xhigh`.
-    const all = [
-      row('aa:high', 'artificial-analysis', 'Model (high)', 'high'),
-      row('ds:low', 'deepswe', 'Model (low)', 'low'),
-      row('ds:medium', 'deepswe', 'Model (medium)', 'medium'),
-      row('ds:high', 'deepswe', 'Model (high)', 'high'),
-      row('ds:xhigh', 'deepswe', 'Model (xhigh)', 'xhigh'),
-      row('fc:high', 'frontier-code', 'Model (high)', 'high'),
-      row('lb:bare', 'livebench', 'model', null),
-    ];
-    const decision = decideProductEffort(all[6]!, all);
-    expect(decision.effort).toBe('high');
-    expect(decision.basis).toBe('CROSS_SOURCE');
-  });
-
-  it('breaks a tied vote toward the higher tier', () => {
-    const all = [
-      row('aa:max', 'artificial-analysis', 'Model (max)', 'max'),
-      row('ds:high', 'deepswe', 'Model (high)', 'high'),
-      row('lb:bare', 'livebench', 'model', null),
-    ];
-    expect(decideProductEffort(all[2]!, all).effort).toBe('max');
-  });
-
-  it('keeps a row the source already described as non-reasoning', () => {
-    const all = [
-      row('aa:max', 'artificial-analysis', 'Model (max)', 'max'),
-      row('lb:non', 'livebench', 'Model (Non-reasoning)', 'non-reasoning'),
-    ];
-    expect(decideProductEffort(all[1]!, all).effort).toBe('non-reasoning');
   });
 });

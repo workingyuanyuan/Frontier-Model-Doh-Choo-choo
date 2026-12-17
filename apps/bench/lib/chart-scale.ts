@@ -151,3 +151,18 @@ export function getChartDomain(
     ticks,
   };
 }
+
+/**
+ * Horizontal nudge, in px, that keeps a hover card `inset` px inside the
+ * chart: positive moves it right. A card that already fits is not moved; for
+ * one wider than the room, overflow on the left is corrected first.
+ */
+export const hoverCardShift = (
+  bounds: { left: number; right: number },
+  box: { left: number; right: number },
+  inset: number,
+): number => {
+  const overLeft = bounds.left + inset - box.left;
+  const overRight = box.right - (bounds.right - inset);
+  return overLeft > 0 ? overLeft : overRight > 0 ? -overRight : 0;
+};

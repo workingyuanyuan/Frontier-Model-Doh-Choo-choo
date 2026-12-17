@@ -2941,3 +2941,52 @@ export const artificialAnalysisRetentionReport = (
     ],
   };
 };
+
+/**
+ * One AA snapshot: the capture's candidates and costs, and the rows carried
+ * forward from the previous snapshot. The online refresh and every offline
+ * rebuild go through this one composition, so a rebuild cannot drop rows the
+ * refresh carried forward.
+ */
+export const materializeArtificialAnalysisSnapshot = (
+  pages: readonly ArtificialAnalysisPage[],
+  api: ArtificialAnalysisApiPage | null,
+  previousCandidates: readonly CandidateResult[],
+): {
+  materialized: ArtificialAnalysisMaterializeResult;
+  retention: ReturnType<typeof retainArtificialAnalysisSnapshotRows>;
+} => {
+  const materialized = materializeArtificialAnalysisRsc(pages, api);
+  const retention = retainArtificialAnalysisSnapshotRows(
+    materialized.candidates,
+    previousCandidates,
+    materialized.activeProfileKeys,
+    artificialAnalysisIdentity(materialized.activeProfileEfforts),
+  );
+  return { materialized, retention };
+};
+
+/**
+ * The same snapshot rebuilt offline from the saved Evidence index: the pages
+ * and API response of the current capture only, in the recorded reading
+ * order. The snapshot and the cost rebuilds both use it.
+ */
+export const rebuildArtificialAnalysisSnapshot = (
+  evidence: readonly EvidenceRecord[],
+  readArtifact: (record: EvidenceRecord) => string,
+  previousCandidates: readonly CandidateResult[],
+): ReturnType<typeof materializeArtificialAnalysisSnapshot> => {
+  const { pages, apiRecord } = currentArtificialAnalysisCapture(
+    evidence,
+    readArtifact,
+  );
+  const api = apiRecord
+    ? {
+        sourceUrl: apiRecord.requestUrl,
+        evidenceId: apiRecord.id,
+        retrievedAt: apiRecord.retrievedAt,
+        payload: JSON.parse(readArtifact(apiRecord)) as unknown,
+      }
+    : null;
+  return materializeArtificialAnalysisSnapshot(pages, api, previousCandidates);
+};

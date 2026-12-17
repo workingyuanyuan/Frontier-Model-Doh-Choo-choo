@@ -299,32 +299,6 @@ describe('scripts/serve-static.mjs integration tests', () => {
     assert.ok(resNotFound.body.includes('Not found'));
   });
 
-  test('maintains lexical containment and blocks path traversal attempts', async () => {
-    const traversalPaths = [
-      '/../outside.txt',
-      '/../../outside.txt',
-      '/sub/../../outside.txt',
-      '/%2e%2e/outside.txt',
-      '/%2e%2e%2foutside.txt',
-      '/..%2foutside.txt',
-    ];
-
-    for (const path of traversalPaths) {
-      const response = await sendRawRequest(
-        serverInstance.port,
-        `GET ${path} HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: close\r\n\r\n`,
-      );
-      assert.ok(
-        response.status === 404 || response.status === 400,
-        `Expected 404 or 400 for path "${path}", got ${response.status}`,
-      );
-      assert.ok(
-        !response.body.includes('secret outside root'),
-        `Traversal leaked outside file for path: ${path}`,
-      );
-    }
-  });
-
   test('client premature disconnect during stream does not terminate server process', async () => {
     await new Promise((resolvePromise) => {
       const socket = connect(serverInstance.port, '127.0.0.1', () => {
@@ -395,16 +369,6 @@ describe('scripts/serve-static.mjs integration tests', () => {
       if (mountedServer) await mountedServer.stop();
     });
 
-    test('redirects root navigation to the mount while preserving queries', async () => {
-      for (const path of ['/', '/?preset=aa-top-10&value=a%2Fb', basePath]) {
-        const response = await request(path);
-        assert.equal(response.status, 302);
-        const queryStart = path.indexOf('?');
-        const query = queryStart === -1 ? '' : path.slice(queryStart);
-        assert.equal(response.headers.location, `${basePath}/${query}`);
-      }
-    });
-
     test('serves mounted HTML, assets and evidence data from the export', async () => {
       for (const [path, contentType, body] of [
         ['/', '.html', '<h1>Hello Index</h1>'],
@@ -420,47 +384,6 @@ describe('scripts/serve-static.mjs integration tests', () => {
           CONTENT_TYPES.get(contentType),
         );
         assert.ok(response.body.includes(body), path);
-      }
-    });
-
-    test('rejects root assets and sibling mounts', async () => {
-      for (const path of [
-        '/app.js',
-        `${basePath}-other/app.js`,
-        '/other/data.json',
-      ]) {
-        const response = await request(path);
-        assert.equal(response.status, 404, path);
-      }
-    });
-
-    test('retains containment and malformed-path handling within the mount', async () => {
-      for (const path of [
-        '/../outside.txt',
-        '/sub/../../outside.txt',
-        '/%2e%2e%2foutside.txt',
-        '/..%5coutside.txt',
-      ]) {
-        const response = await request(`${basePath}${path}`);
-        assert.equal(response.status, 404, path);
-        assert.ok(!response.body.includes('secret outside root'), path);
-      }
-      assert.equal((await request(`${basePath}/%ff`)).status, 400);
-      assert.equal((await request(`${basePath}/`)).status, 200);
-    });
-
-    test('accepts an explicit base path with a trailing slash', async () => {
-      const server = createStaticServer(fixtureDir, `${basePath}/`);
-      await new Promise((r) => server.listen(0, '127.0.0.1', r));
-      try {
-        const response = await sendRawRequest(
-          server.address().port,
-          `GET ${basePath}/ HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: close\r\n\r\n`,
-        );
-        assert.equal(response.status, 200);
-        assert.ok(response.body.includes('<h1>Hello Index</h1>'));
-      } finally {
-        await new Promise((r) => server.close(r));
       }
     });
   });

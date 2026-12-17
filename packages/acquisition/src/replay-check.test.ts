@@ -6,16 +6,8 @@ const rows = (...values: { id: string; score: number }[]) =>
   JSON.stringify(values);
 
 describe('diffSourceFiles', () => {
-  it('ignores JSON layout and key order', () => {
-    expect(
-      diffSourceFiles(
-        'demo',
-        { 'candidates.json': '[{"id":"a","score":1}]' },
-        { 'candidates.json': '[\n  { "score": 1, "id": "a" }\n]\n' },
-      ),
-    ).toEqual([]);
-  });
-
+  // Layout, one-sided files, duplicate ids and invalid JSON:
+  // replay-check.property.test.ts.
   it('names added, removed and changed rows by id', () => {
     expect(
       diffSourceFiles(
@@ -62,39 +54,6 @@ describe('diffSourceFiles', () => {
         changed: [],
       },
     ]);
-  });
-
-  it('reports an empty file that only one side has', () => {
-    expect(diffSourceFiles('demo', {}, { 'costs.json': '[]' })).toHaveLength(1);
-    expect(diffSourceFiles('demo', { 'costs.json': '[]' }, {})).toHaveLength(1);
-  });
-
-  it('falls back to whole-file comparison for duplicate ids', () => {
-    const duplicated = rows({ id: 'a', score: 1 }, { id: 'a', score: 2 });
-    expect(
-      diffSourceFiles(
-        'demo',
-        { 'candidates.json': duplicated },
-        { 'candidates.json': rows({ id: 'a', score: 2 }) },
-      ),
-    ).toHaveLength(1);
-    expect(
-      diffSourceFiles(
-        'demo',
-        { 'candidates.json': duplicated },
-        { 'candidates.json': `${duplicated}\n` },
-      ),
-    ).toEqual([]);
-  });
-
-  it('reports invalid JSON as a difference and keeps comparing other files', () => {
-    expect(
-      diffSourceFiles(
-        'demo',
-        { 'candidates.json': '[', 'costs.json': rows({ id: 'a', score: 1 }) },
-        { 'candidates.json': '[]', 'costs.json': rows({ id: 'a', score: 2 }) },
-      ).map(({ file }) => file),
-    ).toEqual(['candidates.json', 'costs.json']);
   });
 
   it('reports changed text and non-row JSON without row ids', () => {

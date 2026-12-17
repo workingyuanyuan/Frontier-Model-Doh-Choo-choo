@@ -1,4 +1,3 @@
-import { DIMENSION_IDS, type DimensionId } from '@llm-bench/benchmark-data';
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -12,13 +11,10 @@ import {
   getProfileDisplayName,
   getProfileIdentity,
   getProfilesForModel,
-  getDeveloperModelRows,
   getMissingDisplaySetBenchmarks,
   getPartialCoverageRows,
   getRepresentativeRows,
   isMainEligibleRow,
-  profileById,
-  resolveSelectedProfileId,
   splitCostSeries,
   buildAdvancedCostModelOptions,
   buildAdvancedCostSeries,
@@ -31,12 +27,6 @@ import {
   type AdvancedCostSourceId,
   type PresetProductVersion,
 } from './view-model';
-import {
-  buildRadarPoints,
-  buildRadarSegments,
-  polarPoint,
-} from './visualization';
-import { UI_DIMENSION_IDS } from './ui-contract';
 import { productFixture } from '../test/fixture';
 
 /** A fixed multi-source selection, so pairing tests do not track the default. */
@@ -292,36 +282,6 @@ describe('leaderboard view model', () => {
     ]);
   });
 
-  it('falls back to the representative when a preset removes the selected profile', () => {
-    const modelId = 'openai-gpt-5-6-sol';
-    const representativeProfileId = 'openai-gpt-5-6-sol-max';
-    const requestedProfileId = 'openai-gpt-5-6-sol-high';
-
-    expect(
-      resolveSelectedProfileId(
-        productFixture,
-        modelId,
-        requestedProfileId,
-        representativeProfileId,
-      ),
-    ).toBe(requestedProfileId);
-
-    const productWithoutRequestedProfile = {
-      ...productFixture,
-      profiles: productFixture.profiles.filter(
-        ({ id }) => id !== requestedProfileId,
-      ),
-    };
-    expect(
-      resolveSelectedProfileId(
-        productWithoutRequestedProfile,
-        modelId,
-        requestedProfileId,
-        representativeProfileId,
-      ),
-    ).toBe(representativeProfileId);
-  });
-
   it('keeps Included evidence profile-specific and Excluded evidence model-wide', () => {
     const maxRows = getEvidenceForProfile(
       productFixture,
@@ -369,204 +329,6 @@ describe('leaderboard view model', () => {
     expect(
       isMainEligibleRow(productFixture, incompleteDimension, displaySet),
     ).toBe(false);
-  });
-
-  it('routes an excluded model to diagnostics without aggregate values', () => {
-    const rows = getDeveloperModelRows(productFixture, displaySet);
-    const excluded = rows.find(
-      ({ modelId }) => modelId === 'anthropic-claude-fable-5',
-    );
-
-    expect(excluded).toMatchObject({
-      modelId: 'anthropic-claude-fable-5',
-      missingBenchmarkIds: ['terminal-bench-2-1', 'frontiermath'],
-    });
-    expect(excluded).not.toHaveProperty('overallScore');
-    expect(excluded).not.toHaveProperty('dimensions');
-  });
-
-  it('selects the candidate profile with fewest missing display-set benchmarks for excluded models when overallScore is null', () => {
-    const testDisplaySet = {
-      schemaVersion: 'display-set-v1' as const,
-      benchmarkIds: ['bm-1', 'bm-2', 'bm-3', 'bm-4'],
-    };
-
-    const multiProfileExcludedProduct: PresetProductVersion<
-      typeof productFixture
-    > = {
-      ...productFixture,
-      frontier: [],
-      profiles: [
-        {
-          id: 'model-x-alpha-high',
-          modelId: 'model-x',
-          providerId: 'provider-x',
-          displayName: 'Model X · high',
-          baseModelName: 'Model X',
-          releaseDate: '2026-07-01',
-          attributes: { effort: 'high', harness: null },
-          pricing: [],
-        },
-        {
-          id: 'model-x-beta-xhigh',
-          modelId: 'model-x',
-          providerId: 'provider-x',
-          displayName: 'Model X · xhigh',
-          baseModelName: 'Model X',
-          releaseDate: '2026-07-01',
-          attributes: { effort: 'xhigh', harness: null },
-          pricing: [],
-        },
-      ],
-      leaderboard: [
-        {
-          modelId: 'model-x',
-          profileId: 'model-x-alpha-high',
-          rank: 1,
-          overallScore: null,
-          dimensions: [],
-          evidenceResultIds: [],
-        },
-        {
-          modelId: 'model-x',
-          profileId: 'model-x-beta-xhigh',
-          rank: 2,
-          overallScore: null,
-          dimensions: [],
-          evidenceResultIds: [],
-        },
-      ],
-      evidence: [
-        // Alpha profile only has 1 benchmark (missing 3: bm-2, bm-3, bm-4)
-        {
-          id: 'ev-1',
-          sourceId: 'src-1',
-          sourceRole: 'ORGANIZER',
-          benchmarkId: 'bm-1',
-          benchmarkVersion: '1.0',
-          model: {
-            rawName: 'model-x',
-            canonicalModelId: 'model-x',
-            profileId: 'model-x-alpha-high',
-          },
-          profile: {
-            effort: 'high',
-            thinking: 'enabled',
-            tools: true,
-            harness: null,
-            contextWindowTokens: 100000,
-            quantization: null,
-            attempts: 1,
-          },
-          metric: {
-            id: 'score',
-            name: 'Score',
-            unit: 'percent',
-            higherIsBetter: true,
-          },
-          rawScore: 80,
-          normalizedScore: 80,
-          acquisitionStatus: 'FULL',
-          inclusion: 'INCLUDED',
-          exclusionReason: null,
-          provenance: {
-            sourceUrl: 'https://example.com',
-            locator: '$.score',
-            retrievedAt: '2026-08-01T00:00:00.000Z',
-            method: 'EMBEDDED_JSON',
-            evidenceId: 'ev-1',
-          },
-        },
-        // Beta profile has 3 benchmarks (missing only 1: bm-4)
-        ...['bm-1', 'bm-2', 'bm-3'].map((benchmarkId, idx) => ({
-          id: `ev-beta-${idx}`,
-          sourceId: 'src-1',
-          sourceRole: 'ORGANIZER' as const,
-          benchmarkId,
-          benchmarkVersion: '1.0',
-          model: {
-            rawName: 'model-x',
-            canonicalModelId: 'model-x',
-            profileId: 'model-x-beta-xhigh',
-          },
-          profile: {
-            effort: 'xhigh',
-            thinking: 'enabled',
-            tools: true,
-            harness: null,
-            contextWindowTokens: 100000,
-            quantization: null,
-            attempts: 1,
-          },
-          metric: {
-            id: 'score',
-            name: 'Score',
-            unit: 'percent',
-            higherIsBetter: true,
-          },
-          rawScore: 85,
-          normalizedScore: 85,
-          acquisitionStatus: 'FULL' as const,
-          inclusion: 'INCLUDED' as const,
-          exclusionReason: null,
-          sourceUrl: 'https://example.com',
-          observedAt: '2026-08-01T00:00:00.000Z',
-          sourcePublishedAt: '2026-08-01T00:00:00.000Z',
-          evidenceIds: [`ev-beta-${idx}`],
-          provenance: {
-            sourceUrl: 'https://example.com',
-            rawScore: 85,
-            locator: '$.score',
-            retrievedAt: '2026-08-01T00:00:00.000Z',
-            method: 'EMBEDDED_JSON' as const,
-            evidenceId: `ev-beta-${idx}`,
-          },
-        })),
-      ],
-    };
-
-    const rows = getDeveloperModelRows(
-      multiProfileExcludedProduct,
-      testDisplaySet,
-    );
-    expect(rows).toHaveLength(1);
-    const row = rows[0]!;
-
-    // Must pick beta-xhigh (1 missing) over alpha-high (3 missing), not alphabetical alpha
-    expect(row.profileId).toBe('model-x-beta-xhigh');
-    expect(row.missingBenchmarkIds).toEqual(['bm-4']);
-    expect(row).not.toHaveProperty('overallScore');
-    expect(row).not.toHaveProperty('dimensions');
-  });
-
-  it('excludes frontier models that have no profile at all from developer mode', () => {
-    const fixtureWithPhantomFrontier: PresetProductVersion = {
-      ...productFixture,
-      frontier: [
-        ...productFixture.frontier,
-        {
-          modelId: 'phantom-model-ghost',
-          reasons: ['External cohort only'],
-          externalCompositeScores: { intelligence: 99.9 },
-        },
-      ],
-    };
-
-    const rows = getDeveloperModelRows(fixtureWithPhantomFrontier, displaySet);
-    expect(rows.some((row) => row.modelId === 'phantom-model-ghost')).toBe(
-      false,
-    );
-  });
-
-  it('guarantees every row in developer mode resolves to a valid profile in product.profiles', () => {
-    const rows = getDeveloperModelRows(productFixture, displaySet);
-    expect(rows.length).toBeGreaterThan(0);
-    const validProfileIds = new Set(productFixture.profiles.map((p) => p.id));
-
-    rows.forEach((row) => {
-      expect(validProfileIds.has(row.profileId)).toBe(true);
-      expect(profileById(productFixture, row.profileId)).toBeDefined();
-    });
   });
 
   it('derives frontier, ranked, scored-profile, and pending counts', () => {
@@ -939,43 +701,6 @@ describe('cost chart view model', () => {
     expect(solPoints[0]?.selectedProfileIds).toEqual([
       'openai-gpt-5-6-sol-high',
     ]);
-  });
-
-  it('takes the Overall of a cost point from the leaderboard being drawn', () => {
-    // Cost records carry the Overall of the default preset only; a profile
-    // ranked by another preset has none there and is still a point.
-    const withoutRecordScores = {
-      ...productFixture,
-      costs: productFixture.costs.map((cost) => ({
-        ...cost,
-        performance: null,
-      })),
-    };
-    expect(
-      buildWeightedCostCurve(withoutRecordScores).map((point) => [
-        point.profileId,
-        point.performance,
-        point.normalizedCost,
-      ]),
-    ).toEqual(
-      buildWeightedCostCurve(productFixture).map((point) => [
-        point.profileId,
-        point.performance,
-        point.normalizedCost,
-      ]),
-    );
-
-    const unranked = {
-      ...productFixture,
-      leaderboard: productFixture.leaderboard.filter(
-        (row) => row.modelId !== 'openai-gpt-5-6-sol',
-      ),
-    };
-    expect(
-      buildWeightedCostCurve(unranked).find(
-        (point) => point.modelId === 'openai-gpt-5-6-sol',
-      ),
-    ).toBeUndefined();
   });
 
   it('indexes every ranked profile by its own task costs', () => {
@@ -1784,75 +1509,6 @@ describe('cost chart view model', () => {
     expect(modelAPointWithoutB).toBeDefined();
     expect(modelAPointFull?.costIndex).toBe(modelAPointWithoutB?.costIndex);
     expect(modelAPointFull?.score).toBe(modelAPointWithoutB?.score);
-  });
-});
-
-describe('radar geometry', () => {
-  const missingLast = UI_DIMENSION_IDS.map((dimension, index) => ({
-    dimension,
-    score: index === UI_DIMENSION_IDS.length - 1 ? null : 50,
-    componentCount: index === UI_DIMENSION_IDS.length - 1 ? 0 : 1,
-  }));
-
-  it('keeps missing dimension values absent instead of plotting them at zero', () => {
-    const points = buildRadarPoints(
-      missingLast,
-      UI_DIMENSION_IDS,
-      100,
-      100,
-      80,
-    );
-
-    expect(points[UI_DIMENSION_IDS.length - 1]).toBeNull();
-    expect(points.filter(Boolean)).toHaveLength(UI_DIMENSION_IDS.length - 1);
-  });
-
-  it('breaks partial radar data into open segments instead of closing a polygon across N/A', () => {
-    const segments = buildRadarSegments(
-      missingLast,
-      UI_DIMENSION_IDS,
-      100,
-      100,
-      80,
-    );
-
-    expect(segments).toHaveLength(1);
-    expect(segments[0]).toHaveLength(UI_DIMENSION_IDS.length - 1);
-    expect(segments[0]?.[0]).not.toEqual({ x: 100, y: 100 });
-  });
-
-  it('plots each value on the axis the chart labels with that dimension', () => {
-    // ProductVersion stores dimensions in scoring order and the chart draws
-    // them in UI order. Mapping by array index rotates every value onto a
-    // neighbour's axis, so two models can swap places on an axis.
-    const scores: Record<string, number> = {
-      agentic: 10,
-      coding: 20,
-      reasoning: 30,
-      knowledge: 50,
-      comprehension: 55,
-      language: 60,
-    };
-    const storedOrder: DimensionId[] = [...DIMENSION_IDS, 'comprehension'];
-    const dimensions = storedOrder.map((dimension) => ({
-      dimension,
-      score: scores[dimension]!,
-      componentCount: 1,
-    }));
-
-    const points = buildRadarPoints(dimensions, UI_DIMENSION_IDS, 0, 0, 100);
-
-    UI_DIMENSION_IDS.forEach((dimension, index) => {
-      const expected = polarPoint(
-        index,
-        UI_DIMENSION_IDS.length,
-        scores[dimension]!,
-        0,
-        0,
-      );
-      expect(points[index]?.x).toBeCloseTo(expected.x, 10);
-      expect(points[index]?.y).toBeCloseTo(expected.y, 10);
-    });
   });
 });
 

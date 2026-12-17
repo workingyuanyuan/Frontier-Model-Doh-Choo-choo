@@ -39,11 +39,8 @@ import {
   materializeChartography,
 } from './surge-chartography-materializer.js';
 import {
-  currentArtificialAnalysisCapture,
-  materializeArtificialAnalysisRsc,
-  retainArtificialAnalysisSnapshotRows,
+  rebuildArtificialAnalysisSnapshot,
   artificialAnalysisRetentionReport,
-  artificialAnalysisIdentity,
 } from './artificial-analysis-rsc.js';
 import {
   buildLiveBenchSnapshot,
@@ -832,31 +829,18 @@ function rebuildSnapshots(
             materializedCosts = result.costs;
             customReportText = result.validationReport;
           } else if (src.id === 'artificial-analysis') {
-            const { pages, apiRecord } = currentArtificialAnalysisCapture(
-              evidenceList,
-              evidenceText,
-            );
-            const api = apiRecord
-              ? {
-                  sourceUrl: apiRecord.requestUrl,
-                  evidenceId: apiRecord.id,
-                  retrievedAt: apiRecord.retrievedAt,
-                  payload: JSON.parse(evidenceText(apiRecord)) as unknown,
-                }
-              : null;
-            const result = materializeArtificialAnalysisRsc(pages, api);
             // Same carry-forward as the online refresh, against the saved
             // snapshot: rows this capture observed always win.
-            const retention = retainArtificialAnalysisSnapshotRows(
-              result.candidates,
-              baseline['candidates.json']
-                ? CandidateResultSchema.array().parse(
-                    JSON.parse(baseline['candidates.json']),
-                  )
-                : [],
-              result.activeProfileKeys,
-              artificialAnalysisIdentity(result.activeProfileEfforts),
-            );
+            const { materialized: result, retention } =
+              rebuildArtificialAnalysisSnapshot(
+                evidenceList,
+                evidenceText,
+                baseline['candidates.json']
+                  ? CandidateResultSchema.array().parse(
+                      JSON.parse(baseline['candidates.json']),
+                    )
+                  : [],
+              );
             candidates = retention.candidates;
             materializedCosts = result.costs;
             customReportText = [
@@ -1217,6 +1201,49 @@ export function checkSnapshotReplay(repoRoot: string): ReplayCheck {
   };
 }
 
+/**
+ * Runs a replay check for `--check`: rebuild progress goes to stderr so that
+ * stdout carries only the returned JSON report. `failed` is set when a score
+ * or cost file differs; reports are regenerated prose and never fail it.
+ */
+export function replayCheckReport(run: () => ReplayCheck): {
+  text: string;
+  failed: boolean;
+} {
+  const log = console.log;
+  console.log = console.error;
+  let check: ReplayCheck;
+  try {
+    check = run();
+  } finally {
+    console.log = log;
+  }
+  return {
+    text: JSON.stringify(
+      {
+        ...check,
+        differences: check.differences.map((difference) => ({
+          sourceId: difference.sourceId,
+          file: difference.file,
+          added: difference.added.length,
+          removed: difference.removed.length,
+          changed: difference.changed.length,
+          examples: [
+            ...difference.added.slice(0, 3).map((id) => `+ ${id}`),
+            ...difference.removed.slice(0, 3).map((id) => `- ${id}`),
+            ...difference.changed.slice(0, 3).map((id) => `~ ${id}`),
+          ],
+        })),
+      },
+      null,
+      2,
+    ),
+    failed: check.differences.some(({ file }) =>
+      ['candidates.json', 'costs.json'].includes(file),
+    ),
+  };
+}
+
 if (
   process.argv[1] &&
   import.meta.url === pathToFileURL(resolve(process.argv[1])).href
@@ -1226,43 +1253,10 @@ if (
       getWorkspaceRoot(),
   );
   if (process.argv.includes('--check')) {
-    // Keep stdout for the JSON report; rebuild progress goes to stderr.
-    const log = console.log;
-    console.log = console.error;
-    let check: ReplayCheck;
-    try {
-      check = checkSnapshotReplay(root);
-    } finally {
-      console.log = log;
-    }
-    console.log(
-      JSON.stringify(
-        {
-          ...check,
-          differences: check.differences.map((difference) => ({
-            sourceId: difference.sourceId,
-            file: difference.file,
-            added: difference.added.length,
-            removed: difference.removed.length,
-            changed: difference.changed.length,
-            examples: [
-              ...difference.added.slice(0, 3).map((id) => `+ ${id}`),
-              ...difference.removed.slice(0, 3).map((id) => `- ${id}`),
-              ...difference.changed.slice(0, 3).map((id) => `~ ${id}`),
-            ],
-          })),
-        },
-        null,
-        2,
-      ),
-    );
+    const report = replayCheckReport(() => checkSnapshotReplay(root));
+    console.log(report.text);
     // Reports are regenerated prose; only a changed score or cost row fails.
-    if (
-      check.differences.some(({ file }) =>
-        ['candidates.json', 'costs.json'].includes(file),
-      )
-    )
-      process.exitCode = 1;
+    if (report.failed) process.exitCode = 1;
   } else {
     materializeSnapshots(root, { force: process.argv.includes('--force') });
   }

@@ -14,6 +14,7 @@
 | 查 benchmark 維度              | [BENCHMARK_DIMENSION_MAPPING.md](BENCHMARK_DIMENSION_MAPPING.md)：逐 benchmark 的主要維度與理由                                         |
 | 查來源採用與擷取依據           | [BENCHMARK_SCORE_SOURCES.md](BENCHMARK_SCORE_SOURCES.md)：來源目錄；採用清單以 [sources.json](../data/mappings/sources.json) 為機器設定 |
 | 更新資料、修正程式、驗證與交付 | [OPERATIONS.md](OPERATIONS.md)：觸發條件、完成標準、異動判斷、審核與文件維護                                                            |
+| 修 bug 時補回歸測試            | [REGRESSION_PROPERTIES.md](REGRESSION_PROPERTIES.md)：每個修正 commit 對應的 property test 與不寫的理由                                 |
 | 查已移除架構的邊界             | [REFACTOR_DISCARD_LIST.md](REFACTOR_DISCARD_LIST.md)：架構邊界的補充清單                                                                |
 
 證據查詢、取得歷史、快取與備份還原見 [證據儲存與操作](EVIDENCE_STORE.md)。

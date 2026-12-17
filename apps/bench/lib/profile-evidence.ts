@@ -139,3 +139,38 @@ export const loadProfileEvidence = (
   });
   return validateExpectedRecords(request);
 };
+
+/**
+ * The one measurement the detail panel shows per benchmark: a row that
+ * contributed to the selected score before any that did not, then the higher
+ * normalized score. Keeping the last row instead showed an unlabelled
+ * duplicate in place of the contributing one.
+ */
+export const pickEvidenceByBenchmark = <
+  T extends { id: string; benchmarkId: string; normalizedScore: number | null },
+>(
+  evidence: readonly T[],
+  contributingIds: readonly string[],
+): Map<string, T> => {
+  const map = new Map<string, T>();
+  const contributingEvidenceIds = new Set(contributingIds);
+  evidence.forEach((e) => {
+    const current = map.get(e.benchmarkId);
+    if (!current) {
+      map.set(e.benchmarkId, e);
+      return;
+    }
+
+    const currentContributes = contributingEvidenceIds.has(current.id);
+    const candidateContributes = contributingEvidenceIds.has(e.id);
+    if (
+      (candidateContributes && !currentContributes) ||
+      (candidateContributes === currentContributes &&
+        (e.normalizedScore ?? Number.NEGATIVE_INFINITY) >
+          (current.normalizedScore ?? Number.NEGATIVE_INFINITY))
+    ) {
+      map.set(e.benchmarkId, e);
+    }
+  });
+  return map;
+};

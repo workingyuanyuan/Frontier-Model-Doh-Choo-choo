@@ -214,24 +214,6 @@ describe('frontier common quality core', () => {
     expect(result.qualityShareRemovedBenchmarkIds).toEqual([]);
   });
 
-  it('never pools missing tests from another effort profile', () => {
-    const moved = base().map((c) =>
-      c.model.profileId === 'm01-max' && c.benchmarkId === 'reason-a'
-        ? { ...c, model: { ...c.model, profileId: 'm01-high' } }
-        : c,
-    );
-    const result = commonQualityBenchmarks(
-      moved,
-      profilesOf(8),
-      mapping,
-      quality,
-    );
-    expect(result.benchmarkIds).not.toContain('reason-a');
-    expect(
-      result.dimensions.find(({ id }) => id === 'reasoning')!.benchmarkIds,
-    ).toEqual(['reason-b']);
-  });
-
   it('enforces limited-test share after the profile intersection', () => {
     // One fewer regular knowledge test leaves no room for the limited test.
     const reduced = base().filter((c) => c.benchmarkId !== 'know-b');

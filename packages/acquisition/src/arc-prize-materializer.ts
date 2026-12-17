@@ -107,6 +107,8 @@ function isRecognizedSegment(segment: string): boolean {
   if (norm.length === 0) return true;
   if (LEGAL_EFFORT_TIERS.has(norm)) return true;
   if (REASONING_MODE_WORDS.has(norm)) return true;
+  // Read as reasoning off by parseArcPrizeEffort, so it is a reviewed segment.
+  if (norm === 'non-reasoning') return true;
   // Token budgets: e.g. "16K", "120K", "1K", "8K", "32K", "64K", "120000", "Thinking 16K", "Reasoning 32K"
   if (/^(?:(?:thinking|reasoning)\s+)?\d+\s*[km]?$/iu.test(norm)) {
     return true;

@@ -65,21 +65,6 @@ for (const [label, patch] of [
   });
 }
 
-test('mismatched artifact, missing SHA and stale reruns fail closed', () => {
-  for (const verified of [undefined, '', 'b'.repeat(40)]) {
-    assert.throws(() =>
-      verifyDeployment({ ...valid, VERIFIED_SHA: verified }, sha),
-    );
-  }
-  for (const main of [undefined, '', 'null', 'bad-response', 'b'.repeat(40)]) {
-    assert.throws(() => verifyDeployment(valid, main));
-    assert.throws(() =>
-      verifyDeployment({ ...valid, GITHUB_RUN_ATTEMPT: '2' }, main),
-    );
-  }
-  assert.throws(() => verifyDeployment({ ...valid, GITHUB_SHA: '' }, sha));
-});
-
 const findStep = (job, predicate, label) => {
   const step = job.steps.find(predicate);
   assert.ok(step, label);

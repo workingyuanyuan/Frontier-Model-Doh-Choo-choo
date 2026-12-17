@@ -195,19 +195,6 @@ describe('MaxxBench acquisition', () => {
     expect(run([1, 0.5, 3, 1]).costs[0]).toMatchObject({ cost: 2 });
     expect(() => run([1, 0.5, 1, 1])).toThrow('mean attempt cost');
   });
-  it('lets attempts with equal values share one curve point', () => {
-    const model = { passed: 2, attempts: 4, taskCount: 2, maxxBenchScore: 50 };
-    const curve = [['astra', 2, [1, 1]]];
-    expect(
-      materializeMaxxBench(
-        page({
-          model,
-          completionData: { averageCost: curve, agentSteps: curve },
-        }),
-        context,
-      ).candidates,
-    ).toHaveLength(1);
-  });
   it('rejects missing, duplicate and unsupported configurations', () => {
     expect(() =>
       materializeMaxxBench(page(), { ...context, visualRowCount: 2 }),

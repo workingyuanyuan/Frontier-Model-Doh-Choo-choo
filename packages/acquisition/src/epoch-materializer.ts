@@ -103,7 +103,9 @@ export const decodeVersionSuffix = (
   const prefix = separator === -1 ? lower : lower.slice(0, separator);
   const suffix = separator === -1 ? '' : lower.slice(separator + 1);
 
-  const proModel = prefix.includes('-pro') || prefix.includes('_pro');
+  // `pro` as its own version segment (gpt-5.5-pro, gpt-5.4-pro-2026-03-05),
+  // not inside a word such as `prompt`.
+  const proModel = /(?:^|[-_])pro(?![a-z0-9])/u.test(prefix);
   const proConfiguration = !proModel && suffix.startsWith('pro');
   const thinking =
     proModel || proConfiguration
@@ -112,7 +114,7 @@ export const decodeVersionSuffix = (
         ? 'reasoning'
         : null;
 
-  if (suffix === 'promax' || suffix === 'pro_max') {
+  if (suffix === 'promax') {
     return { effort: 'max', thinking, proConfiguration };
   }
   if (suffix === 'none') {

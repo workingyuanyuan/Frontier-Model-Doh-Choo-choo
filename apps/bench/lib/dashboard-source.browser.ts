@@ -25,6 +25,19 @@ const showNotice = (failed: boolean): HTMLElement => {
   return notice;
 };
 
+/**
+ * Whether fetched data belongs to this page. A page cached from an older
+ * release can be served newer data, so the version must match, not only the
+ * format.
+ */
+export const isPayloadForPage = (
+  payload: unknown,
+  versionId: string,
+): payload is DashboardPayload =>
+  (payload as Partial<DashboardPayload> | null | undefined)?.schemaVersion ===
+    'dashboard-payload-v1' &&
+  (payload as Partial<DashboardPayload>).product?.versionId === versionId;
+
 const load = (versionId: string): Promise<DashboardPayload> => {
   let notice: HTMLElement | undefined;
   // A load that finishes quickly never shows the notice.
@@ -41,11 +54,7 @@ const load = (versionId: string): Promise<DashboardPayload> => {
       return response.json() as Promise<DashboardPayload>;
     })
     .then((payload) => {
-      // A page cached from an older release can be served newer data.
-      if (
-        payload?.schemaVersion !== 'dashboard-payload-v1' ||
-        payload.product?.versionId !== versionId
-      ) {
+      if (!isPayloadForPage(payload, versionId)) {
         throw new Error('Dashboard data does not match this page.');
       }
       settle();

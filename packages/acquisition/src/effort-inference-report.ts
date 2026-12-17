@@ -1,4 +1,5 @@
 import {
+  SourcesConfigSchema,
   decideProductEffort,
   type CandidateResult,
   type EffortDecision,
@@ -130,4 +131,43 @@ export const upsertEffortInferenceSection = (
     return `${report.slice(0, start).replace(/\s*$/u, '')}\n\n${section}\n${report.slice(end).replace(/^\s*/u, '')}`;
   }
   return `${report.replace(/\s*$/u, '')}\n\n${section}\n`;
+};
+
+/**
+ * The section for every source on the whitelist, keyed in whitelist order.
+ *
+ * The source list is read from the whitelist rather than hardcoded. Section 4.5
+ * inference is cross-source by definition, so a report computed from a subset of
+ * the sources the pipeline actually reads would disagree with the product data
+ * while every test stayed green -- which is exactly what happened when
+ * `epoch-ai` joined the whitelist and this list still named four sources.
+ */
+export const renderWhitelistEffortInferenceSections = async (
+  sourcesConfig: unknown,
+  readCandidates: (sourceId: string) => Promise<readonly CandidateResult[]>,
+  comparisonOnlyIds: ReadonlySet<string>,
+  policy: ProfilePolicy,
+): Promise<Map<string, string>> => {
+  const sourceIds = SourcesConfigSchema.parse(sourcesConfig).whitelist;
+  const candidatesBySource = new Map(
+    await Promise.all(
+      sourceIds.map(
+        async (sourceId) => [sourceId, await readCandidates(sourceId)] as const,
+      ),
+    ),
+  );
+  const inferenceCandidates = sourceIds
+    .flatMap((sourceId) => candidatesBySource.get(sourceId) ?? [])
+    .filter(({ benchmarkId }) => !comparisonOnlyIds.has(benchmarkId));
+  return new Map(
+    sourceIds.map((sourceId) => [
+      sourceId,
+      renderEffortInferenceSection(
+        sourceId,
+        candidatesBySource.get(sourceId) ?? [],
+        inferenceCandidates,
+        policy,
+      ),
+    ]),
+  );
 };
