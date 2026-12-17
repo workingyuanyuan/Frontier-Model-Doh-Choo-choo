@@ -189,15 +189,19 @@ describe('materializeEpoch file properties', () => {
 
 describe('materializeEpoch pro configuration properties', () => {
   const TIERS = ['max', 'xhigh', 'high', 'medium', 'low', 'none'];
-  /**
-   * A base version, plain or naming a Pro model. Not generated: `pro` inside
-   * a word (`x-prompt`), which the prefix check reads as a Pro model; see the
-   * W2 report.
-   */
+  /** A base version, plain, naming a Pro model, or with `pro` inside a word. */
   const base = fc
     .tuple(
       fc.stringMatching(/^[a-z][a-z0-9]{1,6}-[0-9](\.[0-9])?$/u),
-      fc.constantFrom('', '-pro', '-sol', '-pro-2026-03-05', '_pro'),
+      fc.constantFrom(
+        '',
+        '-pro',
+        '-sol',
+        '-pro-2026-03-05',
+        '_pro',
+        '-prompt',
+        '-proxima-2',
+      ),
     )
     .map(([stem, tail]) => `${stem}${tail}`);
 
@@ -227,7 +231,7 @@ describe('materializeEpoch pro configuration properties', () => {
           expect(plainRow!.inclusion).toBe('INCLUDED');
           // A Pro model names itself in the version prefix and scores as
           // itself; `pro` only in the suffix is a configuration of the base.
-          const proModel = /[-_]pro(?![a-z])/u.test(baseVersion);
+          const proModel = /(?:^|[-_])pro(?![a-z0-9])/u.test(baseVersion);
           expect(proRow!.inclusion).toBe(proModel ? 'INCLUDED' : 'EXCLUDED');
           expect(decodeVersionSuffix(pro).proConfiguration).toBe(!proModel);
         },
