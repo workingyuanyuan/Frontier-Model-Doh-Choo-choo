@@ -285,15 +285,12 @@ const expectRestored = (
   expect(modelIds).toEqual(
     [...new Set(before.models)].filter((id) => universe.optionIds.has(id)),
   );
-  const sharedEffort: Record<string, string> = {};
   modelIds.forEach((modelId) => {
     const shared = before.efforts.filter(
       (id) => modelOf(universe, id) === modelId,
     );
-    if (shared.length > 0) {
-      expect(shared).toContain(efforts[modelId]);
-      sharedEffort[modelId] = efforts[modelId]!;
-    } else
+    if (shared.length > 0) expect(shared).toContain(efforts[modelId]);
+    else
       expect(efforts[modelId]).toBe(
         universe.context.representativeProfiles[modelId],
       );
@@ -307,16 +304,15 @@ const expectRestored = (
   Object.keys(universe.context.representativeProfiles).forEach((modelId) =>
     expect(efforts).toHaveProperty(modelId),
   );
-  // Every shared pin that belongs to a shown model and is not the effort the
-  // link gave its row survives, and nothing else does. (A pin equal to a
-  // representative effort the link did not name also survives: reported, not
-  // asserted here.)
+  // Every shared pin that belongs to a shown model and is not the effort its
+  // row shows (named by the link, or the representative it falls back to)
+  // survives, and nothing else does.
   const expected = [...new Set(before.pins)].filter((id) => {
     const modelId = modelOf(universe, id);
     return (
       modelId !== undefined &&
       modelIds.includes(modelId) &&
-      sharedEffort[modelId] !== id
+      efforts[modelId] !== id
     );
   });
   expect(pins).toEqual(expected);
@@ -433,6 +429,43 @@ describe('dashboard selection properties', () => {
           ],
         ],
       },
+    );
+  });
+
+  it('a restored shared link never pins the effort a row already shows, named or fallen back to (restore pin fix, 2026-12-17)', () => {
+    fc.assert(
+      fc.property(
+        universeArb.chain((universe) =>
+          fc.tuple(
+            fc.constant(universe),
+            fc.record({
+              models: urlListArb(universe, 'models'),
+              efforts: urlListArb(universe, 'profiles'),
+              pins: urlListArb(universe, 'profiles'),
+            }),
+          ),
+        ),
+        ([universe, comparison]) => {
+          let state = initialSelection('default');
+          state = selectionReducer(state, {
+            type: 'hydrate',
+            presetId: null,
+            comparison,
+          });
+          state = selectionReducer(state, {
+            type: 'restoreComparison',
+            optionIds: universe.optionIds,
+            context: universe.context,
+          });
+          if (state.comparison.mode !== 'custom') return;
+          const { efforts, pins } = state.comparison;
+          pins.forEach((id) => {
+            const modelId = modelOf(universe, id);
+            expect(modelId).toBeDefined();
+            expect(efforts[modelId!]).not.toBe(id);
+          });
+        },
+      ),
     );
   });
 

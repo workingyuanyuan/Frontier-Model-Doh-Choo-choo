@@ -129,19 +129,22 @@ export const selectionReducer = (
         if (modelId !== undefined && modelIds.includes(modelId))
           efforts[modelId] = id;
       });
+      // A model the link names no effort for falls back to its representative,
+      // so a pin is checked against the effort each row actually shows.
+      const shownEfforts = { ...context.representativeProfiles, ...efforts };
       return {
         ...state,
         hydration: { phase: 'ready' },
         comparison: {
           mode: 'custom',
           modelIds,
-          efforts: { ...context.representativeProfiles, ...efforts },
+          efforts: shownEfforts,
           pins: [...new Set(state.hydration.pins)].filter((id) => {
             const modelId = context.profileModelIds.get(id);
             return (
               modelId !== undefined &&
               modelIds.includes(modelId) &&
-              efforts[modelId] !== id
+              shownEfforts[modelId] !== id
             );
           }),
         },
