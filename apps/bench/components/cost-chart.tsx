@@ -9,7 +9,7 @@ import {
   type ReactNode,
 } from 'react';
 
-import { getChartDomain } from '../lib/chart-scale';
+import { getChartDomain, hoverCardShift } from '../lib/chart-scale';
 import {
   ADVANCED_COST_SOURCE_IDS,
   AVAILABLE_ADVANCED_COST_SOURCE_IDS,
@@ -30,7 +30,7 @@ import {
 } from '../lib/view-model';
 import {
   COST_NOTE,
-  SOURCE_NAMES,
+  weightNote,
   WEIGHTED_SOURCE_COUNT,
   costSourceName,
   scoreBasisNote,
@@ -59,28 +59,6 @@ const PROVIDER_COLORS: Record<string, string> = {
   nvidia: '#65a30d',
   'thinking-machines': '#9333ea',
   xiaomi: '#e11d48',
-};
-
-/**
- * Derived from COST_SOURCE_WEIGHTS rather than written out. The hand-written
- * version silently kept claiming six sources at 16.7% after Zapier was adopted
- * and the table became seven at 14.3%.
- */
-const weightNote = (weights: Readonly<Record<string, number>>): string => {
-  const entries = Object.entries(weights);
-  const firstWeight = entries[0]?.[1] ?? 0;
-  const equalWeights = entries.every(
-    ([, weight]) => Math.abs(weight - firstWeight) < Number.EPSILON,
-  );
-
-  return equalWeights
-    ? `Source weights: ${(firstWeight * 100).toFixed(1)}% each.`
-    : `Source weights: ${entries
-        .map(
-          ([sourceId, weight]) =>
-            `${SOURCE_NAMES[sourceId] ?? sourceId} ${(weight * 100).toFixed(1)}%`,
-        )
-        .join(' · ')}.`;
 };
 
 /**
@@ -185,11 +163,11 @@ function CostHoverCard({
     const canvas = card?.parentElement;
     if (!card || !canvas) return;
     card.style.marginLeft = '0px';
-    const bounds = canvas.getBoundingClientRect();
-    const box = card.getBoundingClientRect();
-    const overLeft = bounds.left + CARD_EDGE_INSET - box.left;
-    const overRight = box.right - (bounds.right - CARD_EDGE_INSET);
-    const shift = overLeft > 0 ? overLeft : overRight > 0 ? -overRight : 0;
+    const shift = hoverCardShift(
+      canvas.getBoundingClientRect(),
+      card.getBoundingClientRect(),
+      CARD_EDGE_INSET,
+    );
     card.style.marginLeft = `${shift}px`;
   });
   return (

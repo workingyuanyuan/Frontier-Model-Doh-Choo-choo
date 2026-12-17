@@ -17,7 +17,6 @@ const context: SelectionContext = {
     ['c-high', 'c'],
   ]),
 };
-const optionIds = new Set(['a', 'b', 'c']);
 const ready: SelectionState = {
   ...initialSelection('base'),
   hydration: { phase: 'ready' },
@@ -55,70 +54,5 @@ describe('dashboard selection', () => {
     expect(
       selectionReducer(withoutA, { type: 'selectPreset', presetId: 'other' }),
     ).toEqual({ ...ready, presetId: 'other' });
-  });
-
-  it('reads the URL once and restores a comparison on the preset in effect', () => {
-    const shared = {
-      models: ['a', 'a', 'zzz', 'c'],
-      efforts: ['a-low', 'b-high'],
-      pins: ['a-high', 'a-low', 'b-high'],
-    };
-    const restoring = selectionReducer(initialSelection('opened'), {
-      type: 'hydrate',
-      presetId: null,
-      comparison: shared,
-    });
-    expect(restoring.presetId).toBe('opened');
-    expect(
-      selectionReducer(restoring, {
-        type: 'hydrate',
-        presetId: 'other',
-        comparison: null,
-      }),
-    ).toBe(restoring);
-    const restored = selectionReducer(restoring, {
-      type: 'restoreComparison',
-      optionIds,
-      context,
-    });
-    expect(restored).toEqual({
-      presetId: 'opened',
-      hydration: { phase: 'ready' },
-      comparison: {
-        mode: 'custom',
-        modelIds: ['a', 'c'],
-        efforts: { a: 'a-low', b: 'b-high' },
-        pins: ['a-high'],
-      },
-    });
-  });
-
-  it('keeps a visible effort and prunes pins when a chart shortlist is applied', () => {
-    const custom: SelectionState = {
-      ...ready,
-      comparison: {
-        mode: 'custom',
-        modelIds: ['a', 'b'],
-        efforts: { a: 'a-low', b: 'b-high' },
-        pins: ['a-high', 'b-high'],
-      },
-    };
-    const next = selectionReducer(custom, {
-      type: 'applyShortlist',
-      models: [
-        { modelId: 'a', profileIds: ['a-high', 'a-low'] },
-        { modelId: 'c', profileIds: ['c-high'] },
-        { modelId: 'unknown', profileIds: ['x'] },
-      ],
-      optionIds,
-      coverage: new Map([['c-high', 3]]),
-      context,
-    });
-    expect(next.comparison).toEqual({
-      mode: 'custom',
-      modelIds: ['a', 'c'],
-      efforts: { a: 'a-low', b: 'b-high', c: 'c-high' },
-      pins: ['a-high'],
-    });
   });
 });

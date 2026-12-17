@@ -11,6 +11,7 @@ import type {
 } from '../lib/dashboard-data';
 import {
   loadProfileEvidence,
+  pickEvidenceByBenchmark,
   profileEvidenceKey,
 } from '../lib/profile-evidence';
 
@@ -296,31 +297,14 @@ export function ModelDetailPanel({
     );
   }, [product.evidence, profile.id]);
 
-  const evidenceByBenchmark = useMemo(() => {
-    const map = new Map<string, DashboardEvidence>();
-    const contributingEvidenceIds = new Set(
-      selectedResult?.evidenceResultIds ?? [],
-    );
-    profileEvidence.forEach((e) => {
-      const current = map.get(e.benchmarkId);
-      if (!current) {
-        map.set(e.benchmarkId, e);
-        return;
-      }
-
-      const currentContributes = contributingEvidenceIds.has(current.id);
-      const candidateContributes = contributingEvidenceIds.has(e.id);
-      if (
-        (candidateContributes && !currentContributes) ||
-        (candidateContributes === currentContributes &&
-          (e.normalizedScore ?? Number.NEGATIVE_INFINITY) >
-            (current.normalizedScore ?? Number.NEGATIVE_INFINITY))
-      ) {
-        map.set(e.benchmarkId, e);
-      }
-    });
-    return map;
-  }, [profileEvidence, selectedResult?.evidenceResultIds]);
+  const evidenceByBenchmark = useMemo(
+    () =>
+      pickEvidenceByBenchmark(
+        profileEvidence,
+        selectedResult?.evidenceResultIds ?? [],
+      ),
+    [profileEvidence, selectedResult?.evidenceResultIds],
+  );
 
   const dimensionScoreMap = useMemo(() => {
     const map = new Map<DimensionId, number | null>();
