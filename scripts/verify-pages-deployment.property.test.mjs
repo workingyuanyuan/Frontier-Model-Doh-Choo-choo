@@ -1,5 +1,5 @@
 // Regression properties for the Pages deployment guard. Each property names
-// the fix commit it guards; docs/testing/regression-properties.md maps every
+// the fix commit it guards; docs/REGRESSION_PROPERTIES.md maps every
 // fix.
 import '../test-support/fast-check.mjs';
 

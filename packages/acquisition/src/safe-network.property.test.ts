@@ -1,5 +1,5 @@
 // Regression properties for the acquisition network policy. Each property
-// names the fix commit it guards; docs/testing/regression-properties.md maps
+// names the fix commit it guards; docs/REGRESSION_PROPERTIES.md maps
 // every fix. No real request is made: DNS and transport are injected.
 import type { IncomingMessage } from 'node:http';
 import { PassThrough } from 'node:stream';

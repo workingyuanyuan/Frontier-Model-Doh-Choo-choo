@@ -1,5 +1,5 @@
 // Regression properties for the snapshot replay check. Each property names
-// the fix commit it guards; docs/testing/regression-properties.md maps every
+// the fix commit it guards; docs/REGRESSION_PROPERTIES.md maps every
 // fix.
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';

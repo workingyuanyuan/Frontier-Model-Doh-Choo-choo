@@ -1,5 +1,5 @@
 // Regression properties for the off-site evidence seed. Each property names
-// the fix commit it guards; docs/testing/regression-properties.md maps every
+// the fix commit it guards; docs/REGRESSION_PROPERTIES.md maps every
 // fix. Every run works in its own directory under os.tmpdir().
 import {
   mkdirSync,

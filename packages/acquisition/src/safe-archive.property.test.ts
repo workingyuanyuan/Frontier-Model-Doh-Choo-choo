@@ -1,5 +1,5 @@
 // Regression properties for the bounded ZIP reader. Each property names the
-// fix commit it guards; docs/testing/regression-properties.md maps every fix.
+// fix commit it guards; docs/REGRESSION_PROPERTIES.md maps every fix.
 import type * as Zlib from 'node:zlib';
 import { crc32 } from 'node:zlib';
 

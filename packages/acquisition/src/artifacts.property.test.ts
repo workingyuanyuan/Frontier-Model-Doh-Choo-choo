@@ -1,5 +1,5 @@
 // Regression properties for content-addressed artifact writes. Each property
-// names the fix commit it guards; docs/testing/regression-properties.md maps
+// names the fix commit it guards; docs/REGRESSION_PROPERTIES.md maps
 // every fix. Every run writes into its own directory under os.tmpdir().
 import { mkdtemp, readdir, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';

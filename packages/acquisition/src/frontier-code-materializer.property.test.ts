@@ -1,5 +1,5 @@
 // Regression properties for the FrontierCode materializer. Each property names
-// the fix commit it guards; docs/testing/regression-properties.md maps every fix.
+// the fix commit it guards; docs/REGRESSION_PROPERTIES.md maps every fix.
 import { createHash } from 'node:crypto';
 
 import fc from 'fast-check';

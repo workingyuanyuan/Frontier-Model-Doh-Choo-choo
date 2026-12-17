@@ -1,5 +1,5 @@
 // Regression properties for Zapier route-module discovery. Each property
-// names the fix commit it guards; docs/testing/regression-properties.md maps
+// names the fix commit it guards; docs/REGRESSION_PROPERTIES.md maps
 // every fix. Module loading is injected; nothing is fetched.
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';

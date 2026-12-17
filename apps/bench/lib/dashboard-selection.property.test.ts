@@ -1,5 +1,5 @@
 // Regression properties for the dashboard selection reducer. Each property
-// names the fix commit it guards; docs/testing/regression-properties.md maps
+// names the fix commit it guards; docs/REGRESSION_PROPERTIES.md maps
 // every fix.
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
@@ -432,7 +432,7 @@ describe('dashboard selection properties', () => {
     );
   });
 
-  it('a restored shared link never pins the effort a row already shows, named or fallen back to (restore pin fix, 2026-12-17)', () => {
+  it('a restored shared link never pins the effort a row already shows, named or fallen back to (fix b91d9d8)', () => {
     fc.assert(
       fc.property(
         universeArb.chain((universe) =>

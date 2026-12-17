@@ -1,6 +1,6 @@
 // Shared fast-check defaults for every property test in the repository.
 // Vitest workspaces load this through their setupFiles; `node --test` files
-// under scripts/ import it directly. See docs/testing/regression-properties.md.
+// under scripts/ import it directly. See docs/REGRESSION_PROPERTIES.md.
 //
 // The seed is fixed so CI is deterministic. To explore beyond it locally:
 //   FC_SEED=<n> FC_NUM_RUNS=<n> pnpm test

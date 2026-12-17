@@ -1,5 +1,5 @@
 // Regression properties for the source change monitor. Each property names
-// the fix commit it guards; docs/testing/regression-properties.md maps every
+// the fix commit it guards; docs/REGRESSION_PROPERTIES.md maps every
 // fix.
 import { type CandidateResult } from '@llm-bench/benchmark-data';
 import fc from 'fast-check';

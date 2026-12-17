@@ -1,6 +1,6 @@
 // Regression properties for the directory index copies GitHub Pages needs.
 // Each property names the fix commit it guards;
-// docs/testing/regression-properties.md maps every fix.
+// docs/REGRESSION_PROPERTIES.md maps every fix.
 import '../test-support/fast-check.mjs';
 
 import assert from 'node:assert/strict';

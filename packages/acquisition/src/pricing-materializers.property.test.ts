@@ -1,5 +1,5 @@
 // Regression properties for the pricing materializers. Each property names the
-// fix commit it guards; docs/testing/regression-properties.md maps every fix.
+// fix commit it guards; docs/REGRESSION_PROPERTIES.md maps every fix.
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 

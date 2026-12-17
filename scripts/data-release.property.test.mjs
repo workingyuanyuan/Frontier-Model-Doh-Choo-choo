@@ -1,5 +1,5 @@
 // Regression properties for the data release command. Each property names the
-// fix commit it guards; docs/testing/regression-properties.md maps every fix.
+// fix commit it guards; docs/REGRESSION_PROPERTIES.md maps every fix.
 import '../test-support/fast-check.mjs';
 
 import assert from 'node:assert/strict';

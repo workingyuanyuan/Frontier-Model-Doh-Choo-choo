@@ -1,5 +1,5 @@
 // Regression properties for Surge row retention. Each property names the fix
-// commit it guards; docs/testing/regression-properties.md maps every fix.
+// commit it guards; docs/REGRESSION_PROPERTIES.md maps every fix.
 import {
   type CandidateResult,
   type EvidenceRecord,

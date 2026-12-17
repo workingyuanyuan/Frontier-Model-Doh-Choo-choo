@@ -1,5 +1,5 @@
 // Regression properties for generated metadata JSON and refresh report
-// baselines. Each property names the fix commit it guards; docs/testing/regression-properties.md maps every fix.
+// baselines. Each property names the fix commit it guards; docs/REGRESSION_PROPERTIES.md maps every fix.
 import { join } from 'node:path';
 
 import fc from 'fast-check';

@@ -1,5 +1,5 @@
 // Regression properties for Epoch version decoding. Each property names the
-// fix commit it guards; docs/testing/regression-properties.md maps every fix.
+// fix commit it guards; docs/REGRESSION_PROPERTIES.md maps every fix.
 import AdmZip from 'adm-zip';
 import { type CandidateResult } from '@llm-bench/benchmark-data';
 import fc from 'fast-check';

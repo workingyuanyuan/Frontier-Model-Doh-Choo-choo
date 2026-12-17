@@ -1,5 +1,5 @@
 // Regression properties for the ARC Prize materializer. Each property names
-// the fix it guards; docs/testing/regression-properties.md maps every fix. The
+// the fix it guards; docs/REGRESSION_PROPERTIES.md maps every fix. The
 // 4e98032 defects were caught in review before the first commit, so their
 // replanted forms are reconstructions from the commit message.
 import fc from 'fast-check';
