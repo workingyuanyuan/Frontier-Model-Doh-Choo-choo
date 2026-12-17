@@ -39,11 +39,8 @@ import {
   materializeChartography,
 } from './surge-chartography-materializer.js';
 import {
-  currentArtificialAnalysisCapture,
-  materializeArtificialAnalysisRsc,
-  retainArtificialAnalysisSnapshotRows,
+  rebuildArtificialAnalysisSnapshot,
   artificialAnalysisRetentionReport,
-  artificialAnalysisIdentity,
 } from './artificial-analysis-rsc.js';
 import {
   buildLiveBenchSnapshot,
@@ -832,31 +829,18 @@ function rebuildSnapshots(
             materializedCosts = result.costs;
             customReportText = result.validationReport;
           } else if (src.id === 'artificial-analysis') {
-            const { pages, apiRecord } = currentArtificialAnalysisCapture(
-              evidenceList,
-              evidenceText,
-            );
-            const api = apiRecord
-              ? {
-                  sourceUrl: apiRecord.requestUrl,
-                  evidenceId: apiRecord.id,
-                  retrievedAt: apiRecord.retrievedAt,
-                  payload: JSON.parse(evidenceText(apiRecord)) as unknown,
-                }
-              : null;
-            const result = materializeArtificialAnalysisRsc(pages, api);
             // Same carry-forward as the online refresh, against the saved
             // snapshot: rows this capture observed always win.
-            const retention = retainArtificialAnalysisSnapshotRows(
-              result.candidates,
-              baseline['candidates.json']
-                ? CandidateResultSchema.array().parse(
-                    JSON.parse(baseline['candidates.json']),
-                  )
-                : [],
-              result.activeProfileKeys,
-              artificialAnalysisIdentity(result.activeProfileEfforts),
-            );
+            const { materialized: result, retention } =
+              rebuildArtificialAnalysisSnapshot(
+                evidenceList,
+                evidenceText,
+                baseline['candidates.json']
+                  ? CandidateResultSchema.array().parse(
+                      JSON.parse(baseline['candidates.json']),
+                    )
+                  : [],
+              );
             candidates = retention.candidates;
             materializedCosts = result.costs;
             customReportText = [

@@ -12,10 +12,7 @@ import {
 } from '@llm-bench/benchmark-data';
 
 import { materializeDeepSweCosts } from './pricing-materializers.js';
-import {
-  currentArtificialAnalysisCapture,
-  materializeArtificialAnalysisRsc,
-} from './artificial-analysis-rsc.js';
+import { rebuildArtificialAnalysisSnapshot } from './artificial-analysis-rsc.js';
 import { rebuildFrontierCodeFromEvidence } from './frontier-code-materializer.js';
 import {
   buildLiveBenchSnapshot,
@@ -108,20 +105,13 @@ async function main() {
   const aaEvidence = EvidenceRecordSchema.array().parse(
     await readJson<unknown>(aaIndexPath),
   );
-  // The same current-capture selection as the snapshot rebuild.
-  const { pages: aaPages, apiRecord: aaApiRecord } =
-    currentArtificialAnalysisCapture(aaEvidence, (record) =>
-      readFileSync(join(root, record.artifactPath), 'utf8'),
-    );
-  const aaApi = aaApiRecord
-    ? {
-        sourceUrl: aaApiRecord.requestUrl,
-        evidenceId: aaApiRecord.id,
-        retrievedAt: aaApiRecord.retrievedAt,
-        payload: await readJson<unknown>(join(root, aaApiRecord.artifactPath)),
-      }
-    : null;
-  const aaCosts = materializeArtificialAnalysisRsc(aaPages, aaApi).costs;
+  // The same rebuild as the snapshot: current capture only, recorded order.
+  // Costs do not depend on the carried-forward rows, so no baseline is read.
+  const aaCosts = rebuildArtificialAnalysisSnapshot(
+    aaEvidence,
+    (record) => readFileSync(join(root, record.artifactPath), 'utf8'),
+    [],
+  ).materialized.costs;
   await writeFile(
     join(sourcesRoot, 'artificial-analysis', 'costs.json'),
     prettyDeterministicJson(aaCosts),

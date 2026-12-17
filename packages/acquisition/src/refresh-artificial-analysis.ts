@@ -20,12 +20,10 @@ import {
   extractArtificialAnalysisRscRows,
   extractArtificialAnalysisVariantSlugs,
   isArtificialAnalysisActiveRow,
-  materializeArtificialAnalysisRsc,
+  materializeArtificialAnalysisSnapshot,
   capturedPageReferences,
-  retainArtificialAnalysisSnapshotRows,
   artificialAnalysisRetentionReport,
   previousArtificialAnalysisProfileSlugs,
-  artificialAnalysisIdentity,
   type ArtificialAnalysisApiPage,
   type ArtificialAnalysisPage,
   type ArtificialAnalysisRow,
@@ -447,12 +445,10 @@ const main = async () => {
 
   const api = await fetchApi(root, retrievedAt);
   if (api.record) records.push(api.record);
-  const materialized = materializeArtificialAnalysisRsc(pages, api.page);
-  const retention = retainArtificialAnalysisSnapshotRows(
-    materialized.candidates,
+  const { materialized, retention } = materializeArtificialAnalysisSnapshot(
+    pages,
+    api.page,
     baseline.previousCandidates,
-    materialized.activeProfileKeys,
-    artificialAnalysisIdentity(materialized.activeProfileEfforts),
   );
   const result = { ...materialized, candidates: retention.candidates };
   const baselineEvidence = new Map(
