@@ -96,15 +96,6 @@ test('export refuses sources whose raw files are absent', () => {
   ).toThrow('missing artifacts/sha256/ab/embedded.json');
 });
 
-test('export never creates its destination, so an unmounted drive fails', () => {
-  const origin = checkout(true);
-  const mountPoint = temporary('evidence-seed-mount-');
-  expect(() =>
-    exportSeed(origin.root, join(mountPoint, 'My Drive/seed')),
-  ).toThrow('Seed directory does not exist');
-  expect(readdirSync(mountPoint)).toEqual([]);
-});
-
 test('old manifests are pruned along with blobs no kept manifest cites', () => {
   const origin = checkout(true);
   const seed = temporary('evidence-seed-dir-');

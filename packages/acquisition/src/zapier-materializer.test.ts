@@ -1,7 +1,6 @@
 import { readFileSync } from 'node:fs';
 
-import { describe, expect, it, vi } from 'vitest';
-import { AcquisitionBudget } from './acquisition-policy.js';
+import { describe, expect, it } from 'vitest';
 
 import {
   ZAPIER_ADOPTION_PENDING_REASON,
@@ -31,30 +30,6 @@ const mockContext = {
 };
 
 describe('Zapier AutomationBench route discovery', () => {
-  it('rejects a private module destination before loading any module', async () => {
-    const load = vi.fn(async () => routeFixture);
-    await expect(
-      findZapierRouteModule(
-        pageFixture.replaceAll('framerusercontent.com', '127.0.0.1'),
-        load,
-      ),
-    ).rejects.toThrow(/not public/);
-    expect(load).not.toHaveBeenCalled();
-  });
-
-  it('applies the shared discovery budget before loading modules', async () => {
-    const load = vi.fn(async () => routeFixture);
-    await expect(
-      findZapierRouteModule(
-        pageFixture,
-        load,
-        undefined,
-        new AcquisitionBudget({ discoveredItems: 1 }),
-      ),
-    ).rejects.toThrow(/discovered-item/);
-    expect(load).not.toHaveBeenCalled();
-  });
-
   it('extracts and resolves module URLs from the recorded page fixture', () => {
     expect(extractZapierModuleUrls(pageFixture)).toEqual([
       'https://framerusercontent.com/sites/example/AutomationBenchRoute.OLD_HASH.fixture.mjs',

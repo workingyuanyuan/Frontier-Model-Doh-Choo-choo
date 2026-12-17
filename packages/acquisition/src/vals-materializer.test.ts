@@ -19,38 +19,15 @@ const evidenceId = `sha256:${'a'.repeat(64)}`;
 describe('Vals external loader data', () => {
   const loader = (url: string) =>
     `<astro-island component-url="/_astro/BenchmarkViewLoader.ABC.js" props="${JSON.stringify({ benchmarkViewUrl: [0, url] }).replaceAll('"', '&quot;')}">`;
-  it('resolves the published JSON URL and rejects foreign origins or non-data paths', () => {
-    expect(
-      extractValsBenchmarkDataUrl(
-        loader('/_astro/benchmark_view_gpqa.abc.json'),
-      ),
-    ).toBe('https://www.vals.ai/_astro/benchmark_view_gpqa.abc.json');
-    for (const url of [
-      'https://other.test/_astro/benchmark_view_gpqa.abc.json',
-      '/_astro/code.js',
-      '//other.test/a.json',
-    ])
+  // Origins, router and other chart views: vals-materializer.property.test.ts.
+  it('rejects non-data paths and finds no URL without a loader island', () => {
+    for (const url of ['/_astro/code.js', '//other.test/a.json'])
       expect(() => extractValsBenchmarkDataUrl(loader(url))).toThrow();
     expect(
       extractValsBenchmarkDataUrl(
         '<astro-island component-url="/_astro/RsiBenchmarkView.A.js">',
       ),
     ).toBeNull();
-    expect(
-      extractValsBenchmarkDataUrl(
-        loader('/_astro/chart_view_vals_router_index.BgxxDMEF.json'),
-      ),
-    ).toBeNull();
-    expect(
-      extractValsBenchmarkDataUrl(
-        loader('/_astro/chart_view_robo_bench.Dktcpw0t.json'),
-      ),
-    ).toBe('https://www.vals.ai/_astro/chart_view_robo_bench.Dktcpw0t.json');
-    expect(() =>
-      extractValsBenchmarkDataUrl(
-        loader('https://other.test/_astro/chart_view_vals_router_index.a.json'),
-      ),
-    ).toThrow();
   });
   it('checks external JSON population and gives score/cost locators at the JSON root', () => {
     const payload = {

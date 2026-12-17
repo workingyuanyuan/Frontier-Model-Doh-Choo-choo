@@ -1,3 +1,4 @@
+import { option as parseOption, repeatedOption } from './cli-options.js';
 import { getWorkspaceRoot } from './workspace-root.js';
 import {
   acquireEvidenceResponse,
@@ -86,22 +87,7 @@ const fetchArtifact = async (
 };
 
 // Accepts both `--name value` and `--name=value`, like the other refresh CLIs.
-const option = (name: string): string | null => {
-  const inline = process.argv.find((arg) => arg.startsWith(`${name}=`));
-  if (inline) return inline.slice(name.length + 1);
-  const index = process.argv.indexOf(name);
-  return index === -1 ? null : (process.argv[index + 1] ?? null);
-};
-
-const repeatedOption = (name: string): string[] =>
-  process.argv.flatMap((arg, index) => {
-    if (arg.startsWith(`${name}=`)) return [arg.slice(name.length + 1)];
-    if (arg === name) {
-      const value = process.argv[index + 1];
-      return value === undefined ? [] : [value];
-    }
-    return [];
-  });
+const option = (name: string): string | null => parseOption(process.argv, name);
 
 const positiveInteger = (name: string, purpose: string): number => {
   const value = Number(option(name));
@@ -141,7 +127,7 @@ async function main() {
       'Pass --v2-visual-top-ten-matched only after the rendered FrontierCode 2.0 Top 10 has been checked',
     );
   }
-  const hiddenModels = repeatedOption('--v2-hidden-model');
+  const hiddenModels = repeatedOption(process.argv, '--v2-hidden-model');
   const acceptV11Changes = process.argv.includes('--v1-1-accept-value-changes');
 
   const root = resolve(option('--root') ?? getWorkspaceRoot());
