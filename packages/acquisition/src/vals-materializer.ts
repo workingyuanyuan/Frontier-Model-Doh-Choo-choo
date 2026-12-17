@@ -24,9 +24,16 @@ export const VALS_COMMUNITY_PREFIX = 'community/';
 
 /** The page URL of an enumerated slug: `/community/<slug>` or `/benchmarks/<slug>`. */
 export function valsPageUrl(slug: string): string {
-  return slug.startsWith(VALS_COMMUNITY_PREFIX)
-    ? `https://www.vals.ai/community/${encodeURIComponent(slug.slice(VALS_COMMUNITY_PREFIX.length))}`
-    : `https://www.vals.ai/benchmarks/${encodeURIComponent(slug)}`;
+  const community = slug.startsWith(VALS_COMMUNITY_PREFIX);
+  const segment = community ? slug.slice(VALS_COMMUNITY_PREFIX.length) : slug;
+  // URL parsing resolves `.` and `..` even when percent-encoded, and an empty
+  // segment is the index page, so none of them names a benchmark page.
+  if (segment === '' || segment === '.' || segment === '..') {
+    throw new Error(
+      `Vals slug ${JSON.stringify(slug)} names no benchmark page`,
+    );
+  }
+  return `https://www.vals.ai/${community ? 'community' : 'benchmarks'}/${encodeURIComponent(segment)}`;
 }
 
 export type ValsSourceRole = 'ORGANIZER' | 'INDEPENDENT';

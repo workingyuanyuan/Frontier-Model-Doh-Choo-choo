@@ -13,25 +13,39 @@ describe('valsPageUrl properties', () => {
   const slugText = fc.oneof(
     fc.string({ unit: 'grapheme', maxLength: 12 }),
     fc.stringMatching(/^[a-z0-9_./?#%& -]{0,12}$/u),
-    fc.constantFrom('a/b', '../index', '?x=1', '#top', 'gpqa', 'a b'),
+    fc.constantFrom(
+      'a/b',
+      '../index',
+      '?x=1',
+      '#top',
+      'gpqa',
+      'a b',
+      '.',
+      '..',
+      '',
+    ),
   );
   const slug = fc
     .tuple(fc.boolean(), slugText)
     .map(([community, text]) =>
       community ? `${VALS_COMMUNITY_PREFIX}${text}` : text,
-    )
-    // A slug that is exactly `.` or `..` is still resolved as a dot segment
-    // (reported separately); every other slug must stay one path segment.
-    .filter((value) => {
-      const rest = value.startsWith(VALS_COMMUNITY_PREFIX)
-        ? value.slice(VALS_COMMUNITY_PREFIX.length)
-        : value;
-      return rest !== '.' && rest !== '..';
-    });
+    );
+  const pageSegment = (value: string) =>
+    value.startsWith(VALS_COMMUNITY_PREFIX)
+      ? value.slice(VALS_COMMUNITY_PREFIX.length)
+      : value;
+  // URL parsing resolves `.` and `..` even when percent-encoded, and an empty
+  // segment is the index page: such slugs must be refused, not fetched.
+  const isDotOrEmpty = (value: string) =>
+    ['', '.', '..'].includes(pageSegment(value));
 
-  it('keeps any scraped slug inside one path segment on www.vals.ai, with no query or fragment (fix 5261df4-h)', () => {
+  it('keeps any scraped slug inside one path segment on www.vals.ai, with no query or fragment, and refuses dot or empty slugs (fix 5261df4-h)', () => {
     fc.assert(
       fc.property(slug, (value) => {
+        if (isDotOrEmpty(value)) {
+          expect(() => valsPageUrl(value)).toThrow(/names no benchmark page/u);
+          return;
+        }
         const url = new URL(valsPageUrl(value));
         const community = value.startsWith(VALS_COMMUNITY_PREFIX);
         expect(url.origin).toBe('https://www.vals.ai');
@@ -39,13 +53,11 @@ describe('valsPageUrl properties', () => {
         expect(url.hash).toBe('');
         const match = /^\/(benchmarks|community)\/([^/]*)$/u.exec(url.pathname);
         expect(match?.[1]).toBe(community ? 'community' : 'benchmarks');
-        expect(decodeURIComponent(match![2]!)).toBe(
-          community ? value.slice(VALS_COMMUNITY_PREFIX.length) : value,
-        );
+        expect(decodeURIComponent(match![2]!)).toBe(pageSegment(value));
       }),
       {
         // Slugs that changed the fetched URL when interpolated unencoded.
-        examples: [['a/b'], ['../index'], ['?x=1'], ['#top']],
+        examples: [['a/b'], ['../index'], ['?x=1'], ['#top'], ['..'], ['.']],
       },
     );
   });
