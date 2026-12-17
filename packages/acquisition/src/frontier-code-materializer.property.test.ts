@@ -1,12 +1,18 @@
 // Regression properties for the FrontierCode materializer. Each property names
 // the fix commit it guards; docs/testing/regression-properties.md maps every fix.
+import { createHash } from 'node:crypto';
+
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 
 import {
+  FRONTIER_CODE_DATA_URL,
+  acquireFrontierCode11Export,
+  materializeFrontierCode11,
   materializeFrontierCode20,
   type MaterializeFrontierCode20Context,
 } from './frontier-code-materializer.js';
+import { HttpStatusError } from './source-processing.js';
 import { LEGAL_SOURCE_EFFORTS, slugify } from './materializer-utils.js';
 
 const names = [
@@ -121,6 +127,275 @@ describe('FrontierCode materializer properties', () => {
       ),
       // The sampling key that became profile thinking-machines-inkling-0-99.
       { examples: [[['0.99', 'na']]] },
+    );
+  });
+});
+
+/** A FrontierCode 1.1 export: per model, its effort keys and Main costs. */
+type V11Model = { keys: readonly string[]; costs: readonly boolean[] };
+const v11Payload = (models: ReadonlyMap<string, V11Model>) => {
+  const entries = [...models];
+  return JSON.stringify({
+    v1_1: {
+      models: entries.map(([name]) => name),
+      harness: Object.fromEntries(entries.map(([name]) => [name, 'harness'])),
+      efforts: Object.fromEntries(
+        entries.map(([name, { keys }]) => [name, keys]),
+      ),
+      data: Object.fromEntries(
+        entries.map(([name, { keys, costs }]) => [
+          name,
+          Object.fromEntries(
+            keys.map((key, index) => [
+              key,
+              {
+                main: {
+                  new_score: (index + 1) / 10,
+                  cost: costs[index] ? index + 0.5 : null,
+                },
+              },
+            ]),
+          ),
+        ]),
+      ),
+    },
+  });
+};
+
+describe('FrontierCode 1.1 preservation properties', () => {
+  const SUBJECTS = ['GPT-5.6 Terra', 'Mistral Large 4 Preview', 'Zzq Unlisted'];
+  const OTHERS: ReadonlyArray<readonly [string, V11Model]> = [
+    ['Claude Opus 5', { keys: ['high'], costs: [true] }],
+    ['Kimi K3', { keys: ['none'], costs: [true] }],
+  ];
+  const KEYS = ['high', 'none', 'low', 'max', 'na'];
+  const old = {
+    dataEvidenceId: `sha256:${'d'.repeat(64)}`,
+    observedAt: '2026-10-27T00:00:00.000Z',
+  };
+  const now = {
+    dataEvidenceId: `sha256:${'a'.repeat(64)}`,
+    observedAt: '2026-10-28T00:00:00.000Z',
+  };
+
+  /** The previous export's keys for the subject, and what today's keeps. */
+  const scenario = fc
+    .tuple(
+      fc.constantFrom(...SUBJECTS),
+      fc.uniqueArray(fc.constantFrom(...KEYS), { minLength: 1, maxLength: 4 }),
+    )
+    .chain(([subject, keys]) =>
+      fc.record({
+        subject: fc.constant(subject),
+        before: fc.constant(keys),
+        // null: the export dropped the model.
+        after: fc.option(
+          fc.subarray(keys, { minLength: 1 }).chain((kept) =>
+            fc.record({
+              keys: fc.constant(kept),
+              costs: fc.array(fc.boolean(), {
+                minLength: kept.length,
+                maxLength: kept.length,
+              }),
+            }),
+          ),
+        ),
+        staleRows: fc.boolean(),
+      }),
+    );
+
+  /** As if captured before the catalog knew the model and before `none`
+   * meant non-reasoning. */
+  const stale = <
+    T extends {
+      model: { canonicalModelId: string | null; profileId: string | null };
+      profile: { effort: string | null };
+    },
+  >(
+    row: T,
+  ): T => ({
+    ...row,
+    model: { ...row.model, canonicalModelId: null, profileId: null },
+    profile: { ...row.profile, effort: null },
+  });
+
+  it('gives every preserved row the identity and effort a fresh row would get, whatever identity it was stored with, keeping score, cost and evidence (fix 55c0f7d-b)', () => {
+    fc.assert(
+      fc.property(scenario, ({ subject, before, after, staleRows }) => {
+        const exportOf = (model: V11Model | null) =>
+          v11Payload(
+            new Map([
+              ...OTHERS,
+              ...(model === null ? [] : [[subject, model] as const]),
+            ]),
+          );
+        const fullModel = { keys: before, costs: before.map(() => true) };
+        const previous = materializeFrontierCode11(exportOf(fullModel), old, {
+          candidates: [],
+          costs: [],
+        });
+        const stored = staleRows
+          ? {
+              candidates: previous.candidates.map(stale),
+              costs: previous.costs.map(stale),
+            }
+          : previous;
+        const today = exportOf(after);
+        const result = materializeFrontierCode11(today, now, stored);
+
+        // The identity a row was stored with never matters.
+        const fromFresh = materializeFrontierCode11(today, now, previous);
+        expect(result.candidates).toEqual(fromFresh.candidates);
+        expect(result.costs).toEqual(fromFresh.costs);
+
+        // A dropped model's rows are exactly its fresh rows from the export
+        // they came from.
+        const ofSubject = <T extends { model: { rawName: string } }>(
+          rows: readonly T[],
+        ) => rows.filter(({ model }) => model.rawName === subject);
+        if (after === null) {
+          expect(ofSubject(result.candidates)).toEqual(
+            ofSubject(previous.candidates),
+          );
+          expect(ofSubject(result.costs)).toEqual(ofSubject(previous.costs));
+        }
+
+        // A score and a cost of one configuration always share identity.
+        const configuration = (id: string) => id.split(':').at(-1)!;
+        const scores = new Map(
+          result.candidates.map((row) => [configuration(row.id), row]),
+        );
+        for (const cost of result.costs) {
+          const score = scores.get(configuration(cost.id));
+          expect(cost.profile.effort).toBe(score!.profile.effort);
+          expect(cost.model).toEqual(score!.model);
+        }
+      }),
+      {
+        // The `none` row captured before it meant non-reasoning stayed null,
+        // and a model registered later never reached its preserved rows.
+        examples: [
+          [
+            {
+              subject: 'Mistral Large 4 Preview',
+              before: ['high', 'none'],
+              after: null,
+              staleRows: true,
+            },
+          ],
+          // The export keeps only `none`, without its cost.
+          [
+            {
+              subject: 'GPT-5.6 Terra',
+              before: ['high', 'none'],
+              after: { keys: ['none'], costs: [false] },
+              staleRows: false,
+            },
+          ],
+        ],
+      },
+    );
+  });
+});
+
+describe('acquireFrontierCode11Export properties', () => {
+  const OTHER_URL = 'https://example.test/other.json';
+  const hash = (bytes: Uint8Array) =>
+    `sha256:${createHash('sha256').update(bytes).digest('hex')}`;
+
+  const capture = fc.record({
+    url: fc.constantFrom(FRONTIER_CODE_DATA_URL, OTHER_URL),
+    day: fc.integer({ min: 1, max: 28 }),
+    content: fc.stringMatching(/^[a-z]{1,8}$/u),
+    tampered: fc.boolean(),
+  });
+  const outcome = fc.oneof(
+    fc.constant({ kind: 'ok' as const }),
+    fc
+      .integer({ min: 100, max: 599 })
+      .map((status) => ({ kind: 'http' as const, status })),
+    fc
+      .constantFrom(404, 410)
+      .map((status) => ({ kind: 'http' as const, status })),
+    fc.constant({ kind: 'network' as const }),
+  );
+
+  it('reuses the newest intact saved 1.1 capture exactly when the export answers 404 or 410, and passes every other outcome through (fix af3b7e4)', async () => {
+    await fc.assert(
+      fc.asyncProperty(
+        outcome,
+        fc.uniqueArray(capture, { maxLength: 5, selector: ({ day }) => day }),
+        async (result, captures) => {
+          const saved = captures.map(({ url, day, content }, index) => ({
+            id: `capture-${index}`,
+            requestUrl: url,
+            retrievedAt: `2026-10-${String(day).padStart(2, '0')}T00:00:00.000Z`,
+            artifactPath: `artifact-${index}`,
+            sha256: hash(new TextEncoder().encode(content)),
+          }));
+          const read = async (path: string) => {
+            const index = Number(path.split('-')[1]);
+            const { content, tampered } = captures[index]!;
+            return new TextEncoder().encode(tampered ? `${content}!` : content);
+          };
+          const fresh = {
+            bytes: new Uint8Array([1]),
+            evidence: { ...saved[0]!, id: 'fresh' },
+          };
+          const run = acquireFrontierCode11Export(
+            async () => {
+              if (result.kind === 'ok') return fresh;
+              if (result.kind === 'http')
+                throw new HttpStatusError(
+                  `HTTP ${result.status}`,
+                  result.status,
+                );
+              throw new Error('socket hang up');
+            },
+            saved,
+            read,
+          );
+          const newest = saved
+            .map((record, index) => ({ record, index }))
+            .filter(
+              ({ record }) => record.requestUrl === FRONTIER_CODE_DATA_URL,
+            )
+            .toSorted((a, b) =>
+              b.record.retrievedAt.localeCompare(a.record.retrievedAt),
+            )[0];
+          if (result.kind === 'ok') {
+            expect(await run).toEqual({ ...fresh, goneStatus: null });
+          } else if (
+            result.kind === 'http' &&
+            [404, 410].includes(result.status) &&
+            newest !== undefined &&
+            !captures[newest.index]!.tampered
+          ) {
+            const reused = await run;
+            expect(reused.goneStatus).toBe(result.status);
+            expect(reused.evidence).toBe(newest.record);
+            expect(hash(reused.bytes)).toBe(newest.record.sha256);
+          } else {
+            await expect(run).rejects.toThrow();
+          }
+        },
+      ),
+      {
+        // A 404 on the 1.1 export aborted the refresh, blocking 2.0 too.
+        examples: [
+          [
+            { kind: 'http', status: 404 },
+            [
+              {
+                url: FRONTIER_CODE_DATA_URL,
+                day: 2,
+                content: 'abc',
+                tampered: false,
+              },
+            ],
+          ],
+        ],
+      },
     );
   });
 });

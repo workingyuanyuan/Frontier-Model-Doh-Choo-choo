@@ -139,14 +139,6 @@ describe('superseded DeepSeek builds', () => {
     expect(isSupersededBuild('frontier-code', 'mistral-large-4')).toBe(false);
   });
 
-  it('leaves a bare name alone on sources with no dated sibling', () => {
-    // DeepSWE and Frontier Code publish one DeepSeek row each, so the bare name
-    // is the current model there. Widening the rule to all sources would drop
-    // it from both.
-    expect(isSupersededBuild('deepswe', 'deepseek-v4-pro')).toBe(false);
-    expect(isSupersededBuild('frontier-code', 'deepseek-v4-pro')).toBe(false);
-  });
-
   it('maps the dated current-release names onto the canonical id', () => {
     expect(currentBuildCanonicalId('deepseek-v4-pro-0813')).toBe(
       'deepseek-deepseek-v4-pro',

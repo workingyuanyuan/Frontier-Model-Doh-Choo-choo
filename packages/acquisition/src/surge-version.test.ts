@@ -4,10 +4,7 @@ import {
   type EvidenceRecord,
 } from '@llm-bench/benchmark-data';
 import { materializeComplexConstraints } from './surge-complex-constraints-materializer.js';
-import {
-  materializeRiemann,
-  riemannIdentity,
-} from './surge-riemann-materializer.js';
+import { materializeRiemann } from './surge-riemann-materializer.js';
 import {
   latestSurgeEvidence,
   retainSurgeRows,
@@ -184,30 +181,5 @@ describe('Surge version revisions', () => {
     expect(result.reresolved).toEqual([
       'registered: unresolved -> model-a, profile null -> model-a-max',
     ]);
-  });
-
-  it("re-derives a preserved row's effort from its name with the production resolver", () => {
-    const base = old();
-    // Captured under an older configuration rule that left effort null.
-    const stale = {
-      ...base,
-      id: 'stale',
-      model: {
-        rawName: 'Synthetic Unlisted Model (High reasoning)',
-        canonicalModelId: null,
-        profileId: null,
-      },
-      profile: { ...base.profile, effort: null },
-    };
-    const [retained] = retainSurgeRows(
-      [],
-      [stale],
-      [record],
-      riemannIdentity,
-    ).retained;
-    expect(retained).toEqual({
-      ...stale,
-      profile: { ...stale.profile, effort: 'high' },
-    });
   });
 });

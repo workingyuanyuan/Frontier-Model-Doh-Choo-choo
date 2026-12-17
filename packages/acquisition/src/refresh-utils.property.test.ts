@@ -1,12 +1,17 @@
-// Regression properties for generated metadata JSON. Each property names the
-// fix commit it guards; docs/testing/regression-properties.md maps every fix.
+// Regression properties for generated metadata JSON and refresh report
+// baselines. Each property names the fix commit it guards; docs/testing/regression-properties.md maps every fix.
 import { join } from 'node:path';
 
 import fc from 'fast-check';
 import { check, resolveConfig } from 'prettier';
 import { describe, expect, it } from 'vitest';
 
-import { formatMetadataJson, getWorkspaceRoot } from './refresh-utils.js';
+import {
+  formatMetadataJson,
+  getWorkspaceRoot,
+  previousSnapshotValue,
+  snapshotDeltaMarkdown,
+} from './refresh-utils.js';
 
 const SOURCE = join(getWorkspaceRoot(), 'data', 'sources', 'test');
 
@@ -90,6 +95,85 @@ describe('formatMetadataJson properties', () => {
               fallbackMethods: ['VISUAL'],
             },
             'manifest.json',
+          ],
+        ],
+      },
+    );
+  });
+});
+
+describe('previousSnapshotValue properties', () => {
+  /** Labels that share prefixes, as report rows do. */
+  const LABELS = [
+    'Candidate rows',
+    'Candidate rows excluded',
+    'Costs',
+    'Cost records',
+    'Leaderboard rows parsed',
+  ];
+  const deltaRows = fc.uniqueArray(
+    fc.record({
+      label: fc.constantFrom(...LABELS),
+      previous: fc.nat({ max: 5000 }),
+      refreshed: fc.nat({ max: 5000 }),
+    }),
+    { maxLength: LABELS.length, selector: ({ label }) => label },
+  );
+  /** Pad every table cell as a Markdown formatter aligning columns would. */
+  const padded = (report: string, pads: readonly number[]) =>
+    report
+      .split('\n')
+      .map((line, row) =>
+        line.startsWith('|')
+          ? line
+              .split('|')
+              .map((cell, column) =>
+                column === 0 || cell === ''
+                  ? cell
+                  : ` ${cell.trim()}${' '.repeat(pads[(row + column) % pads.length] ?? 0)} `,
+              )
+              .join('|')
+          : line,
+      )
+      .join('\n');
+
+  it('reads back the Refreshed value the previous run wrote for a label, zero included, whatever the padding or neighbouring rows, and the fallback otherwise (fix e36be82-b)', () => {
+    fc.assert(
+      fc.property(
+        deltaRows,
+        // The same labels in a two-column count table of the same report.
+        fc.array(fc.tuple(fc.constantFrom(...LABELS), fc.nat({ max: 5000 })), {
+          maxLength: 3,
+        }),
+        fc.array(fc.nat({ max: 6 }), { minLength: 1, maxLength: 5 }),
+        fc.constantFrom(...LABELS),
+        fc.integer({ min: -1, max: 99 }),
+        (rows, counts, pads, label, fallback) => {
+          const report = padded(
+            [
+              '| Check | Count |',
+              '|---|---:|',
+              ...counts.map(([name, count]) => `| ${name} | ${count} |`),
+              '',
+              snapshotDeltaMarkdown(rows),
+            ].join('\n'),
+            pads,
+          );
+          const row = rows.find((entry) => entry.label === label);
+          expect(previousSnapshotValue(report, label, fallback)).toBe(
+            row === undefined ? fallback : row.refreshed,
+          );
+        },
+      ),
+      {
+        // The Previous column was read: the baseline was two runs stale.
+        examples: [
+          [
+            [{ label: 'Candidate rows', previous: 1223, refreshed: 1167 }],
+            [],
+            [0],
+            'Candidate rows',
+            0,
           ],
         ],
       },

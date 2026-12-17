@@ -1,10 +1,6 @@
-import { createHash } from 'node:crypto';
-
 import { describe, expect, it } from 'vitest';
 
-import { HttpStatusError } from './source-processing.js';
 import {
-  acquireFrontierCode11Export,
   assertFrontierCode11Unchanged,
   FRONTIER_CODE_1_1_COST_SUPERSEDED_REASON,
   FRONTIER_CODE_2_0_DATA_URL,
@@ -299,61 +295,6 @@ describe('Frontier Code materializer', () => {
     ).toBe(true);
     expect(result.reresolvedIdentities).toHaveLength(4);
     expect(result.unresolvedModels).not.toContain(removed);
-  });
-
-  it('gives a preserved cost the same effort as its score when the export keeps the model', () => {
-    const model = 'GPT-5.6 Terra';
-    const full = JSON.parse(v11Payload) as {
-      v1_1: ReturnType<typeof version>;
-    };
-    const withEfforts = (
-      efforts: string[],
-      data: Record<
-        string,
-        { main: { new_score: number; cost: number | null } }
-      >,
-    ) => ({
-      v1_1: {
-        ...full.v1_1,
-        efforts: { ...full.v1_1.efforts, [model]: efforts },
-        data: { ...full.v1_1.data, [model]: data },
-      },
-    });
-    const previous = materializeFrontierCode11(
-      JSON.stringify(
-        withEfforts(['high', 'none'], {
-          high: { main: { new_score: 0.5, cost: 1 } },
-          none: { main: { new_score: 0.2, cost: 0.1 } },
-        }),
-      ),
-      { dataEvidenceId: oldEvidenceId, observedAt },
-      noPrevious,
-    );
-    // Upstream keeps only the `none` score, without its cost.
-    const result = materializeFrontierCode11(
-      JSON.stringify(
-        withEfforts(['none'], {
-          none: { main: { new_score: 0.2, cost: null } },
-        }),
-      ),
-      { dataEvidenceId: evidenceId, observedAt },
-      previous,
-    );
-    const effortOf = (
-      rows: readonly { id: string; profile: { effort: string | null } }[],
-      id: string,
-    ) => rows.find((row) => row.id === id)?.profile.effort;
-    expect(
-      effortOf(
-        result.costs,
-        'frontier-code:mean-rollout-cost:gpt-5-6-terra-none',
-      ),
-    ).toBe(
-      effortOf(
-        result.candidates,
-        'frontier-code:frontier-code-1-1:gpt-5-6-terra-none',
-      ),
-    );
   });
 
   it('excludes 1.1 costs preserved from an INCLUDED snapshot and still gates their values', () => {
@@ -726,51 +667,6 @@ describe('Frontier Code materializer', () => {
     expect(result.validationReport).toContain(
       'Models removed upstream and preserved unchanged: GPT-5.6 Terra.',
     );
-  });
-
-  it('reuses the latest saved 1.1 capture only when the export is gone (404/410)', async () => {
-    const bytes = new TextEncoder().encode(v11Payload);
-    const capture = (
-      id: string,
-      retrievedAt: string,
-      artifactPath: string,
-    ) => ({
-      id,
-      sha256: `sha256:${createHash('sha256').update(bytes).digest('hex')}`,
-      requestUrl: FRONTIER_CODE_DATA_URL,
-      retrievedAt,
-      artifactPath,
-    });
-    const saved = [
-      capture(evidenceId, observedAt, 'latest.json'),
-      capture(oldEvidenceId, '2026-10-27T00:00:00.000Z', 'old.json'),
-    ];
-    const failWith = (status: number) => () =>
-      Promise.reject(new HttpStatusError(`HTTP ${status}`, status));
-    const read = async (path: string) =>
-      path === 'latest.json' ? bytes : new Uint8Array();
-
-    for (const status of [404, 410]) {
-      const result = await acquireFrontierCode11Export(
-        failWith(status),
-        saved,
-        read,
-      );
-      expect(result.goneStatus).toBe(status);
-      expect(result.evidence).toBe(saved[0]);
-      expect(result.bytes).toBe(bytes);
-    }
-    await expect(
-      acquireFrontierCode11Export(failWith(500), saved, read),
-    ).rejects.toThrow('HTTP 500');
-    await expect(
-      acquireFrontierCode11Export(failWith(404), [], read),
-    ).rejects.toThrow(/no saved FrontierCode 1.1 capture/u);
-    await expect(
-      acquireFrontierCode11Export(failWith(404), saved, async () =>
-        new TextEncoder().encode('tampered'),
-      ),
-    ).rejects.toThrow(/hashes to/u);
   });
 
   it('rejects 1.1 value changes offline and only accepts them online with a hint', () => {
