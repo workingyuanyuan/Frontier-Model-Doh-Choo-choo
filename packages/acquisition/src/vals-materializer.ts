@@ -269,10 +269,13 @@ export function extractValsBenchmarkSlugs(indexHtml: string): string[] {
   for (const match of indexHtml.matchAll(
     /href=["']\/(benchmarks|community)\/([^"'/?#]+)["']/gu,
   )) {
-    if (match[2])
-      slugs.add(
-        `${match[1] === 'community' ? VALS_COMMUNITY_PREFIX : ''}${decodeURIComponent(match[2])}`,
-      );
+    const segment = match[2] ? decodeURIComponent(match[2]) : '';
+    // A `.` or `..` link names the index or the site root, not a benchmark
+    // page, and valsPageUrl refuses it.
+    if (segment === '' || segment === '.' || segment === '..') continue;
+    slugs.add(
+      `${match[1] === 'community' ? VALS_COMMUNITY_PREFIX : ''}${segment}`,
+    );
   }
   return [...slugs].toSorted((left, right) => left.localeCompare(right));
 }

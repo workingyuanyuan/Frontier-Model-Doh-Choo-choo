@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 import {
   VALS_COMMUNITY_PREFIX,
   extractValsBenchmarkDataUrl,
+  extractValsBenchmarkSlugs,
   valsPageUrl,
 } from './vals-materializer.js';
 
@@ -59,6 +60,29 @@ describe('valsPageUrl properties', () => {
         // Slugs that changed the fetched URL when interpolated unencoded.
         examples: [['a/b'], ['../index'], ['?x=1'], ['#top'], ['..'], ['.']],
       },
+    );
+  });
+});
+
+describe('extractValsBenchmarkSlugs properties', () => {
+  const link = fc
+    .tuple(
+      fc.constantFrom('benchmarks', 'community'),
+      fc.oneof(
+        fc.constantFrom('.', '..', '%2e', '%2E%2e', 'gpqa', 'a%20b'),
+        fc.stringMatching(/^[a-z0-9_.-]{1,10}$/u),
+      ),
+    )
+    .map(([kind, segment]) => `<a href="/${kind}/${segment}">x</a>`);
+
+  it('enumerates only slugs that name a benchmark page, so one stray link never aborts a refresh (fix ae02d46)', () => {
+    fc.assert(
+      fc.property(fc.array(link, { maxLength: 8 }), (links) => {
+        for (const slug of extractValsBenchmarkSlugs(links.join('\n'))) {
+          expect(() => valsPageUrl(slug)).not.toThrow();
+        }
+      }),
+      { examples: [[['<a href="/benchmarks/.">x</a>']]] },
     );
   });
 });
