@@ -251,22 +251,23 @@ describe('ARC Prize report properties', () => {
         (rows, otherSplits) => {
           const names = rows.map(([model, suffix]) => `${model}${suffix}`);
           const result = materialize(names, otherSplits);
+          // Counted from the generated rows, not from the result: the catalog
+          // knows every RESOLVED model and none of the UNRESOLVED ones.
+          const unresolvedRows = rows.filter(([model]) =>
+            UNRESOLVED.includes(model),
+          );
+          const resolved = names.length - unresolvedRows.length;
           const unresolvedNames = new Set(
-            names.filter(
-              (name) =>
-                resolveCatalogModel(stripTrailingConfiguration(name))
-                  .canonicalModelId === null,
-            ),
+            unresolvedRows.map(([model, suffix]) => `${model}${suffix}`),
           );
           expect(result.v2PromotedRows).toBe(names.length);
-          expect(result.resolvedRowsCount + result.unresolvedRowsCount).toBe(
-            names.length,
-          );
+          expect(result.resolvedRowsCount).toBe(resolved);
+          expect(result.unresolvedRowsCount).toBe(unresolvedRows.length);
           expect(result.unresolvedModels).toEqual(
             [...unresolvedNames].toSorted((a, b) => a.localeCompare(b)),
           );
           expect(result.validationReport).toContain(
-            `Exact catalog resolution succeeded for ${result.resolvedRowsCount}/${names.length} promoted rows (${result.unresolvedRowsCount} unresolved rows across ${unresolvedNames.size} distinct model names).`,
+            `Exact catalog resolution succeeded for ${resolved}/${names.length} promoted rows (${unresolvedRows.length} unresolved rows across ${unresolvedNames.size} distinct model names).`,
           );
         },
       ),

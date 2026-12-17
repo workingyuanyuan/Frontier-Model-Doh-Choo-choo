@@ -562,6 +562,15 @@ const duplicateMeasurement = measurement.chain((spec) =>
     sourceRole,
   })),
 );
+/** Rows of one key and one standing; scores crowd onto two values. */
+const tiedMeasurement = fc
+  .tuple(duplicateMeasurement, fc.constantFrom(50, 60))
+  .map(([spec, rawScore]) => ({
+    ...spec,
+    sourceRole: 'INDEPENDENT',
+    acquisitionStatus: 'FULL' as const,
+    rawScore,
+  }));
 type MeasurementSpec =
   typeof measurement extends fc.Arbitrary<infer T> ? T : never;
 const measurementRows = (specs: readonly MeasurementSpec[]) =>
@@ -592,6 +601,41 @@ const measurementRows = (specs: readonly MeasurementSpec[]) =>
       sourcePublishedAt: spec.published,
     }),
   );
+/** Distinct measurements come from another source or another harness. */
+const measurementOrigin = (row: CandidateResult) =>
+  JSON.stringify([
+    row.sourceId,
+    (row.profile.harness ?? '').trim().toLowerCase(),
+  ]);
+/** The higher score wins, read from the normalized score when published. */
+const comparable = (row: CandidateResult) =>
+  row.normalizedScore ??
+  (row.metric.higherIsBetter ? row.rawScore : -row.rawScore);
+const publishedOrObserved = (row: CandidateResult) =>
+  row.sourcePublishedAt ?? row.observedAt;
+const latest = (rows: readonly CandidateResult[]) =>
+  rows.map(publishedOrObserved).toSorted().at(-1);
+/**
+ * Among rows of equal standing, distinct measurements go to the higher score
+ * and then the later publication; rows of one measurement go to the later
+ * publication. (A mix of both kinds has no order-free answer, so it is left
+ * to the standing check.)
+ */
+const expectTieBreak = (
+  winner: CandidateResult,
+  tied: readonly CandidateResult[],
+) => {
+  const origins = new Set(tied.map(measurementOrigin));
+  if (origins.size === tied.length) {
+    const top = Math.max(...tied.map(comparable));
+    expect(comparable(winner)).toBe(top);
+    expect(publishedOrObserved(winner)).toBe(
+      latest(tied.filter((row) => comparable(row) === top)),
+    );
+  } else if (origins.size === 1) {
+    expect(publishedOrObserved(winner)).toBe(latest(tied));
+  }
+};
 const eligibleForSelection = (row: CandidateResult) =>
   row.inclusion === 'INCLUDED' &&
   row.model.canonicalModelId !== null &&
@@ -604,6 +648,22 @@ describe('selectCurrentResults properties', () => {
         fc.oneof(
           fc.array(measurement, { maxLength: 14 }),
           fc.array(duplicateMeasurement, { maxLength: 6 }),
+          // Equal standing, so only the tie-break decides: one source's
+          // rows, or distinct measurements that often share a score.
+          fc.array(
+            tiedMeasurement.map((spec) => ({
+              ...spec,
+              sourceId: 'epoch' as const,
+              harness: null,
+            })),
+            { minLength: 2, maxLength: 4 },
+          ),
+          fc.uniqueArray(tiedMeasurement, {
+            minLength: 2,
+            maxLength: 4,
+            selector: ({ sourceId, harness }) =>
+              `${sourceId}|${(harness ?? '').trim().toLowerCase()}`,
+          }),
         ),
         fc.array(fc.integer(), { minLength: 14, maxLength: 14 }),
         (specs, order) => {
@@ -624,6 +684,14 @@ describe('selectCurrentResults properties', () => {
                 .map(standing),
             );
             expect(standing(row)).toBe(best);
+            expectTieBreak(
+              row,
+              eligible.filter(
+                (other) =>
+                  resultKey(other) === resultKey(row) &&
+                  standing(other) === best,
+              ),
+            );
           }
           const reordered = selectCurrentResults(permute(rows, order));
           expect(reordered.map(resultKey)).toEqual(keys);

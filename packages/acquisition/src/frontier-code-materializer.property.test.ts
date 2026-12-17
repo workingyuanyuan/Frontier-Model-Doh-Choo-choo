@@ -219,6 +219,18 @@ describe('FrontierCode 1.1 preservation properties', () => {
     profile: { ...row.profile, effort: null },
   });
 
+  /** The export's effort key a row was read from, as its locator names it. */
+  const rawKeyOf = (row: {
+    provenance: Record<string, { locator: string } | undefined>;
+  }): string => {
+    const locator = Object.values(row.provenance).find((entry) =>
+      entry?.locator.includes('.main.'),
+    )!.locator;
+    return JSON.parse(
+      /\]\[("(?:[^"\\]|\\.)*")\]\.main\./u.exec(locator)![1]!,
+    ) as string;
+  };
+
   it('gives every preserved row the identity and effort a fresh row would get, whatever identity it was stored with, keeping score, cost and evidence (fix 55c0f7d-b)', () => {
     fc.assert(
       fc.property(scenario, ({ subject, before, after, staleRows }) => {
@@ -258,6 +270,33 @@ describe('FrontierCode 1.1 preservation properties', () => {
             ofSubject(previous.candidates),
           );
           expect(ofSubject(result.costs)).toEqual(ofSubject(previous.costs));
+        } else {
+          // Every configuration the previous export scored and priced keeps
+          // a score and a cost: today's value where the export still
+          // publishes it, otherwise the stored one.
+          const byKey = <
+            T extends {
+              model: { rawName: string };
+              provenance: Record<string, { locator: string } | undefined>;
+            },
+          >(
+            rows: readonly T[],
+            value: (row: T) => number | null,
+          ) =>
+            new Map(ofSubject(rows).map((row) => [rawKeyOf(row), value(row)]));
+          const scores = byKey(result.candidates, (row) => row.rawScore);
+          const costs = byKey(result.costs, (row) => row.cost);
+          before.forEach((key, index) => {
+            const today = after.keys.indexOf(key);
+            expect(scores.get(key)).toBe(
+              today === -1 ? (index + 1) / 10 : (today + 1) / 10,
+            );
+            expect(costs.get(key)).toBe(
+              today !== -1 && after.costs[today] ? today + 0.5 : index + 0.5,
+            );
+          });
+          expect([...scores.keys()].toSorted()).toEqual(before.toSorted());
+          expect([...costs.keys()].toSorted()).toEqual(before.toSorted());
         }
 
         // A score and a cost of one configuration always share identity.

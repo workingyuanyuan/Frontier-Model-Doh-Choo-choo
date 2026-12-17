@@ -342,8 +342,10 @@ const slugBuild = (slug: string): fc.Arbitrary<SlugBuild> =>
             statement:
               tier === null
                 ? fc.constant(null)
-                : // Half the rows state nothing and must take the tier.
-                  fc.option(statementOf(tier), { nil: null, freq: 1 }),
+                : // Half the rows state nothing and must take the tier; the
+                  // rest state it again, in any spelling. (fast-check weighs
+                  // the value against nil as freq - 1 to 1.)
+                  fc.option(statementOf(tier), { nil: null, freq: 2 }),
             score: fc.option(score, { nil: null }),
             cost: fc.boolean(),
             decoy: fc.option(fc.constantFrom(...TIERS), { nil: null }),
@@ -1504,11 +1506,45 @@ describe('Artificial Analysis observation properties', () => {
             })),
           }));
           const result = materializeArtificialAnalysisRsc(toPages(entries));
-          for (const candidate of result.candidates.filter(
+          const targeted = result.candidates.filter(
             ({ benchmarkId, metric }) =>
               (benchmarkId === 'aa-omniscience' && metric.id === 'accuracy') ||
               benchmarkId === 'aa-briefcase',
-          )) {
+          );
+          // The locator check below must not pass on an empty list. A rubric
+          // is read from any row of the profile that carries one; accuracy
+          // only from the page the row is credited to, so a profile is owed
+          // an accuracy row when every row of it carries one, and may have
+          // one only when some row does.
+          const rowsOf = (slug: string) =>
+            pages.flatMap(({ rows }) =>
+              rows.filter((row) => row.slug === slug),
+            );
+          const slugs = [
+            ...new Set(
+              pages.flatMap(({ rows }) => rows.map(({ slug }) => slug)),
+            ),
+          ].toSorted();
+          const hasAccuracy = (row: { accuracy: Shape }) =>
+            row.accuracy !== 'none';
+          const hasRubric = (row: { rubric: Shape }) =>
+            row.rubric === 'breakdown' || row.rubric === 'nested';
+          const emitted = (benchmarkId: string) =>
+            targeted
+              .filter((candidate) => candidate.benchmarkId === benchmarkId)
+              .map(candidateSlug)
+              .toSorted();
+          expect(emitted('aa-briefcase')).toEqual(
+            slugs.filter((slug) => rowsOf(slug).some(hasRubric)),
+          );
+          const accuracy = emitted('aa-omniscience');
+          slugs
+            .filter((slug) => rowsOf(slug).every(hasAccuracy))
+            .forEach((slug) => expect(accuracy).toContain(slug));
+          accuracy.forEach((slug) =>
+            expect(rowsOf(slug).some(hasAccuracy)).toBe(true),
+          );
+          for (const candidate of targeted) {
             const page = entries.find(
               ({ evidence }) =>
                 evidenceIdOf(evidence) === candidate.evidenceIds[0],
@@ -2454,6 +2490,27 @@ describe('Artificial Analysis replay properties', () => {
         );
         expect(rebuilt.retention.candidates).toEqual(
           refreshed.retention.candidates,
+        );
+        // Parity must not hold by both sides dropping the baseline: every
+        // stored row of a profile today's capture still shows is carried
+        // forward, and no other.
+        const shown = new Set<string>([
+          ...input.models,
+          ...input.evaluations.flatMap(({ carries }) => carries),
+          ...input.details.flatMap(
+            ({ body }) => input.bodies[body % input.bodies.length]!,
+          ),
+        ]);
+        const baselineIds = new Set(baseline.map(({ id }) => id));
+        expect(
+          rebuilt.retention.candidates
+            .filter(({ id }) => baselineIds.has(id))
+            .map(({ id }) => id),
+        ).toEqual(
+          baseline
+            .filter(({ id }) => shown.has(id.split(':').at(-1)!))
+            .map(({ id }) => id)
+            .toSorted((left, right) => left.localeCompare(right)),
         );
       }),
       {

@@ -2,7 +2,7 @@
 // names the fix commit it guards; docs/REGRESSION_PROPERTIES.md maps
 // every fix. No real request is made: DNS and transport are injected.
 import type { IncomingMessage } from 'node:http';
-import { PassThrough } from 'node:stream';
+import { PassThrough, Readable } from 'node:stream';
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 
@@ -160,6 +160,29 @@ function response(
   const stream = new PassThrough();
   Object.assign(stream, { statusCode: status, headers });
   stream.end(body);
+  return stream as unknown as IncomingMessage;
+}
+
+/** A body the transport delivers in the given chunks, one per read. */
+interface Body {
+  chunks: number[];
+  declared: boolean;
+}
+const sizeOf = ({ chunks }: Body) => chunks.reduce((sum, n) => sum + n, 0);
+const bodyArb: fc.Arbitrary<Body> = fc.record({
+  chunks: fc.array(fc.integer({ min: 1, max: 4 }), { maxLength: 4 }),
+  declared: fc.boolean(),
+});
+function chunkedResponse(
+  chunks: readonly number[],
+  declared: boolean,
+): IncomingMessage {
+  const size = chunks.reduce((sum, n) => sum + n, 0);
+  const stream = Readable.from(chunks.map((n) => Buffer.from('x'.repeat(n))));
+  Object.assign(stream, {
+    statusCode: 200,
+    headers: declared ? { 'content-length': String(size) } : {},
+  });
   return stream as unknown as IncomingMessage;
 }
 
@@ -483,33 +506,41 @@ describe('AcquisitionClient destination properties', () => {
   });
 
   it('accepts a body only within the response limit and stops at the shared total, across concurrent requests (fix 5261df4-a)', async () => {
+    const client = (
+      bodies: readonly Body[],
+      responseBytes: number,
+      totalBytes: number,
+    ) =>
+      new AcquisitionClient(
+        new AcquisitionBudget({ responseBytes, totalBytes }),
+        async () => [{ address: '93.184.216.34', family: 4 }],
+        async (url) => {
+          const { chunks, declared } = bodies[Number(url.pathname.slice(1))]!;
+          return chunkedResponse(chunks, declared);
+        },
+      );
+    const urlOf = (index: number) => `https://s.example/${index}`;
     await fc.assert(
       fc.asyncProperty(
-        fc.array(
-          fc.record({
-            size: fc.integer({ min: 0, max: 20 }),
-            declared: fc.boolean(),
-          }),
-          { minLength: 1, maxLength: 6 },
-        ),
-        fc.integer({ min: 1, max: 15 }),
-        fc.integer({ min: 1, max: 40 }),
-        async (bodies, responseBytes, totalBytes) => {
-          const client = new AcquisitionClient(
-            new AcquisitionBudget({ responseBytes, totalBytes }),
-            async () => [{ address: '93.184.216.34', family: 4 }],
-            async (url) => {
-              const { size, declared } = bodies[Number(url.pathname.slice(1))]!;
-              return response(
-                'x'.repeat(size),
-                200,
-                declared ? { 'content-length': String(size) } : {},
+        fc.array(bodyArb, { minLength: 1, maxLength: 6 }),
+        fc.integer({ min: 1, max: 10 }),
+        fc.integer({ min: 1, max: 20 }),
+        fc.boolean(),
+        async (bodies, responseBytes, totalBytes, concurrent) => {
+          const acquisition = client(bodies, responseBytes, totalBytes);
+          const results: PromiseSettledResult<{ bytes: Uint8Array }>[] = [];
+          if (concurrent) {
+            results.push(
+              ...(await Promise.allSettled(
+                bodies.map((_, index) => acquisition.get(urlOf(index))),
+              )),
+            );
+          } else {
+            for (const [index] of bodies.entries())
+              results.push(
+                ...(await Promise.allSettled([acquisition.get(urlOf(index))])),
               );
-            },
-          );
-          const results = await Promise.allSettled(
-            bodies.map((_, index) => client.get(`https://s.example/${index}`)),
-          );
+          }
           const accepted = results.flatMap((result) =>
             result.status === 'fulfilled' ? [result.value.bytes.length] : [],
           );
@@ -519,28 +550,78 @@ describe('AcquisitionClient destination properties', () => {
           expect(
             accepted.reduce((sum, size) => sum + size, 0),
           ).toBeLessThanOrEqual(totalBytes);
-          bodies.forEach(({ size }, index) => {
-            if (size > responseBytes)
+          bodies.forEach((body, index) => {
+            if (sizeOf(body) > responseBytes)
               expect(results[index]!.status).toBe('rejected');
           });
-          const fitting = bodies.filter(({ size }) => size <= responseBytes);
-          if (fitting.reduce((sum, { size }) => sum + size, 0) <= totalBytes) {
+          // Whatever the interleaving, a body costs the run all its bytes, or
+          // for one refused as too large the chunks read before that; while
+          // those costs fit the total, every body within the limit is kept.
+          const cost = (body: Body) => {
+            if (body.declared && sizeOf(body) > responseBytes) return 0;
+            let read = 0;
+            for (const chunk of body.chunks) {
+              if (read + chunk > responseBytes) break;
+              read += chunk;
+            }
+            return read;
+          };
+          const fitting = bodies.filter(
+            (body) => sizeOf(body) <= responseBytes,
+          );
+          if (bodies.reduce((sum, body) => sum + cost(body), 0) <= totalBytes)
             expect(accepted).toHaveLength(fitting.length);
-          }
+          if (concurrent) return;
+          // One request at a time: every byte received counts against the
+          // run, including the chunks of a body later refused, and once the
+          // total is passed no body with content is accepted. (An empty body
+          // reads nothing, so whether it is refused then is left open.)
+          let used = 0;
+          bodies.forEach((body, index) => {
+            if (body.chunks.length === 0 && used > totalBytes) return;
+            const declaredTooLarge =
+              body.declared && sizeOf(body) > responseBytes;
+            let received = 0;
+            let ok = !declaredTooLarge;
+            for (const chunk of declaredTooLarge ? [] : body.chunks) {
+              received += chunk;
+              if (received > responseBytes) {
+                ok = false;
+                break;
+              }
+              used += chunk;
+              if (used > totalBytes) {
+                ok = false;
+                break;
+              }
+            }
+            expect(results[index]!.status).toBe(ok ? 'fulfilled' : 'rejected');
+          });
         },
       ),
       {
-        // Two individually small bodies that together exceed the run total.
         examples: [
+          // Two individually small bodies that together exceed the run total.
           [
             [
-              { size: 3, declared: false },
-              { size: 3, declared: false },
+              { chunks: [3], declared: false },
+              { chunks: [3], declared: false },
             ],
             10,
             5,
+            true,
           ],
-          [[{ size: 6, declared: true }], 5, 40],
+          [[{ chunks: [6], declared: true }], 5, 40, false],
+          // The first body fits; the second passes the total mid-stream.
+          [
+            [
+              { chunks: [2, 2], declared: false },
+              { chunks: [1, 1], declared: false },
+            ],
+            10,
+            5,
+            false,
+          ],
         ],
       },
     );

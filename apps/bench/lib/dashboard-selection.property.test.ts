@@ -527,11 +527,13 @@ describe('dashboard selection properties', () => {
             picked.flatMap(({ profileIds }) => profileIds),
           );
           const chosen = new Set(Object.values(efforts));
-          pins.forEach((id) => {
-            expect(prior.mode === 'custom' ? prior.pins : []).toContain(id);
-            expect(visible).toContain(id);
-            expect(chosen).not.toContain(id);
-          });
+          // Exactly the prior pins the chart still shows and no row displays
+          // survive, in their order: a pin is never dropped for nothing.
+          expect(pins).toEqual(
+            (prior.mode === 'custom' ? prior.pins : []).filter(
+              (id) => visible.has(id) && !chosen.has(id),
+            ),
+          );
           // Models the chart did not hand over keep their effort.
           Object.entries(before)
             .filter(([modelId]) => !picked.some((p) => p.modelId === modelId))
@@ -573,6 +575,25 @@ describe('dashboard selection properties', () => {
                 { modelId: 'b', keep: [true, false, false] },
               ],
               coverage: Array.from({ length: 12 }, () => 0),
+            },
+          ],
+          // The chart shows both of a's efforts and keeps a-1 on screen:
+          // the existing a-2 pin must survive beside it.
+          [
+            {
+              universe: fixedUniverse,
+              prior: {
+                mode: 'custom',
+                modelIds: ['a', 'b'],
+                efforts: { a: 'a-1', b: 'b-1' },
+                pins: ['a-2', 'b-1'],
+              },
+              models: [
+                { modelId: 'a', keep: [true, true, false] },
+                { modelId: 'c', keep: [true, false, false] },
+                { modelId: 'zzz', keep: [true, false, false] },
+              ],
+              coverage: [0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0],
             },
           ],
         ],
