@@ -121,12 +121,9 @@ describe('ARC Prize effort properties', () => {
           expect(candidate!.model.profileId).toBe(
             canonical === null ? null : `${canonical}-non-reasoning`,
           );
-          // `Non-reasoning` is read as reasoning off but is not on the
-          // reviewed-segment whitelist, so such a row is EXCLUDED as
-          // unreviewed (reported, not asserted here).
-          if (segments.every((segment) => !/^non-reasoning$/iu.test(segment))) {
-            expect(candidate!.inclusion).toBe('INCLUDED');
-          }
+          // A declared reasoning-off segment is reviewed, never a reason to
+          // exclude the row.
+          expect(candidate!.inclusion).toBe('INCLUDED');
         },
       ),
       {
@@ -134,6 +131,8 @@ describe('ARC Prize effort properties', () => {
         examples: [
           ['GPT-5.6 Sol', ['None']],
           ['GPT-5.6 Sol', ['Thinking', 'None']],
+          // Read as reasoning off but excluded as an unreviewed segment.
+          ['GPT-5.6 Sol', ['Non-reasoning']],
         ],
       },
     );
