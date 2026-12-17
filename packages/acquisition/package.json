@@ -57,6 +57,7 @@
     "prettier": "3.9.5"
   },
   "devDependencies": {
+    "fast-check": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
   }

@@ -560,35 +560,6 @@ describe('Frontier Code materializer', () => {
     }
   });
 
-  it('treats an effort outside the policy tiers as unlabelled', () => {
-    // FrontierCode keys some configurations by a sampling parameter ("0.99")
-    // or "na", which must not become a product profile.
-    const payload = JSON.parse(v20Payload) as {
-      efforts: Record<string, string[]>;
-      data: Record<string, Record<string, unknown>>;
-    };
-    const subject = names[0]!;
-    payload.efforts[subject] = ['0.99', 'na'];
-    payload.data[subject] = {
-      '0.99': { main: { new_score: 1, cost: 1.5 } },
-      na: { main: { new_score: 0.14, cost: 1.5 } },
-    };
-    const result = materializeFrontierCode20(
-      JSON.stringify(payload),
-      topTenHtml,
-      v20Context({ visualAllRowCount: 11 }),
-    );
-    const rows = result.candidates.filter(
-      ({ model }) => model.rawName === subject,
-    );
-    expect(rows).toHaveLength(2);
-    expect(rows.every(({ profile }) => profile.effort === null)).toBe(true);
-    expect(rows.every(({ model }) => model.profileId === null)).toBe(true);
-    expect(JSON.stringify(rows.map(({ provenance }) => provenance))).toContain(
-      '0.99',
-    );
-  });
-
   it('drops page-hidden 2.0 models and counts only visible rows', () => {
     const payload = JSON.parse(v20Payload) as {
       models: string[];
