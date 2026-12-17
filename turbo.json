@@ -15,7 +15,7 @@
     },
     "test": {
       "dependsOn": ["^build"],
-      "passThroughEnv": ["WORKSPACE_TIMING_OUTPUT"],
+      "passThroughEnv": ["WORKSPACE_TIMING_OUTPUT", "FC_SEED", "FC_NUM_RUNS"],
       "cache": false
     },
     "typecheck": {

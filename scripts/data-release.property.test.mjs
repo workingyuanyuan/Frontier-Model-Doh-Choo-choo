@@ -19,8 +19,19 @@ const committed = { versionId: 'sha256:committed', presets: ['p1'] };
 const git = (cwd, ...args) =>
   execFileSync(
     'git',
-    ['-c', 'user.name=test', '-c', 'user.email=test@example.com', ...args],
-    { cwd, stdio: 'ignore' },
+    [
+      '-c',
+      'user.name=test',
+      '-c',
+      'user.email=test@example.com',
+      // The fixture must not depend on the machine's signing or hooks.
+      '-c',
+      'commit.gpgsign=false',
+      '-c',
+      'core.hooksPath=/dev/null',
+      ...args,
+    ],
+    { cwd, stdio: ['ignore', 'ignore', 'pipe'] },
   );
 
 /** A repository whose HEAD holds `product` (or no product at all). */

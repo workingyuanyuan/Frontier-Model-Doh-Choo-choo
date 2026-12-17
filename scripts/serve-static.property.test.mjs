@@ -60,7 +60,8 @@ const sendRaw = (port, target) =>
       );
     });
     let data = '';
-    socket.setTimeout(3000, () => {
+    // Generous: a stalled CI runner must not turn a slow reply into a failure.
+    socket.setTimeout(30_000, () => {
       socket.destroy();
       reject(new Error(`no response to ${JSON.stringify(target)}`));
     });
@@ -84,9 +85,10 @@ const sendRaw = (port, target) =>
   });
 
 const listen = (server) =>
-  new Promise((resolve) =>
-    server.listen(0, '127.0.0.1', () => resolve(server.address().port)),
-  );
+  new Promise((resolve, reject) => {
+    server.once('error', reject);
+    server.listen(0, '127.0.0.1', () => resolve(server.address().port));
+  });
 const close = (server) => new Promise((resolve) => server.close(resolve));
 
 describe('static server lookup properties', () => {

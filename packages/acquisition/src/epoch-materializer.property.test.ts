@@ -189,21 +189,28 @@ describe('materializeEpoch file properties', () => {
 
 describe('materializeEpoch pro configuration properties', () => {
   const TIERS = ['max', 'xhigh', 'high', 'medium', 'low', 'none'];
-  /** A base version, plain, naming a Pro model, or with `pro` inside a word. */
+  /**
+   * Version tails and whether they name a Pro model: `pro` as its own segment
+   * does, `pro` inside a word does not.
+   */
+  const TAILS: Readonly<Record<string, boolean>> = {
+    '': false,
+    '-sol': false,
+    '-prompt': false,
+    '-proxima-2': false,
+    '-pro': true,
+    '-pro-2026-03-05': true,
+    _pro: true,
+  };
   const base = fc
     .tuple(
       fc.stringMatching(/^[a-z][a-z0-9]{1,6}-[0-9](\.[0-9])?$/u),
-      fc.constantFrom(
-        '',
-        '-pro',
-        '-sol',
-        '-pro-2026-03-05',
-        '_pro',
-        '-prompt',
-        '-proxima-2',
-      ),
+      fc.constantFrom(...Object.keys(TAILS)),
     )
-    .map(([stem, tail]) => `${stem}${tail}`);
+    .map(([stem, tail]) => ({
+      version: `${stem}${tail}`,
+      proModel: TAILS[tail]!,
+    }));
 
   it('never scores a `pro` configuration of a base version, while the base runs and Pro models score (fix 5af56bb)', () => {
     fc.assert(
@@ -211,7 +218,7 @@ describe('materializeEpoch pro configuration properties', () => {
         base,
         fc.constantFrom(...TIERS),
         fc.constantFrom('chess_puzzles.csv', 'gpqa_diamond.csv'),
-        (baseVersion, tier, file) => {
+        ({ version: baseVersion, proModel }, tier, file) => {
           const plain = `${baseVersion}_${tier}`;
           const pro = `${baseVersion}_pro${tier}`;
           const rows = materializeEpoch(
@@ -231,14 +238,19 @@ describe('materializeEpoch pro configuration properties', () => {
           expect(plainRow!.inclusion).toBe('INCLUDED');
           // A Pro model names itself in the version prefix and scores as
           // itself; `pro` only in the suffix is a configuration of the base.
-          const proModel = /(?:^|[-_])pro(?![a-z0-9])/u.test(baseVersion);
           expect(proRow!.inclusion).toBe(proModel ? 'INCLUDED' : 'EXCLUDED');
           expect(decodeVersionSuffix(pro).proConfiguration).toBe(!proModel);
         },
       ),
       {
         // Sol's Pro run (64.00) displaced Sol's own max run (55.00).
-        examples: [['gpt-5.6-sol', 'max', 'chess_puzzles.csv']],
+        examples: [
+          [
+            { version: 'gpt-5.6-sol', proModel: false },
+            'max',
+            'chess_puzzles.csv',
+          ],
+        ],
       },
     );
   });
