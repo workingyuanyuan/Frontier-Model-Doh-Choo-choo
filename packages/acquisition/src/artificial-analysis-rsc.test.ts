@@ -568,6 +568,39 @@ describe('Artificial Analysis RSC materializer', () => {
     );
   });
 
+  it('reads FrontierCode 2.0 from the lower-case field AA renamed it to', () => {
+    const result = materializeArtificialAnalysisRsc([
+      {
+        kind: 'model-detail',
+        slug: 'grok-4-7',
+        sourceUrl: 'https://artificialanalysis.ai/models/grok-4-7',
+        evidenceId,
+        retrievedAt: '2026-12-18T00:00:00.000Z',
+        rows: [
+          {
+            slug: 'grok-4-7',
+            name: 'Grok 4.7 (xhigh)',
+            releaseDate: '2026-09-21',
+            deprecated: false,
+            frontiercode20: 0.412,
+          },
+        ],
+      },
+    ]);
+    const rows = result.candidates.filter(
+      (c) => c.benchmarkId === 'frontier-code-2-0',
+    );
+    expect(rows).toHaveLength(1);
+    expect(rows[0]).toMatchObject({
+      rawScore: 0.412,
+      benchmarkVersion: 'v2.0',
+      inclusion: 'INCLUDED',
+    });
+    expect(rows[0]?.provenance.rawScore?.locator).toContain(
+      'field=frontiercode20',
+    );
+  });
+
   it('reads only their own field from the Terminal-Bench 4.1 and FrontierPhysics pages', () => {
     const row = {
       slug: 'grok-4-7-high',

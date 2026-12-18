@@ -291,6 +291,7 @@ const APPROVED_SCORE_FIELDS = [
   'critptAgentic',
   'initialModels[slug=critpt-v2].score',
   'frontierCode20',
+  'frontiercode20',
   'terminalBench40',
   'terminalBench41',
   'frontierphysics',
@@ -581,8 +582,10 @@ export const SCORE_MAPPING: readonly ScoreMapping[] = [
     // so duplicate-measurement selection applies: the ORGANIZER row wins every
     // overlapping profile, and AA only fills profiles Cognition did not run.
     // `frontierCode` is AA's FrontierCode 1.1 run and is not materialized.
+    // AA renamed the field to `frontiercode20` on 2026-12-17; both spellings
+    // carry the same value.
     field: 'frontierCode20',
-    aliases: ['frontierCode20'],
+    aliases: ['frontierCode20', 'frontiercode20'],
     benchmarkId: 'frontier-code-2-0',
     metricId: 'weighted-rubric-score',
     metricName: 'Weighted rubric score',
@@ -683,7 +686,7 @@ const V5_EVALUATIONS = SCORE_MAPPING.filter(({ field }) =>
 // Zapier's organizer leaderboard (`automationbench`) scores strict task
 // completion, so the AA run is a different metric and stays unscored.
 const V5_UNINTEGRATED = [
-  'AutomationBench-AA (`automationBenchPartialScore`)',
+  'AutomationBench-AA (`automationbenchPartialScore`, formerly `automationBenchPartialScore`)',
   'CritPt v2 Hard Subset (`critptAgenticHard`)',
   'AA FrontierCode 1.1 (`frontierCode`)',
 ] as const;
@@ -1090,7 +1093,7 @@ const benchmarkVersionFor = (
   if (benchmarkId === 'terminal-bench-2-1') return 'v2.1';
   if (benchmarkId === 'terminal-bench-4-0') return 'v4.0';
   if (benchmarkId === 'terminal-bench-4-1') return 'v4.1';
-  // Likewise read only from `frontierCode20`; `frontierCode` is the 1.1 run.
+  // Likewise read only from `frontierCode20` / `frontiercode20`; `frontierCode` is the 1.1 run.
   if (benchmarkId === 'frontier-code-2-0') return 'v2.0';
   const metadata = versionMetadataFor(observation, row);
   return metadata?.benchmarkVersions[benchmarkId] ?? null;
@@ -2426,7 +2429,7 @@ export const materializeArtificialAnalysisRsc = (
       return `| \`${page}\` | \`${field}\` | \`${benchmarkId}\` | ${rows.length} | ${rows.filter(({ model }) => model.canonicalModelId !== null).length} |`;
     }),
     '',
-    '- `frontier-code-2-0` is shared with the organizer source `frontier-code` (Cognition). AA rows are INDEPENDENT/PARTIAL_SOURCE, so the ORGANIZER row wins every overlapping profile; AA rows only fill profiles Cognition did not run.',
+    '- `frontier-code-2-0` is read from `frontierCode20` or, since AA renamed it on 2026-12-17, `frontiercode20`. It is shared with the organizer source `frontier-code` (Cognition). AA rows are INDEPENDENT/PARTIAL_SOURCE, so the ORGANIZER row wins every overlapping profile; AA rows only fill profiles Cognition did not run.',
     '- `terminal-bench-4-1` is shared with the organizer source `terminal-bench`. AA rows are INDEPENDENT/PARTIAL_SOURCE, so the ORGANIZER row wins every overlapping profile; AA rows only fill profiles the organizer did not run.',
     '- `critpt-v2` uses the Full Set (`critptAgentic`, the default leaderboard tab). The Index weights the 40-question Hard Subset (`critptAgenticHard`), which is not materialized.',
     `- Not integrated: ${V5_UNINTEGRATED.join('; ')}.`,
