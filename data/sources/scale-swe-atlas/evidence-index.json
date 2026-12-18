@@ -1,9 +1,9 @@
 [
   {
-    "artifactPath": "artifacts/sha256/73/7316737dce8144da7c8f34e53c2e1d28294069a8e162f8776112df3a737982b0.html",
-    "byteLength": 153654,
+    "artifactPath": "artifacts/sha256/f1/f15ae6bbdfb4d52e73d38bb3cfaabdf05eddb168eca2cfd62a3c5ce95beb757c.html",
+    "byteLength": 153883,
     "finalUrl": "https://labs.scale.com/leaderboard/swe-atlas",
-    "id": "sha256:7316737dce8144da7c8f34e53c2e1d28294069a8e162f8776112df3a737982b0",
+    "id": "sha256:f15ae6bbdfb4d52e73d38bb3cfaabdf05eddb168eca2cfd62a3c5ce95beb757c",
     "mediaType": "text/html",
     "metadata": {
       "captureScope": "complete HTML with Next RSC leaderboard variants",
@@ -191,9 +191,9 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://scale.com/leaderboard/swe-atlas",
-    "retrievedAt": "2026-12-16T07:47:02.960Z",
+    "retrievedAt": "2026-12-18T13:36:56.896Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:7316737dce8144da7c8f34e53c2e1d28294069a8e162f8776112df3a737982b0",
+    "sha256": "sha256:f15ae6bbdfb4d52e73d38bb3cfaabdf05eddb168eca2cfd62a3c5ce95beb757c",
     "sourceId": "scale-swe-atlas"
   }
 ]

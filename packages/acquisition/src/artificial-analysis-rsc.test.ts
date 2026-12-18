@@ -179,6 +179,18 @@ describe('Artificial Analysis RSC parser', () => {
     });
   });
 
+  it('versions GDP.pdf only from an explicit GDP.pdf label', () => {
+    expect(
+      extractArtificialAnalysisVersionMetadata(
+        'Artificial Analysis Intelligence Index v5.1 | GDP.pdf v1.1 Benchmark',
+      ).benchmarkVersions,
+    ).toEqual({ 'gdp-pdf': 'v1.1' });
+    expect(
+      extractArtificialAnalysisVersionMetadata('GDP.pdf Benchmark')
+        .benchmarkVersions,
+    ).toEqual({});
+  });
+
   it('keeps Terminal-Bench generations separate on v4.3 pages', () => {
     const metadata = extractArtificialAnalysisVersionMetadata(
       'Artificial Analysis Intelligence Index v4.3 includes Terminal-Bench v4.0. Legacy evaluation: Terminal-Bench v2.1.',
@@ -565,6 +577,39 @@ describe('Artificial Analysis RSC materializer', () => {
     });
     expect(terminal40[0]?.provenance.rawScore?.locator).toContain(
       'field=terminalBench40',
+    );
+  });
+
+  it('reads FrontierCode 2.0 from the lower-case field AA renamed it to', () => {
+    const result = materializeArtificialAnalysisRsc([
+      {
+        kind: 'model-detail',
+        slug: 'grok-4-7',
+        sourceUrl: 'https://artificialanalysis.ai/models/grok-4-7',
+        evidenceId,
+        retrievedAt: '2026-12-18T00:00:00.000Z',
+        rows: [
+          {
+            slug: 'grok-4-7',
+            name: 'Grok 4.7 (xhigh)',
+            releaseDate: '2026-09-21',
+            deprecated: false,
+            frontiercode20: 0.412,
+          },
+        ],
+      },
+    ]);
+    const rows = result.candidates.filter(
+      (c) => c.benchmarkId === 'frontier-code-2-0',
+    );
+    expect(rows).toHaveLength(1);
+    expect(rows[0]).toMatchObject({
+      rawScore: 0.412,
+      benchmarkVersion: 'v2.0',
+      inclusion: 'INCLUDED',
+    });
+    expect(rows[0]?.provenance.rawScore?.locator).toContain(
+      'field=frontiercode20',
     );
   });
 

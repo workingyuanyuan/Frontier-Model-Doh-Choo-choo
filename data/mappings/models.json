@@ -1102,6 +1102,29 @@
       "profilePricing": {}
     },
     {
+      "modelId": "mistral-mistral-5-flash",
+      "providerId": "mistral",
+      "displayName": "Mistral 5 Flash",
+      "aliases": [
+        "mistral-5-flash",
+        "mistral-5-0-flash",
+        "Mistral 5 Flash Preview",
+        "mistralai/NemoChonk-Flash-422B-A24B-Preview"
+      ],
+      "releaseDate": "2026-12-17",
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
+      "modelId": "mistral-mistral-5-nano",
+      "providerId": "mistral",
+      "displayName": "Mistral 5 Nano",
+      "aliases": ["mistral-5-nano", "mistralai/NemoChonk-Nano-95B-A7B-Preview"],
+      "releaseDate": "2026-12-17",
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
       "modelId": "mistral-mistral-medium-3-5",
       "providerId": "mistral",
       "displayName": "Mistral Medium 3.5",
@@ -1796,9 +1819,23 @@
         "NVIDIA Nemotron 3.5 Decision",
         "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
         "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4",
-        "nvidia/nemotron-3.5-decision-8b"
+        "nvidia/nemotron-3.5-decision-8b",
+        "decision/nemotron-3.5-decision-8b"
       ],
       "releaseDate": "2026-12-15",
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
+      "modelId": "salesforce-koa-decisions",
+      "providerId": "salesforce",
+      "displayName": "Koa Decisions",
+      "aliases": [
+        "Koa Decisions (Preview)",
+        "koa-decisions",
+        "salesforce_koa-decisions"
+      ],
+      "releaseDate": "2026-11-06",
       "pricing": [],
       "profilePricing": {}
     },

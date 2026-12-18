@@ -1,6 +1,6 @@
 {
   "catalog": null,
-  "checkedAt": "2026-12-16T07:48:06.544Z",
+  "checkedAt": "2026-12-18T13:38:09.188Z",
   "evidence": null,
   "schemaVersion": "source-monitor-state-v1",
   "snapshot": {
@@ -8,7 +8,7 @@
       {
         "id": "terminal-bench-4-1",
         "includedRetainedRows": 0,
-        "includedRows": 72,
+        "includedRows": 73,
         "metrics": ["resolution-rate:percent:true"],
         "models": [
           "alibaba-qwen4-max",
@@ -23,6 +23,7 @@
           "anthropic-claude-sonnet-5",
           "anthropic-claude-sonnet-5-5",
           "deepseek-deepseek-v4-1-flash-1017",
+          "deepseek-deepseek-v4-1-flash-1214",
           "deepseek-deepseek-v4-pro",
           "google-gemini-3-7-flash",
           "google-gemini-3-8-flash",
@@ -68,6 +69,7 @@
           "[\"Copilot Fusion\",\"max\",null,\"GitHub Copilot\",true,null,5,null]",
           "[\"DeepSeek V4 Pro 0813\",\"max\",null,\"Claude Code\",true,null,5,null]",
           "[\"DeepSeek V4.1 Flash 1017\",\"max\",null,\"Claude Code\",true,null,5,null]",
+          "[\"DeepSeek V4.1 Flash 1214\",\"max\",null,\"Claude Code\",true,null,5,null]",
           "[\"Ember-1\",null,null,\"mini-swe-agent\",true,null,5,null]",
           "[\"Fable 5\",\"max\",null,\"Claude Code\",true,null,5,null]",
           "[\"Fable 5.1\",\"high\",null,\"Claude Code\",true,null,5,null]",
@@ -142,6 +144,7 @@
           "Copilot Fusion",
           "DeepSeek V4 Pro 0813",
           "DeepSeek V4.1 Flash 1017",
+          "DeepSeek V4.1 Flash 1214",
           "Ember-1",
           "Fable 5",
           "Fable 5.1",
@@ -197,12 +200,12 @@
           "Sonnet 5",
           "Sonnet 5.5"
         ],
-        "rows": 72,
+        "rows": 73,
         "sourceUrls": ["https://www.tbench.ai/leaderboard"],
         "versions": ["4.1"]
       }
     ],
-    "observedAt": "2026-12-16T07:48:04.426Z",
+    "observedAt": "2026-12-18T13:38:05.793Z",
     "sourceId": "terminal-bench"
   }
 }

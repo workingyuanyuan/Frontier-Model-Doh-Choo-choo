@@ -2,7 +2,7 @@
 
 - Source: <https://surgehq.ai/benchmarks/riemann-bench>
 - Benchmark version: v1.1.
-- Evidence: `sha256:88985e505c51670edecb0a365ca83ccceee6ca3bfc7a316d1cb5d7c3ee1ace80`
+- Evidence: `sha256:0036eea59a973252a813de4f670a1deee20ae11e13c7ae2a79d780d794ffb770`
 - Main leaderboard: 31 rows; rendered browser count: 31.
 - Every row contains one numeric score; empty score attributes require the published percent marker. Numeric attributes agree with displayed text; no pagination.
 - Unresolved catalog identities (3): GLM 5.3 (Max reasoning); Hy Hy4 (High reasoning); Hy Hy4 Preview (High reasoning).

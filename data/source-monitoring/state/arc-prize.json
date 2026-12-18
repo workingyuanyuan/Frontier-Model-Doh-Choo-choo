@@ -1,6 +1,6 @@
 {
   "catalog": null,
-  "checkedAt": "2026-12-16T07:47:30.713Z",
+  "checkedAt": "2026-12-18T13:37:30.771Z",
   "evidence": null,
   "schemaVersion": "source-monitor-state-v1",
   "snapshot": {
@@ -8,10 +8,11 @@
       {
         "id": "arc-agi-2",
         "includedRetainedRows": 0,
-        "includedRows": 316,
+        "includedRows": 321,
         "metrics": ["score:fraction:true"],
         "models": [
           "alibaba-qwen3-8-27b",
+          "amazon-ergo-1-0",
           "anthropic-claude-fable-5",
           "anthropic-claude-fable-5-1",
           "anthropic-claude-fable-5-2",
@@ -53,6 +54,7 @@
           "openai-gpt-6-1-sol",
           "openai-gpt-6-2-astra",
           "openai-gpt-6-2-sol",
+          "openai-gpt-6-3-astra",
           "openai-gpt-6-astra",
           "openai-gpt-6-luna",
           "openai-gpt-6-sol",
@@ -69,6 +71,7 @@
         ],
         "profiles": [
           "[\"ARChitects\",null,null,null,null,null,null,null]",
+          "[\"Amazon Ergo 1.0\",null,null,null,null,null,null,null]",
           "[\"Beam 1.0 (High)\",\"high\",null,null,null,null,null,null]",
           "[\"Beam 1.0 (Low)\",\"low\",null,null,null,null,null,null]",
           "[\"Beam 1.0 (Medium)\",\"medium\",null,null,null,null,null,null]",
@@ -272,6 +275,11 @@
           "[\"GPT-6.2 Sol (Max)\",\"max\",null,null,null,null,null,null]",
           "[\"GPT-6.2 Sol (Medium)\",\"medium\",null,null,null,null,null,null]",
           "[\"GPT-6.2 Sol (XHigh)\",\"xhigh\",null,null,null,null,null,null]",
+          "[\"GPT-6.3 Astra (High)\",\"high\",null,null,null,null,null,null]",
+          "[\"GPT-6.3 Astra (Low)\",\"low\",null,null,null,null,null,null]",
+          "[\"GPT-6.3 Astra (Max)\",\"max\",null,null,null,null,null,null]",
+          "[\"GPT-6.3 Astra (Medium)\",\"medium\",null,null,null,null,null,null]",
+          "[\"GPT-6.3 Astra (XHigh)\",\"xhigh\",null,null,null,null,null,null]",
           "[\"Gemini 1.5 Pro\",null,null,null,null,null,null,null]",
           "[\"Gemini 2.0 Flash\",null,null,null,null,null,null,null]",
           "[\"Gemini 2.5 Flash (Preview)\",null,null,null,null,null,null,null]",
@@ -378,7 +386,6 @@
           "[\"Qwen3.8-27B (None)\",\"non-reasoning\",null,null,null,null,null,null]",
           "[\"Qwen3.8-27B (XHigh)\",\"xhigh\",null,null,null,null,null,null]",
           "[\"Tiny Recursion Model (TRM)\",null,null,null,null,null,null,null]",
-          "[\"Yi-Chia Chen @ Fields Model\",null,null,null,null,null,null,null]",
           "[\"o1-mini\",null,null,null,null,null,null,null]",
           "[\"o1-preview\",null,null,null,null,null,null,null]",
           "[\"o3 (High)\",\"high\",null,null,null,null,null,null]",
@@ -395,6 +402,7 @@
         ],
         "rawLabels": [
           "ARChitects",
+          "Amazon Ergo 1.0",
           "Beam 1.0 (High)",
           "Beam 1.0 (Low)",
           "Beam 1.0 (Medium)",
@@ -598,6 +606,11 @@
           "GPT-6.2 Sol (Max)",
           "GPT-6.2 Sol (Medium)",
           "GPT-6.2 Sol (XHigh)",
+          "GPT-6.3 Astra (High)",
+          "GPT-6.3 Astra (Low)",
+          "GPT-6.3 Astra (Max)",
+          "GPT-6.3 Astra (Medium)",
+          "GPT-6.3 Astra (XHigh)",
           "Gemini 1.5 Pro",
           "Gemini 2.0 Flash",
           "Gemini 2.5 Flash (Preview)",
@@ -704,7 +717,6 @@
           "Qwen3.8-27B (None)",
           "Qwen3.8-27B (XHigh)",
           "Tiny Recursion Model (TRM)",
-          "Yi-Chia Chen @ Fields Model",
           "o1-mini",
           "o1-preview",
           "o3 (High)",
@@ -719,12 +731,12 @@
           "o4-mini (Low)",
           "o4-mini (Medium)"
         ],
-        "rows": 324,
+        "rows": 329,
         "sourceUrls": ["https://arcprize.org/leaderboard"],
         "versions": ["ARC-AGI-2-v2_Semi_Private"]
       }
     ],
-    "observedAt": "2026-12-16T07:47:28.949Z",
+    "observedAt": "2026-12-18T13:37:26.660Z",
     "sourceId": "arc-prize"
   }
 }

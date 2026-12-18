@@ -1,9 +1,9 @@
 [
   {
-    "artifactPath": "artifacts/sha256/f4/f42bdd9ff28402886292f26a75830f1e4c5f26b21845ab03ea551e3fa046cb47.html",
-    "byteLength": 731341,
+    "artifactPath": "artifacts/sha256/8b/8b3b14c9405dc4156ace1e3829166bb45d2d5ef9ca792ab38d55e9d0e4f3417d.html",
+    "byteLength": 731357,
     "finalUrl": "https://surgehq.ai/benchmarks/gdp-xlsx",
-    "id": "sha256:f42bdd9ff28402886292f26a75830f1e4c5f26b21845ab03ea551e3fa046cb47",
+    "id": "sha256:8b3b14c9405dc4156ace1e3829166bb45d2d5ef9ca792ab38d55e9d0e4f3417d",
     "mediaType": "text/html",
     "metadata": {
       "renderedRows": 39,
@@ -11,9 +11,9 @@
     },
     "method": "DOM",
     "requestUrl": "https://surgehq.ai/benchmarks/gdp-xlsx",
-    "retrievedAt": "2026-12-16T07:47:23.958Z",
+    "retrievedAt": "2026-12-18T13:37:20.601Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:f42bdd9ff28402886292f26a75830f1e4c5f26b21845ab03ea551e3fa046cb47",
+    "sha256": "sha256:8b3b14c9405dc4156ace1e3829166bb45d2d5ef9ca792ab38d55e9d0e4f3417d",
     "sourceId": "surge-gdp-xlsx"
   }
 ]

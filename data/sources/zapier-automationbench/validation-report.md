@@ -1,11 +1,11 @@
 # Zapier AutomationBench acquisition validation
 
 - Page: <https://zapier.com/benchmarks>
-- Discovered route module: <https://framerusercontent.com/sites/4WTSl4BNjd1q9QFEFibC6h/MNsf504AbrREP6SvJr34fgVxXDRwbazdBMGdg53E1is.BMS7EHFM.mjs>
-- Module evidence: `sha256:3431e9e8c7fb36839a9043522a949d73e49e7ed22fa1b1f7f9ffd10cf5db77d2`
-- Page evidence: `sha256:7e4851d556209c18d1db5f475c6f4c3c9ce277ec21d4be92885404dd8cd95522`
-- Observed at: 2026-12-16T07:47:32.032Z
-- Framer .mjs modules discovered from page HTML: 9
+- Discovered route module: <https://framerusercontent.com/sites/4WTSl4BNjd1q9QFEFibC6h/MNsf504AbrREP6SvJr34fgVxXDRwbazdBMGdg53E1is.CTTInO2w.mjs>
+- Module evidence: `sha256:02d9fb7e57cf89648bab1f127fe165173e97b01a5c8bef664925bf0fa195e91b`
+- Page evidence: `sha256:3a2ac1dd556763c68e5bdcf6d844d66b72eab9ed988a788d6857bec2dd6136cd`
+- Observed at: 2026-12-18T13:37:32.113Z
+- Framer .mjs modules discovered from page HTML: 10
 
 ## Exact counts
 

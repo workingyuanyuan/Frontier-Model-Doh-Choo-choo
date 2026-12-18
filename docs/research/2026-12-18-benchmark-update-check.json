@@ -1,0 +1,185 @@
+{
+ "date": "2026-12-18",
+ "run": "pm",
+ "previousRun": "docs/research/2026-12-16-benchmark-update-check.json",
+ "baselineCommit": "287c70d",
+ "baselineVersion": "sha256:9a2c4a1f8e9b60314ba991d514d561cfe0b9fc931bab597af84873f2116bc424",
+ "newVersionId": "sha256:1705bc182bd8ba694d96a1a161b9ef863e6b401ee8bb68944fa203a7865258f7",
+ "releaseRunId": "2026-12-18T14-25-00-672Z",
+ "failedReleaseRunIds": [],
+ "supersededReleaseRunIds": [
+  "2026-12-18T13-48-01-584Z (AA v5.0.2 capture)",
+  "2026-12-18T14-09-21-231Z (v5.1 before GDP.pdf version parsing)"
+ ],
+ "host": "aruru-x3d",
+ "comparedWithCapture": "2026-12-16 (07:42 UTC)",
+ "manifestVerification": {
+  "vendorUrls": 62,
+  "leadUrls": 57,
+  "changedFiles": 100,
+  "fetchedAt": "2026-12-18T13:31:57Z",
+  "httpErrors": [
+   {
+    "url": "https://ai.meta.com/blog/",
+    "httpStatus": 400
+   },
+   {
+    "url": "https://api-docs.deepseek.com/news/news1106",
+    "httpStatus": 404
+   },
+   {
+    "url": "https://www.perplexity.ai/hub/blog/wandr-benchmark-evaluating-research-agents-that-must-search-wide-and-deep",
+    "httpStatus": 403
+   }
+  ],
+  "urlFixes": [
+   {
+    "from": "https://livebench.ai/static/js/main.e1431949.js",
+    "to": "https://livebench.ai/static/js/main.384a6c5b.js"
+   }
+  ]
+ },
+ "officialEvidence": [
+  {
+   "file": "artifacts/research/2026-12-18-benchmark-check/web/evidence/blog_google_gemini-live-duplex-1.html",
+   "sha256": "b8d6c0e43bff1d1a1bd2ebcc69f3dbd3569ffcfd84f88f26c9f6f14f9516a11e"
+  },
+  {
+   "file": "artifacts/research/2026-12-18-benchmark-check/web/evidence/blog_google_gemini-titanium-frontier-cyber-defense.html",
+   "sha256": "d08c21658cb77ffc04b953de395a558169214ae84886db23b8b3017bb95de668"
+  },
+  {
+   "file": "artifacts/research/2026-12-18-benchmark-check/web/evidence/hf-api-mistralai_NemoChonk-Flash-422B-A24B-Preview.json",
+   "sha256": "6d5e6e93f9e1eae3b2f907d65c79f7869aee13c8e4905e8fa91096997d808189"
+  },
+  {
+   "file": "artifacts/research/2026-12-18-benchmark-check/web/evidence/hf-api-mistralai_NemoChonk-Nano-95B-A7B-Preview.json",
+   "sha256": "95dcd3cc80e391b41fc104215800f0651912080f3ba04bd12d27f28a4d4de99e"
+  },
+  {
+   "file": "artifacts/research/2026-12-18-benchmark-check/web/evidence/mistral-docs-mistral-5-flash.html",
+   "sha256": "3c0f06fe727ae10560fb3bdf6d8a9791f40fa66ef4e7816a9ff6f966400f18cf"
+  },
+  {
+   "file": "artifacts/research/2026-12-18-benchmark-check/web/evidence/mistral-docs-mistral-5-nano.html",
+   "sha256": "aad8e389a5b0690df0a8756cf49ac200f4b04e08153786bfd8dfd44feb096699"
+  },
+  {
+   "file": "artifacts/research/2026-12-18-benchmark-check/web/evidence/mistral-news-mistral-5.html",
+   "sha256": "f10b23a4f22592d4b02cf855651283514cb4bf66c7dc7af0b7d7b3fdbc6e9571"
+  },
+  {
+   "file": "artifacts/research/2026-12-18-benchmark-check/web/evidence/openai-astra-for-law.html",
+   "sha256": "1379cf6820e548292446f778198f5face643f472f0fc4ace3982dd2130166f14"
+  },
+  {
+   "file": "artifacts/research/2026-12-18-benchmark-check/web/evidence/openai-astra-law-6-2.html",
+   "sha256": "ab153b73ea57967483bd896a29b1742ebbc991a47811dcfc863b3137370035fb"
+  },
+  {
+   "file": "artifacts/research/2026-12-18-benchmark-check/web/evidence/salesforce-koa-decisions.html",
+   "sha256": "87af2ce9f678ec2d8ba6517fa6e971a66f225a56c0d8e5ad4d52ada22d2594ce"
+  },
+  {
+   "file": "artifacts/research/2026-12-18-benchmark-check/web/evidence/thinkingmachines-inkling-interaction.html",
+   "sha256": "f9871509bc3adac910f7c928afdc1967e83c6672ff0d0a094a22670e7d4d7013"
+  }
+ ],
+ "newModels": [
+  {
+   "modelId": "mistral-mistral-5-flash",
+   "displayName": "Mistral 5 Flash",
+   "releaseDate": "2026-12-17",
+   "evidence": [
+    "https://mistral.ai/news/mistral-5/",
+    "https://docs.mistral.ai/models/mistral-5-flash"
+   ],
+   "firstSource": "artificial-analysis",
+   "note": "new unresolved AA Intelligence Index name 'Mistral 5 Flash (Max)'; public preview, only checkpoint; aliases from AA slug, Epoch 'Mistral 5 Flash Preview', LiveBench, HF repo"
+  },
+  {
+   "modelId": "mistral-mistral-5-nano",
+   "displayName": "Mistral 5 Nano",
+   "releaseDate": "2026-12-17",
+   "evidence": [
+    "https://mistral.ai/news/mistral-5/",
+    "https://docs.mistral.ai/models/mistral-5-nano"
+   ],
+   "firstSource": "livebench",
+   "note": "same announcement; LiveBench mistral-5-nano"
+  },
+  {
+   "modelId": "salesforce-koa-decisions",
+   "displayName": "Koa Decisions",
+   "releaseDate": "2026-11-06",
+   "evidence": [
+    "https://www.salesforce.com/news/stories/koa-decisions-salesforce-decision-models/"
+   ],
+   "firstSource": "artificial-analysis",
+   "note": "decision model, AA Decision Index 'Koa Decisions (Preview)' #1 80.64; registered per user decision 2026-12-16"
+  }
+ ],
+ "aliasAdded": [
+  {
+   "modelId": "nvidia-nemotron-3-5-decision",
+   "alias": "decision/nemotron-3.5-decision-8b",
+   "source": "vals-ai"
+  }
+ ],
+ "sourceVersionChanges": {
+  "artificial-analysis": {
+   "intelligenceIndex": "v5.0.2 -> v5.1 (partial: 85 rows / 36 models; was 173 rows)",
+   "gdp-pdf": "v1.0 (unlabelled) -> v1.1 (92 rows; was 250)",
+   "fieldRenames": {
+    "frontierCode20": "frontiercode20",
+    "automationBenchPartialScore": "automationbenchPartialScore"
+   }
+  },
+  "livebench": {
+   "release": "20261106 -> 20261216",
+   "models": "48 -> 33",
+   "rescored": [
+    "livebench-coding",
+    "livebench-design"
+   ]
+  },
+  "surge-gdp-xlsx": {
+   "rescored": "36 of 39 values, no version label"
+  }
+ },
+ "failedSources": [
+  {
+   "sourceId": "scale-ai4sci-bench",
+   "error": "AI4Sci-Bench page rows (10) and chart arms (12) differ",
+   "cause": "organizer GitHub chart added GPT-6.3 Astra max/high before the Scale page",
+   "action": "kept 2026-12-16 snapshot (equals live page)"
+  }
+ ],
+ "notRegistered": [
+  "openai/astra-for-law (model configuration of GPT-6.2 Astra)",
+  "perplexity/hydra-1-flash",
+  "Gemini Titanium (cwe-bench; partner-only)",
+  "Gemma 4 31B IT QAT (Epoch)",
+  "MiniMax-M4 (max) (cwe-bench spelling, same pattern as existing unresolved MiniMax-M3.1-Flash (max))",
+  "GPT-6 Luna (Decisions) (unchanged)"
+ ],
+ "userDecisions": [
+  {
+   "date": "2026-12-18",
+   "question": "follow AA Intelligence Index v5.1 now, while AA has published it for only 36 models?",
+   "answer": "follow v5.1 now"
+  }
+ ],
+ "codeChanges": [
+  "3be1753 fix(acquisition): read AA FrontierCode 2.0 from the renamed frontiercode20 field",
+  "3a00a24 feat(acquisition): version AA GDP.pdf from its \"GDP.pdf v1.1\" label"
+ ],
+ "effortInferences": {
+  "total": 1776,
+  "crossSource": 917,
+  "default": 859,
+  "inDefaultPreset": 0,
+  "file": "docs/refresh/2026-12-18-effort-inferences.json"
+ },
+ "evidenceSeed": "exported 432 files to the Google Drive evidence-seed (first release 321 new, later releases 197 and 0 new)"
+}

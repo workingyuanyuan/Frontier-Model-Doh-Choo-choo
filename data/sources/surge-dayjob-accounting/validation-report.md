@@ -1,7 +1,7 @@
 # Surge DAYJOB Accounting acquisition validation
 
 - Source: <https://surgehq.ai/benchmarks/dayjob-accounting>
-- Evidence: `sha256:57183dd6a2a88670f364633fb4220e8d0051ca8f8b80997f7818063646ff2a82`
+- Evidence: `sha256:6332af91ea846d1217e67904da981943a0ffb7b1804e65ddbd16c602d5c980a6`
 - Main leaderboard: 26 rows; rendered browser count: 26.
 - Every row contains one numeric score; empty score attributes require the published percent marker. Numeric attributes agree with displayed text; no pagination.
 - Unresolved catalog identities (1): Hy Hy4 (High reasoning).
