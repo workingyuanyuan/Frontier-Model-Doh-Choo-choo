@@ -179,6 +179,18 @@ describe('Artificial Analysis RSC parser', () => {
     });
   });
 
+  it('versions GDP.pdf only from an explicit GDP.pdf label', () => {
+    expect(
+      extractArtificialAnalysisVersionMetadata(
+        'Artificial Analysis Intelligence Index v5.1 | GDP.pdf v1.1 Benchmark',
+      ).benchmarkVersions,
+    ).toEqual({ 'gdp-pdf': 'v1.1' });
+    expect(
+      extractArtificialAnalysisVersionMetadata('GDP.pdf Benchmark')
+        .benchmarkVersions,
+    ).toEqual({});
+  });
+
   it('keeps Terminal-Bench generations separate on v4.3 pages', () => {
     const metadata = extractArtificialAnalysisVersionMetadata(
       'Artificial Analysis Intelligence Index v4.3 includes Terminal-Bench v4.0. Legacy evaluation: Terminal-Bench v2.1.',

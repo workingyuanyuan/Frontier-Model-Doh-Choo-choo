@@ -765,6 +765,8 @@ const parseArtificialAnalysisVersionMetadata = (
     ['gdpval-aa', 'GDPval-AA'],
     ['aa-lcr', 'AA-LCR'],
     ['aa-briefcase', 'AA-Briefcase'],
+    // Labelled "GDP.pdf v1.1" since 2026-12-18; earlier pages state no version.
+    ['gdp-pdf', 'GDP\\.pdf'],
   ];
   for (const [benchmarkId, label] of directVersions) {
     const version = versionAfterLabel(text, label);
