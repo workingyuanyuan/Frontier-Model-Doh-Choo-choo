@@ -1,10 +1,10 @@
 # CWE-bench v2 acquisition validation
 
 - Source: <https://cwe-bench.com/>
-- Evidence: `sha256:749b3a7c3592cbb4d5a66661a59dd605466d05ec009596bdb20f8e0e0fdd9714`
-- Results as of 2026-12-12; leaderboard rows: 25; rendered browser count: 25.
+- Evidence: `sha256:0896c0fa5e3c3dd87e3e03646a9fd8971b55ded43ded2201f7f4740712d2c889`
+- Results as of 2026-12-16; leaderboard rows: 27; rendered browser count: 27.
 - Each row's Combined Pass@1 attribute equals the displayed default column, and Pass@4 is never below Pass@1.
-- Unresolved catalog identities (5): GLM-5.3; GPT-5.6 Cyber; Hy4 Preview; MiniMax-M3.1-Flash (max); Qwen3.8-Max (0902).
+- Unresolved catalog identities (7): Gemini Titanium; GLM-5.3; GPT-5.6 Cyber; Hy4 Preview; MiniMax-M3.1-Flash (max); MiniMax-M4 (max); Qwen3.8-Max (0902).
 
 Collinear AI organizes CWE-bench and runs every model itself, so rows are ORGANIZER results. Scores are the default Combined view: Pass@1 over all 250 tasks (100 public and 150 held-out), four rollouts per task. The Public (100) and Held-out (150) views are not materialized.
 

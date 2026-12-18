@@ -2,7 +2,7 @@
 
 - Source: <https://surgehq.ai/benchmarks/complex-constraints>
 - Benchmark version: v1.1.
-- Evidence: `sha256:ad06eb4f3b1e49906eba9a469aeeaed04891d124a3645e8a41f7d15902ed8ac4`
+- Evidence: `sha256:8673fc0420ac2c325ab3617faffeace130c1abf73310bef2b8a7148836663d47`
 - Main leaderboard: 30 rows; rendered browser count: 30.
 - Every row contains one numeric score; empty score attributes require the published percent marker. Numeric attributes agree with displayed text; no pagination.
 - Unresolved catalog identities (3): GLM 5.3 (Max reasoning); Hy Hy4 (High reasoning); Hy Hy4 Preview (High reasoning).

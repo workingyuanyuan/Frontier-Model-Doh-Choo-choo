@@ -1,9 +1,9 @@
 # Terminal-Bench 4.1 acquisition validation
 
 - Source: <https://www.tbench.ai/leaderboard>
-- Evidence: `sha256:c786ba73e41853a4c2dd09e78e92309c4dac5299f156e4a232a77bb0dbc237d1`
-- Leaderboard `terminal-bench/terminal-bench` / `4-1-0` ("Terminal-Bench 4.1"), updated 2026-12-14T21:50:32.985Z.
-- Configurations: 72; distinct models: 59; rendered browser rows: 59.
+- Evidence: `sha256:bdadb4874e74525d468409f97f862727868146ac97ec7d447424e9e55eaf1462`
+- Leaderboard `terminal-bench/terminal-bench` / `4-1-0` ("Terminal-Bench 4.1"), updated 2026-12-17T23:18:48.502Z.
+- Configurations: 73; distinct models: 60; rendered browser rows: 60.
 - Every row has 330 trials and its resolution rate equals successes / trials.
 - Unresolved catalog identities (9): Copilot Fusion; Ember-1; Gemini 3.1 Pro; GLM-5.3; Hy4 Flash; Hy4 Preview; Inkling Small 2; MiMo V2.6 Pro; Qwen3.8-Max-0902.
 - Rows whose source effort is not a product tier (10): retained with null effort.
@@ -25,7 +25,7 @@ This tagged section is generated deterministically for `terminal-bench`. Raw `pr
 |---|---|---|---|---|---|
 | Beam 1.0 | `terminal-bench:terminal-bench-4-1:beam-1-0-mini-swe-agent-none` | — | `max` | frontier-code | frontier-code:frontier-code-2-0:beam-1-0-max |
 | GLM-5.3-Flash | `terminal-bench:terminal-bench-4-1:glm-5-3-flash-claude-code-none` | — | `max` | arc-prize | arc-prize:arc-agi-2:zai-glm-5-3-flash-max:arc-agi-2-v2-semi-private |
-| Inkling | `terminal-bench:terminal-bench-4-1:inkling-mini-swe-agent-none` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:inkling |
+| Inkling | `terminal-bench:terminal-bench-4-1:inkling-mini-swe-agent-none` | — | `max` | surge-dayjob-finance | surge-dayjob-finance:dayjob-finance:inkling-max-reasoning |
 | Inkling Small | `terminal-bench:terminal-bench-4-1:inkling-small-mini-swe-agent-none` | — | `high` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-small-high:arc-agi-2-v2-semi-private |
 | MiniMax M3 | `terminal-bench:terminal-bench-4-1:minimax-m3-mini-swe-agent-none` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:minimax-m3-mini-swe-agent-max |
 | Nemotron 3.5 Super VL | `terminal-bench:terminal-bench-4-1:nemotron-3-5-super-vl-mini-swe-agent-none` | — | `high` | arc-prize | arc-prize:arc-agi-2:nvidia-nemotron-3-5-super-vl-120b-a12b-high:arc-agi-2-v2-semi-private |

@@ -1,19 +1,19 @@
 # LiveBench acquisition validation
 
-LiveBench now publishes two generations. Release 2026-11-06 (LiveBench 2.0) supplies seven suites; the frozen 1.0 release 2026-06-25 keeps the benchmarks that 2.0 dropped.
+LiveBench now publishes two generations. Release 2026-12-16 (LiveBench 2.0) supplies seven suites; the frozen 1.0 release 2026-06-25 keeps the benchmarks that 2.0 dropped.
 
 ## Exact counts
 
 | Check | Count |
 |---|---:|
-| 2.0 model rows (`https://livebench.ai/data/20261106/table.csv?v=1797278676`) | 48 |
-| 2.0 suite candidates | 336 |
+| 2.0 model rows (`https://livebench.ai/data/20261216/table.csv?v=1797552794`) | 33 |
+| 2.0 suite candidates | 231 |
 | 2.0 blank (still running) cells | 0 |
-| 1.0 model rows (`https://livebench.ai/v1/table_2026_06_25.csv?v=1797278676`) | 71 |
+| 1.0 model rows (`https://livebench.ai/v1/table_2026_06_25.csv?v=1797552794`) | 71 |
 | 1.0 retained candidates (Language, IF, Mathematics) | 213 |
 | 1.0 Reasoning candidates excluded as superseded | 71 |
-| Cost records | 199 |
-| Distinct unresolved raw model names | 14 |
+| Cost records | 180 |
+| Distinct unresolved raw model names | 11 |
 
 ## LiveBench 2.0 suites
 
@@ -42,14 +42,11 @@ LiveBench now publishes two generations. Release 2026-11-06 (LiveBench 2.0) supp
 - `deepseek-v4.1-flash-max`
 - `glm-5.3`
 - `mimo-v2.6-pro`
-- `mistral-large-4`
 - `mistral-large-4-high`
 - `nemotron-super-vl-3.5`
 - `nemotron-super-vl-3.5-nvfp4`
 - `ox-alpha-max`
 - `smaug-agentic`
-- `smaug-nemotron-3.5-nvfp4`
-- `step-5-preview`
 
 <!-- C6-EFFORT-INFERENCE:START -->
 ## C6 effort inference — PENDING USER REVIEW

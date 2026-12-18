@@ -4,43 +4,43 @@
 - Evaluations Export: <https://arcprize.org/media/data/evaluations.json>
 - Models Export: <https://arcprize.org/media/data/models.json>
 - Datasets Export: <https://arcprize.org/media/data/datasets.json>
-- Evaluations evidence: `sha256:b0b9000168f9a943d5c6802be872be43651bea4829d7b96f8cb750d65ed5c4b4`
-- Models evidence: `sha256:87baf3f08a5a98a4682a7f67bb94a68c6fdeb140501bd228ae405748576c50c9`
-- Datasets evidence: `sha256:ad1595f5e707a715afe36f49d918c5de085a11246ae53029dfead5ecc17731b6`
-- Page evidence: `sha256:5fd2c7dfaf7110b25ec2c5b0c7aeea9d0963148fdcfe71b12acf1860802e477d`
-- Observed at: 2026-12-16T07:47:28.949Z
+- Evaluations evidence: `sha256:4e9758c8a0e89511cd8a7dab03f6013eaceec226e702c23a9df63fe6013ad980`
+- Models evidence: `sha256:b5f4fadbc4517767282f6a6bf3c5e7a58d2adab987a14823e80bf1c9b371f386`
+- Datasets evidence: `sha256:3f546dc48e753018129ec500496c275f480a100cc6c2eb72986e30b6dd872ad6`
+- Page evidence: `sha256:92fc7312dbe029a59dd46ac059636b97781a980b014d92b72313e990744765f4`
+- Observed at: 2026-12-18T13:37:26.660Z
 
 ## Exact counts
 
 | Check | Count |
 |---|---:|
-| Total evaluation rows (all splits) | 1421 |
-| Total models in models.json | 428 |
-| Total datasets in datasets.json | 8 |
-| Total v2_Semi_Private evaluations | 330 |
-| Promoted v2_Semi_Private rows (display=true) | 324 |
-| Promoted cost records (USD/task) | 324 |
-| Canonically resolved rows | 206 |
-| Canonically unresolved rows | 118 |
-| Canonically unresolved models | 118 |
+| Total evaluation rows (all splits) | 1455 |
+| Total models in models.json | 438 |
+| Total datasets in datasets.json | 9 |
+| Total v2_Semi_Private evaluations | 335 |
+| Promoted v2_Semi_Private rows (display=true) | 329 |
+| Promoted cost records (USD/task) | 329 |
+| Canonically resolved rows | 212 |
+| Canonically unresolved rows | 117 |
+| Canonically unresolved models | 117 |
 | Excluded candidate rows | 8 |
 
 ## CandidateResults per benchmark
 
 | Benchmark | Split Version | Promoted Rows |
 |---|---|---:|
-| `arc-agi-2` | `ARC-AGI-2-v2_Semi_Private` | 324 |
+| `arc-agi-2` | `ARC-AGI-2-v2_Semi_Private` | 329 |
 
 ## Completeness and machine cross-checks
 
-- Model completeness: All 324/324 promoted evaluation rows matched a declared modelId in `models.json`. Missing model IDs: 0.
+- Model completeness: All 329/329 promoted evaluation rows matched a declared modelId in `models.json`. Missing model IDs: 0.
 - Scope restriction: Only `v2_Semi_Private` (ARC-AGI-2) with `display=true` is promoted per user ruling 2026-08-22 (plan D1). Other splits (v1_*, v2_Public_Eval, v2_Private_Eval, v3_*) are preserved in raw content-addressed artifacts and not mixed into `arc-agi-2`.
-- Cost coverage: 324/324 promoted rows carry numeric `costPerTask` (preserved as `AGENT_TASK` / `USD_PER_TASK`).
+- Cost coverage: 329/329 promoted rows carry numeric `costPerTask` (preserved as `AGENT_TASK` / `USD_PER_TASK`).
 - Page evidence captured: `https://arcprize.org/leaderboard` captured with method `DOM` for human spot-check audit.
 
 ## Identity and effort policy
 
-Exact catalog resolution succeeded for 206/324 promoted rows (118 unresolved rows across 118 distinct model names).
+Exact catalog resolution succeeded for 212/329 promoted rows (117 unresolved rows across 117 distinct model names).
 Effort tiers are derived from the model display name trailing parentheticals using the canonical effort policy (`max/xhigh/high/medium/low/non-reasoning`). Reasoning-off indicators (`(None)`, `(Thinking, None)`) are filed as `non-reasoning` per §4.4 rule 2. Non-effort parentheticals such as token budgets (`Thinking 16K`, `120K`) remain null effort without illegal profile IDs.
 
 ## Excluded rows
@@ -183,7 +183,6 @@ Effort tiers are derived from the model display name trailing parentheticals usi
 - o4-mini (Medium)
 - Qwen3-235B-A22B Instruct (25/07)
 - Tiny Recursion Model (TRM)
-- Yi-Chia Chen @ Fields Model
 
 <!-- C6-EFFORT-INFERENCE:START -->
 ## C6 effort inference — PENDING USER REVIEW
@@ -194,13 +193,14 @@ This tagged section is generated deterministically for `arc-prize`. Raw `profile
 
 | Model | Target candidate | Raw effort | Product effort | Basis source | Basis candidate |
 |---|---|---|---|---|---|
+| Amazon Ergo 1.0 | `arc-prize:arc-agi-2:amazon-ergo-1-0-standard:arc-agi-2-v2-semi-private` | — | `max` | livebench | livebench-2026-12-16:livebench-browser:ergo-1-0 |
 | Claude Opus 4.5 (Thinking, 16K) | `arc-prize:arc-agi-2:claude-opus-4-5-20251101-thinking-16k:arc-agi-2-v2-semi-private` | — | `max` | surge-riemann | surge-riemann:riemann-bench:claude-opus-4-5-adaptive-max |
 | Claude Opus 4.5 (Thinking, 64K) | `arc-prize:arc-agi-2:claude-opus-4-5-20251101-thinking-64k:arc-agi-2-v2-semi-private` | — | `max` | surge-riemann | surge-riemann:riemann-bench:claude-opus-4-5-adaptive-max |
 | Claude Opus 4.5 (Thinking, 8K) | `arc-prize:arc-agi-2:claude-opus-4-5-20251101-thinking-8k:arc-agi-2-v2-semi-private` | — | `max` | surge-riemann | surge-riemann:riemann-bench:claude-opus-4-5-adaptive-max |
 | GLM-5.2 | `arc-prize:arc-agi-2:glm-5-2:arc-agi-2-v2-semi-private` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:glm-5-2 |
 | GPT-5.2 | `arc-prize:arc-agi-2:gpt-5-2-2025-12-11-thinking-none:arc-agi-2-v2-semi-private` | — | `xhigh` | biobasicsbench | biobasicsbench:openai-gpt-5-2-xhigh |
 | GPT-5.2 (Refinement) | `arc-prize:arc-agi-2:johan-land-gpt-5-2-refine:arc-agi-2-v2-semi-private` | — | `xhigh` | biobasicsbench | biobasicsbench:openai-gpt-5-2-xhigh |
-| Inkling | `arc-prize:arc-agi-2:thinky-inkling:arc-agi-2-v2-semi-private` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:inkling |
+| Inkling | `arc-prize:arc-agi-2:thinky-inkling:arc-agi-2-v2-semi-private` | — | `max` | surge-dayjob-finance | surge-dayjob-finance:dayjob-finance:inkling-max-reasoning |
 
 ### Unlabelled rows assigned the outside-the-ladder default
 

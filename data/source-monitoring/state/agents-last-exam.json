@@ -1,6 +1,6 @@
 {
   "catalog": null,
-  "checkedAt": "2026-12-16T07:47:35.960Z",
+  "checkedAt": "2026-12-18T13:37:36.311Z",
   "evidence": null,
   "schemaVersion": "source-monitor-state-v1",
   "snapshot": {
@@ -8,7 +8,7 @@
       {
         "id": "agents-last-exam",
         "includedRetainedRows": 0,
-        "includedRows": 39,
+        "includedRows": 44,
         "metrics": ["average-score:percent:true"],
         "models": [
           "anthropic-claude-fable-5-2",
@@ -25,6 +25,7 @@
           "openai-gpt-6-1-terra",
           "openai-gpt-6-2-astra",
           "openai-gpt-6-2-sol",
+          "openai-gpt-6-3-astra",
           "openai-gpt-6-astra",
           "tencent-hy4"
         ],
@@ -64,6 +65,11 @@
           "[\"gpt-6.2-sol\",\"max\",null,\"codex\",true,null,1,null]",
           "[\"gpt-6.2-sol\",\"medium\",null,\"codex\",true,null,1,null]",
           "[\"gpt-6.2-sol\",\"xhigh\",null,\"codex\",true,null,1,null]",
+          "[\"gpt-6.3-astra\",\"high\",null,\"codex\",true,null,1,null]",
+          "[\"gpt-6.3-astra\",\"low\",null,\"codex\",true,null,1,null]",
+          "[\"gpt-6.3-astra\",\"max\",null,\"codex\",true,null,1,null]",
+          "[\"gpt-6.3-astra\",\"medium\",null,\"codex\",true,null,1,null]",
+          "[\"gpt-6.3-astra\",\"xhigh\",null,\"codex\",true,null,1,null]",
           "[\"kimi-3.1-pro\",\"max\",null,\"kimi_code\",true,null,1,null]",
           "[\"kimi-k3\",\"max\",null,\"kimi_code\",true,null,1,null]",
           "[\"minimax-m3-1-flash\",\"max\",null,\"claude_code\",true,null,1,null]",
@@ -86,18 +92,19 @@
           "gpt-6.1-terra",
           "gpt-6.2-astra",
           "gpt-6.2-sol",
+          "gpt-6.3-astra",
           "kimi-3.1-pro",
           "kimi-k3",
           "minimax-m3-1-flash",
           "muse-wonder-1.0",
           "qwen-4"
         ],
-        "rows": 41,
+        "rows": 46,
         "sourceUrls": ["https://agents-last-exam.org/leaderboard"],
         "versions": ["1.1"]
       }
     ],
-    "observedAt": "2026-12-16T07:47:35.019Z",
+    "observedAt": "2026-12-18T13:37:35.399Z",
     "sourceId": "agents-last-exam"
   }
 }

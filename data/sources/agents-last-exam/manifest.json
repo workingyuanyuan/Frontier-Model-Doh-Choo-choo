@@ -18,9 +18,9 @@
     "rows[].passRate": "provenance only (diagnostic)",
     "rows[].totalCostUsd / rows[].tasks": "CostRecord.cost (USD per task)"
   },
-  "lastVerifiedAt": "2026-12-16T07:47:35.019Z",
+  "lastVerifiedAt": "2026-12-18T13:37:35.399Z",
   "notes": [
-    "ALE v1.1; 41 rows; results updated 2026-11-18T01:01:54.886914Z; list cost rates as of 2026-11-17; task definitions commit 2e91edd3cd26baa35a38127c90c8e5241dfbe62f.",
+    "ALE v1.1; 46 rows; results updated 2026-12-17T01:14:34.563091Z; list cost rates as of 2026-11-17; task definitions commit 2e91edd3cd26baa35a38127c90c8e5241dfbe62f.",
     "Organizer: UC Berkeley RDI. Who executes each run (organizer or vendor submission) is not stated by the board or the repository README: unknown.",
     "The page is a client shell; its leaderboard bundle is discovered from the HTML and must fetch the versioned endpoint. Deployment hashes are never hard-coded.",
     "Score is avgScore × 100; passRate is diagnostic only. Cost is totalCostUsd / tasks at list prices.",
@@ -33,7 +33,7 @@
   "sourceId": "agents-last-exam",
   "targetUrls": [
     "https://agents-last-exam.org/leaderboard",
-    "https://agents-last-exam.org/_next/static/chunks/app/leaderboard/page-38f997451c8089c6.js",
+    "https://agents-last-exam.org/_next/static/chunks/app/leaderboard/page-bcfc02d67ae90067.js",
     "https://agents-last-exam.org/api/demo/leaderboard/v1.1"
   ]
 }

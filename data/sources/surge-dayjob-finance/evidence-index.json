@@ -1,9 +1,9 @@
 [
   {
-    "artifactPath": "artifacts/sha256/28/2860d95e90335a301d22653b74b1e82262c856c3053ca1f83e6ae367412ab240.html",
-    "byteLength": 762972,
+    "artifactPath": "artifacts/sha256/c2/c25630ccd8333e73e2ae534ae1a6a7c5cff766db776f6dd0b6140f544bca3624.html",
+    "byteLength": 762984,
     "finalUrl": "https://surgehq.ai/benchmarks/dayjob-finance",
-    "id": "sha256:2860d95e90335a301d22653b74b1e82262c856c3053ca1f83e6ae367412ab240",
+    "id": "sha256:c25630ccd8333e73e2ae534ae1a6a7c5cff766db776f6dd0b6140f544bca3624",
     "mediaType": "text/html",
     "metadata": {
       "renderedRows": 53,
@@ -11,9 +11,9 @@
     },
     "method": "DOM",
     "requestUrl": "https://surgehq.ai/benchmarks/dayjob-finance",
-    "retrievedAt": "2026-12-16T07:47:19.198Z",
+    "retrievedAt": "2026-12-18T13:37:15.444Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:2860d95e90335a301d22653b74b1e82262c856c3053ca1f83e6ae367412ab240",
+    "sha256": "sha256:c25630ccd8333e73e2ae534ae1a6a7c5cff766db776f6dd0b6140f544bca3624",
     "sourceId": "surge-dayjob-finance"
   }
 ]

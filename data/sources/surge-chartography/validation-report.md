@@ -1,7 +1,7 @@
 # Surge Chartography acquisition validation
 
 - Source: <https://surgehq.ai/benchmarks/chartography>
-- Evidence: `sha256:d142e2775b46cdac115493668bd5941f640a8ec29b3b9a17265a5f7612faf810`
+- Evidence: `sha256:03a12729dd0d5461dcd42a82c43d58200638d969f046a899941024973afa9bc6`
 - Main leaderboard: 46 rows; rendered browser count: 46.
 - Every data-score attribute agrees with its displayed percentage; no pagination.
 - Unresolved catalog identities (6): Gemini 3.1 Pro (High reasoning); GLM 5.3 (Max reasoning); Hy Hy3 (High reasoning); Hy Hy4 (High reasoning); Hy Hy4 Preview (High reasoning); Mistral Large 3.

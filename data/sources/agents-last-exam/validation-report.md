@@ -2,10 +2,10 @@
 
 - Page: <https://agents-last-exam.org/leaderboard>
 - Data endpoint: <https://agents-last-exam.org/api/demo/leaderboard/v1.1>
-- API evidence: `sha256:eb256326e54beca1d90341cacc6d00927cb239dd06b00c67064545ae319d11b0`
-- Page evidence: `sha256:6cd64b486b22a1ae7d1e4a68dc63532e1a80dffb950701c95779bfa7748a1ee2`
-- Observed at: 2026-12-16T07:47:35.019Z
-- Results updated at (source): 2026-11-18T01:01:54.886914Z
+- API evidence: `sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0`
+- Page evidence: `sha256:79d57e53b760a1112a1d47336ffd509f7a541e8d2c5fabe70621534ad118d7c1`
+- Observed at: 2026-12-18T13:37:35.399Z
+- Results updated at (source): 2026-12-17T01:14:34.563091Z
 - Cost rates as of (source): 2026-11-17
 - Task definitions: https://github.com/rdi-berkeley/agents-last-exam @ `2e91edd3cd26baa35a38127c90c8e5241dfbe62f` (2026-10-27T01:22:44Z)
 
@@ -13,12 +13,12 @@
 
 | Check | Count |
 |---|---:|
-| Leaderboard rows parsed | 41 |
-| linux platform rows (taskCount 86) | 41 |
-| windows platform rows (taskCount 36) | 41 |
+| Leaderboard rows parsed | 46 |
+| linux platform rows (taskCount 86) | 46 |
+| windows platform rows (taskCount 36) | 46 |
 | Tasks in the split | 122 |
-| Cost records emitted | 41 |
-| Canonically resolved rows | 38 |
+| Cost records emitted | 46 |
+| Canonically resolved rows | 43 |
 | Canonically unresolved rows | 3 |
 | Distinct canonically unresolved names | 3 |
 | Partial-coverage rows (tasks < splitTasks) | 2 |

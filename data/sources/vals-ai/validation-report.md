@@ -1,22 +1,22 @@
 # Vals AI acquisition validation
 
-- Index evidence: `sha256:71ced5ba7451603d14b6293a2c9f906298dc545f17fab6508a424421d7018849`
-- Observed at: 2026-12-16T07:47:37.532Z
+- Index evidence: `sha256:a7a1f5ac6f78b9408dd4ed78563c982d009ac1e95a9b3d1443b46aa055200448`
+- Observed at: 2026-12-18T13:37:37.867Z
 
 ## Exact counts
 
 | Check | Count |
 |---|---:|
-| Benchmark slugs discovered from index | 76 |
-| Benchmark pages with BenchmarkView data | 70 |
-| CandidateResults | 4065 |
-| Included CandidateResults | 2340 |
-| Excluded CandidateResults | 1725 |
+| Benchmark slugs discovered from index | 77 |
+| Benchmark pages with BenchmarkView data | 71 |
+| CandidateResults | 4084 |
+| Included CandidateResults | 2344 |
+| Excluded CandidateResults | 1740 |
 | Non-percent raw scores retained without normalization | 17 |
-| CostRecords retained | 3910 |
+| CostRecords retained | 3928 |
 | Included vals_index CostRecords | 34 |
-| Canonically unresolved rows | 1871 |
-| Distinct canonically unresolved models | 261 |
+| Canonically unresolved rows | 1888 |
+| Distinct canonically unresolved models | 274 |
 
 ## Per-page completeness
 
@@ -27,11 +27,11 @@
 | `autoform_hard` | 11 | APPROVED |
 | `biomysterybench` | 39 | EXCLUDED |
 | `case_law_v2` | 54 | EXCLUDED |
-| `claimbench` | 40 | APPROVED |
+| `claimbench` | 41 | APPROVED |
 | `code-migration` | 79 | APPROVED |
 | `code-migration-v1-1` | 33 | EXCLUDED |
-| `community/audio_deepfake_detection` | 10 | EXCLUDED |
-| `community/collaborative_intelligence` | 17 | EXCLUDED |
+| `community/cyberdualeval` | 10 | EXCLUDED |
+| `community/enterprise_bench` | 10 | EXCLUDED |
 | `community/salesbench` | 28 | APPROVED |
 | `corp_fin_v2` | 134 | APPROVED |
 | `cua_bench` | 9 | EXCLUDED |
@@ -41,21 +41,21 @@
 | `emb` | 77 | APPROVED |
 | `emb-v1-1` | 55 | EXCLUDED |
 | `fabv2` | 81 | APPROVED |
-| `fabv2-1` | 53 | EXCLUDED |
+| `fabv2-1` | 54 | EXCLUDED |
 | `finance_index` | 53 | EXCLUDED |
 | `financial-coaching-bench` | 28 | EXCLUDED |
 | `gpqa` | 138 | APPROVED |
 | `harness-benchmark` | 9 | EXCLUDED |
-| `hlab` | 51 | APPROVED |
+| `hlab` | 52 | APPROVED |
 | `hlab-v1` | 81 | EXCLUDED |
 | `immigration` | 27 | EXCLUDED |
 | `inference_provider` | 0 | EXCLUDED |
 | `ioi` | 49 | APPROVED |
 | `lcb` | 143 | APPROVED |
 | `legal_bench` | 153 | APPROVED |
-| `legal_index` | 44 | EXCLUDED |
-| `legal_research` | 46 | APPROVED |
-| `legal_research_v1` | 107 | EXCLUDED |
+| `legal_index` | 45 | EXCLUDED |
+| `legal_research` | 48 | APPROVED |
+| `legal_research_v1` | 108 | EXCLUDED |
 | `math500` | 60 | EXCLUDED |
 | `medcode` | 110 | APPROVED |
 | `medqa` | 95 | EXCLUDED |
@@ -65,6 +65,7 @@
 | `mmlu_pro` | 138 | APPROVED |
 | `mmmu` | 93 | EXCLUDED |
 | `mortgage_tax` | 98 | EXCLUDED |
+| `multilingual-healthcare-tts` | 18 | EXCLUDED |
 | `mysterymechanism` | 39 | EXCLUDED |
 | `poker_agent` | 17 | EXCLUDED |
 | `programbench` | 69 | APPROVED |
@@ -81,7 +82,7 @@
 | `swarm_speed` | 0 | EXCLUDED |
 | `swebench` | 88 | APPROVED |
 | `swebench-multimodal` | 25 | EXCLUDED |
-| `tax_agent_bench` | 98 | EXCLUDED |
+| `tax_agent_bench` | 99 | EXCLUDED |
 | `tax_eval_v2` | 145 | APPROVED |
 | `terminal-bench-2` | 67 | EXCLUDED |
 | `terminal-bench-2-1` | 76 | APPROVED |
@@ -148,8 +149,8 @@ Roles are decided benchmark by benchmark: Vals-owned benchmark programs are ORGA
 - `biomysterybench`
 - `case_law_v2`
 - `code-migration-v1-1`
-- `community/audio_deepfake_detection`
-- `community/collaborative_intelligence`
+- `community/cyberdualeval`
+- `community/enterprise_bench`
 - `cua_bench`
 - `cyber_offense`
 - `emb-v1-1`
@@ -168,6 +169,7 @@ Roles are decided benchmark by benchmark: Vals-owned benchmark programs are ORGA
 - `mgsm`
 - `mmmu`
 - `mortgage_tax`
+- `multilingual-healthcare-tts`
 - `mysterymechanism`
 - `poker_agent`
 - `public-benefits-bench-v1`
@@ -200,8 +202,8 @@ Unapproved pages whose `accuracy` field is not a 0–100 percentage (currently A
 
 - `biomysterybench` (not auto-promoted)
 - `code-migration-v1-1` (not auto-promoted)
-- `community/audio_deepfake_detection` (not auto-promoted)
-- `community/collaborative_intelligence` (not auto-promoted)
+- `community/cyberdualeval` (not auto-promoted)
+- `community/enterprise_bench` (not auto-promoted)
 - `cua_bench` (not auto-promoted)
 - `cyber_offense` (not auto-promoted)
 - `emb-v1-1` (not auto-promoted)
@@ -213,6 +215,7 @@ Unapproved pages whose `accuracy` field is not a 0–100 percentage (currently A
 - `inference_provider` (not auto-promoted)
 - `legal_research_v1` (not auto-promoted)
 - `mental-health` (not auto-promoted)
+- `multilingual-healthcare-tts` (not auto-promoted)
 - `mysterymechanism` (not auto-promoted)
 - `public-benefits-bench-v1` (not auto-promoted)
 - `robo_bench` (not auto-promoted)
@@ -246,6 +249,7 @@ Effort uses the first source-declared value (`reasoning_effort`, otherwise `comp
 - ai21labs/jamba-1.5-mini
 - ai21labs/jamba-large-1.6
 - ai21labs/jamba-mini-1.6
+- alibaba/qwen-audio-3.1-tts-plus
 - alibaba/qwen3-max
 - alibaba/qwen3-max-2026-01-23
 - alibaba/qwen3-max-preview
@@ -295,10 +299,13 @@ Effort uses the first source-declared value (`reasoning_effort`, otherwise `comp
 - anthropic/claude-sonnet-5-range
 - arcee-ai/trinity-large-thinking
 - aristotle/aristotle
+- assemblyai/assemblyai-tts-1
 - assemblyai/universal-3-5-pro
 - azure_speech/universal-language-model
 - azure/mai-thinking-1
+- bland/btts-3
 - cartesia/ink-2
+- cartesia/sonic-3.6
 - cohere/cohere-transcribe-03-2026
 - cohere/command-a-03-2025
 - cohere/command-a-plus-05-2026
@@ -312,12 +319,15 @@ Effort uses the first source-declared value (`reasoning_effort`, otherwise `comp
 - decision/gpt-6-luna
 - decision/qwen-decision-model
 - decision/tev1-4b-experimental
+- deepgram/aura-2-thalia-en
 - deepgram/flux-general-en
 - deepgram/nova-3-streaming
 - deepseek/deepseek-v4.1-flash
 - deepseek/deepseek-v4.1-flash-1017::low
 - deepseek/deepseek-v4.1-flash-1017::max
 - devin/swe-1-6-fast
+- elevenlabs/eleven_v4
+- elevenlabs/eleven_v4_turbo
 - elevenlabs/scribe_v2_realtime
 - fireworks/deepseek-r1
 - fireworks/deepseek-v3
@@ -354,12 +364,15 @@ Effort uses the first source-declared value (`reasoning_effort`, otherwise `comp
 - google/gemini-2.5-pro-preview-03-25
 - google/gemini-3-flash-preview
 - google/gemini-3.5-flash-exa
+- google/gemini-3.8-flash-lite-tts
+- google/gemini-3.8-flash-tts
 - google/gemini-4-argon::high
 - google/gemini-4-argon::low
 - google/gemini-4-carbon::high
 - google/gemini-4-carbon::low
 - google/gemini-4-hydrogen::high
 - google/gemini-4-hydrogen::low
+- google/gemini-4-live
 - google/gemini-4-neon-medium-antigravity
 - google/gemini-4-neon-medium-opencode
 - google/gemini-4-neon-medium-pi
@@ -389,6 +402,7 @@ Effort uses the first source-declared value (`reasoning_effort`, otherwise `comp
 - inception/mercury-2.5
 - inception/mercury-3
 - inworld/inworld-stt-1
+- inworld/inworld-tts-2
 - kimi/kimi-k2-thinking
 - kimi/kimi-k2.5-thinking
 - kimi/kimi-k2.7-code
@@ -398,11 +412,15 @@ Effort uses the first source-declared value (`reasoning_effort`, otherwise `comp
 - logicalintelligence/alephprover
 - meta/muse_voice_transcribe
 - meta/muse-wonder-full::max
+- microsoft/MAI-Voice-2.1
 - minimax/MiniMax-M2.1
 - minimax/MiniMax-M2.5
 - minimax/MiniMax-M2.7
+- minimax/speech-2.8-hd
+- minimax/speech-2.8-turbo
 - mistral/voxtral-mini-2602
 - mistral/voxtral-mini-transcribe-realtime-2602
+- mistral/voxtral-mini-tts-3-0
 - mistralai/devstral-2512
 - mistralai/labs-devstral-small-2512
 - mistralai/magistral-medium-2509
@@ -415,8 +433,7 @@ Effort uses the first source-declared value (`reasoning_effort`, otherwise `comp
 - mistralai/mistral-small-2402
 - mistralai/mistral-small-2503
 - mistralai/mistral-small-2603
-- modulate/deepfake-detection
-- nii-yamagishilab/xls-r-2b-antideepfake-nda
+- openai/astra-for-law
 - openai/gpt-3.5-turbo
 - openai/gpt-4-turbo
 - openai/gpt-4.1-2025-04-14
@@ -457,20 +474,18 @@ Effort uses the first source-declared value (`reasoning_effort`, otherwise `comp
 - openai/gpt-6.2-sol-medium-pi
 - openai/gpt-daybreak-blue
 - openai/gpt-live-transcribe
+- openai/gpt-realtime-2.1
 - openai/o1-2024-12-17
 - openai/o1-mini-2024-09-12
 - openai/o1-preview-2024-09-12
 - openai/o3-2025-04-16
 - openai/o3-mini-2025-01-31
 - openai/o4-mini-2025-04-16
-- pellav3/pellav3
+- perplexity/hydra-1-flash
 - poolside/laguna-m.1
 - poolside/laguna-xs.2
-- reality-defender/audio
-- resemble-ai/detect
 - reson8/resonant-1
-- sohei/m1
-- speech-arena/df-arena-1b
+- speechify/simba-3.5
 - stepfun/step-5-preview
 - tencent/hy4-flash
 - tencent/hy4-preview
@@ -494,6 +509,7 @@ Effort uses the first source-declared value (`reasoning_effort`, otherwise `comp
 - together/Qwen/Qwen2.5-7B-Instruct-Turbo
 - together/togethercomputer/llama-2-13b
 - together/togethercomputer/llama-2-7b
+- xai/grok-tts
 - xiaomi/mimo-v2-flash
 - xiaomi/mimo-v2.5
 - xiaomi/mimo-v2.6-pro
@@ -548,10 +564,10 @@ The N3a user ruling remains authoritative. The deferred multimodal watchlist inc
 
 | Check | Previous | Refreshed | Delta |
 |---|---:|---:|---:|
-| Benchmark slugs discovered from index | 76 | 76 | +0 |
-| CandidateResults | 4065 | 4065 | +0 |
-| CostRecords retained | 3910 | 3910 | +0 |
-| Canonically unresolved rows | 1914 | 1871 | -43 |
+| Benchmark slugs discovered from index | 77 | 77 | +0 |
+| CandidateResults | 4084 | 4084 | +0 |
+| CostRecords retained | 3928 | 3928 | +0 |
+| Canonically unresolved rows | 1888 | 1888 | +0 |
 
 Previous content-addressed artifacts remain preserved; this report compares the prior tracked snapshot with the refreshed snapshot.
 
@@ -577,7 +593,7 @@ This tagged section is generated deterministically for `vals-ai`. Raw `profile.e
 | grok/grok-4.7 | `vals-ai:salesbench:grok-grok-4-7` | max | `xhigh` | arc-prize | arc-prize:arc-agi-2:xai-grok-4-7-xhigh:arc-agi-2-v2-semi-private |
 | kimi/kimi-k3.1-pro | `vals-ai:salesbench:kimi-kimi-k3-1-pro` | max | `max` | artificial-analysis | artificial-analysis:aa-briefcase:kimi-k3-1-pro |
 | meta/muse_spark_1_3 | `vals-ai:salesbench:meta-muse-spark-1-3` | max | `max` | artificial-analysis | artificial-analysis:aa-briefcase:muse-spark-1-3 |
-| meta/muse-spark-open | `vals-ai:salesbench:meta-muse-spark-open` | max | `max` | livebench | livebench-2026-11-06:livebench-browser:muse-spark-open |
+| meta/muse-spark-open | `vals-ai:salesbench:meta-muse-spark-open` | max | `xhigh` | arc-prize | arc-prize:arc-agi-2:meta-muse-spark-open-xhigh:arc-agi-2-v2-semi-private |
 | meta/muse-wonder | `vals-ai:salesbench:meta-muse-wonder` | max | `max` | artificial-analysis | artificial-analysis:aa-briefcase:muse-wonder |
 | nvidia/nemotron-3-ultra-550b-a55b | `vals-ai:salesbench:nvidia-nemotron-3-ultra-550b-a55b` | max | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:nemotron-3-ultra-mini-swe-agent-max |
 | openai/gpt-5.6-sol | `vals-ai:salesbench:openai-gpt-5-6-sol` | max | `max` | agents-last-exam | agents-last-exam:agents-last-exam:codex-gpt-5-6-sol-reasoning-max:1-1 |
@@ -631,11 +647,9 @@ This tagged section is generated deterministically for `vals-ai`. Raw `profile.e
 | alibaba/qwen3.8-max | `vals-ai:vals-multimodal-index:alibaba-qwen3-8-max` | — | `xhigh` | artificial-analysis | artificial-analysis:aa-briefcase:qwen3-8-max |
 | alibaba/qwen3.8-max | `vals-ai:vcb-1-100:alibaba-qwen3-8-max` | — | `xhigh` | artificial-analysis | artificial-analysis:aa-briefcase:qwen3-8-max |
 | alibaba/qwen3.8-max | `vals-ai:vibe-code-bench:alibaba-qwen3-8-max` | — | `xhigh` | artificial-analysis | artificial-analysis:aa-briefcase:qwen3-8-max |
-| anthropic/claude-fable-5-1 | `vals-ai:community-collaborative-intelligence:anthropic-claude-fable-5-1` | — | `max` | anthropic-releases | anthropic-releases:cursorbench-4:fable51-max |
-| anthropic/claude-fable-5-2 | `vals-ai:community-audio-deepfake-detection:anthropic-claude-fable-5-2` | — | `max` | agents-last-exam | agents-last-exam:agents-last-exam:claude-code-claude-fable-5-2-reasoning-max:1-1 |
-| anthropic/claude-haiku-5-5 | `vals-ai:community-collaborative-intelligence:anthropic-claude-haiku-5-5` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:claude-haiku-5-5 |
 | anthropic/claude-opus-4-7 | `vals-ai:aime:anthropic-claude-opus-4-7` | — | `max` | arc-prize | arc-prize:arc-agi-2:claude-4-7-max:arc-agi-2-v2-semi-private |
 | anthropic/claude-opus-4-7 | `vals-ai:case-law-v2:anthropic-claude-opus-4-7` | — | `max` | arc-prize | arc-prize:arc-agi-2:claude-4-7-max:arc-agi-2-v2-semi-private |
+| anthropic/claude-opus-4-8 | `vals-ai:community-cyberdualeval:anthropic-claude-opus-4-8` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:claude-opus-4-8 |
 | anthropic/claude-opus-5 | `vals-ai:corpfin:anthropic-claude-opus-5` | — | `max` | anthropic-releases | anthropic-releases:cursorbench-4:opus5-max |
 | anthropic/claude-opus-5 | `vals-ai:gpqa-diamond:anthropic-claude-opus-5` | — | `max` | anthropic-releases | anthropic-releases:cursorbench-4:opus5-max |
 | anthropic/claude-opus-5 | `vals-ai:mortgage-tax:anthropic-claude-opus-5` | — | `max` | anthropic-releases | anthropic-releases:cursorbench-4:opus5-max |
@@ -644,26 +658,20 @@ This tagged section is generated deterministically for `vals-ai`. Raw `profile.e
 | anthropic/claude-opus-5 | `vals-ai:vals-multimodal-index:anthropic-claude-opus-5` | — | `max` | anthropic-releases | anthropic-releases:cursorbench-4:opus5-max |
 | anthropic/claude-opus-5 | `vals-ai:vibe-code-bench-v1-1-1:anthropic-claude-opus-5` | — | `max` | anthropic-releases | anthropic-releases:cursorbench-4:opus5-max |
 | anthropic/claude-opus-5 | `vals-ai:vibe-code-bench:anthropic-claude-opus-5` | — | `max` | anthropic-releases | anthropic-releases:cursorbench-4:opus5-max |
-| anthropic/claude-opus-5-5 | `vals-ai:community-collaborative-intelligence:anthropic-claude-opus-5-5` | — | `max` | agents-last-exam | agents-last-exam:agents-last-exam:claude-code-claude-opus-5-5-reasoning-max:1-1 |
+| anthropic/claude-opus-5-5 | `vals-ai:community-cyberdualeval:anthropic-claude-opus-5-5` | — | `max` | agents-last-exam | agents-last-exam:agents-last-exam:claude-code-claude-opus-5-5-reasoning-max:1-1 |
 | anthropic/claude-opus-5-5 | `vals-ai:cua-bench-work:anthropic-claude-opus-5-5` | — | `max` | agents-last-exam | agents-last-exam:agents-last-exam:claude-code-claude-opus-5-5-reasoning-max:1-1 |
 | anthropic/claude-sonnet-4-6 | `vals-ai:aime:anthropic-claude-sonnet-4-6` | — | `max` | arc-prize | arc-prize:arc-agi-2:claude-sonnet-4-6-max:arc-agi-2-v2-semi-private |
 | anthropic/claude-sonnet-4-6 | `vals-ai:case-law-v2:anthropic-claude-sonnet-4-6` | — | `max` | arc-prize | arc-prize:arc-agi-2:claude-sonnet-4-6-max:arc-agi-2-v2-semi-private |
 | anthropic/claude-sonnet-4-6 | `vals-ai:medqa:anthropic-claude-sonnet-4-6` | — | `max` | arc-prize | arc-prize:arc-agi-2:claude-sonnet-4-6-max:arc-agi-2-v2-semi-private |
-| anthropic/claude-sonnet-5-5 | `vals-ai:community-collaborative-intelligence:anthropic-claude-sonnet-5-5` | — | `max` | anthropic-releases | anthropic-releases:sonnet-5-5:cursorbench-4:sonnet55-max |
 | deepseek/deepseek-v4-flash-0731 | `vals-ai:terminal-bench-2-1:deepseek-deepseek-v4-flash-0731` | — | `max` | arc-prize | arc-prize:arc-agi-2:deepseek-v4-flash-0731-max:arc-agi-2-v2-semi-private |
 | deepseek/deepseek-v4-pro | `vals-ai:terminal-bench-2-1:deepseek-deepseek-v4-pro` | — | `max` | arc-prize | arc-prize:arc-agi-2:deepseek-v4-pro-0813-max:arc-agi-2-v2-semi-private |
 | deepseek/deepseek-v4-pro | `vals-ai:terminal-bench-2:deepseek-deepseek-v4-pro` | — | `max` | arc-prize | arc-prize:arc-agi-2:deepseek-v4-pro-0813-max:arc-agi-2-v2-semi-private |
-| deepseek/deepseek-v4-pro-0813 | `vals-ai:community-collaborative-intelligence:deepseek-deepseek-v4-pro-0813` | — | `max` | arc-prize | arc-prize:arc-agi-2:deepseek-v4-pro-0813-max:arc-agi-2-v2-semi-private |
+| deepseek/deepseek-v4.1-flash-1017 | `vals-ai:community-cyberdualeval:deepseek-deepseek-v4-1-flash-1017` | — | `max` | agents-last-exam | agents-last-exam:agents-last-exam:openclaw-cli-deepseek-deepseek-v4-1-flash-1017-reasoning-max:1-1 |
 | deepseek/deepseek-v4.1-flash-1017 | `vals-ai:cua-bench-work:deepseek-deepseek-v4-1-flash-1017` | — | `max` | agents-last-exam | agents-last-exam:agents-last-exam:openclaw-cli-deepseek-deepseek-v4-1-flash-1017-reasoning-max:1-1 |
 | google/gemini-3.1-flash-lite-preview | `vals-ai:livecodebench:google-gemini-3-1-flash-lite-preview` | — | `high` | artificial-analysis | artificial-analysis:aa-briefcase:gemini-3-1-flash-lite-preview |
 | google/gemini-3.1-flash-lite-preview | `vals-ai:mmlu-pro:google-gemini-3-1-flash-lite-preview` | — | `high` | artificial-analysis | artificial-analysis:aa-briefcase:gemini-3-1-flash-lite-preview |
-| google/gemini-3.8-flash | `vals-ai:community-collaborative-intelligence:google-gemini-3-8-flash` | — | `high` | arc-prize | arc-prize:arc-agi-2:google-gemini-3-8-flash-high:arc-agi-2-v2-semi-private |
-| google/gemini-4-argon | `vals-ai:community-collaborative-intelligence:google-gemini-4-argon` | — | `high` | agents-last-exam | agents-last-exam:agents-last-exam:ale-claw-gemini-4-argon-reasoning-high:1-1 |
 | google/gemini-4-carbon | `vals-ai:cua-bench-work:google-gemini-4-carbon` | — | `high` | agents-last-exam | agents-last-exam:agents-last-exam:ale-claw-gemini-4-carbon-reasoning-high:1-1 |
-| google/gemini-4-neon | `vals-ai:community-audio-deepfake-detection:google-gemini-4-neon` | — | `high` | arc-prize | arc-prize:arc-agi-2:google-gemini-4-neon-high:arc-agi-2-v2-semi-private |
 | google/gemini-4-neon | `vals-ai:cua-bench-work:google-gemini-4-neon` | — | `high` | arc-prize | arc-prize:arc-agi-2:google-gemini-4-neon-high:arc-agi-2-v2-semi-private |
-| grok/grok-4.7 | `vals-ai:community-collaborative-intelligence:grok-grok-4-7` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:xai-grok-4-7-xhigh:arc-agi-2-v2-semi-private |
-| kimi/kimi-k3.1-pro | `vals-ai:community-collaborative-intelligence:kimi-kimi-k3-1-pro` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:kimi-k3-1-pro |
 | kimi/kimi-k3.1-pro | `vals-ai:cua-bench-work:kimi-kimi-k3-1-pro` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:kimi-k3-1-pro |
 | meta/muse_spark_1_2 | `vals-ai:vals-multimodal-index:meta-muse-spark-1-2` | — | `xhigh` | artificial-analysis | artificial-analysis:aa-briefcase:muse-spark-1-2 |
 | minimax/MiniMax-M3 | `vals-ai:a2j:minimax-minimax-m3` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:minimax-m3-mini-swe-agent-max |
@@ -704,7 +712,6 @@ This tagged section is generated deterministically for `vals-ai`. Raw `profile.e
 | minimax/MiniMax-M3 | `vals-ai:vcb-1-100:minimax-minimax-m3` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:minimax-m3-mini-swe-agent-max |
 | minimax/MiniMax-M3 | `vals-ai:vibe-code-bench:minimax-minimax-m3` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:minimax-m3-mini-swe-agent-max |
 | nvidia/nemotron-3-ultra-550b-a55b | `vals-ai:code-migration:nvidia-nemotron-3-ultra-550b-a55b` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:nemotron-3-ultra-mini-swe-agent-max |
-| nvidia/nemotron-3-ultra-550b-a55b | `vals-ai:community-collaborative-intelligence:nvidia-nemotron-3-ultra-550b-a55b` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:nemotron-3-ultra-mini-swe-agent-max |
 | nvidia/nemotron-3-ultra-550b-a55b | `vals-ai:corpfin:nvidia-nemotron-3-ultra-550b-a55b` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:nemotron-3-ultra-mini-swe-agent-max |
 | nvidia/nemotron-3-ultra-550b-a55b | `vals-ai:emb:nvidia-nemotron-3-ultra-550b-a55b` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:nemotron-3-ultra-mini-swe-agent-max |
 | nvidia/nemotron-3-ultra-550b-a55b | `vals-ai:finance-agent-v2:nvidia-nemotron-3-ultra-550b-a55b` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:nemotron-3-ultra-mini-swe-agent-max |
@@ -722,10 +729,11 @@ This tagged section is generated deterministically for `vals-ai`. Raw `profile.e
 | nvidia/nemotron-3-ultra-550b-a55b | `vals-ai:vibe-code-bench:nvidia-nemotron-3-ultra-550b-a55b` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:nemotron-3-ultra-mini-swe-agent-max |
 | openai/gpt-5.2-codex | `vals-ai:livecodebench:openai-gpt-5-2-codex` | — | `xhigh` | artificial-analysis | artificial-analysis:aa-lcr:gpt-5-2-codex |
 | openai/gpt-5.4 | `vals-ai:vibe-code-bench:openai-gpt-5-4` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:gpt-5-4-xhigh:arc-agi-2-v2-semi-private |
-| openai/gpt-6-astra | `vals-ai:community-collaborative-intelligence:openai-gpt-6-astra` | — | `max` | agents-last-exam | agents-last-exam:agents-last-exam:codex-gpt-6-astra-reasoning-max:1-1 |
-| openai/gpt-6-luna | `vals-ai:community-collaborative-intelligence:openai-gpt-6-luna` | — | `max` | arc-prize | arc-prize:arc-agi-2:openai-gpt-6-luna-max:arc-agi-2-v2-semi-private |
-| openai/gpt-6.1-sol | `vals-ai:community-collaborative-intelligence:openai-gpt-6-1-sol` | — | `max` | arc-prize | arc-prize:arc-agi-2:openai-gpt-6-1-sol-max:arc-agi-2-v2-semi-private |
-| openai/gpt-6.2-astra | `vals-ai:community-audio-deepfake-detection:openai-gpt-6-2-astra` | — | `max` | agents-last-exam | agents-last-exam:agents-last-exam:codex-gpt-6-2-astra-reasoning-max:1-1 |
+| openai/gpt-5.6-sol | `vals-ai:community-cyberdualeval:openai-gpt-5-6-sol` | — | `max` | agents-last-exam | agents-last-exam:agents-last-exam:codex-gpt-5-6-sol-reasoning-max:1-1 |
+| openai/gpt-5.6-terra | `vals-ai:community-cyberdualeval:openai-gpt-5-6-terra` | — | `max` | arc-prize | arc-prize:arc-agi-2:openai-gpt-5-6-terra-max:arc-agi-2-v2-semi-private |
+| openai/gpt-6-astra | `vals-ai:community-cyberdualeval:openai-gpt-6-astra` | — | `max` | agents-last-exam | agents-last-exam:agents-last-exam:codex-gpt-6-astra-reasoning-max:1-1 |
+| openai/gpt-6.1-sol | `vals-ai:community-cyberdualeval:openai-gpt-6-1-sol` | — | `max` | arc-prize | arc-prize:arc-agi-2:openai-gpt-6-1-sol-max:arc-agi-2-v2-semi-private |
+| openai/gpt-6.1-terra | `vals-ai:community-cyberdualeval:openai-gpt-6-1-terra` | — | `max` | agents-last-exam | agents-last-exam:agents-last-exam:codex-gpt-6-1-terra-reasoning-max:1-1 |
 | openai/gpt-6.2-sol | `vals-ai:cua-bench-work:openai-gpt-6-2-sol` | — | `max` | agents-last-exam | agents-last-exam:agents-last-exam:codex-gpt-6-2-sol-reasoning-max:1-1 |
 | reflection/Beam-1.0 | `vals-ai:autoform-hard:reflection-beam-1-0` | — | `max` | frontier-code | frontier-code:frontier-code-2-0:beam-1-0-max |
 | reflection/Beam-1.0 | `vals-ai:biomysterybench:reflection-beam-1-0` | — | `max` | frontier-code | frontier-code:frontier-code-2-0:beam-1-0-max |
@@ -758,45 +766,45 @@ This tagged section is generated deterministically for `vals-ai`. Raw `profile.e
 | tencent/hy4 | `vals-ai:terminal-bench-4-1:tencent-hy4` | — | `high` | agents-last-exam | agents-last-exam:agents-last-exam:claude-code-hy4-reasoning-high:1-1 |
 | tencent/hy4 | `vals-ai:vibe-code-bench-v1-1-1:tencent-hy4` | — | `high` | agents-last-exam | agents-last-exam:agents-last-exam:claude-code-hy4-reasoning-high:1-1 |
 | tencent/hy4 | `vals-ai:vibe-code-bench:tencent-hy4` | — | `high` | agents-last-exam | agents-last-exam:agents-last-exam:claude-code-hy4-reasoning-high:1-1 |
-| thinkingmachines/inkling | `vals-ai:code-migration-v1-1:thinkingmachines-inkling` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:inkling |
-| thinkingmachines/inkling | `vals-ai:code-migration:thinkingmachines-inkling` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:inkling |
-| thinkingmachines/inkling | `vals-ai:corpfin:thinkingmachines-inkling` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:inkling |
-| thinkingmachines/inkling | `vals-ai:cyber:thinkingmachines-inkling` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:inkling |
-| thinkingmachines/inkling | `vals-ai:emb-v1-1:thinkingmachines-inkling` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:inkling |
-| thinkingmachines/inkling | `vals-ai:emb:thinkingmachines-inkling` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:inkling |
-| thinkingmachines/inkling | `vals-ai:fabv2-1:thinkingmachines-inkling` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:inkling |
-| thinkingmachines/inkling | `vals-ai:finance-agent-v2:thinkingmachines-inkling` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:inkling |
-| thinkingmachines/inkling | `vals-ai:finance-index:thinkingmachines-inkling` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:inkling |
-| thinkingmachines/inkling | `vals-ai:gpqa-diamond:thinkingmachines-inkling` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:inkling |
-| thinkingmachines/inkling | `vals-ai:hlab-v1:thinkingmachines-inkling` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:inkling |
-| thinkingmachines/inkling | `vals-ai:hlab:thinkingmachines-inkling` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:inkling |
-| thinkingmachines/inkling | `vals-ai:ioi:thinkingmachines-inkling` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:inkling |
-| thinkingmachines/inkling | `vals-ai:legal-bench:thinkingmachines-inkling` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:inkling |
-| thinkingmachines/inkling | `vals-ai:legal-index:thinkingmachines-inkling` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:inkling |
-| thinkingmachines/inkling | `vals-ai:legal-research-v1:thinkingmachines-inkling` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:inkling |
-| thinkingmachines/inkling | `vals-ai:legal-research:thinkingmachines-inkling` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:inkling |
-| thinkingmachines/inkling | `vals-ai:livecodebench:thinkingmachines-inkling` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:inkling |
-| thinkingmachines/inkling | `vals-ai:medcode:thinkingmachines-inkling` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:inkling |
-| thinkingmachines/inkling | `vals-ai:medscribe:thinkingmachines-inkling` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:inkling |
-| thinkingmachines/inkling | `vals-ai:mmlu-pro:thinkingmachines-inkling` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:inkling |
-| thinkingmachines/inkling | `vals-ai:mmmu:thinkingmachines-inkling` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:inkling |
-| thinkingmachines/inkling | `vals-ai:mortgage-tax:thinkingmachines-inkling` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:inkling |
-| thinkingmachines/inkling | `vals-ai:programbench:thinkingmachines-inkling` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:inkling |
-| thinkingmachines/inkling | `vals-ai:proofbench:thinkingmachines-inkling` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:inkling |
-| thinkingmachines/inkling | `vals-ai:public-benefits-bench:thinkingmachines-inkling` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:inkling |
-| thinkingmachines/inkling | `vals-ai:skillsbench:thinkingmachines-inkling` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:inkling |
-| thinkingmachines/inkling | `vals-ai:srebench:thinkingmachines-inkling` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:inkling |
-| thinkingmachines/inkling | `vals-ai:swe-bench:thinkingmachines-inkling` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:inkling |
-| thinkingmachines/inkling | `vals-ai:tax-agent-bench:thinkingmachines-inkling` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:inkling |
-| thinkingmachines/inkling | `vals-ai:tax-eval-v2:thinkingmachines-inkling` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:inkling |
-| thinkingmachines/inkling | `vals-ai:terminal-bench-2-1:thinkingmachines-inkling` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:inkling |
-| thinkingmachines/inkling | `vals-ai:terminal-bench-4-0:thinkingmachines-inkling` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:inkling |
-| thinkingmachines/inkling | `vals-ai:terminal-bench-4-1:thinkingmachines-inkling` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:inkling |
-| thinkingmachines/inkling | `vals-ai:vals-index:thinkingmachines-inkling` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:inkling |
-| thinkingmachines/inkling | `vals-ai:vals-multimodal-index:thinkingmachines-inkling` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:inkling |
-| thinkingmachines/inkling | `vals-ai:vcb-1-100:thinkingmachines-inkling` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:inkling |
-| thinkingmachines/inkling | `vals-ai:vibe-code-bench-v1-1-1:thinkingmachines-inkling` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:inkling |
-| thinkingmachines/inkling | `vals-ai:vibe-code-bench:thinkingmachines-inkling` | — | `max` | livebench | livebench-2026-11-06:livebench-browser:inkling |
+| thinkingmachines/inkling | `vals-ai:code-migration-v1-1:thinkingmachines-inkling` | — | `max` | surge-dayjob-finance | surge-dayjob-finance:dayjob-finance:inkling-max-reasoning |
+| thinkingmachines/inkling | `vals-ai:code-migration:thinkingmachines-inkling` | — | `max` | surge-dayjob-finance | surge-dayjob-finance:dayjob-finance:inkling-max-reasoning |
+| thinkingmachines/inkling | `vals-ai:corpfin:thinkingmachines-inkling` | — | `max` | surge-dayjob-finance | surge-dayjob-finance:dayjob-finance:inkling-max-reasoning |
+| thinkingmachines/inkling | `vals-ai:cyber:thinkingmachines-inkling` | — | `max` | surge-dayjob-finance | surge-dayjob-finance:dayjob-finance:inkling-max-reasoning |
+| thinkingmachines/inkling | `vals-ai:emb-v1-1:thinkingmachines-inkling` | — | `max` | surge-dayjob-finance | surge-dayjob-finance:dayjob-finance:inkling-max-reasoning |
+| thinkingmachines/inkling | `vals-ai:emb:thinkingmachines-inkling` | — | `max` | surge-dayjob-finance | surge-dayjob-finance:dayjob-finance:inkling-max-reasoning |
+| thinkingmachines/inkling | `vals-ai:fabv2-1:thinkingmachines-inkling` | — | `max` | surge-dayjob-finance | surge-dayjob-finance:dayjob-finance:inkling-max-reasoning |
+| thinkingmachines/inkling | `vals-ai:finance-agent-v2:thinkingmachines-inkling` | — | `max` | surge-dayjob-finance | surge-dayjob-finance:dayjob-finance:inkling-max-reasoning |
+| thinkingmachines/inkling | `vals-ai:finance-index:thinkingmachines-inkling` | — | `max` | surge-dayjob-finance | surge-dayjob-finance:dayjob-finance:inkling-max-reasoning |
+| thinkingmachines/inkling | `vals-ai:gpqa-diamond:thinkingmachines-inkling` | — | `max` | surge-dayjob-finance | surge-dayjob-finance:dayjob-finance:inkling-max-reasoning |
+| thinkingmachines/inkling | `vals-ai:hlab-v1:thinkingmachines-inkling` | — | `max` | surge-dayjob-finance | surge-dayjob-finance:dayjob-finance:inkling-max-reasoning |
+| thinkingmachines/inkling | `vals-ai:hlab:thinkingmachines-inkling` | — | `max` | surge-dayjob-finance | surge-dayjob-finance:dayjob-finance:inkling-max-reasoning |
+| thinkingmachines/inkling | `vals-ai:ioi:thinkingmachines-inkling` | — | `max` | surge-dayjob-finance | surge-dayjob-finance:dayjob-finance:inkling-max-reasoning |
+| thinkingmachines/inkling | `vals-ai:legal-bench:thinkingmachines-inkling` | — | `max` | surge-dayjob-finance | surge-dayjob-finance:dayjob-finance:inkling-max-reasoning |
+| thinkingmachines/inkling | `vals-ai:legal-index:thinkingmachines-inkling` | — | `max` | surge-dayjob-finance | surge-dayjob-finance:dayjob-finance:inkling-max-reasoning |
+| thinkingmachines/inkling | `vals-ai:legal-research-v1:thinkingmachines-inkling` | — | `max` | surge-dayjob-finance | surge-dayjob-finance:dayjob-finance:inkling-max-reasoning |
+| thinkingmachines/inkling | `vals-ai:legal-research:thinkingmachines-inkling` | — | `max` | surge-dayjob-finance | surge-dayjob-finance:dayjob-finance:inkling-max-reasoning |
+| thinkingmachines/inkling | `vals-ai:livecodebench:thinkingmachines-inkling` | — | `max` | surge-dayjob-finance | surge-dayjob-finance:dayjob-finance:inkling-max-reasoning |
+| thinkingmachines/inkling | `vals-ai:medcode:thinkingmachines-inkling` | — | `max` | surge-dayjob-finance | surge-dayjob-finance:dayjob-finance:inkling-max-reasoning |
+| thinkingmachines/inkling | `vals-ai:medscribe:thinkingmachines-inkling` | — | `max` | surge-dayjob-finance | surge-dayjob-finance:dayjob-finance:inkling-max-reasoning |
+| thinkingmachines/inkling | `vals-ai:mmlu-pro:thinkingmachines-inkling` | — | `max` | surge-dayjob-finance | surge-dayjob-finance:dayjob-finance:inkling-max-reasoning |
+| thinkingmachines/inkling | `vals-ai:mmmu:thinkingmachines-inkling` | — | `max` | surge-dayjob-finance | surge-dayjob-finance:dayjob-finance:inkling-max-reasoning |
+| thinkingmachines/inkling | `vals-ai:mortgage-tax:thinkingmachines-inkling` | — | `max` | surge-dayjob-finance | surge-dayjob-finance:dayjob-finance:inkling-max-reasoning |
+| thinkingmachines/inkling | `vals-ai:programbench:thinkingmachines-inkling` | — | `max` | surge-dayjob-finance | surge-dayjob-finance:dayjob-finance:inkling-max-reasoning |
+| thinkingmachines/inkling | `vals-ai:proofbench:thinkingmachines-inkling` | — | `max` | surge-dayjob-finance | surge-dayjob-finance:dayjob-finance:inkling-max-reasoning |
+| thinkingmachines/inkling | `vals-ai:public-benefits-bench:thinkingmachines-inkling` | — | `max` | surge-dayjob-finance | surge-dayjob-finance:dayjob-finance:inkling-max-reasoning |
+| thinkingmachines/inkling | `vals-ai:skillsbench:thinkingmachines-inkling` | — | `max` | surge-dayjob-finance | surge-dayjob-finance:dayjob-finance:inkling-max-reasoning |
+| thinkingmachines/inkling | `vals-ai:srebench:thinkingmachines-inkling` | — | `max` | surge-dayjob-finance | surge-dayjob-finance:dayjob-finance:inkling-max-reasoning |
+| thinkingmachines/inkling | `vals-ai:swe-bench:thinkingmachines-inkling` | — | `max` | surge-dayjob-finance | surge-dayjob-finance:dayjob-finance:inkling-max-reasoning |
+| thinkingmachines/inkling | `vals-ai:tax-agent-bench:thinkingmachines-inkling` | — | `max` | surge-dayjob-finance | surge-dayjob-finance:dayjob-finance:inkling-max-reasoning |
+| thinkingmachines/inkling | `vals-ai:tax-eval-v2:thinkingmachines-inkling` | — | `max` | surge-dayjob-finance | surge-dayjob-finance:dayjob-finance:inkling-max-reasoning |
+| thinkingmachines/inkling | `vals-ai:terminal-bench-2-1:thinkingmachines-inkling` | — | `max` | surge-dayjob-finance | surge-dayjob-finance:dayjob-finance:inkling-max-reasoning |
+| thinkingmachines/inkling | `vals-ai:terminal-bench-4-0:thinkingmachines-inkling` | — | `max` | surge-dayjob-finance | surge-dayjob-finance:dayjob-finance:inkling-max-reasoning |
+| thinkingmachines/inkling | `vals-ai:terminal-bench-4-1:thinkingmachines-inkling` | — | `max` | surge-dayjob-finance | surge-dayjob-finance:dayjob-finance:inkling-max-reasoning |
+| thinkingmachines/inkling | `vals-ai:vals-index:thinkingmachines-inkling` | — | `max` | surge-dayjob-finance | surge-dayjob-finance:dayjob-finance:inkling-max-reasoning |
+| thinkingmachines/inkling | `vals-ai:vals-multimodal-index:thinkingmachines-inkling` | — | `max` | surge-dayjob-finance | surge-dayjob-finance:dayjob-finance:inkling-max-reasoning |
+| thinkingmachines/inkling | `vals-ai:vcb-1-100:thinkingmachines-inkling` | — | `max` | surge-dayjob-finance | surge-dayjob-finance:dayjob-finance:inkling-max-reasoning |
+| thinkingmachines/inkling | `vals-ai:vibe-code-bench-v1-1-1:thinkingmachines-inkling` | — | `max` | surge-dayjob-finance | surge-dayjob-finance:dayjob-finance:inkling-max-reasoning |
+| thinkingmachines/inkling | `vals-ai:vibe-code-bench:thinkingmachines-inkling` | — | `max` | surge-dayjob-finance | surge-dayjob-finance:dayjob-finance:inkling-max-reasoning |
 | thinkingmachines/inkling-2-mini | `vals-ai:biomysterybench:thinkingmachines-inkling-2-mini` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
 | thinkingmachines/inkling-2-mini | `vals-ai:code-migration-v1-1:thinkingmachines-inkling-2-mini` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
 | thinkingmachines/inkling-2-mini | `vals-ai:cyber:thinkingmachines-inkling-2-mini` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
@@ -1023,6 +1031,7 @@ This tagged section is generated deterministically for `vals-ai`. Raw `profile.e
 | decision/mercury-decide | `vals-ai:claimbench:decision-mercury-decide` | — | `default` | — | — |
 | decision/microsoft-decision-1 | `vals-ai:claimbench:decision-microsoft-decision-1` | — | `default` | — | — |
 | decision/microsoft-decision-1.1 | `vals-ai:claimbench:decision-microsoft-decision-1-1` | — | `default` | — | — |
+| decision/nemotron-3.5-decision-8b | `vals-ai:claimbench:decision-nemotron-3-5-decision-8b` | — | `default` | — | — |
 | decision/solar-decide | `vals-ai:claimbench:decision-solar-decide` | — | `default` | — | — |
 | decision/solar-decide-flash | `vals-ai:claimbench:decision-solar-decide-flash` | — | `default` | — | — |
 | google/gemini-3-pro-preview | `vals-ai:livecodebench:google-gemini-3-pro-preview` | — | `default` | — | — |

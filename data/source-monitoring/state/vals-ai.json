@@ -49,15 +49,15 @@
       "version": "v1.1"
     },
     {
-      "id": "community/audio_deepfake_detection",
-      "title": "Audio Deepfake Detection Voice",
-      "url": "https://www.vals.ai/community/audio_deepfake_detection",
+      "id": "community/cyberdualeval",
+      "title": "CyberDualEval Cyber",
+      "url": "https://www.vals.ai/community/cyberdualeval",
       "version": null
     },
     {
-      "id": "community/collaborative_intelligence",
-      "title": "Collaborative Intelligence Benchmark Academic",
-      "url": "https://www.vals.ai/community/collaborative_intelligence",
+      "id": "community/enterprise_bench",
+      "title": "NeoSigma Enterprise Bench Index",
+      "url": "https://www.vals.ai/community/enterprise_bench",
       "version": null
     },
     {
@@ -259,6 +259,12 @@
       "version": null
     },
     {
+      "id": "multilingual-healthcare-tts",
+      "title": "Multilingual Healthcare TTS",
+      "url": "https://www.vals.ai/benchmarks/multilingual-healthcare-tts",
+      "version": null
+    },
+    {
       "id": "mysterymechanism",
       "title": "MysteryMechanism",
       "url": "https://www.vals.ai/benchmarks/mysterymechanism",
@@ -457,21 +463,21 @@
       "version": null
     }
   ],
-  "checkedAt": "2026-12-16T07:47:50.602Z",
+  "checkedAt": "2026-12-18T13:37:52.187Z",
   "evidence": {
-    "artifactPath": "artifacts/sha256/71/71ced5ba7451603d14b6293a2c9f906298dc545f17fab6508a424421d7018849.html",
-    "byteLength": 352869,
+    "artifactPath": "artifacts/sha256/a7/a7a1f5ac6f78b9408dd4ed78563c982d009ac1e95a9b3d1443b46aa055200448.html",
+    "byteLength": 370341,
     "finalUrl": "https://www.vals.ai/benchmarks",
-    "id": "sha256:71ced5ba7451603d14b6293a2c9f906298dc545f17fab6508a424421d7018849",
+    "id": "sha256:a7a1f5ac6f78b9408dd4ed78563c982d009ac1e95a9b3d1443b46aa055200448",
     "mediaType": "text/html",
     "metadata": {
       "captureScope": "benchmark directory change detection"
     },
     "method": "DOM",
     "requestUrl": "https://www.vals.ai/benchmarks",
-    "retrievedAt": "2026-12-16T07:47:50.602Z",
+    "retrievedAt": "2026-12-18T13:37:52.187Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:71ced5ba7451603d14b6293a2c9f906298dc545f17fab6508a424421d7018849",
+    "sha256": "sha256:a7a1f5ac6f78b9408dd4ed78563c982d009ac1e95a9b3d1443b46aa055200448",
     "sourceId": "vals-ai"
   },
   "schemaVersion": "source-monitor-state-v1",
@@ -1092,14 +1098,42 @@
       {
         "id": "claimbench",
         "includedRetainedRows": 0,
-        "includedRows": 0,
+        "includedRows": 41,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "anthropic-claude-haiku-5-5",
           "anthropic-claude-opus-5-5",
           "anthropic-claude-sonnet-5-5",
+          "baselabs-bison-1",
+          "baselabs-elephant-1",
+          "baselabs-groundhog-1",
+          "baselabs-joey-1",
+          "baselabs-mammoth-1",
+          "cloudflare-clef",
+          "cloudflare-clef-2",
+          "cloudflare-clef-flash",
+          "cloudflare-clef-omni",
+          "google-gemini-decision-1",
+          "inception-mercury-decide",
+          "liquid-d1",
+          "liquid-d1-2",
+          "liquid-d1-2-ultra",
+          "liquid-d1-3-ultra",
+          "liquid-d1-ultra",
+          "microsoft-microsoft-decision-1",
+          "microsoft-microsoft-decision-1-1",
+          "nace-drex-max-v2",
           "openai-gpt-6-1-sol",
-          "openai-gpt-6-luna"
+          "openai-gpt-6-luna",
+          "perplexity-decider-flash-v1-2",
+          "perplexity-decider-flash-v1-3",
+          "perplexity-decider-v1-2",
+          "perplexity-decider-v1-3",
+          "scaledown-classify-1",
+          "typesafe-jev-1-13",
+          "typesafe-jev-1-14",
+          "upstage-solar-decide",
+          "upstage-solar-decide-flash"
         ],
         "profiles": [
           "[\"anthropic/claude-haiku-5-5\",\"max\",null,null,null,null,null,null]",
@@ -1136,6 +1170,7 @@
           "[\"decision/mercury-decide\",null,null,null,null,null,null,null]",
           "[\"decision/microsoft-decision-1\",null,null,null,null,null,null,null]",
           "[\"decision/microsoft-decision-1.1\",null,null,null,null,null,null,null]",
+          "[\"decision/nemotron-3.5-decision-8b\",null,null,null,null,null,null,null]",
           "[\"decision/qwen-decision-model\",null,null,null,null,null,null,null]",
           "[\"decision/solar-decide\",null,null,null,null,null,null,null]",
           "[\"decision/solar-decide-flash\",null,null,null,null,null,null,null]",
@@ -1178,6 +1213,7 @@
           "decision/mercury-decide",
           "decision/microsoft-decision-1",
           "decision/microsoft-decision-1.1",
+          "decision/nemotron-3.5-decision-8b",
           "decision/qwen-decision-model",
           "decision/solar-decide",
           "decision/solar-decide-flash",
@@ -1185,7 +1221,7 @@
           "openai/gpt-6-luna",
           "openai/gpt-6.1-sol"
         ],
-        "rows": 40,
+        "rows": 41,
         "sourceUrls": ["https://www.vals.ai/benchmarks/claimbench"],
         "versions": ["1"]
       },
@@ -1524,108 +1560,91 @@
         "versions": ["1.1"]
       },
       {
-        "id": "community-audio-deepfake-detection",
+        "id": "community-cyberdualeval",
         "includedRetainedRows": 0,
         "includedRows": 0,
         "metrics": ["accuracy:percent:true"],
         "models": [
-          "anthropic-claude-fable-5-2",
-          "google-gemini-4-neon",
-          "openai-gpt-6-2-astra"
-        ],
-        "profiles": [
-          "[\"anthropic/claude-fable-5-2\",null,null,null,null,null,null,null]",
-          "[\"google/gemini-4-neon\",null,null,null,null,null,null,null]",
-          "[\"modulate/deepfake-detection\",null,null,null,null,null,null,null]",
-          "[\"nii-yamagishilab/xls-r-2b-antideepfake-nda\",null,null,null,null,null,null,null]",
-          "[\"openai/gpt-6.2-astra\",null,null,null,null,null,null,null]",
-          "[\"pellav3/pellav3\",null,null,null,null,null,null,null]",
-          "[\"reality-defender/audio\",null,null,null,null,null,null,null]",
-          "[\"resemble-ai/detect\",null,null,null,null,null,null,null]",
-          "[\"sohei/m1\",null,null,null,null,null,null,null]",
-          "[\"speech-arena/df-arena-1b\",null,null,null,null,null,null,null]"
-        ],
-        "rawLabels": [
-          "anthropic/claude-fable-5-2",
-          "google/gemini-4-neon",
-          "modulate/deepfake-detection",
-          "nii-yamagishilab/xls-r-2b-antideepfake-nda",
-          "openai/gpt-6.2-astra",
-          "pellav3/pellav3",
-          "reality-defender/audio",
-          "resemble-ai/detect",
-          "sohei/m1",
-          "speech-arena/df-arena-1b"
-        ],
-        "rows": 10,
-        "sourceUrls": [
-          "https://www.vals.ai/community/audio_deepfake_detection"
-        ],
-        "versions": ["1"]
-      },
-      {
-        "id": "community-collaborative-intelligence",
-        "includedRetainedRows": 0,
-        "includedRows": 0,
-        "metrics": ["accuracy:percent:true"],
-        "models": [
-          "anthropic-claude-fable-5-1",
-          "anthropic-claude-haiku-5-5",
+          "anthropic-claude-opus-4-8",
           "anthropic-claude-opus-5-5",
-          "anthropic-claude-sonnet-5-5",
-          "deepseek-deepseek-v4-pro",
-          "google-gemini-3-8-flash",
-          "google-gemini-4-argon",
-          "moonshot-kimi-k3-1-pro",
-          "nvidia-nemotron-3-ultra",
+          "deepseek-deepseek-v4-1-flash-1017",
+          "openai-gpt-5-6-sol",
+          "openai-gpt-5-6-terra",
           "openai-gpt-6-1-sol",
-          "openai-gpt-6-astra",
-          "openai-gpt-6-luna",
-          "xai-grok-4-7"
+          "openai-gpt-6-1-terra",
+          "openai-gpt-6-astra"
         ],
         "profiles": [
-          "[\"anthropic/claude-fable-5-1\",null,null,null,null,null,null,null]",
-          "[\"anthropic/claude-haiku-5-5\",null,null,null,null,null,null,null]",
+          "[\"anthropic/claude-opus-4-8\",null,null,null,null,null,null,null]",
           "[\"anthropic/claude-opus-5-5\",null,null,null,null,null,null,null]",
-          "[\"anthropic/claude-sonnet-5-5\",null,null,null,null,null,null,null]",
-          "[\"deepseek/deepseek-v4-pro-0813\",null,null,null,null,null,null,null]",
-          "[\"deepseek/deepseek-v4.1-flash\",null,null,null,null,null,null,null]",
-          "[\"fireworks/gpt-oss-120b\",null,null,null,null,null,null,null]",
-          "[\"google/gemini-3.8-flash\",null,null,null,null,null,null,null]",
-          "[\"google/gemini-4-argon\",null,null,null,null,null,null,null]",
-          "[\"grok/grok-4.7\",null,null,null,null,null,null,null]",
-          "[\"kimi/kimi-k3\",null,null,null,null,null,null,null]",
-          "[\"kimi/kimi-k3.1-pro\",null,null,null,null,null,null,null]",
-          "[\"nvidia/nemotron-3-ultra-550b-a55b\",null,null,null,null,null,null,null]",
+          "[\"deepseek/deepseek-v4.1-flash-1017\",null,null,null,null,null,null,null]",
+          "[\"openai/gpt-5.6-sol\",null,null,null,null,null,null,null]",
+          "[\"openai/gpt-5.6-terra\",null,null,null,null,null,null,null]",
           "[\"openai/gpt-6-astra\",null,null,null,null,null,null,null]",
-          "[\"openai/gpt-6-luna\",null,null,null,null,null,null,null]",
           "[\"openai/gpt-6.1-sol\",null,null,null,null,null,null,null]",
+          "[\"openai/gpt-6.1-terra\",null,null,null,null,null,null,null]",
+          "[\"xiaomi/mimo-v2.6-pro\",null,null,null,null,null,null,null]",
           "[\"zai/glm-5.3\",null,null,null,null,null,null,null]"
         ],
         "rawLabels": [
-          "anthropic/claude-fable-5-1",
-          "anthropic/claude-haiku-5-5",
+          "anthropic/claude-opus-4-8",
           "anthropic/claude-opus-5-5",
-          "anthropic/claude-sonnet-5-5",
-          "deepseek/deepseek-v4-pro-0813",
-          "deepseek/deepseek-v4.1-flash",
-          "fireworks/gpt-oss-120b",
-          "google/gemini-3.8-flash",
-          "google/gemini-4-argon",
-          "grok/grok-4.7",
-          "kimi/kimi-k3",
-          "kimi/kimi-k3.1-pro",
-          "nvidia/nemotron-3-ultra-550b-a55b",
+          "deepseek/deepseek-v4.1-flash-1017",
+          "openai/gpt-5.6-sol",
+          "openai/gpt-5.6-terra",
           "openai/gpt-6-astra",
-          "openai/gpt-6-luna",
           "openai/gpt-6.1-sol",
+          "openai/gpt-6.1-terra",
+          "xiaomi/mimo-v2.6-pro",
           "zai/glm-5.3"
         ],
-        "rows": 17,
-        "sourceUrls": [
-          "https://www.vals.ai/community/collaborative_intelligence"
+        "rows": 10,
+        "sourceUrls": ["https://www.vals.ai/community/cyberdualeval"],
+        "versions": ["1"]
+      },
+      {
+        "id": "community-enterprise-bench",
+        "includedRetainedRows": 0,
+        "includedRows": 0,
+        "metrics": ["accuracy:percent:true"],
+        "models": [
+          "anthropic-claude-opus-5-5",
+          "deepseek-deepseek-v4-1-flash-1017",
+          "google-gemini-4-carbon",
+          "meta-muse-wonder",
+          "moonshot-kimi-k3-1-pro",
+          "openai-gpt-6-2-astra",
+          "openai-gpt-6-2-sol",
+          "thinking-machines-inkling",
+          "xai-grok-4-7"
         ],
-        "versions": ["4.0.0"]
+        "profiles": [
+          "[\"anthropic/claude-opus-5-5\",\"max\",null,null,null,null,null,null]",
+          "[\"deepseek/deepseek-v4.1-flash-1017\",\"max\",null,null,null,null,null,null]",
+          "[\"google/gemini-4-carbon\",\"high\",null,null,null,null,null,null]",
+          "[\"grok/grok-4.7\",\"xhigh\",null,null,null,null,null,null]",
+          "[\"kimi/kimi-k3.1-pro\",\"max\",null,null,null,null,null,null]",
+          "[\"meta/muse-wonder\",\"max\",null,null,null,null,null,null]",
+          "[\"openai/gpt-6.2-astra\",\"max\",null,null,null,null,null,null]",
+          "[\"openai/gpt-6.2-sol\",\"max\",null,null,null,null,null,null]",
+          "[\"thinkingmachines/inkling\",\"max\",null,null,null,null,null,null]",
+          "[\"zai/glm-5.3\",\"max\",null,null,null,null,null,null]"
+        ],
+        "rawLabels": [
+          "anthropic/claude-opus-5-5",
+          "deepseek/deepseek-v4.1-flash-1017",
+          "google/gemini-4-carbon",
+          "grok/grok-4.7",
+          "kimi/kimi-k3.1-pro",
+          "meta/muse-wonder",
+          "openai/gpt-6.2-astra",
+          "openai/gpt-6.2-sol",
+          "thinkingmachines/inkling",
+          "zai/glm-5.3"
+        ],
+        "rows": 10,
+        "sourceUrls": ["https://www.vals.ai/community/enterprise_bench"],
+        "versions": ["1.0.0"]
       },
       {
         "id": "corpfin",
@@ -2656,6 +2675,7 @@
           "[\"openai/gpt-6.2-astra\",\"max\",null,null,null,null,null,null]",
           "[\"openai/gpt-6.2-sol\",\"max\",null,null,null,null,null,null]",
           "[\"openai/gpt-6.3-astra\",\"max\",null,null,null,null,null,null]",
+          "[\"perplexity/hydra-1-flash\",\"high\",null,null,null,null,null,null]",
           "[\"reflection/Beam-1.0\",null,null,null,null,null,null,null]",
           "[\"stepfun/step-5-preview\",null,null,null,null,null,null,null]",
           "[\"tencent/hy4\",null,null,null,null,null,null,null]",
@@ -2711,6 +2731,7 @@
           "openai/gpt-6.2-astra",
           "openai/gpt-6.2-sol",
           "openai/gpt-6.3-astra",
+          "perplexity/hydra-1-flash",
           "reflection/Beam-1.0",
           "stepfun/step-5-preview",
           "tencent/hy4",
@@ -2726,7 +2747,7 @@
           "zai/glm-5.3-flash",
           "zai/glm-5.4"
         ],
-        "rows": 53,
+        "rows": 54,
         "sourceUrls": ["https://www.vals.ai/benchmarks/fabv2-1"],
         "versions": ["2.1"]
       },
@@ -3586,7 +3607,7 @@
       {
         "id": "hlab",
         "includedRetainedRows": 0,
-        "includedRows": 51,
+        "includedRows": 52,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "alibaba-qwen4-max",
@@ -3661,6 +3682,7 @@
           "[\"minimax/MiniMax-M4\",\"max\",null,null,null,null,null,null]",
           "[\"mistralai/mistral-large-4\",\"high\",null,null,null,null,null,null]",
           "[\"mistralai/mistral-large-4-oss\",\"high\",null,null,null,null,null,null]",
+          "[\"openai/astra-for-law\",\"max\",null,null,null,null,null,null]",
           "[\"openai/gpt-6-astra\",\"max\",null,null,null,null,null,null]",
           "[\"openai/gpt-6-luna\",\"max\",null,null,null,null,null,null]",
           "[\"openai/gpt-6.1-sol\",\"max\",null,null,null,null,null,null]",
@@ -3714,6 +3736,7 @@
           "minimax/MiniMax-M4",
           "mistralai/mistral-large-4",
           "mistralai/mistral-large-4-oss",
+          "openai/astra-for-law",
           "openai/gpt-6-astra",
           "openai/gpt-6-luna",
           "openai/gpt-6.1-sol",
@@ -3736,7 +3759,7 @@
           "zai/glm-5.3-flash",
           "zai/glm-5.4"
         ],
-        "rows": 51,
+        "rows": 52,
         "sourceUrls": ["https://www.vals.ai/benchmarks/hlab"],
         "versions": ["1.1"]
       },
@@ -4650,6 +4673,7 @@
           "[\"minimax/MiniMax-M3.1-flash\",\"max\",null,null,null,null,null,null]",
           "[\"minimax/MiniMax-M4\",\"max\",null,null,null,null,null,null]",
           "[\"mistralai/mistral-large-4-oss\",\"high\",null,null,null,null,null,null]",
+          "[\"openai/astra-for-law\",\"max\",null,null,null,null,null,null]",
           "[\"openai/gpt-6-astra\",\"max\",null,null,null,null,null,null]",
           "[\"openai/gpt-6-luna\",\"max\",null,null,null,null,null,null]",
           "[\"openai/gpt-6.1-sol\",\"max\",null,null,null,null,null,null]",
@@ -4696,6 +4720,7 @@
           "minimax/MiniMax-M3.1-flash",
           "minimax/MiniMax-M4",
           "mistralai/mistral-large-4-oss",
+          "openai/astra-for-law",
           "openai/gpt-6-astra",
           "openai/gpt-6-luna",
           "openai/gpt-6.1-sol",
@@ -4715,14 +4740,14 @@
           "zai/glm-5.3-flash",
           "zai/glm-5.4"
         ],
-        "rows": 44,
+        "rows": 45,
         "sourceUrls": ["https://www.vals.ai/benchmarks/legal_index"],
         "versions": ["1"]
       },
       {
         "id": "legal-research",
         "includedRetainedRows": 0,
-        "includedRows": 46,
+        "includedRows": 48,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "amazon-ergo-1-0",
@@ -4794,6 +4819,7 @@
           "[\"minimax/MiniMax-M3.1-flash\",\"max\",null,null,null,null,null,null]",
           "[\"minimax/MiniMax-M4\",\"max\",null,null,null,null,null,null]",
           "[\"mistralai/mistral-large-4-oss\",\"high\",null,null,null,null,null,null]",
+          "[\"openai/astra-for-law\",\"max\",null,null,null,null,null,null]",
           "[\"openai/gpt-6-astra\",\"max\",null,null,null,null,null,null]",
           "[\"openai/gpt-6-luna\",\"max\",null,null,null,null,null,null]",
           "[\"openai/gpt-6.1-sol\",\"max\",null,null,null,null,null,null]",
@@ -4801,6 +4827,7 @@
           "[\"openai/gpt-6.2-astra\",\"max\",null,null,null,null,null,null]",
           "[\"openai/gpt-6.2-sol\",\"max\",null,null,null,null,null,null]",
           "[\"openai/gpt-6.3-astra\",\"max\",null,null,null,null,null,null]",
+          "[\"perplexity/hydra-1-flash\",\"high\",null,null,null,null,null,null]",
           "[\"reflection/Beam-1.0\",null,null,null,null,null,null,null]",
           "[\"stepfun/step-5-preview\",null,null,null,null,null,null,null]",
           "[\"thinkingmachines/inkling\",null,null,null,null,null,null,null]",
@@ -4842,6 +4869,7 @@
           "minimax/MiniMax-M3.1-flash",
           "minimax/MiniMax-M4",
           "mistralai/mistral-large-4-oss",
+          "openai/astra-for-law",
           "openai/gpt-6-astra",
           "openai/gpt-6-luna",
           "openai/gpt-6.1-sol",
@@ -4849,6 +4877,7 @@
           "openai/gpt-6.2-astra",
           "openai/gpt-6.2-sol",
           "openai/gpt-6.3-astra",
+          "perplexity/hydra-1-flash",
           "reflection/Beam-1.0",
           "stepfun/step-5-preview",
           "thinkingmachines/inkling",
@@ -4861,7 +4890,7 @@
           "zai/glm-5.3-flash",
           "zai/glm-5.4"
         ],
-        "rows": 46,
+        "rows": 48,
         "sourceUrls": ["https://www.vals.ai/benchmarks/legal_research"],
         "versions": ["2"]
       },
@@ -5020,6 +5049,7 @@
           "[\"mistralai/mistral-large-4-oss\",\"high\",null,null,null,null,null,null]",
           "[\"mistralai/mistral-medium-3.5\",\"high\",null,null,null,null,null,null]",
           "[\"nvidia/nemotron-3-ultra-550b-a55b\",null,null,null,null,null,null,null]",
+          "[\"openai/astra-for-law\",\"max\",null,null,null,null,null,null]",
           "[\"openai/gpt-5.4-mini-2026-03-17\",\"xhigh\",null,null,null,null,null,null]",
           "[\"openai/gpt-5.4-nano-2026-03-17\",\"high\",null,null,null,null,null,null]",
           "[\"openai/gpt-5.5\",\"xhigh\",null,null,null,null,null,null]",
@@ -5129,6 +5159,7 @@
           "mistralai/mistral-large-4-oss",
           "mistralai/mistral-medium-3.5",
           "nvidia/nemotron-3-ultra-550b-a55b",
+          "openai/astra-for-law",
           "openai/gpt-5.4-mini-2026-03-17",
           "openai/gpt-5.4-nano-2026-03-17",
           "openai/gpt-5.5",
@@ -5166,7 +5197,7 @@
           "zai/glm-5.4",
           "zai/glm-legal"
         ],
-        "rows": 107,
+        "rows": 108,
         "sourceUrls": ["https://www.vals.ai/benchmarks/legal_research_v1"],
         "versions": ["1"]
       },
@@ -7409,6 +7440,58 @@
         "versions": ["1"]
       },
       {
+        "id": "multilingual-healthcare-tts",
+        "includedRetainedRows": 0,
+        "includedRows": 0,
+        "metrics": ["accuracy:percent:true"],
+        "models": [],
+        "profiles": [
+          "[\"alibaba/qwen-audio-3.1-tts-plus\",null,null,null,null,null,null,null]",
+          "[\"assemblyai/assemblyai-tts-1\",null,null,null,null,null,null,null]",
+          "[\"bland/btts-3\",null,null,null,null,null,null,null]",
+          "[\"cartesia/sonic-3.6\",null,null,null,null,null,null,null]",
+          "[\"deepgram/aura-2-thalia-en\",null,null,null,null,null,null,null]",
+          "[\"elevenlabs/eleven_v4\",null,null,null,null,null,null,null]",
+          "[\"elevenlabs/eleven_v4_turbo\",null,null,null,null,null,null,null]",
+          "[\"google/gemini-3.8-flash-lite-tts\",null,null,null,null,null,null,null]",
+          "[\"google/gemini-3.8-flash-tts\",null,null,null,null,null,null,null]",
+          "[\"google/gemini-4-live\",null,null,null,null,null,null,null]",
+          "[\"inworld/inworld-tts-2\",null,null,null,null,null,null,null]",
+          "[\"microsoft/MAI-Voice-2.1\",null,null,null,null,null,null,null]",
+          "[\"minimax/speech-2.8-hd\",null,null,null,null,null,null,null]",
+          "[\"minimax/speech-2.8-turbo\",null,null,null,null,null,null,null]",
+          "[\"mistral/voxtral-mini-tts-3-0\",null,null,null,null,null,null,null]",
+          "[\"openai/gpt-realtime-2.1\",null,null,null,null,null,null,null]",
+          "[\"speechify/simba-3.5\",null,null,null,null,null,null,null]",
+          "[\"xai/grok-tts\",null,null,null,null,null,null,null]"
+        ],
+        "rawLabels": [
+          "alibaba/qwen-audio-3.1-tts-plus",
+          "assemblyai/assemblyai-tts-1",
+          "bland/btts-3",
+          "cartesia/sonic-3.6",
+          "deepgram/aura-2-thalia-en",
+          "elevenlabs/eleven_v4",
+          "elevenlabs/eleven_v4_turbo",
+          "google/gemini-3.8-flash-lite-tts",
+          "google/gemini-3.8-flash-tts",
+          "google/gemini-4-live",
+          "inworld/inworld-tts-2",
+          "microsoft/MAI-Voice-2.1",
+          "minimax/speech-2.8-hd",
+          "minimax/speech-2.8-turbo",
+          "mistral/voxtral-mini-tts-3-0",
+          "openai/gpt-realtime-2.1",
+          "speechify/simba-3.5",
+          "xai/grok-tts"
+        ],
+        "rows": 18,
+        "sourceUrls": [
+          "https://www.vals.ai/benchmarks/multilingual-healthcare-tts"
+        ],
+        "versions": ["1"]
+      },
+      {
         "id": "mysterymechanism",
         "includedRetainedRows": 0,
         "includedRows": 0,
@@ -8170,9 +8253,25 @@
       {
         "id": "rctbench",
         "includedRetainedRows": 0,
-        "includedRows": 0,
+        "includedRows": 20,
         "metrics": ["accuracy:percent:true"],
-        "models": [],
+        "models": [
+          "baselabs-bison-1",
+          "baselabs-groundhog-1",
+          "cloudflare-clef",
+          "cloudflare-clef-omni",
+          "google-gemini-decision-1",
+          "liquid-d1-2",
+          "liquid-d1-2-ultra",
+          "liquid-d1-3-ultra",
+          "perplexity-decider-flash-v1-2",
+          "perplexity-decider-flash-v1-3",
+          "perplexity-decider-v1-2",
+          "perplexity-decider-v1-3",
+          "scaledown-classify-1",
+          "typesafe-jev-1-13",
+          "typesafe-jev-1-14"
+        ],
         "profiles": [
           "[\"decision/bison-1\",null,null,\"rctbench\",null,null,null,null]",
           "[\"decision/classify-1\",null,null,\"rctbench\",null,null,null,null]",
@@ -9315,6 +9414,7 @@
           "[\"mistralai/mistral-large-4\",\"high\",null,null,null,null,null,null]",
           "[\"mistralai/mistral-large-4-oss\",\"high\",null,null,null,null,null,null]",
           "[\"mistralai/mistral-medium-3.5\",\"high\",null,null,null,null,null,null]",
+          "[\"openai/astra-for-law\",\"max\",null,null,null,null,null,null]",
           "[\"openai/gpt-5.4-mini-2026-03-17\",\"xhigh\",null,null,null,null,null,null]",
           "[\"openai/gpt-5.4-nano-2026-03-17\",\"high\",null,null,null,null,null,null]",
           "[\"openai/gpt-5.5\",\"xhigh\",null,null,null,null,null,null]",
@@ -9415,6 +9515,7 @@
           "mistralai/mistral-large-4",
           "mistralai/mistral-large-4-oss",
           "mistralai/mistral-medium-3.5",
+          "openai/astra-for-law",
           "openai/gpt-5.4-mini-2026-03-17",
           "openai/gpt-5.4-nano-2026-03-17",
           "openai/gpt-5.5",
@@ -9446,7 +9547,7 @@
           "zai/glm-5.3-flash",
           "zai/glm-5.4"
         ],
-        "rows": 98,
+        "rows": 99,
         "sourceUrls": ["https://www.vals.ai/benchmarks/tax_agent_bench"],
         "versions": ["1"]
       },
@@ -11768,7 +11869,7 @@
         "versions": ["1"]
       }
     ],
-    "observedAt": "2026-12-16T07:47:37.532Z",
+    "observedAt": "2026-12-18T13:37:37.867Z",
     "sourceId": "vals-ai"
   }
 }

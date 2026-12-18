@@ -1,6 +1,6 @@
 {
   "catalog": null,
-  "checkedAt": "2026-12-16T07:48:03.115Z",
+  "checkedAt": "2026-12-18T13:38:04.586Z",
   "evidence": null,
   "schemaVersion": "source-monitor-state-v1",
   "snapshot": {
@@ -8,7 +8,7 @@
       {
         "id": "cwe-bench-v2",
         "includedRetainedRows": 0,
-        "includedRows": 25,
+        "includedRows": 27,
         "metrics": ["pass-at-1:percent:true"],
         "models": [
           "amazon-ergo-1-0",
@@ -50,11 +50,13 @@
           "[\"Gemini 4 Carbon\",\"high\",null,\"Antigravity\",true,null,4,null]",
           "[\"Gemini 4 Hydrogen\",\"high\",null,\"Antigravity\",true,null,4,null]",
           "[\"Gemini 4 Neon\",\"high\",null,\"Antigravity\",true,null,4,null]",
+          "[\"Gemini Titanium\",\"high\",null,\"Antigravity\",true,null,4,null]",
           "[\"Grok 4.7\",\"high\",null,\"opencode\",true,null,4,null]",
           "[\"Hy4 Preview\",\"high\",null,\"opencode\",true,null,4,null]",
           "[\"Hy4\",\"high\",null,\"Claude Code\",true,null,4,null]",
           "[\"Kimi K3.1 Pro\",\"high\",null,\"opencode\",true,null,4,null]",
           "[\"MiniMax-M3.1-Flash (max)\",\"high\",null,\"Claude Code\",true,null,4,null]",
+          "[\"MiniMax-M4 (max)\",\"high\",null,\"Claude Code\",true,null,4,null]",
           "[\"Mistral Large 4\",\"high\",null,\"opencode\",true,null,4,null]",
           "[\"Muse Wonder\",\"high\",null,\"opencode\",true,null,4,null]",
           "[\"Qwen3.8-Max (0902)\",\"high\",null,\"opencode\",true,null,4,null]"
@@ -77,21 +79,23 @@
           "Gemini 4 Carbon",
           "Gemini 4 Hydrogen",
           "Gemini 4 Neon",
+          "Gemini Titanium",
           "Grok 4.7",
           "Hy4",
           "Hy4 Preview",
           "Kimi K3.1 Pro",
           "MiniMax-M3.1-Flash (max)",
+          "MiniMax-M4 (max)",
           "Mistral Large 4",
           "Muse Wonder",
           "Qwen3.8-Max (0902)"
         ],
-        "rows": 25,
+        "rows": 27,
         "sourceUrls": ["https://cwe-bench.com/"],
         "versions": ["v2"]
       }
     ],
-    "observedAt": "2026-12-16T07:48:02.270Z",
+    "observedAt": "2026-12-18T13:38:03.718Z",
     "sourceId": "cwe-bench"
   }
 }
