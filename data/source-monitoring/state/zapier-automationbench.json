@@ -1,6 +1,6 @@
 {
   "catalog": null,
-  "checkedAt": "2026-12-18T13:37:34.071Z",
+  "checkedAt": "2026-12-19T04:55:11.871Z",
   "evidence": null,
   "schemaVersion": "source-monitor-state-v1",
   "snapshot": {
@@ -364,7 +364,7 @@
       {
         "id": "automationbench-1-5",
         "includedRetainedRows": 0,
-        "includedRows": 123,
+        "includedRows": 125,
         "metrics": ["pass-hat-5:percent:true"],
         "models": [
           "anthropic-claude-fable-5",
@@ -514,6 +514,8 @@
           "[\"Gemini 4 Neon (Low)\",\"low\",null,\"Zapier API mode\",null,null,5,null]",
           "[\"Gemini 4 Neon (Medium)\",\"medium\",null,\"Zapier API mode\",null,null,5,null]",
           "[\"Gemini 4 Neon (XHigh)\",\"xhigh\",null,\"Zapier API mode\",null,null,5,null]",
+          "[\"Gemini Helium (High)\",\"high\",null,\"Zapier API mode\",null,null,5,null]",
+          "[\"Gemini Helium (XHigh)\",\"xhigh\",null,\"Zapier API mode\",null,null,5,null]",
           "[\"Kimi K3.1 Pro (High)\",\"high\",null,\"Zapier API mode\",null,null,5,null]",
           "[\"Kimi K3.1 Pro (Low)\",\"low\",null,\"Zapier API mode\",null,null,5,null]",
           "[\"Kimi K3.1 Pro (Max)\",\"max\",null,\"Zapier API mode\",null,null,5,null]"
@@ -639,16 +641,18 @@
           "Gemini 4 Neon (Low)",
           "Gemini 4 Neon (Medium)",
           "Gemini 4 Neon (XHigh)",
+          "Gemini Helium (High)",
+          "Gemini Helium (XHigh)",
           "Kimi K3.1 Pro (High)",
           "Kimi K3.1 Pro (Low)",
           "Kimi K3.1 Pro (Max)"
         ],
-        "rows": 123,
+        "rows": 125,
         "sourceUrls": ["https://zapier.com/benchmarks"],
         "versions": ["1.5.3"]
       }
     ],
-    "observedAt": "2026-12-18T13:37:32.113Z",
+    "observedAt": "2026-12-19T04:55:09.875Z",
     "sourceId": "zapier-automationbench"
   }
 }

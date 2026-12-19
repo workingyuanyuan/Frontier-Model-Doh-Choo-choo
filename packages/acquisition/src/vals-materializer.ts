@@ -205,6 +205,8 @@ export interface MaterializeValsContext {
   observedAt: string;
   indexEvidenceId: string;
   discoveredSlugs: string[];
+  /** Approved pages in `discoveredSlugs` that the index no longer links. */
+  unlinkedApprovedSlugs?: string[];
 }
 
 export interface MaterializeValsResult {
@@ -278,6 +280,48 @@ export function extractValsBenchmarkSlugs(indexHtml: string): string[] {
     );
   }
   return [...slugs].toSorted((left, right) => left.localeCompare(right));
+}
+
+/**
+ * The pages to materialize: every index link, plus each approved page that was
+ * captured before but that the index no longer links. Vals rotates its
+ * directory links (on 2026-12-19 `community/salesbench` gave way to
+ * `community/recruiterbench`) while the page itself stays live, and a dropped
+ * link must not silently drop an approved benchmark's scores. `knownSlugs` are
+ * the pages the previous snapshot (refresh) or the stored artifacts
+ * (re-materialize) hold; an approved page that is really gone then fails the
+ * capture instead of disappearing.
+ */
+export function valsSlugsToMaterialize(
+  indexSlugs: readonly string[],
+  knownSlugs: Iterable<string>,
+): { slugs: string[]; unlinkedApprovedSlugs: string[] } {
+  const approved = (slug: string) =>
+    Object.hasOwn(APPROVED_VALS_BENCHMARKS, slug)
+      ? APPROVED_VALS_BENCHMARKS[slug]
+      : undefined;
+  const linked = new Set(indexSlugs);
+  // A linked page that scores the same benchmark (a renamed or versioned
+  // slug) supersedes the unlinked one; keeping both would duplicate row IDs.
+  const linkedBenchmarks = new Set(
+    indexSlugs.flatMap((slug) => approved(slug)?.benchmarkId ?? []),
+  );
+  const unlinkedApprovedSlugs = [...new Set(knownSlugs)]
+    .filter((slug) => {
+      const benchmark = approved(slug);
+      return (
+        benchmark !== undefined &&
+        !linked.has(slug) &&
+        !linkedBenchmarks.has(benchmark.benchmarkId)
+      );
+    })
+    .toSorted((left, right) => left.localeCompare(right));
+  return {
+    slugs: [...linked, ...unlinkedApprovedSlugs].toSorted((left, right) =>
+      left.localeCompare(right),
+    ),
+    unlinkedApprovedSlugs,
+  };
 }
 
 export function parseValsBenchmarkPage(html: string): ParsedValsPage | null {
@@ -677,7 +721,12 @@ export function materializeVals(
     '',
     '| Check | Count |',
     '|---|---:|',
-    `| Benchmark slugs discovered from index | ${discovered.length} |`,
+    `| Benchmark slugs discovered from index | ${discovered.length - (context.unlinkedApprovedSlugs?.length ?? 0)} |`,
+    ...(context.unlinkedApprovedSlugs?.length
+      ? [
+          `| Approved pages captured without an index link | ${context.unlinkedApprovedSlugs.length} |`,
+        ]
+      : []),
     `| Benchmark pages with BenchmarkView data | ${pageCounts.filter(({ rows }) => rows > 0).length} |`,
     `| CandidateResults | ${candidates.length} |`,
     `| Included CandidateResults | ${included} |`,
@@ -724,6 +773,15 @@ export function materializeVals(
           `- \`${slug}\` / \`${rawName}\` (${reviewedScore}): ${appliedRowExclusions.includes(`${slug}/${rawName}`) ? 'EXCLUDED' : 'not on the page'}. ${reason}`,
       ),
     ),
+    '',
+    '## Approved pages no longer linked from the index',
+    '',
+    ...(context.unlinkedApprovedSlugs?.length
+      ? context.unlinkedApprovedSlugs.map(
+          (slug) =>
+            `- \`${slug}\`: captured from its page URL; the index no longer links it.`,
+        )
+      : ['- None']),
     '',
     '## Newly discovered since the reviewed table',
     '',

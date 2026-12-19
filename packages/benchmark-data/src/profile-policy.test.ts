@@ -4,6 +4,8 @@ import {
   applyProductProfilePolicy,
   applyProductProfilePolicyToCosts,
   decideProductEffort,
+  MINIMAL_BESIDE_LOW_EXCLUSION_REASON,
+  isMinimalBesideLowExclusion,
   type CandidateResult,
   type CostRecord,
   type ModelCatalog,
@@ -441,5 +443,63 @@ describe('product profile evidence indexing', () => {
       });
       expect(target?.model.profileId).toBe('alpha-xhigh');
     });
+  });
+});
+
+describe('a minimal kept beside its low sibling (SPEC §4.4 rule 2)', () => {
+  it('gets no product profile, so nothing pairs it with the low profile', () => {
+    const low = candidate('low', 'artificial-analysis', 'model-q', 'low');
+    const minimal = candidate(
+      'minimal',
+      'artificial-analysis',
+      'model-q',
+      'low',
+      {
+        model: {
+          rawName: 'Model Q (Minimal)',
+          canonicalModelId: 'model-q',
+          profileId: null,
+        },
+        inclusion: 'EXCLUDED',
+        exclusionReason: MINIMAL_BESIDE_LOW_EXCLUSION_REASON,
+      },
+    );
+    const [projectedLow, projectedMinimal] = applyProductProfilePolicy(
+      [low, minimal],
+      catalog,
+      policy,
+    );
+    expect(projectedLow?.model.profileId).toBe('model-q-low');
+    expect(projectedMinimal?.model).toEqual(minimal.model);
+    const [lowCost, minimalCost] = applyProductProfilePolicyToCosts(
+      [
+        cost(low),
+        {
+          ...cost(minimal),
+          inclusion: 'EXCLUDED',
+          exclusionReason: MINIMAL_BESIDE_LOW_EXCLUSION_REASON,
+        },
+      ],
+      [low, minimal],
+      catalog,
+      policy,
+    );
+    expect(lowCost?.model.profileId).toBe('model-q-low');
+    expect(minimalCost?.model).toMatchObject({
+      canonicalModelId: 'model-q',
+      profileId: null,
+    });
+  });
+
+  it('recognizes the minimal-beside-low reason when a source appends it to another', () => {
+    expect(
+      isMinimalBesideLowExclusion({
+        exclusionReason: `Not a model row; ${MINIMAL_BESIDE_LOW_EXCLUSION_REASON}`,
+      }),
+    ).toBe(true);
+    expect(
+      isMinimalBesideLowExclusion({ exclusionReason: 'Composite index.' }),
+    ).toBe(false);
+    expect(isMinimalBesideLowExclusion({ exclusionReason: null })).toBe(false);
   });
 });

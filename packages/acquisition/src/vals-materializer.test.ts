@@ -6,6 +6,7 @@ import {
   decodeHtmlEntities,
   decodeValsEffort,
   extractValsBenchmarkSlugs,
+  valsSlugsToMaterialize,
   extractValsBenchmarkDataUrl,
   parseValsBenchmarkData,
   materializeVals,
@@ -204,6 +205,33 @@ describe('Vals Astro parsing', () => {
       'https://www.vals.ai/community/other_page',
       'https://www.vals.ai/benchmarks/example',
     ]);
+  });
+
+  it('keeps capturing a known approved page the index stopped linking, and only that', () => {
+    // community/salesbench is approved; community/retired_page is not.
+    expect(
+      valsSlugsToMaterialize(
+        ['community/recruiterbench', 'swebench'],
+        ['community/salesbench', 'community/retired_page', 'swebench'],
+      ),
+    ).toEqual({
+      slugs: ['community/recruiterbench', 'community/salesbench', 'swebench'],
+      unlinkedApprovedSlugs: ['community/salesbench'],
+    });
+    expect(
+      valsSlugsToMaterialize(['swebench'], ['constructor'])
+        .unlinkedApprovedSlugs,
+    ).toEqual([]);
+  });
+
+  it('does not keep an unlinked page whose benchmark a linked page now scores', () => {
+    const [first, second] = Object.entries(APPROVED_VALS_BENCHMARKS)
+      .filter(([, { benchmarkId }]) => benchmarkId === 'vibe-code-bench')
+      .map(([slug]) => slug);
+    expect(
+      valsSlugsToMaterialize([second!], [first!, second!])
+        .unlinkedApprovedSlugs,
+    ).toEqual([]);
   });
 });
 

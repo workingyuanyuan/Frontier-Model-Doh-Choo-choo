@@ -8,6 +8,7 @@ import {
   rmSync,
   writeFileSync,
 } from 'node:fs';
+import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -16,6 +17,7 @@ import {
   findBaseline,
   parseRerunArguments,
   restoreBaseline,
+  restoreMonitoringState,
 } from './source-rerun.mjs';
 
 const write = (root, path, text) => {
@@ -109,4 +111,41 @@ test('source rerun passes other arguments to the materializer', () => {
     { sourceId: 'gbench', baseline: 'x', passed: ['--visual-row-count=100'] },
   );
   assert.throws(() => parseRerunArguments(['--baseline=x']), /Usage/u);
+});
+
+test('source rerun puts back the monitoring state saved with the baseline, else HEAD', () => {
+  const root = mkdtempSync(join(tmpdir(), 'source-rerun-git-'));
+  const git = (...args) =>
+    assert.equal(
+      spawnSync('git', args, { cwd: root, encoding: 'utf8' }).status,
+      0,
+    );
+  git('init', '-q');
+  write(root, 'data/source-monitoring/state/alpha.json', 'committed');
+  write(root, 'data/source-monitoring/state/gamma.json', 'committed');
+  git('add', '.');
+  git(
+    '-c',
+    'user.name=t',
+    '-c',
+    'user.email=t@example.invalid',
+    'commit',
+    '-qm',
+    'base',
+  );
+  for (const id of ['alpha', 'beta', 'gamma'])
+    write(root, `data/source-monitoring/state/${id}.json`, 'first run');
+  const baseline = 'artifacts/research/x/import-baseline/data';
+  write(root, `${baseline}/source-monitoring/state/gamma.json`, 'saved');
+  const source = (id) => join(root, baseline, 'sources', id);
+  restoreMonitoringState(
+    root,
+    { alpha: source('alpha'), beta: source('beta'), gamma: source('gamma') },
+    () => {},
+  );
+  const state = (id) => join(root, `data/source-monitoring/state/${id}.json`);
+  assert.equal(readFileSync(state('alpha'), 'utf8'), 'committed');
+  assert.equal(existsSync(state('beta')), false);
+  assert.equal(readFileSync(state('gamma'), 'utf8'), 'saved');
+  rmSync(root, { recursive: true, force: true });
 });

@@ -1,4 +1,5 @@
 import type { CandidateResult, ProductEvidence } from './index.js';
+import { isMinimalBesideLowExclusion } from './minimal-beside-low.js';
 
 export const AA_FRONTIER_POLICY = {
   sourceId: 'artificial-analysis',
@@ -82,9 +83,12 @@ const evidenceIdsFor = (row: FrontierSelectionEvidence): string[] => {
   return row.provenance.evidenceId ? [row.provenance.evidenceId] : [];
 };
 
-const isAaIndexRow = (row: FrontierSelectionEvidence): boolean =>
+/** An AA Index row that may rank its model (SPEC §4.4 rule 2: a `minimal`
+ * kept beside its `low` sibling never does). */
+export const isAaIndexRow = (row: FrontierSelectionEvidence): boolean =>
   row.sourceId === AA_FRONTIER_POLICY.sourceId &&
-  row.benchmarkId === AA_FRONTIER_POLICY.benchmarkId;
+  row.benchmarkId === AA_FRONTIER_POLICY.benchmarkId &&
+  !isMinimalBesideLowExclusion(row);
 
 /** Each resolved model's best AA index row, highest score first. */
 const bestAaRowsByModel = (

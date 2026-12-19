@@ -13,7 +13,11 @@ import { join, resolve } from 'node:path';
 
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
-import { CandidateResultSchema, SourcesConfigSchema } from './index.js';
+import {
+  CandidateResultSchema,
+  isMinimalBesideLowExclusion,
+  SourcesConfigSchema,
+} from './index.js';
 import {
   COVERAGE_WINDOW_MODELS,
   chooseDefaultCohort,
@@ -507,9 +511,12 @@ describe('buildWorkspaceProduct', () => {
           ),
         ),
       );
+      // Any Index row that ranks its model (a Minimal kept beside its Low
+      // sibling does not, SPEC §4.4 rule 2).
       candidates.find(
-        ({ benchmarkId }) =>
-          benchmarkId === 'artificial-analysis-intelligence-index',
+        (row) =>
+          row.benchmarkId === 'artificial-analysis-intelligence-index' &&
+          !isMinimalBesideLowExclusion(row),
       )!.benchmarkVersion = 'incompatible-index-version';
       await writeFile(
         join(sourceRoot, 'candidates.json'),

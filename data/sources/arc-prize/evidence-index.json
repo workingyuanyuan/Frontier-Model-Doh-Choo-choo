@@ -1,9 +1,9 @@
 [
   {
-    "artifactPath": "artifacts/sha256/92/92fc7312dbe029a59dd46ac059636b97781a980b014d92b72313e990744765f4.html",
-    "byteLength": 2425715,
+    "artifactPath": "artifacts/sha256/45/4573ec7e09a6376b730bb005cbfa4df706fa1cc357f55b8ad172acf9a2ed5fea.html",
+    "byteLength": 2450526,
     "finalUrl": "https://arcprize.org/leaderboard",
-    "id": "sha256:92fc7312dbe029a59dd46ac059636b97781a980b014d92b72313e990744765f4",
+    "id": "sha256:4573ec7e09a6376b730bb005cbfa4df706fa1cc357f55b8ad172acf9a2ed5fea",
     "mediaType": "text/html",
     "metadata": {
       "captureScope": "official leaderboard page",
@@ -11,9 +11,9 @@
     },
     "method": "DOM",
     "requestUrl": "https://arcprize.org/leaderboard",
-    "retrievedAt": "2026-12-18T13:37:26.660Z",
+    "retrievedAt": "2026-12-19T04:55:06.150Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:92fc7312dbe029a59dd46ac059636b97781a980b014d92b72313e990744765f4",
+    "sha256": "sha256:4573ec7e09a6376b730bb005cbfa4df706fa1cc357f55b8ad172acf9a2ed5fea",
     "sourceId": "arc-prize"
   },
   {
@@ -28,47 +28,47 @@
     },
     "method": "API_RESPONSE",
     "requestUrl": "https://arcprize.org/media/data/datasets.json",
-    "retrievedAt": "2026-12-18T13:37:26.660Z",
+    "retrievedAt": "2026-12-19T04:55:06.150Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:3f546dc48e753018129ec500496c275f480a100cc6c2eb72986e30b6dd872ad6",
     "sourceId": "arc-prize"
   },
   {
-    "artifactPath": "artifacts/sha256/4e/4e9758c8a0e89511cd8a7dab03f6013eaceec226e702c23a9df63fe6013ad980.json",
-    "byteLength": 310978,
+    "artifactPath": "artifacts/sha256/d4/d478cd0d01f7fc373a55bcf6764222acb286bfded5123e2e3b2af2c167312656.json",
+    "byteLength": 317828,
     "finalUrl": "https://arcprize.org/media/data/evaluations.json",
-    "id": "sha256:4e9758c8a0e89511cd8a7dab03f6013eaceec226e702c23a9df63fe6013ad980",
+    "id": "sha256:d478cd0d01f7fc373a55bcf6764222acb286bfded5123e2e3b2af2c167312656",
     "mediaType": "application/json",
     "metadata": {
       "captureScope": "all evaluations across splits",
-      "promotedCosts": 329,
-      "promotedRows": 329,
-      "totalEvaluations": 1455,
-      "v2Evaluations": 335
+      "promotedCosts": 333,
+      "promotedRows": 333,
+      "totalEvaluations": 1473,
+      "v2Evaluations": 339
     },
     "method": "API_RESPONSE",
     "requestUrl": "https://arcprize.org/media/data/evaluations.json",
-    "retrievedAt": "2026-12-18T13:37:26.660Z",
+    "retrievedAt": "2026-12-19T04:55:06.150Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:4e9758c8a0e89511cd8a7dab03f6013eaceec226e702c23a9df63fe6013ad980",
+    "sha256": "sha256:d478cd0d01f7fc373a55bcf6764222acb286bfded5123e2e3b2af2c167312656",
     "sourceId": "arc-prize"
   },
   {
-    "artifactPath": "artifacts/sha256/b5/b5f4fadbc4517767282f6a6bf3c5e7a58d2adab987a14823e80bf1c9b371f386.json",
-    "byteLength": 217452,
+    "artifactPath": "artifacts/sha256/87/87d02b4674d9b4bce5110f6957aecf19e4490bbee154ac19e0ad12fc06013ebd.json",
+    "byteLength": 220219,
     "finalUrl": "https://arcprize.org/media/data/models.json",
-    "id": "sha256:b5f4fadbc4517767282f6a6bf3c5e7a58d2adab987a14823e80bf1c9b371f386",
+    "id": "sha256:87d02b4674d9b4bce5110f6957aecf19e4490bbee154ac19e0ad12fc06013ebd",
     "mediaType": "application/json",
     "metadata": {
       "captureScope": "model metadata catalog",
-      "totalModels": 438,
+      "totalModels": 443,
       "unresolvedModels": 117
     },
     "method": "API_RESPONSE",
     "requestUrl": "https://arcprize.org/media/data/models.json",
-    "retrievedAt": "2026-12-18T13:37:26.660Z",
+    "retrievedAt": "2026-12-19T04:55:06.150Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:b5f4fadbc4517767282f6a6bf3c5e7a58d2adab987a14823e80bf1c9b371f386",
+    "sha256": "sha256:87d02b4674d9b4bce5110f6957aecf19e4490bbee154ac19e0ad12fc06013ebd",
     "sourceId": "arc-prize"
   }
 ]

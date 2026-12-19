@@ -97,21 +97,21 @@
       "version": null
     }
   ],
-  "checkedAt": "2026-12-18T13:37:19.165Z",
+  "checkedAt": "2026-12-19T04:54:59.652Z",
   "evidence": {
-    "artifactPath": "artifacts/sha256/41/412c28046cfd08f94679dd2c3d00af5c1eb7b288e3ac9186ec63fccefac8179a.html",
-    "byteLength": 1371612,
+    "artifactPath": "artifacts/sha256/17/1724352c95861e9202e469f19d787efef5b460b1c29e3c6d668b6cb65769aac2.html",
+    "byteLength": 1410164,
     "finalUrl": "https://surgehq.ai/benchmarks",
-    "id": "sha256:412c28046cfd08f94679dd2c3d00af5c1eb7b288e3ac9186ec63fccefac8179a",
+    "id": "sha256:1724352c95861e9202e469f19d787efef5b460b1c29e3c6d668b6cb65769aac2",
     "mediaType": "text/html",
     "metadata": {
       "captureScope": "benchmark directory change detection"
     },
     "method": "DOM",
     "requestUrl": "https://surgehq.ai/benchmarks",
-    "retrievedAt": "2026-12-18T13:37:19.165Z",
+    "retrievedAt": "2026-12-19T04:54:59.652Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:412c28046cfd08f94679dd2c3d00af5c1eb7b288e3ac9186ec63fccefac8179a",
+    "sha256": "sha256:1724352c95861e9202e469f19d787efef5b460b1c29e3c6d668b6cb65769aac2",
     "sourceId": "surge-dayjob-tax"
   },
   "schemaVersion": "source-monitor-state-v1",
@@ -120,7 +120,7 @@
       {
         "id": "dayjob-tax",
         "includedRetainedRows": 0,
-        "includedRows": 31,
+        "includedRows": 33,
         "metrics": ["pass-at-1:percent:true"],
         "models": [
           "alibaba-qwen3-8-max",
@@ -131,6 +131,7 @@
           "anthropic-claude-opus-5-5",
           "anthropic-claude-sonnet-5-5",
           "deepseek-deepseek-v4-1-flash-1017",
+          "deepseek-deepseek-v4-1-flash-1214",
           "google-gemini-3-8-flash",
           "google-gemini-4-argon",
           "google-gemini-4-carbon",
@@ -159,6 +160,7 @@
           "[\"Claude Opus 5.5 (Adaptive/Max)\",\"max\",\"Adaptive/Max\",null,null,null,5,null]",
           "[\"Claude Sonnet 5.5 (Adaptive/Max)\",\"max\",\"Adaptive/Max\",null,null,null,5,null]",
           "[\"DeepSeek V4.1 Flash 1017 (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
+          "[\"DeepSeek V4.1 Flash 1214 (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
           "[\"Ergo 1.0 (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
           "[\"GLM 5.3 (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
           "[\"GLM 5.4 (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
@@ -172,6 +174,7 @@
           "[\"Gemini 4 Carbon (High reasoning)\",\"high\",\"High reasoning\",null,null,null,5,null]",
           "[\"Gemini 4 Hydrogen (xHigh reasoning)\",\"xhigh\",\"xHigh reasoning\",null,null,null,5,null]",
           "[\"Gemini 4 Neon (High reasoning)\",\"high\",\"High reasoning\",null,null,null,5,null]",
+          "[\"Gemini Helium (xHigh reasoning)\",\"xhigh\",\"xHigh reasoning\",null,null,null,5,null]",
           "[\"Grok 4.7 (xHigh reasoning)\",\"xhigh\",\"xHigh reasoning\",null,null,null,5,null]",
           "[\"Hy Hy4 (High reasoning)\",\"high\",\"High reasoning\",null,null,null,5,null]",
           "[\"Hy Hy4 Preview (High reasoning)\",\"high\",\"High reasoning\",null,null,null,5,null]",
@@ -192,6 +195,7 @@
           "Claude Opus 5.5 (Adaptive/Max)",
           "Claude Sonnet 5.5 (Adaptive/Max)",
           "DeepSeek V4.1 Flash 1017 (Max reasoning)",
+          "DeepSeek V4.1 Flash 1214 (Max reasoning)",
           "Ergo 1.0 (Max reasoning)",
           "GLM 5.3 (Max reasoning)",
           "GLM 5.4 (Max reasoning)",
@@ -205,6 +209,7 @@
           "Gemini 4 Carbon (High reasoning)",
           "Gemini 4 Hydrogen (xHigh reasoning)",
           "Gemini 4 Neon (High reasoning)",
+          "Gemini Helium (xHigh reasoning)",
           "Grok 4.7 (xHigh reasoning)",
           "Hy Hy4 (High reasoning)",
           "Hy Hy4 Preview (High reasoning)",
@@ -218,12 +223,12 @@
           "Qwen 3.8 Max (xHigh reasoning)",
           "Qwen 4 Max (xHigh reasoning)"
         ],
-        "rows": 31,
+        "rows": 33,
         "sourceUrls": ["https://surgehq.ai/benchmarks/dayjob-tax"],
         "versions": ["(unknown)"]
       }
     ],
-    "observedAt": "2026-12-18T13:37:18.920Z",
+    "observedAt": "2026-12-19T04:54:59.411Z",
     "sourceId": "surge-dayjob-tax"
   }
 }

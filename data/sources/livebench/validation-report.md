@@ -6,13 +6,13 @@ LiveBench now publishes two generations. Release 2026-12-16 (LiveBench 2.0) supp
 
 | Check | Count |
 |---|---:|
-| 2.0 model rows (`https://livebench.ai/data/20261216/table.csv?v=1797552794`) | 33 |
-| 2.0 suite candidates | 231 |
+| 2.0 model rows (`https://livebench.ai/data/20261216/table.csv?v=1797619168`) | 34 |
+| 2.0 suite candidates | 238 |
 | 2.0 blank (still running) cells | 0 |
-| 1.0 model rows (`https://livebench.ai/v1/table_2026_06_25.csv?v=1797552794`) | 71 |
+| 1.0 model rows (`https://livebench.ai/v1/table_2026_06_25.csv?v=1797619168`) | 71 |
 | 1.0 retained candidates (Language, IF, Mathematics) | 213 |
 | 1.0 Reasoning candidates excluded as superseded | 71 |
-| Cost records | 180 |
+| Cost records | 182 |
 | Distinct unresolved raw model names | 11 |
 
 ## LiveBench 2.0 suites

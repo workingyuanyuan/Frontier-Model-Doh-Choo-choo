@@ -6,6 +6,11 @@
  *    in data/sources/<id>. Without it, source monitoring compares the rerun
  *    with the first run instead of with the committed data and hides rows the
  *    first run already lost; retention also keys on the previous snapshot.
+ *    It also puts back the source's monitoring state
+ *    (data/source-monitoring/state/<id>.json): the copy saved with the
+ *    baseline, else the one committed at HEAD. Otherwise monitoring compares
+ *    the rerun with the first run and drops findings such as a new catalog
+ *    entry.
  * 2. Runs the source's `materialize:*` command (with source monitoring).
  * 3. Runs `materialize:effort-reports`, which writes back the C6 section that
  *    the rerun drops from the validation report.
@@ -18,12 +23,66 @@
  * Usage: pnpm source:rerun <source-id> [--baseline=<dir>] [materializer arguments]
  */
 import { spawnSync } from 'node:child_process';
-import { cpSync, existsSync, readFileSync, readdirSync, rmSync } from 'node:fs';
+import {
+  cpSync,
+  existsSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const PACKAGE = '@llm-bench/acquisition';
 const C6_MARKER = '<!-- C6-EFFORT-INFERENCE:START -->';
+
+const monitoringStatePath = (sourceId) =>
+  `data/source-monitoring/state/${sourceId}.json`;
+
+const git = (root, args) => {
+  const result = spawnSync('git', args, {
+    cwd: root,
+    encoding: 'utf8',
+    maxBuffer: 256 * 1024 * 1024,
+  });
+  if (result.error) throw result.error;
+  if (result.status !== 0)
+    fail(`git ${args.join(' ')} failed: ${result.stderr.trim()}`);
+  return result.stdout;
+};
+
+/**
+ * Puts back each source's monitoring state as it was before the import: the
+ * copy saved beside the source's import baseline
+ * (<baseline>/[data/]source-monitoring/state/<id>.json) when there is one,
+ * otherwise the file committed at HEAD. Removes the state file only when HEAD
+ * has none (the source was never monitored). Reads everything before writing.
+ */
+export const restoreMonitoringState = (root, baselines, log = console.log) => {
+  const restores = Object.entries(baselines).map(([sourceId, sourcePath]) => {
+    const path = monitoringStatePath(sourceId);
+    if (sourcePath) {
+      const saved = join(
+        dirname(dirname(sourcePath)),
+        'source-monitoring',
+        'state',
+        `${sourceId}.json`,
+      );
+      if (existsSync(saved))
+        return { path, text: readFileSync(saved, 'utf8'), from: saved };
+    }
+    const listed = git(root, ['ls-tree', 'HEAD', '--', path]).trim();
+    return listed === ''
+      ? { path, text: null, from: 'HEAD (absent)' }
+      : { path, text: git(root, ['show', `HEAD:${path}`]), from: 'HEAD' };
+  });
+  for (const { path, text, from } of restores) {
+    if (text === null) rmSync(join(root, path), { force: true });
+    else writeFileSync(join(root, path), text);
+    log(`${path} ← ${from.startsWith('/') ? relative(root, from) : from}`);
+  }
+};
 
 const fail = (message) => {
   throw Object.assign(new Error(message), { rerunError: true });
@@ -178,6 +237,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
         baseline && resolve(process.env.INIT_CWD ?? process.cwd(), baseline),
     });
     restoreBaseline(root, baselines);
+    restoreMonitoringState(root, baselines);
     const code = pnpm(root, ['--filter', PACKAGE, script, ...passed]);
     if (code !== 0)
       fail(

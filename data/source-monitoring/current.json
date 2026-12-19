@@ -1,88 +1,47 @@
 {
-  "checkedAt": "2026-12-18T14:07:22.066Z",
+  "checkedAt": "2026-12-19T05:28:18.833Z",
   "schemaVersion": "source-change-report-v1",
   "sources": [
     {
-      "checkedAt": "2026-12-18T13:37:36.311Z",
+      "checkedAt": "2026-12-19T04:55:14.214Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-18T13:37:35.399Z",
+      "snapshotObservedAt": "2026-12-19T04:55:13.177Z",
       "sourceId": "agents-last-exam"
     },
     {
-      "checkedAt": "2026-12-18T13:37:58.159Z",
+      "checkedAt": "2026-12-19T04:55:33.299Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-18T13:37:55.520Z",
+      "snapshotObservedAt": "2026-12-19T04:55:30.809Z",
       "sourceId": "anthropic-releases"
     },
     {
-      "checkedAt": "2026-12-18T13:37:30.771Z",
+      "checkedAt": "2026-12-19T04:55:08.540Z",
       "error": null,
-      "findings": [
-        {
-          "benchmarkId": "arc-agi-2",
-          "detail": "324 -> 329; missing 1: [\"Yi-Chia Chen @ Fields Model\",null,null,null,null,null,null,null]",
-          "kind": "profiles-lost"
-        }
-      ],
+      "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-18T13:37:26.660Z",
+      "snapshotObservedAt": "2026-12-19T04:55:06.150Z",
       "sourceId": "arc-prize"
     },
     {
-      "checkedAt": "2026-12-18T14:06:20.573Z",
+      "checkedAt": "2026-12-19T05:25:37.861Z",
       "error": null,
       "findings": [
         {
-          "benchmarkId": "artificial-analysis-intelligence-index",
-          "detail": "v5.0.2 -> v5.1",
-          "kind": "versions-changed"
-        },
-        {
-          "benchmarkId": "artificial-analysis-intelligence-index",
-          "detail": "82 -> 35; missing 48: agnes-agnes-2-5-pro-theta, alibaba-qwen3-8-27b, alibaba-qwen3-8-flash-next, alibaba-qwen3-8-max, anthropic-claude-fable-5-1, anthropic-claude-opus-5, apodex-apodex-1-1, deepseek-deepseek-v4-pro, google-gemini-3-1-flash-lite, google-gemini-3-5-flash-lite, google-gemini-3-8-flash, google-gemini-4-argon, google-gemma-4-12b, google-gemma-4-26b-a4b, google-gemma-4-31b, google-gemma-4-e4b, ifm-k2-horizon-32b, ifm-k2-horizon-375b-a23b, ifm-k2-horizon-7b, ifm-k2-horizon-mova-36b-a4b, inclusionai-ling-3-1-flash-1019, inclusionai-ling-3-2-air, inclusionai-ling-3-2-flash, meta-muse-ember, meta-muse-glimmer, meta-muse-spark-1-3, meta-muse-spark-open, minimax-minimax-m3, minimax-minimax-m3-1-flash, mistral-mistral-large-4-preview, mistral-mistral-medium-3-5, mistral-mistral-small-4, moonshot-kimi-k3, multiverse-quasar-1-2-358b, nanbeige-nanbeige4-3-33b, nvidia-nemotron-3-5-lightning, nvidia-nemotron-3-ultra, openai-gpt-5-6-luna, openai-gpt-5-6-terra, openai-gpt-6-1-sol, openai-gpt-6-2-astra, openai-gpt-6-astra, openai-gpt-6-sol, thinking-machines-inkling, thinking-machines-inkling-small, upstage-solar-pro-4, xai-grok-4-6, xiaomi-mimo-v2-6-flash",
-          "kind": "models-lost"
-        },
-        {
-          "benchmarkId": "artificial-analysis-intelligence-index",
-          "detail": "171 -> 85; missing 88: [\"Agnes 2.5 Pro Theta\",null,\"reasoning\",null,null,null,null,null], [\"Apodex 1.1\",null,\"reasoning\",null,null,null,null,null], [\"Claude Fable 5.1 (High, Default Fallback)\",\"high\",\"reasoning\",null,null,null,null,null], [\"Claude Fable 5.1 (Low, Default Fallback)\",\"low\",\"reasoning\",null,null,null,null,null], [\"Claude Fable 5.1 (Max, Default Fallback)\",\"max\",\"reasoning\",null,null,null,null,null], [\"Claude Fable 5.1 (Medium, Default Fallback)\",\"medium\",\"reasoning\",null,null,null,null,null], [\"Claude Fable 5.1 (Xhigh, Default Fallback)\",\"xhigh\",\"reasoning\",null,null,null,null,null], [\"Claude Opus 5 (Max)\",\"max\",\"reasoning\",null,null,null,null,null], [\"DeepSeek V4 Pro 0813 (High)\",\"high\",\"reasoning\",null,null,null,null,null], [\"DeepSeek V4 Pro 0813 (Max)\",\"max\",\"reasoning\",null,null,null,null,null], [\"DeepSeek V4 Pro 0813 (Non-reasoning)\",\"non-reasoning\",\"reasoning\",null,null,null,null,null], [\"DeepSeek V4.1 Flash 1017 (High)\",\"high\",\"reasoning\",null,null,null,null,null], [\"DeepSeek V4.1 Flash 1017 (Non-reasoning)\",\"non-reasoning\",\"reasoning\",null,null,null,null,null], [\"GLM-5.3 (Low)\",\"low\",\"reasoning\",null,null,null,null,null], [\"GLM-5.3 (Max)\",\"max\",\"reasoning\",null,null,null,null,null], [\"GLM-5.4 (High)\",\"high\",\"reasoning\",null,null,null,null,null], [\"GPT-5.6 Luna (Max)\",\"max\",\"reasoning\",null,null,null,null,null], [\"GPT-5.6 Terra (Max)\",\"max\",\"reasoning\",null,null,null,null,null], [\"GPT-6 Astra (High)\",\"high\",\"reasoning\",null,null,null,null,null], [\"GPT-6 Astra (Low)\",\"low\",\"reasoning\",null,null,null,null,null], [\"GPT-6 Astra (Max)\",\"max\",\"reasoning\",null,null,null,null,null], [\"GPT-6 Astra (Medium)\",\"medium\",\"reasoning\",null,null,null,null,null], [\"GPT-6 Astra (Xhigh)\",\"xhigh\",\"reasoning\",null,null,null,null,null], [\"GPT-6 Sol (Max)\",\"max\",\"reasoning\",null,null,null,null,null], [\"GPT-6.1 Sol (High)\",\"high\",\"reasoning\",null,null,null,null,null], [\"GPT-6.1 Sol (Low)\",\"low\",\"reasoning\",null,null,null,null,null], [\"GPT-6.1 Sol (Max)\",\"max\",\"reasoning\",null,null,null,null,null], [\"GPT-6.1 Sol (Medium)\",\"medium\",\"reasoning\",null,null,null,null,null], [\"GPT-6.1 Sol (Xhigh)\",\"xhigh\",\"reasoning\",null,null,null,null,null], [\"GPT-6.2 Astra (High)\",\"high\",\"reasoning\",null,null,null,null,null], [\"GPT-6.2 Astra (Low)\",\"low\",\"reasoning\",null,null,null,null,null], [\"GPT-6.2 Astra (Max)\",\"max\",\"reasoning\",null,null,null,null,null], [\"GPT-6.2 Astra (Medium)\",\"medium\",\"reasoning\",null,null,null,null,null], [\"GPT-6.2 Astra (Xhigh)\",\"xhigh\",\"reasoning\",null,null,null,null,null], [\"GPT-6.3 Astra (Persistent)\",null,\"reasoning\",null,null,null,null,null], [\"Gemini 3.1 Flash-Lite\",\"high\",\"reasoning\",null,null,null,null,null], [\"Gemini 3.5 Flash-Lite\",\"high\",\"reasoning\",null,null,null,null,null], [\"Gemini 3.8 Flash (High)\",\"high\",\"reasoning\",null,null,null,null,null], [\"Gemini 3.8 Flash (Low)\",\"low\",\"reasoning\",null,null,null,null,null], [\"Gemini 3.8 Flash (Medium)\",\"medium\",\"reasoning\",null,null,null,null,null], [\"Gemini 4 Argon (High)\",\"high\",\"reasoning\",null,null,null,null,null], [\"Gemini 4 Argon (Medium)\",\"medium\",\"reasoning\",null,null,null,null,null], [\"Gemma 4 12B (Reasoning)\",null,\"reasoning\",null,null,null,null,null], [\"Gemma 4 26B A4B (Reasoning)\",null,\"reasoning\",null,null,null,null,null], [\"Gemma 4 31B (Reasoning)\",null,\"reasoning\",null,null,null,null,null], [\"Gemma 4 E4B (Reasoning)\",null,\"reasoning\",null,null,null,null,null], [\"Grok 4.6 (Xhigh)\",\"xhigh\",\"reasoning\",null,null,null,null,null], [\"Inkling (High)\",\"high\",\"reasoning\",null,null,null,null,null], [\"Inkling (Xhigh)\",\"xhigh\",\"reasoning\",null,null,null,null,null], [\"Inkling Small (High)\",\"high\",\"reasoning\",null,null,null,null,null], [\"Inkling Small\",null,\"reasoning\",null,null,null,null,null], [\"K2 Horizon 32B\",null,\"reasoning\",null,null,null,null,null], [\"K2 Horizon 375B A23B\",\"high\",\"reasoning\",null,null,null,null,null], [\"K2 Horizon 7B\",null,\"reasoning\",null,null,null,null,null], [\"K2 Horizon MoVA 36B A4B\",null,\"reasoning\",null,null,null,null,null], [\"Kimi K3 (Low)\",\"low\",\"reasoning\",null,null,null,null,null], [\"Ling 3.1 Flash 1019\",null,\"reasoning\",null,null,null,null,null], [\"Ling 3.2 Flash\",null,\"reasoning\",null,null,null,null,null], [\"Ling-3.2-air\",null,\"reasoning\",null,null,null,null,null], [\"MiMo-V2.6-Flash\",null,\"reasoning\",null,null,null,null,null], [\"MiniMax-M3\",null,\"reasoning\",null,null,null,null,null], [\"MiniMax-M3.1-Flash\",\"max\",\"reasoning\",null,null,null,null,null], [\"MiniMax-M4 (High)\",\"high\",\"reasoning\",null,null,null,null,null], [\"MiniMax-M4 (Medium)\",\"medium\",\"reasoning\",null,null,null,null,null], [\"MiniMax-M4 (Xhigh)\",\"xhigh\",\"reasoning\",null,null,null,null,null], [\"Mistral Large 4 (Medium)\",\"medium\",\"reasoning\",null,null,null,null,null], [\"Mistral Large 4 Preview\",null,\"reasoning\",null,null,null,null,null], [\"Mistral Medium 3.5\",\"high\",\"reasoning\",null,null,null,null,null], [\"Mistral Small 4 (Reasoning)\",null,\"reasoning\",null,null,null,null,null], [\"Muse Ember (Max)\",\"max\",\"reasoning\",null,null,null,null,null], [\"Muse Ember (Xhigh)\",\"xhigh\",\"reasoning\",null,null,null,null,null], [\"Muse Glimmer (High)\",\"high\",\"reasoning\",null,null,null,null,null], [\"Muse Spark 1.3 (Max)\",\"max\",\"reasoning\",null,null,null,null,null], [\"Muse Spark Open (Xhigh)\",\"xhigh\",\"reasoning\",null,null,null,null,null], [\"Nanbeige4.3-33B\",null,\"reasoning\",null,null,null,null,null], [\"Nemotron 3 Ultra 550B A55B (Reasoning)\",null,\"reasoning\",null,null,null,null,null], [\"Nemotron 3.5 Lightning\",null,\"reasoning\",null,null,null,null,null], [\"Quasar 1.2 358B (Max, Based on GLM-5.3)\",\"max\",\"reasoning\",null,null,null,null,null], [\"Qwen3.8 27B (Low)\",\"low\",\"reasoning\",null,null,null,null,null], [\"Qwen3.8 27B (Medium)\",\"medium\",\"reasoning\",null,null,null,null,null], [\"Qwen3.8 27B (Non-reasoning)\",\"non-reasoning\",\"reasoning\",null,null,null,null,null], [\"Qwen3.8 27B (Xhigh)\",\"xhigh\",\"reasoning\",null,null,null,null,null], [\"Qwen3.8 Max (0902)\",\"xhigh\",\"reasoning\",null,null,null,null,null], [\"Qwen3.8-Flash-Next\",null,\"reasoning\",null,null,null,null,null], [\"Qwen4 35B A3B (High)\",\"high\",\"reasoning\",null,null,null,null,null], [\"Qwen4 35B A3B (Low)\",\"low\",\"reasoning\",null,null,null,null,null], [\"Solar Pro 4\",null,\"reasoning\",null,null,null,null,null], [\"Step 5 Preview\",null,\"reasoning\",null,null,null,null,null]",
-          "kind": "profiles-lost"
-        },
-        {
           "benchmarkId": "critpt-v2",
-          "detail": "51 -> 52 included rows carried forward from earlier observations (31 of 83 observed in this snapshot)",
+          "detail": "52 -> 54 included rows carried forward from earlier observations (31 of 85 observed in this snapshot)",
           "kind": "retained-rows-increased"
         },
         {
-          "benchmarkId": "gdp-pdf",
-          "detail": "107 -> 39; missing 69: agnes-agnes-2-5-pro-theta, alibaba-qwen3-7-max, alibaba-qwen3-7-plus, alibaba-qwen3-8-27b, alibaba-qwen3-8-flash-next, alibaba-qwen3-8-max, anthropic-claude-fable-5, anthropic-claude-fable-5-1, anthropic-claude-opus-4-8, anthropic-claude-opus-5, anthropic-claude-sonnet-4-6, anthropic-claude-sonnet-5, apodex-apodex-1-1, deepseek-deepseek-v4-flash, deepseek-deepseek-v4-pro, google-gemini-3-1-flash-lite, google-gemini-3-1-pro-preview, google-gemini-3-5-flash, google-gemini-3-5-flash-lite, google-gemini-3-6-flash, google-gemini-3-7-flash, google-gemini-3-8-flash, google-gemini-4-argon, google-gemma-4-12b, google-gemma-4-26b-a4b, google-gemma-4-31b, google-gemma-4-e4b, ibm-granite-4-2-30b, ibm-granite-4-2-8b, ifm-k2-horizon-32b, ifm-k2-horizon-7b, ifm-k2-horizon-mova-36b-a4b, inclusionai-ling-3-1-flash-1019, inclusionai-ling-3-2-air, meta-muse-ember, meta-muse-glimmer, meta-muse-spark-1-1, meta-muse-spark-1-2, meta-muse-spark-1-3, minimax-minimax-m3, minimax-minimax-m3-1-flash, mistral-mistral-large-4-preview, mistral-mistral-medium-3-5, mistral-mistral-small-4, moonshot-kimi-k2-6, moonshot-kimi-k3, multiverse-quasar-1-2-358b, nanbeige-nanbeige4-3-33b, nvidia-nemotron-3-5-lightning, openai-gpt-5-4-mini, openai-gpt-5-4-nano, openai-gpt-5-5, openai-gpt-5-6-luna, openai-gpt-5-6-sol, openai-gpt-5-6-terra, openai-gpt-6-1-sol, openai-gpt-6-2-astra, openai-gpt-6-astra, openai-gpt-6-sol, thinking-machines-inkling, thinking-machines-inkling-small, upstage-solar-pro-4, xai-grok-4-3, xai-grok-4-5, xai-grok-4-6, xiaomi-mimo-v2-5-pro, xiaomi-mimo-v2-6-flash, zai-glm-5-1, zai-glm-5-2",
-          "kind": "models-lost"
-        },
-        {
-          "benchmarkId": "gdp-pdf",
-          "detail": "248 -> 92; missing 158: [\"Agnes 2.5 Pro Theta\",null,\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"Apodex 1.1\",null,\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,256000], [\"Claude Fable 5 (Max, Opus 4.8 Fallback)\",\"max\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"Claude Fable 5.1 (High, Default Fallback)\",\"high\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"Claude Fable 5.1 (Low, Default Fallback)\",\"low\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"Claude Fable 5.1 (Max, Default Fallback)\",\"max\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"Claude Fable 5.1 (Medium, Default Fallback)\",\"medium\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"Claude Fable 5.1 (Xhigh, Default Fallback)\",\"xhigh\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"Claude Opus 4.8 (Max)\",\"max\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"Claude Opus 5 (High)\",\"high\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"Claude Opus 5 (Low)\",\"low\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"Claude Opus 5 (Max)\",\"max\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"Claude Opus 5 (Medium)\",\"medium\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"Claude Opus 5 (Xhigh)\",\"xhigh\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"Claude Sonnet 4.6 (Max)\",\"max\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"Claude Sonnet 5 (High)\",\"high\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"Claude Sonnet 5 (Low)\",\"low\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"Claude Sonnet 5 (Max)\",\"max\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"Claude Sonnet 5 (Medium)\",\"medium\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"Claude Sonnet 5 (Xhigh)\",\"xhigh\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"DeepSeek V4 Flash 0420 (High)\",\"high\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"DeepSeek V4 Flash 0420 (Max)\",\"max\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"DeepSeek V4 Flash 0731 (Max)\",\"max\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"DeepSeek V4 Flash Vision (Max)\",\"max\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"DeepSeek V4 Pro 0424 (Max)\",\"max\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"DeepSeek V4 Pro 0813 (High)\",\"high\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"DeepSeek V4 Pro 0813 (Max)\",\"max\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"DeepSeek V4 Pro 0813 (Non-reasoning)\",\"non-reasoning\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"DeepSeek V4.1 Flash (Max)\",\"max\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"DeepSeek V4.1 Flash (Non-reasoning)\",\"non-reasoning\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"DeepSeek V4.1 Flash 1017 (High)\",\"high\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"GLM-5.1 (Reasoning)\",null,\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,200000], [\"GLM-5.2 (Max)\",\"max\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"GLM-5.3 (Low)\",\"low\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"GLM-5.3 (Max)\",\"max\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"GLM-5.4 (High)\",\"high\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"GPT-5.4 mini (Xhigh)\",\"xhigh\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,400000], [\"GPT-5.4 nano (Xhigh)\",\"xhigh\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,400000], [\"GPT-5.5 (High)\",\"high\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,922000], [\"GPT-5.5 (Medium)\",\"medium\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,922000], [\"GPT-5.5 (Xhigh)\",\"xhigh\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,922000], [\"GPT-5.6 Luna (High)\",\"high\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"GPT-5.6 Luna (Low)\",\"low\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"GPT-5.6 Luna (Max)\",\"max\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"GPT-5.6 Luna (Medium)\",\"medium\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"GPT-5.6 Luna (Non-reasoning)\",\"non-reasoning\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"GPT-5.6 Luna (Xhigh)\",\"xhigh\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"GPT-5.6 Sol (High)\",\"high\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"GPT-5.6 Sol (Low)\",\"low\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"GPT-5.6 Sol (Max)\",\"max\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"GPT-5.6 Sol (Medium)\",\"medium\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"GPT-5.6 Sol (Non-reasoning)\",\"non-reasoning\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"GPT-5.6 Sol (Xhigh)\",\"xhigh\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"GPT-5.6 Terra (High)\",\"high\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"GPT-5.6 Terra (Low)\",\"low\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"GPT-5.6 Terra (Max)\",\"max\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"GPT-5.6 Terra (Medium)\",\"medium\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"GPT-5.6 Terra (Non-reasoning)\",\"non-reasoning\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"GPT-5.6 Terra (Xhigh)\",\"xhigh\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"GPT-6 Astra (High)\",\"high\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"GPT-6 Astra (Low)\",\"low\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"GPT-6 Astra (Max)\",\"max\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"GPT-6 Astra (Medium)\",\"medium\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"GPT-6 Astra (Xhigh)\",\"xhigh\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"GPT-6 Sol (High)\",\"high\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1050000], [\"GPT-6 Sol (Low)\",\"low\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1050000], [\"GPT-6 Sol (Max)\",\"max\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1050000], [\"GPT-6 Sol (Medium)\",\"medium\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1050000], [\"GPT-6 Sol (Non-reasoning)\",\"non-reasoning\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1050000], [\"GPT-6 Sol (Xhigh)\",\"xhigh\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1050000], [\"GPT-6.1 Sol (High)\",\"high\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"GPT-6.1 Sol (Low)\",\"low\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"GPT-6.1 Sol (Max)\",\"max\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"GPT-6.1 Sol (Medium)\",\"medium\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"GPT-6.1 Sol (Xhigh)\",\"xhigh\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"GPT-6.2 Astra (High)\",\"high\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"GPT-6.2 Astra (Low)\",\"low\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"GPT-6.2 Astra (Max)\",\"max\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"GPT-6.2 Astra (Medium)\",\"medium\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"GPT-6.2 Astra (Xhigh)\",\"xhigh\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"Gemini 3.1 Flash-Lite\",\"high\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"Gemini 3.1 Pro Preview\",null,\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"Gemini 3.5 Flash (High)\",\"high\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"Gemini 3.5 Flash-Lite\",\"high\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"Gemini 3.6 Flash (High)\",\"high\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"Gemini 3.7 Flash (High)\",\"high\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"Gemini 3.8 Flash (High)\",\"high\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"Gemini 3.8 Flash (Low)\",\"low\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"Gemini 3.8 Flash (Medium)\",\"medium\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"Gemini 4 Argon (High)\",\"high\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"Gemini 4 Argon (Medium)\",\"medium\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"Gemma 4 12B (Reasoning)\",null,\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,262144], [\"Gemma 4 26B A4B (Reasoning)\",null,\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,256000], [\"Gemma 4 31B (Reasoning)\",null,\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,256000], [\"Gemma 4 E4B (Reasoning)\",null,\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,128000], [\"Granite 4.2 30B\",null,\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,131072], [\"Granite 4.2 8B\",null,\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,131072], [\"Grok 4.3 (High)\",\"high\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"Grok 4.3 (Non-reasoning)\",\"non-reasoning\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"Grok 4.5 (High)\",\"high\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,500000], [\"Grok 4.6 (High)\",\"high\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,500000], [\"Grok 4.6 (Low)\",\"low\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,500000], [\"Grok 4.6 (Medium)\",\"medium\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,500000], [\"Grok 4.6 (Xhigh)\",\"xhigh\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,500000], [\"Inkling (High)\",\"high\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"Inkling (Xhigh)\",\"xhigh\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"Inkling Small (High)\",\"high\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"Inkling Small\",null,\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"K2 Horizon 32B\",null,\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,524288], [\"K2 Horizon 7B\",null,\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,524288], [\"K2 Horizon MoVA 36B A4B\",null,\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,524288], [\"Kimi K2.6 (Reasoning)\",null,\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,256000], [\"Kimi K3 (Low)\",\"low\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1048576], [\"Kimi K3 (Max)\",\"max\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1048576], [\"Ling 3.1 Flash 1019\",null,\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1048576], [\"Ling-3.0-flash-Fin\",null,\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,262144], [\"Ling-3.0-flash-VL\",null,\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,262144], [\"Ling-3.2-air\",null,\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1048576], [\"MiMo-V2.5-Pro (Reasoning)\",null,\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"MiMo-V2.6-Flash\",null,\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"MiniMax-M2.7\",null,\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,204800], [\"MiniMax-M3\",null,\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"MiniMax-M3.1-Flash\",\"max\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"MiniMax-M4 (High)\",\"high\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"MiniMax-M4 (Medium)\",\"medium\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"MiniMax-M4 (Xhigh)\",\"xhigh\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"Mistral Large 4 Preview\",null,\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,524288], [\"Mistral Medium 3.5\",\"high\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,256000], [\"Mistral Small 4 (Reasoning)\",null,\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,256000], [\"Muse Ember (Max)\",\"max\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1048576], [\"Muse Ember (Xhigh)\",\"xhigh\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1048576], [\"Muse Glimmer (High)\",\"high\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,131072], [\"Muse Spark 1.1 (Xhigh)\",\"xhigh\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1048576], [\"Muse Spark 1.2 (Xhigh)\",\"xhigh\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1048576], [\"Muse Spark 1.3 (Max)\",\"max\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"Muse Spark 1.3 (Xhigh)\",\"xhigh\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"NVIDIA Nemotron 3 Nano 30B A3B (Reasoning)\",null,\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"Nanbeige4.3-33B\",null,\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,524288], [\"Nemotron 3.5 Bolt 74B-A9B\",null,\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,262144], [\"Nemotron 3.5 Lightning\",null,\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"Quasar 1.2 358B (Max, Based on GLM-5.3)\",\"max\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"Qwen3.5 122B A10B (Reasoning)\",null,\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,262144], [\"Qwen3.5 397B A17B (Reasoning)\",null,\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,262144], [\"Qwen3.5 9B (Reasoning)\",null,\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,262144], [\"Qwen3.7 Max\",null,\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"Qwen3.7 Plus\",null,\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"Qwen3.8 2.4T A95B\",null,\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,262000], [\"Qwen3.8 27B (Low)\",\"low\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,256000], [\"Qwen3.8 27B (Medium)\",\"medium\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,256000], [\"Qwen3.8 27B (Non-reasoning)\",\"non-reasoning\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,256000], [\"Qwen3.8 27B (Xhigh)\",\"xhigh\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,256000], [\"Qwen3.8 Max (0902)\",\"xhigh\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,983616], [\"Qwen3.8 Max\",null,\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"Qwen3.8-Flash-Next\",null,\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,256000], [\"Qwen4 35B A3B (High)\",\"high\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,983616], [\"Qwen4 35B A3B (Low)\",\"low\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,983616], [\"Solar Pro 4\",null,\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,512000], [\"Step 5 Preview\",null,\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "gdp-pdf",
-          "detail": "247 -> 91 included rows",
-          "kind": "included-coverage-decreased"
-        },
-        {
-          "benchmarkId": "artificial-analysis-intelligence-index",
-          "detail": "Artificial Analysis Intelligence Index v5.0.2 [v5.0.2] -> Artificial Analysis Intelligence Index v5.1 [v5.1]",
-          "kind": "catalog-metadata-changed"
-        },
-        {
-          "benchmarkId": "gdp-pdf",
-          "detail": "GDP.pdf [unknown] -> GDP.pdf v1.1 [v1.1]",
-          "kind": "catalog-metadata-changed"
+          "benchmarkId": "tinkerbench-aa",
+          "detail": "https://artificialanalysis.ai/evaluations/tinkerbench-aa",
+          "kind": "catalog-added"
         },
         {
           "benchmarkId": "aa-3d",
@@ -118,11 +77,6 @@
           "benchmarkId": "frontiercode",
           "detail": "https://artificialanalysis.ai/evaluations/frontiercode",
           "kind": "unintegrated"
-        },
-        {
-          "benchmarkId": "gdp-pdf",
-          "detail": "Directory v1.1; stored scores (unknown)",
-          "kind": "catalog-snapshot-version-mismatch"
         },
         {
           "benchmarkId": "global-mmlu-lite",
@@ -177,6 +131,11 @@
         {
           "benchmarkId": "terminalbench-hard",
           "detail": "https://artificialanalysis.ai/evaluations/terminalbench-hard",
+          "kind": "unintegrated"
+        },
+        {
+          "benchmarkId": "tinkerbench-aa",
+          "detail": "https://artificialanalysis.ai/evaluations/tinkerbench-aa",
           "kind": "unintegrated"
         },
         {
@@ -619,6 +578,16 @@
         {
           "benchmarkId": null,
           "captureRegistered": false,
+          "id": "tinkerbench-aa",
+          "reason": null,
+          "status": "unintegrated",
+          "title": "TinkerBench-AA",
+          "url": "https://artificialanalysis.ai/evaluations/tinkerbench-aa",
+          "version": null
+        },
+        {
+          "benchmarkId": null,
+          "captureRegistered": false,
           "id": "vials-aa",
           "reason": null,
           "status": "unintegrated",
@@ -628,7 +597,7 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-18T14:04:02.345Z",
+      "snapshotObservedAt": "2026-12-19T05:24:26.970Z",
       "sourceId": "artificial-analysis"
     },
     {
@@ -641,83 +610,57 @@
       "sourceId": "biobasicsbench"
     },
     {
-      "checkedAt": "2026-12-18T13:38:04.586Z",
+      "checkedAt": "2026-12-19T04:55:39.753Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-18T13:38:03.718Z",
+      "snapshotObservedAt": "2026-12-19T04:55:38.792Z",
       "sourceId": "cwe-bench"
     },
     {
-      "checkedAt": "2026-12-18T13:36:52.797Z",
+      "checkedAt": "2026-12-19T04:54:35.251Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-18T13:36:52.539Z",
+      "snapshotObservedAt": "2026-12-19T04:54:34.977Z",
       "sourceId": "deepswe"
     },
     {
-      "checkedAt": "2026-12-18T13:37:24.861Z",
+      "checkedAt": "2026-12-19T04:55:04.544Z",
       "error": null,
-      "findings": [
-        {
-          "benchmarkId": "aime",
-          "detail": "332 -> 334; missing 1: [\"Gemma 4 31B IT (self-hosted, thinking)\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "chess-puzzles",
-          "detail": "182 -> 183; missing 1: [\"Gemma 4 31B IT (self-hosted, thinking)\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "gpqa-diamond",
-          "detail": "354 -> 356; missing 1: [\"Gemma 4 31B IT (self-hosted, thinking)\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "mystery-game-puzzles",
-          "detail": "162 -> 164; missing 1: [\"Gemma 4 31B IT (self-hosted, thinking)\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "simpleqa-verified",
-          "detail": "119 -> 120; missing 2: [\"Gemma 4 31B IT (self-hosted, thinking)\",null,null,\"Epoch AI Inspect\",null,null,1,null], [\"Gemma 4 31B IT\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
-          "kind": "profiles-lost"
-        }
-      ],
+      "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-18T13:37:22.353Z",
+      "snapshotObservedAt": "2026-12-19T04:55:02.783Z",
       "sourceId": "epoch-ai"
     },
     {
-      "checkedAt": "2026-12-18T13:37:00.498Z",
+      "checkedAt": "2026-12-19T04:54:43.025Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-18T13:37:00.101Z",
+      "snapshotObservedAt": "2026-12-19T04:54:42.743Z",
       "sourceId": "frontier-code"
     },
     {
-      "checkedAt": "2026-12-18T13:37:05.564Z",
+      "checkedAt": "2026-12-19T04:54:48.521Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-18T13:37:01.793Z",
+      "snapshotObservedAt": "2026-12-19T04:54:44.308Z",
       "sourceId": "frontier-swe"
     },
     {
-      "checkedAt": "2026-12-18T13:38:12.675Z",
+      "checkedAt": "2026-12-19T04:55:46.538Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-18T13:38:10.433Z",
+      "snapshotObservedAt": "2026-12-19T04:55:44.520Z",
       "sourceId": "gbench"
     },
     {
@@ -730,166 +673,25 @@
       "sourceId": "google-releases"
     },
     {
-      "checkedAt": "2026-12-18T13:36:51.221Z",
-      "error": null,
-      "findings": [
-        {
-          "benchmarkId": "livebench-browser",
-          "detail": "2026-11-06 -> 2026-12-16",
-          "kind": "versions-changed"
-        },
-        {
-          "benchmarkId": "livebench-browser",
-          "detail": "42 -> 28; missing 14: alibaba-qwen3-8-27b, alibaba-qwen3-8-max, anthropic-claude-fable-5-1, google-gemini-3-8-flash, google-gemini-4-argon, google-gemma-4-31b, meta-muse-spark-open, moonshot-kimi-k3, openai-gpt-5-6-terra, openai-gpt-6-1-sol, openai-gpt-6-2-astra, openai-gpt-6-astra, thinking-machines-inkling, xai-grok-4-6",
-          "kind": "models-lost"
-        },
-        {
-          "benchmarkId": "livebench-browser",
-          "detail": "48 -> 33; missing 17: [\"claude-fable-5.1\",\"max\",null,\"LiveBench 2.0\",true,null,1,null], [\"gemini-3.8-flash\",\"high\",null,\"LiveBench 2.0\",true,null,1,null], [\"gemini-4-argon\",\"high\",null,\"LiveBench 2.0\",true,null,1,null], [\"gemma-4-31b\",\"max\",null,\"LiveBench 2.0\",true,null,1,null], [\"gpt-5.6-terra\",\"max\",null,\"LiveBench 2.0\",true,null,1,null], [\"gpt-6-astra\",\"max\",null,\"LiveBench 2.0\",true,null,1,null], [\"gpt-6.1-sol\",\"max\",null,\"LiveBench 2.0\",true,null,1,null], [\"gpt-6.2-astra\",\"max\",null,\"LiveBench 2.0\",true,null,1,null], [\"grok-4.6\",\"xhigh\",null,\"LiveBench 2.0\",true,null,1,null], [\"inkling\",\"max\",null,\"LiveBench 2.0\",true,null,1,null], [\"kimi-k3\",\"max\",null,\"LiveBench 2.0\",true,null,1,null], [\"mistral-large-4\",\"high\",null,\"LiveBench 2.0\",true,null,1,null], [\"muse-spark-open\",\"max\",null,\"LiveBench 2.0\",true,null,1,null], [\"qwen3.8-27b\",\"max\",null,\"LiveBench 2.0\",true,null,1,null], [\"qwen3.8-max\",\"max\",null,\"LiveBench 2.0\",true,null,1,null], [\"smaug-nemotron-3.5-nvfp4\",\"max\",null,\"LiveBench 2.0\",true,null,1,null], [\"step-5-preview\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "livebench-browser",
-          "detail": "48 -> 33 included rows",
-          "kind": "included-coverage-decreased"
-        },
-        {
-          "benchmarkId": "livebench-coding",
-          "detail": "2026-11-06 -> 2026-12-16",
-          "kind": "versions-changed"
-        },
-        {
-          "benchmarkId": "livebench-coding",
-          "detail": "42 -> 28; missing 14: alibaba-qwen3-8-27b, alibaba-qwen3-8-max, anthropic-claude-fable-5-1, google-gemini-3-8-flash, google-gemini-4-argon, google-gemma-4-31b, meta-muse-spark-open, moonshot-kimi-k3, openai-gpt-5-6-terra, openai-gpt-6-1-sol, openai-gpt-6-2-astra, openai-gpt-6-astra, thinking-machines-inkling, xai-grok-4-6",
-          "kind": "models-lost"
-        },
-        {
-          "benchmarkId": "livebench-coding",
-          "detail": "48 -> 33; missing 17: [\"claude-fable-5.1\",\"max\",null,\"LiveBench 2.0\",true,null,1,null], [\"gemini-3.8-flash\",\"high\",null,\"LiveBench 2.0\",true,null,1,null], [\"gemini-4-argon\",\"high\",null,\"LiveBench 2.0\",true,null,1,null], [\"gemma-4-31b\",\"max\",null,\"LiveBench 2.0\",true,null,1,null], [\"gpt-5.6-terra\",\"max\",null,\"LiveBench 2.0\",true,null,1,null], [\"gpt-6-astra\",\"max\",null,\"LiveBench 2.0\",true,null,1,null], [\"gpt-6.1-sol\",\"max\",null,\"LiveBench 2.0\",true,null,1,null], [\"gpt-6.2-astra\",\"max\",null,\"LiveBench 2.0\",true,null,1,null], [\"grok-4.6\",\"xhigh\",null,\"LiveBench 2.0\",true,null,1,null], [\"inkling\",\"max\",null,\"LiveBench 2.0\",true,null,1,null], [\"kimi-k3\",\"max\",null,\"LiveBench 2.0\",true,null,1,null], [\"mistral-large-4\",\"high\",null,\"LiveBench 2.0\",true,null,1,null], [\"muse-spark-open\",\"max\",null,\"LiveBench 2.0\",true,null,1,null], [\"qwen3.8-27b\",\"max\",null,\"LiveBench 2.0\",true,null,1,null], [\"qwen3.8-max\",\"max\",null,\"LiveBench 2.0\",true,null,1,null], [\"smaug-nemotron-3.5-nvfp4\",\"max\",null,\"LiveBench 2.0\",true,null,1,null], [\"step-5-preview\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "livebench-coding",
-          "detail": "48 -> 33 included rows",
-          "kind": "included-coverage-decreased"
-        },
-        {
-          "benchmarkId": "livebench-data-analysis",
-          "detail": "2026-11-06 -> 2026-12-16",
-          "kind": "versions-changed"
-        },
-        {
-          "benchmarkId": "livebench-data-analysis",
-          "detail": "42 -> 28; missing 14: alibaba-qwen3-8-27b, alibaba-qwen3-8-max, anthropic-claude-fable-5-1, google-gemini-3-8-flash, google-gemini-4-argon, google-gemma-4-31b, meta-muse-spark-open, moonshot-kimi-k3, openai-gpt-5-6-terra, openai-gpt-6-1-sol, openai-gpt-6-2-astra, openai-gpt-6-astra, thinking-machines-inkling, xai-grok-4-6",
-          "kind": "models-lost"
-        },
-        {
-          "benchmarkId": "livebench-data-analysis",
-          "detail": "48 -> 33; missing 17: [\"claude-fable-5.1\",\"max\",null,\"LiveBench 2.0\",false,null,1,null], [\"gemini-3.8-flash\",\"high\",null,\"LiveBench 2.0\",false,null,1,null], [\"gemini-4-argon\",\"high\",null,\"LiveBench 2.0\",false,null,1,null], [\"gemma-4-31b\",\"max\",null,\"LiveBench 2.0\",false,null,1,null], [\"gpt-5.6-terra\",\"max\",null,\"LiveBench 2.0\",false,null,1,null], [\"gpt-6-astra\",\"max\",null,\"LiveBench 2.0\",false,null,1,null], [\"gpt-6.1-sol\",\"max\",null,\"LiveBench 2.0\",false,null,1,null], [\"gpt-6.2-astra\",\"max\",null,\"LiveBench 2.0\",false,null,1,null], [\"grok-4.6\",\"xhigh\",null,\"LiveBench 2.0\",false,null,1,null], [\"inkling\",\"max\",null,\"LiveBench 2.0\",false,null,1,null], [\"kimi-k3\",\"max\",null,\"LiveBench 2.0\",false,null,1,null], [\"mistral-large-4\",\"high\",null,\"LiveBench 2.0\",false,null,1,null], [\"muse-spark-open\",\"max\",null,\"LiveBench 2.0\",false,null,1,null], [\"qwen3.8-27b\",\"max\",null,\"LiveBench 2.0\",false,null,1,null], [\"qwen3.8-max\",\"max\",null,\"LiveBench 2.0\",false,null,1,null], [\"smaug-nemotron-3.5-nvfp4\",\"max\",null,\"LiveBench 2.0\",false,null,1,null], [\"step-5-preview\",\"max\",null,\"LiveBench 2.0\",false,null,1,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "livebench-data-analysis",
-          "detail": "48 -> 33 included rows",
-          "kind": "included-coverage-decreased"
-        },
-        {
-          "benchmarkId": "livebench-design",
-          "detail": "2026-11-06 -> 2026-12-16",
-          "kind": "versions-changed"
-        },
-        {
-          "benchmarkId": "livebench-design",
-          "detail": "42 -> 28; missing 14: alibaba-qwen3-8-27b, alibaba-qwen3-8-max, anthropic-claude-fable-5-1, google-gemini-3-8-flash, google-gemini-4-argon, google-gemma-4-31b, meta-muse-spark-open, moonshot-kimi-k3, openai-gpt-5-6-terra, openai-gpt-6-1-sol, openai-gpt-6-2-astra, openai-gpt-6-astra, thinking-machines-inkling, xai-grok-4-6",
-          "kind": "models-lost"
-        },
-        {
-          "benchmarkId": "livebench-design",
-          "detail": "48 -> 33; missing 17: [\"claude-fable-5.1\",\"max\",null,\"LiveBench 2.0\",true,null,1,null], [\"gemini-3.8-flash\",\"high\",null,\"LiveBench 2.0\",true,null,1,null], [\"gemini-4-argon\",\"high\",null,\"LiveBench 2.0\",true,null,1,null], [\"gemma-4-31b\",\"max\",null,\"LiveBench 2.0\",true,null,1,null], [\"gpt-5.6-terra\",\"max\",null,\"LiveBench 2.0\",true,null,1,null], [\"gpt-6-astra\",\"max\",null,\"LiveBench 2.0\",true,null,1,null], [\"gpt-6.1-sol\",\"max\",null,\"LiveBench 2.0\",true,null,1,null], [\"gpt-6.2-astra\",\"max\",null,\"LiveBench 2.0\",true,null,1,null], [\"grok-4.6\",\"xhigh\",null,\"LiveBench 2.0\",true,null,1,null], [\"inkling\",\"max\",null,\"LiveBench 2.0\",true,null,1,null], [\"kimi-k3\",\"max\",null,\"LiveBench 2.0\",true,null,1,null], [\"mistral-large-4\",\"high\",null,\"LiveBench 2.0\",true,null,1,null], [\"muse-spark-open\",\"max\",null,\"LiveBench 2.0\",true,null,1,null], [\"qwen3.8-27b\",\"max\",null,\"LiveBench 2.0\",true,null,1,null], [\"qwen3.8-max\",\"max\",null,\"LiveBench 2.0\",true,null,1,null], [\"smaug-nemotron-3.5-nvfp4\",\"max\",null,\"LiveBench 2.0\",true,null,1,null], [\"step-5-preview\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "livebench-design",
-          "detail": "48 -> 33 included rows",
-          "kind": "included-coverage-decreased"
-        },
-        {
-          "benchmarkId": "livebench-long-agentic",
-          "detail": "2026-11-06 -> 2026-12-16",
-          "kind": "versions-changed"
-        },
-        {
-          "benchmarkId": "livebench-long-agentic",
-          "detail": "42 -> 28; missing 14: alibaba-qwen3-8-27b, alibaba-qwen3-8-max, anthropic-claude-fable-5-1, google-gemini-3-8-flash, google-gemini-4-argon, google-gemma-4-31b, meta-muse-spark-open, moonshot-kimi-k3, openai-gpt-5-6-terra, openai-gpt-6-1-sol, openai-gpt-6-2-astra, openai-gpt-6-astra, thinking-machines-inkling, xai-grok-4-6",
-          "kind": "models-lost"
-        },
-        {
-          "benchmarkId": "livebench-long-agentic",
-          "detail": "48 -> 33; missing 17: [\"claude-fable-5.1\",\"max\",null,\"LiveBench 2.0\",true,null,1,null], [\"gemini-3.8-flash\",\"high\",null,\"LiveBench 2.0\",true,null,1,null], [\"gemini-4-argon\",\"high\",null,\"LiveBench 2.0\",true,null,1,null], [\"gemma-4-31b\",\"max\",null,\"LiveBench 2.0\",true,null,1,null], [\"gpt-5.6-terra\",\"max\",null,\"LiveBench 2.0\",true,null,1,null], [\"gpt-6-astra\",\"max\",null,\"LiveBench 2.0\",true,null,1,null], [\"gpt-6.1-sol\",\"max\",null,\"LiveBench 2.0\",true,null,1,null], [\"gpt-6.2-astra\",\"max\",null,\"LiveBench 2.0\",true,null,1,null], [\"grok-4.6\",\"xhigh\",null,\"LiveBench 2.0\",true,null,1,null], [\"inkling\",\"max\",null,\"LiveBench 2.0\",true,null,1,null], [\"kimi-k3\",\"max\",null,\"LiveBench 2.0\",true,null,1,null], [\"mistral-large-4\",\"high\",null,\"LiveBench 2.0\",true,null,1,null], [\"muse-spark-open\",\"max\",null,\"LiveBench 2.0\",true,null,1,null], [\"qwen3.8-27b\",\"max\",null,\"LiveBench 2.0\",true,null,1,null], [\"qwen3.8-max\",\"max\",null,\"LiveBench 2.0\",true,null,1,null], [\"smaug-nemotron-3.5-nvfp4\",\"max\",null,\"LiveBench 2.0\",true,null,1,null], [\"step-5-preview\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "livebench-long-agentic",
-          "detail": "48 -> 33 included rows",
-          "kind": "included-coverage-decreased"
-        },
-        {
-          "benchmarkId": "livebench-reasoning",
-          "detail": "2026-06-25, 2026-11-06 -> 2026-06-25, 2026-12-16",
-          "kind": "versions-changed"
-        },
-        {
-          "benchmarkId": "livebench-reasoning",
-          "detail": "83 -> 79; missing 4: google-gemini-4-argon, google-gemma-4-31b, meta-muse-spark-open, openai-gpt-6-2-astra",
-          "kind": "models-lost"
-        },
-        {
-          "benchmarkId": "livebench-reasoning",
-          "detail": "119 -> 104; missing 17: [\"claude-fable-5.1\",\"max\",null,\"LiveBench 2.0\",false,null,1,null], [\"gemini-3.8-flash\",\"high\",null,\"LiveBench 2.0\",false,null,1,null], [\"gemini-4-argon\",\"high\",null,\"LiveBench 2.0\",false,null,1,null], [\"gemma-4-31b\",\"max\",null,\"LiveBench 2.0\",false,null,1,null], [\"gpt-5.6-terra\",\"max\",null,\"LiveBench 2.0\",false,null,1,null], [\"gpt-6-astra\",\"max\",null,\"LiveBench 2.0\",false,null,1,null], [\"gpt-6.1-sol\",\"max\",null,\"LiveBench 2.0\",false,null,1,null], [\"gpt-6.2-astra\",\"max\",null,\"LiveBench 2.0\",false,null,1,null], [\"grok-4.6\",\"xhigh\",null,\"LiveBench 2.0\",false,null,1,null], [\"inkling\",\"max\",null,\"LiveBench 2.0\",false,null,1,null], [\"kimi-k3\",\"max\",null,\"LiveBench 2.0\",false,null,1,null], [\"mistral-large-4\",\"high\",null,\"LiveBench 2.0\",false,null,1,null], [\"muse-spark-open\",\"max\",null,\"LiveBench 2.0\",false,null,1,null], [\"qwen3.8-27b\",\"max\",null,\"LiveBench 2.0\",false,null,1,null], [\"qwen3.8-max\",\"max\",null,\"LiveBench 2.0\",false,null,1,null], [\"smaug-nemotron-3.5-nvfp4\",\"max\",null,\"LiveBench 2.0\",false,null,1,null], [\"step-5-preview\",\"max\",null,\"LiveBench 2.0\",false,null,1,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "livebench-reasoning",
-          "detail": "48 -> 33 included rows",
-          "kind": "included-coverage-decreased"
-        },
-        {
-          "benchmarkId": "livebench-research",
-          "detail": "2026-11-06 -> 2026-12-16",
-          "kind": "versions-changed"
-        },
-        {
-          "benchmarkId": "livebench-research",
-          "detail": "42 -> 28; missing 14: alibaba-qwen3-8-27b, alibaba-qwen3-8-max, anthropic-claude-fable-5-1, google-gemini-3-8-flash, google-gemini-4-argon, google-gemma-4-31b, meta-muse-spark-open, moonshot-kimi-k3, openai-gpt-5-6-terra, openai-gpt-6-1-sol, openai-gpt-6-2-astra, openai-gpt-6-astra, thinking-machines-inkling, xai-grok-4-6",
-          "kind": "models-lost"
-        },
-        {
-          "benchmarkId": "livebench-research",
-          "detail": "48 -> 33; missing 17: [\"claude-fable-5.1\",\"max\",null,\"LiveBench 2.0\",true,null,1,null], [\"gemini-3.8-flash\",\"high\",null,\"LiveBench 2.0\",true,null,1,null], [\"gemini-4-argon\",\"high\",null,\"LiveBench 2.0\",true,null,1,null], [\"gemma-4-31b\",\"max\",null,\"LiveBench 2.0\",true,null,1,null], [\"gpt-5.6-terra\",\"max\",null,\"LiveBench 2.0\",true,null,1,null], [\"gpt-6-astra\",\"max\",null,\"LiveBench 2.0\",true,null,1,null], [\"gpt-6.1-sol\",\"max\",null,\"LiveBench 2.0\",true,null,1,null], [\"gpt-6.2-astra\",\"max\",null,\"LiveBench 2.0\",true,null,1,null], [\"grok-4.6\",\"xhigh\",null,\"LiveBench 2.0\",true,null,1,null], [\"inkling\",\"max\",null,\"LiveBench 2.0\",true,null,1,null], [\"kimi-k3\",\"max\",null,\"LiveBench 2.0\",true,null,1,null], [\"mistral-large-4\",\"high\",null,\"LiveBench 2.0\",true,null,1,null], [\"muse-spark-open\",\"max\",null,\"LiveBench 2.0\",true,null,1,null], [\"qwen3.8-27b\",\"max\",null,\"LiveBench 2.0\",true,null,1,null], [\"qwen3.8-max\",\"max\",null,\"LiveBench 2.0\",true,null,1,null], [\"smaug-nemotron-3.5-nvfp4\",\"max\",null,\"LiveBench 2.0\",true,null,1,null], [\"step-5-preview\",\"max\",null,\"LiveBench 2.0\",true,null,1,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "livebench-research",
-          "detail": "48 -> 33 included rows",
-          "kind": "included-coverage-decreased"
-        }
-      ],
-      "inventory": [],
-      "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-18T13:36:49.970Z",
-      "sourceId": "livebench"
-    },
-    {
-      "checkedAt": "2026-12-18T13:36:55.631Z",
+      "checkedAt": "2026-12-19T04:54:33.552Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-18T13:36:54.000Z",
+      "snapshotObservedAt": "2026-12-19T04:54:32.304Z",
+      "sourceId": "livebench"
+    },
+    {
+      "checkedAt": "2026-12-19T04:54:38.219Z",
+      "error": null,
+      "findings": [],
+      "inventory": [],
+      "scope": "snapshot-only",
+      "snapshotObservedAt": "2026-12-19T04:54:36.490Z",
       "sourceId": "maxxbench"
     },
     {
-      "checkedAt": "2026-12-18T13:37:58.159Z",
+      "checkedAt": "2026-12-19T04:55:33.299Z",
       "error": null,
       "findings": [],
       "inventory": [],
@@ -907,25 +709,25 @@
       "sourceId": "scale-ai4sci-bench"
     },
     {
-      "checkedAt": "2026-12-18T13:38:14.482Z",
+      "checkedAt": "2026-12-19T04:55:48.542Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-18T13:38:13.957Z",
+      "snapshotObservedAt": "2026-12-19T04:55:47.787Z",
       "sourceId": "scale-rsi-bench"
     },
     {
-      "checkedAt": "2026-12-18T13:36:57.708Z",
+      "checkedAt": "2026-12-19T04:54:40.396Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-18T13:36:56.896Z",
+      "snapshotObservedAt": "2026-12-19T04:54:39.438Z",
       "sourceId": "scale-swe-atlas"
     },
     {
-      "checkedAt": "2026-12-18T13:37:07.068Z",
+      "checkedAt": "2026-12-19T04:54:49.974Z",
       "error": null,
       "findings": [
         {
@@ -1107,11 +909,11 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-18T13:37:06.828Z",
+      "snapshotObservedAt": "2026-12-19T04:54:49.753Z",
       "sourceId": "surge-chartography"
     },
     {
-      "checkedAt": "2026-12-18T14:07:22.066Z",
+      "checkedAt": "2026-12-19T04:54:51.586Z",
       "error": null,
       "findings": [
         {
@@ -1293,11 +1095,11 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-18T14:07:21.805Z",
+      "snapshotObservedAt": "2026-12-19T04:54:51.382Z",
       "sourceId": "surge-complex-constraints"
     },
     {
-      "checkedAt": "2026-12-18T13:37:10.383Z",
+      "checkedAt": "2026-12-19T04:54:53.250Z",
       "error": null,
       "findings": [
         {
@@ -1479,11 +1281,11 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-18T13:37:10.142Z",
+      "snapshotObservedAt": "2026-12-19T04:54:52.985Z",
       "sourceId": "surge-corecraft"
     },
     {
-      "checkedAt": "2026-12-18T13:38:17.942Z",
+      "checkedAt": "2026-12-19T04:55:51.767Z",
       "error": null,
       "findings": [
         {
@@ -1665,11 +1467,11 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-18T13:38:17.695Z",
+      "snapshotObservedAt": "2026-12-19T04:55:51.536Z",
       "sourceId": "surge-dayjob-accounting"
     },
     {
-      "checkedAt": "2026-12-18T13:37:15.706Z",
+      "checkedAt": "2026-12-19T04:54:56.493Z",
       "error": null,
       "findings": [
         {
@@ -1851,11 +1653,11 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-18T13:37:15.444Z",
+      "snapshotObservedAt": "2026-12-19T04:54:56.261Z",
       "sourceId": "surge-dayjob-finance"
     },
     {
-      "checkedAt": "2026-12-18T13:37:17.435Z",
+      "checkedAt": "2026-12-19T04:54:58.061Z",
       "error": null,
       "findings": [
         {
@@ -2037,11 +1839,11 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-18T13:37:17.185Z",
+      "snapshotObservedAt": "2026-12-19T04:54:57.842Z",
       "sourceId": "surge-dayjob-healthcare"
     },
     {
-      "checkedAt": "2026-12-18T13:38:02.249Z",
+      "checkedAt": "2026-12-19T04:55:37.391Z",
       "error": null,
       "findings": [
         {
@@ -2223,11 +2025,11 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-18T13:38:02.011Z",
+      "snapshotObservedAt": "2026-12-19T04:55:37.171Z",
       "sourceId": "surge-dayjob-law"
     },
     {
-      "checkedAt": "2026-12-18T13:37:19.165Z",
+      "checkedAt": "2026-12-19T04:54:59.652Z",
       "error": null,
       "findings": [
         {
@@ -2409,11 +2211,11 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-18T13:37:18.920Z",
+      "snapshotObservedAt": "2026-12-19T04:54:59.411Z",
       "sourceId": "surge-dayjob-tax"
     },
     {
-      "checkedAt": "2026-12-18T13:37:20.834Z",
+      "checkedAt": "2026-12-19T04:55:01.316Z",
       "error": null,
       "findings": [
         {
@@ -2595,11 +2397,11 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-18T13:37:20.601Z",
+      "snapshotObservedAt": "2026-12-19T04:55:01.055Z",
       "sourceId": "surge-gdp-xlsx"
     },
     {
-      "checkedAt": "2026-12-18T13:37:14.011Z",
+      "checkedAt": "2026-12-19T04:54:54.914Z",
       "error": null,
       "findings": [
         {
@@ -2781,70 +2583,35 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-18T13:37:13.766Z",
+      "snapshotObservedAt": "2026-12-19T04:54:54.698Z",
       "sourceId": "surge-riemann"
     },
     {
-      "checkedAt": "2026-12-18T13:38:09.188Z",
+      "checkedAt": "2026-12-19T04:55:43.276Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-18T13:38:05.793Z",
+      "snapshotObservedAt": "2026-12-19T04:55:40.974Z",
       "sourceId": "terminal-bench"
     },
     {
-      "checkedAt": "2026-12-18T13:37:52.187Z",
+      "checkedAt": "2026-12-19T05:28:18.833Z",
       "error": null,
       "findings": [
         {
-          "benchmarkId": "community-audio-deepfake-detection",
-          "detail": "Previously 10 rows; now absent from materialized snapshot.",
-          "kind": "benchmark-disappeared"
-        },
-        {
-          "benchmarkId": "community-collaborative-intelligence",
-          "detail": "Previously 17 rows; now absent from materialized snapshot.",
-          "kind": "benchmark-disappeared"
-        },
-        {
-          "benchmarkId": "community-cyberdualeval",
-          "detail": "10 rows; 0 included",
+          "benchmarkId": "community-recruiterbench",
+          "detail": "2 rows; 0 included",
           "kind": "benchmark-materialized"
         },
         {
-          "benchmarkId": "community-enterprise-bench",
-          "detail": "10 rows; 0 included",
-          "kind": "benchmark-materialized"
-        },
-        {
-          "benchmarkId": "multilingual-healthcare-tts",
-          "detail": "18 rows; 0 included",
-          "kind": "benchmark-materialized"
-        },
-        {
-          "benchmarkId": "community/cyberdualeval",
-          "detail": "https://www.vals.ai/community/cyberdualeval",
+          "benchmarkId": "community/recruiterbench",
+          "detail": "https://www.vals.ai/community/recruiterbench",
           "kind": "catalog-added"
         },
         {
-          "benchmarkId": "community/enterprise_bench",
-          "detail": "https://www.vals.ai/community/enterprise_bench",
-          "kind": "catalog-added"
-        },
-        {
-          "benchmarkId": "multilingual-healthcare-tts",
-          "detail": "https://www.vals.ai/benchmarks/multilingual-healthcare-tts",
-          "kind": "catalog-added"
-        },
-        {
-          "benchmarkId": "community/audio_deepfake_detection",
-          "detail": "No longer linked by directory: https://www.vals.ai/community/audio_deepfake_detection",
-          "kind": "catalog-link-disappeared"
-        },
-        {
-          "benchmarkId": "community/collaborative_intelligence",
-          "detail": "No longer linked by directory: https://www.vals.ai/community/collaborative_intelligence",
+          "benchmarkId": "community/salesbench",
+          "detail": "No longer linked by directory: https://www.vals.ai/community/salesbench",
           "kind": "catalog-link-disappeared"
         },
         {
@@ -2875,6 +2642,11 @@
         {
           "benchmarkId": "community/enterprise_bench",
           "detail": "https://www.vals.ai/community/enterprise_bench",
+          "kind": "captured-not-scored"
+        },
+        {
+          "benchmarkId": "community/recruiterbench",
+          "detail": "https://www.vals.ai/community/recruiterbench",
           "kind": "captured-not-scored"
         },
         {
@@ -3145,13 +2917,13 @@
           "version": null
         },
         {
-          "benchmarkId": "salesbench",
+          "benchmarkId": "community-recruiterbench",
           "captureRegistered": true,
-          "id": "community/salesbench",
-          "reason": "2026-12-10 user decision: score the Vals Community benchmark SalesBench (built by Actively AI, hosted on Vals; 275 sales tasks: deal review, buyer emails, internal and external artifacts) accuracy as salesbench; primary agentic, secondary language and reasoning. The version is taken from the page. Other community pages are not adopted.",
-          "status": "scored",
-          "title": "SalesBench Finance",
-          "url": "https://www.vals.ai/community/salesbench",
+          "id": "community/recruiterbench",
+          "reason": null,
+          "status": "captured-not-scored",
+          "title": "RecruiterBench Index",
+          "url": "https://www.vals.ai/community/recruiterbench",
           "version": null
         },
         {
@@ -3816,7 +3588,7 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-18T13:37:37.867Z",
+      "snapshotObservedAt": "2026-12-19T05:28:10.269Z",
       "sourceId": "vals-ai"
     },
     {
@@ -3829,12 +3601,12 @@
       "sourceId": "xai-releases"
     },
     {
-      "checkedAt": "2026-12-18T13:37:34.071Z",
+      "checkedAt": "2026-12-19T04:55:11.871Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-18T13:37:32.113Z",
+      "snapshotObservedAt": "2026-12-19T04:55:09.875Z",
       "sourceId": "zapier-automationbench"
     }
   ]

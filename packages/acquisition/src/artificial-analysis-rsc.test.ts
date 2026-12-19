@@ -11,6 +11,7 @@ import { type ModelIdentity } from './materializer-utils.js';
 
 import {
   compareArtificialAnalysisApi,
+  extractArtificialAnalysisIndexedReleaseSlugs,
   extractArtificialAnalysisRscRows,
   extractArtificialAnalysisVariantSlugs,
   extractArtificialAnalysisVersionMetadata,
@@ -21,6 +22,7 @@ import {
   retainArtificialAnalysisSnapshotRows,
   artificialAnalysisRetentionReport,
   excludedRunModeReason,
+  MINIMAL_WITH_LOW_EXCLUSION_REASON,
 } from './artificial-analysis-rsc.js';
 
 const evidenceId =
@@ -1658,5 +1660,155 @@ describe('Artificial Analysis run modes that are not effort tiers', () => {
       expect(record.inclusion).toBe('EXCLUDED');
       expect(record.exclusionReason).toMatch(/not an effort tier/u);
     }
+  });
+});
+
+describe('Artificial Analysis Minimal beside Low (SPEC §4.4 rule 2 exception)', () => {
+  const retrievedAt = '2026-12-19T00:00:00.000Z';
+  const row = (slug: string, name: string, extra = {}) => ({
+    slug,
+    name,
+    releaseDate: '2026-12-18',
+    mkaClimbWsr: 0.4,
+    intelligenceIndex: 30,
+    price1mInputTokens: 1,
+    price1mOutputTokens: 4,
+    intelligenceIndexCostPerTask: { cost: { total: 0.2 } },
+    ...extra,
+  });
+  const rows = [
+    row('model-q-low', 'Model Q (Low)'),
+    row('model-q-minimal', 'Model Q (Minimal)'),
+    // Tier from the effort field only, same display name once stripped.
+    row('model-r', 'Model R', { effort: { slug: 'minimal' } }),
+    row('model-r-low', 'Model R (Low)'),
+    // No Low sibling: still read as low and scored.
+    row('model-s-minimal', 'Model S (Minimal)'),
+  ];
+  const result = materializeArtificialAnalysisRsc([
+    {
+      kind: 'evaluation',
+      slug: 'mka',
+      sourceUrl: 'https://artificialanalysis.ai/evaluations/mka',
+      evidenceId,
+      retrievedAt,
+      rows,
+    },
+    {
+      kind: 'models',
+      slug: 'models',
+      sourceUrl: 'https://artificialanalysis.ai/models',
+      evidenceId,
+      retrievedAt,
+      rows,
+    },
+  ]);
+  const of = (slug: string) => [
+    ...result.candidates.filter(({ provenance }) =>
+      provenance.rawScore?.locator.includes(`model slug=${slug};`),
+    ),
+    ...result.costs.filter(({ id }) => id.endsWith(`:${slug}`)),
+  ];
+
+  it('excludes the Minimal profile scores and costs only when the same model has Low', () => {
+    for (const slug of ['model-q-minimal', 'model-r']) {
+      const records = of(slug);
+      // The MKA score and both cost records.
+      expect(records).toHaveLength(3);
+      for (const record of records)
+        expect(record).toMatchObject({
+          inclusion: 'EXCLUDED',
+          exclusionReason: MINIMAL_WITH_LOW_EXCLUSION_REASON,
+          model: { profileId: null },
+        });
+    }
+    for (const slug of ['model-q-low', 'model-r-low', 'model-s-minimal']) {
+      const score = of(slug).find(({ id }) =>
+        id.startsWith('artificial-analysis:mka:'),
+      )!;
+      expect(score).toMatchObject({
+        inclusion: 'INCLUDED',
+        profile: { effort: 'low' },
+      });
+    }
+    // The Index row takes the Minimal reason too, under an ID from its slug,
+    // so nothing downstream reads it as the Low profile's Index.
+    const index = result.candidates.find(
+      ({ benchmarkId, model }) =>
+        benchmarkId === 'artificial-analysis-intelligence-index' &&
+        model.rawName === 'Model Q (Minimal)',
+    );
+    expect(index).toMatchObject({
+      id: 'artificial-analysis:aa-slug--model-q-minimal:intelligence-index-unversioned',
+      inclusion: 'EXCLUDED',
+      exclusionReason: MINIMAL_WITH_LOW_EXCLUSION_REASON,
+      model: { profileId: null },
+    });
+  });
+
+  it('lists the excluded profiles in the validation report', () => {
+    expect(result.validationReport).toContain(
+      '- Profiles EXCLUDED: 2 (model-q-minimal, low sibling model-q-low; model-r, low sibling model-r-low).',
+    );
+    expect([...result.minimalWithLowProfiles.keys()]).toEqual([
+      'model-q-minimal',
+      'model-r',
+    ]);
+  });
+
+  it('lets an excluded Minimal row not cover a retained Low row', () => {
+    const minimal = result.candidates.find(
+      ({ id }) => id === 'artificial-analysis:mka:model-q-minimal',
+    )!;
+    const toCritpt = (candidate: CandidateResult, slug: string) =>
+      CandidateResultSchema.parse({
+        ...candidate,
+        id: `artificial-analysis:critpt-v2:${slug}`,
+        benchmarkId: 'critpt-v2',
+        metric: { ...candidate.metric, id: 'accuracy' },
+        model: { ...candidate.model, canonicalModelId: 'model-q' },
+        profile: { ...candidate.profile, effort: 'low' },
+      });
+    const previousLow = toCritpt(
+      { ...minimal, inclusion: 'INCLUDED', exclusionReason: null },
+      'model-q-low',
+    );
+    const retained = retainArtificialAnalysisCritptRows(
+      [toCritpt(minimal, 'model-q-minimal')],
+      [previousLow],
+      result.activeProfileKeys,
+      ({ model, profile }) => ({ ...model, effort: profile.effort }),
+    ).retained;
+    expect(retained).toEqual([previousLow]);
+  });
+});
+
+describe('Artificial Analysis release list discovery', () => {
+  it('returns eligible release slugs AA gives an Intelligence Index', () => {
+    const release = (slug: string, releaseDate: string, index: unknown) => ({
+      slug,
+      name: slug,
+      releaseDate,
+      intelligenceIndex: index,
+      creator: { slug: 'lab', name: 'Lab' },
+    });
+    const payload = {
+      currentRelease: release('model-current', '2026-12-18', 50),
+      releases: [
+        release('model-new', '2026-12-17', 33.2),
+        release('model-unscored', '2026-12-17', null),
+        release('model-undefined', '2026-12-17', '$undefined'),
+        release('model-old', '2025-01-01', 20),
+        release('model-current', '2026-12-18', 50),
+      ],
+    };
+    // Escaped as in the Next.js flight stream.
+    const html = `<script>self.__next_f.push([1,"${JSON.stringify(payload).replaceAll('"', '\\"')}"])</script>`;
+    expect(extractArtificialAnalysisIndexedReleaseSlugs(html)).toEqual([
+      'model-current',
+      'model-new',
+    ]);
+    // Release entries are not profile rows.
+    expect(extractArtificialAnalysisRscRows(html)).toEqual([]);
   });
 });

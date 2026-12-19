@@ -4,7 +4,7 @@
 - Data endpoint: <https://agents-last-exam.org/api/demo/leaderboard/v1.1>
 - API evidence: `sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0`
 - Page evidence: `sha256:79d57e53b760a1112a1d47336ffd509f7a541e8d2c5fabe70621534ad118d7c1`
-- Observed at: 2026-12-18T13:37:35.399Z
+- Observed at: 2026-12-19T04:55:13.177Z
 - Results updated at (source): 2026-12-17T01:14:34.563091Z
 - Cost rates as of (source): 2026-11-17
 - Task definitions: https://github.com/rdi-berkeley/agents-last-exam @ `2e91edd3cd26baa35a38127c90c8e5241dfbe62f` (2026-10-27T01:22:44Z)

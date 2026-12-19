@@ -1,0 +1,213 @@
+{
+ "date": "2026-12-19",
+ "previousRun": "docs/research/2026-12-18-benchmark-update-check.json",
+ "baselineCommit": "2c7c46f",
+ "baselineVersion": "sha256:1705bc182bd8ba694d96a1a161b9ef863e6b401ee8bb68944fa203a7865258f7",
+ "newVersionId": "sha256:f58f582485dc41b906c3e677bd679988fcd80a2325cc80ba76e7e40afe7b09e4",
+ "releaseRunId": "2026-12-19T05-43-00-487Z",
+ "failedReleaseRunIds": [],
+ "supersededReleaseRunIds": [
+  "2026-12-19T05-29-17-169Z (before the minimal-beside-low product projection fix; same presets)"
+ ],
+ "host": "aruru-x3d",
+ "comparedWithCapture": "2026-12-18 (13:31 UTC)",
+ "manifestVerification": {
+  "vendorUrls": 67,
+  "leadUrls": 57,
+  "changedFiles": 96,
+  "fetchedAt": "2026-12-19T04:53:51Z",
+  "httpErrors": [
+   {
+    "url": "https://ai.meta.com/blog/",
+    "httpStatus": 400
+   },
+   {
+    "url": "https://api-docs.deepseek.com/news/news1106",
+    "httpStatus": 404
+   },
+   {
+    "url": "https://www.perplexity.ai/hub/blog/wandr-benchmark-evaluating-research-agents-that-must-search-wide-and-deep",
+    "httpStatus": 403
+   }
+  ],
+  "urlFixes": {
+   "https://livebench.ai/static/js/main.384a6c5b.js": "https://livebench.ai/static/js/main.40fb2f5f.js"
+  }
+ },
+ "officialEvidence": [
+  {
+   "file": "artifacts/research/2026-12-19-benchmark-check/web/evidence/cohere-blog-command-a-plus.html",
+   "sha256": "8b86139dd66e463693a363c537422a0ffd17254862fc1dc5ef3bb86d03151444"
+  },
+  {
+   "file": "artifacts/research/2026-12-19-benchmark-check/web/evidence/cohere-docs-models.html",
+   "sha256": "21821d2cb8a44cc748691c6702195384ef3d95593b90817d5f46707f2cfff79b"
+  },
+  {
+   "file": "artifacts/research/2026-12-19-benchmark-check/web/evidence/google-blog-gemini-helium.html",
+   "sha256": "c9b94a63faab959bc2b0b75dd21a8be2f7317dfe504231dbd892794c813a4a92"
+  },
+  {
+   "file": "artifacts/research/2026-12-19-benchmark-check/web/evidence/google-deepmind-gemini-helium-card.html",
+   "sha256": "b91a07169a5ccfb62f5db1bc248f35c118f94b4c7ca7850821e03cb6e645bd74"
+  },
+  {
+   "file": "artifacts/research/2026-12-19-benchmark-check/web/evidence/google-deepmind-gemini-helium-evals-results-table.png",
+   "sha256": "870804daa3fe368553d051c4659287133f9dade1fcc5f8cd375762fe7cd91ed9"
+  },
+  {
+   "file": "artifacts/research/2026-12-19-benchmark-check/web/evidence/google-deepmind-gemini-helium-evals.pdf",
+   "sha256": "e58ea33b156b1e48124a07a18668110ecd2923e381448b1170fb918867e5512a"
+  },
+  {
+   "file": "artifacts/research/2026-12-19-benchmark-check/web/evidence/google-gemini-helium-doc.html",
+   "sha256": "3f0687f53145903b1c9147b60a6c954b094a85bc45327feac28a282cdc0d8abd"
+  },
+  {
+   "file": "artifacts/research/2026-12-19-benchmark-check/web/evidence/google-gemini-helium-safety-report.pdf",
+   "sha256": "6bd88ff92a30bf3fa3431c02d311520052568a8b6f00d4f2ac493634ca492f8d"
+  },
+  {
+   "file": "artifacts/research/2026-12-19-benchmark-check/web/evidence/google-gemini-helium-whats-new.html",
+   "sha256": "8b64988c4820208d1f1aa20b970d82b31e9a5d291afc4905de3f6e2a01321e4f"
+  },
+  {
+   "file": "artifacts/research/2026-12-19-benchmark-check/web/evidence/hf-inclusionai-ling-3-2-flash-README.md",
+   "sha256": "17f1c36d83972601bf457ba53f3ea2db2253bf3f53cc9138b28484bd5c6848c5"
+  },
+  {
+   "file": "artifacts/research/2026-12-19-benchmark-check/web/evidence/hf-tencent-hy4-flash-README.md",
+   "sha256": "0f10bfef5fad95cde1bb6e1fab42c7a39ae95455c038aa98511ac569453bd90b"
+  },
+  {
+   "file": "artifacts/research/2026-12-19-benchmark-check/web/evidence/hf-tencent-hy4-flash.json",
+   "sha256": "c2fdd1093b6b448ac71cf4a4b272ea6bcf73f0ddb9cbf156dbccd9dbfe740109"
+  },
+  {
+   "file": "artifacts/research/2026-12-19-benchmark-check/web/evidence/meta-dev-muse-glimmer.html",
+   "sha256": "18f72f0d5e34b3ee78c15dffe6439e2058d95ab88a33b7e40053b72b19972d9a"
+  },
+  {
+   "file": "artifacts/research/2026-12-19-benchmark-check/web/evidence/meta-research-muse-glimmer-1-5.html",
+   "sha256": "08d1cecde215be266000e059840773a7642efda7c0fd4ed9e201b4cd6dd52bef"
+  },
+  {
+   "file": "artifacts/research/2026-12-19-benchmark-check/web/evidence/mistral-docs-mistral-5-nano.html",
+   "sha256": "bc00cf0986ac455b446214e78ba630a98a4388551ea7109391b2ce898e514a9c"
+  },
+  {
+   "file": "artifacts/research/2026-12-19-benchmark-check/web/evidence/mistral-news-mistral-5.html",
+   "sha256": "8dc9018fc244f2f519bbb86adfd9af8bad9d9d1664322afb41ffbbd83179ccd4"
+  },
+  {
+   "file": "artifacts/research/2026-12-19-benchmark-check/web/evidence/openai-introducing-gpt-live-1-2.html",
+   "sha256": "683392776e01e738cb390b019d3c241b1721d82151f61b3fde0f0916b0126c03"
+  }
+ ],
+ "newModels": [
+  {
+   "modelId": "google-gemini-helium",
+   "displayName": "Gemini Helium",
+   "releaseDate": "2026-12-18",
+   "evidence": [
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+    "https://ai.google.dev/gemini-api/docs/models/gemini-helium",
+    "https://deepmind.google/models/model-cards/gemini-helium/"
+   ],
+   "firstSource": "artificial-analysis",
+   "note": "AA v5.1 Index Xhigh 54.76, frontier rank 6; rows on 9 active sources"
+  },
+  {
+   "modelId": "meta-muse-glimmer-1-5",
+   "displayName": "Muse Glimmer 1.5",
+   "releaseDate": "2026-12-18",
+   "evidence": [
+    "https://research.meta.ai/blog/muse-glimmer-1-5"
+   ],
+   "firstSource": "artificial-analysis",
+   "note": "AA Index Xhigh 30.96"
+  },
+  {
+   "modelId": "cohere-command-a-plus",
+   "displayName": "Command A+",
+   "releaseDate": "2026-05-20",
+   "evidence": [
+    "https://cohere.com/blog/command-a-plus",
+    "https://docs.cohere.com/docs/models"
+   ],
+   "firstSource": "artificial-analysis",
+   "note": "captured after the AA releases-list fix; Index 5.91"
+  },
+  {
+   "modelId": "tencent-hy4-flash",
+   "displayName": "Hy4 Flash",
+   "releaseDate": null,
+   "evidence": [
+    "https://huggingface.co/tencent/Hy4-flash"
+   ],
+   "firstSource": "artificial-analysis",
+   "note": "captured after the AA releases-list fix; Index 22.25; no dated official announcement (AA 2026-11-16, HF repo 2026-11-17)"
+  }
+ ],
+ "aliasAdded": [],
+ "sourceVersionChanges": {
+  "artificial-analysis": {
+   "intelligenceIndex": "v5.1 85 -> 96 rows",
+   "gdp-pdf": "v1.1 92 -> 99 rows",
+   "frontier-code-2-0": "174 -> 180 rows",
+   "newUnintegratedEvaluation": "tinkerbench-aa"
+  },
+  "livebench": {
+   "bundle": "main.384a6c5b.js -> main.40fb2f5f.js"
+  },
+  "arc-prize": {
+   "precision": "2-decimal -> full precision (92 scores, 73 costs)"
+  },
+  "vals-ai": {
+   "indexLinkSwap": "community/salesbench -> community/recruiterbench (SalesBench page still live)"
+  }
+ },
+ "failedSources": [
+  {
+   "sourceId": "scale-ai4sci-bench",
+   "error": "AI4Sci-Bench page rows (10) and chart arms (12) differ",
+   "cause": "organizer GitHub chart (unchanged since 12-18) lists GPT-6.3 Astra before the Scale page",
+   "action": "kept 2026-12-16 snapshot (equals live page)"
+  }
+ ],
+ "notRegistered": [
+  "GPT-Live-1.2 (OpenAI voice/video model)",
+  "facebook/gslm2-*, spidr-2.0 (speech models)",
+  "GPT-6 Luna (Decisions) (unchanged)"
+ ],
+ "userDecisions": [],
+ "codeChanges": [
+  "Vals: capture approved pages the index no longer links",
+  "AA: capture /models pages of Index-bearing models found only in the releases list",
+  "SPEC 4.4 minimal-beside-low exclusion applied to AA; shared predicate in benchmark-data; such rows get no product profile and are skipped by frontier ranking; ARC/Zapier use the shared reason",
+  "scripts/source-rerun.mjs restores monitoring state"
+ ],
+ "reviews": [
+  "gpt-6.2-sol Vals review (4 adopted, 1 pre-existing rejected)",
+  "gpt-6.2-sol AA review (finding 1 confirmed in product and fixed; 5 more fixed)"
+ ],
+ "defaultPreset": {
+  "before": "aa-top-9 (16 tests)",
+  "after": "aa-top-10 (9 tests, all AA)",
+  "reason": "Gemini Helium enters top 8 without Epoch rows"
+ },
+ "effortInferences": {
+  "total": 1811,
+  "crossSource": 930,
+  "default": 881,
+  "inDefaultPreset": 0,
+  "file": "docs/refresh/2026-12-19-effort-inferences.json"
+ },
+ "spotCheck": {
+  "samples": 59,
+  "match": 59,
+  "identities": 4,
+  "dir": "artifacts/research/2026-12-19-benchmark-check/spot-check/"
+ },
+ "evidenceSeed": "exported 439 files to the Google Drive evidence-seed (326 new, then 0)"
+}

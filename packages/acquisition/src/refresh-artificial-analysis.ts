@@ -17,6 +17,7 @@ import {
 import {
   ARTIFICIAL_ANALYSIS_EVALUATION_SLUGS,
   extractArtificialAnalysisLeaderboardRows,
+  extractArtificialAnalysisIndexedReleaseSlugs,
   extractArtificialAnalysisRscRows,
   extractArtificialAnalysisVariantSlugs,
   isArtificialAnalysisActiveRow,
@@ -135,12 +136,14 @@ const captureDetailPages = async (
   records: EvidenceRecord[];
   warnings: string[];
   variantSlugs: string[];
+  releaseSlugs: string[];
 }> => {
   acquisitionClient.budget.checkItems(slugs.length);
   const pages: ArtificialAnalysisPage[] = [];
   const records: EvidenceRecord[] = [];
   const warnings: string[] = [];
   const variantSlugs = new Set<string>();
+  const releaseSlugs = new Set<string>();
   for (let index = 0; index < slugs.length; index += DETAIL_CONCURRENCY) {
     const batch = slugs.slice(index, index + DETAIL_CONCURRENCY);
     const results = await Promise.allSettled(
@@ -155,6 +158,9 @@ const captureDetailPages = async (
           record: result.record,
           rows: parseRows(result),
           variantSlugs: extractArtificialAnalysisVariantSlugs(result.body),
+          releaseSlugs: extractArtificialAnalysisIndexedReleaseSlugs(
+            result.body,
+          ),
           sourceUrl,
           slug,
         };
@@ -174,6 +180,8 @@ const captureDetailPages = async (
       records.push(result.value.record);
       for (const variant of result.value.variantSlugs)
         variantSlugs.add(variant);
+      for (const release of result.value.releaseSlugs)
+        releaseSlugs.add(release);
       pages.push({
         kind: 'model-detail',
         slug: result.value.slug,
@@ -192,6 +200,7 @@ const captureDetailPages = async (
     records,
     warnings,
     variantSlugs: [...variantSlugs].toSorted(),
+    releaseSlugs: [...releaseSlugs].toSorted(),
   };
 };
 
@@ -435,9 +444,24 @@ const main = async () => {
   const detail = await captureDetailPages(root, detailSlugs, retrievedAt);
   pages.push(...detail.pages);
   records.push(...detail.records);
+  // Every model page embeds AA's release list with each release's
+  // Intelligence Index. A release AA scores but never lists on a captured
+  // page (no chart selection, no evaluation list) is only found there.
+  const releaseSlugs = detail.releaseSlugs.filter(
+    (slug) => !detailSlugs.includes(slug),
+  );
+  console.log(
+    `Index-bearing release pages not otherwise listed: ${releaseSlugs.length}${releaseSlugs.length ? ` (${releaseSlugs.join(', ')})` : ''}`,
+  );
+  const releases = await captureDetailPages(root, releaseSlugs, retrievedAt);
+  pages.push(...releases.pages);
+  records.push(...releases.records);
+  const captured = new Set([...detailSlugs, ...releaseSlugs]);
   const variants = await captureDetailPages(
     root,
-    detail.variantSlugs.filter((slug) => !detailSlugs.includes(slug)),
+    [...new Set([...detail.variantSlugs, ...releases.variantSlugs])]
+      .filter((slug) => !captured.has(slug))
+      .toSorted(),
     retrievedAt,
   );
   pages.push(...variants.pages);
@@ -483,7 +507,11 @@ const main = async () => {
     // Lets an offline rebuild read the same pages in the same order.
     capturedPages: capturedPageReferences(pages),
   };
-  const warnings = [...detail.warnings, ...variants.warnings];
+  const warnings = [
+    ...detail.warnings,
+    ...releases.warnings,
+    ...variants.warnings,
+  ];
   if (api.warning) warnings.push(api.warning);
   let baseReport = result.validationReport.trimEnd();
   if (api.warning) {
@@ -504,6 +532,7 @@ const main = async () => {
     `- Fresh rendered models page catalog total: ${visualProfileCount}`,
     `- Unique profiles across the captured models, evaluation, and model-detail payloads: ${result.pageRows}`,
     '- Result: scopes differ. The catalog total includes models outside the selected evaluation pages; it is recorded for visual validation but is not used to synthesize missing score rows.',
+    `- Release pages the release list embedded in model pages gives an Intelligence Index while no other captured page lists them: ${releaseSlugs.length} requested, ${releases.pages.length} captured${releases.pages.length ? ` (${releases.pages.map(({ slug }) => slug).join(', ')})` : ''}${releases.warnings.length ? `; failed: ${releaseSlugs.filter((slug) => !releases.pages.some((page) => page.slug === slug)).join(', ')}` : ''}.`,
     `- Fresh rendered Decision Index decision models (the page's "of N models"): ${visualDecisionModelCount}; \`decisionModel\` contestants captured: ${capturedDecisionModels}. Result: equal.`,
     '',
     snapshotDeltaMarkdown([

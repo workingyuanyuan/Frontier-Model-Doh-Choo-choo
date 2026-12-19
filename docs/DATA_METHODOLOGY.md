@@ -65,7 +65,7 @@ pnpm --filter @llm-bench/acquisition materialize:effort-reports
 ```
 
 Artificial Analysis 以 evaluation 頁面 RSC 為主資料源，合併 `/models` 與現役
-`/models/<slug>` detail 頁面補齊任務成本與 token 單價。`null` 與字串
+`/models/<slug>` detail 頁面補齊任務成本與 token 單價；detail 頁內嵌的 `releases` 清單中有 Intelligence Index 的模型也一併抓取（[OPERATIONS §2](OPERATIONS.md#2-刷新來源)）。`null` 與字串
 `$undefined` 都表示缺值；API 只做交叉驗證，失效時保留 warning 並繼續使用頁面管道。
 
 AA 刷新也會重新擷取前次已發現的模型 detail URL，避免首頁圖表更換選取模型時漏掉既有成績；是否現役仍以本次 payload 的 deprecated 與 release date 判定。解析器保留完整指數版本（含 v4.3.2）、Briefcase 與 GDPval 的明示版本，並支援新版 `omniscienceAccuracy`、`terminalBench21` 欄位；Terminal-Bench 4.0 不會混入 2.1。2026-10 起 AA 不再於比較列提供 `gdpvalNormalized`，但仍公開 GDPval-AA Elo（`gdpval`）與方法論頁的換算式 `clamp((Elo − 500) / 2000)`；欄位缺少時依此式由 Elo 換算，locator 標明換算來源。此式重現了 2026-10-04 擷取中全部 282 組 Elo／正規化值。

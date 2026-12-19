@@ -1,19 +1,19 @@
 [
   {
-    "artifactPath": "artifacts/sha256/86/8673fc0420ac2c325ab3617faffeace130c1abf73310bef2b8a7148836663d47.html",
-    "byteLength": 710412,
+    "artifactPath": "artifacts/sha256/88/886f96e3d1acc0ccb02b236a8bba44bcf78e0ff6dd04fce96f73c4bd176f579a.html",
+    "byteLength": 738615,
     "finalUrl": "https://surgehq.ai/benchmarks/complex-constraints",
-    "id": "sha256:8673fc0420ac2c325ab3617faffeace130c1abf73310bef2b8a7148836663d47",
+    "id": "sha256:886f96e3d1acc0ccb02b236a8bba44bcf78e0ff6dd04fce96f73c4bd176f579a",
     "mediaType": "text/html",
     "metadata": {
-      "renderedRows": 30,
+      "renderedRows": 32,
       "scope": "main leaderboard"
     },
     "method": "DOM",
     "requestUrl": "https://surgehq.ai/benchmarks/complex-constraints",
-    "retrievedAt": "2026-12-18T14:07:21.805Z",
+    "retrievedAt": "2026-12-19T04:54:51.382Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:8673fc0420ac2c325ab3617faffeace130c1abf73310bef2b8a7148836663d47",
+    "sha256": "sha256:886f96e3d1acc0ccb02b236a8bba44bcf78e0ff6dd04fce96f73c4bd176f579a",
     "sourceId": "surge-complex-constraints"
   },
   {

@@ -17,6 +17,7 @@ import {
   parseValsBenchmarkData,
   parseValsBenchmarkPage,
   extractValsBenchmarkDataUrl,
+  valsSlugsToMaterialize,
 } from './vals-materializer.js';
 import { writeValsSnapshot } from './vals-snapshot.js';
 import { getWorkspaceRoot, readJson, readText } from './refresh-utils.js';
@@ -92,12 +93,19 @@ export async function rematerializeVals(root: string): Promise<{
 
   // Re-derived from the stored index rather than read back from its metadata,
   // so the slug list comes from the same code path the refresh used.
-  const slugs = extractValsBenchmarkSlugs(index.text);
-  if (slugs.length === 0) {
+  const indexSlugs = extractValsBenchmarkSlugs(index.text);
+  if (indexSlugs.length === 0) {
     throw new Error(
       'Stored Vals index exposed no /benchmarks/<slug> or /community/<slug> links',
     );
   }
+  const { slugs, unlinkedApprovedSlugs } = valsSlugsToMaterialize(
+    indexSlugs,
+    // Only pages whose HTML is stored can be rebuilt, as in the refresh.
+    pages
+      .filter(({ artifact }) => artifact.record.mediaType === 'text/html')
+      .map(({ slug }) => slug),
+  );
 
   const result = materializeVals(
     pages
@@ -125,6 +133,7 @@ export async function rematerializeVals(root: string): Promise<{
       observedAt: indexRecord.retrievedAt,
       indexEvidenceId: indexRecord.id,
       discoveredSlugs: slugs,
+      unlinkedApprovedSlugs,
     },
   );
 
@@ -132,6 +141,7 @@ export async function rematerializeVals(root: string): Promise<{
     sourceDirectory,
     retrievedAt: indexRecord.retrievedAt,
     slugs,
+    unlinkedApprovedSlugs,
     indexRecord,
     pageRecords: pages.map(({ slug, artifact }) => ({
       slug,

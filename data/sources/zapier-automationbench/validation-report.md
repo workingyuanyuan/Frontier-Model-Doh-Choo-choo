@@ -1,10 +1,10 @@
 # Zapier AutomationBench acquisition validation
 
 - Page: <https://zapier.com/benchmarks>
-- Discovered route module: <https://framerusercontent.com/sites/4WTSl4BNjd1q9QFEFibC6h/MNsf504AbrREP6SvJr34fgVxXDRwbazdBMGdg53E1is.CTTInO2w.mjs>
-- Module evidence: `sha256:02d9fb7e57cf89648bab1f127fe165173e97b01a5c8bef664925bf0fa195e91b`
-- Page evidence: `sha256:3a2ac1dd556763c68e5bdcf6d844d66b72eab9ed988a788d6857bec2dd6136cd`
-- Observed at: 2026-12-18T13:37:32.113Z
+- Discovered route module: <https://framerusercontent.com/sites/4WTSl4BNjd1q9QFEFibC6h/MNsf504AbrREP6SvJr34fgVxXDRwbazdBMGdg53E1is.DkO_CD_b.mjs>
+- Module evidence: `sha256:46e814cc9947f4c0fa5492b4dbb3ff4f7f34a0028d53e43d9be0714076a17dbf`
+- Page evidence: `sha256:d5a942ec6b6cecba40c5f897c00f95f2dd5b9a3651a19b8de39e1cb35870d9c9`
+- Observed at: 2026-12-19T04:55:09.875Z
 - Framer .mjs modules discovered from page HTML: 10
 
 ## Exact counts
@@ -34,16 +34,16 @@
 |---|---:|
 | Tasks | 100 |
 | Trials per task | 5 |
-| Leaderboard rows parsed | 123 |
-| Maximum visible rank | 123 |
-| Cost records emitted | 123 |
+| Leaderboard rows parsed | 125 |
+| Maximum visible rank | 125 |
+| Cost records emitted | 125 |
 | Missing-cost rows (—) | 0 |
 | Starred standard-price rows | 9 |
 | Fallback-composite rows with excluded fallback cost (§) | 0 |
 | Provisional launch-version rows adopted (model name §) | 0 |
 | Fireworks-marked standard-price rows (‡) | 0 |
 | Dedicated-deployment cost rows excluded from costs | 0 |
-| Canonically resolved rows | 120 |
+| Canonically resolved rows | 122 |
 | Canonically unresolved rows | 3 |
 | Distinct canonically unresolved names | 3 |
 | Excluded candidate rows | 0 |
@@ -53,7 +53,7 @@
 
 - Required content feature: `task_completed_correctly`. The route module is selected by content, never by its deployment hash.
 - `automationbench`: AutomationBench version `1.0.6` (four-column rows; 1.0.x only). Visible comparison: maximum rank 151 equals 151 parsed rows. Headline metric: API-mode `task_completed_correctly` (strict pass/fail, one trial). `partial_credit` is diagnostic-only and is not materialized.
-- `automationbench-1-5`: AutomationBench version `1.5.3` (eight-column rows; 1.5.x only), 100 reviewed tasks × 5 trials. Visible comparison: maximum rank 123 equals 123 parsed rows (the page's "All" view). Headline metric: pass^5, the share of tasks solved on all 5 trials. pass@1, pass@5, Mastery and tool calls per task stay in each rawScore locator and are not materialized.
+- `automationbench-1-5`: AutomationBench version `1.5.3` (eight-column rows; 1.5.x only), 100 reviewed tasks × 5 trials. Visible comparison: maximum rank 125 equals 125 parsed rows (the page's "All" view). Headline metric: pass^5, the share of tasks solved on all 5 trials. pass@1, pass@5, Mastery and tool calls per task stay in each rawScore locator and are not materialized.
 - Zapier reports 1.5 separately from 1.0 ("1.5 runs a different, smaller, harder task set"), so the two versions never share a benchmark ID.
 
 ## Adoption status
@@ -83,7 +83,7 @@
 |---|---:|---|
 | Unrecognised configuration segment "with Opus 5 Fallback" has not been reviewed as an effort tier. | 1 | Claude Fable 5.1 (with Opus 5 Fallback) |
 | Unrecognised configuration segment "default fallbacks, Between tools" has not been reviewed as an effort tier. | 1 | Claude Sonnet 5.5 (default fallbacks, Between tools) |
-| Zapier published both Minimal and Low labels for this model; minimal cannot represent low. | 1 | Gemini 3.5 Flash (Minimal) |
+| The source published both Minimal and Low for this model; minimal cannot represent low (SPEC §4.4 rule 2 exception, user decision 2026-08-22). | 1 | Gemini 3.5 Flash (Minimal) |
 
 ### `automationbench-1-5`
 

@@ -1,8 +1,8 @@
 # FrontierSWE V2 acquisition validation
 
 - Source: <https://www.frontierswe.com/>
-- Evidence: `sha256:db70317ac68b90abb86d9bb9f2d2300306bd19a969f40a3a9ba9f55e1783ae42`
-- Complete mean@5 configurations: 28; coverage matrix identities matched.
+- Evidence: `sha256:7d78dc8e76d6c7970266e159dede5a7afcd97a94bd9109d10fb5a61816221000`
+- Complete mean@5 configurations: 29; coverage matrix identities matched.
 - Server-rendered leaderboard rows cross-checked at displayed precision: 10.
 - Methodology: Scores across all 34 tasks. Each model runs 5 trials per task with a 20-hour budget.
 - Unresolved catalog names: DeepSeek V4 Flash Vision Exp, GLM-5.3, Qwen3.8-Max-0902.
@@ -31,6 +31,7 @@ This tagged section is generated deterministically for `frontier-swe`. Raw `prof
 | Gemini 4 Carbon | `frontier-swe:frontier-swe-v2:gemini-4-carbon-proximus` | — | `high` | agents-last-exam | agents-last-exam:agents-last-exam:ale-claw-gemini-4-carbon-reasoning-high:1-1 |
 | Gemini 4 Hydrogen | `frontier-swe:frontier-swe-v2:gemini-4-hydrogen-proximus` | — | `xhigh` | agents-last-exam | agents-last-exam:agents-last-exam:antigravity-cli-gemini-4-hydrogen-reasoning-xhigh:1-1 |
 | Gemini 4 Neon | `frontier-swe:frontier-swe-v2:gemini-4-neon-proximus` | — | `high` | arc-prize | arc-prize:arc-agi-2:google-gemini-4-neon-high:arc-agi-2-v2-semi-private |
+| Gemini Helium | `frontier-swe:frontier-swe-v2:gemini-helium-proximus` | — | `xhigh` | artificial-analysis | artificial-analysis:aa-briefcase:gemini-helium |
 | GLM-5.3 Flash | `frontier-swe:frontier-swe-v2:glm-5-3-flash-proximus` | — | `max` | arc-prize | arc-prize:arc-agi-2:zai-glm-5-3-flash-max:arc-agi-2-v2-semi-private |
 | GPT-5.6 Sol | `frontier-swe:frontier-swe-v2:gpt-5-6-sol-proximus` | — | `max` | agents-last-exam | agents-last-exam:agents-last-exam:codex-gpt-5-6-sol-reasoning-max:1-1 |
 | GPT-6 Astra | `frontier-swe:frontier-swe-v2:gpt-6-astra-proximus` | — | `max` | agents-last-exam | agents-last-exam:agents-last-exam:codex-gpt-6-astra-reasoning-max:1-1 |
