@@ -97,21 +97,21 @@
       "version": null
     }
   ],
-  "checkedAt": "2026-12-18T13:37:10.383Z",
+  "checkedAt": "2026-12-19T04:54:53.250Z",
   "evidence": {
-    "artifactPath": "artifacts/sha256/41/412c28046cfd08f94679dd2c3d00af5c1eb7b288e3ac9186ec63fccefac8179a.html",
-    "byteLength": 1371612,
+    "artifactPath": "artifacts/sha256/17/1724352c95861e9202e469f19d787efef5b460b1c29e3c6d668b6cb65769aac2.html",
+    "byteLength": 1410164,
     "finalUrl": "https://surgehq.ai/benchmarks",
-    "id": "sha256:412c28046cfd08f94679dd2c3d00af5c1eb7b288e3ac9186ec63fccefac8179a",
+    "id": "sha256:1724352c95861e9202e469f19d787efef5b460b1c29e3c6d668b6cb65769aac2",
     "mediaType": "text/html",
     "metadata": {
       "captureScope": "benchmark directory change detection"
     },
     "method": "DOM",
     "requestUrl": "https://surgehq.ai/benchmarks",
-    "retrievedAt": "2026-12-18T13:37:10.383Z",
+    "retrievedAt": "2026-12-19T04:54:53.250Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:412c28046cfd08f94679dd2c3d00af5c1eb7b288e3ac9186ec63fccefac8179a",
+    "sha256": "sha256:1724352c95861e9202e469f19d787efef5b460b1c29e3c6d668b6cb65769aac2",
     "sourceId": "surge-corecraft"
   },
   "schemaVersion": "source-monitor-state-v1",
@@ -120,11 +120,12 @@
       {
         "id": "enterprisebench-corecraft",
         "includedRetainedRows": 0,
-        "includedRows": 63,
+        "includedRows": 64,
         "metrics": ["task-pass-rate:percent:true"],
         "models": [
           "alibaba-qwen3-7-max",
           "alibaba-qwen4-max",
+          "amazon-ergo-1-0",
           "anthropic-claude-fable-5",
           "anthropic-claude-fable-5-1",
           "anthropic-claude-fable-5-2",
@@ -185,6 +186,7 @@
           "[\"DeepSeek V4 Pro (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,null,null]",
           "[\"DeepSeek V4.1 Flash (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,null,null]",
           "[\"DeepSeek V4.1 Flash 1017 (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,null,null]",
+          "[\"Ergo 1.0 (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,null,null]",
           "[\"GLM 5 (Auto reasoning)\",null,\"Auto reasoning\",null,null,null,null,null]",
           "[\"GLM 5.3 (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,null,null]",
           "[\"GLM 5.3 Flash (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,null,null]",
@@ -250,6 +252,7 @@
           "DeepSeek V4 Pro (Max reasoning)",
           "DeepSeek V4.1 Flash (Max reasoning)",
           "DeepSeek V4.1 Flash 1017 (Max reasoning)",
+          "Ergo 1.0 (Max reasoning)",
           "GLM 5 (Auto reasoning)",
           "GLM 5.3 (Max reasoning)",
           "GLM 5.3 Flash (Max reasoning)",
@@ -298,14 +301,14 @@
           "Qwen 3.8 Flash (xHigh reasoning)",
           "Qwen 4 Max (xHigh reasoning)"
         ],
-        "rows": 63,
+        "rows": 64,
         "sourceUrls": [
           "https://surgehq.ai/benchmarks/enterprisebench-corecraft"
         ],
         "versions": ["(unknown)"]
       }
     ],
-    "observedAt": "2026-12-18T13:37:10.142Z",
+    "observedAt": "2026-12-19T04:54:52.985Z",
     "sourceId": "surge-corecraft"
   }
 }

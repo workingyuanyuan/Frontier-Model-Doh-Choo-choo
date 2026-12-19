@@ -1,6 +1,6 @@
 {
   "catalog": null,
-  "checkedAt": "2026-12-18T13:37:30.771Z",
+  "checkedAt": "2026-12-19T04:55:08.540Z",
   "evidence": null,
   "schemaVersion": "source-monitor-state-v1",
   "snapshot": {
@@ -8,7 +8,7 @@
       {
         "id": "arc-agi-2",
         "includedRetainedRows": 0,
-        "includedRows": 321,
+        "includedRows": 325,
         "metrics": ["score:fraction:true"],
         "models": [
           "alibaba-qwen3-8-27b",
@@ -26,6 +26,7 @@
           "anthropic-claude-sonnet-4-6",
           "anthropic-claude-sonnet-5-5",
           "deepseek-deepseek-v4-1-flash-1017",
+          "deepseek-deepseek-v4-1-flash-1214",
           "deepseek-deepseek-v4-flash",
           "deepseek-deepseek-v4-pro",
           "google-gemini-3-5-flash",
@@ -165,6 +166,10 @@
           "[\"DeepSeek V4.1 Flash 1017 (Low)\",\"low\",null,null,null,null,null,null]",
           "[\"DeepSeek V4.1 Flash 1017 (Max)\",\"max\",null,null,null,null,null,null]",
           "[\"DeepSeek V4.1 Flash 1017 (None)\",\"non-reasoning\",null,null,null,null,null,null]",
+          "[\"DeepSeek V4.1 Flash 1214 (High)\",\"high\",null,null,null,null,null,null]",
+          "[\"DeepSeek V4.1 Flash 1214 (Low)\",\"low\",null,null,null,null,null,null]",
+          "[\"DeepSeek V4.1 Flash 1214 (Max)\",\"max\",null,null,null,null,null,null]",
+          "[\"DeepSeek V4.1 Flash 1214 (None)\",\"non-reasoning\",null,null,null,null,null,null]",
           "[\"Dots3-Note Preview (Max)\",\"max\",null,null,null,null,null,null]",
           "[\"GLM-5\",null,null,null,null,null,null,null]",
           "[\"GLM-5.2\",null,null,null,null,null,null,null]",
@@ -496,6 +501,10 @@
           "DeepSeek V4.1 Flash 1017 (Low)",
           "DeepSeek V4.1 Flash 1017 (Max)",
           "DeepSeek V4.1 Flash 1017 (None)",
+          "DeepSeek V4.1 Flash 1214 (High)",
+          "DeepSeek V4.1 Flash 1214 (Low)",
+          "DeepSeek V4.1 Flash 1214 (Max)",
+          "DeepSeek V4.1 Flash 1214 (None)",
           "Dots3-Note Preview (Max)",
           "GLM-5",
           "GLM-5.2",
@@ -731,12 +740,12 @@
           "o4-mini (Low)",
           "o4-mini (Medium)"
         ],
-        "rows": 329,
+        "rows": 333,
         "sourceUrls": ["https://arcprize.org/leaderboard"],
         "versions": ["ARC-AGI-2-v2_Semi_Private"]
       }
     ],
-    "observedAt": "2026-12-18T13:37:26.660Z",
+    "observedAt": "2026-12-19T04:55:06.150Z",
     "sourceId": "arc-prize"
   }
 }

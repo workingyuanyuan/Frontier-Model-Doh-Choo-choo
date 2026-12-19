@@ -1,22 +1,23 @@
 # Vals AI acquisition validation
 
-- Index evidence: `sha256:a7a1f5ac6f78b9408dd4ed78563c982d009ac1e95a9b3d1443b46aa055200448`
-- Observed at: 2026-12-18T13:37:37.867Z
+- Index evidence: `sha256:970d734ac44dbe1ab2d33c9d6559a8168c71534ffad059d11402eb80c00a13af`
+- Observed at: 2026-12-19T05:28:10.269Z
 
 ## Exact counts
 
 | Check | Count |
 |---|---:|
 | Benchmark slugs discovered from index | 77 |
-| Benchmark pages with BenchmarkView data | 71 |
-| CandidateResults | 4084 |
-| Included CandidateResults | 2344 |
-| Excluded CandidateResults | 1740 |
+| Approved pages captured without an index link | 1 |
+| Benchmark pages with BenchmarkView data | 72 |
+| CandidateResults | 4096 |
+| Included CandidateResults | 2348 |
+| Excluded CandidateResults | 1748 |
 | Non-percent raw scores retained without normalization | 17 |
-| CostRecords retained | 3928 |
-| Included vals_index CostRecords | 34 |
-| Canonically unresolved rows | 1888 |
-| Distinct canonically unresolved models | 274 |
+| CostRecords retained | 3938 |
+| Included vals_index CostRecords | 35 |
+| Canonically unresolved rows | 1880 |
+| Distinct canonically unresolved models | 275 |
 
 ## Per-page completeness
 
@@ -32,6 +33,7 @@
 | `code-migration-v1-1` | 33 | EXCLUDED |
 | `community/cyberdualeval` | 10 | EXCLUDED |
 | `community/enterprise_bench` | 10 | EXCLUDED |
+| `community/recruiterbench` | 2 | EXCLUDED |
 | `community/salesbench` | 28 | APPROVED |
 | `corp_fin_v2` | 134 | APPROVED |
 | `cua_bench` | 9 | EXCLUDED |
@@ -39,22 +41,22 @@
 | `cyber` | 50 | APPROVED |
 | `cyber_offense` | 0 | EXCLUDED |
 | `emb` | 77 | APPROVED |
-| `emb-v1-1` | 55 | EXCLUDED |
+| `emb-v1-1` | 56 | EXCLUDED |
 | `fabv2` | 81 | APPROVED |
-| `fabv2-1` | 54 | EXCLUDED |
-| `finance_index` | 53 | EXCLUDED |
+| `fabv2-1` | 55 | EXCLUDED |
+| `finance_index` | 54 | EXCLUDED |
 | `financial-coaching-bench` | 28 | EXCLUDED |
 | `gpqa` | 138 | APPROVED |
 | `harness-benchmark` | 9 | EXCLUDED |
-| `hlab` | 52 | APPROVED |
+| `hlab` | 53 | APPROVED |
 | `hlab-v1` | 81 | EXCLUDED |
 | `immigration` | 27 | EXCLUDED |
 | `inference_provider` | 0 | EXCLUDED |
 | `ioi` | 49 | APPROVED |
 | `lcb` | 143 | APPROVED |
 | `legal_bench` | 153 | APPROVED |
-| `legal_index` | 45 | EXCLUDED |
-| `legal_research` | 48 | APPROVED |
+| `legal_index` | 46 | EXCLUDED |
+| `legal_research` | 49 | APPROVED |
 | `legal_research_v1` | 108 | EXCLUDED |
 | `math500` | 60 | EXCLUDED |
 | `medcode` | 110 | APPROVED |
@@ -82,21 +84,21 @@
 | `swarm_speed` | 0 | EXCLUDED |
 | `swebench` | 88 | APPROVED |
 | `swebench-multimodal` | 25 | EXCLUDED |
-| `tax_agent_bench` | 99 | EXCLUDED |
+| `tax_agent_bench` | 100 | EXCLUDED |
 | `tax_eval_v2` | 145 | APPROVED |
 | `terminal-bench-2` | 67 | EXCLUDED |
 | `terminal-bench-2-1` | 76 | APPROVED |
 | `terminal-bench-4` | 75 | APPROVED |
-| `terminal-bench-4-1` | 44 | APPROVED |
+| `terminal-bench-4-1` | 45 | APPROVED |
 | `terminal-bench-science` | 52 | EXCLUDED |
 | `time_horizon_index` | 13 | EXCLUDED |
-| `vals_index` | 35 | EXCLUDED |
+| `vals_index` | 36 | EXCLUDED |
 | `vals_multimodal_index` | 33 | EXCLUDED |
 | `vals_router_index` | 0 | EXCLUDED |
 | `vcb-1-100` | 26 | EXCLUDED |
 | `vcb-1-100-v1-1` | 13 | APPROVED |
 | `vibe-code-v1-1` | 134 | APPROVED |
-| `vibe-code-v1-1-1` | 58 | APPROVED |
+| `vibe-code-v1-1-1` | 59 | APPROVED |
 | `voice-code-bench` | 20 | EXCLUDED |
 | `web_search` | 16 | EXCLUDED |
 
@@ -151,6 +153,7 @@ Roles are decided benchmark by benchmark: Vals-owned benchmark programs are ORGA
 - `code-migration-v1-1`
 - `community/cyberdualeval`
 - `community/enterprise_bench`
+- `community/recruiterbench`
 - `cua_bench`
 - `cyber_offense`
 - `emb-v1-1`
@@ -198,12 +201,17 @@ Unapproved pages whose `accuracy` field is not a 0–100 percentage (currently A
 
 - `vcb-1-100-v1-1` / `anthropic/claude-opus-5-5` (30.95): EXCLUDED. Vals reports that Claude Opus 4.8 or Claude Opus 5 served fallback requests in 12 of 50 tasks and that the published score includes this work, so it is not attributable to Claude Opus 5.5 alone (user decision 2026-11-26).
 
+## Approved pages no longer linked from the index
+
+- `community/salesbench`: captured from its page URL; the index no longer links it.
+
 ## Newly discovered since the reviewed table
 
 - `biomysterybench` (not auto-promoted)
 - `code-migration-v1-1` (not auto-promoted)
 - `community/cyberdualeval` (not auto-promoted)
 - `community/enterprise_bench` (not auto-promoted)
+- `community/recruiterbench` (not auto-promoted)
 - `cua_bench` (not auto-promoted)
 - `cyber_offense` (not auto-promoted)
 - `emb-v1-1` (not auto-promoted)
@@ -487,7 +495,6 @@ Effort uses the first source-declared value (`reasoning_effort`, otherwise `comp
 - reson8/resonant-1
 - speechify/simba-3.5
 - stepfun/step-5-preview
-- tencent/hy4-flash
 - tencent/hy4-preview
 - together/google/gemma-2-27b-it
 - together/google/gemma-2-9b-it
@@ -509,6 +516,8 @@ Effort uses the first source-declared value (`reasoning_effort`, otherwise `comp
 - together/Qwen/Qwen2.5-7B-Instruct-Turbo
 - together/togethercomputer/llama-2-13b
 - together/togethercomputer/llama-2-7b
+- wrangle/deep
+- wrangle/turbo
 - xai/grok-tts
 - xiaomi/mimo-v2-flash
 - xiaomi/mimo-v2.5
@@ -565,9 +574,9 @@ The N3a user ruling remains authoritative. The deferred multimodal watchlist inc
 | Check | Previous | Refreshed | Delta |
 |---|---:|---:|---:|
 | Benchmark slugs discovered from index | 77 | 77 | +0 |
-| CandidateResults | 4084 | 4084 | +0 |
-| CostRecords retained | 3928 | 3928 | +0 |
-| Canonically unresolved rows | 1888 | 1888 | +0 |
+| CandidateResults | 4096 | 4096 | +0 |
+| CostRecords retained | 3938 | 3938 | +0 |
+| Canonically unresolved rows | 1880 | 1880 | +0 |
 
 Previous content-addressed artifacts remain preserved; this report compares the prior tracked snapshot with the refreshed snapshot.
 
@@ -766,6 +775,16 @@ This tagged section is generated deterministically for `vals-ai`. Raw `profile.e
 | tencent/hy4 | `vals-ai:terminal-bench-4-1:tencent-hy4` | — | `high` | agents-last-exam | agents-last-exam:agents-last-exam:claude-code-hy4-reasoning-high:1-1 |
 | tencent/hy4 | `vals-ai:vibe-code-bench-v1-1-1:tencent-hy4` | — | `high` | agents-last-exam | agents-last-exam:agents-last-exam:claude-code-hy4-reasoning-high:1-1 |
 | tencent/hy4 | `vals-ai:vibe-code-bench:tencent-hy4` | — | `high` | agents-last-exam | agents-last-exam:agents-last-exam:claude-code-hy4-reasoning-high:1-1 |
+| tencent/hy4-flash | `vals-ai:emb-v1-1:tencent-hy4-flash` | — | `high` | artificial-analysis | artificial-analysis:aa-briefcase:tencent-hy4-flash |
+| tencent/hy4-flash | `vals-ai:fabv2-1:tencent-hy4-flash` | — | `high` | artificial-analysis | artificial-analysis:aa-briefcase:tencent-hy4-flash |
+| tencent/hy4-flash | `vals-ai:finance-index:tencent-hy4-flash` | — | `high` | artificial-analysis | artificial-analysis:aa-briefcase:tencent-hy4-flash |
+| tencent/hy4-flash | `vals-ai:hlab:tencent-hy4-flash` | — | `high` | artificial-analysis | artificial-analysis:aa-briefcase:tencent-hy4-flash |
+| tencent/hy4-flash | `vals-ai:legal-research-v1:tencent-hy4-flash` | — | `high` | artificial-analysis | artificial-analysis:aa-briefcase:tencent-hy4-flash |
+| tencent/hy4-flash | `vals-ai:tax-agent-bench:tencent-hy4-flash` | — | `high` | artificial-analysis | artificial-analysis:aa-briefcase:tencent-hy4-flash |
+| tencent/hy4-flash | `vals-ai:terminal-bench-4-0:tencent-hy4-flash` | — | `high` | artificial-analysis | artificial-analysis:aa-briefcase:tencent-hy4-flash |
+| tencent/hy4-flash | `vals-ai:terminal-bench-4-1:tencent-hy4-flash` | — | `high` | artificial-analysis | artificial-analysis:aa-briefcase:tencent-hy4-flash |
+| tencent/hy4-flash | `vals-ai:vibe-code-bench-v1-1-1:tencent-hy4-flash` | — | `high` | artificial-analysis | artificial-analysis:aa-briefcase:tencent-hy4-flash |
+| tencent/hy4-flash | `vals-ai:vibe-code-bench:tencent-hy4-flash` | — | `high` | artificial-analysis | artificial-analysis:aa-briefcase:tencent-hy4-flash |
 | thinkingmachines/inkling | `vals-ai:code-migration-v1-1:thinkingmachines-inkling` | — | `max` | surge-dayjob-finance | surge-dayjob-finance:dayjob-finance:inkling-max-reasoning |
 | thinkingmachines/inkling | `vals-ai:code-migration:thinkingmachines-inkling` | — | `max` | surge-dayjob-finance | surge-dayjob-finance:dayjob-finance:inkling-max-reasoning |
 | thinkingmachines/inkling | `vals-ai:corpfin:thinkingmachines-inkling` | — | `max` | surge-dayjob-finance | surge-dayjob-finance:dayjob-finance:inkling-max-reasoning |

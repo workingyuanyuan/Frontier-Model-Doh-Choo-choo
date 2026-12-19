@@ -97,21 +97,21 @@
       "version": null
     }
   ],
-  "checkedAt": "2026-12-18T13:37:17.435Z",
+  "checkedAt": "2026-12-19T04:54:58.061Z",
   "evidence": {
-    "artifactPath": "artifacts/sha256/41/412c28046cfd08f94679dd2c3d00af5c1eb7b288e3ac9186ec63fccefac8179a.html",
-    "byteLength": 1371612,
+    "artifactPath": "artifacts/sha256/17/1724352c95861e9202e469f19d787efef5b460b1c29e3c6d668b6cb65769aac2.html",
+    "byteLength": 1410164,
     "finalUrl": "https://surgehq.ai/benchmarks",
-    "id": "sha256:412c28046cfd08f94679dd2c3d00af5c1eb7b288e3ac9186ec63fccefac8179a",
+    "id": "sha256:1724352c95861e9202e469f19d787efef5b460b1c29e3c6d668b6cb65769aac2",
     "mediaType": "text/html",
     "metadata": {
       "captureScope": "benchmark directory change detection"
     },
     "method": "DOM",
     "requestUrl": "https://surgehq.ai/benchmarks",
-    "retrievedAt": "2026-12-18T13:37:17.435Z",
+    "retrievedAt": "2026-12-19T04:54:58.061Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:412c28046cfd08f94679dd2c3d00af5c1eb7b288e3ac9186ec63fccefac8179a",
+    "sha256": "sha256:1724352c95861e9202e469f19d787efef5b460b1c29e3c6d668b6cb65769aac2",
     "sourceId": "surge-dayjob-healthcare"
   },
   "schemaVersion": "source-monitor-state-v1",
@@ -120,7 +120,7 @@
       {
         "id": "dayjob-healthcare",
         "includedRetainedRows": 0,
-        "includedRows": 53,
+        "includedRows": 55,
         "metrics": ["mean-reward:percent:true"],
         "models": [
           "alibaba-qwen3-8-max",
@@ -134,6 +134,7 @@
           "anthropic-claude-sonnet-5",
           "anthropic-claude-sonnet-5-5",
           "deepseek-deepseek-v4-1-flash-1017",
+          "deepseek-deepseek-v4-1-flash-1214",
           "deepseek-deepseek-v4-flash",
           "deepseek-deepseek-v4-pro",
           "google-gemini-3-7-flash",
@@ -183,6 +184,7 @@
           "[\"DeepSeek V4 Flash (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
           "[\"DeepSeek V4 Pro (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
           "[\"DeepSeek V4.1 Flash 1017 (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
+          "[\"DeepSeek V4.1 Flash 1214 (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
           "[\"Ergo 1.0 (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
           "[\"GLM 5.3 (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
           "[\"GLM 5.3 Flash (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
@@ -204,6 +206,7 @@
           "[\"Gemini 4 Carbon (High reasoning)\",\"high\",\"High reasoning\",null,null,null,5,null]",
           "[\"Gemini 4 Hydrogen (xHigh reasoning)\",\"xhigh\",\"xHigh reasoning\",null,null,null,5,null]",
           "[\"Gemini 4 Neon (High reasoning)\",\"high\",\"High reasoning\",null,null,null,5,null]",
+          "[\"Gemini Helium (xHigh reasoning)\",\"xhigh\",\"xHigh reasoning\",null,null,null,5,null]",
           "[\"Grok 4.6 (xHigh reasoning)\",\"xhigh\",\"xHigh reasoning\",null,null,null,5,null]",
           "[\"Grok 4.7 (xHigh reasoning)\",\"xhigh\",\"xHigh reasoning\",null,null,null,5,null]",
           "[\"Hy Hy3 (High reasoning)\",\"high\",\"High reasoning\",null,null,null,5,null]",
@@ -238,6 +241,7 @@
           "DeepSeek V4 Flash (Max reasoning)",
           "DeepSeek V4 Pro (Max reasoning)",
           "DeepSeek V4.1 Flash 1017 (Max reasoning)",
+          "DeepSeek V4.1 Flash 1214 (Max reasoning)",
           "Ergo 1.0 (Max reasoning)",
           "GLM 5.3 (Max reasoning)",
           "GLM 5.3 Flash (Max reasoning)",
@@ -259,6 +263,7 @@
           "Gemini 4 Carbon (High reasoning)",
           "Gemini 4 Hydrogen (xHigh reasoning)",
           "Gemini 4 Neon (High reasoning)",
+          "Gemini Helium (xHigh reasoning)",
           "Grok 4.6 (xHigh reasoning)",
           "Grok 4.7 (xHigh reasoning)",
           "Hy Hy3 (High reasoning)",
@@ -281,12 +286,12 @@
           "Qwen 4 Max (xHigh reasoning)",
           "mistral Large 3"
         ],
-        "rows": 53,
+        "rows": 55,
         "sourceUrls": ["https://surgehq.ai/benchmarks/dayjob-healthcare"],
         "versions": ["(unknown)"]
       }
     ],
-    "observedAt": "2026-12-18T13:37:17.185Z",
+    "observedAt": "2026-12-19T04:54:57.842Z",
     "sourceId": "surge-dayjob-healthcare"
   }
 }

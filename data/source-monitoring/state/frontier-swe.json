@@ -1,6 +1,6 @@
 {
   "catalog": null,
-  "checkedAt": "2026-12-18T13:37:05.564Z",
+  "checkedAt": "2026-12-19T04:54:48.521Z",
   "evidence": null,
   "schemaVersion": "source-monitor-state-v1",
   "snapshot": {
@@ -8,7 +8,7 @@
       {
         "id": "frontier-swe-v2",
         "includedRetainedRows": 0,
-        "includedRows": 28,
+        "includedRows": 29,
         "metrics": ["mean-at-5:percent:true"],
         "models": [
           "alibaba-qwen3-8-max",
@@ -56,6 +56,7 @@
           "[\"Gemini 4 Carbon\",null,null,\"proximus\",null,null,5,null]",
           "[\"Gemini 4 Hydrogen\",null,null,\"proximus\",null,null,5,null]",
           "[\"Gemini 4 Neon\",null,null,\"proximus\",null,null,5,null]",
+          "[\"Gemini Helium\",null,null,\"proximus\",null,null,5,null]",
           "[\"Grok 4.6\",null,null,\"proximus\",null,null,5,null]",
           "[\"Grok 4.7\",null,null,\"proximus\",null,null,5,null]",
           "[\"Inkling 2 Small\",null,null,\"proximus\",null,null,5,null]",
@@ -86,6 +87,7 @@
           "Gemini 4 Carbon",
           "Gemini 4 Hydrogen",
           "Gemini 4 Neon",
+          "Gemini Helium",
           "Grok 4.6",
           "Grok 4.7",
           "Inkling",
@@ -97,12 +99,12 @@
           "Qwen3.8-Max",
           "Qwen3.8-Max-0902"
         ],
-        "rows": 28,
+        "rows": 29,
         "sourceUrls": ["https://www.frontierswe.com/"],
         "versions": ["2"]
       }
     ],
-    "observedAt": "2026-12-18T13:37:01.793Z",
+    "observedAt": "2026-12-19T04:54:44.308Z",
     "sourceId": "frontier-swe"
   }
 }

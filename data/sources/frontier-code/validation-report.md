@@ -3,25 +3,25 @@
 - Page (renders FrontierCode 2.0 only since 2026-10-27): <https://cognition.com/frontiercode>
 - FrontierCode 2.0 export: <https://cognition.com/data/frontier-code-2.0/data.json>
 - FrontierCode 1.1 export (no longer rendered): <https://cognition.com/data/frontiercode-leaderboard/data.json>
-- Page/JSON-LD evidence: `sha256:1b4237d99200d945241dd6c418ca59e0d4947209396a9aebfad4682f5fe9d500`
+- Page/JSON-LD evidence: `sha256:cab5f30df256ffa35459557b295974908fd2f348e89411a90e9a105ec75e5b15`
 - 1.1 export evidence: `sha256:9306c93c1029981c8e5bd3e1cf6d18d4d669690622e92b88f23d939e9abb8070`
 
 FrontierCode 1.1 (`frontier-code-1-1`) and FrontierCode 2.0 (`frontier-code-2-0`) are different benchmarks. Neither replaces the other; their scores are never merged.
 
 ## FrontierCode 2.0
 
-- 2.0 export evidence: `sha256:431a7ec7490bdaebc5bafd0f2154a5a20af7c3e2afcb27d1cdd297bc2275ca65`
+- 2.0 export evidence: `sha256:36c5578ba0641795233da011795e3bdacea6a6fd9c40e20d978ce9f2fa180000`
 
 | Check | Count |
 |---|---:|
-| 2.0 visible models | 37 |
-| 2.0 Main configurations | 149 |
-| 2.0 configurations with costs (materialized, INCLUDED) | 149 |
-| 2.0 models with multiple efforts | 35 |
+| 2.0 visible models | 38 |
+| 2.0 Main configurations | 153 |
+| 2.0 configurations with costs (materialized, INCLUDED) | 153 |
+| 2.0 models with multiple efforts | 36 |
 | 2.0 hidden export models | 0 |
 | 2.0 canonically unresolved models | 4 |
 
-- Rendered Best reasoning mode rows: 37; All reasoning levels rows: 149; both equal the export after removing the page's hidden models (none).
+- Rendered Best reasoning mode rows: 38; All reasoning levels rows: 153; both equal the export after removing the page's hidden models (none).
 - JSON-LD `FrontierCode 2.0 Leaderboard` Top 10 exact rank/name/one-decimal-score matches: 10/10; mismatches: none.
 - The rendered Top 10 matched the JSON-LD and export: yes.
 - Hidden models stay in the raw artifact and are not materialized; neither are their costs.

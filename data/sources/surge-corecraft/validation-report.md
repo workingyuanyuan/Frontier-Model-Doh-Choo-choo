@@ -1,8 +1,8 @@
 # Surge CoreCraft acquisition validation
 
 - Source: <https://surgehq.ai/benchmarks/enterprisebench-corecraft>
-- Evidence: `sha256:cdb534445498aa531a62474872630ece51aa1e42557ca2404080d171e459e23d`
-- Main leaderboard: 63 rows; rendered browser count: 63.
+- Evidence: `sha256:c4a1cb0bfebc8ff1833dfa714625f3aa8526afa14242f143f90e58bf18cbfa24`
+- Main leaderboard: 64 rows; rendered browser count: 64.
 - Every row contains one numeric score; empty score attributes require the published percent marker. Numeric attributes agree with displayed text; no pagination.
 - Unresolved catalog identities (19): DeepSeek V3.2 (High reasoning); DeepSeek V4.1 Flash (Max reasoning); DeepSeek V4 Flash Vision (experimental) (Max reasoning); Gemini 3.1 Pro (High reasoning); Gemini 3 Flash (High reasoning); Gemini 3 Pro (High reasoning); GLM 5.3 (Max reasoning); GLM 5 (Auto reasoning); Grok 4.1 (Fast); Hy Hy3 (High reasoning); Hy Hy4 (High reasoning); Hy Hy4 Preview (High reasoning); Kimi K2.5 (Thinking on); Mistral Large 3; Nemotron Lightning 3.5 30B A3B (Thinking on); Nova 2 Pro (High reasoning); Qwen 3.5 Plus (Thinking on); Qwen 3.8 Flash (xHigh reasoning); Qwen 3 Max (Thinking on).
 

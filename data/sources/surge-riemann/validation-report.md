@@ -2,8 +2,8 @@
 
 - Source: <https://surgehq.ai/benchmarks/riemann-bench>
 - Benchmark version: v1.1.
-- Evidence: `sha256:0036eea59a973252a813de4f670a1deee20ae11e13c7ae2a79d780d794ffb770`
-- Main leaderboard: 31 rows; rendered browser count: 31.
+- Evidence: `sha256:3c6cdf1460b53dc498daf3c4b83a6166b950b24c1d835446fda9067a8672bd48`
+- Main leaderboard: 33 rows; rendered browser count: 33.
 - Every row contains one numeric score; empty score attributes require the published percent marker. Numeric attributes agree with displayed text; no pagination.
 - Unresolved catalog identities (3): GLM 5.3 (Max reasoning); Hy Hy4 (High reasoning); Hy Hy4 Preview (High reasoning).
 
@@ -15,7 +15,7 @@ The official paper describes 25 private research mathematics problems with uniqu
 
 ## Preserved rows omitted from the current leaderboard
 
-Current rendered rows: 31; preserved: 34; total stored: 65. Preserved rows retain their original version, timestamp, score and Evidence and are not current-version reruns; their model identity and effort follow the current catalog and configuration rules.
+Current rendered rows: 33; preserved: 34; total stored: 67. Preserved rows retain their original version, timestamp, score and Evidence and are not current-version reruns; their model identity and effort follow the current catalog and configuration rules.
 
 - surge-riemann:riemann-bench:claude-fable-5-adaptive-max: 60; version unpublished; observed 2026-11-02T03:15:50.838Z; Evidence sha256:3fcc838de91500db5c7b7ffdf3772a985e4d1bb014798fd9516158555e03d1f8.
 - surge-riemann:riemann-bench:claude-opus-4-5-adaptive-max: 11.2; version unpublished; observed 2026-11-02T03:15:50.838Z; Evidence sha256:3fcc838de91500db5c7b7ffdf3772a985e4d1bb014798fd9516158555e03d1f8.

@@ -97,21 +97,21 @@
       "version": null
     }
   ],
-  "checkedAt": "2026-12-18T13:37:07.068Z",
+  "checkedAt": "2026-12-19T04:54:49.974Z",
   "evidence": {
-    "artifactPath": "artifacts/sha256/41/412c28046cfd08f94679dd2c3d00af5c1eb7b288e3ac9186ec63fccefac8179a.html",
-    "byteLength": 1371612,
+    "artifactPath": "artifacts/sha256/17/1724352c95861e9202e469f19d787efef5b460b1c29e3c6d668b6cb65769aac2.html",
+    "byteLength": 1410164,
     "finalUrl": "https://surgehq.ai/benchmarks",
-    "id": "sha256:412c28046cfd08f94679dd2c3d00af5c1eb7b288e3ac9186ec63fccefac8179a",
+    "id": "sha256:1724352c95861e9202e469f19d787efef5b460b1c29e3c6d668b6cb65769aac2",
     "mediaType": "text/html",
     "metadata": {
       "captureScope": "benchmark directory change detection"
     },
     "method": "DOM",
     "requestUrl": "https://surgehq.ai/benchmarks",
-    "retrievedAt": "2026-12-18T13:37:07.068Z",
+    "retrievedAt": "2026-12-19T04:54:49.974Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:412c28046cfd08f94679dd2c3d00af5c1eb7b288e3ac9186ec63fccefac8179a",
+    "sha256": "sha256:1724352c95861e9202e469f19d787efef5b460b1c29e3c6d668b6cb65769aac2",
     "sourceId": "surge-chartography"
   },
   "schemaVersion": "source-monitor-state-v1",
@@ -120,7 +120,7 @@
       {
         "id": "chartography",
         "includedRetainedRows": 0,
-        "includedRows": 46,
+        "includedRows": 47,
         "metrics": ["pass-at-1:percent:true"],
         "models": [
           "alibaba-qwen3-8-max",
@@ -193,6 +193,7 @@
           "[\"Gemini 4 Carbon (High reasoning)\",\"high\",\"High reasoning\",null,null,null,null,null]",
           "[\"Gemini 4 Hydrogen (xHigh reasoning)\",\"xhigh\",\"xHigh reasoning\",null,null,null,null,null]",
           "[\"Gemini 4 Neon (High reasoning)\",\"high\",\"High reasoning\",null,null,null,null,null]",
+          "[\"Gemini Helium (xHigh reasoning)\",\"xhigh\",\"xHigh reasoning\",null,null,null,null,null]",
           "[\"Grok 4.6 (xHigh reasoning)\",\"xhigh\",\"xHigh reasoning\",null,null,null,null,null]",
           "[\"Grok 4.7 (xHigh reasoning)\",\"xhigh\",\"xHigh reasoning\",null,null,null,null,null]",
           "[\"Hy Hy3 (High reasoning)\",\"high\",\"High reasoning\",null,null,null,null,null]",
@@ -241,6 +242,7 @@
           "Gemini 4 Carbon (High reasoning)",
           "Gemini 4 Hydrogen (xHigh reasoning)",
           "Gemini 4 Neon (High reasoning)",
+          "Gemini Helium (xHigh reasoning)",
           "Grok 4.6 (xHigh reasoning)",
           "Grok 4.7 (xHigh reasoning)",
           "Hy Hy3 (High reasoning)",
@@ -260,12 +262,12 @@
           "Qwen 3.8 Max (xHigh reasoning)",
           "Qwen 4 Max (xHigh reasoning)"
         ],
-        "rows": 46,
+        "rows": 47,
         "sourceUrls": ["https://surgehq.ai/benchmarks/chartography"],
         "versions": ["(unknown)"]
       }
     ],
-    "observedAt": "2026-12-18T13:37:06.828Z",
+    "observedAt": "2026-12-19T04:54:49.753Z",
     "sourceId": "surge-chartography"
   }
 }

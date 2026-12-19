@@ -97,21 +97,21 @@
       "version": null
     }
   ],
-  "checkedAt": "2026-12-18T13:38:17.942Z",
+  "checkedAt": "2026-12-19T04:55:51.767Z",
   "evidence": {
-    "artifactPath": "artifacts/sha256/41/412c28046cfd08f94679dd2c3d00af5c1eb7b288e3ac9186ec63fccefac8179a.html",
-    "byteLength": 1371612,
+    "artifactPath": "artifacts/sha256/17/1724352c95861e9202e469f19d787efef5b460b1c29e3c6d668b6cb65769aac2.html",
+    "byteLength": 1410164,
     "finalUrl": "https://surgehq.ai/benchmarks",
-    "id": "sha256:412c28046cfd08f94679dd2c3d00af5c1eb7b288e3ac9186ec63fccefac8179a",
+    "id": "sha256:1724352c95861e9202e469f19d787efef5b460b1c29e3c6d668b6cb65769aac2",
     "mediaType": "text/html",
     "metadata": {
       "captureScope": "benchmark directory change detection"
     },
     "method": "DOM",
     "requestUrl": "https://surgehq.ai/benchmarks",
-    "retrievedAt": "2026-12-18T13:38:17.942Z",
+    "retrievedAt": "2026-12-19T04:55:51.767Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:412c28046cfd08f94679dd2c3d00af5c1eb7b288e3ac9186ec63fccefac8179a",
+    "sha256": "sha256:1724352c95861e9202e469f19d787efef5b460b1c29e3c6d668b6cb65769aac2",
     "sourceId": "surge-dayjob-accounting"
   },
   "schemaVersion": "source-monitor-state-v1",
@@ -120,7 +120,7 @@
       {
         "id": "dayjob-accounting",
         "includedRetainedRows": 0,
-        "includedRows": 26,
+        "includedRows": 28,
         "metrics": ["pass-at-1:percent:true"],
         "models": [
           "alibaba-qwen4-max",
@@ -129,6 +129,7 @@
           "anthropic-claude-fable-5-2",
           "anthropic-claude-opus-5-5",
           "deepseek-deepseek-v4-1-flash-1017",
+          "deepseek-deepseek-v4-1-flash-1214",
           "google-gemini-4-argon",
           "google-gemini-4-carbon",
           "google-gemini-4-hydrogen",
@@ -155,6 +156,7 @@
           "[\"Claude Fable 5.2 (Adaptive/Max)\",\"max\",\"Adaptive/Max\",null,null,null,5,null]",
           "[\"Claude Opus 5.5 (Adaptive/Max)\",\"max\",\"Adaptive/Max\",null,null,null,5,null]",
           "[\"DeepSeek V4.1 Flash 1017 (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
+          "[\"DeepSeek V4.1 Flash 1214 (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
           "[\"Ergo 1.0 (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
           "[\"GLM 5.4 (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
           "[\"GPT 6 Astra (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
@@ -166,6 +168,7 @@
           "[\"Gemini 4 Carbon (High reasoning)\",\"high\",\"High reasoning\",null,null,null,5,null]",
           "[\"Gemini 4 Hydrogen (xHigh reasoning)\",\"xhigh\",\"xHigh reasoning\",null,null,null,5,null]",
           "[\"Gemini 4 Neon (High reasoning)\",\"high\",\"High reasoning\",null,null,null,5,null]",
+          "[\"Gemini Helium (xHigh reasoning)\",\"xhigh\",\"xHigh reasoning\",null,null,null,5,null]",
           "[\"Grok 4.7 (xHigh reasoning)\",\"xhigh\",\"xHigh reasoning\",null,null,null,5,null]",
           "[\"Hy Hy4 (High reasoning)\",\"high\",\"High reasoning\",null,null,null,5,null]",
           "[\"Inkling 2 Small (xHigh reasoning)\",\"xhigh\",\"xHigh reasoning\",null,null,null,5,null]",
@@ -183,6 +186,7 @@
           "Claude Fable 5.2 (Adaptive/Max)",
           "Claude Opus 5.5 (Adaptive/Max)",
           "DeepSeek V4.1 Flash 1017 (Max reasoning)",
+          "DeepSeek V4.1 Flash 1214 (Max reasoning)",
           "Ergo 1.0 (Max reasoning)",
           "GLM 5.4 (Max reasoning)",
           "GPT 6 Astra (Max reasoning)",
@@ -194,6 +198,7 @@
           "Gemini 4 Carbon (High reasoning)",
           "Gemini 4 Hydrogen (xHigh reasoning)",
           "Gemini 4 Neon (High reasoning)",
+          "Gemini Helium (xHigh reasoning)",
           "Grok 4.7 (xHigh reasoning)",
           "Hy Hy4 (High reasoning)",
           "Inkling 2 Small (xHigh reasoning)",
@@ -205,12 +210,12 @@
           "Muse Wonder 1.0 (Max reasoning)",
           "Qwen 4 Max (xHigh reasoning)"
         ],
-        "rows": 26,
+        "rows": 28,
         "sourceUrls": ["https://surgehq.ai/benchmarks/dayjob-accounting"],
         "versions": ["(unknown)"]
       }
     ],
-    "observedAt": "2026-12-18T13:38:17.695Z",
+    "observedAt": "2026-12-19T04:55:51.536Z",
     "sourceId": "surge-dayjob-accounting"
   }
 }

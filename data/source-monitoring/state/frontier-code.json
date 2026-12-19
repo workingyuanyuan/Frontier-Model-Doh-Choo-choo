@@ -1,6 +1,6 @@
 {
   "catalog": null,
-  "checkedAt": "2026-12-18T13:37:00.498Z",
+  "checkedAt": "2026-12-19T04:54:43.025Z",
   "evidence": null,
   "schemaVersion": "source-monitor-state-v1",
   "snapshot": {
@@ -249,7 +249,7 @@
       {
         "id": "frontier-code-2-0",
         "includedRetainedRows": 0,
-        "includedRows": 149,
+        "includedRows": 153,
         "metrics": ["weighted-rubric-score:percent:true"],
         "models": [
           "anthropic-claude-fable-5-1",
@@ -395,6 +395,10 @@
           "[\"Gemini 4 Neon\",\"low\",null,\"Antigravity CLI\",null,null,null,null]",
           "[\"Gemini 4 Neon\",\"medium\",null,\"Antigravity CLI\",null,null,null,null]",
           "[\"Gemini 4 Neon\",\"xhigh\",null,\"Antigravity CLI\",null,null,null,null]",
+          "[\"Gemini Helium\",\"high\",null,\"Antigravity CLI\",null,null,null,null]",
+          "[\"Gemini Helium\",\"low\",null,\"Antigravity CLI\",null,null,null,null]",
+          "[\"Gemini Helium\",\"medium\",null,\"Antigravity CLI\",null,null,null,null]",
+          "[\"Gemini Helium\",\"xhigh\",null,\"Antigravity CLI\",null,null,null,null]",
           "[\"Grok 4.7\",\"high\",null,\"Grok Build\",null,null,null,null]",
           "[\"Grok 4.7\",\"low\",null,\"Grok Build\",null,null,null,null]",
           "[\"Grok 4.7\",\"medium\",null,\"Grok Build\",null,null,null,null]",
@@ -462,6 +466,7 @@
           "Gemini 4 Carbon",
           "Gemini 4 Hydrogen",
           "Gemini 4 Neon",
+          "Gemini Helium",
           "Grok 4.7",
           "Inkling 2 Small",
           "Inkling Small",
@@ -476,12 +481,12 @@
           "SWE-2 Flash",
           "SWE-2.1"
         ],
-        "rows": 149,
+        "rows": 153,
         "sourceUrls": ["https://cognition.com/frontiercode"],
         "versions": ["2.0"]
       }
     ],
-    "observedAt": "2026-12-18T13:37:00.101Z",
+    "observedAt": "2026-12-19T04:54:42.743Z",
     "sourceId": "frontier-code"
   }
 }
