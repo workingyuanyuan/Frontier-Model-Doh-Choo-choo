@@ -237,7 +237,11 @@
       "modelId": "google-gemini-4-hydrogen",
       "providerId": "google",
       "displayName": "Gemini 4 Hydrogen",
-      "aliases": ["gemini-4-hydrogen", "google/gemini-4-hydrogen"],
+      "aliases": [
+        "gemini-4-hydrogen",
+        "google/gemini-4-hydrogen",
+        "Gemini Hydrogen"
+      ],
       "releaseDate": "2026-11-12",
       "pricing": [],
       "profilePricing": {}
