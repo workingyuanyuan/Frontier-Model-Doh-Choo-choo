@@ -1,6 +1,7 @@
 import {
   CandidateResultSchema,
   CostRecordSchema,
+  MINIMAL_BESIDE_LOW_EXCLUSION_REASON,
   type CandidateResult,
   type CostRecord,
 } from '@llm-bench/benchmark-data';
@@ -384,12 +385,10 @@ export function materializeArcPrize(
       for (const entry of entries) {
         if (entry.hasMinimal) {
           entry.candidate.inclusion = 'EXCLUDED';
-          entry.candidate.exclusionReason =
-            'ARC published both Minimal and Low labels for this model; minimal cannot represent low.';
+          entry.candidate.exclusionReason = MINIMAL_BESIDE_LOW_EXCLUSION_REASON;
           if (entry.cost) {
             entry.cost.inclusion = 'EXCLUDED';
-            entry.cost.exclusionReason =
-              'ARC published both Minimal and Low labels for this model; minimal cannot represent low.';
+            entry.cost.exclusionReason = MINIMAL_BESIDE_LOW_EXCLUSION_REASON;
           }
         }
       }

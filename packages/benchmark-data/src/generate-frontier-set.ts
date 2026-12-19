@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { format } from 'prettier';
 import {
   AA_FRONTIER_POLICY,
+  isAaIndexRow,
   rankAaModels,
   selectAaTopTen,
   unresolvedAaRows,
@@ -292,13 +293,7 @@ export function selectEligibleFrontier(
   const aaRowsByModel = new Map<string, CandidateResult[]>();
   for (const row of candidates) {
     const modelId = row.model.canonicalModelId;
-    if (
-      row.sourceId !== AA_FRONTIER_POLICY.sourceId ||
-      row.benchmarkId !== AA_FRONTIER_POLICY.benchmarkId ||
-      modelId === null
-    ) {
-      continue;
-    }
+    if (!isAaIndexRow(row) || modelId === null) continue;
     const rows = aaRowsByModel.get(modelId) ?? [];
     rows.push(row);
     aaRowsByModel.set(modelId, rows);

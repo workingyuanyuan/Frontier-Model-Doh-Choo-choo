@@ -16,7 +16,10 @@ import {
   type FrontierSelectionEvidence,
 } from './frontier-selection.js';
 import type { CandidateResult, ProductEvidence } from './index.js';
-import { applyProductProfilePolicy } from './index.js';
+import {
+  applyProductProfilePolicy,
+  MINIMAL_BESIDE_LOW_EXCLUSION_REASON,
+} from './index.js';
 
 const evidenceId = `sha256:${'1'.repeat(64)}`;
 const row = (score: number, index: number): ProductEvidence => ({
@@ -393,5 +396,28 @@ describe('AA ranked top-ten policy', () => {
       expect(result.issues.length).toBeGreaterThan(0);
       expect(result.selectedProfileIds).toEqual([]);
     }
+  });
+});
+
+describe('AA frontier and a minimal kept beside its low sibling', () => {
+  it('never ranks or represents a model by its excluded Minimal Index row', () => {
+    const evidence = separated();
+    // Model 9's Minimal row scores above its own Low row (85) and would make
+    // it the leader if it counted.
+    const minimal: ProductEvidence = {
+      ...row(101, 9),
+      id: 'aa-9-minimal',
+      model: {
+        canonicalModelId: 'model-9',
+        profileId: null,
+        rawName: 'Model 9 (Minimal)',
+      },
+      exclusionReason: MINIMAL_BESIDE_LOW_EXCLUSION_REASON,
+    };
+    const result = selectAaFrontier([...evidence, minimal]);
+    expect(result).toEqual(selectAaFrontier(evidence));
+    expect(result.topTen.map(({ resultId }) => resultId)).not.toContain(
+      'aa-9-minimal',
+    );
   });
 });

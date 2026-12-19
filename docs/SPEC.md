@@ -248,6 +248,7 @@ non-reasoning  <  low  <  medium  <  high  <  xhigh  <  max
    - **例外（2026-08-22 使用者裁決）：同一個來源對同一個模型同時發布 `minimal` 與 `low` 兩列時，`minimal` 那列標為 `EXCLUDED`。**
      上一條的依據是「兩個字指同一檔」，而那是從兩個不同模型家族的用字推得的。ARC Prize 打破了這個前提——它在同一個分割裡對同一個模型同時發布兩者，而且分數差距極大（Gemini 3.6 Flash 的 `Low` 是 30.42、`Minimal` 是 2.64；Gemini 3.5 Flash-Lite 是 1.53 對 0.83）。來源自己把它們當成兩次不同的量測，就不能再假設是同一檔的兩種寫法。
      `EXCLUDED` 的處置沿用 L6 對 GPT-5.6 Sol Pro 設定列的做法：分數與出處完整保留可供查核，但不計分。沒有 `low` 兄弟列的 `minimal` 不受影響，仍依上一條歸為 `low`。
+     實作：ARC Prize 與 Artificial Analysis（2026-12-19 起，Gemini Helium 同時有 `(Minimal)` 與 `(Low)` 兩個 profile）。AA 以 canonical model 判定同一模型；尚未登記的名稱改以去掉結尾括號後的顯示名稱判定。被排除的 `minimal` profile 的分數與成本列都標為 `EXCLUDED`，validation report 列出這些 profile。
 3. **跨來源推測**（下方 §4.5）。
 4. 以上皆不適用 → `default`。
 

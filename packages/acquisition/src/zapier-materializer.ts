@@ -7,6 +7,7 @@ import { publicHttpsUrl } from './safe-network.js';
 import {
   CandidateResultSchema,
   CostRecordSchema,
+  MINIMAL_BESIDE_LOW_EXCLUSION_REASON,
   type CandidateResult,
   type CostRecord,
 } from '@llm-bench/benchmark-data';
@@ -783,8 +784,7 @@ function materializeBoard(
   for (const group of entriesByModel.values()) {
     if (group.some(({ minimal }) => minimal) && group.some(({ low }) => low)) {
       for (const entry of group.filter(({ minimal }) => minimal)) {
-        const reason =
-          'Zapier published both Minimal and Low labels for this model; minimal cannot represent low.';
+        const reason = MINIMAL_BESIDE_LOW_EXCLUSION_REASON;
         entry.candidate.inclusion = 'EXCLUDED';
         entry.candidate.exclusionReason = appendExclusionReason(
           entry.candidate.exclusionReason,

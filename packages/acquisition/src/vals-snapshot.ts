@@ -39,6 +39,8 @@ export interface WriteValsSnapshotInput {
   sourceDirectory: string;
   retrievedAt: string;
   slugs: string[];
+  /** Approved pages in `slugs` that the index no longer links. */
+  unlinkedApprovedSlugs?: string[];
   indexRecord: EvidenceRecord;
   pageRecords: Array<{ slug: string; record: EvidenceRecord }>;
   result: MaterializeValsResult;
@@ -52,6 +54,7 @@ export async function writeValsSnapshot({
   sourceDirectory,
   retrievedAt,
   slugs,
+  unlinkedApprovedSlugs = [],
   indexRecord,
   pageRecords,
   result,
@@ -60,9 +63,10 @@ export async function writeValsSnapshot({
   previousCandidates,
   previousCosts,
 }: WriteValsSnapshotInput): Promise<void> {
+  const indexSlugCount = slugs.length - unlinkedApprovedSlugs.length;
   indexRecord.metadata = {
     ...indexRecord.metadata,
-    discoveredBenchmarkSlugs: slugs.length,
+    discoveredBenchmarkSlugs: indexSlugCount,
     parsedBenchmarkPages: result.parsedPages,
     unavailableBenchmarkPages: result.unavailablePages,
   };
@@ -87,7 +91,7 @@ export async function writeValsSnapshot({
         'Benchmark slugs discovered from index',
         0,
       ),
-      refreshed: slugs.length,
+      refreshed: indexSlugCount,
     },
     {
       label: 'CandidateResults',
@@ -184,7 +188,12 @@ export async function writeValsSnapshot({
     fallbackMethods: ['VISUAL', 'MANUAL'],
     lastVerifiedAt: retrievedAt,
     notes: [
-      `${slugs.length} benchmark slugs were discovered dynamically; ${result.parsedPages} exposed BenchmarkView data.`,
+      `${indexSlugCount} benchmark slugs were discovered dynamically; ${result.parsedPages} exposed BenchmarkView data.`,
+      ...(unlinkedApprovedSlugs.length
+        ? [
+            `Approved pages captured although the index no longer links them: ${unlinkedApprovedSlugs.join(', ')}.`,
+          ]
+        : []),
       'Only the explicit approved benchmark table may produce INCLUDED capability scores; new pages are visible in validation but remain EXCLUDED.',
       'Composite indices are always EXCLUDED as capability scores.',
       'Source role is assigned per benchmark: Vals-owned programs are ORGANIZER and external reruns are INDEPENDENT.',

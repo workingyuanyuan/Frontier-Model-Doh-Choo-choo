@@ -1,6 +1,8 @@
 import {
   CandidateResultSchema,
   CostRecordSchema,
+  MINIMAL_BESIDE_LOW_EXCLUSION_REASON,
+  isMinimalBesideLowExclusion,
   type CandidateResult,
   type CostRecord,
   type EvidenceRecord,
@@ -141,6 +143,10 @@ export interface ArtificialAnalysisMaterializeResult {
   /** The effort each eligible profile gets in this capture (name tier, else
    * the slug's effort field; null when AA states neither). */
   activeProfileEfforts: ReadonlyMap<string, string | null>;
+  /** Slugified keys of `minimal` profiles EXCLUDED because the same model
+   * also has a `low` profile (SPEC §4.4 rule 2 exception), each mapped to
+   * the slugified keys of its `low` siblings. */
+  minimalWithLowProfiles: ReadonlyMap<string, readonly string[]>;
   intelligenceIndexRows: number;
   gdpvalRows: number;
   taskCostRows: number;
@@ -988,6 +994,62 @@ export const extractArtificialAnalysisVariantSlugs = (html: string): string[] =>
     ),
   ].toSorted();
 
+/**
+ * Release pages AA gives an Intelligence Index, read from the release list a
+ * `/models/<slug>` page embeds (`"releases":[{slug, name, releaseDate,
+ * intelligenceIndex, creator}]`, plus its `"currentRelease"`). These entries
+ * are not profile rows: they only name the `/models/<slug>` pages to fetch.
+ * A model AA never puts in a chart selection or evaluation-page list (for
+ * example `mistral-5-0-nano` on 2026-12-19) is otherwise never discovered.
+ * Entries without an Index, deleted, or released before the eligibility
+ * cutoff are skipped; the materializer applies its own filters to the rows
+ * the fetched pages carry.
+ */
+export const extractArtificialAnalysisIndexedReleaseSlugs = (
+  html: string,
+): string[] => {
+  const text = decodeArtificialAnalysisRsc(html);
+  const entries: unknown[] = [];
+  for (const [markerText, open, close] of [
+    ['"releases":', '[', ']'],
+    ['"currentRelease":', '{', '}'],
+  ] as const) {
+    let from = 0;
+    while (true) {
+      const marker = text.indexOf(markerText, from);
+      if (marker < 0) break;
+      const start = marker + markerText.length;
+      if (text[start] === open) {
+        const candidate = balancedSlice(text, start, open, close);
+        if (candidate) {
+          try {
+            const parsed: unknown = JSON.parse(candidate);
+            entries.push(...(Array.isArray(parsed) ? parsed : [parsed]));
+          } catch {
+            // An unrelated RSC value under the same key is not a release list.
+          }
+        }
+      }
+      from = start;
+    }
+  }
+  return [
+    ...new Set(
+      entries
+        .map(asRecord)
+        .filter(
+          (entry): entry is ArtificialAnalysisRow =>
+            entry !== null &&
+            typeof entry.slug === 'string' &&
+            /^[a-z0-9][a-z0-9-]*$/u.test(entry.slug) &&
+            readNumber(entry.intelligenceIndex) !== null &&
+            isArtificialAnalysisActiveRow(entry),
+        )
+        .map((entry) => entry.slug as string),
+    ),
+  ].toSorted();
+};
+
 /** Extract full model rows from model objects, selected details and lists. */
 export const extractArtificialAnalysisRscRows = (
   html: string,
@@ -1330,6 +1392,106 @@ export const excludedRunModeReason = (rawName: string): string | null => {
   return null;
 };
 
+/** Shared with the product layer, which gives such rows no product profile
+ * and keeps them out of frontier ranking (`isMinimalBesideLowExclusion`). */
+export const MINIMAL_WITH_LOW_EXCLUSION_REASON =
+  MINIMAL_BESIDE_LOW_EXCLUSION_REASON;
+
+/**
+ * The tier the source states for a row before `minimal` is read as `low`:
+ * the display-name tier, else the row's `effort` field. Non-reasoning wins
+ * over a tier named beside it, as in `parseEffort`.
+ */
+const statedSourceTier = (row: ArtificialAnalysisRow): string | null => {
+  const name = readRowField(row, ['name', 'shortName']);
+  if (typeof name === 'string') {
+    const tiers = (name.match(/\([^()]+\)/gu) ?? [])
+      .flatMap((parenthetical) => parenthetical.slice(1, -1).split(','))
+      .map((segment) => normalizeSourceEffort(segment))
+      .filter((tier): tier is string => tier !== null);
+    if (tiers.includes('non-reasoning')) return 'non-reasoning';
+    if (tiers[0] !== undefined) return tiers[0];
+  }
+  const value = readRowField(row, ['effort']);
+  const slug = typeof value === 'string' ? value : asRecord(value)?.slug;
+  return typeof slug === 'string' ? normalizeSourceEffort(slug) : null;
+};
+
+/**
+ * SPEC §4.4 rule 2 exception (user decision 2026-08-22): `minimal` is read as
+ * `low` unless the source also publishes `low` for the same model; then the
+ * `minimal` profile is EXCLUDED (scores and costs kept as evidence). Same
+ * rule as ARC Prize.
+ *
+ * A profile is `minimal` when any of its rows states `minimal` (name tier,
+ * else `effort` field), otherwise `low` when one states `low`. Two
+ * resolved profiles are the same model only if their canonical IDs are
+ * equal. When either is unresolved, they are the same model only if their
+ * display names are identical once the trailing parentheticals are removed
+ * (`Gemini Helium (Minimal)` and `Gemini Helium (Low)`), compared as written,
+ * so the rule holds before a model is registered. Returns each excluded
+ * profile key with the keys of its `low` siblings.
+ */
+const minimalWithLowProfiles = (
+  entries: readonly (readonly [string, RowObservation[]])[],
+): Map<string, string[]> => {
+  const profiles = entries.flatMap(([key, observations]) => {
+    const tiers = new Set(observations.map(({ row }) => statedSourceTier(row)));
+    const base = chooseObservation(observations);
+    const identity = base ? modelIdentity(base.row) : null;
+    if (!identity) return [];
+    return [
+      {
+        key,
+        tier: tiers.has('minimal')
+          ? 'minimal'
+          : tiers.has('low')
+            ? 'low'
+            : null,
+        canonical: identity.resolved.canonicalModelId,
+        name: stripTrailingConfiguration(identity.rawName),
+      },
+    ];
+  });
+  type Profile = (typeof profiles)[number];
+  const sameModel = (left: Profile, right: Profile) =>
+    left.canonical !== null && right.canonical !== null
+      ? left.canonical === right.canonical
+      : left.name === right.name;
+  const lows = profiles.filter(({ tier }) => tier === 'low');
+  const excluded = new Map<string, string[]>();
+  for (const minimal of profiles) {
+    if (minimal.tier !== 'minimal') continue;
+    const siblings = lows
+      .filter((low) => sameModel(minimal, low))
+      .map(({ key }) => key);
+    if (siblings.length > 0) excluded.set(minimal.key, siblings.toSorted());
+  }
+  return excluded;
+};
+
+/**
+ * A row of a `minimal` profile beside a `low` one: EXCLUDED with the shared
+ * reason (replacing a display-only reason such as the Index's) and without a
+ * source profile ID, since its tier collapses to `low` and the ID would
+ * otherwise name the `low` profile.
+ */
+const excludeAsMinimalBesideLow = <T extends CandidateResult | CostRecord>(
+  record: T,
+): T => ({
+  ...record,
+  model: { ...record.model, profileId: null },
+  inclusion: 'EXCLUDED',
+  exclusionReason: MINIMAL_WITH_LOW_EXCLUSION_REASON,
+});
+
+/** Undo `excludeAsMinimalBesideLow` on a stored row whose `low` sibling is
+ * gone: it is a plain `minimal` read as `low` again (profile ID re-resolved
+ * by the caller). */
+const includeAsLow = <T extends CandidateResult | CostRecord>(
+  record: T,
+): T => ({ ...record, inclusion: 'INCLUDED', exclusionReason: null });
+
 const rowFieldEffort = (row: ArtificialAnalysisRow): string | null => {
   const value = readRowField(row, ['effort']);
   const slug = typeof value === 'string' ? value : asRecord(value)?.slug;
@@ -1436,6 +1598,11 @@ const makeScoreCandidate = (
 const makeIntelligenceIndexCandidate = (
   observation: RowObservation,
   row: ArtificialAnalysisRow,
+  /** Set for a `minimal` profile beside a `low` one: both resolve to the
+   * same `low` profile ID, so the ID is built from the AA profile slug in its
+   * own `aa-slug--` namespace instead, and the excluded row is not dropped as
+   * a duplicate of the `low` row (or of another slug with the same name). */
+  besideLow = false,
 ): CandidateResult | null => {
   const identity = modelIdentity(row);
   const key = pageRowKey(row);
@@ -1444,11 +1611,12 @@ const makeIntelligenceIndexCandidate = (
   // An unresolved bare name carries its field tier, so two slugs sharing the
   // name with different effort fields stay apart. `--` cannot come out of
   // slugify, so the result cannot equal another name's slug.
-  const modelPart =
-    identity.resolved.profileId ??
-    (parseEffort(identity.rawName) === null && identity.effort !== null
-      ? `${slugify(identity.rawName)}--${slugify(identity.effort)}`
-      : slugify(identity.rawName));
+  const modelPart = besideLow
+    ? `aa-slug--${slugify(key)}`
+    : (identity.resolved.profileId ??
+      (parseEffort(identity.rawName) === null && identity.effort !== null
+        ? `${slugify(identity.rawName)}--${slugify(identity.effort)}`
+        : slugify(identity.rawName)));
   const benchmarkVersion = intelligenceIndexVersionFor(observation, row);
   return CandidateResultSchema.parse({
     schemaVersion: 'candidate-result-v1',
@@ -2105,11 +2273,14 @@ export const materializeArtificialAnalysisRsc = (
       );
   }
 
+  const minimalWithLow = minimalWithLowProfiles(activeEntries);
+
   const candidates: CandidateResult[] = [];
   const candidateIds = new Set<string>();
   for (const [key, observations] of activeEntries) {
     const base = chooseObservation(observations);
     if (!base) continue;
+    const firstCandidate = candidates.length;
     for (const mapping of SCORE_MAPPING) {
       const observation =
         chooseObservationWithField(
@@ -2159,6 +2330,7 @@ export const materializeArtificialAnalysisRsc = (
     const intelligenceIndex = makeIntelligenceIndexCandidate(
       intelligenceIndexObservation,
       intelligenceIndexObservation.row,
+      minimalWithLow.has(key),
     );
     if (intelligenceIndex && !candidateIds.has(intelligenceIndex.id)) {
       candidateIds.add(intelligenceIndex.id);
@@ -2256,12 +2428,16 @@ export const materializeArtificialAnalysisRsc = (
         briefcaseLeaderboardFilled.push(key);
       }
     }
+    if (minimalWithLow.has(key)) {
+      for (let index = firstCandidate; index < candidates.length; index += 1)
+        candidates[index] = excludeAsMinimalBesideLow(candidates[index]!);
+    }
   }
 
   const costsById = new Map<string, CostRecord>();
   let taskCostRows = 0;
   let tokenPriceRows = 0;
-  for (const [, observations] of activeEntries) {
+  for (const [key, observations] of activeEntries) {
     const observation =
       chooseObservation(observations, 'model-detail') ??
       chooseObservation(observations, 'models');
@@ -2288,7 +2464,10 @@ export const materializeArtificialAnalysisRsc = (
       output,
       intelligenceIndexVersionFor(observation, row),
     );
-    for (const record of records) {
+    for (const made of records) {
+      const record = minimalWithLow.has(key)
+        ? excludeAsMinimalBesideLow(made)
+        : made;
       if (!costsById.has(record.id)) {
         costsById.set(record.id, record);
         if (record.costType === 'MEASURED_TASK') taskCostRows += 1;
@@ -2452,6 +2631,21 @@ export const materializeArtificialAnalysisRsc = (
     `- \`/evaluations/atlas-finance-aa\` rows with a Pass Rate \`score\`: ${atlasFinance.pageRows}; equal to the candidate value: ${atlasFinance.matched}; without a candidate or with a different value: ${atlasFinance.mismatched.length ? atlasFinance.mismatched.join(', ') : 'none'}.`,
     '- Standalone evaluation, not part of the Intelligence Index. Headline Pass Rate: share of the attempts (100 tasks, three each) that meet every critical check and trigger no penalty. Rubric Score (partial credit) and the check-category and task-family breakdowns are not materialized.',
     '',
+    '## Minimal and Low of the same model',
+    '',
+    '- SPEC §4.4 rule 2 exception (user decision 2026-08-22, same rule as ARC Prize): when AA publishes both `minimal` and `low` for one model (the same canonical model when both resolve; otherwise the identical display name without trailing parentheticals), every row of the `minimal` profile (scores, Index and costs) is kept as EXCLUDED evidence with no profile ID, so the product never attributes it to the `low` profile. A `minimal` profile without a `low` sibling is still read as `low`.',
+    `- Profiles EXCLUDED: ${minimalWithLow.size}${
+      minimalWithLow.size
+        ? ` (${[...minimalWithLow]
+            .map(
+              ([key, siblings]) =>
+                `${slugify(key)}, low sibling ${siblings.map((sibling) => slugify(sibling)).join(', ')}`,
+            )
+            .toSorted()
+            .join('; ')})`
+        : ''
+    }.`,
+    '',
     ...decision.report,
     '## AA-Briefcase leaderboard join',
     '',
@@ -2474,6 +2668,12 @@ export const materializeArtificialAnalysisRsc = (
       activeEntries.map(([key, observations]) => [
         slugify(key),
         modelIdentity(chooseObservation(observations)!.row)?.effort ?? null,
+      ]),
+    ),
+    minimalWithLowProfiles: new Map(
+      [...minimalWithLow].map(([key, siblings]) => [
+        slugify(key),
+        siblings.map((sibling) => slugify(sibling)),
       ]),
     ),
     intelligenceIndexRows,
@@ -2780,9 +2980,11 @@ const retainArtificialAnalysisRows = (
       : null;
   };
   const currentIds = new Set(current.map(({ id }) => id));
+  // An EXCLUDED row (e.g. a `minimal` profile beside its `low` sibling)
+  // does not cover its canonical model and effort.
   const currentIdentities = new Set(
     current
-      .filter(isRetainable)
+      .filter((row) => isRetainable(row) && row.inclusion === 'INCLUDED')
       .map(identity)
       .filter((value): value is string => value !== null),
   );
@@ -2796,9 +2998,16 @@ const retainArtificialAnalysisRows = (
     ),
     resolveIdentity,
   );
+  // A `minimal` row kept beside its `low` sibling is evidence, not a
+  // competing measurement of that profile, so a current `low` row does not
+  // cover it.
   const retained = removed.rows.filter((row) => {
     const key = identity(row);
-    return key === null || !currentIdentities.has(key);
+    return (
+      key === null ||
+      isMinimalBesideLowExclusion(row) ||
+      !currentIdentities.has(key)
+    );
   });
   return {
     candidates: [...current, ...retained].toSorted((left, right) =>
@@ -2962,11 +3171,34 @@ export const materializeArtificialAnalysisSnapshot = (
   retention: ReturnType<typeof retainArtificialAnalysisSnapshotRows>;
 } => {
   const materialized = materializeArtificialAnalysisRsc(pages, api);
+  // SPEC §4.4 rule 2 is decided again for stored rows before the carry-forward
+  // coverage check: a `minimal` row whose profile has a `low` sibling today is
+  // excluded (and so kept beside the `low` row), and one excluded earlier is
+  // read as `low` again once the sibling is gone.
+  const besideLow = materialized.minimalWithLowProfiles;
+  const previous = previousCandidates.map((row) => {
+    const slug = retainedRowSlug(row.id);
+    if (slug === null) return row;
+    if (besideLow.has(slug))
+      return isMinimalBesideLowExclusion(row)
+        ? row
+        : excludeAsMinimalBesideLow(row);
+    return isMinimalBesideLowExclusion(row) ? includeAsLow(row) : row;
+  });
+  const identity = artificialAnalysisIdentity(
+    materialized.activeProfileEfforts,
+  );
   const retention = retainArtificialAnalysisSnapshotRows(
     materialized.candidates,
-    previousCandidates,
+    previous,
     materialized.activeProfileKeys,
-    artificialAnalysisIdentity(materialized.activeProfileEfforts),
+    (row) => {
+      const resolved = identity(row);
+      const slug = retainedRowSlug(row.id);
+      return slug !== null && besideLow.has(slug)
+        ? { ...resolved, profileId: null }
+        : resolved;
+    },
   );
   return { materialized, retention };
 };

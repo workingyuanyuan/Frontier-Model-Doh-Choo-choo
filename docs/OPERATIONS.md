@@ -175,7 +175,7 @@ RSI Bench 刷新先以瀏覽器核對 [榜單](https://labs.scale.com/leaderboar
 
 AI4Sci-Bench 刷新先以瀏覽器核對 [榜單](https://labs.scale.com/leaderboard/ai4sci) 的可見列數，再傳入 `--visual-row-count`。頁面列不標檔位，擷取器同次擷取主辦方 GitHub repository 的 `leaderboard_light.svg`，以模型名稱與分數（取到 0.1）配對每列的 effort 與 harness；同模型同分的組別依列出順序配對，並寫入 validation report。頁面與圖的列數不同、任一列配不到、方法說明的題數不是 100、分數超出 0–100 或頁面出現 variants 時，擷取器會停止：先確認 Scale 是否改版或 repository 圖尚未更新，再審核。
 
-Vals 的 index 也列出 Community 頁（`/community/<slug>`），`materialize:vals` 會一併擷取，鍵為 `community/<slug>`。核可的 SalesBench（`community/salesbench`）刷新後以瀏覽器核對 [頁面](https://www.vals.ai/community/salesbench) 表格標題「Systems (N)」等於 validation report 的列數；散點圖的「Showing all models (N)」可能較少，不作為核對依據。
+Vals 的 index 也列出 Community 頁（`/community/<slug>`），`materialize:vals` 會一併擷取，鍵為 `community/<slug>`。Vals 會輪換 index 上的連結：已核可、前一份快照有成績的頁面即使 index 不再連到它，仍以頁面網址照常擷取（2026-12-19 index 把 `community/salesbench` 換成 `community/recruiterbench`，SalesBench 頁面仍在），validation report 的「Approved pages no longer linked from the index」列出這些頁面；頁面真的下架時擷取失敗，不會讓成績無聲消失。另有已連結的頁面計分同一個 benchmark（改名或改版的 slug）時，不保留舊頁。核可的 SalesBench（`community/salesbench`）刷新後以瀏覽器核對 [頁面](https://www.vals.ai/community/salesbench) 表格標題「Systems (N)」等於 validation report 的列數；散點圖的「Showing all models (N)」可能較少，不作為核對依據。
 
 GBENCH 刷新先以瀏覽器打開 [Agentic Coding 榜](https://gertlabs.com/rankings?mode=agentic_coding)，核對可見列數（頁面只顯示前 100 列）後傳入 `--visual-row-count`。擷取器向 `/api/v1/global/rankings?mode=agentic_coding&limit=500` 取得完整名單：回傳列數必須少於 limit，前 100 列要與畫面列數一致，且每列頂層 GScore 必須等於 `agentic_coding.gscore`。API 對沒有 user agent 的請求回 403，所以擷取時送出通用的 `llm-bench-acquisition`。`custom/human` 與 `baseline/random` 不是模型，不物化。GScore 會隨新模型與新遊戲重新平衡，所以每次刷新舊模型的分數都可能變動，這是來源特性，刷新報告照常列出即可。
 
@@ -226,7 +226,7 @@ pnpm --filter @llm-bench/acquisition materialize:vendor-releases -- --openai-cap
 
 上述 AA、LiveBench、DeepSWE、Frontier Code 四個命令必須先核對渲染後頁面的可見母體數，並把實測值傳入。Artificial Analysis 的命令會組合 evaluation RSC、`/models` 與現役 profile 的
 `/models/<slug>` detail payload；`ARTIFICIAL_ANALYSIS_API_KEY` 僅從 gitignored
-`.env.local` 讀取，官方 API 失效時記錄 warning，不阻斷頁面管道。
+`.env.local` 讀取，官方 API 失效時記錄 warning，不阻斷頁面管道。現役 profile 原本只從圖表選單與 evaluation 清單找出；2026-12-19 發現有些模型只出現在每個 `/models/<slug>` 頁內嵌的 `releases` 清單（例如 Command A+、Mistral 5 Nano、Tencent Hy4 Flash，都有 Intelligence Index 卻一列都沒抓到），因此 `releases` 中有數值 Intelligence Index、未刪除且發布日不早於 2025-08-17 的模型，也會抓取其 detail 頁與各檔位頁。沒有 Index 的模型不抓。
 
 AA Decision Index（2026-12-16 起）：同一命令另擷取 `/evaluations/artificial-analysis-decision-index` 與六個組成評測頁，讀取頁面 payload 的 `contestants` 陣列。`--visual-decision-model-count` 是渲染後 Decision Index 頁 Models 選單「N of M models」中的 M（decision model 總數，語言模型不計入）；腳本比對 index 頁 `kind` 為 `decisionModel` 的 contestants 數，不符即停止。每項組成成績取自該評測自己的頁面，並與 index 頁同一欄位逐值核對，結果寫入 validation report 的「Decision Index and decision evaluations」一節（含未解析身分的名稱）。語言模型依名稱與 effort 後綴解析；decision model 只做名稱完全相同的對應，不帶 effort，例如「GPT-6 Luna (Decisions)」不會對到 GPT-6 Luna。未解析的名稱由使用者以官方證據登記，不阻斷匯入。
 
@@ -273,7 +273,7 @@ Frontier Code 來源有兩個不同的 benchmark：FrontierCode 2.0（`frontier-
 pnpm source:rerun <source-id> [--baseline=<目錄>] [materializer 參數，例如 --visual-row-count=<count>]
 ```
 
-命令先以本任務匯入前保存的來源目錄取代 `data/sources/<source-id>`，再執行該來源的 `materialize:*`（含來源變更監測），最後執行 `materialize:effort-reports` 寫回重跑時被拿掉的 C6 區段。直接重跑 materializer 時，監測比較的是第一次與第二次刷新，第一次已遺失的列不會出現在報告中。基準預設取 `artifacts/research/` 下當天最新、含該來源的 `import-baseline/`（`data/sources/<source-id>` 或 `sources/<source-id>`）；不是當天保存的基準要以 `--baseline` 明確指定。一個命令寫入多個來源（例如 `materialize:vendor-releases`）時，這些來源都會還原基準後重跑。
+命令先以本任務匯入前保存的來源目錄取代 `data/sources/<source-id>`，並還原 `data/source-monitoring/state/<source-id>.json`（基準旁有 `source-monitoring/state/<source-id>.json` 時用它，否則用 HEAD 的版本；HEAD 也沒有時刪除），再執行該來源的 `materialize:*`（含來源變更監測），最後執行 `materialize:effort-reports` 寫回重跑時被拿掉的 C6 區段。直接重跑 materializer 時，監測比較的是第一次與第二次刷新，第一次已遺失的列不會出現在報告中。基準預設取 `artifacts/research/` 下當天最新、含該來源的 `import-baseline/`（`data/sources/<source-id>` 或 `sources/<source-id>`）；不是當天保存的基準要以 `--baseline` 明確指定。一個命令寫入多個來源（例如 `materialize:vendor-releases`）時，這些來源都會還原基準後重跑。
 
 Chartography 先核對主榜的渲染列數，再傳入 `--visual-row-count=<count>`。解析器限定主榜區塊，逐列比對 `data-score` 與文字百分比；相關評測卡片及另一份成本圖資料不屬於該主榜快照。來源 HTML 保存於 artifact store，可由 `materialize:snapshots` 離線重建。
 

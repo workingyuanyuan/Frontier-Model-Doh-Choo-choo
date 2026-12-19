@@ -8,6 +8,7 @@ import {
 } from '@llm-bench/benchmark-data';
 
 import {
+  APPROVED_VALS_BENCHMARKS,
   VALS_INDEX_URL,
   VALS_SOURCE_ID,
   extractValsBenchmarkSlugs,
@@ -17,6 +18,7 @@ import {
   parseValsBenchmarkPage,
   type ParsedValsPage,
   valsPageUrl,
+  valsSlugsToMaterialize,
 } from './vals-materializer.js';
 import { writeValsSnapshot } from './vals-snapshot.js';
 import {
@@ -113,12 +115,19 @@ async function main() {
         'official benchmark index used to enumerate every page slug',
     },
   });
-  const slugs = extractValsBenchmarkSlugs(index.text);
-  if (slugs.length === 0) {
+  const indexSlugs = extractValsBenchmarkSlugs(index.text);
+  if (indexSlugs.length === 0) {
     throw new Error(
       'Vals benchmark index exposed no /benchmarks/<slug> or /community/<slug> links',
     );
   }
+  const previousSlugs = new Set(previousCandidates.map((row) => row.sourceUrl));
+  const { slugs, unlinkedApprovedSlugs } = valsSlugsToMaterialize(
+    indexSlugs,
+    Object.keys(APPROVED_VALS_BENCHMARKS).filter((slug) =>
+      previousSlugs.has(valsPageUrl(slug)),
+    ),
+  );
   const pageCaptures = await capturePagesInBatches({
     root,
     retrievedAt,
@@ -136,6 +145,7 @@ async function main() {
       observedAt: retrievedAt,
       indexEvidenceId: index.record.id,
       discoveredSlugs: slugs,
+      unlinkedApprovedSlugs,
     },
   );
 
@@ -144,7 +154,6 @@ async function main() {
       'Vals refresh produced no benchmark data; refusing to replace the snapshot',
     );
   }
-  const previousSlugs = new Set(previousCandidates.map((row) => row.sourceUrl));
   for (const page of pageCaptures) {
     if (
       (!page.parsed || Object.keys(page.parsed.rows).length === 0) &&
@@ -160,6 +169,7 @@ async function main() {
     sourceDirectory,
     retrievedAt,
     slugs,
+    unlinkedApprovedSlugs,
     indexRecord: index.record,
     pageRecords: pageCaptures.flatMap(({ slug, record, pageRecord }) => [
       { slug, record },
@@ -187,6 +197,7 @@ async function main() {
       ).length,
       unresolvedModels: result.unresolvedModels.length,
       newlyDiscoveredSlugs: result.newlyDiscoveredSlugs,
+      unlinkedApprovedSlugs,
     }),
   );
 }

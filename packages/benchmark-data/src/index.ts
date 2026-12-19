@@ -1,3 +1,9 @@
+import { isMinimalBesideLowExclusion } from './minimal-beside-low.js';
+
+export {
+  MINIMAL_BESIDE_LOW_EXCLUSION_REASON,
+  isMinimalBesideLowExclusion,
+} from './minimal-beside-low.js';
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -914,6 +920,13 @@ export const applyProductProfilePolicy = (
   return candidates.map((candidate) => {
     const modelId = candidate.model.canonicalModelId;
     if (modelId === null) return candidate;
+    // A `minimal` kept beside its `low` sibling (SPEC §4.4 rule 2) reads as
+    // `low` everywhere else, so it gets no product profile at all.
+    if (isMinimalBesideLowExclusion(candidate))
+      return CandidateResultSchema.parse({
+        ...candidate,
+        model: { ...candidate.model, profileId: null },
+      });
 
     const decision = decideProductEffort(
       candidate,
@@ -998,6 +1011,11 @@ export const applyProductProfilePolicyToCosts = (
     const modelId =
       cost.model.canonicalModelId ?? matches?.values().next().value ?? null;
     if (modelId === null) return cost;
+    if (isMinimalBesideLowExclusion(cost))
+      return CostRecordSchema.parse({
+        ...cost,
+        model: { ...cost.model, canonicalModelId: modelId, profileId: null },
+      });
 
     const matching =
       candidatesByMatch.get(
