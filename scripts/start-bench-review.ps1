@@ -15,10 +15,18 @@ function Test-ReviewSite {
 
   try {
     $response = Invoke-WebRequest -Uri $Url -UseBasicParsing -Method Get -TimeoutSec 2
-    return $response.StatusCode -ge 200 -and $response.StatusCode -lt 400
   } catch {
+    # An HTTP error still means a server is already listening on this port.
+    if ($_.Exception.Response) {
+      throw "The server at $Url returned HTTP $([int]$_.Exception.Response.StatusCode). Check its logs or choose a different port."
+    }
     return $false
   }
+
+  if ($response.Content -notmatch '<title>FM-DCC\b') {
+    throw "Another site is running at $Url. Stop it or choose a different port."
+  }
+  return $true
 }
 
 if (-not (Get-Command pnpm -ErrorAction SilentlyContinue)) {
@@ -32,6 +40,16 @@ if (Test-ReviewSite -Url $reviewUrl) {
   Write-Host "LLM Bench is already running at $reviewUrl"
   Start-Process $reviewUrl
   exit 0
+}
+
+pnpm install --frozen-lockfile
+if ($LASTEXITCODE -ne 0) {
+  throw 'Could not install the dashboard dependencies.'
+}
+
+pnpm --filter @llm-bench/benchmark-data build
+if ($LASTEXITCODE -ne 0) {
+  throw 'Could not build the benchmark-data package.'
 }
 
 $env:PORT = $Port.ToString()

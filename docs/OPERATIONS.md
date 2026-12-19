@@ -476,18 +476,22 @@ Agent 必須先完成所有可由 repository、artifact 或公開來源裁決的
 
 **順序不可調換**：`pnpm e2e` 的 `webServer` 以 `scripts/serve-static.mjs` 服務靜態匯出產物 `apps/bench/out`，因此必須排在 production build 之後。乾淨 checkout 下先跑 e2e 會因缺少該目錄而失敗。
 
+Linux 若缺少 Chromium 所需的系統函式庫，請將下方的瀏覽器安裝命令改為 `pnpm exec playwright install --with-deps chromium`，可能需要 sudo 權限。
+
 ```bash
 pnpm install --frozen-lockfile
 pnpm format        # prettier --check，只檢查不自動修改
-pnpm format:write  # 需要自動修排版時使用
 pnpm lint          # eslint 語法與型別規則檢查
 pnpm typecheck     # turbo 跨套件型別檢查
-pnpm test          # vitest 單元測試
+pnpm test          # Node.js 腳本測試與各套件的 Vitest 測試
 pnpm data:verify-fresh  # 不寫入檔案，以已提交的 generatedAt 重算 frontier、audit 與產品並比對工作區檔案
 pnpm --filter @llm-bench/bench build  # Next.js 靜態生產建置
+pnpm exec playwright install chromium  # 首次執行或更新 Playwright 後需要
 pnpm e2e           # playwright 端對端測試（必須排在 build 之後）
 pnpm audit --audit-level high  # CI 的相依套件公告門檻
 ```
+
+若 `pnpm format` 回報排版問題，可另行執行 `pnpm format:write`。此命令會改寫檔案，請檢查差異後再提交。
 
 ### Release Receipt、Stop Hook 與 CI 檢查分工
 

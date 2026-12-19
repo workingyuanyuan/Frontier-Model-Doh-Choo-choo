@@ -1,6 +1,6 @@
 import test, { describe, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { connect } from 'node:net';
 import { mkdtemp, rm, writeFile, mkdir } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -153,6 +153,17 @@ describe('scripts/serve-static.mjs integration tests', () => {
   test('spawns actual server on dynamically assigned port and stays running', () => {
     assert.ok(serverInstance.port > 0);
     assert.equal(serverInstance.child.exitCode, null);
+  });
+
+  test('reports a missing export before advertising a ready server', () => {
+    const result = spawnSync(
+      process.execPath,
+      ['scripts/serve-static.mjs', join(tempBaseDir, 'missing'), '0'],
+      { encoding: 'utf8', timeout: 5000 },
+    );
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /pnpm --filter @llm-bench\/bench build/);
+    assert.doesNotMatch(result.stdout, /Serving/);
   });
 
   test('malformed raw HTTP paths -> 400 then valid -> 200 on same process', async () => {

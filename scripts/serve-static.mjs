@@ -166,6 +166,13 @@ const isMain =
   })();
 
 if (isMain) {
+  if (!(await stat(join(root, 'index.html')).catch(() => null))?.isFile()) {
+    console.error(
+      `Missing ${join(root, 'index.html')}. Run pnpm --filter @llm-bench/bench build first.`,
+    );
+    process.exit(1);
+  }
+
   const server = createStaticServer(root);
   server.listen(port, '127.0.0.1', () => {
     const address = server.address();
