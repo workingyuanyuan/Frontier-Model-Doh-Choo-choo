@@ -1,6 +1,6 @@
 {
   "catalog": null,
-  "checkedAt": "2026-12-19T04:54:43.025Z",
+  "checkedAt": "2026-12-20T11:29:24.024Z",
   "evidence": null,
   "schemaVersion": "source-monitor-state-v1",
   "snapshot": {
@@ -266,6 +266,7 @@
           "google-gemini-4-carbon",
           "google-gemini-4-hydrogen",
           "google-gemini-4-neon",
+          "google-gemini-helium",
           "meta-muse-spark-open",
           "meta-muse-wonder",
           "mistral-mistral-large-4",
@@ -486,7 +487,7 @@
         "versions": ["2.0"]
       }
     ],
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "sourceId": "frontier-code"
   }
 }

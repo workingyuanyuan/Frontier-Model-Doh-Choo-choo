@@ -7218,7 +7218,7 @@
       "rawName": "Beam 1.0"
     },
     "normalizedScore": 1.9900000000000002,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -7270,7 +7270,7 @@
       "rawName": "Beam 1.0"
     },
     "normalizedScore": 0,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -7322,7 +7322,7 @@
       "rawName": "Beam 1.0"
     },
     "normalizedScore": 3.4099999999999997,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -7374,7 +7374,7 @@
       "rawName": "Beam 1.0"
     },
     "normalizedScore": 0.83,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -7426,7 +7426,7 @@
       "rawName": "Beam 1.0"
     },
     "normalizedScore": 0,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -7478,7 +7478,7 @@
       "rawName": "Beam 1.0"
     },
     "normalizedScore": 2.69,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -7530,7 +7530,7 @@
       "rawName": "Claude Fable 5.1"
     },
     "normalizedScore": 26.58,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -7582,7 +7582,7 @@
       "rawName": "Claude Fable 5.1"
     },
     "normalizedScore": 21.21,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -7634,7 +7634,7 @@
       "rawName": "Claude Fable 5.1"
     },
     "normalizedScore": 32.98,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -7686,7 +7686,7 @@
       "rawName": "Claude Fable 5.1"
     },
     "normalizedScore": 22.25,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -7738,7 +7738,7 @@
       "rawName": "Claude Fable 5.1"
     },
     "normalizedScore": 34.03,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -7790,7 +7790,7 @@
       "rawName": "Claude Fable 5.2"
     },
     "normalizedScore": 46.239999999999995,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -7842,7 +7842,7 @@
       "rawName": "Claude Fable 5.2"
     },
     "normalizedScore": 35.260000000000005,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -7894,7 +7894,7 @@
       "rawName": "Claude Fable 5.2"
     },
     "normalizedScore": 48.230000000000004,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -7946,7 +7946,7 @@
       "rawName": "Claude Fable 5.2"
     },
     "normalizedScore": 38.78,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -7998,7 +7998,7 @@
       "rawName": "Claude Fable 5.2"
     },
     "normalizedScore": 50.18,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -8050,7 +8050,7 @@
       "rawName": "Claude Haiku 5.5"
     },
     "normalizedScore": 19.27,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -8102,7 +8102,7 @@
       "rawName": "Claude Haiku 5.5"
     },
     "normalizedScore": 10.59,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -8154,7 +8154,7 @@
       "rawName": "Claude Haiku 5.5"
     },
     "normalizedScore": 28.93,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -8206,7 +8206,7 @@
       "rawName": "Claude Haiku 5.5"
     },
     "normalizedScore": 14.05,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -8258,7 +8258,7 @@
       "rawName": "Claude Haiku 5.5"
     },
     "normalizedScore": 22.919999999999998,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -8310,7 +8310,7 @@
       "rawName": "Claude Opus 4.8"
     },
     "normalizedScore": 11.1,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -8362,7 +8362,7 @@
       "rawName": "Claude Opus 4.8"
     },
     "normalizedScore": 9.790000000000001,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -8414,7 +8414,7 @@
       "rawName": "Claude Opus 4.8"
     },
     "normalizedScore": 15.32,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -8466,7 +8466,7 @@
       "rawName": "Claude Opus 4.8"
     },
     "normalizedScore": 11.26,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -8518,7 +8518,7 @@
       "rawName": "Claude Opus 4.8"
     },
     "normalizedScore": 14.87,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -8570,7 +8570,7 @@
       "rawName": "Claude Opus 5.5"
     },
     "normalizedScore": 36.27,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -8622,7 +8622,7 @@
       "rawName": "Claude Opus 5.5"
     },
     "normalizedScore": 14.85,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -8674,7 +8674,7 @@
       "rawName": "Claude Opus 5.5"
     },
     "normalizedScore": 47.339999999999996,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -8726,7 +8726,7 @@
       "rawName": "Claude Opus 5.5"
     },
     "normalizedScore": 31.430000000000003,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -8778,7 +8778,7 @@
       "rawName": "Claude Opus 5.5"
     },
     "normalizedScore": 44.72,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -8830,7 +8830,7 @@
       "rawName": "Claude Opus 5"
     },
     "normalizedScore": 28.13,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -8882,7 +8882,7 @@
       "rawName": "Claude Opus 5"
     },
     "normalizedScore": 19.32,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -8934,7 +8934,7 @@
       "rawName": "Claude Opus 5"
     },
     "normalizedScore": 27.200000000000003,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -8986,7 +8986,7 @@
       "rawName": "Claude Opus 5"
     },
     "normalizedScore": 24.560000000000002,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -9038,7 +9038,7 @@
       "rawName": "Claude Opus 5"
     },
     "normalizedScore": 27.38,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -9090,7 +9090,7 @@
       "rawName": "Claude Sonnet 5.5"
     },
     "normalizedScore": 22.95,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -9142,7 +9142,7 @@
       "rawName": "Claude Sonnet 5.5"
     },
     "normalizedScore": 9.66,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -9194,7 +9194,7 @@
       "rawName": "Claude Sonnet 5.5"
     },
     "normalizedScore": 42.24,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -9246,7 +9246,7 @@
       "rawName": "Claude Sonnet 5.5"
     },
     "normalizedScore": 14.96,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -9298,7 +9298,7 @@
       "rawName": "Claude Sonnet 5.5"
     },
     "normalizedScore": 36.5,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -9350,7 +9350,7 @@
       "rawName": "DeepSeek V4.1 Flash 1017"
     },
     "normalizedScore": 19.78,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -9402,7 +9402,7 @@
       "rawName": "DeepSeek V4.1 Flash 1017"
     },
     "normalizedScore": 17.32,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -9454,7 +9454,7 @@
       "rawName": "DeepSeek V4.1 Flash 1017"
     },
     "normalizedScore": 20.19,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -9506,7 +9506,7 @@
       "rawName": "Gemini 4 Argon"
     },
     "normalizedScore": 27.63,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -9558,7 +9558,7 @@
       "rawName": "Gemini 4 Argon"
     },
     "normalizedScore": 22.41,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -9610,7 +9610,7 @@
       "rawName": "Gemini 4 Argon"
     },
     "normalizedScore": 24.43,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -9662,7 +9662,7 @@
       "rawName": "Gemini 4 Carbon"
     },
     "normalizedScore": 42.620000000000005,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -9714,7 +9714,7 @@
       "rawName": "Gemini 4 Carbon"
     },
     "normalizedScore": 31.53,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -9766,7 +9766,7 @@
       "rawName": "Gemini 4 Carbon"
     },
     "normalizedScore": 40.9,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -9818,7 +9818,7 @@
       "rawName": "Gemini 4 Hydrogen"
     },
     "normalizedScore": 38.23,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -9870,7 +9870,7 @@
       "rawName": "Gemini 4 Hydrogen"
     },
     "normalizedScore": 10.52,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -9922,7 +9922,7 @@
       "rawName": "Gemini 4 Hydrogen"
     },
     "normalizedScore": 28.21,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -9974,7 +9974,7 @@
       "rawName": "Gemini 4 Hydrogen"
     },
     "normalizedScore": 38.87,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -10026,7 +10026,7 @@
       "rawName": "Gemini 4 Neon"
     },
     "normalizedScore": 46.239999999999995,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -10078,7 +10078,7 @@
       "rawName": "Gemini 4 Neon"
     },
     "normalizedScore": 27.41,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -10130,7 +10130,7 @@
       "rawName": "Gemini 4 Neon"
     },
     "normalizedScore": 38.16,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -10182,7 +10182,7 @@
       "rawName": "Gemini 4 Neon"
     },
     "normalizedScore": 44.83,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -10234,7 +10234,7 @@
       "rawName": "Gemini Helium"
     },
     "normalizedScore": 32.89,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -10286,7 +10286,7 @@
       "rawName": "Gemini Helium"
     },
     "normalizedScore": 7.91,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -10338,7 +10338,7 @@
       "rawName": "Gemini Helium"
     },
     "normalizedScore": 22.27,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -10390,7 +10390,7 @@
       "rawName": "Gemini Helium"
     },
     "normalizedScore": 36.96,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -10442,7 +10442,7 @@
       "rawName": "GLM 5.3 Flash"
     },
     "normalizedScore": 12.86,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -10494,7 +10494,7 @@
       "rawName": "GLM 5.3 Flash"
     },
     "normalizedScore": 8.01,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -10546,7 +10546,7 @@
       "rawName": "GLM 5.3 Flash"
     },
     "normalizedScore": 14.95,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -10598,7 +10598,7 @@
       "rawName": "GLM 5.3"
     },
     "normalizedScore": 18.02,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -10650,7 +10650,7 @@
       "rawName": "GLM 5.3"
     },
     "normalizedScore": 14.360000000000001,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -10702,7 +10702,7 @@
       "rawName": "GLM 5.3"
     },
     "normalizedScore": 20.150000000000002,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -10754,7 +10754,7 @@
       "rawName": "GPT-5.5"
     },
     "normalizedScore": 19.67,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -10806,7 +10806,7 @@
       "rawName": "GPT-5.5"
     },
     "normalizedScore": 7.32,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -10858,7 +10858,7 @@
       "rawName": "GPT-5.5"
     },
     "normalizedScore": 14.649999999999999,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -10910,7 +10910,7 @@
       "rawName": "GPT-5.5"
     },
     "normalizedScore": 23.62,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -10962,7 +10962,7 @@
       "rawName": "GPT-5.6 Sol"
     },
     "normalizedScore": 24.85,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -11014,7 +11014,7 @@
       "rawName": "GPT-5.6 Sol"
     },
     "normalizedScore": 12.91,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -11066,7 +11066,7 @@
       "rawName": "GPT-5.6 Sol"
     },
     "normalizedScore": 28.89,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -11118,7 +11118,7 @@
       "rawName": "GPT-5.6 Sol"
     },
     "normalizedScore": 20.02,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -11170,7 +11170,7 @@
       "rawName": "GPT-5.6 Sol"
     },
     "normalizedScore": 25.019999999999996,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -11222,7 +11222,7 @@
       "rawName": "GPT-6.1 Sol"
     },
     "normalizedScore": 35.089999999999996,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -11274,7 +11274,7 @@
       "rawName": "GPT-6.1 Sol"
     },
     "normalizedScore": 25.740000000000002,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -11326,7 +11326,7 @@
       "rawName": "GPT-6.1 Sol"
     },
     "normalizedScore": 39.65,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -11378,7 +11378,7 @@
       "rawName": "GPT-6.1 Sol"
     },
     "normalizedScore": 30.270000000000003,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -11430,7 +11430,7 @@
       "rawName": "GPT-6.1 Sol"
     },
     "normalizedScore": 33.03,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -11482,7 +11482,7 @@
       "rawName": "GPT-6.2 Astra"
     },
     "normalizedScore": 43.56,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -11534,7 +11534,7 @@
       "rawName": "GPT-6.2 Astra"
     },
     "normalizedScore": 38.07,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -11586,7 +11586,7 @@
       "rawName": "GPT-6.2 Astra"
     },
     "normalizedScore": 44.190000000000005,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -11638,7 +11638,7 @@
       "rawName": "GPT-6.2 Astra"
     },
     "normalizedScore": 42.199999999999996,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -11690,7 +11690,7 @@
       "rawName": "GPT-6.2 Astra"
     },
     "normalizedScore": 44.12,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -11742,7 +11742,7 @@
       "rawName": "GPT-6.2 Sol"
     },
     "normalizedScore": 39.72,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -11794,7 +11794,7 @@
       "rawName": "GPT-6.2 Sol"
     },
     "normalizedScore": 33.14,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -11846,7 +11846,7 @@
       "rawName": "GPT-6.2 Sol"
     },
     "normalizedScore": 43.76,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -11898,7 +11898,7 @@
       "rawName": "GPT-6.2 Sol"
     },
     "normalizedScore": 38.29,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -11950,7 +11950,7 @@
       "rawName": "GPT-6.2 Sol"
     },
     "normalizedScore": 39.78,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -12002,7 +12002,7 @@
       "rawName": "GPT-6.3 Astra"
     },
     "normalizedScore": 39.34,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -12054,7 +12054,7 @@
       "rawName": "GPT-6.3 Astra"
     },
     "normalizedScore": 18.29,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -12106,7 +12106,7 @@
       "rawName": "GPT-6.3 Astra"
     },
     "normalizedScore": 44.12,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -12158,7 +12158,7 @@
       "rawName": "GPT-6.3 Astra"
     },
     "normalizedScore": 35.3,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -12210,7 +12210,7 @@
       "rawName": "GPT-6.3 Astra"
     },
     "normalizedScore": 43.9,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -12262,7 +12262,7 @@
       "rawName": "GPT-6 Astra"
     },
     "normalizedScore": 38.83,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -12314,7 +12314,7 @@
       "rawName": "GPT-6 Astra"
     },
     "normalizedScore": 31.11,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -12366,7 +12366,7 @@
       "rawName": "GPT-6 Astra"
     },
     "normalizedScore": 44.019999999999996,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -12418,7 +12418,7 @@
       "rawName": "GPT-6 Astra"
     },
     "normalizedScore": 37.29,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -12470,7 +12470,7 @@
       "rawName": "GPT-6 Astra"
     },
     "normalizedScore": 41.69,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -12522,7 +12522,7 @@
       "rawName": "GPT-6 Luna"
     },
     "normalizedScore": 16.5,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -12574,7 +12574,7 @@
       "rawName": "GPT-6 Luna"
     },
     "normalizedScore": 4.05,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -12626,7 +12626,7 @@
       "rawName": "GPT-6 Luna"
     },
     "normalizedScore": 22.74,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -12678,7 +12678,7 @@
       "rawName": "GPT-6 Luna"
     },
     "normalizedScore": 16.12,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -12730,7 +12730,7 @@
       "rawName": "GPT-6 Luna"
     },
     "normalizedScore": 18.44,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -12782,7 +12782,7 @@
       "rawName": "GPT-6 Sol"
     },
     "normalizedScore": 23.34,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -12834,7 +12834,7 @@
       "rawName": "GPT-6 Sol"
     },
     "normalizedScore": 10.489999999999998,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -12886,7 +12886,7 @@
       "rawName": "GPT-6 Sol"
     },
     "normalizedScore": 34.910000000000004,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -12938,7 +12938,7 @@
       "rawName": "GPT-6 Sol"
     },
     "normalizedScore": 22.05,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -12990,7 +12990,7 @@
       "rawName": "GPT-6 Sol"
     },
     "normalizedScore": 30.45,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -13042,7 +13042,7 @@
       "rawName": "Grok 4.7"
     },
     "normalizedScore": 26.540000000000003,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -13094,7 +13094,7 @@
       "rawName": "Grok 4.7"
     },
     "normalizedScore": 21.060000000000002,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -13146,7 +13146,7 @@
       "rawName": "Grok 4.7"
     },
     "normalizedScore": 26.07,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -13198,7 +13198,7 @@
       "rawName": "Grok 4.7"
     },
     "normalizedScore": 28.9,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -13250,7 +13250,7 @@
       "rawName": "Inkling 2 Small"
     },
     "normalizedScore": 22.27,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -13302,7 +13302,7 @@
       "rawName": "Inkling 2 Small"
     },
     "normalizedScore": 15.57,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -13354,7 +13354,7 @@
       "rawName": "Inkling 2 Small"
     },
     "normalizedScore": 22.57,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -13406,7 +13406,7 @@
       "rawName": "Inkling 2 Small"
     },
     "normalizedScore": 19.13,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -13458,7 +13458,7 @@
       "rawName": "Inkling 2 Small"
     },
     "normalizedScore": 17.43,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -13510,7 +13510,7 @@
       "rawName": "Inkling 2 Small"
     },
     "normalizedScore": 20.68,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -13562,7 +13562,7 @@
       "rawName": "Inkling Small"
     },
     "normalizedScore": 1.78,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -13614,7 +13614,7 @@
       "rawName": "Inkling Small"
     },
     "normalizedScore": 3.9600000000000004,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -13666,7 +13666,7 @@
       "rawName": "Kimi K3.1 Pro"
     },
     "normalizedScore": 17.51,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -13718,7 +13718,7 @@
       "rawName": "Kimi K3.1 Pro"
     },
     "normalizedScore": 12.86,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -13770,7 +13770,7 @@
       "rawName": "Kimi K3.1 Pro"
     },
     "normalizedScore": 19.89,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -13822,7 +13822,7 @@
       "rawName": "Kimi K3"
     },
     "normalizedScore": 18.85,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -13874,7 +13874,7 @@
       "rawName": "Kimi K3"
     },
     "normalizedScore": 11.32,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -13926,7 +13926,7 @@
       "rawName": "Kimi K3"
     },
     "normalizedScore": 18.43,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -13978,7 +13978,7 @@
       "rawName": "Mistral Large 4"
     },
     "normalizedScore": 19.650000000000002,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -14030,7 +14030,7 @@
       "rawName": "Mistral Large 4"
     },
     "normalizedScore": 9.5,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -14082,7 +14082,7 @@
       "rawName": "Mistral Large 4"
     },
     "normalizedScore": 8.780000000000001,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -14134,7 +14134,7 @@
       "rawName": "Muse Spark Open"
     },
     "normalizedScore": 4.15,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -14186,7 +14186,7 @@
       "rawName": "Muse Spark Open"
     },
     "normalizedScore": 0.42,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -14238,7 +14238,7 @@
       "rawName": "Muse Spark Open"
     },
     "normalizedScore": 1.63,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -14290,7 +14290,7 @@
       "rawName": "Muse Spark Open"
     },
     "normalizedScore": 6.460000000000001,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -14342,7 +14342,7 @@
       "rawName": "Muse Wonder 1.0"
     },
     "normalizedScore": 24.92,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -14394,7 +14394,7 @@
       "rawName": "Muse Wonder 1.0"
     },
     "normalizedScore": 21.6,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -14446,7 +14446,7 @@
       "rawName": "Muse Wonder 1.0"
     },
     "normalizedScore": 23.919999999999998,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -14498,7 +14498,7 @@
       "rawName": "Muse Wonder 1.0"
     },
     "normalizedScore": 25.319999999999997,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -14550,7 +14550,7 @@
       "rawName": "SWE-1.6"
     },
     "normalizedScore": 1.34,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -14602,7 +14602,7 @@
       "rawName": "SWE-1.7"
     },
     "normalizedScore": 15.509999999999998,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -14654,7 +14654,7 @@
       "rawName": "SWE-2.1"
     },
     "normalizedScore": 30.5,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -14706,7 +14706,7 @@
       "rawName": "SWE-2.1"
     },
     "normalizedScore": 16.7,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -14758,7 +14758,7 @@
       "rawName": "SWE-2.1"
     },
     "normalizedScore": 41.3,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -14810,7 +14810,7 @@
       "rawName": "SWE-2.1"
     },
     "normalizedScore": 26.1,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -14862,7 +14862,7 @@
       "rawName": "SWE-2.1"
     },
     "normalizedScore": 37.4,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -14914,7 +14914,7 @@
       "rawName": "SWE-2 Flash"
     },
     "normalizedScore": 23.169999999999998,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -14966,7 +14966,7 @@
       "rawName": "SWE-2 Flash"
     },
     "normalizedScore": 24,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -15018,7 +15018,7 @@
       "rawName": "SWE-2"
     },
     "normalizedScore": 24.07,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -15070,7 +15070,7 @@
       "rawName": "SWE-2"
     },
     "normalizedScore": 23.990000000000002,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
@@ -15122,7 +15122,7 @@
       "rawName": "SWE-2"
     },
     "normalizedScore": 16.2,
-    "observedAt": "2026-12-19T04:54:42.743Z",
+    "observedAt": "2026-12-20T11:29:23.701Z",
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,

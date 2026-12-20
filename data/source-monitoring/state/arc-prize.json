@@ -1,6 +1,6 @@
 {
   "catalog": null,
-  "checkedAt": "2026-12-19T04:55:08.540Z",
+  "checkedAt": "2026-12-20T11:29:51.246Z",
   "evidence": null,
   "schemaVersion": "source-monitor-state-v1",
   "snapshot": {
@@ -745,7 +745,7 @@
         "versions": ["ARC-AGI-2-v2_Semi_Private"]
       }
     ],
-    "observedAt": "2026-12-19T04:55:06.150Z",
+    "observedAt": "2026-12-20T11:29:47.310Z",
     "sourceId": "arc-prize"
   }
 }

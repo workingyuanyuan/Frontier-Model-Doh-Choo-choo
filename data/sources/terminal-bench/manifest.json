@@ -16,9 +16,9 @@
     "rows[].metrics.accuracy": "rawScore / normalizedScore",
     "rows[].metrics.n_trials": "profile.attempts"
   },
-  "lastVerifiedAt": "2026-12-19T04:55:40.974Z",
+  "lastVerifiedAt": "2026-12-20T11:30:24.138Z",
   "notes": [
-    "73 configurations / 60 models; every configuration is retained.",
+    "74 configurations / 61 models; every configuration is retained.",
     "Terminal-Bench 4.1 regrades the 4.0 tasks with hardened verifiers.",
     "Source effort none stays null. Tokens and cost are not materialized."
   ],

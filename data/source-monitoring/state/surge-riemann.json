@@ -97,7 +97,7 @@
       "version": null
     }
   ],
-  "checkedAt": "2026-12-19T04:54:54.914Z",
+  "checkedAt": "2026-12-20T11:29:35.041Z",
   "evidence": {
     "artifactPath": "artifacts/sha256/17/1724352c95861e9202e469f19d787efef5b460b1c29e3c6d668b6cb65769aac2.html",
     "byteLength": 1410164,
@@ -109,7 +109,7 @@
     },
     "method": "DOM",
     "requestUrl": "https://surgehq.ai/benchmarks",
-    "retrievedAt": "2026-12-19T04:54:54.914Z",
+    "retrievedAt": "2026-12-20T11:29:35.041Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:1724352c95861e9202e469f19d787efef5b460b1c29e3c6d668b6cb65769aac2",
     "sourceId": "surge-riemann"
@@ -148,6 +148,7 @@
           "google-gemini-4-carbon",
           "google-gemini-4-hydrogen",
           "google-gemini-4-neon",
+          "google-gemini-helium",
           "meta-muse-ember",
           "meta-muse-glimmer",
           "meta-muse-spark-1-1",
@@ -323,7 +324,7 @@
         "versions": ["(unknown)", "v1.1"]
       }
     ],
-    "observedAt": "2026-12-19T04:54:54.698Z",
+    "observedAt": "2026-12-20T11:29:34.823Z",
     "sourceId": "surge-riemann"
   }
 }

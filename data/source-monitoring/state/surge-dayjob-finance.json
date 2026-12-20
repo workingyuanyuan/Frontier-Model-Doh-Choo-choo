@@ -97,7 +97,7 @@
       "version": null
     }
   ],
-  "checkedAt": "2026-12-19T04:54:56.493Z",
+  "checkedAt": "2026-12-20T11:29:37.686Z",
   "evidence": {
     "artifactPath": "artifacts/sha256/17/1724352c95861e9202e469f19d787efef5b460b1c29e3c6d668b6cb65769aac2.html",
     "byteLength": 1410164,
@@ -109,7 +109,7 @@
     },
     "method": "DOM",
     "requestUrl": "https://surgehq.ai/benchmarks",
-    "retrievedAt": "2026-12-19T04:54:56.493Z",
+    "retrievedAt": "2026-12-20T11:29:37.686Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:1724352c95861e9202e469f19d787efef5b460b1c29e3c6d668b6cb65769aac2",
     "sourceId": "surge-dayjob-finance"
@@ -143,6 +143,7 @@
           "google-gemini-4-carbon",
           "google-gemini-4-hydrogen",
           "google-gemini-4-neon",
+          "google-gemini-helium",
           "meta-muse-ember",
           "meta-muse-glimmer",
           "meta-muse-spark-1-2",
@@ -291,7 +292,7 @@
         "versions": ["(unknown)"]
       }
     ],
-    "observedAt": "2026-12-19T04:54:56.261Z",
+    "observedAt": "2026-12-20T11:29:36.442Z",
     "sourceId": "surge-dayjob-finance"
   }
 }

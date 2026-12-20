@@ -11,7 +11,7 @@
     },
     "method": "DOM",
     "requestUrl": "https://surgehq.ai/benchmarks/complex-constraints",
-    "retrievedAt": "2026-12-19T04:54:51.382Z",
+    "retrievedAt": "2026-12-20T11:29:31.521Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:886f96e3d1acc0ccb02b236a8bba44bcf78e0ff6dd04fce96f73c4bd176f579a",
     "sourceId": "surge-complex-constraints"

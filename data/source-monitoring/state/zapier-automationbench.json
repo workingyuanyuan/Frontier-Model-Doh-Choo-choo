@@ -1,6 +1,6 @@
 {
   "catalog": null,
-  "checkedAt": "2026-12-19T04:55:11.871Z",
+  "checkedAt": "2026-12-20T11:29:54.332Z",
   "evidence": null,
   "schemaVersion": "source-monitor-state-v1",
   "snapshot": {
@@ -380,6 +380,7 @@
           "google-gemini-4-carbon",
           "google-gemini-4-hydrogen",
           "google-gemini-4-neon",
+          "google-gemini-helium",
           "moonshot-kimi-k3-1-pro",
           "openai-gpt-5-4",
           "openai-gpt-5-5",
@@ -652,7 +653,7 @@
         "versions": ["1.5.3"]
       }
     ],
-    "observedAt": "2026-12-19T04:55:09.875Z",
+    "observedAt": "2026-12-20T11:29:52.571Z",
     "sourceId": "zapier-automationbench"
   }
 }

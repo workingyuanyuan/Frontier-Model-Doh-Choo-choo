@@ -18,7 +18,7 @@
     },
     "method": "EMBEDDED_JSON",
     "requestUrl": "https://framerusercontent.com/sites/4WTSl4BNjd1q9QFEFibC6h/MNsf504AbrREP6SvJr34fgVxXDRwbazdBMGdg53E1is.DkO_CD_b.mjs",
-    "retrievedAt": "2026-12-19T04:55:09.875Z",
+    "retrievedAt": "2026-12-20T11:29:52.571Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:46e814cc9947f4c0fa5492b4dbb3ff4f7f34a0028d53e43d9be0714076a17dbf",
     "sourceId": "zapier-automationbench"
@@ -36,7 +36,7 @@
     },
     "method": "DOM",
     "requestUrl": "https://zapier.com/benchmarks",
-    "retrievedAt": "2026-12-19T04:55:09.875Z",
+    "retrievedAt": "2026-12-20T11:29:52.571Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:d5a942ec6b6cecba40c5f897c00f95f2dd5b9a3651a19b8de39e1cb35870d9c9",
     "sourceId": "zapier-automationbench"

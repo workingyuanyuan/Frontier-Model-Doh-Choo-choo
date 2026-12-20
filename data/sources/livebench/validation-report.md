@@ -48,6 +48,22 @@ LiveBench now publishes two generations. Release 2026-12-16 (LiveBench 2.0) supp
 - `ox-alpha-max`
 - `smaug-agentic`
 
+## Visible comparison
+
+- LiveBench 2.0 rendered leaderboard rows: 34; table rows: 34.
+- LiveBench 1.0 release 2026-06-25 rendered rows with Include finetunes enabled: 65; export rows 71 minus superseded export-only names (deepseek-v4-flash, deepseek-v4-pro) and 4 collapsed variant rows.
+- Result: both rendered counts matched.
+
+## Snapshot delta
+
+| Check | Previous | Refreshed | Delta |
+|---|---:|---:|---:|
+| Raw model profiles | 104 | 104 | +0 |
+| Candidate results | 522 | 522 | +0 |
+| Materialized costs | 182 | 182 | +0 |
+
+Previous content-addressed artifacts remain preserved; this report compares the prior tracked snapshot with the refreshed snapshot.
+
 <!-- C6-EFFORT-INFERENCE:START -->
 ## C6 effort inference — PENDING USER REVIEW
 
