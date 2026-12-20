@@ -1,6 +1,6 @@
 {
   "catalog": null,
-  "checkedAt": "2026-12-19T04:55:04.544Z",
+  "checkedAt": "2026-12-20T11:29:45.709Z",
   "evidence": null,
   "schemaVersion": "source-monitor-state-v1",
   "snapshot": {
@@ -4995,7 +4995,7 @@
         "versions": ["(unknown)"]
       }
     ],
-    "observedAt": "2026-12-19T04:55:02.783Z",
+    "observedAt": "2026-12-20T11:29:43.919Z",
     "sourceId": "epoch-ai"
   }
 }

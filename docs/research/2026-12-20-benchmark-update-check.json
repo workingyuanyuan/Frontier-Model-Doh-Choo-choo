@@ -1,0 +1,108 @@
+{
+ "date": "2026-12-20",
+ "previousRun": "docs/research/2026-12-19-benchmark-update-check.json",
+ "baselineCommit": "d112dc2",
+ "baselineVersion": "sha256:e6f9556d37b35f3737cbcaad43a050e5aea1961dcc37fb1fc4984600a33b55df",
+ "newVersionId": "sha256:ed6546db53f7a55912de11723f5135b7436cb957d9769b8416db4dc4e3e78b7c",
+ "releaseRunId": "2026-12-20T11-34-35-788Z",
+ "failedReleaseRunIds": [],
+ "supersededReleaseRunIds": [],
+ "comparedWithCapture": "2026-12-19 (04:54 UTC)",
+ "manifestVerification": {
+  "vendorUrls": 67,
+  "leadUrls": 57,
+  "changedFiles": 76,
+  "fetchedAt": "2026-12-20T11:25:17Z",
+  "httpErrors": [
+   {
+    "url": "https://ai.meta.com/blog/",
+    "httpStatus": 400
+   },
+   {
+    "url": "https://api-docs.deepseek.com/news/news1106",
+    "httpStatus": 404
+   },
+   {
+    "url": "https://www.perplexity.ai/hub/blog/wandr-benchmark-evaluating-research-agents-that-must-search-wide-and-deep",
+    "httpStatus": 403
+   }
+  ],
+  "urlFixes": {},
+  "refetched": [
+   "https://platform.moonshot.cn/docs/pricing (body read timeout; refetched with 90 s timeout)"
+  ]
+ },
+ "officialEvidence": [
+  {
+   "file": "artifacts/research/2026-12-20-benchmark-check/web/evidence/hf-nvidia-Nemotron-Labs-Cascade-3-30B-A3B-README.md",
+   "sha256": "faae6d8c6a9e662fff4f47d7aded60d9faf04207ca8cb246de34f01597ef1b33"
+  },
+  {
+   "file": "artifacts/research/2026-12-20-benchmark-check/web/evidence/hf-nvidia-Nemotron-Labs-Cascade-3-30B-A3B.json",
+   "sha256": "f1a90449ceea072ed97ce057aabed52189b6ed4c65f92fb78c623975d593c3db"
+  },
+  {
+   "file": "artifacts/research/2026-12-20-benchmark-check/web/evidence/nvidia-research-nemotron-cascade-3.html",
+   "sha256": "8b1a2a0b247eb86ac1ad02013736ccc5fe7f79e254f06c078abb95a37fb87ca7"
+  }
+ ],
+ "newModels": [],
+ "aliasAdded": [],
+ "newScoreRows": [
+  {
+   "sourceId": "terminal-bench",
+   "candidateId": "terminal-bench:terminal-bench-4-1:gemini-helium-antigravity-cli-xhigh",
+   "modelId": "google-gemini-helium",
+   "effort": "xhigh",
+   "rawScore": 60.61
+  }
+ ],
+ "sourceVersionChanges": {
+  "artificial-analysis": {
+   "intelligenceIndex": "v5.1 94 rows (unchanged)",
+   "automationbench-aa": "label 1.5 -> v1.5 (not materialized)"
+  },
+  "terminal-bench-science": {
+   "tasks": "123 -> 129 (README; no scores)"
+  }
+ },
+ "restoredFromHead": [
+  "epoch-ai (row order only)",
+  "vals-ai (manifest targetUrls order only)"
+ ],
+ "failedSources": [
+  {
+   "sourceId": "scale-ai4sci-bench",
+   "error": "AI4Sci-Bench page rows (10) and chart arms (12) differ",
+   "cause": "page and organizer GitHub chart byte-identical to 12-19",
+   "action": "kept 2026-12-16 snapshot (equals live page)"
+  }
+ ],
+ "notRegistered": [
+  "Nemotron-Labs Cascade-3-30B-A3B (NVIDIA, 2026-12-18; no source rows)",
+  "Chronos-3-synth (Amazon time-series models)",
+  "GPT-Live-1.2 (no source rows)",
+  "GPT-6 Luna (Decisions) (unchanged)"
+ ],
+ "userDecisions": [],
+ "codeChanges": [],
+ "reviews": [],
+ "defaultPreset": {
+  "before": "aa-top-10 (9 tests)",
+  "after": "aa-top-10 (9 tests)",
+  "reason": "unchanged; Gemini Helium overall 51.81 -> 51.73 because the organizer Terminal-Bench 4.1 row (60.61) replaces AA's (61.62)"
+ },
+ "effortInferences": {
+  "total": 1811,
+  "crossSource": 930,
+  "default": 881,
+  "inDefaultPreset": 0,
+  "file": "docs/refresh/2026-12-20-effort-inferences.json"
+ },
+ "spotCheck": {
+  "samples": 43,
+  "match": 43,
+  "dir": "artifacts/research/2026-12-20-benchmark-check/spot-check/"
+ },
+ "evidenceSeed": "exported 439 files to the Google Drive evidence-seed (211 new)"
+}

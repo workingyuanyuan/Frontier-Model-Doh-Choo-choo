@@ -97,7 +97,7 @@
       "version": null
     }
   ],
-  "checkedAt": "2026-12-19T04:54:59.652Z",
+  "checkedAt": "2026-12-20T11:29:40.877Z",
   "evidence": {
     "artifactPath": "artifacts/sha256/17/1724352c95861e9202e469f19d787efef5b460b1c29e3c6d668b6cb65769aac2.html",
     "byteLength": 1410164,
@@ -109,7 +109,7 @@
     },
     "method": "DOM",
     "requestUrl": "https://surgehq.ai/benchmarks",
-    "retrievedAt": "2026-12-19T04:54:59.652Z",
+    "retrievedAt": "2026-12-20T11:29:40.877Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:1724352c95861e9202e469f19d787efef5b460b1c29e3c6d668b6cb65769aac2",
     "sourceId": "surge-dayjob-tax"
@@ -137,6 +137,7 @@
           "google-gemini-4-carbon",
           "google-gemini-4-hydrogen",
           "google-gemini-4-neon",
+          "google-gemini-helium",
           "meta-muse-spark-1-3",
           "meta-muse-wonder",
           "mistral-mistral-large-4",
@@ -228,7 +229,7 @@
         "versions": ["(unknown)"]
       }
     ],
-    "observedAt": "2026-12-19T04:54:59.411Z",
+    "observedAt": "2026-12-20T11:29:40.638Z",
     "sourceId": "surge-dayjob-tax"
   }
 }

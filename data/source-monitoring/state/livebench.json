@@ -1,6 +1,6 @@
 {
   "catalog": null,
-  "checkedAt": "2026-12-19T04:54:33.552Z",
+  "checkedAt": "2026-12-20T11:29:14.785Z",
   "evidence": null,
   "schemaVersion": "source-monitor-state-v1",
   "snapshot": {
@@ -23,6 +23,7 @@
           "google-gemini-4-carbon",
           "google-gemini-4-hydrogen",
           "google-gemini-4-neon",
+          "google-gemini-helium",
           "meta-muse-ember-1-1",
           "meta-muse-spark-1-3",
           "meta-muse-wonder",
@@ -138,6 +139,7 @@
           "google-gemini-4-carbon",
           "google-gemini-4-hydrogen",
           "google-gemini-4-neon",
+          "google-gemini-helium",
           "meta-muse-ember-1-1",
           "meta-muse-spark-1-3",
           "meta-muse-wonder",
@@ -253,6 +255,7 @@
           "google-gemini-4-carbon",
           "google-gemini-4-hydrogen",
           "google-gemini-4-neon",
+          "google-gemini-helium",
           "meta-muse-ember-1-1",
           "meta-muse-spark-1-3",
           "meta-muse-wonder",
@@ -368,6 +371,7 @@
           "google-gemini-4-carbon",
           "google-gemini-4-hydrogen",
           "google-gemini-4-neon",
+          "google-gemini-helium",
           "meta-muse-ember-1-1",
           "meta-muse-spark-1-3",
           "meta-muse-wonder",
@@ -919,6 +923,7 @@
           "google-gemini-4-carbon",
           "google-gemini-4-hydrogen",
           "google-gemini-4-neon",
+          "google-gemini-helium",
           "meta-muse-ember-1-1",
           "meta-muse-spark-1-3",
           "meta-muse-wonder",
@@ -1280,6 +1285,7 @@
           "google-gemini-4-carbon",
           "google-gemini-4-hydrogen",
           "google-gemini-4-neon",
+          "google-gemini-helium",
           "meta-muse-ember-1-1",
           "meta-muse-spark-1-1",
           "meta-muse-spark-1-2",
@@ -1563,6 +1569,7 @@
           "google-gemini-4-carbon",
           "google-gemini-4-hydrogen",
           "google-gemini-4-neon",
+          "google-gemini-helium",
           "meta-muse-ember-1-1",
           "meta-muse-spark-1-3",
           "meta-muse-wonder",
@@ -1661,7 +1668,7 @@
         "versions": ["2026-12-16"]
       }
     ],
-    "observedAt": "2026-12-19T04:54:32.304Z",
+    "observedAt": "2026-12-20T11:29:13.735Z",
     "sourceId": "livebench"
   }
 }
