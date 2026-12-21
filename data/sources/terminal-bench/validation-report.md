@@ -1,7 +1,7 @@
 # Terminal-Bench 4.1 acquisition validation
 
 - Source: <https://www.tbench.ai/leaderboard>
-- Evidence: `sha256:241ed6e37dd1038b9b57d548043fc02e751d762edb777c7953381a4ba2a773fe`
+- Evidence: `sha256:0aa7e3636ae44e95e2bbd2da7e2f185d8e885ae05aad5b2a7939865251f15f1b`
 - Leaderboard `terminal-bench/terminal-bench` / `4-1-0` ("Terminal-Bench 4.1"), updated 2026-12-20T03:08:35.838Z.
 - Configurations: 74; distinct models: 61; rendered browser rows: 61.
 - Every row has 330 trials and its resolution rate equals successes / trials.

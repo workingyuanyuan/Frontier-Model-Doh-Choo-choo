@@ -1,7 +1,7 @@
 # Vals AI acquisition validation
 
-- Index evidence: `sha256:af92d659e6781faeb39037b72ed0a6dbebd491abcaf32725303878883d17902d`
-- Observed at: 2026-12-21T12:39:48.555Z
+- Index evidence: `sha256:79730517327ab0feccba19e83cf5b1fc18ec5012669baedcc8dbacf542d33273`
+- Observed at: 2026-12-21T15:17:15.286Z
 
 ## Exact counts
 
@@ -10,14 +10,14 @@
 | Benchmark slugs discovered from index | 77 |
 | Approved pages captured without an index link | 1 |
 | Benchmark pages with BenchmarkView data | 72 |
-| CandidateResults | 4109 |
+| CandidateResults | 4112 |
 | Included CandidateResults | 2354 |
-| Excluded CandidateResults | 1755 |
+| Excluded CandidateResults | 1758 |
 | Non-percent raw scores retained without normalization | 17 |
-| CostRecords retained | 3951 |
+| CostRecords retained | 3954 |
 | Included vals_index CostRecords | 36 |
-| Canonically unresolved rows | 1880 |
-| Distinct canonically unresolved models | 275 |
+| Canonically unresolved rows | 1882 |
+| Distinct canonically unresolved models | 277 |
 
 ## Per-page completeness
 
@@ -68,14 +68,14 @@
 | `mmmu` | 93 | EXCLUDED |
 | `mortgage_tax` | 98 | EXCLUDED |
 | `multilingual-healthcare-tts` | 18 | EXCLUDED |
-| `mysterymechanism` | 39 | EXCLUDED |
+| `mysterymechanism` | 40 | EXCLUDED |
 | `poker_agent` | 17 | EXCLUDED |
 | `programbench` | 69 | APPROVED |
 | `proof_bench` | 57 | APPROVED |
 | `public-benefits-bench` | 52 | APPROVED |
 | `public-benefits-bench-v1` | 13 | EXCLUDED |
 | `rctbench` | 20 | APPROVED |
-| `robo_bench` | 29 | EXCLUDED |
+| `robo_bench` | 31 | EXCLUDED |
 | `rsi_index` | 0 | EXCLUDED |
 | `sage` | 32 | EXCLUDED |
 | `science_index` | 33 | EXCLUDED |
@@ -480,6 +480,8 @@ Effort uses the first source-declared value (`reasoning_effort`, otherwise `comp
 - openai/gpt-6.2-sol-medium-codex
 - openai/gpt-6.2-sol-medium-opencode
 - openai/gpt-6.2-sol-medium-pi
+- openai/gpt-6.3-astra::low
+- openai/gpt-6.3-astra::max
 - openai/gpt-daybreak-blue
 - openai/gpt-live-transcribe
 - openai/gpt-realtime-2.1
@@ -574,9 +576,9 @@ The N3a user ruling remains authoritative. The deferred multimodal watchlist inc
 | Check | Previous | Refreshed | Delta |
 |---|---:|---:|---:|
 | Benchmark slugs discovered from index | 77 | 77 | +0 |
-| CandidateResults | 4109 | 4109 | +0 |
-| CostRecords retained | 3951 | 3951 | +0 |
-| Canonically unresolved rows | 1893 | 1880 | -13 |
+| CandidateResults | 4109 | 4112 | +3 |
+| CostRecords retained | 3951 | 3954 | +3 |
+| Canonically unresolved rows | 1880 | 1882 | +2 |
 
 Previous content-addressed artifacts remain preserved; this report compares the prior tracked snapshot with the refreshed snapshot.
 
