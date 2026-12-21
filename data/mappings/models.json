@@ -1244,7 +1244,10 @@
       "modelId": "meta-muse-glimmer-1-5",
       "providerId": "meta",
       "displayName": "Muse Glimmer 1.5",
-      "aliases": ["meta-models/Muse-Glimmer-1.5-30B"],
+      "aliases": [
+        "meta-models/Muse-Glimmer-1.5-30B",
+        "meta/muse-glimmer-1.5-30b"
+      ],
       "releaseDate": "2026-12-18",
       "pricing": [],
       "profilePricing": {}
@@ -1740,6 +1743,15 @@
       "profilePricing": {}
     },
     {
+      "modelId": "liquid-d1-3",
+      "providerId": "liquid",
+      "displayName": "d1.3",
+      "aliases": ["d1.3", "d1-3", "decision/d1.3", "liquid/d1.3"],
+      "releaseDate": null,
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
       "modelId": "perplexity-decider-v1-3",
       "providerId": "perplexity",
       "displayName": "Decider v1.3",
@@ -1943,6 +1955,15 @@
       "displayName": "SubQ Snap 1.3",
       "aliases": ["SubQ Snap 1.3", "subq-snap-1-3", "subq-snap-1.3"],
       "releaseDate": "2026-12-07",
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
+      "modelId": "typesafe-jev-1-16",
+      "providerId": "typesafe",
+      "displayName": "Jev 1.16",
+      "aliases": ["Jev 1.16", "jev-1-16", "jev-1.16.0", "decision/jev-1.16"],
+      "releaseDate": "2026-12-16",
       "pricing": [],
       "profilePricing": {}
     },

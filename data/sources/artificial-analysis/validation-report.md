@@ -13,7 +13,7 @@
 | Unique profile rows in model-detail payloads | 431 |
 | Profile rows in the /models payload | 30 |
 | Eligible profile rows (2025-08-17 cutoff, including deprecated) | 338 |
-| Generated CandidateResults | 4246 |
+| Generated CandidateResults | 4260 |
 | Intelligence Index candidates (EXCLUDED) | 96 |
 | GDPval-AA normalized candidates | 216 |
 | Canonically unresolved candidates | 525 |
@@ -31,7 +31,7 @@
 
 - API source unavailable; page pipeline remains authoritative.
 - No real API differences recorded beyond rounding.
-- Warning: API cross-validation failed; page pipeline continued: Error: https://artificialanalysis.ai/api/v2/data/llms/models returned HTTP 410
+- Warning: API cross-validation was not attempted.
 
 ## Scope and semantics
 
@@ -80,18 +80,18 @@ Integrated for scoring on 2026-10-28 (user decision: AA v5 additions are scored)
 
 ## Decision Index and decision evaluations
 
-- Integrated on 2026-12-16 (user decision). `/evaluations/artificial-analysis-decision-index` (Artificial Analysis Decision Index v2.1) contestants with an index score: 39 (decisionModel 35, llm 4). The index is `EXCLUDED` and only ranks the Decision preset group.
+- Integrated on 2026-12-16 (user decision). `/evaluations/artificial-analysis-decision-index` (Artificial Analysis Decision Index v2.1) contestants with an index score: 41 (decisionModel 37, llm 4). The index is `EXCLUDED` and only ranks the Decision preset group.
 - Contestants without a catalog identity (language models by name and effort suffix, other kinds by exact whole name): 1 (GPT-6 Luna (Decisions)).
 - Each evaluation is read from its own page, where the field is the headline chart, and compared with the same contestant on the index page.
 
 | Evaluation page | Version | Headline field | Candidates | Equal on the index page | Differs or missing |
 |---|---|---|---:|---:|---|
-| `aa-paperclip` | none stated | `documentDecisionDecisionScore` | 39 | 39 | none |
-| `evalsafe-onet-aa` | none stated | `evalsafeOnetDecisionScore` | 39 | 39 | none |
-| `when2call` | none stated | `when2callDecisionScore` | 39 | 39 | none |
-| `aa-omniscience-decision` | v1.1 | `omniscienceDecisionScore` | 39 | 39 | none |
-| `hle-multichoice` | v1.1 | `hleDecisionScore` | 39 | 39 | none |
-| `aa-symmetry` | v1.1 | `invarianceSymmetry` | 39 | 39 | none |
+| `aa-paperclip` | none stated | `documentDecisionDecisionScore` | 41 | 41 | none |
+| `evalsafe-onet-aa` | none stated | `evalsafeOnetDecisionScore` | 41 | 41 | none |
+| `when2call` | none stated | `when2callDecisionScore` | 41 | 41 | none |
+| `aa-omniscience-decision` | v1.1 | `omniscienceDecisionScore` | 41 | 41 | none |
+| `hle-multichoice` | v1.1 | `hleDecisionScore` | 41 | 41 | none |
+| `aa-symmetry` | v1.1 | `invarianceSymmetry` | 41 | 41 | none |
 
 - Accuracy, all-pass, non-hallucination rates, calibration bins and per-contestant cost and time are not materialized.
 
@@ -169,25 +169,6 @@ Integrated for scoring on 2026-10-28 (user decision: AA v5 additions are scored)
 - artificial-analysis:critpt-v2:step-5-preview: 0.545714285714286; observed 2026-12-08T14:51:11.882Z; Evidence sha256:757ec2f52c00028da7a8bf1146aeae2b7af8f6c364369f2d9cafb645847a7b4c.
 - Retained rows re-resolved against the current model catalog (score and Evidence unchanged): none.
 
-## Visible comparison
-
-- Fresh rendered models page catalog total: 812
-- Unique profiles across the captured models, evaluation, and model-detail payloads: 431
-- Result: scopes differ. The catalog total includes models outside the selected evaluation pages; it is recorded for visual validation but is not used to synthesize missing score rows.
-- Release pages the release list embedded in model pages gives an Intelligence Index while no other captured page lists them: 0 requested, 0 captured.
-- Fresh rendered Decision Index decision models (the page's "of N models"): 35; `decisionModel` contestants captured: 35. Result: equal.
-
-## Snapshot delta
-
-| Check | Previous | Refreshed | Delta |
-|---|---:|---:|---:|
-| Unique source profiles | 436 | 431 | -5 |
-| Active source profiles | 338 | 338 | +0 |
-| Candidate results | 4300 | 4300 | +0 |
-| Materialized costs | 395 | 395 | +0 |
-
-Previous content-addressed artifacts remain preserved; this report compares the prior tracked snapshot with the refreshed snapshot.
-
 <!-- C6-EFFORT-INFERENCE:START -->
 ## C6 effort inference — PENDING USER REVIEW
 
@@ -240,23 +221,23 @@ This tagged section is generated deterministically for `artificial-analysis`. Ra
 | Gemini 3.1 Pro Preview | `artificial-analysis:terminal-bench-2-1:gemini-3-1-pro-preview` | — | `high` | deepswe | deepswe-1-1:mini-swe-agent-gemini-3-1-pro-preview-high |
 | Gemini 3.1 Pro Preview | `artificial-analysis:terminal-bench-4-0:gemini-3-1-pro-preview` | — | `high` | deepswe | deepswe-1-1:mini-swe-agent-gemini-3-1-pro-preview-high |
 | Gemini 3.1 Pro Preview | `artificial-analysis:terminal-bench-4-1:gemini-3-1-pro-preview` | — | `high` | deepswe | deepswe-1-1:mini-swe-agent-gemini-3-1-pro-preview-high |
-| Gemma 4 26B A4B (Reasoning) | `artificial-analysis:aa-briefcase:gemma-4-26b-a4b` | — | `low` | epoch-ai | epoch-ai:aime:google-gemma-4-26b-a4b-default-epoch-inspect-row-77 |
-| Gemma 4 26B A4B (Reasoning) | `artificial-analysis:aa-lcr:gemma-4-26b-a4b` | — | `low` | epoch-ai | epoch-ai:aime:google-gemma-4-26b-a4b-default-epoch-inspect-row-77 |
-| Gemma 4 26B A4B (Reasoning) | `artificial-analysis:aa-omniscience:gemma-4-26b-a4b` | — | `low` | epoch-ai | epoch-ai:aime:google-gemma-4-26b-a4b-default-epoch-inspect-row-77 |
-| Gemma 4 26B A4B (Reasoning) | `artificial-analysis:aa-omniscience:gemma-4-26b-a4b:index` | — | `low` | epoch-ai | epoch-ai:aime:google-gemma-4-26b-a4b-default-epoch-inspect-row-77 |
-| Gemma 4 26B A4B (Reasoning) | `artificial-analysis:critpt:gemma-4-26b-a4b` | — | `low` | epoch-ai | epoch-ai:aime:google-gemma-4-26b-a4b-default-epoch-inspect-row-77 |
-| Gemma 4 26B A4B (Reasoning) | `artificial-analysis:frontier-code-2-0:gemma-4-26b-a4b` | — | `low` | epoch-ai | epoch-ai:aime:google-gemma-4-26b-a4b-default-epoch-inspect-row-77 |
-| Gemma 4 26B A4B (Reasoning) | `artificial-analysis:gdpval-aa:gemma-4-26b-a4b` | — | `low` | epoch-ai | epoch-ai:aime:google-gemma-4-26b-a4b-default-epoch-inspect-row-77 |
-| Gemma 4 26B A4B (Reasoning) | `artificial-analysis:gpqa-diamond:gemma-4-26b-a4b` | — | `low` | epoch-ai | epoch-ai:aime:google-gemma-4-26b-a4b-default-epoch-inspect-row-77 |
-| Gemma 4 26B A4B (Reasoning) | `artificial-analysis:hle-diamond:gemma-4-26b-a4b` | — | `low` | epoch-ai | epoch-ai:aime:google-gemma-4-26b-a4b-default-epoch-inspect-row-77 |
-| Gemma 4 26B A4B (Reasoning) | `artificial-analysis:humanitys-last-exam:gemma-4-26b-a4b` | — | `low` | epoch-ai | epoch-ai:aime:google-gemma-4-26b-a4b-default-epoch-inspect-row-77 |
-| Gemma 4 26B A4B (Reasoning) | `artificial-analysis:ifbench:gemma-4-26b-a4b` | — | `low` | epoch-ai | epoch-ai:aime:google-gemma-4-26b-a4b-default-epoch-inspect-row-77 |
-| Gemma 4 26B A4B (Reasoning) | `artificial-analysis:scicode:gemma-4-26b-a4b` | — | `low` | epoch-ai | epoch-ai:aime:google-gemma-4-26b-a4b-default-epoch-inspect-row-77 |
-| Gemma 4 26B A4B (Reasoning) | `artificial-analysis:tau3-banking:gemma-4-26b-a4b` | — | `low` | epoch-ai | epoch-ai:aime:google-gemma-4-26b-a4b-default-epoch-inspect-row-77 |
-| Gemma 4 26B A4B (Reasoning) | `artificial-analysis:terminal-bench-2-1:gemma-4-26b-a4b` | — | `low` | epoch-ai | epoch-ai:aime:google-gemma-4-26b-a4b-default-epoch-inspect-row-77 |
-| Gemma 4 26B A4B (Reasoning) | `artificial-analysis:terminal-bench-4-0:gemma-4-26b-a4b` | — | `low` | epoch-ai | epoch-ai:aime:google-gemma-4-26b-a4b-default-epoch-inspect-row-77 |
-| Gemma 4 26B A4B (Reasoning) | `artificial-analysis:terminal-bench-4-1:gemma-4-26b-a4b` | — | `low` | epoch-ai | epoch-ai:aime:google-gemma-4-26b-a4b-default-epoch-inspect-row-77 |
-| Gemma 4 26B A4B (Reasoning) | `artificial-analysis:terminal-bench-science:gemma-4-26b-a4b` | — | `low` | epoch-ai | epoch-ai:aime:google-gemma-4-26b-a4b-default-epoch-inspect-row-77 |
+| Gemma 4 26B A4B (Reasoning) | `artificial-analysis:aa-briefcase:gemma-4-26b-a4b` | — | `low` | epoch-ai | epoch-ai:aime:google-gemma-4-26b-a4b-default-epoch-inspect-row-79 |
+| Gemma 4 26B A4B (Reasoning) | `artificial-analysis:aa-lcr:gemma-4-26b-a4b` | — | `low` | epoch-ai | epoch-ai:aime:google-gemma-4-26b-a4b-default-epoch-inspect-row-79 |
+| Gemma 4 26B A4B (Reasoning) | `artificial-analysis:aa-omniscience:gemma-4-26b-a4b` | — | `low` | epoch-ai | epoch-ai:aime:google-gemma-4-26b-a4b-default-epoch-inspect-row-79 |
+| Gemma 4 26B A4B (Reasoning) | `artificial-analysis:aa-omniscience:gemma-4-26b-a4b:index` | — | `low` | epoch-ai | epoch-ai:aime:google-gemma-4-26b-a4b-default-epoch-inspect-row-79 |
+| Gemma 4 26B A4B (Reasoning) | `artificial-analysis:critpt:gemma-4-26b-a4b` | — | `low` | epoch-ai | epoch-ai:aime:google-gemma-4-26b-a4b-default-epoch-inspect-row-79 |
+| Gemma 4 26B A4B (Reasoning) | `artificial-analysis:frontier-code-2-0:gemma-4-26b-a4b` | — | `low` | epoch-ai | epoch-ai:aime:google-gemma-4-26b-a4b-default-epoch-inspect-row-79 |
+| Gemma 4 26B A4B (Reasoning) | `artificial-analysis:gdpval-aa:gemma-4-26b-a4b` | — | `low` | epoch-ai | epoch-ai:aime:google-gemma-4-26b-a4b-default-epoch-inspect-row-79 |
+| Gemma 4 26B A4B (Reasoning) | `artificial-analysis:gpqa-diamond:gemma-4-26b-a4b` | — | `low` | epoch-ai | epoch-ai:aime:google-gemma-4-26b-a4b-default-epoch-inspect-row-79 |
+| Gemma 4 26B A4B (Reasoning) | `artificial-analysis:hle-diamond:gemma-4-26b-a4b` | — | `low` | epoch-ai | epoch-ai:aime:google-gemma-4-26b-a4b-default-epoch-inspect-row-79 |
+| Gemma 4 26B A4B (Reasoning) | `artificial-analysis:humanitys-last-exam:gemma-4-26b-a4b` | — | `low` | epoch-ai | epoch-ai:aime:google-gemma-4-26b-a4b-default-epoch-inspect-row-79 |
+| Gemma 4 26B A4B (Reasoning) | `artificial-analysis:ifbench:gemma-4-26b-a4b` | — | `low` | epoch-ai | epoch-ai:aime:google-gemma-4-26b-a4b-default-epoch-inspect-row-79 |
+| Gemma 4 26B A4B (Reasoning) | `artificial-analysis:scicode:gemma-4-26b-a4b` | — | `low` | epoch-ai | epoch-ai:aime:google-gemma-4-26b-a4b-default-epoch-inspect-row-79 |
+| Gemma 4 26B A4B (Reasoning) | `artificial-analysis:tau3-banking:gemma-4-26b-a4b` | — | `low` | epoch-ai | epoch-ai:aime:google-gemma-4-26b-a4b-default-epoch-inspect-row-79 |
+| Gemma 4 26B A4B (Reasoning) | `artificial-analysis:terminal-bench-2-1:gemma-4-26b-a4b` | — | `low` | epoch-ai | epoch-ai:aime:google-gemma-4-26b-a4b-default-epoch-inspect-row-79 |
+| Gemma 4 26B A4B (Reasoning) | `artificial-analysis:terminal-bench-4-0:gemma-4-26b-a4b` | — | `low` | epoch-ai | epoch-ai:aime:google-gemma-4-26b-a4b-default-epoch-inspect-row-79 |
+| Gemma 4 26B A4B (Reasoning) | `artificial-analysis:terminal-bench-4-1:gemma-4-26b-a4b` | — | `low` | epoch-ai | epoch-ai:aime:google-gemma-4-26b-a4b-default-epoch-inspect-row-79 |
+| Gemma 4 26B A4B (Reasoning) | `artificial-analysis:terminal-bench-science:gemma-4-26b-a4b` | — | `low` | epoch-ai | epoch-ai:aime:google-gemma-4-26b-a4b-default-epoch-inspect-row-79 |
 | Gemma 4 31B (Reasoning) | `artificial-analysis:aa-briefcase:gemma-4-31b` | — | `max` | zapier-automationbench | zapier-automationbench:automationbench:gemma-4-31b-max-rank-139:1-0-6 |
 | Gemma 4 31B (Reasoning) | `artificial-analysis:aa-lcr:gemma-4-31b` | — | `max` | zapier-automationbench | zapier-automationbench:automationbench:gemma-4-31b-max-rank-139:1-0-6 |
 | Gemma 4 31B (Reasoning) | `artificial-analysis:aa-omniscience:gemma-4-31b` | — | `max` | zapier-automationbench | zapier-automationbench:automationbench:gemma-4-31b-max-rank-139:1-0-6 |
@@ -362,20 +343,20 @@ This tagged section is generated deterministically for `artificial-analysis`. Ra
 | MiniMax-M3 | `artificial-analysis:terminal-bench-4-0:minimax-m3` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:minimax-m3-mini-swe-agent-max |
 | MiniMax-M3 | `artificial-analysis:terminal-bench-4-1:minimax-m3` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:minimax-m3-mini-swe-agent-max |
 | MiniMax-M3 | `artificial-analysis:terminal-bench-science:minimax-m3` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:minimax-m3-mini-swe-agent-max |
-| Mistral Large 4 Preview | `artificial-analysis:aa-briefcase:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-35 |
-| Mistral Large 4 Preview | `artificial-analysis:aa-lcr:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-35 |
-| Mistral Large 4 Preview | `artificial-analysis:aa-omniscience:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-35 |
-| Mistral Large 4 Preview | `artificial-analysis:aa-omniscience:mistral-large-4-preview:index` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-35 |
-| Mistral Large 4 Preview | `artificial-analysis:critpt-v2:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-35 |
-| Mistral Large 4 Preview | `artificial-analysis:critpt:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-35 |
-| Mistral Large 4 Preview | `artificial-analysis:frontier-code-2-0:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-35 |
-| Mistral Large 4 Preview | `artificial-analysis:gdpval-aa:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-35 |
-| Mistral Large 4 Preview | `artificial-analysis:hle-diamond:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-35 |
-| Mistral Large 4 Preview | `artificial-analysis:humanitys-last-exam:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-35 |
-| Mistral Large 4 Preview | `artificial-analysis:scicode:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-35 |
-| Mistral Large 4 Preview | `artificial-analysis:terminal-bench-4-0:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-35 |
-| Mistral Large 4 Preview | `artificial-analysis:terminal-bench-4-1:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-35 |
-| Mistral Large 4 Preview | `artificial-analysis:terminal-bench-science:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-35 |
+| Mistral Large 4 Preview | `artificial-analysis:aa-briefcase:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-37 |
+| Mistral Large 4 Preview | `artificial-analysis:aa-lcr:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-37 |
+| Mistral Large 4 Preview | `artificial-analysis:aa-omniscience:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-37 |
+| Mistral Large 4 Preview | `artificial-analysis:aa-omniscience:mistral-large-4-preview:index` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-37 |
+| Mistral Large 4 Preview | `artificial-analysis:critpt-v2:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-37 |
+| Mistral Large 4 Preview | `artificial-analysis:critpt:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-37 |
+| Mistral Large 4 Preview | `artificial-analysis:frontier-code-2-0:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-37 |
+| Mistral Large 4 Preview | `artificial-analysis:gdpval-aa:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-37 |
+| Mistral Large 4 Preview | `artificial-analysis:hle-diamond:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-37 |
+| Mistral Large 4 Preview | `artificial-analysis:humanitys-last-exam:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-37 |
+| Mistral Large 4 Preview | `artificial-analysis:scicode:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-37 |
+| Mistral Large 4 Preview | `artificial-analysis:terminal-bench-4-0:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-37 |
+| Mistral Large 4 Preview | `artificial-analysis:terminal-bench-4-1:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-37 |
+| Mistral Large 4 Preview | `artificial-analysis:terminal-bench-science:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-37 |
 | Nemotron 3 Ultra 550B A55B (Reasoning) | `artificial-analysis:aa-briefcase:nvidia-nemotron-3-ultra-550b-a55b` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:nemotron-3-ultra-mini-swe-agent-max |
 | Nemotron 3 Ultra 550B A55B (Reasoning) | `artificial-analysis:aa-lcr:nvidia-nemotron-3-ultra-550b-a55b` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:nemotron-3-ultra-mini-swe-agent-max |
 | Nemotron 3 Ultra 550B A55B (Reasoning) | `artificial-analysis:aa-omniscience:nvidia-nemotron-3-ultra-550b-a55b` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:nemotron-3-ultra-mini-swe-agent-max |
@@ -555,6 +536,13 @@ This tagged section is generated deterministically for `artificial-analysis`. Ra
 | d1.2-ultra | `artificial-analysis:evalsafe-onet-aa:d1-2-ultra` | — | `default` | — | — |
 | d1.2-ultra | `artificial-analysis:hle-multichoice:d1-2-ultra` | — | `default` | — | — |
 | d1.2-ultra | `artificial-analysis:when2call:d1-2-ultra` | — | `default` | — | — |
+| d1.3 | `artificial-analysis:aa-omniscience-decision:d1-3` | — | `default` | — | — |
+| d1.3 | `artificial-analysis:aa-paperclip:d1-3` | — | `default` | — | — |
+| d1.3 | `artificial-analysis:aa-symmetry:d1-3` | — | `default` | — | — |
+| d1.3 | `artificial-analysis:d1-3:decision-index-v2-1` | — | `default` | — | — |
+| d1.3 | `artificial-analysis:evalsafe-onet-aa:d1-3` | — | `default` | — | — |
+| d1.3 | `artificial-analysis:hle-multichoice:d1-3` | — | `default` | — | — |
+| d1.3 | `artificial-analysis:when2call:d1-3` | — | `default` | — | — |
 | d1.3-ultra | `artificial-analysis:aa-omniscience-decision:d1-3-ultra` | — | `default` | — | — |
 | d1.3-ultra | `artificial-analysis:aa-paperclip:d1-3-ultra` | — | `default` | — | — |
 | d1.3-ultra | `artificial-analysis:aa-symmetry:d1-3-ultra` | — | `default` | — | — |
@@ -721,6 +709,13 @@ This tagged section is generated deterministically for `artificial-analysis`. Ra
 | Jev 1.14 | `artificial-analysis:hle-multichoice:jev-1-14` | — | `default` | — | — |
 | Jev 1.14 | `artificial-analysis:jev-1-14:decision-index-v2-1` | — | `default` | — | — |
 | Jev 1.14 | `artificial-analysis:when2call:jev-1-14` | — | `default` | — | — |
+| Jev 1.16 | `artificial-analysis:aa-omniscience-decision:jev-1-16` | — | `default` | — | — |
+| Jev 1.16 | `artificial-analysis:aa-paperclip:jev-1-16` | — | `default` | — | — |
+| Jev 1.16 | `artificial-analysis:aa-symmetry:jev-1-16` | — | `default` | — | — |
+| Jev 1.16 | `artificial-analysis:evalsafe-onet-aa:jev-1-16` | — | `default` | — | — |
+| Jev 1.16 | `artificial-analysis:hle-multichoice:jev-1-16` | — | `default` | — | — |
+| Jev 1.16 | `artificial-analysis:jev-1-16:decision-index-v2-1` | — | `default` | — | — |
+| Jev 1.16 | `artificial-analysis:when2call:jev-1-16` | — | `default` | — | — |
 | K2 Horizon 32B | `artificial-analysis:aa-briefcase:k2-horizon-32b` | — | `default` | — | — |
 | K2 Horizon 32B | `artificial-analysis:aa-omniscience:k2-horizon-32b` | — | `default` | — | — |
 | K2 Horizon 32B | `artificial-analysis:aa-omniscience:k2-horizon-32b:index` | — | `default` | — | — |

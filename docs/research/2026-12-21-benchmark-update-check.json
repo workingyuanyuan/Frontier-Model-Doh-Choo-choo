@@ -1,0 +1,128 @@
+{
+ "date": "2026-12-21",
+ "previousRun": "docs/research/2026-12-20-benchmark-update-check.json",
+ "baselineCommit": "65df440",
+ "baselineVersion": "sha256:ed6546db53f7a55912de11723f5135b7436cb957d9769b8416db4dc4e3e78b7c",
+ "newVersionId": "sha256:49da75892346eea4aeb066432d3c972e48573ac670c91045c7467c4c26ff393e",
+ "releaseRunId": "2026-12-21T12-48-21-286Z",
+ "failedReleaseRunIds": [
+  "2026-12-21T12-45-42-691Z (e2e EADDRINUSE 127.0.0.1:3910)",
+  "2026-12-21T12-46-35-488Z (e2e EADDRINUSE 127.0.0.1:3910)"
+ ],
+ "supersededReleaseRunIds": [],
+ "comparedWithCapture": "2026-12-20 (11:25 UTC)",
+ "manifestVerification": {
+  "vendorUrls": 67,
+  "leadUrls": 57,
+  "changedFiles": 77,
+  "fetchedAt": "2026-12-21T12:34:39Z",
+  "httpErrors": [
+   {
+    "url": "https://ai.meta.com/blog/",
+    "httpStatus": 400
+   },
+   {
+    "url": "https://api-docs.deepseek.com/news/news1106",
+    "httpStatus": 404
+   },
+   {
+    "url": "https://www.perplexity.ai/hub/blog/wandr-benchmark-evaluating-research-agents-that-must-search-wide-and-deep",
+    "httpStatus": 403
+   }
+  ],
+  "urlFixes": {}
+ },
+ "officialEvidence": [
+  {
+   "file": "artifacts/research/2026-12-21-benchmark-check/web/evidence/docs.liquid.ai_api_models.md",
+   "sha256": "e2610a3415a2875cf5525f12a4b0a09ce42edd620307815dc0281d53e763deb5"
+  },
+  {
+   "file": "artifacts/research/2026-12-21-benchmark-check/web/evidence/docs.liquid.ai_lfm_models_d1.md",
+   "sha256": "867de35c096183e55223e5f948e7a3b4581420aac57424cdc8a1d24a7d1379f8"
+  },
+  {
+   "file": "artifacts/research/2026-12-21-benchmark-check/web/evidence/docs.typesafe.ai_changelog.md",
+   "sha256": "251aa07e8c7f03e4caa5d3338cddb3335d84e526100997d9e0cf983f84f9c938"
+  },
+  {
+   "file": "artifacts/research/2026-12-21-benchmark-check/web/evidence/docs.typesafe.ai_models.md",
+   "sha256": "d9ef842d646804ae0bba38b3f1bbe6e3cbdee14a102a5183ab05e5819a4a6331"
+  }
+ ],
+ "newModels": [
+  {
+   "modelId": "liquid-d1-3",
+   "displayName": "d1.3",
+   "releaseDate": null,
+   "evidence": [
+    "https://docs.liquid.ai/api/models.md",
+    "https://docs.liquid.ai/lfm/models/d1.md"
+   ]
+  },
+  {
+   "modelId": "typesafe-jev-1-16",
+   "displayName": "Jev 1.16",
+   "releaseDate": "2026-12-16",
+   "evidence": [
+    "https://docs.typesafe.ai/models.md",
+    "https://docs.typesafe.ai/changelog.md"
+   ]
+  }
+ ],
+ "aliasAdded": [
+  {
+   "modelId": "meta-muse-glimmer-1-5",
+   "alias": "meta/muse-glimmer-1.5-30b",
+   "evidence": "https://research.meta.ai/blog/muse-glimmer-1-5"
+  }
+ ],
+ "sourceVersionChanges": {
+  "artificial-analysis": {
+   "decisionIndex": "35 -> 37 decision models (d1.3, Jev 1.16)",
+   "intelligenceIndex": "v5.1 94 rows (unchanged)"
+  }
+ },
+ "restoredFromHead": [
+  "biobasicsbench (row order only, after offline rebuild)"
+ ],
+ "failedSources": [
+  {
+   "sourceId": "scale-ai4sci-bench",
+   "error": "AI4Sci-Bench page rows (10) and chart arms (12) differ",
+   "cause": "organizer GitHub chart byte-identical to 12-20",
+   "action": "kept 2026-12-16 snapshot (equals live page)"
+  }
+ ],
+ "notRegistered": [
+  "Muse Glimmer 1.5 INT4 (Epoch; official quantized checkpoint; no quantization profile, Llama 4 Maverick (FP8) precedent)",
+  "GPT-6 Luna (Decisions) (unchanged)",
+  "MiMo-V2.6-Pro (covered by frontier-identities)"
+ ],
+ "userDecisions": [
+  "2026-12-20: keep the default-preset rule; no requirement that common tests include sources other than AA"
+ ],
+ "codeChanges": [
+  "playwright.config.ts: e2e static server port 3910 -> 23910 (Windows ephemeral range 1024-14999 on this host shares ports with WSL2 mirrored networking)"
+ ],
+ "reviews": [],
+ "defaultPreset": {
+  "before": "aa-top-10 (9 tests)",
+  "after": "aa-top-10 (9 tests)",
+  "reason": "unchanged"
+ },
+ "effortInferences": {
+  "total": 1825,
+  "crossSource": 930,
+  "default": 895,
+  "inDefaultPreset": 0,
+  "file": "docs/refresh/2026-12-21-effort-inferences.json"
+ },
+ "spotCheck": {
+  "samples": 44,
+  "match": 44,
+  "identities": 4,
+  "dir": "artifacts/research/2026-12-21-benchmark-check/spot-check/"
+ },
+ "evidenceSeed": "exported 439 files to the Google Drive evidence-seed (308 new)"
+}

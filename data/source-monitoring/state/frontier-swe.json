@@ -1,6 +1,6 @@
 {
   "catalog": null,
-  "checkedAt": "2026-12-20T11:29:28.722Z",
+  "checkedAt": "2026-12-21T12:39:21.061Z",
   "evidence": null,
   "schemaVersion": "source-monitor-state-v1",
   "snapshot": {
@@ -105,7 +105,7 @@
         "versions": ["2"]
       }
     ],
-    "observedAt": "2026-12-20T11:29:25.290Z",
+    "observedAt": "2026-12-21T12:39:17.413Z",
     "sourceId": "frontier-swe"
   }
 }

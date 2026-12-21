@@ -1,9 +1,9 @@
 [
   {
-    "artifactPath": "artifacts/sha256/ea/eaa94c884844d39cc7fa56804fe1585b9df61f217a83cc3eac951b762c7a49f9.html",
+    "artifactPath": "artifacts/sha256/d3/d307ee8b5d1eea6b92739d53121a3bdaf993132ca7b1642246a9804807395195.html",
     "byteLength": 162986,
     "finalUrl": "https://cwe-bench.com/",
-    "id": "sha256:eaa94c884844d39cc7fa56804fe1585b9df61f217a83cc3eac951b762c7a49f9",
+    "id": "sha256:d307ee8b5d1eea6b92739d53121a3bdaf993132ca7b1642246a9804807395195",
     "mediaType": "text/html",
     "metadata": {
       "captureScope": "server-rendered leaderboard, Combined view",
@@ -13,9 +13,9 @@
     },
     "method": "DOM",
     "requestUrl": "https://cwe-bench.com/",
-    "retrievedAt": "2026-12-20T11:30:21.941Z",
+    "retrievedAt": "2026-12-21T12:40:11.500Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:eaa94c884844d39cc7fa56804fe1585b9df61f217a83cc3eac951b762c7a49f9",
+    "sha256": "sha256:d307ee8b5d1eea6b92739d53121a3bdaf993132ca7b1642246a9804807395195",
     "sourceId": "cwe-bench"
   }
 ]

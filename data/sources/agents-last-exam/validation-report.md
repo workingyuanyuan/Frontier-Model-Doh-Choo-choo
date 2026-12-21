@@ -4,7 +4,7 @@
 - Data endpoint: <https://agents-last-exam.org/api/demo/leaderboard/v1.1>
 - API evidence: `sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0`
 - Page evidence: `sha256:79d57e53b760a1112a1d47336ffd509f7a541e8d2c5fabe70621534ad118d7c1`
-- Observed at: 2026-12-20T11:29:55.635Z
+- Observed at: 2026-12-21T12:39:46.214Z
 - Results updated at (source): 2026-12-17T01:14:34.563091Z
 - Cost rates as of (source): 2026-11-17
 - Task definitions: https://github.com/rdi-berkeley/agents-last-exam @ `2e91edd3cd26baa35a38127c90c8e5241dfbe62f` (2026-10-27T01:22:44Z)
@@ -48,16 +48,6 @@
 - glm-5.3
 - kimi-3.1-pro
 - qwen-4
-
-## Snapshot delta
-
-| Check | Previous | Refreshed | Delta |
-|---|---:|---:|---:|
-| Candidate rows | 46 | 46 | +0 |
-| Cost records | 46 | 46 | +0 |
-| Canonically unresolved rows | 3 | 3 | +0 |
-
-Previous content-addressed artifacts remain preserved; this report compares the prior tracked snapshot with the refreshed snapshot.
 
 <!-- C6-EFFORT-INFERENCE:START -->
 ## C6 effort inference — PENDING USER REVIEW
