@@ -10,7 +10,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://www.anthropic.com/claude-opus-5-5",
-    "retrievedAt": "2026-12-21T12:40:03.295Z",
+    "retrievedAt": "2026-12-21T15:17:33.398Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:bae5c39d9f6eda69a773622f71156d76d838084ebeb3e609c999f9cb114f3173",
     "sourceId": "anthropic-releases"
@@ -26,25 +26,25 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://www.anthropic.com/claude-sonnet-5-5",
-    "retrievedAt": "2026-12-21T12:40:03.295Z",
+    "retrievedAt": "2026-12-21T15:17:33.398Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:8e48070a568422a6940cfef6902b4eda1d3d0efc84caadaacb74ab49bfa14d03",
     "sourceId": "anthropic-releases"
   },
   {
-    "artifactPath": "artifacts/sha256/45/4524d43fc81d2cdfcc2f140e8eba5248afb60b7815ba3df83842ab8bc4ba6083.html",
+    "artifactPath": "artifacts/sha256/b3/b3d0ad0d264011403c156e1b34794f2178d3d42793874d9a0d6c9a47c2760efe.html",
     "byteLength": 403059,
     "finalUrl": "https://www.anthropic.com/claude-fable-and-mythos-5-1",
-    "id": "sha256:4524d43fc81d2cdfcc2f140e8eba5248afb60b7815ba3df83842ab8bc4ba6083",
+    "id": "sha256:b3d0ad0d264011403c156e1b34794f2178d3d42793874d9a0d6c9a47c2760efe",
     "mediaType": "text/html",
     "metadata": {
       "scope": "Full official model release HTML; individually reviewed benchmark charts"
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://www.anthropic.com/claude-fable-and-mythos-5-1",
-    "retrievedAt": "2026-12-21T12:40:03.295Z",
+    "retrievedAt": "2026-12-21T15:17:33.398Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:4524d43fc81d2cdfcc2f140e8eba5248afb60b7815ba3df83842ab8bc4ba6083",
+    "sha256": "sha256:b3d0ad0d264011403c156e1b34794f2178d3d42793874d9a0d6c9a47c2760efe",
     "sourceId": "anthropic-releases"
   },
   {
@@ -58,7 +58,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://www.anthropic.com/news/claude-opus-5",
-    "retrievedAt": "2026-12-21T12:40:03.295Z",
+    "retrievedAt": "2026-12-21T15:17:33.398Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:d9c5f2f04f5c11f46cc26fee97d84dfcf49f14718a9b15d9b57807d881d9ff93",
     "sourceId": "anthropic-releases"

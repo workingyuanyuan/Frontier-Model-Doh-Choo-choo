@@ -31,7 +31,7 @@
 
 - API source unavailable; page pipeline remains authoritative.
 - No real API differences recorded beyond rounding.
-- Warning: API cross-validation was not attempted.
+- Warning: API cross-validation failed; page pipeline continued: Error: https://artificialanalysis.ai/api/v2/data/llms/models returned HTTP 410
 
 ## Scope and semantics
 
@@ -168,6 +168,25 @@ Integrated for scoring on 2026-10-28 (user decision: AA v5 additions are scored)
 - artificial-analysis:critpt-v2:step-5: 0.671428571428571; observed 2026-12-08T14:51:11.882Z; Evidence sha256:0bac6322dbe540e43e85d85e52aa5c6ac8f7c37ce7948b2861359536854f7c2b.
 - artificial-analysis:critpt-v2:step-5-preview: 0.545714285714286; observed 2026-12-08T14:51:11.882Z; Evidence sha256:757ec2f52c00028da7a8bf1146aeae2b7af8f6c364369f2d9cafb645847a7b4c.
 - Retained rows re-resolved against the current model catalog (score and Evidence unchanged): none.
+
+## Visible comparison
+
+- Fresh rendered models page catalog total: 812
+- Unique profiles across the captured models, evaluation, and model-detail payloads: 431
+- Result: scopes differ. The catalog total includes models outside the selected evaluation pages; it is recorded for visual validation but is not used to synthesize missing score rows.
+- Release pages the release list embedded in model pages gives an Intelligence Index while no other captured page lists them: 0 requested, 0 captured.
+- Fresh rendered Decision Index decision models (the page's "of N models"): 37; `decisionModel` contestants captured: 37. Result: equal.
+
+## Snapshot delta
+
+| Check | Previous | Refreshed | Delta |
+|---|---:|---:|---:|
+| Unique source profiles | 431 | 431 | +0 |
+| Active source profiles | 338 | 338 | +0 |
+| Candidate results | 4314 | 4314 | +0 |
+| Materialized costs | 395 | 395 | +0 |
+
+Previous content-addressed artifacts remain preserved; this report compares the prior tracked snapshot with the refreshed snapshot.
 
 <!-- C6-EFFORT-INFERENCE:START -->
 ## C6 effort inference — PENDING USER REVIEW

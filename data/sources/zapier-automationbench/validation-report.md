@@ -1,10 +1,10 @@
 # Zapier AutomationBench acquisition validation
 
 - Page: <https://zapier.com/benchmarks>
-- Discovered route module: <https://framerusercontent.com/sites/4WTSl4BNjd1q9QFEFibC6h/MNsf504AbrREP6SvJr34fgVxXDRwbazdBMGdg53E1is.DkO_CD_b.mjs>
-- Module evidence: `sha256:46e814cc9947f4c0fa5492b4dbb3ff4f7f34a0028d53e43d9be0714076a17dbf`
-- Page evidence: `sha256:d5a942ec6b6cecba40c5f897c00f95f2dd5b9a3651a19b8de39e1cb35870d9c9`
-- Observed at: 2026-12-21T12:39:43.882Z
+- Discovered route module: <https://framerusercontent.com/sites/4WTSl4BNjd1q9QFEFibC6h/MNsf504AbrREP6SvJr34fgVxXDRwbazdBMGdg53E1is.BNXSRBVE.mjs>
+- Module evidence: `sha256:16b43d406f954cbf991912c2835f24a4671753b7cf0415e765b329a39ff6c926`
+- Page evidence: `sha256:ab0f41d67531f44772a5a203cf4e047aac09e90ef45b5ba8b2e7fc4c8fc618ac`
+- Observed at: 2026-12-21T15:17:08.590Z
 - Framer .mjs modules discovered from page HTML: 10
 
 ## Exact counts
@@ -107,6 +107,18 @@
 - DeepSeek V4.1 Flash (High)
 - DeepSeek V4.1 Flash (Max)
 - DeepSeek V4.1 Flash (None)
+
+## Snapshot delta
+
+| Check | Previous | Refreshed | Delta |
+|---|---:|---:|---:|
+| Candidate rows | 276 | 276 | +0 |
+| Candidate rows (automationbench) | 151 | 151 | +0 |
+| Candidate rows (automationbench-1-5) | 125 | 125 | +0 |
+| Cost records | 275 | 275 | +0 |
+| Canonically unresolved rows | 11 | 11 | +0 |
+
+Previous content-addressed artifacts remain preserved; this report compares the prior tracked snapshot with the refreshed snapshot.
 
 <!-- C6-EFFORT-INFERENCE:START -->
 ## C6 effort inference — PENDING USER REVIEW

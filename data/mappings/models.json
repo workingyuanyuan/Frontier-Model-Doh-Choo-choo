@@ -260,6 +260,15 @@
       "profilePricing": {}
     },
     {
+      "modelId": "openai-gpt-ada",
+      "providerId": "openai",
+      "displayName": "GPT-Ada",
+      "aliases": ["GPT Ada", "gpt-ada", "openai/gpt-ada"],
+      "releaseDate": "2026-12-21",
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
       "modelId": "openai-gpt-6-3-astra",
       "providerId": "openai",
       "displayName": "GPT-6.3 Astra",

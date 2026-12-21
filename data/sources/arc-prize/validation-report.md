@@ -8,7 +8,7 @@
 - Models evidence: `sha256:87d02b4674d9b4bce5110f6957aecf19e4490bbee154ac19e0ad12fc06013ebd`
 - Datasets evidence: `sha256:3f546dc48e753018129ec500496c275f480a100cc6c2eb72986e30b6dd872ad6`
 - Page evidence: `sha256:4573ec7e09a6376b730bb005cbfa4df706fa1cc357f55b8ad172acf9a2ed5fea`
-- Observed at: 2026-12-21T12:39:38.379Z
+- Observed at: 2026-12-21T15:17:04.659Z
 
 ## Exact counts
 
@@ -183,6 +183,16 @@ Effort tiers are derived from the model display name trailing parentheticals usi
 - o4-mini (Medium)
 - Qwen3-235B-A22B Instruct (25/07)
 - Tiny Recursion Model (TRM)
+
+## Snapshot delta
+
+| Check | Previous | Refreshed | Delta |
+|---|---:|---:|---:|
+| Candidate rows | 333 | 333 | +0 |
+| Cost records | 333 | 333 | +0 |
+| Canonically unresolved models | 117 | 117 | +0 |
+
+Previous content-addressed artifacts remain preserved; this report compares the prior tracked snapshot with the refreshed snapshot.
 
 <!-- C6-EFFORT-INFERENCE:START -->
 ## C6 effort inference — PENDING USER REVIEW

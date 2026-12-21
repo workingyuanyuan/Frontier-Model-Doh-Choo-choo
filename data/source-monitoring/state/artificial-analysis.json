@@ -271,21 +271,21 @@
       "version": null
     }
   ],
-  "checkedAt": "2026-12-21T12:39:02.645Z",
+  "checkedAt": "2026-12-21T15:16:25.733Z",
   "evidence": {
-    "artifactPath": "artifacts/sha256/94/94574b05955fd62c6d6adfbe16a92430131f01511e83284366dc2b1d343420ac.html",
+    "artifactPath": "artifacts/sha256/5f/5fef3eb0fe904f9eeff979fede0381d9a12581669094d3eed2cd44714cd8463a.html",
     "byteLength": 278598,
     "finalUrl": "https://artificialanalysis.ai/evaluations",
-    "id": "sha256:94574b05955fd62c6d6adfbe16a92430131f01511e83284366dc2b1d343420ac",
+    "id": "sha256:5fef3eb0fe904f9eeff979fede0381d9a12581669094d3eed2cd44714cd8463a",
     "mediaType": "text/html",
     "metadata": {
       "captureScope": "benchmark directory change detection"
     },
     "method": "DOM",
     "requestUrl": "https://artificialanalysis.ai/evaluations",
-    "retrievedAt": "2026-12-21T12:39:02.645Z",
+    "retrievedAt": "2026-12-21T15:16:25.733Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:94574b05955fd62c6d6adfbe16a92430131f01511e83284366dc2b1d343420ac",
+    "sha256": "sha256:5fef3eb0fe904f9eeff979fede0381d9a12581669094d3eed2cd44714cd8463a",
     "sourceId": "artificial-analysis"
   },
   "schemaVersion": "source-monitor-state-v1",
@@ -2923,6 +2923,7 @@
           "liquid-d1-1",
           "liquid-d1-2",
           "liquid-d1-2-ultra",
+          "liquid-d1-3",
           "liquid-d1-3-ultra",
           "liquid-d1-ultra",
           "microsoft-microsoft-decision-1",
@@ -2942,7 +2943,8 @@
           "subquadratic-subq-snap-1-1",
           "subquadratic-subq-snap-1-2",
           "subquadratic-subq-snap-1-3",
-          "typesafe-jev-1-14"
+          "typesafe-jev-1-14",
+          "typesafe-jev-1-16"
         ],
         "profiles": [
           "[\"Bison 31B\",null,null,null,null,null,null,null]",
@@ -3058,6 +3060,7 @@
           "liquid-d1-1",
           "liquid-d1-2",
           "liquid-d1-2-ultra",
+          "liquid-d1-3",
           "liquid-d1-3-ultra",
           "liquid-d1-ultra",
           "microsoft-microsoft-decision-1",
@@ -3077,7 +3080,8 @@
           "subquadratic-subq-snap-1-1",
           "subquadratic-subq-snap-1-2",
           "subquadratic-subq-snap-1-3",
-          "typesafe-jev-1-14"
+          "typesafe-jev-1-14",
+          "typesafe-jev-1-16"
         ],
         "profiles": [
           "[\"Bison 31B\",null,null,null,null,null,null,null]",
@@ -3193,6 +3197,7 @@
           "liquid-d1-1",
           "liquid-d1-2",
           "liquid-d1-2-ultra",
+          "liquid-d1-3",
           "liquid-d1-3-ultra",
           "liquid-d1-ultra",
           "microsoft-microsoft-decision-1",
@@ -3212,7 +3217,8 @@
           "subquadratic-subq-snap-1-1",
           "subquadratic-subq-snap-1-2",
           "subquadratic-subq-snap-1-3",
-          "typesafe-jev-1-14"
+          "typesafe-jev-1-14",
+          "typesafe-jev-1-16"
         ],
         "profiles": [
           "[\"Bison 31B\",null,null,null,null,null,null,null]",
@@ -3452,6 +3458,7 @@
           "liquid-d1-1",
           "liquid-d1-2",
           "liquid-d1-2-ultra",
+          "liquid-d1-3",
           "liquid-d1-3-ultra",
           "liquid-d1-ultra",
           "microsoft-microsoft-decision-1",
@@ -3471,7 +3478,8 @@
           "subquadratic-subq-snap-1-1",
           "subquadratic-subq-snap-1-2",
           "subquadratic-subq-snap-1-3",
-          "typesafe-jev-1-14"
+          "typesafe-jev-1-14",
+          "typesafe-jev-1-16"
         ],
         "profiles": [
           "[\"Bison 31B\",null,null,null,null,null,null,null]",
@@ -5264,6 +5272,7 @@
           "liquid-d1-1",
           "liquid-d1-2",
           "liquid-d1-2-ultra",
+          "liquid-d1-3",
           "liquid-d1-3-ultra",
           "liquid-d1-ultra",
           "microsoft-microsoft-decision-1",
@@ -5283,7 +5292,8 @@
           "subquadratic-subq-snap-1-1",
           "subquadratic-subq-snap-1-2",
           "subquadratic-subq-snap-1-3",
-          "typesafe-jev-1-14"
+          "typesafe-jev-1-14",
+          "typesafe-jev-1-16"
         ],
         "profiles": [
           "[\"Bison 31B\",null,null,null,null,null,null,null]",
@@ -8931,6 +8941,7 @@
           "liquid-d1-1",
           "liquid-d1-2",
           "liquid-d1-2-ultra",
+          "liquid-d1-3",
           "liquid-d1-3-ultra",
           "liquid-d1-ultra",
           "microsoft-microsoft-decision-1",
@@ -8950,7 +8961,8 @@
           "subquadratic-subq-snap-1-1",
           "subquadratic-subq-snap-1-2",
           "subquadratic-subq-snap-1-3",
-          "typesafe-jev-1-14"
+          "typesafe-jev-1-14",
+          "typesafe-jev-1-16"
         ],
         "profiles": [
           "[\"Bison 31B\",null,null,null,null,null,null,null]",
@@ -14596,6 +14608,7 @@
           "liquid-d1-1",
           "liquid-d1-2",
           "liquid-d1-2-ultra",
+          "liquid-d1-3",
           "liquid-d1-3-ultra",
           "liquid-d1-ultra",
           "microsoft-microsoft-decision-1",
@@ -14615,7 +14628,8 @@
           "subquadratic-subq-snap-1-1",
           "subquadratic-subq-snap-1-2",
           "subquadratic-subq-snap-1-3",
-          "typesafe-jev-1-14"
+          "typesafe-jev-1-14",
+          "typesafe-jev-1-16"
         ],
         "profiles": [
           "[\"Bison 31B\",null,null,null,null,null,null,null]",
@@ -14708,7 +14722,7 @@
         "versions": ["(unknown)"]
       }
     ],
-    "observedAt": "2026-12-21T12:37:59.421Z",
+    "observedAt": "2026-12-21T15:15:33.651Z",
     "sourceId": "artificial-analysis"
   }
 }

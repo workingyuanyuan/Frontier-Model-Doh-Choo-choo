@@ -16,7 +16,7 @@
     "rows[].metrics.accuracy": "rawScore / normalizedScore",
     "rows[].metrics.n_trials": "profile.attempts"
   },
-  "lastVerifiedAt": "2026-12-21T12:40:13.631Z",
+  "lastVerifiedAt": "2026-12-21T15:17:43.828Z",
   "notes": [
     "74 configurations / 61 models; every configuration is retained.",
     "Terminal-Bench 4.1 regrades the 4.0 tasks with hardened verifiers.",
