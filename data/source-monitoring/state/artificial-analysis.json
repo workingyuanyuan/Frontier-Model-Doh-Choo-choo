@@ -271,21 +271,21 @@
       "version": null
     }
   ],
-  "checkedAt": "2026-12-20T11:29:10.966Z",
+  "checkedAt": "2026-12-21T12:39:02.645Z",
   "evidence": {
-    "artifactPath": "artifacts/sha256/55/554ecb2f7e51d96fc3611c0668b01156965636b25c0e2e56f05e0c37fea12337.html",
+    "artifactPath": "artifacts/sha256/94/94574b05955fd62c6d6adfbe16a92430131f01511e83284366dc2b1d343420ac.html",
     "byteLength": 278598,
     "finalUrl": "https://artificialanalysis.ai/evaluations",
-    "id": "sha256:554ecb2f7e51d96fc3611c0668b01156965636b25c0e2e56f05e0c37fea12337",
+    "id": "sha256:94574b05955fd62c6d6adfbe16a92430131f01511e83284366dc2b1d343420ac",
     "mediaType": "text/html",
     "metadata": {
       "captureScope": "benchmark directory change detection"
     },
     "method": "DOM",
     "requestUrl": "https://artificialanalysis.ai/evaluations",
-    "retrievedAt": "2026-12-20T11:29:10.966Z",
+    "retrievedAt": "2026-12-21T12:39:02.645Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:554ecb2f7e51d96fc3611c0668b01156965636b25c0e2e56f05e0c37fea12337",
+    "sha256": "sha256:94574b05955fd62c6d6adfbe16a92430131f01511e83284366dc2b1d343420ac",
     "sourceId": "artificial-analysis"
   },
   "schemaVersion": "source-monitor-state-v1",
@@ -2904,7 +2904,7 @@
       {
         "id": "aa-omniscience-decision",
         "includedRetainedRows": 0,
-        "includedRows": 39,
+        "includedRows": 41,
         "metrics": ["decision-score:points:true"],
         "models": [
           "anthropic-claude-haiku-5-5",
@@ -2968,6 +2968,7 @@
           "[\"Gemini Decision 1\",null,null,null,null,null,null,null]",
           "[\"Gemini Decision 2\",null,null,null,null,null,null,null]",
           "[\"Jev 1.14\",null,null,null,null,null,null,null]",
+          "[\"Jev 1.16\",null,null,null,null,null,null,null]",
           "[\"Koa Decisions (Preview)\",null,null,null,null,null,null,null]",
           "[\"Mammoth 27B\",null,null,null,null,null,null,null]",
           "[\"Mercury Decide\",null,null,null,null,null,null,null]",
@@ -2983,6 +2984,7 @@
           "[\"d1.1\",null,null,null,null,null,null,null]",
           "[\"d1.2\",null,null,null,null,null,null,null]",
           "[\"d1.2-ultra\",null,null,null,null,null,null,null]",
+          "[\"d1.3\",null,null,null,null,null,null,null]",
           "[\"d1.3-ultra\",null,null,null,null,null,null,null]"
         ],
         "rawLabels": [
@@ -3009,6 +3011,7 @@
           "Gemini Decision 1",
           "Gemini Decision 2",
           "Jev 1.14",
+          "Jev 1.16",
           "Koa Decisions (Preview)",
           "Mammoth 27B",
           "Mercury Decide",
@@ -3024,9 +3027,10 @@
           "d1.1",
           "d1.2",
           "d1.2-ultra",
+          "d1.3",
           "d1.3-ultra"
         ],
-        "rows": 39,
+        "rows": 41,
         "sourceUrls": [
           "https://artificialanalysis.ai/evaluations/aa-omniscience-decision"
         ],
@@ -3035,7 +3039,7 @@
       {
         "id": "aa-paperclip",
         "includedRetainedRows": 0,
-        "includedRows": 39,
+        "includedRows": 41,
         "metrics": ["decision-score:points:true"],
         "models": [
           "anthropic-claude-haiku-5-5",
@@ -3099,6 +3103,7 @@
           "[\"Gemini Decision 1\",null,null,null,null,null,null,null]",
           "[\"Gemini Decision 2\",null,null,null,null,null,null,null]",
           "[\"Jev 1.14\",null,null,null,null,null,null,null]",
+          "[\"Jev 1.16\",null,null,null,null,null,null,null]",
           "[\"Koa Decisions (Preview)\",null,null,null,null,null,null,null]",
           "[\"Mammoth 27B\",null,null,null,null,null,null,null]",
           "[\"Mercury Decide\",null,null,null,null,null,null,null]",
@@ -3114,6 +3119,7 @@
           "[\"d1.1\",null,null,null,null,null,null,null]",
           "[\"d1.2\",null,null,null,null,null,null,null]",
           "[\"d1.2-ultra\",null,null,null,null,null,null,null]",
+          "[\"d1.3\",null,null,null,null,null,null,null]",
           "[\"d1.3-ultra\",null,null,null,null,null,null,null]"
         ],
         "rawLabels": [
@@ -3140,6 +3146,7 @@
           "Gemini Decision 1",
           "Gemini Decision 2",
           "Jev 1.14",
+          "Jev 1.16",
           "Koa Decisions (Preview)",
           "Mammoth 27B",
           "Mercury Decide",
@@ -3155,9 +3162,10 @@
           "d1.1",
           "d1.2",
           "d1.2-ultra",
+          "d1.3",
           "d1.3-ultra"
         ],
-        "rows": 39,
+        "rows": 41,
         "sourceUrls": [
           "https://artificialanalysis.ai/evaluations/aa-paperclip"
         ],
@@ -3166,7 +3174,7 @@
       {
         "id": "aa-symmetry",
         "includedRetainedRows": 0,
-        "includedRows": 39,
+        "includedRows": 41,
         "metrics": ["symmetry-score:points:true"],
         "models": [
           "anthropic-claude-haiku-5-5",
@@ -3230,6 +3238,7 @@
           "[\"Gemini Decision 1\",null,null,null,null,null,null,null]",
           "[\"Gemini Decision 2\",null,null,null,null,null,null,null]",
           "[\"Jev 1.14\",null,null,null,null,null,null,null]",
+          "[\"Jev 1.16\",null,null,null,null,null,null,null]",
           "[\"Koa Decisions (Preview)\",null,null,null,null,null,null,null]",
           "[\"Mammoth 27B\",null,null,null,null,null,null,null]",
           "[\"Mercury Decide\",null,null,null,null,null,null,null]",
@@ -3245,6 +3254,7 @@
           "[\"d1.1\",null,null,null,null,null,null,null]",
           "[\"d1.2\",null,null,null,null,null,null,null]",
           "[\"d1.2-ultra\",null,null,null,null,null,null,null]",
+          "[\"d1.3\",null,null,null,null,null,null,null]",
           "[\"d1.3-ultra\",null,null,null,null,null,null,null]"
         ],
         "rawLabels": [
@@ -3271,6 +3281,7 @@
           "Gemini Decision 1",
           "Gemini Decision 2",
           "Jev 1.14",
+          "Jev 1.16",
           "Koa Decisions (Preview)",
           "Mammoth 27B",
           "Mercury Decide",
@@ -3286,9 +3297,10 @@
           "d1.1",
           "d1.2",
           "d1.2-ultra",
+          "d1.3",
           "d1.3-ultra"
         ],
-        "rows": 39,
+        "rows": 41,
         "sourceUrls": ["https://artificialanalysis.ai/evaluations/aa-symmetry"],
         "versions": ["v1.1"]
       },
@@ -3485,6 +3497,7 @@
           "[\"Gemini Decision 1\",null,null,null,null,null,null,null]",
           "[\"Gemini Decision 2\",null,null,null,null,null,null,null]",
           "[\"Jev 1.14\",null,null,null,null,null,null,null]",
+          "[\"Jev 1.16\",null,null,null,null,null,null,null]",
           "[\"Koa Decisions (Preview)\",null,null,null,null,null,null,null]",
           "[\"Mammoth 27B\",null,null,null,null,null,null,null]",
           "[\"Mercury Decide\",null,null,null,null,null,null,null]",
@@ -3500,6 +3513,7 @@
           "[\"d1.1\",null,null,null,null,null,null,null]",
           "[\"d1.2\",null,null,null,null,null,null,null]",
           "[\"d1.2-ultra\",null,null,null,null,null,null,null]",
+          "[\"d1.3\",null,null,null,null,null,null,null]",
           "[\"d1.3-ultra\",null,null,null,null,null,null,null]"
         ],
         "rawLabels": [
@@ -3526,6 +3540,7 @@
           "Gemini Decision 1",
           "Gemini Decision 2",
           "Jev 1.14",
+          "Jev 1.16",
           "Koa Decisions (Preview)",
           "Mammoth 27B",
           "Mercury Decide",
@@ -3541,9 +3556,10 @@
           "d1.1",
           "d1.2",
           "d1.2-ultra",
+          "d1.3",
           "d1.3-ultra"
         ],
-        "rows": 39,
+        "rows": 41,
         "sourceUrls": [
           "https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index"
         ],
@@ -5229,7 +5245,7 @@
       {
         "id": "evalsafe-onet-aa",
         "includedRetainedRows": 0,
-        "includedRows": 39,
+        "includedRows": 41,
         "metrics": ["decision-score:points:true"],
         "models": [
           "anthropic-claude-haiku-5-5",
@@ -5293,6 +5309,7 @@
           "[\"Gemini Decision 1\",null,null,null,null,null,null,null]",
           "[\"Gemini Decision 2\",null,null,null,null,null,null,null]",
           "[\"Jev 1.14\",null,null,null,null,null,null,null]",
+          "[\"Jev 1.16\",null,null,null,null,null,null,null]",
           "[\"Koa Decisions (Preview)\",null,null,null,null,null,null,null]",
           "[\"Mammoth 27B\",null,null,null,null,null,null,null]",
           "[\"Mercury Decide\",null,null,null,null,null,null,null]",
@@ -5308,6 +5325,7 @@
           "[\"d1.1\",null,null,null,null,null,null,null]",
           "[\"d1.2\",null,null,null,null,null,null,null]",
           "[\"d1.2-ultra\",null,null,null,null,null,null,null]",
+          "[\"d1.3\",null,null,null,null,null,null,null]",
           "[\"d1.3-ultra\",null,null,null,null,null,null,null]"
         ],
         "rawLabels": [
@@ -5334,6 +5352,7 @@
           "Gemini Decision 1",
           "Gemini Decision 2",
           "Jev 1.14",
+          "Jev 1.16",
           "Koa Decisions (Preview)",
           "Mammoth 27B",
           "Mercury Decide",
@@ -5349,9 +5368,10 @@
           "d1.1",
           "d1.2",
           "d1.2-ultra",
+          "d1.3",
           "d1.3-ultra"
         ],
-        "rows": 39,
+        "rows": 41,
         "sourceUrls": [
           "https://artificialanalysis.ai/evaluations/evalsafe-onet-aa"
         ],
@@ -8892,7 +8912,7 @@
       {
         "id": "hle-multichoice",
         "includedRetainedRows": 0,
-        "includedRows": 39,
+        "includedRows": 41,
         "metrics": ["decision-score:points:true"],
         "models": [
           "anthropic-claude-haiku-5-5",
@@ -8956,6 +8976,7 @@
           "[\"Gemini Decision 1\",null,null,null,null,null,null,null]",
           "[\"Gemini Decision 2\",null,null,null,null,null,null,null]",
           "[\"Jev 1.14\",null,null,null,null,null,null,null]",
+          "[\"Jev 1.16\",null,null,null,null,null,null,null]",
           "[\"Koa Decisions (Preview)\",null,null,null,null,null,null,null]",
           "[\"Mammoth 27B\",null,null,null,null,null,null,null]",
           "[\"Mercury Decide\",null,null,null,null,null,null,null]",
@@ -8971,6 +8992,7 @@
           "[\"d1.1\",null,null,null,null,null,null,null]",
           "[\"d1.2\",null,null,null,null,null,null,null]",
           "[\"d1.2-ultra\",null,null,null,null,null,null,null]",
+          "[\"d1.3\",null,null,null,null,null,null,null]",
           "[\"d1.3-ultra\",null,null,null,null,null,null,null]"
         ],
         "rawLabels": [
@@ -8997,6 +9019,7 @@
           "Gemini Decision 1",
           "Gemini Decision 2",
           "Jev 1.14",
+          "Jev 1.16",
           "Koa Decisions (Preview)",
           "Mammoth 27B",
           "Mercury Decide",
@@ -9012,9 +9035,10 @@
           "d1.1",
           "d1.2",
           "d1.2-ultra",
+          "d1.3",
           "d1.3-ultra"
         ],
-        "rows": 39,
+        "rows": 41,
         "sourceUrls": [
           "https://artificialanalysis.ai/evaluations/hle-multichoice"
         ],
@@ -14553,7 +14577,7 @@
       {
         "id": "when2call",
         "includedRetainedRows": 0,
-        "includedRows": 39,
+        "includedRows": 41,
         "metrics": ["decision-score:points:true"],
         "models": [
           "anthropic-claude-haiku-5-5",
@@ -14617,6 +14641,7 @@
           "[\"Gemini Decision 1\",null,null,null,null,null,null,null]",
           "[\"Gemini Decision 2\",null,null,null,null,null,null,null]",
           "[\"Jev 1.14\",null,null,null,null,null,null,null]",
+          "[\"Jev 1.16\",null,null,null,null,null,null,null]",
           "[\"Koa Decisions (Preview)\",null,null,null,null,null,null,null]",
           "[\"Mammoth 27B\",null,null,null,null,null,null,null]",
           "[\"Mercury Decide\",null,null,null,null,null,null,null]",
@@ -14632,6 +14657,7 @@
           "[\"d1.1\",null,null,null,null,null,null,null]",
           "[\"d1.2\",null,null,null,null,null,null,null]",
           "[\"d1.2-ultra\",null,null,null,null,null,null,null]",
+          "[\"d1.3\",null,null,null,null,null,null,null]",
           "[\"d1.3-ultra\",null,null,null,null,null,null,null]"
         ],
         "rawLabels": [
@@ -14658,6 +14684,7 @@
           "Gemini Decision 1",
           "Gemini Decision 2",
           "Jev 1.14",
+          "Jev 1.16",
           "Koa Decisions (Preview)",
           "Mammoth 27B",
           "Mercury Decide",
@@ -14673,14 +14700,15 @@
           "d1.1",
           "d1.2",
           "d1.2-ultra",
+          "d1.3",
           "d1.3-ultra"
         ],
-        "rows": 39,
+        "rows": 41,
         "sourceUrls": ["https://artificialanalysis.ai/evaluations/when2call"],
         "versions": ["(unknown)"]
       }
     ],
-    "observedAt": "2026-12-20T11:28:18.195Z",
+    "observedAt": "2026-12-21T12:37:59.421Z",
     "sourceId": "artificial-analysis"
   }
 }

@@ -463,21 +463,21 @@
       "version": null
     }
   ],
-  "checkedAt": "2026-12-20T11:30:09.934Z",
+  "checkedAt": "2026-12-21T12:39:59.954Z",
   "evidence": {
-    "artifactPath": "artifacts/sha256/61/614d11f7a474c635c34598b9fabdb7b291a8117da19ef0d5526de298916a988f.html",
-    "byteLength": 370369,
+    "artifactPath": "artifacts/sha256/af/af92d659e6781faeb39037b72ed0a6dbebd491abcaf32725303878883d17902d.html",
+    "byteLength": 370435,
     "finalUrl": "https://www.vals.ai/benchmarks",
-    "id": "sha256:614d11f7a474c635c34598b9fabdb7b291a8117da19ef0d5526de298916a988f",
+    "id": "sha256:af92d659e6781faeb39037b72ed0a6dbebd491abcaf32725303878883d17902d",
     "mediaType": "text/html",
     "metadata": {
       "captureScope": "benchmark directory change detection"
     },
     "method": "DOM",
     "requestUrl": "https://www.vals.ai/benchmarks",
-    "retrievedAt": "2026-12-20T11:30:09.934Z",
+    "retrievedAt": "2026-12-21T12:39:59.954Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:614d11f7a474c635c34598b9fabdb7b291a8117da19ef0d5526de298916a988f",
+    "sha256": "sha256:af92d659e6781faeb39037b72ed0a6dbebd491abcaf32725303878883d17902d",
     "sourceId": "vals-ai"
   },
   "schemaVersion": "source-monitor-state-v1",
@@ -1501,6 +1501,7 @@
           "[\"grok/grok-4.7\",\"xhigh\",null,null,null,null,null,null]",
           "[\"inception/mercury-3\",\"high\",null,null,null,null,null,null]",
           "[\"kimi/kimi-k3\",\"max\",null,null,null,null,null,null]",
+          "[\"meta/muse-glimmer-1.5-30b\",\"xhigh\",null,null,null,null,null,null]",
           "[\"meta/muse-spark-open\",\"xhigh\",null,null,null,null,null,null]",
           "[\"meta/muse-wonder\",\"max\",null,null,null,null,null,null]",
           "[\"meta/muse-wonder-full\",\"max\",null,null,null,null,null,null]",
@@ -1536,6 +1537,7 @@
           "grok/grok-4.7",
           "inception/mercury-3",
           "kimi/kimi-k3",
+          "meta/muse-glimmer-1.5-30b",
           "meta/muse-spark-open",
           "meta/muse-wonder",
           "meta/muse-wonder-full",
@@ -1556,7 +1558,7 @@
           "zai/glm-5.3",
           "zai/glm-5.3-flash"
         ],
-        "rows": 33,
+        "rows": 34,
         "sourceUrls": ["https://www.vals.ai/benchmarks/code-migration-v1-1"],
         "versions": ["1.1"]
       },
@@ -2515,6 +2517,7 @@
           "[\"kimi/kimi-k3.1-pro\",\"max\",null,null,null,null,null,null]",
           "[\"meta/muse-ember\",\"max\",null,null,null,null,null,null]",
           "[\"meta/muse-ember-1-1\",\"max\",null,null,null,null,null,null]",
+          "[\"meta/muse-glimmer-1.5-30b\",\"xhigh\",null,null,null,null,null,null]",
           "[\"meta/muse-spark-open\",\"xhigh\",null,null,null,null,null,null]",
           "[\"meta/muse-wonder\",\"max\",null,null,null,null,null,null]",
           "[\"meta/muse-wonder-full\",\"max\",null,null,null,null,null,null]",
@@ -2573,6 +2576,7 @@
           "kimi/kimi-k3.1-pro",
           "meta/muse-ember",
           "meta/muse-ember-1-1",
+          "meta/muse-glimmer-1.5-30b",
           "meta/muse-spark-open",
           "meta/muse-wonder",
           "meta/muse-wonder-full",
@@ -2603,7 +2607,7 @@
           "zai/glm-5.3-flash",
           "zai/glm-5.4"
         ],
-        "rows": 56,
+        "rows": 57,
         "sourceUrls": ["https://www.vals.ai/benchmarks/emb-v1-1"],
         "versions": ["1.1"]
       },
@@ -2683,6 +2687,7 @@
           "[\"kimi/kimi-k3.1-pro\",\"max\",null,null,null,null,null,null]",
           "[\"meta/muse-ember\",\"max\",null,null,null,null,null,null]",
           "[\"meta/muse-ember-1-1\",\"max\",null,null,null,null,null,null]",
+          "[\"meta/muse-glimmer-1.5-30b\",\"xhigh\",null,null,null,null,null,null]",
           "[\"meta/muse-spark-open\",\"xhigh\",null,null,null,null,null,null]",
           "[\"meta/muse-wonder\",\"max\",null,null,null,null,null,null]",
           "[\"meta/muse-wonder-full\",\"max\",null,null,null,null,null,null]",
@@ -2740,6 +2745,7 @@
           "kimi/kimi-k3.1-pro",
           "meta/muse-ember",
           "meta/muse-ember-1-1",
+          "meta/muse-glimmer-1.5-30b",
           "meta/muse-spark-open",
           "meta/muse-wonder",
           "meta/muse-wonder-full",
@@ -2771,7 +2777,7 @@
           "zai/glm-5.3-flash",
           "zai/glm-5.4"
         ],
-        "rows": 55,
+        "rows": 56,
         "sourceUrls": ["https://www.vals.ai/benchmarks/fabv2-1"],
         "versions": ["2.1"]
       },
@@ -3083,6 +3089,7 @@
           "[\"kimi/kimi-k3.1-pro\",\"max\",null,null,null,null,null,null]",
           "[\"meta/muse-ember\",\"max\",null,null,null,null,null,null]",
           "[\"meta/muse-ember-1-1\",\"max\",null,null,null,null,null,null]",
+          "[\"meta/muse-glimmer-1.5-30b\",\"xhigh\",null,null,null,null,null,null]",
           "[\"meta/muse-spark-open\",\"xhigh\",null,null,null,null,null,null]",
           "[\"meta/muse-wonder\",\"max\",null,null,null,null,null,null]",
           "[\"meta/muse-wonder-full\",\"max\",null,null,null,null,null,null]",
@@ -3139,6 +3146,7 @@
           "kimi/kimi-k3.1-pro",
           "meta/muse-ember",
           "meta/muse-ember-1-1",
+          "meta/muse-glimmer-1.5-30b",
           "meta/muse-spark-open",
           "meta/muse-wonder",
           "meta/muse-wonder-full",
@@ -3169,7 +3177,7 @@
           "zai/glm-5.3-flash",
           "zai/glm-5.4"
         ],
-        "rows": 54,
+        "rows": 55,
         "sourceUrls": ["https://www.vals.ai/benchmarks/finance_index"],
         "versions": ["1"]
       },
@@ -3635,7 +3643,7 @@
       {
         "id": "hlab",
         "includedRetainedRows": 0,
-        "includedRows": 53,
+        "includedRows": 54,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "alibaba-qwen4-max",
@@ -3706,6 +3714,7 @@
           "[\"kimi/kimi-k3.1-pro\",\"max\",null,null,null,null,null,null]",
           "[\"meta/muse-ember\",\"max\",null,null,null,null,null,null]",
           "[\"meta/muse-ember-1-1\",\"max\",null,null,null,null,null,null]",
+          "[\"meta/muse-glimmer-1.5-30b\",\"xhigh\",null,null,null,null,null,null]",
           "[\"meta/muse-spark-open\",\"xhigh\",null,null,null,null,null,null]",
           "[\"meta/muse-wonder\",\"max\",null,null,null,null,null,null]",
           "[\"meta/muse-wonder-full\",\"max\",null,null,null,null,null,null]",
@@ -3761,6 +3770,7 @@
           "kimi/kimi-k3.1-pro",
           "meta/muse-ember",
           "meta/muse-ember-1-1",
+          "meta/muse-glimmer-1.5-30b",
           "meta/muse-spark-open",
           "meta/muse-wonder",
           "meta/muse-wonder-full",
@@ -3791,7 +3801,7 @@
           "zai/glm-5.3-flash",
           "zai/glm-5.4"
         ],
-        "rows": 53,
+        "rows": 54,
         "sourceUrls": ["https://www.vals.ai/benchmarks/hlab"],
         "versions": ["1.1"]
       },
@@ -4120,7 +4130,7 @@
       {
         "id": "ioi",
         "includedRetainedRows": 0,
-        "includedRows": 49,
+        "includedRows": 50,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "alibaba-qwen3-8-27b",
@@ -4187,6 +4197,7 @@
           "[\"inception/mercury-2.5\",\"high\",null,null,null,null,null,null]",
           "[\"kimi/kimi-k3\",\"max\",null,null,null,null,null,null]",
           "[\"kimi/kimi-k3.1-pro\",\"max\",null,null,null,null,null,null]",
+          "[\"meta/muse-glimmer-1.5-30b\",\"xhigh\",null,null,null,null,null,null]",
           "[\"meta/muse-wonder\",\"max\",null,null,null,null,null,null]",
           "[\"meta/muse-wonder-full\",\"max\",null,null,null,null,null,null]",
           "[\"meta/muse_spark_1_2\",\"xhigh\",null,null,null,null,null,null]",
@@ -4238,6 +4249,7 @@
           "inception/mercury-2.5",
           "kimi/kimi-k3",
           "kimi/kimi-k3.1-pro",
+          "meta/muse-glimmer-1.5-30b",
           "meta/muse-wonder",
           "meta/muse-wonder-full",
           "meta/muse_spark_1_2",
@@ -4265,14 +4277,14 @@
           "zai/glm-5.3-flash",
           "zai/glm-5.4"
         ],
-        "rows": 49,
+        "rows": 50,
         "sourceUrls": ["https://www.vals.ai/benchmarks/ioi"],
         "versions": ["2"]
       },
       {
         "id": "legal-bench",
         "includedRetainedRows": 0,
-        "includedRows": 153,
+        "includedRows": 154,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "alibaba-qwen3-6-plus",
@@ -4408,6 +4420,7 @@
           "[\"kimi/kimi-k2-thinking\",null,null,null,null,null,null,null]",
           "[\"kimi/kimi-k2.6\",null,null,null,null,null,null,null]",
           "[\"kimi/kimi-k3\",\"max\",null,null,null,null,null,null]",
+          "[\"meta/muse-glimmer-1.5-30b\",\"xhigh\",null,null,null,null,null,null]",
           "[\"meta/muse-spark-1.1\",\"xhigh\",null,null,null,null,null,null]",
           "[\"meta/muse-wonder-full\",\"max\",null,null,null,null,null,null]",
           "[\"meta/muse_spark\",null,null,null,null,null,null,null]",
@@ -4563,6 +4576,7 @@
           "kimi/kimi-k2-thinking",
           "kimi/kimi-k2.6",
           "kimi/kimi-k3",
+          "meta/muse-glimmer-1.5-30b",
           "meta/muse-spark-1.1",
           "meta/muse-wonder-full",
           "meta/muse_spark",
@@ -4630,7 +4644,7 @@
           "zai/glm-5.3-flash",
           "zai/glm-legal"
         ],
-        "rows": 153,
+        "rows": 154,
         "sourceUrls": ["https://www.vals.ai/benchmarks/legal_bench"],
         "versions": ["1"]
       },
@@ -4702,6 +4716,7 @@
           "[\"kimi/kimi-k3.1-pro\",\"max\",null,null,null,null,null,null]",
           "[\"meta/muse-ember\",\"max\",null,null,null,null,null,null]",
           "[\"meta/muse-ember-1-1\",\"max\",null,null,null,null,null,null]",
+          "[\"meta/muse-glimmer-1.5-30b\",\"xhigh\",null,null,null,null,null,null]",
           "[\"meta/muse-spark-open\",\"xhigh\",null,null,null,null,null,null]",
           "[\"meta/muse-wonder\",\"max\",null,null,null,null,null,null]",
           "[\"minimax/MiniMax-M3.1-flash\",\"max\",null,null,null,null,null,null]",
@@ -4750,6 +4765,7 @@
           "kimi/kimi-k3.1-pro",
           "meta/muse-ember",
           "meta/muse-ember-1-1",
+          "meta/muse-glimmer-1.5-30b",
           "meta/muse-spark-open",
           "meta/muse-wonder",
           "minimax/MiniMax-M3.1-flash",
@@ -4775,14 +4791,14 @@
           "zai/glm-5.3-flash",
           "zai/glm-5.4"
         ],
-        "rows": 46,
+        "rows": 47,
         "sourceUrls": ["https://www.vals.ai/benchmarks/legal_index"],
         "versions": ["1"]
       },
       {
         "id": "legal-research",
         "includedRetainedRows": 0,
-        "includedRows": 49,
+        "includedRows": 50,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "amazon-ergo-1-0",
@@ -4850,6 +4866,7 @@
           "[\"kimi/kimi-k3.1-pro\",\"max\",null,null,null,null,null,null]",
           "[\"meta/muse-ember\",\"max\",null,null,null,null,null,null]",
           "[\"meta/muse-ember-1-1\",\"max\",null,null,null,null,null,null]",
+          "[\"meta/muse-glimmer-1.5-30b\",\"xhigh\",null,null,null,null,null,null]",
           "[\"meta/muse-spark-open\",\"xhigh\",null,null,null,null,null,null]",
           "[\"meta/muse-wonder\",\"max\",null,null,null,null,null,null]",
           "[\"meta/muse_spark_1_3_max\",\"max\",null,null,null,null,null,null]",
@@ -4901,6 +4918,7 @@
           "kimi/kimi-k3.1-pro",
           "meta/muse-ember",
           "meta/muse-ember-1-1",
+          "meta/muse-glimmer-1.5-30b",
           "meta/muse-spark-open",
           "meta/muse-wonder",
           "meta/muse_spark_1_3_max",
@@ -4928,7 +4946,7 @@
           "zai/glm-5.3-flash",
           "zai/glm-5.4"
         ],
-        "rows": 49,
+        "rows": 50,
         "sourceUrls": ["https://www.vals.ai/benchmarks/legal_research"],
         "versions": ["2"]
       },
@@ -9443,6 +9461,7 @@
           "[\"kimi/kimi-k3.1-pro\",\"max\",null,null,null,null,null,null]",
           "[\"meta/muse-ember\",\"max\",null,null,null,null,null,null]",
           "[\"meta/muse-ember-1-1\",\"max\",null,null,null,null,null,null]",
+          "[\"meta/muse-glimmer-1.5-30b\",\"xhigh\",null,null,null,null,null,null]",
           "[\"meta/muse-spark-open\",\"xhigh\",null,null,null,null,null,null]",
           "[\"meta/muse-wonder\",\"max\",null,null,null,null,null,null]",
           "[\"meta/muse-wonder-full\",\"max\",null,null,null,null,null,null]",
@@ -9545,6 +9564,7 @@
           "kimi/kimi-k3.1-pro",
           "meta/muse-ember",
           "meta/muse-ember-1-1",
+          "meta/muse-glimmer-1.5-30b",
           "meta/muse-spark-open",
           "meta/muse-wonder",
           "meta/muse-wonder-full",
@@ -9590,7 +9610,7 @@
           "zai/glm-5.3-flash",
           "zai/glm-5.4"
         ],
-        "rows": 100,
+        "rows": 101,
         "sourceUrls": ["https://www.vals.ai/benchmarks/tax_agent_bench"],
         "versions": ["1"]
       },
@@ -10555,7 +10575,7 @@
       {
         "id": "terminal-bench-4-1",
         "includedRetainedRows": 0,
-        "includedRows": 45,
+        "includedRows": 46,
         "metrics": ["resolution-rate:percent:true"],
         "models": [
           "alibaba-qwen4-max",
@@ -10619,6 +10639,7 @@
           "[\"kimi/kimi-k3.1-pro\",\"max\",null,null,null,null,null,null]",
           "[\"meta/muse-ember\",\"max\",null,null,null,null,null,null]",
           "[\"meta/muse-ember-1-1\",\"max\",null,null,null,null,null,null]",
+          "[\"meta/muse-glimmer-1.5-30b\",\"xhigh\",null,null,null,null,null,null]",
           "[\"meta/muse-spark-open\",\"xhigh\",null,null,null,null,null,null]",
           "[\"meta/muse-wonder\",\"max\",null,null,null,null,null,null]",
           "[\"meta/muse-wonder-full\",\"max\",null,null,null,null,null,null]",
@@ -10666,6 +10687,7 @@
           "kimi/kimi-k3.1-pro",
           "meta/muse-ember",
           "meta/muse-ember-1-1",
+          "meta/muse-glimmer-1.5-30b",
           "meta/muse-spark-open",
           "meta/muse-wonder",
           "meta/muse-wonder-full",
@@ -10690,7 +10712,7 @@
           "zai/glm-5.3-flash",
           "zai/glm-5.4"
         ],
-        "rows": 45,
+        "rows": 46,
         "sourceUrls": ["https://www.vals.ai/benchmarks/terminal-bench-4-1"],
         "versions": ["4.1"]
       },
@@ -10966,6 +10988,7 @@
           "[\"kimi/kimi-k3.1-pro\",\"max\",null,null,null,null,null,null]",
           "[\"meta/muse-ember\",\"max\",null,null,null,null,null,null]",
           "[\"meta/muse-ember-1-1\",\"max\",null,null,null,null,null,null]",
+          "[\"meta/muse-glimmer-1.5-30b\",\"xhigh\",null,null,null,null,null,null]",
           "[\"meta/muse-spark-open\",\"xhigh\",null,null,null,null,null,null]",
           "[\"meta/muse-wonder\",\"max\",null,null,null,null,null,null]",
           "[\"minimax/MiniMax-M3.1-flash\",\"max\",null,null,null,null,null,null]",
@@ -11004,6 +11027,7 @@
           "kimi/kimi-k3.1-pro",
           "meta/muse-ember",
           "meta/muse-ember-1-1",
+          "meta/muse-glimmer-1.5-30b",
           "meta/muse-spark-open",
           "meta/muse-wonder",
           "minimax/MiniMax-M3.1-flash",
@@ -11023,7 +11047,7 @@
           "zai/glm-5.3-flash",
           "zai/glm-5.4"
         ],
-        "rows": 36,
+        "rows": 37,
         "sourceUrls": ["https://www.vals.ai/benchmarks/vals_index"],
         "versions": ["2.3"]
       },
@@ -11639,7 +11663,7 @@
       {
         "id": "vibe-code-bench-v1-1-1",
         "includedRetainedRows": 0,
-        "includedRows": 59,
+        "includedRows": 60,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "alibaba-qwen4-max",
@@ -11720,6 +11744,7 @@
           "[\"kimi/kimi-k3.1-pro\",\"max\",null,\"OpenHands\",null,null,null,null]",
           "[\"meta/muse-ember\",\"max\",null,\"OpenHands\",null,null,null,null]",
           "[\"meta/muse-ember-1-1\",\"max\",null,\"OpenHands\",null,null,null,null]",
+          "[\"meta/muse-glimmer-1.5-30b\",\"xhigh\",null,\"OpenHands\",null,null,null,null]",
           "[\"meta/muse-spark-open\",\"xhigh\",null,\"OpenHands\",null,null,null,null]",
           "[\"meta/muse-wonder\",\"max\",null,\"OpenHands\",null,null,null,null]",
           "[\"meta/muse-wonder-full\",\"max\",null,\"OpenHands\",null,null,null,null]",
@@ -11781,6 +11806,7 @@
           "kimi/kimi-k3.1-pro",
           "meta/muse-ember",
           "meta/muse-ember-1-1",
+          "meta/muse-glimmer-1.5-30b",
           "meta/muse-spark-open",
           "meta/muse-wonder",
           "meta/muse-wonder-full",
@@ -11812,7 +11838,7 @@
           "zai/glm-5.3-flash",
           "zai/glm-5.4"
         ],
-        "rows": 59,
+        "rows": 60,
         "sourceUrls": ["https://www.vals.ai/benchmarks/vibe-code-v1-1-1"],
         "versions": ["1.1.1"]
       },
@@ -11925,7 +11951,7 @@
         "versions": ["1"]
       }
     ],
-    "observedAt": "2026-12-20T11:29:58.043Z",
+    "observedAt": "2026-12-21T12:39:48.555Z",
     "sourceId": "vals-ai"
   }
 }
