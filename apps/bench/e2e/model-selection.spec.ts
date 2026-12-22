@@ -1,4 +1,9 @@
-import { expect, openAdvancedCostChartWithEveryModel, test } from './test';
+import {
+  expect,
+  keepEffort,
+  openAdvancedCostChartWithEveryModel,
+  test,
+} from './test';
 import {
   buildCommonComparison,
   commonBenchmarkCountDeltas,
@@ -225,9 +230,11 @@ test('drops pins the chart hides and never pins the handed-over effort', async (
       exact: true,
     })
     .selectOption(kept);
-  await page
-    .getByRole('button', { name: new RegExp(`^Keep ${line.displayName} `) })
-    .click();
+  await keepEffort(
+    page,
+    line.displayName,
+    new RegExp(`^Keep ${line.displayName} `),
+  );
   await expect(page.locator('[data-pinned="true"]')).toHaveAttribute(
     'data-profile-id',
     kept,

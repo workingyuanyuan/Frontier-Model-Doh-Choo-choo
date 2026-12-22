@@ -1,4 +1,4 @@
-import { expect, test } from './test';
+import { expect, keepEffort, test } from './test';
 import {
   commonRow,
   findPair,
@@ -147,12 +147,7 @@ test('keeps one effort while comparing another and removes the saved effort', as
   const keptLabel = profileLabel(kept!).replace(' · ', ' ');
   await selectModels(page, [{ ...model!, profileId: kept! }]);
   const effort = effortSelect(page, model!);
-  await page
-    .getByRole('button', {
-      name: `Keep ${keptLabel} for comparison`,
-      exact: true,
-    })
-    .click();
+  await keepEffort(page, model!.name, `Keep ${keptLabel} for comparison`);
   await effort.selectOption(compared!);
   await expect(page.locator('[data-ranked-row]')).toHaveCount(2);
   await expect(page.locator('[data-pinned="true"]')).toHaveAttribute(

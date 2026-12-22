@@ -114,8 +114,7 @@ describe('Dashboard Redesign', () => {
 
   it('renders the collapsed model visibility picker trigger', () => {
     const html = renderToStaticMarkup(dashboard());
-    expect(html).toContain('Search Models');
-    expect(html).toContain('selected');
+    expect(html.replace(/<[^>]*>/g, '')).toContain('Search Models 1 selected');
     expect(html).toContain('aria-expanded="false"');
   });
 

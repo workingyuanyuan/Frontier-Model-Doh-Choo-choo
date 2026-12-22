@@ -151,14 +151,19 @@ export function Leaderboard({
     [activeRows, product, effectiveSort, economyByProfile],
   );
 
+  // The first press on a score shows its best models; names and ranks start
+  // from the top of their own order.
   const onSort = (key: LeaderboardSortKey) =>
-    setSort((current) => ({
-      key,
-      direction:
-        current.key === key && current.direction === 'ascending'
-          ? 'descending'
-          : 'ascending',
-    }));
+    setSort((current) => {
+      const first =
+        key === 'model' || key === 'rank' ? 'ascending' : 'descending';
+      const other = first === 'ascending' ? 'descending' : 'ascending';
+      return {
+        key,
+        direction:
+          current.key === key && current.direction === first ? other : first,
+      };
+    });
 
   const heatMap = useMemo<HeatMap>(() => {
     // The five highest distinct values of a column are shaded.
@@ -276,7 +281,12 @@ export function Leaderboard({
             <strong>No matching models</strong>
             <span>Try a provider, base model, or effort level.</span>
           </div>
-        ) : null}
+        ) : (
+          <p className="economy-note">
+            ECO is relative cost, not part of Overall: higher is cheaper, 0 is
+            the most expensive.
+          </p>
+        )}
       </section>
     </div>
   );

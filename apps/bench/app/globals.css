@@ -1652,7 +1652,29 @@ details[open] > .evidence-group-summary::before {
 
 @media (max-width: 30rem) {
   .site-header {
-    display: grid;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 0;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .header-controls {
+    flex: 0 0 auto;
+    gap: 0.5rem;
+  }
+
+  .brand {
+    gap: 0.5rem;
+  }
+
+  .brand-mark {
+    flex: 0 0 auto;
+    height: 1.75rem;
+    width: 1.75rem;
+  }
+
+  .intro {
+    margin-bottom: 0.75rem;
   }
 
   .version-meta {
@@ -1674,10 +1696,11 @@ details[open] > .evidence-group-summary::before {
   .page-shell {
     padding-left: 0.75rem;
     padding-right: 0.75rem;
+    padding-top: 0.75rem;
   }
 
   .intro h1 {
-    font-size: 2.25rem;
+    font-size: 1.75rem;
   }
 
   .profile-toolbar {
@@ -2003,6 +2026,18 @@ details[open] > .evidence-group-summary::before {
   font-weight: 800;
   letter-spacing: 0.03em;
   text-transform: uppercase;
+}
+
+.cost-point-label {
+  fill: var(--ink);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  paint-order: stroke;
+  pointer-events: none;
+  stroke: var(--panel-surface);
+  stroke-linejoin: round;
+  stroke-width: 4px;
 }
 
 .cost-frontier-line {
@@ -2477,6 +2512,24 @@ details[open] > .evidence-group-summary::before {
 }
 
 @media (max-width: 40rem) {
+  /* The 660-unit chart is drawn at about half size on a phone, so its text is
+     set at twice the size it should read at. The ticks and the "Better value"
+     arrow already carry what the hints say. */
+  .cost-tick-label,
+  .cost-direction-label,
+  .cost-axis-title,
+  .cost-point-label {
+    font-size: 20px;
+  }
+
+  .cost-axis-hint {
+    display: none;
+  }
+
+  .cost-chart-canvas svg {
+    overflow: visible;
+  }
+
   .cost-chart-actions {
     align-items: stretch;
     flex-direction: column;

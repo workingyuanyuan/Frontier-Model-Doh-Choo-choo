@@ -1,6 +1,6 @@
 import { formatScore } from '../lib/score-format';
 import type { DimensionId } from '@llm-bench/benchmark-data';
-import { Fragment } from 'react';
+import { Fragment, type CSSProperties } from 'react';
 
 import {
   getProfileIdentity,
@@ -101,7 +101,16 @@ export function LeaderboardTable({
       aria-labelledby="leaderboard-title"
       tabIndex={0}
     >
-      <table className="leaderboard-table">
+      <table
+        className="leaderboard-table"
+        style={
+          {
+            // Phone layout: one column per ability plus Economy, and never too
+            // few for the name and Overall that share the line above.
+            '--score-columns': Math.max(5, dimensionIds.length + 1),
+          } as CSSProperties
+        }
+      >
         <thead>
           <tr>
             <th
@@ -257,9 +266,12 @@ export function LeaderboardTable({
                                   )
                                 }
                                 data-glyph="+"
-                                onClick={() =>
-                                  onPinProfile(row.modelId, chosenProfileId)
-                                }
+                                onClick={() => {
+                                  // Open details would sit between the two
+                                  // efforts about to be compared.
+                                  if (isExpanded) onToggleExpand(rowKey);
+                                  onPinProfile(row.modelId, chosenProfileId);
+                                }}
                               />
                             ) : null}
                             <span className="sr-only">
