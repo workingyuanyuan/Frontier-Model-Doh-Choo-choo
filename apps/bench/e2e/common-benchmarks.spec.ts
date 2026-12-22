@@ -1,5 +1,6 @@
 import { expect, keepEffort, test } from './test';
 import {
+  benchmarkPicks,
   commonRow,
   findPair,
   commonIds,
@@ -33,6 +34,7 @@ const sourceBenchmarks: [
   string?,
   ((a: Row, b: Row) => boolean)?,
 ][] = [
+  ['aa-3d-v2', 'AA-3D v2 (site estimate)'],
   ['chartography', 'Chartography'],
   ['complex-constraints', 'ComplexConstraints'],
   ['enterprisebench-corecraft', 'EnterpriseBench: CoreCraft'],
@@ -73,6 +75,29 @@ for (const [benchmarkId, label, scenario, rule] of sourceBenchmarks) {
     await expectCommonRow(page, label, benchmarkId, pair!);
   });
 }
+
+test('distinguishes the AA-3D site estimate from the source Elo', async ({
+  page,
+}) => {
+  const id = 'aa-3d-v2';
+  const pick = benchmarkPicks(id)[0];
+  test.skip(!pick, 'no selectable AA-3D results');
+  await selectModels(page, [pick!]);
+  const source = first(id, pick!);
+  const row = page.locator(
+    `[data-ranked-row][data-profile-id="${pick!.profileId}"]`,
+  );
+  await row.locator('.model-button').click();
+  const item = page.locator(
+    `[data-model-detail="${pick!.modelId}"] [data-benchmark-id="${id}"]`,
+  );
+  await item.getByRole('button', { name: /AA-3D v2 .*site estimate/ }).click();
+  await expect(item.locator('[data-provenance-details]')).toContainText(
+    source.rawScore.toFixed(1) + ' Elo',
+  );
+  await expect(item).toContainText('10:1 odds per 400 points');
+  await expect(item.locator('.benchmark-score')).toHaveText(score(source));
+});
 
 // Changing one model's effort either updates its score (another measured
 // effort) or removes the row (an unmeasured effort).

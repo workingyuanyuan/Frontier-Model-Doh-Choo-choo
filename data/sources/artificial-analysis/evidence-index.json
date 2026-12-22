@@ -17,6 +17,24 @@
     "sourceId": "artificial-analysis"
   },
   {
+    "artifactPath": "artifacts/sha256/36/3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa.html",
+    "byteLength": 545427,
+    "finalUrl": "https://artificialanalysis.ai/evaluations/aa-3d/",
+    "id": "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa",
+    "mediaType": "text/html",
+    "metadata": {
+      "captureScope": "complete evaluation response",
+      "kind": "evaluation",
+      "slug": "aa-3d"
+    },
+    "method": "NEXT_RSC",
+    "requestUrl": "https://artificialanalysis.ai/evaluations/aa-3d/",
+    "retrievedAt": "2026-12-22T06:57:47.266Z",
+    "schemaVersion": "evidence-record-v1",
+    "sha256": "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa",
+    "sourceId": "artificial-analysis"
+  },
+  {
     "artifactPath": "artifacts/sha256/0d/0d79b6b8ff263d06a1f6913908530f3538448d4f4d1c4e8caa1a205b1f21ea24.html",
     "byteLength": 1104630,
     "finalUrl": "https://artificialanalysis.ai/evaluations/aa-analyst-agent",

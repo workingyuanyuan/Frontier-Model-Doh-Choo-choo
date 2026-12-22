@@ -11,6 +11,7 @@
   },
   "integrated": {
     "artificial-analysis": {
+      "aa-3d": "2026-12-22 user decision: score AA-3D v2 as aa-3d-v2, a limited benchmark eligible for default scoring. Primary coding, secondary agentic and reasoning. Use the site's 0-100 expected win probability estimate, 100 / (1 + 10 ** ((1000 - Elo) / 400)), against GPT-6 Luna (Max). Artificial Analysis supplies Elo and fixes the reference at 1000. The site assumes the 400-point scale.",
       "hle-diamond": "2026-10-28 user decision: AA Intelligence Index v5 additions are scored. Field hleDiamond -> hle-diamond; humanitys-last-exam is kept as evidence and excluded from scoring (superseded, 2026-10-28).",
       "terminal-bench-science": "2026-10-28 user decision: AA Intelligence Index v5 additions are scored. Field terminalBenchScience -> terminal-bench-science (v0.1, mini-swe-agent, 3 repeats).",
       "critpt-v2": "2026-10-28 user decision: AA Intelligence Index v5 additions are scored. Field critptAgentic (Full Set, default leaderboard tab) -> critpt-v2; the Index's Hard Subset (critptAgenticHard) is not materialized; critpt (v1) is kept as evidence and excluded from scoring (superseded, 2026-10-28).",

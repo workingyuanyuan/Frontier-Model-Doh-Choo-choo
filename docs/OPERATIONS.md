@@ -127,6 +127,8 @@ HTML。ESLint 會攔截 adapter 直接使用 fetch 或底層網路／ZIP 套件�
 超過限制會中止操作並回報錯誤。若資料規模需要調整，集中修改共用政策並補上
 邊界測試；不要在個別網站 adapter 內另設不受控的下載或解壓縮路徑。
 
+單獨更新 AA-3D v2 可執行 `pnpm --filter @llm-bench/acquisition materialize:artificial-analysis --aa-3d-only`，不呼叫模型 API。核對榜單表格列數、兩組內嵌資料的模型與 Elo，以及固定基準 GPT-6 Luna (Max) 1000。此命令只替換該測試的候選列和證據，沿用上次 AA 整站查核日期，個別擷取時間見證據與驗證報告。完整 AA 刷新也會讀取此榜單。兩種更新都遵循相同的 release 流程。
+
 來源快照與成本使用相同 materializer：
 
 ```bash

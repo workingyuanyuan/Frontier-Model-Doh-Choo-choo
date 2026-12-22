@@ -234,7 +234,7 @@
         "candidateProfiles": [
           {
             "profileId": "anthropic-claude-fable-5-2-max",
-            "benchmarkCount": 43,
+            "benchmarkCount": 44,
             "organizationCount": 13,
             "aaScore": 61.6210085199667
           },
@@ -278,7 +278,7 @@
           "vals-ai",
           "zapier-automationbench"
         ],
-        "benchmarkCount": 43
+        "benchmarkCount": 44
       },
       {
         "rank": 3,
@@ -295,7 +295,7 @@
         "candidateProfiles": [
           {
             "profileId": "openai-gpt-6-3-astra-max",
-            "benchmarkCount": 47,
+            "benchmarkCount": 48,
             "organizationCount": 9,
             "aaScore": 61.4582919833131
           },
@@ -335,7 +335,7 @@
           "vals-ai",
           "zapier-automationbench"
         ],
-        "benchmarkCount": 47
+        "benchmarkCount": 48
       },
       {
         "rank": 4,
@@ -406,7 +406,7 @@
         "candidateProfiles": [
           {
             "profileId": "google-gemini-4-neon-xhigh",
-            "benchmarkCount": 37,
+            "benchmarkCount": 38,
             "organizationCount": 10,
             "aaScore": 59.1047350754494
           },
@@ -441,7 +441,7 @@
           "vals-ai",
           "zapier-automationbench"
         ],
-        "benchmarkCount": 37
+        "benchmarkCount": 38
       },
       {
         "rank": 6,
@@ -458,7 +458,7 @@
         "candidateProfiles": [
           {
             "profileId": "anthropic-claude-opus-5-5-max",
-            "benchmarkCount": 67,
+            "benchmarkCount": 68,
             "organizationCount": 14,
             "aaScore": 55.1326026904028
           },
@@ -503,7 +503,7 @@
           "vals-ai",
           "zapier-automationbench"
         ],
-        "benchmarkCount": 67
+        "benchmarkCount": 68
       },
       {
         "rank": 7,
@@ -520,7 +520,7 @@
         "candidateProfiles": [
           {
             "profileId": "google-gemini-4-carbon-high",
-            "benchmarkCount": 53,
+            "benchmarkCount": 54,
             "organizationCount": 15,
             "aaScore": 55.1224907887534
           },
@@ -554,7 +554,7 @@
           "vals-ai",
           "zapier-automationbench"
         ],
-        "benchmarkCount": 53
+        "benchmarkCount": 54
       },
       {
         "rank": 8,
@@ -606,7 +606,7 @@
         "candidateProfiles": [
           {
             "profileId": "openai-gpt-6-2-sol-max",
-            "benchmarkCount": 50,
+            "benchmarkCount": 51,
             "organizationCount": 12,
             "aaScore": 53.8089402758824
           },
@@ -649,7 +649,7 @@
           "vals-ai",
           "zapier-automationbench"
         ],
-        "benchmarkCount": 50
+        "benchmarkCount": 51
       },
       {
         "rank": 10,
@@ -666,7 +666,7 @@
         "candidateProfiles": [
           {
             "profileId": "anthropic-claude-sonnet-5-5-max",
-            "benchmarkCount": 60,
+            "benchmarkCount": 61,
             "organizationCount": 12,
             "aaScore": 51.9579804656421
           },
@@ -709,7 +709,7 @@
           "vals-ai",
           "zapier-automationbench"
         ],
-        "benchmarkCount": 60
+        "benchmarkCount": 61
       },
       {
         "rank": 11,
@@ -726,7 +726,7 @@
         "candidateProfiles": [
           {
             "profileId": "google-gemini-4-hydrogen-xhigh",
-            "benchmarkCount": 44,
+            "benchmarkCount": 45,
             "organizationCount": 9,
             "aaScore": 49.9286098794641
           },
@@ -760,7 +760,7 @@
           "surge",
           "vals-ai"
         ],
-        "benchmarkCount": 44
+        "benchmarkCount": 45
       },
       {
         "rank": 12,
@@ -864,7 +864,7 @@
         "candidateProfiles": [
           {
             "profileId": "moonshot-kimi-k3-1-pro-max",
-            "benchmarkCount": 48,
+            "benchmarkCount": 49,
             "organizationCount": 10,
             "aaScore": 43.0565261944611
           }
@@ -881,7 +881,7 @@
           "vals-ai",
           "zapier-automationbench"
         ],
-        "benchmarkCount": 48
+        "benchmarkCount": 49
       },
       {
         "rank": 15,
@@ -1020,7 +1020,7 @@
         "candidateProfiles": [
           {
             "profileId": "zai-glm-5-4-max",
-            "benchmarkCount": 37,
+            "benchmarkCount": 38,
             "organizationCount": 5,
             "aaScore": 37.1729820912623
           }
@@ -1032,7 +1032,7 @@
           "terminal-bench",
           "vals-ai"
         ],
-        "benchmarkCount": 37
+        "benchmarkCount": 38
       },
       {
         "rank": 21,
@@ -1049,13 +1049,13 @@
         "candidateProfiles": [
           {
             "profileId": "meta-muse-ember-1-1-max",
-            "benchmarkCount": 27,
+            "benchmarkCount": 28,
             "organizationCount": 3,
             "aaScore": 37.0874483926278
           }
         ],
         "organizations": ["epoch-ai", "livebench", "vals-ai"],
-        "benchmarkCount": 27
+        "benchmarkCount": 28
       }
     ],
     "skipped": [

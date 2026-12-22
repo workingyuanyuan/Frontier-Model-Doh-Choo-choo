@@ -15,6 +15,8 @@
 
 ## 採用與覆蓋規則
 
+2026-12-22 使用者核准 [AA-3D v2](https://artificialanalysis.ai/evaluations/aa-3d/)（`aa-3d-v2`）。Artificial Analysis 為主辦方（`ORGANIZER`），以 Stirrup 執行互動 three.js 任務。取該版本榜單的 Elo，依[本站估算公式與受限條件](SCORING_METHODOLOGY.md#aa-3d-v2)投入程式維度。v1、Arena 和 BenchCAD 成績不得用來補列。
+
 2026-12-16 使用者決定追蹤 decision model，新增第三組 Decision 集合（[前沿政策](FRONTIER_POLICY.md#decision-集合)），並採用八項 benchmark：[Artificial Analysis Decision Index](https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index) v2.1 的六項組成評測（`aa-paperclip`、`evalsafe-onet-aa`、`when2call`、`aa-omniscience-decision` v1.1、`hle-multichoice` v1.1、`aa-symmetry` v1.1；AA 自建者為 ORGANIZER，其餘 INDEPENDENT；各取評測頁的 headline 成績），以及 Vals 自營的 [ClaimBench](https://www.vals.ai/benchmarks/claimbench)（`claimbench`）與 [RCTBench](https://www.vals.ai/benchmarks/rctbench)（`rctbench`）（ORGANIZER，Accuracy，版本取自頁面）。Decision Index 本身只為 Decision 集合排名、不計分；decision 頁的每題成本與時間不匯入。維度與理由見 [維度映射](BENCHMARK_DIMENSION_MAPPING.md#2026-12-16-decision-benchmarks)。
 
 2026-12-10 使用者確認採用兩項 benchmark：[Scale AI4Sci-Bench](https://labs.scale.com/leaderboard/ai4sci)（新來源 `scale-ai4sci-bench`，ORGANIZER，`ai4sci-bench`，Pass@1：單次嘗試通過的比例，100 題、每題三次，版本 null；頁面不標檔位，effort 與 harness 取自主辦方 [GitHub repository 的榜單圖](https://github.com/scaleapi/ai4sci-benchmark-public)，以模型名稱與分數對應），以及 [Vals SalesBench](https://www.vals.ai/community/salesbench)（`vals-ai` 的 community 頁 `community/salesbench`，Actively AI 建立、刊於 Vals，ORGANIZER，`salesbench`，Accuracy，版本取自頁面）。SalesBench 對所有模型標 `max`，依使用者 2026-12-10 裁決在產品中歸入各模型的最高檔（[SPEC §4.4 規則 1a](SPEC.md#44-思考強度檔位)）；cost per test 照常保存但不採用；其他 community 頁照常保存為未核准證據。維度與方法見 [維度映射](BENCHMARK_DIMENSION_MAPPING.md#2026-12-10-approved-benchmark-additions)。

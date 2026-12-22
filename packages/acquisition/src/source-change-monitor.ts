@@ -383,6 +383,7 @@ function integratedIds(sourceId: string): Record<string, string> {
           : mapping.preferredPage,
         mapping.benchmarkId,
       ]),
+      ['aa-3d', 'aa-3d-v2'],
       ['aa-briefcase', 'aa-briefcase'],
       ['omniscience', 'aa-omniscience'],
       ['aa-omniscience', 'aa-omniscience'],

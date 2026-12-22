@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "benchmark-quality-review-v1",
+  "reviewedAt": "2026-12-22",
+  "approvedBy": "user",
+  "approval": "2026-12-22 使用者核准以本站自訂的 Elo 換算，將 AA-3D v2 納入預設可選的程式受限測試。",
+  "decision": "limit-scoring",
+  "addedLimitedBenchmarkIds": ["aa-3d-v2"],
+  "previousEvidencePath": "docs/analysis/2026-11-26-vibe-code-v1-1-1-supersession.json",
+  "reviews": [
+    {
+      "benchmarkId": "aa-3d-v2",
+      "decision": "limit-scoring",
+      "reason": "Include only when all members of a group have compatible results and the same dimension has at least two unrestricted benchmarks per limited benchmark. The score estimates the expected win probability against GPT-6 Luna (Max) on a 0–100 scale. Artificial Analysis fixes the reference at 1000 Elo. The 400-point scale is a site assumption.",
+      "formula": "100 / (1 + 10 ** ((1000 - Elo) / 400))",
+      "source": "https://artificialanalysis.ai/methodology/aa-3d#quality-elo"
+    }
+  ],
+  "qualityPolicy": {
+    "reviewedAt": "2026-12-22",
+    "evidencePath": "docs/analysis/2026-12-22-aa-3d-v2-adoption.json",
+    "excludedBenchmarkIds": [
+      "aime",
+      "programbench",
+      "proofbench",
+      "livebench-mathematics",
+      "ioi",
+      "humanitys-last-exam",
+      "critpt",
+      "terminal-bench-4-0",
+      "frontiermath",
+      "frontiermath-tier-4",
+      "vibe-code-bench"
+    ],
+    "limitedBenchmarkIds": [
+      "aa-3d-v2",
+      "aa-lcr",
+      "gpqa-diamond",
+      "legal-bench",
+      "mmlu-pro",
+      "tax-eval-v2"
+    ],
+    "minOtherBenchmarksPerLimited": 2
+  }
+}

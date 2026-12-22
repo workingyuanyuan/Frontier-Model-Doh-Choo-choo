@@ -1,0 +1,34 @@
+https://arena.ai/leaderboard/code/3d
+2026-12-22T04:43:25Z
+# Code Arena | WebDev
+Dec 21, 2026
+134,330 votes
+107 models
+🧊3D
+Model Ranking
+1. 1[GPT-6.3 Astra (Max)]
+2. 2[Claude Fable 5.2 (xHigh)]
+3. 3[Claude Opus 5.5 (Max)]
+4. 4[GPT-6.2 Astra (Max)]
+5. 5[Claude Sonnet 5.5 (xHigh)]
+6. 6[GPT-6.2 Sol (Max)]
+7. 7[GPT-6 Astra (Max)]
+8. 8[Kimi K3.2 Flash (Max)]
+9. 9[Gemini 4 Neon (xHigh)]
+10. 10[Claude Sonnet 5.5 (High)]
+11. 11[Claude Fable 5.1 (Max)]
+12. 12[Gemini 4 Carbon (High)]
+13. 13[GPT-6.1 Sol (Max)]
+14. 14[MiniMax-M4]
+15. 15[Gemini Helium (xHigh)]
+On the frontier Score$/task
+1. [GPT-6.3 Astra (Max)]2,063$9.49
+2. [Claude Opus 5.5 (Max)]1,890$8.93
+3. [GPT-6.2 Astra (Max)]1,855$5.43
+4. [Claude Sonnet 5.5 (xHigh)]1,854$3.08
+5. [GPT-6.2 Sol (Max)]1,847$1.48
+6. [Kimi K3.2 Flash (Max)]1,833$0.30
+7. [DeepSeek-V4.1-Flash-20261214 (Max)]1,757$0.27
+8. [Muse Ember 1.1 (Max)]1,709$0.04
+9. [Hy4 Flash]1,583$0.02
+10. [Gemma 4 31B]1,355$0.01

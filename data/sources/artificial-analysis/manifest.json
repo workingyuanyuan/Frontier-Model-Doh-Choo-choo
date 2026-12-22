@@ -2,6 +2,7 @@
   "accessMethods": ["NEXT_RSC", "API_RESPONSE", "DOM"],
   "baseUrl": "https://artificialanalysis.ai/",
   "benchmarkIds": [
+    "aa-3d-v2",
     "aa-briefcase",
     "aa-calendarbench",
     "aa-lcr",
@@ -57,7 +58,8 @@
     "Capture observed 443 unique profiles, 352 active profiles, 107 task-cost rows, and 315 token-price rows.",
     "Materialized 109 Intelligence Index candidates (all EXCLUDED) and 226 GDPval-AA normalized candidates.",
     "AA-Briefcase rubric rows: 278 observed in this capture; 0 retained unchanged from the previous snapshot because the profile is still listed but neither its profile row nor the AA-Briefcase leaderboard (joined by exact name) exposes rubricPassRate (original score, observedAt and Evidence kept; not re-observed).",
-    "CritPt v2 Full Set rows: 30 observed in this capture; 57 retained unchanged from the previous snapshot because the profile is still listed but, since 2026-12-10, only the CritPt evaluation page's own list (slug=critpt-v2) carries the Full Set score and it does not list this profile (original score, observedAt and Evidence kept; not re-observed)."
+    "CritPt v2 Full Set rows: 30 observed in this capture; 57 retained unchanged from the previous snapshot because the profile is still listed but, since 2026-12-10, only the CritPt evaluation page's own list (slug=critpt-v2) carries the Full Set score and it does not list this profile (original score, observedAt and Evidence kept; not re-observed).",
+    "AA-3D v2 · 本站估算對 GPT-6 Luna (Max) 的預期勝率，100 / (1 + 10 ** ((1000 - Elo) / 400))。400 為本站假設，非 AA 公布的尺度。"
   ],
   "role": "ORGANIZER",
   "schemaVersion": "source-manifest-v1",
@@ -65,6 +67,7 @@
   "targetUrls": [
     "https://artificialanalysis.ai/api/v2/data/llms/models",
     "https://artificialanalysis.ai/articles/gpt-5-6-has-landed",
+    "https://artificialanalysis.ai/evaluations/aa-3d/",
     "https://artificialanalysis.ai/evaluations/aa-analyst-agent",
     "https://artificialanalysis.ai/evaluations/aa-briefcase",
     "https://artificialanalysis.ai/evaluations/aa-calendarbench",

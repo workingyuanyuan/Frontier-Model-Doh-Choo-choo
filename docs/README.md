@@ -30,6 +30,8 @@
 
 ## 歷史與審核紀錄
 
+[3D 與 CAD 研究紀錄](research/3d-cad/README.md)涵蓋 AA-3D v2、Arena WebDev 3D 和 BenchCAD 2.1。
+
 | 文件                                                           | 範圍                                     |
 | -------------------------------------------------------------- | ---------------------------------------- |
 | [REFACTOR_AGENT_ENTRY.md](history/REFACTOR_AGENT_ENTRY.md)     | 原根目錄 CLAUDE.md；重構時期的代理入口   |

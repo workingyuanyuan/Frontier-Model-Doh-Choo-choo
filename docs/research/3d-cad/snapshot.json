@@ -1,0 +1,1235 @@
+{
+  "aa": {
+    "url": "https://artificialanalysis.ai/evaluations/aa-3d/",
+    "retrievedUTC": "2026-12-22T04:42:18Z",
+    "inputSha256": "092b0e1d0f332d9112ac7d0f10c5b30fed3d057bf015a623f516d5fa1cd1d9ab",
+    "provisional": null,
+    "version": "AA-3D v2",
+    "harness": "Stirrup",
+    "rows": [
+      {
+        "model": "GPT-6.3 Astra (Max)",
+        "rank": 1,
+        "rankRange": "1",
+        "id": "1bb40beb-8574-4b7a-94ed-501ebca201d2",
+        "slug": "gpt-6-3-astra",
+        "effort": "max",
+        "elo": 1360.2591,
+        "lower95": 1317.0835,
+        "upper95": 1403.4347
+      },
+      {
+        "model": "GPT-6.2 Sol (Max)",
+        "rank": 2,
+        "rankRange": "2",
+        "id": "a1a84b18-e8c9-48fb-8e04-6003bd9f6ff4",
+        "slug": "gpt-6-2-sol",
+        "effort": "max",
+        "elo": 1281.4033,
+        "lower95": 1242.2529,
+        "upper95": 1320.5536
+      },
+      {
+        "model": "Gemini 4 Neon (Xhigh)",
+        "rank": 3,
+        "rankRange": "3-4",
+        "id": "7c667f2d-0149-4eb1-864c-7e66c166ad88",
+        "slug": "gemini-4-neon",
+        "effort": "xhigh",
+        "elo": 1219.0756,
+        "lower95": 1181.3323,
+        "upper95": 1256.8189
+      },
+      {
+        "model": "Claude Fable 5.2 (Max, Default Fallback)",
+        "rank": 4,
+        "rankRange": "3-5",
+        "id": "593f2d23-247b-41c9-a679-cebd225f0a9a",
+        "slug": "claude-fable-5-2",
+        "effort": "max",
+        "elo": 1208.4187,
+        "lower95": 1170.3049,
+        "upper95": 1246.5324
+      },
+      {
+        "model": "Gemini 4 Carbon (High)",
+        "rank": 5,
+        "rankRange": "4-5",
+        "id": "909ed0ba-bcc5-4f38-8162-08a4e187a772",
+        "slug": "gemini-4-carbon",
+        "effort": "high",
+        "elo": 1174.2357,
+        "lower95": 1136.7702,
+        "upper95": 1211.7012
+      },
+      {
+        "model": "Gemini 4 Hydrogen (Xhigh)",
+        "rank": 6,
+        "rankRange": "6-10",
+        "id": "dad0e3b1-e3e7-477a-99f9-c14457a91114",
+        "slug": "gemini-4-hydrogen",
+        "effort": "xhigh",
+        "elo": 1119.0745,
+        "lower95": 1083.7038,
+        "upper95": 1154.4453
+      },
+      {
+        "model": "Claude Opus 5.5 (Max, Default Fallback)",
+        "rank": 7,
+        "rankRange": "6-10",
+        "id": "2f3c4dc9-a450-4303-8697-0237257cf08f",
+        "slug": "claude-opus-5-5",
+        "effort": "max",
+        "elo": 1115.2065,
+        "lower95": 1078.381,
+        "upper95": 1152.032
+      },
+      {
+        "model": "Kimi K3.1 Pro (Max)",
+        "rank": 8,
+        "rankRange": "6-10",
+        "id": "665c67ca-09eb-48f0-a7a3-0096e1d5de51",
+        "slug": "kimi-k3-1-pro",
+        "effort": "max",
+        "elo": 1114.1195,
+        "lower95": 1078.1186,
+        "upper95": 1150.1203
+      },
+      {
+        "model": "Claude Sonnet 5.5 (Max, Default Fallback)",
+        "rank": 9,
+        "rankRange": "6-10",
+        "id": "b171d979-5ec1-45de-b8b9-db1ee65e77ec",
+        "slug": "claude-sonnet-5-5",
+        "effort": "max",
+        "elo": 1109.8385,
+        "lower95": 1072.7529,
+        "upper95": 1146.924
+      },
+      {
+        "model": "Muse Ember 1.1 (Max)",
+        "rank": 10,
+        "rankRange": "6-10",
+        "id": "77d3633a-0341-4326-965b-6dd3fc23cb55",
+        "slug": "muse-ember-1-1",
+        "effort": "max",
+        "elo": 1101.3723,
+        "lower95": 1065.2507,
+        "upper95": 1137.4938
+      },
+      {
+        "model": "Muse Spark 1.3 (Max)",
+        "rank": 11,
+        "rankRange": "11-12",
+        "id": "9999672c-b687-4026-9c15-5cef02ff53bb",
+        "slug": "muse-spark-1-3",
+        "effort": "max",
+        "elo": 1060.1088,
+        "lower95": 1025.1448,
+        "upper95": 1095.0727
+      },
+      {
+        "model": "GLM-5.4 (Max)",
+        "rank": 12,
+        "rankRange": "11-12",
+        "id": "fb2872e1-cd16-4f4d-8ef1-fcd7682ec0b5",
+        "slug": "glm-5-4",
+        "effort": "max",
+        "elo": 1045.6535,
+        "lower95": 1009.9333,
+        "upper95": 1081.3737
+      },
+      {
+        "model": "GPT-6 Luna (Max)",
+        "rank": 13,
+        "rankRange": "13",
+        "id": "6fb13851-40ce-4bda-ad3f-6b38e0c5daa7",
+        "slug": "gpt-6-luna",
+        "effort": "max",
+        "elo": 1000,
+        "lower95": 1000,
+        "upper95": 1000
+      },
+      {
+        "model": "Inkling 2 Small",
+        "rank": 14,
+        "rankRange": "13-14",
+        "id": "e2ed7885-d46b-4da7-a873-f12f88af0081",
+        "slug": "inkling-2-small",
+        "effort": "xhigh",
+        "elo": 999.4873,
+        "lower95": 963.3365,
+        "upper95": 1035.638
+      },
+      {
+        "model": "Amazon Ergo",
+        "rank": 15,
+        "rankRange": "15-18",
+        "id": "d17d37b6-218d-4933-a82e-02a44da5d142",
+        "slug": "amazon-ergo",
+        "effort": null,
+        "elo": 919.9074,
+        "lower95": 882.4232,
+        "upper95": 957.3916
+      },
+      {
+        "model": "Grok 4.7 (Xhigh)",
+        "rank": 16,
+        "rankRange": "15-18",
+        "id": "59627802-1546-422c-9a65-65b61c022d36",
+        "slug": "grok-4-7",
+        "effort": "xhigh",
+        "elo": 905.0211,
+        "lower95": 866.8638,
+        "upper95": 943.1784
+      },
+      {
+        "model": "Claude Haiku 5.5 (Max)",
+        "rank": 17,
+        "rankRange": "15-18",
+        "id": "7d064a11-6e78-4030-b535-cdf940615041",
+        "slug": "claude-haiku-5-5",
+        "effort": "max",
+        "elo": 891.3191,
+        "lower95": 852.9624,
+        "upper95": 929.6758
+      },
+      {
+        "model": "Mistral Large 4 (High)",
+        "rank": 18,
+        "rankRange": "15-18",
+        "id": "ea5019ae-b0b7-49a5-80b3-0e584807af0f",
+        "slug": "mistral-large-4",
+        "effort": "high",
+        "elo": 886.6349,
+        "lower95": 849.0628,
+        "upper95": 924.2069
+      },
+      {
+        "model": "MiniMax-M3",
+        "rank": 19,
+        "rankRange": "19",
+        "id": "277f939a-985b-4b37-859d-b3eabc7c0b26",
+        "slug": "minimax-m3",
+        "effort": null,
+        "elo": 683.3418,
+        "lower95": 638.8207,
+        "upper95": 727.8629
+      },
+      {
+        "model": "Nemotron 3 Ultra 550B A55B (Reasoning)",
+        "rank": 20,
+        "rankRange": "20",
+        "id": "5b52def2-ac9b-4465-ad80-91ea8079e253",
+        "slug": "nvidia-nemotron-3-ultra-550b-a55b",
+        "effort": null,
+        "elo": 498.2964,
+        "lower95": 437.3589,
+        "upper95": 559.2339
+      }
+    ]
+  },
+  "cad": {
+    "url": "https://benchcad.com/leaderboard",
+    "retrievedUTC": "2026-12-22T04:42:19Z",
+    "inputSha256": "93f5a9c96ced54463eeec12961433f706fdc95a97dc43560c574245459cf5a5f",
+    "provisional": null,
+    "version": "BenchCAD 2.1 Core",
+    "byHarness": {
+      "Standard 2.1": [
+        {
+          "model": "Claude Opus 5.6 (max)",
+          "effort": "max",
+          "boardRank": 1,
+          "scoreRaw": "0.895",
+          "plusMinus95": null,
+          "costPerCaseRaw": "≈$10 (est.)",
+          "credit": "2.1 harness · credit to Anthropic"
+        },
+        {
+          "model": "Claude Fable 5.2 (max)",
+          "effort": "max",
+          "boardRank": 2,
+          "scoreRaw": "0.754",
+          "plusMinus95": null,
+          "costPerCaseRaw": "≈$23 (est.)",
+          "credit": "2.1 harness · credit to Anthropic"
+        },
+        {
+          "model": "Claude Sonnet 5.6 (max)",
+          "effort": "max",
+          "boardRank": 3,
+          "scoreRaw": "0.645",
+          "plusMinus95": null,
+          "costPerCaseRaw": "≈$5 (est.)",
+          "credit": "2.1 harness · credit to Anthropic"
+        },
+        {
+          "model": "Claude Opus 5.5 (max)",
+          "effort": "max",
+          "boardRank": 4,
+          "scoreRaw": "0.490",
+          "plusMinus95": "0.013",
+          "costPerCaseRaw": "$8.1",
+          "credit": "2.1 harness · credit to Anthropic"
+        },
+        {
+          "model": "Claude Sonnet 5.5 (max)",
+          "effort": "max",
+          "boardRank": 5,
+          "scoreRaw": "0.468",
+          "plusMinus95": "0.014",
+          "costPerCaseRaw": "$6.1",
+          "credit": "2.1 harness · credit to Anthropic"
+        },
+        {
+          "model": "Claude Fable 5.1 (max)",
+          "effort": "max",
+          "boardRank": 6,
+          "scoreRaw": "0.363",
+          "plusMinus95": "0.022",
+          "costPerCaseRaw": "$20",
+          "credit": "2.1 harness · credit to Anthropic"
+        },
+        {
+          "model": "Claude Haiku 5.5 (max)",
+          "effort": "max",
+          "boardRank": 7,
+          "scoreRaw": "0.186",
+          "plusMinus95": "0.016",
+          "costPerCaseRaw": "$1.4",
+          "credit": "2.1 harness · credit to Anthropic"
+        },
+        {
+          "model": "Claude Opus 5.6 (xhigh)",
+          "effort": "xhigh",
+          "boardRank": 8,
+          "scoreRaw": "≈0.845",
+          "plusMinus95": null,
+          "costPerCaseRaw": "≈$4 (est.)",
+          "credit": "2.1 harness · credit to Anthropic"
+        },
+        {
+          "model": "Claude Opus 5.6 (high)",
+          "effort": "high",
+          "boardRank": 9,
+          "scoreRaw": "≈0.796",
+          "plusMinus95": null,
+          "costPerCaseRaw": "≈$2 (est.)",
+          "credit": "2.1 harness · credit to Anthropic"
+        },
+        {
+          "model": "Claude Opus 5.6 (medium)",
+          "effort": "medium",
+          "boardRank": 10,
+          "scoreRaw": "≈0.748",
+          "plusMinus95": null,
+          "costPerCaseRaw": "≈$2 (est.)",
+          "credit": "2.1 harness · credit to Anthropic"
+        },
+        {
+          "model": "Claude Opus 5.6 (low)",
+          "effort": "low",
+          "boardRank": 11,
+          "scoreRaw": "≈0.726",
+          "plusMinus95": null,
+          "costPerCaseRaw": "≈$1 (est.)",
+          "credit": "2.1 harness · credit to Anthropic"
+        },
+        {
+          "model": "Claude Fable 5.2 (xhigh)",
+          "effort": "xhigh",
+          "boardRank": 12,
+          "scoreRaw": "≈0.702",
+          "plusMinus95": null,
+          "costPerCaseRaw": "≈$17 (est.)",
+          "credit": "2.1 harness · credit to Anthropic"
+        },
+        {
+          "model": "Claude Sonnet 5.6 (high)",
+          "effort": "high",
+          "boardRank": 13,
+          "scoreRaw": "≈0.623",
+          "plusMinus95": null,
+          "costPerCaseRaw": "≈$2 (est.)",
+          "credit": "2.1 harness · credit to Anthropic"
+        },
+        {
+          "model": "Claude Sonnet 5.6 (xhigh)",
+          "effort": "xhigh",
+          "boardRank": 14,
+          "scoreRaw": "≈0.622",
+          "plusMinus95": null,
+          "costPerCaseRaw": "≈$3 (est.)",
+          "credit": "2.1 harness · credit to Anthropic"
+        },
+        {
+          "model": "Claude Fable 5.2 (high)",
+          "effort": "high",
+          "boardRank": 15,
+          "scoreRaw": "≈0.592",
+          "plusMinus95": null,
+          "costPerCaseRaw": "≈$9 (est.)",
+          "credit": "2.1 harness · credit to Anthropic"
+        },
+        {
+          "model": "Claude Sonnet 5.6 (medium)",
+          "effort": "medium",
+          "boardRank": 16,
+          "scoreRaw": "≈0.565",
+          "plusMinus95": null,
+          "costPerCaseRaw": "≈$1 (est.)",
+          "credit": "2.1 harness · credit to Anthropic"
+        },
+        {
+          "model": "Claude Sonnet 5.6 (low)",
+          "effort": "low",
+          "boardRank": 17,
+          "scoreRaw": "≈0.490",
+          "plusMinus95": null,
+          "costPerCaseRaw": "≈$1 (est.)",
+          "credit": "2.1 harness · credit to Anthropic"
+        },
+        {
+          "model": "Claude Opus 5.5 (xhigh)",
+          "effort": "xhigh",
+          "boardRank": 18,
+          "scoreRaw": "0.424",
+          "plusMinus95": "0.022",
+          "costPerCaseRaw": "$5.2",
+          "credit": "2.1 harness · credit to Anthropic"
+        },
+        {
+          "model": "Claude Sonnet 5.5 (xhigh)",
+          "effort": "xhigh",
+          "boardRank": 19,
+          "scoreRaw": "0.370",
+          "plusMinus95": "0.017",
+          "costPerCaseRaw": "$3.5",
+          "credit": "2.1 harness · credit to Anthropic"
+        },
+        {
+          "model": "Claude Fable 5.1 (xhigh)",
+          "effort": "xhigh",
+          "boardRank": 20,
+          "scoreRaw": "0.340",
+          "plusMinus95": "0.022",
+          "costPerCaseRaw": "$17",
+          "credit": "2.1 harness · credit to Anthropic"
+        },
+        {
+          "model": "Claude Fable 5.2 (medium)",
+          "effort": "medium",
+          "boardRank": 21,
+          "scoreRaw": "≈0.286",
+          "plusMinus95": null,
+          "costPerCaseRaw": "≈$2 (est.)",
+          "credit": "2.1 harness · credit to Anthropic"
+        },
+        {
+          "model": "Claude Opus 5.5 (high)",
+          "effort": "high",
+          "boardRank": 22,
+          "scoreRaw": "0.243",
+          "plusMinus95": "0.013",
+          "costPerCaseRaw": "$2.1",
+          "credit": "2.1 harness · credit to Anthropic"
+        },
+        {
+          "model": "Claude Fable 5.2 (low)",
+          "effort": "low",
+          "boardRank": 23,
+          "scoreRaw": "≈0.213",
+          "plusMinus95": null,
+          "costPerCaseRaw": "≈$1 (est.)",
+          "credit": "2.1 harness · credit to Anthropic"
+        },
+        {
+          "model": "Claude Fable 5.1 (high)",
+          "effort": "high",
+          "boardRank": 24,
+          "scoreRaw": "0.204",
+          "plusMinus95": "0.010",
+          "costPerCaseRaw": "$6.9",
+          "credit": "2.1 harness · credit to Anthropic"
+        },
+        {
+          "model": "Claude Sonnet 5.5 (high)",
+          "effort": "high",
+          "boardRank": 25,
+          "scoreRaw": "0.161",
+          "plusMinus95": "0.007",
+          "costPerCaseRaw": "$1.0",
+          "credit": "2.1 harness · credit to Anthropic"
+        },
+        {
+          "model": "Claude Opus 5.5 (medium)",
+          "effort": "medium",
+          "boardRank": 26,
+          "scoreRaw": "0.151",
+          "plusMinus95": "0.013",
+          "costPerCaseRaw": "$0.89",
+          "credit": "2.1 harness · credit to Anthropic"
+        },
+        {
+          "model": "Claude Haiku 5.5 (xhigh)",
+          "effort": "xhigh",
+          "boardRank": 27,
+          "scoreRaw": "0.149",
+          "plusMinus95": "0.007",
+          "costPerCaseRaw": "$0.47",
+          "credit": "2.1 harness · credit to Anthropic"
+        },
+        {
+          "model": "Claude Fable 5.1 (medium)",
+          "effort": "medium",
+          "boardRank": 28,
+          "scoreRaw": "0.121",
+          "plusMinus95": "0.007",
+          "costPerCaseRaw": "$3.2",
+          "credit": "2.1 harness · credit to Anthropic"
+        },
+        {
+          "model": "Claude Haiku 5.5 (high)",
+          "effort": "high",
+          "boardRank": 29,
+          "scoreRaw": "0.091",
+          "plusMinus95": "0.007",
+          "costPerCaseRaw": "$0.061",
+          "credit": "2.1 harness · credit to Anthropic"
+        },
+        {
+          "model": "Claude Fable 5.1 (low)",
+          "effort": "low",
+          "boardRank": 30,
+          "scoreRaw": "0.082",
+          "plusMinus95": "0.008",
+          "costPerCaseRaw": "$1.5",
+          "credit": "2.1 harness · credit to Anthropic"
+        },
+        {
+          "model": "Claude Opus 5.5 (low)",
+          "effort": "low",
+          "boardRank": 31,
+          "scoreRaw": "0.069",
+          "plusMinus95": "0.006",
+          "costPerCaseRaw": "$0.15",
+          "credit": "2.1 harness · credit to Anthropic"
+        },
+        {
+          "model": "Claude Sonnet 5.5 (medium)",
+          "effort": "medium",
+          "boardRank": 32,
+          "scoreRaw": "0.061",
+          "plusMinus95": "0.006",
+          "costPerCaseRaw": "$0.11",
+          "credit": "2.1 harness · credit to Anthropic"
+        },
+        {
+          "model": "Claude Haiku 5.5 (medium)",
+          "effort": "medium",
+          "boardRank": 33,
+          "scoreRaw": "0.060",
+          "plusMinus95": "0.003",
+          "costPerCaseRaw": "$0.014",
+          "credit": "2.1 harness · credit to Anthropic"
+        },
+        {
+          "model": "Claude Sonnet 5.5 (low)",
+          "effort": "low",
+          "boardRank": 34,
+          "scoreRaw": "0.052",
+          "plusMinus95": "0.005",
+          "costPerCaseRaw": "$0.076",
+          "credit": "2.1 harness · credit to Anthropic"
+        },
+        {
+          "model": "Claude Haiku 5.5 (low)",
+          "effort": "low",
+          "boardRank": 35,
+          "scoreRaw": "0.049",
+          "plusMinus95": "0.004",
+          "costPerCaseRaw": "$0.008",
+          "credit": "2.1 harness · credit to Anthropic"
+        }
+      ],
+      "Claude Code": [
+        {
+          "model": "Claude Opus 5.6 (max)",
+          "effort": "max",
+          "boardRank": 1,
+          "scoreRaw": "0.914",
+          "plusMinus95": null,
+          "costPerCaseRaw": "≈$15 (est.)",
+          "credit": "credit to Anthropic"
+        },
+        {
+          "model": "Claude Fable 5.2 (max)",
+          "effort": "max",
+          "boardRank": 3,
+          "scoreRaw": "0.835",
+          "plusMinus95": null,
+          "costPerCaseRaw": "≈$51 (est.)",
+          "credit": "credit to Anthropic"
+        },
+        {
+          "model": "Claude Sonnet 5.6 (max)",
+          "effort": "max",
+          "boardRank": 5,
+          "scoreRaw": "0.820",
+          "plusMinus95": null,
+          "costPerCaseRaw": "≈$15 (est.)",
+          "credit": "credit to Anthropic"
+        },
+        {
+          "model": "Claude Opus 5.5 (max)",
+          "effort": "max",
+          "boardRank": 7,
+          "scoreRaw": "0.653",
+          "plusMinus95": "0.014",
+          "costPerCaseRaw": "$20",
+          "credit": "credit to Anthropic"
+        },
+        {
+          "model": "Claude Sonnet 5.5 (max)",
+          "effort": "max",
+          "boardRank": 9,
+          "scoreRaw": "0.609",
+          "plusMinus95": "0.024",
+          "costPerCaseRaw": "$16",
+          "credit": "credit to Anthropic"
+        },
+        {
+          "model": "Claude Fable 5.1 (max)",
+          "effort": "max",
+          "boardRank": 11,
+          "scoreRaw": "0.444",
+          "plusMinus95": "0.022",
+          "costPerCaseRaw": "$35",
+          "credit": "credit to Anthropic"
+        },
+        {
+          "model": "Claude Haiku 5.5 (max)",
+          "effort": "max",
+          "boardRank": 12,
+          "scoreRaw": "0.229",
+          "plusMinus95": "0.009",
+          "costPerCaseRaw": "$3.2",
+          "credit": "credit to Anthropic"
+        },
+        {
+          "model": "Claude Opus 5.6 (xhigh)",
+          "effort": "xhigh",
+          "boardRank": 13,
+          "scoreRaw": "≈0.838",
+          "plusMinus95": null,
+          "costPerCaseRaw": "≈$4 (est.)",
+          "credit": "credit to Anthropic"
+        },
+        {
+          "model": "Claude Opus 5.6 (high)",
+          "effort": "high",
+          "boardRank": 14,
+          "scoreRaw": "≈0.790",
+          "plusMinus95": null,
+          "costPerCaseRaw": "≈$2 (est.)",
+          "credit": "credit to Anthropic"
+        },
+        {
+          "model": "Claude Sonnet 5.6 (xhigh)",
+          "effort": "xhigh",
+          "boardRank": 15,
+          "scoreRaw": "≈0.778",
+          "plusMinus95": null,
+          "costPerCaseRaw": "≈$6 (est.)",
+          "credit": "credit to Anthropic"
+        },
+        {
+          "model": "Claude Opus 5.6 (medium)",
+          "effort": "medium",
+          "boardRank": 17,
+          "scoreRaw": "≈0.755",
+          "plusMinus95": null,
+          "costPerCaseRaw": "≈$2 (est.)",
+          "credit": "credit to Anthropic"
+        },
+        {
+          "model": "Claude Fable 5.2 (xhigh)",
+          "effort": "xhigh",
+          "boardRank": 19,
+          "scoreRaw": "≈0.740",
+          "plusMinus95": null,
+          "costPerCaseRaw": "≈$23 (est.)",
+          "credit": "credit to Anthropic"
+        },
+        {
+          "model": "Claude Opus 5.6 (low)",
+          "effort": "low",
+          "boardRank": 20,
+          "scoreRaw": "≈0.732",
+          "plusMinus95": null,
+          "costPerCaseRaw": "≈$1 (est.)",
+          "credit": "credit to Anthropic"
+        },
+        {
+          "model": "Claude Sonnet 5.6 (high)",
+          "effort": "high",
+          "boardRank": 21,
+          "scoreRaw": "≈0.708",
+          "plusMinus95": null,
+          "costPerCaseRaw": "≈$2 (est.)",
+          "credit": "credit to Anthropic"
+        },
+        {
+          "model": "Claude Fable 5.2 (high)",
+          "effort": "high",
+          "boardRank": 25,
+          "scoreRaw": "≈0.609",
+          "plusMinus95": null,
+          "costPerCaseRaw": "≈$10 (est.)",
+          "credit": "credit to Anthropic"
+        },
+        {
+          "model": "Claude Sonnet 5.6 (medium)",
+          "effort": "medium",
+          "boardRank": 26,
+          "scoreRaw": "≈0.579",
+          "plusMinus95": null,
+          "costPerCaseRaw": "≈$1 (est.)",
+          "credit": "credit to Anthropic"
+        },
+        {
+          "model": "Claude Opus 5.5 (xhigh)",
+          "effort": "xhigh",
+          "boardRank": 27,
+          "scoreRaw": "0.545",
+          "plusMinus95": "0.016",
+          "costPerCaseRaw": "$9.0",
+          "credit": "credit to Anthropic"
+        },
+        {
+          "model": "Claude Sonnet 5.6 (low)",
+          "effort": "low",
+          "boardRank": 29,
+          "scoreRaw": "≈0.517",
+          "plusMinus95": null,
+          "costPerCaseRaw": "≈$1 (est.)",
+          "credit": "credit to Anthropic"
+        },
+        {
+          "model": "Claude Fable 5.1 (xhigh)",
+          "effort": "xhigh",
+          "boardRank": 35,
+          "scoreRaw": "0.405",
+          "plusMinus95": "0.019",
+          "costPerCaseRaw": "$28",
+          "credit": "credit to Anthropic"
+        },
+        {
+          "model": "Claude Sonnet 5.5 (xhigh)",
+          "effort": "xhigh",
+          "boardRank": 36,
+          "scoreRaw": "0.394",
+          "plusMinus95": "0.014",
+          "costPerCaseRaw": "$4.0",
+          "credit": "credit to Anthropic"
+        },
+        {
+          "model": "Claude Fable 5.2 (medium)",
+          "effort": "medium",
+          "boardRank": 38,
+          "scoreRaw": "≈0.324",
+          "plusMinus95": null,
+          "costPerCaseRaw": "≈$3 (est.)",
+          "credit": "credit to Anthropic"
+        },
+        {
+          "model": "Claude Opus 5.5 (high)",
+          "effort": "high",
+          "boardRank": 40,
+          "scoreRaw": "0.297",
+          "plusMinus95": "0.017",
+          "costPerCaseRaw": "$2.7",
+          "credit": "credit to Anthropic"
+        },
+        {
+          "model": "Claude Fable 5.2 (low)",
+          "effort": "low",
+          "boardRank": 41,
+          "scoreRaw": "≈0.268",
+          "plusMinus95": null,
+          "costPerCaseRaw": "≈$2 (est.)",
+          "credit": "credit to Anthropic"
+        },
+        {
+          "model": "Claude Fable 5.1 (high)",
+          "effort": "high",
+          "boardRank": 42,
+          "scoreRaw": "0.258",
+          "plusMinus95": "0.013",
+          "costPerCaseRaw": "$13",
+          "credit": "credit to Anthropic"
+        },
+        {
+          "model": "Claude Opus 5.5 (medium)",
+          "effort": "medium",
+          "boardRank": 45,
+          "scoreRaw": "0.191",
+          "plusMinus95": "0.009",
+          "costPerCaseRaw": "$1.2",
+          "credit": "credit to Anthropic"
+        },
+        {
+          "model": "Claude Haiku 5.5 (xhigh)",
+          "effort": "xhigh",
+          "boardRank": 46,
+          "scoreRaw": "0.179",
+          "plusMinus95": "0.012",
+          "costPerCaseRaw": "$1.4",
+          "credit": "credit to Anthropic"
+        },
+        {
+          "model": "Claude Sonnet 5.5 (high)",
+          "effort": "high",
+          "boardRank": 47,
+          "scoreRaw": "0.165",
+          "plusMinus95": "0.012",
+          "costPerCaseRaw": "$0.96",
+          "credit": "credit to Anthropic"
+        },
+        {
+          "model": "Claude Fable 5.1 (medium)",
+          "effort": "medium",
+          "boardRank": 48,
+          "scoreRaw": "0.157",
+          "plusMinus95": "0.011",
+          "costPerCaseRaw": "$6.1",
+          "credit": "credit to Anthropic"
+        },
+        {
+          "model": "Claude Fable 5.1 (low)",
+          "effort": "low",
+          "boardRank": 50,
+          "scoreRaw": "0.121",
+          "plusMinus95": "0.007",
+          "costPerCaseRaw": "$3.2",
+          "credit": "credit to Anthropic"
+        },
+        {
+          "model": "Claude Haiku 5.5 (high)",
+          "effort": "high",
+          "boardRank": 51,
+          "scoreRaw": "0.112",
+          "plusMinus95": "0.008",
+          "costPerCaseRaw": "$0.17",
+          "credit": "credit to Anthropic"
+        },
+        {
+          "model": "Claude Opus 5.5 (low)",
+          "effort": "low",
+          "boardRank": 52,
+          "scoreRaw": "0.063",
+          "plusMinus95": "0.007",
+          "costPerCaseRaw": "$0.17",
+          "credit": "credit to Anthropic"
+        },
+        {
+          "model": "Claude Sonnet 5.5 (medium)",
+          "effort": "medium",
+          "boardRank": 53,
+          "scoreRaw": "0.057",
+          "plusMinus95": "0.003",
+          "costPerCaseRaw": "$0.096",
+          "credit": "credit to Anthropic"
+        },
+        {
+          "model": "Claude Haiku 5.5 (medium)",
+          "effort": "medium",
+          "boardRank": 54,
+          "scoreRaw": "0.055",
+          "plusMinus95": "0.007",
+          "costPerCaseRaw": "$0.011",
+          "credit": "credit to Anthropic"
+        },
+        {
+          "model": "Claude Sonnet 5.5 (low)",
+          "effort": "low",
+          "boardRank": 55,
+          "scoreRaw": "0.050",
+          "plusMinus95": "0.006",
+          "costPerCaseRaw": "$0.082",
+          "credit": "credit to Anthropic"
+        },
+        {
+          "model": "Claude Haiku 5.5 (low)",
+          "effort": "low",
+          "boardRank": 56,
+          "scoreRaw": "0.049",
+          "plusMinus95": "0.004",
+          "costPerCaseRaw": "$0.006",
+          "credit": "credit to Anthropic"
+        }
+      ],
+      "Codex / 2.0 scorer": [
+        {
+          "model": "OpenAI internal model (unreleased)",
+          "effort": null,
+          "boardRank": 2,
+          "scoreRaw": "0.875",
+          "plusMinus95": null,
+          "costPerCaseRaw": "≈$38 (est.)",
+          "credit": "credit to OpenAI · “Accelerating engineering for the physical world”, 2026-11-03 · 2.0 scorer"
+        }
+      ],
+      "Codex": [
+        {
+          "model": "GPT-6.2 Astra (max)",
+          "effort": "max",
+          "boardRank": 4,
+          "scoreRaw": "0.825",
+          "plusMinus95": null,
+          "costPerCaseRaw": "$5.4",
+          "credit": "credit to OpenAI · “Introducing GPT-6.2 Astra and Sol”, 2026-11-17"
+        },
+        {
+          "model": "GPT-6.2 Sol (max)",
+          "effort": "max",
+          "boardRank": 6,
+          "scoreRaw": "0.731",
+          "plusMinus95": null,
+          "costPerCaseRaw": "$1.6",
+          "credit": "credit to OpenAI · “Introducing GPT-6.2 Astra and Sol”, 2026-11-17"
+        },
+        {
+          "model": "GPT-6 Astra (max)",
+          "effort": "max",
+          "boardRank": 8,
+          "scoreRaw": "0.626",
+          "plusMinus95": null,
+          "costPerCaseRaw": "$9.7",
+          "credit": "credit to OpenAI · “Introducing GPT-6.2 Astra and Sol”, 2026-11-17"
+        },
+        {
+          "model": "GPT-6.1 Sol (max)",
+          "effort": "max",
+          "boardRank": 10,
+          "scoreRaw": "0.526",
+          "plusMinus95": null,
+          "costPerCaseRaw": "$1.6",
+          "credit": "credit to OpenAI · “Introducing GPT-6.2 Astra and Sol”, 2026-11-17"
+        },
+        {
+          "model": "GPT-6.2 Astra (xhigh)",
+          "effort": "xhigh",
+          "boardRank": 16,
+          "scoreRaw": "0.776",
+          "plusMinus95": null,
+          "costPerCaseRaw": "$3.4",
+          "credit": "credit to OpenAI · “Introducing GPT-6.2 Astra and Sol”, 2026-11-17"
+        },
+        {
+          "model": "GPT-6.2 Astra (high)",
+          "effort": "high",
+          "boardRank": 18,
+          "scoreRaw": "0.746",
+          "plusMinus95": null,
+          "costPerCaseRaw": "$2.9",
+          "credit": "credit to OpenAI · “Introducing GPT-6.2 Astra and Sol”, 2026-11-17"
+        },
+        {
+          "model": "GPT-6.2 Sol (xhigh)",
+          "effort": "xhigh",
+          "boardRank": 22,
+          "scoreRaw": "0.704",
+          "plusMinus95": null,
+          "costPerCaseRaw": "$1.0",
+          "credit": "credit to OpenAI · “Introducing GPT-6.2 Astra and Sol”, 2026-11-17"
+        },
+        {
+          "model": "GPT-6.2 Astra (medium)",
+          "effort": "medium",
+          "boardRank": 23,
+          "scoreRaw": "0.685",
+          "plusMinus95": null,
+          "costPerCaseRaw": "$1.9",
+          "credit": "credit to OpenAI · “Introducing GPT-6.2 Astra and Sol”, 2026-11-17"
+        },
+        {
+          "model": "GPT-6.2 Sol (high)",
+          "effort": "high",
+          "boardRank": 24,
+          "scoreRaw": "0.640",
+          "plusMinus95": null,
+          "costPerCaseRaw": "$0.75",
+          "credit": "credit to OpenAI · “Introducing GPT-6.2 Astra and Sol”, 2026-11-17"
+        },
+        {
+          "model": "GPT-6 Astra (xhigh)",
+          "effort": "xhigh",
+          "boardRank": 28,
+          "scoreRaw": "0.539",
+          "plusMinus95": null,
+          "costPerCaseRaw": "$6.3",
+          "credit": "credit to OpenAI · “Introducing GPT-6.2 Astra and Sol”, 2026-11-17"
+        },
+        {
+          "model": "GPT-6 Astra (high)",
+          "effort": "high",
+          "boardRank": 30,
+          "scoreRaw": "0.511",
+          "plusMinus95": null,
+          "costPerCaseRaw": "$5.4",
+          "credit": "credit to OpenAI · “Introducing GPT-6.2 Astra and Sol”, 2026-11-17"
+        },
+        {
+          "model": "GPT-6.1 Sol (xhigh)",
+          "effort": "xhigh",
+          "boardRank": 31,
+          "scoreRaw": "0.456",
+          "plusMinus95": null,
+          "costPerCaseRaw": "$1.1",
+          "credit": "credit to OpenAI · “Introducing GPT-6.2 Astra and Sol”, 2026-11-17"
+        },
+        {
+          "model": "GPT-6.2 Astra (low)",
+          "effort": "low",
+          "boardRank": 32,
+          "scoreRaw": "0.426",
+          "plusMinus95": null,
+          "costPerCaseRaw": "$0.98",
+          "credit": "credit to OpenAI · “Introducing GPT-6.2 Astra and Sol”, 2026-11-17"
+        },
+        {
+          "model": "GPT-6.1 Sol (high)",
+          "effort": "high",
+          "boardRank": 33,
+          "scoreRaw": "0.421",
+          "plusMinus95": null,
+          "costPerCaseRaw": "$0.87",
+          "credit": "credit to OpenAI · “Introducing GPT-6.2 Astra and Sol”, 2026-11-17"
+        },
+        {
+          "model": "GPT-6.2 Sol (medium)",
+          "effort": "medium",
+          "boardRank": 34,
+          "scoreRaw": "0.412",
+          "plusMinus95": null,
+          "costPerCaseRaw": "$0.29",
+          "credit": "credit to OpenAI · “Introducing GPT-6.2 Astra and Sol”, 2026-11-17"
+        },
+        {
+          "model": "GPT-6 Astra (medium)",
+          "effort": "medium",
+          "boardRank": 37,
+          "scoreRaw": "0.387",
+          "plusMinus95": null,
+          "costPerCaseRaw": "$3.7",
+          "credit": "credit to OpenAI · “Introducing GPT-6.2 Astra and Sol”, 2026-11-17"
+        },
+        {
+          "model": "GPT-6.1 Sol (medium)",
+          "effort": "medium",
+          "boardRank": 39,
+          "scoreRaw": "0.312",
+          "plusMinus95": null,
+          "costPerCaseRaw": "$0.55",
+          "credit": "credit to OpenAI · “Introducing GPT-6.2 Astra and Sol”, 2026-11-17"
+        },
+        {
+          "model": "GPT-6.2 Sol (low)",
+          "effort": "low",
+          "boardRank": 43,
+          "scoreRaw": "0.239",
+          "plusMinus95": null,
+          "costPerCaseRaw": "$0.15",
+          "credit": "credit to OpenAI · “Introducing GPT-6.2 Astra and Sol”, 2026-11-17"
+        },
+        {
+          "model": "GPT-6 Astra (low)",
+          "effort": "low",
+          "boardRank": 44,
+          "scoreRaw": "0.203",
+          "plusMinus95": null,
+          "costPerCaseRaw": "$1.1",
+          "credit": "credit to OpenAI · “Introducing GPT-6.2 Astra and Sol”, 2026-11-17"
+        },
+        {
+          "model": "GPT-6.1 Sol (low)",
+          "effort": "low",
+          "boardRank": 49,
+          "scoreRaw": "0.135",
+          "plusMinus95": null,
+          "costPerCaseRaw": "$0.19",
+          "credit": "credit to OpenAI · “Introducing GPT-6.2 Astra and Sol”, 2026-11-17"
+        }
+      ]
+    }
+  },
+  "vendor": {
+    "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+    "retrievedUTC": "2026-12-22T04:42:18Z",
+    "inputSha256": "f6c27c134d9cf3cdce477d13b4ee7aff22a15cdc2dc5c3c29f843baa0bf7a180",
+    "provisional": null,
+    "version": "BenchCAD 2.1 (with tools)",
+    "published": "2026-12-21",
+    "percentRaw": {
+      "Opus 5.6": "91.4%",
+      "Sonnet 5.6": "82.0%",
+      "GPT-6.3 Astra": null,
+      "Gemini 4 Neon": null,
+      "Gemini Helium": null,
+      "Opus 5.5": "65.3%",
+      "Fable 5.2": "83.5%",
+      "Sonnet 5.5": "60.9%",
+      "GPT-6.2 Sol": "73.1%"
+    }
+  },
+  "arena": {
+    "url": "https://arena.ai/leaderboard/code/3d",
+    "retrievedUTC": "2026-12-22T04:43:25Z",
+    "inputSha256": "41eeb85c66b89fe5e5752aba8acb988491c69df9b81b567fbde4a70ceead2085",
+    "provisional": null,
+    "version": null,
+    "category": "Code Arena WebDev / 3D",
+    "harness": null,
+    "asOf": "Dec 21, 2026",
+    "votes": "134,330 votes",
+    "models": "107 models",
+    "partial": true,
+    "rows": [
+      {
+        "model": "GPT-6.3 Astra (Max)",
+        "effort": "Max",
+        "rank": 1,
+        "arenaScore": 2063,
+        "costPerTaskRaw": "$9.49"
+      },
+      {
+        "model": "Claude Fable 5.2 (xHigh)",
+        "effort": "xHigh",
+        "rank": 2,
+        "arenaScore": null,
+        "costPerTaskRaw": null
+      },
+      {
+        "model": "Claude Opus 5.5 (Max)",
+        "effort": "Max",
+        "rank": 3,
+        "arenaScore": 1890,
+        "costPerTaskRaw": "$8.93"
+      },
+      {
+        "model": "GPT-6.2 Astra (Max)",
+        "effort": "Max",
+        "rank": 4,
+        "arenaScore": 1855,
+        "costPerTaskRaw": "$5.43"
+      },
+      {
+        "model": "Claude Sonnet 5.5 (xHigh)",
+        "effort": "xHigh",
+        "rank": 5,
+        "arenaScore": 1854,
+        "costPerTaskRaw": "$3.08"
+      },
+      {
+        "model": "GPT-6.2 Sol (Max)",
+        "effort": "Max",
+        "rank": 6,
+        "arenaScore": 1847,
+        "costPerTaskRaw": "$1.48"
+      },
+      {
+        "model": "GPT-6 Astra (Max)",
+        "effort": "Max",
+        "rank": 7,
+        "arenaScore": null,
+        "costPerTaskRaw": null
+      },
+      {
+        "model": "Kimi K3.2 Flash (Max)",
+        "effort": "Max",
+        "rank": 8,
+        "arenaScore": 1833,
+        "costPerTaskRaw": "$0.30"
+      },
+      {
+        "model": "Gemini 4 Neon (xHigh)",
+        "effort": "xHigh",
+        "rank": 9,
+        "arenaScore": null,
+        "costPerTaskRaw": null
+      },
+      {
+        "model": "Claude Sonnet 5.5 (High)",
+        "effort": "High",
+        "rank": 10,
+        "arenaScore": null,
+        "costPerTaskRaw": null
+      },
+      {
+        "model": "Claude Fable 5.1 (Max)",
+        "effort": "Max",
+        "rank": 11,
+        "arenaScore": null,
+        "costPerTaskRaw": null
+      },
+      {
+        "model": "Gemini 4 Carbon (High)",
+        "effort": "High",
+        "rank": 12,
+        "arenaScore": null,
+        "costPerTaskRaw": null
+      },
+      {
+        "model": "GPT-6.1 Sol (Max)",
+        "effort": "Max",
+        "rank": 13,
+        "arenaScore": null,
+        "costPerTaskRaw": null
+      },
+      {
+        "model": "MiniMax-M4",
+        "effort": null,
+        "rank": 14,
+        "arenaScore": null,
+        "costPerTaskRaw": null
+      },
+      {
+        "model": "Gemini Helium (xHigh)",
+        "effort": "xHigh",
+        "rank": 15,
+        "arenaScore": null,
+        "costPerTaskRaw": null
+      },
+      {
+        "model": "DeepSeek-V4.1-Flash-20261214 (Max)",
+        "effort": "Max",
+        "rank": null,
+        "arenaScore": 1757,
+        "costPerTaskRaw": "$0.27"
+      },
+      {
+        "model": "Muse Ember 1.1 (Max)",
+        "effort": "Max",
+        "rank": null,
+        "arenaScore": 1709,
+        "costPerTaskRaw": "$0.04"
+      },
+      {
+        "model": "Hy4 Flash",
+        "effort": null,
+        "rank": null,
+        "arenaScore": 1583,
+        "costPerTaskRaw": "$0.02"
+      },
+      {
+        "model": "Gemma 4 31B",
+        "effort": null,
+        "rank": null,
+        "arenaScore": 1355,
+        "costPerTaskRaw": "$0.01"
+      }
+    ]
+  }
+}
