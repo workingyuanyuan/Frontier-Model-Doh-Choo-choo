@@ -112,7 +112,7 @@ Surge ComplexConstraints 與 Riemann-bench 的版本取自官方頁首的版本�
 基礎模型使用 provider-prefixed canonical ID；來源 raw name 與 alias 留在 Evidence。無法精確映射的 Candidate 不投入 ProductVersion，但原始分數和來源配置不得刪除。
 
 Product Profile 只按 reasoning effort 分離；推理強度階梯為
-`non-reasoning < low < medium < high < xhigh < max`，`default` 位於階梯之外：
+`non-reasoning < low < medium < high < xhigh < max < persistent`，`default` 位於階梯之外：
 
 - 來源明示 effort 優先；名稱明示的 `(Non-reasoning)` 對應 `non-reasoning`，`(minimal)` 對應 `low`。 OpenAI 發布圖表明示的 `none` 對應產品 `non-reasoning`，來源原始值與 provenance 保留；分數及成本使用同一來源語義歸檔。
 - 來源未標 effort 時，才可從其他來源對同一 canonical model 的明示／名稱可判定 effort 推測，且不得覆寫來源或名稱明示值。推測規則見 [重構規格 §4.5](SPEC.md)：**每個其他來源對它實際發布過的每一個具名檔位各投一票；得票來源數最多的檔位勝出，平手時取較高檔**。單一來源掃過完整階梯時，對每檔也至多一票，不會壓過其他來源。只有 `INCLUDED` 列可投票；`EXCLUDED` 列不得間接影響計分。`non-reasoning` 永遠不會是推測結果。
@@ -160,7 +160,7 @@ X 軸為九群組加權正規化任務成本，Y 軸為五維 Overall Score。�
 
 ### 進階圖（多來源聚合的多思考強度性價比曲線）
 
-透過開關開啟，顯示各模型不同思考強度（`non-reasoning < low < medium < high < xhigh < max`，`default` 單獨標示）的來源聚合分數與成本軌跡，同一模型的各強度點連成折線。來源母體為 Artificial Analysis、Frontier Code、ARC Prize、Zapier AutomationBench、DeepSWE、CursorBench 與 Agents' Last Exam。前四項預設開啟；DeepSWE（2026-11-18 起前沿模型多已不測，改為預設關閉）、CursorBench 與 Agents' Last Exam 預設關閉、可個別開啟。
+透過開關開啟，顯示各模型不同思考強度（`non-reasoning < low < medium < high < xhigh < max < persistent`，`default` 單獨標示）的來源聚合分數與成本軌跡，同一模型的各強度點連成折線。來源母體為 Artificial Analysis、Frontier Code、ARC Prize、Zapier AutomationBench、DeepSWE、CursorBench 與 Agents' Last Exam。前四項預設開啟；DeepSWE（2026-11-18 起前沿模型多已不測，改為預設關閉）、CursorBench 與 Agents' Last Exam 預設關閉、可個別開啟。
 
 進階圖設計原則：
 

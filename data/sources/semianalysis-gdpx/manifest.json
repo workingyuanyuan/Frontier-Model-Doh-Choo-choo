@@ -1,0 +1,30 @@
+{
+  "accessMethods": ["DOM", "EMBEDDED_JSON"],
+  "baseUrl": "https://gdpx.semianalysis.com/",
+  "benchmarkIds": ["gdpx"],
+  "completeness": {
+    "expectedCountMethod": "Compare the rendered \"Models N of M\" total with the embedded models that are not one-domain specialists; every model needs all 14 partners.",
+    "pagination": null,
+    "visibleComparisonRequired": true
+  },
+  "displayName": "SemiAnalysis GDPx",
+  "fallbackMethods": ["VISUAL"],
+  "fieldMapping": {
+    "models[].harness": "profile.harness",
+    "models[].name": "model.rawName",
+    "models[].reasoning": "profile.effort",
+    "overall[].costPerTask": "cost",
+    "results[].score": "rawScore = mean over domains of the mean over partners"
+  },
+  "lastVerifiedAt": "2026-12-22T00:56:40.267Z",
+  "notes": [
+    "GDPx score only (2026-12-22 user decision); domain, partner and partial scores stay in raw evidence.",
+    "`Persistent` is the effort tier above `max` (user decision 2026-12-22).",
+    "`Highest` names no effort tier and stays unlabelled.",
+    "Models scored on one domain only (specialists) are omitted."
+  ],
+  "role": "ORGANIZER",
+  "schemaVersion": "source-manifest-v1",
+  "sourceId": "semianalysis-gdpx",
+  "targetUrls": ["https://gdpx.semianalysis.com/"]
+}

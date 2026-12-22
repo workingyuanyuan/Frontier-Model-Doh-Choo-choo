@@ -506,6 +506,11 @@
       "secondaryDimensions": ["reasoning"]
     },
     {
+      "id": "gdpx",
+      "primaryDimension": "agentic",
+      "secondaryDimensions": ["reasoning", "knowledge", "coding"]
+    },
+    {
       "id": "agents-last-exam",
       "primaryDimension": "agentic",
       "secondaryDimensions": ["reasoning", "knowledge"]

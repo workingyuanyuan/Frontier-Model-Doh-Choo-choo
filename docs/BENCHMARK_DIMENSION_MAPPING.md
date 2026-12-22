@@ -323,3 +323,20 @@ Limits:
 - Versions come from each page's title: Decision Index v2.1, AA-Omniscience-Decision v1.1, HLE-MultiChoice v1.1 and AA-Symmetry v1.1. AA-Paperclip, EvalSafe-O\*NET-AA and When2Call state no version and keep null.
 - `hle-multichoice` is a multiple-choice subset of the HLE question pool asked as one decision with a decline option; it has its own ID and is scored alongside `hle-diamond`. `aa-omniscience-decision` likewise keeps its own ID next to `aa-omniscience`: the questions are asked as a choice with a decline option, and the score differs.
 - ClaimBench is saturated near the top: five language-model profiles scored 100 on the 2026-12-16 page. It is scored as approved; the quality policy may restrict it later.
+
+## 2026-12-22 GDPx
+
+The user decided on 2026-12-22 to adopt SemiAnalysis GDPx and approved the dimensions the agent proposed. They match GDPval, which also grades economically valuable professional work.
+
+| Benchmark (`id`) | Primary | Secondary                    | Adopted result                                                                |
+| ---------------- | ------- | ---------------------------- | ----------------------------------------------------------------------------- |
+| GDPx (`gdpx`)    | Agentic | Reasoning, Knowledge, Coding | GDPx score (%), v1.0: equal-weight mean of 11 domains, three attempts a task. |
+
+GDPx has 206 tasks from 14 partners in 11 domains: recursive self-improvement, chip design, cybersecurity, biology, finance, legal, quant trading, hardware design, materials science, alignment and software engineering. SemiAnalysis runs every model as an agent, in the developer's own harness where one exists, so completing long professional work is the endpoint. Domains weigh the same, and partners weigh the same within a domain; tasks use binary or continuous grading depending on the domain. Sources: [leaderboard](https://gdpx.semianalysis.com/), [changelog](https://gdpx.semianalysis.com/changelog) and [method article](https://newsletter.semianalysis.com/p/gdpx-measuring-frontier-model-capabilities) (partly paywalled).
+
+Limits:
+
+- Only the overall score is scored. Domain, partner and Partial scores are components and stay in raw evidence.
+- GDPx is not GDPval or GDP.xlsx, and vendor-run GDPx results (for example the Chip Design score on OpenAI's Voyager page) are not this score.
+- Rows labelled `Persistent` (GPT-Ada and GPT-6.3 Astra on 2026-12-22) are the effort tier above `max` (user decision 2026-12-22). They run until the task's deadline, so they get far more time and cost than other tiers. `Highest` names no effort tier.
+- SemiAnalysis says some models' scores are held down by safety classifiers in biology, cybersecurity and alignment.

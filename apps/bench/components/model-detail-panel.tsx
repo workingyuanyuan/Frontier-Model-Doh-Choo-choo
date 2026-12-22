@@ -101,6 +101,7 @@ const BENCHMARK_DISPLAY_NAMES: Record<string, string> = {
   'deepswe-1-1': 'DeepSWE 1.1',
   biobasicsbench: 'BioBasicsBench',
   maxxbench: 'MaxxBench',
+  gdpx: 'GDPx',
   'cwe-bench-v2': 'CWE-bench v2',
   mka: 'MKA',
   a2j: 'Access to Justice',

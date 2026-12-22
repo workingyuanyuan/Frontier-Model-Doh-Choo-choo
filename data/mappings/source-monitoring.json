@@ -33,6 +33,9 @@
       "claimbench": "2026-12-16 user decision: score Vals ClaimBench accuracy (1,960 claims, each judged as supported, contradicted or not addressed by a 10-K excerpt) as claimbench v1; dimensions proposed by the agent and approved by the user the same day: primary comprehension, secondary knowledge. Vals-owned, ORGANIZER.",
       "rctbench": "2026-12-16 user decision: score Vals RollerCoasterTycoonBench accuracy (mean run score over three RollerCoaster Tycoon 2 park runs of 96 weekly multiple-choice turns) as rctbench v1; dimensions proposed by the agent and approved by the user the same day: primary agentic, secondary reasoning. Vals-owned, ORGANIZER."
     },
+    "semianalysis-gdpx": {
+      "gdpx": "2026-12-22 user decision: adopt SemiAnalysis GDPx. Score only the overall GDPx score (v1.0; 11 equal domains, 206 tasks, three attempts) as gdpx; dimensions proposed by the agent and approved by the user the same day: primary agentic, secondary reasoning, knowledge and coding."
+    },
     "scale-swe-atlas": {
       "swe-atlas": "2026-11-12 user decision: score only the Overall leaderboard as swe-atlas v1.1; primary coding, secondary agentic and reasoning. QnA, Test Writing and Refactoring are components retained as evidence."
     },

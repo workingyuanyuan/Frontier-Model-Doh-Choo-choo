@@ -11,7 +11,7 @@
 
 本文件是「來源分類與時效登錄」，不是一般連結收藏，也**不是匯入授權**。來源分類採 **Benchmark 主辦方／獨立評測者／廠商自報**，且分類單位是「一筆結果」，不是整個網站。
 
-**允許進入 ProductVersion 的來源白名單是 `data/mappings/sources.json`**，目前有 Artificial Analysis、LiveBench、DeepSWE、Cognition Frontier Code、Proximal FrontierSWE、Surge AI Chartography、ComplexConstraints、EnterpriseBench: CoreCraft、Riemann-bench、DAYJOB: Finance、DAYJOB: Healthcare、GDP.xlsx、Epoch AI、ARC Prize、Zapier AutomationBench、Agents' Last Exam、Vals AI、GBENCH、OpenAI releases 與 Anthropic releases 等來源（完整清單以該檔為準；見 [重構規格 §3](SPEC.md)）。本文件列出的其他站台是候選與時效追蹤對象；標為 ACTIVE 只表示該站仍在更新、值得續追，不表示它的成績可以匯入。要新增匯入來源必須改 `sources.json` 並更新規格，不是在本文件加一列。
+**允許進入 ProductVersion 的來源白名單是 `data/mappings/sources.json`**，目前有 Artificial Analysis、LiveBench、DeepSWE、Cognition Frontier Code、Proximal FrontierSWE、Surge AI Chartography、ComplexConstraints、EnterpriseBench: CoreCraft、Riemann-bench、DAYJOB: Finance、DAYJOB: Healthcare、GDP.xlsx、Epoch AI、ARC Prize、Zapier AutomationBench、Agents' Last Exam、Vals AI、GBENCH、SemiAnalysis GDPx、OpenAI releases 與 Anthropic releases 等來源（完整清單以該檔為準；見 [重構規格 §3](SPEC.md)）。本文件列出的其他站台是候選與時效追蹤對象；標為 ACTIVE 只表示該站仍在更新、值得續追，不表示它的成績可以匯入。要新增匯入來源必須改 `sources.json` 並更新規格，不是在本文件加一列。
 
 ## 採用與覆蓋規則
 
@@ -22,6 +22,8 @@
 2026-12-08 使用者確認採用四項 benchmark：[Scale RSI Bench](https://labs.scale.com/leaderboard/rsi-bench)（新來源 `scale-rsi-bench`，ORGANIZER，`rsi-bench`，補足差距比例的平均分數，版本 null）、[Surge DAYJOB: Accounting](https://surgehq.ai/benchmarks/dayjob-accounting)（新來源 `surge-dayjob-accounting`，ORGANIZER，`dayjob-accounting`，95% rubric 門檻下的 Pass@1）、[Vals CUA-bench Work](https://www.vals.ai/benchmarks/cua_work)（`vals-ai` 的 `cua_work`，ORGANIZER，`cua-bench-work` v1，Accuracy），以及 Epoch 的 EBR-bench (before practice)（`epoch-ai`，ORGANIZER，`ebr-bench-before-practice`，只存在於 live `benchmarks.csv`）。Scale Cooperation Bench、Surge Newtonometry 與 Vals CUA-bench Game 不採用；一般的 EBR-bench（有練習）仍不 promote。維度與方法見 [維度映射](BENCHMARK_DIMENSION_MAPPING.md#2026-12-08-approved-benchmark-additions)。
 
 2026-11-21 使用者確認採用 [GBENCH（Gert Labs）](https://gertlabs.com/rankings?mode=agentic_coding)（來源 `gbench`，ORGANIZER）：只採 Agentic Coding 模式的 GScore，物化為 `gbench-agentic-coding`（×100，主維度 Coding）。綜合分數、One-shot Coding 與 Decision Making 保存為證據。GScore 是相對分數，會隨新模型與新遊戲重新平衡；來源沒有版本，也沒有逐列 effort，版本保持 null，effort 由跨來源投票推論。評估與採用理由見 [來源評估](research/2026-11-21-gbench-source-evaluation.md)。
+
+2026-12-22 使用者決定採用 [SemiAnalysis GDPx](https://gdpx.semianalysis.com/)（來源 `semianalysis-gdpx`，ORGANIZER）：只採總分，物化為 `gdpx`（v1.0，主維度 Agentic）與每題平均成本。各領域、各夥伴題組與 Partial 分數保存為證據。harness 與 reasoning 由來源逐列標示：`Persistent` 是高於 `max` 的檔位（同日使用者裁決），`Highest` 不是具名檔位，effort 保持 null。維度見 [BENCHMARK_DIMENSION_MAPPING](BENCHMARK_DIMENSION_MAPPING.md#2026-12-22-gdpx)。
 
 2026-11-12 使用者確認採用三項 benchmark：[Artificial Analysis MKA](https://artificialanalysis.ai/evaluations/mka)（`mka`，INDEPENDENT，Climb WSR 百分比，版本 unknown）、[Vals Access to Justice](https://www.vals.ai/benchmarks/a2j)（`a2j`，ORGANIZER，保留來源 accuracy），以及 [Scale SWE Atlas](https://scale.com/leaderboard/swe-atlas)（來源 `scale-swe-atlas`，ORGANIZER，`swe-atlas` v1.1）。SWE Atlas 只採 Overall 分數，QnA、Test Writing、Refactoring 是其組成，保留為證據；來源未提供成本。維度與納入規則見 [維度映射](BENCHMARK_DIMENSION_MAPPING.md#2026-11-12-approved-benchmark-additions)。
 

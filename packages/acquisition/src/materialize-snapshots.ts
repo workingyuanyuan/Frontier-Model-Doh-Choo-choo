@@ -68,6 +68,7 @@ import {
   SCALE_AI4SCI_BENCH_PAGE_URL,
   materializeScaleAi4sciBench,
 } from './scale-ai4sci-bench-materializer.js';
+import { GDPX_PAGE_URL, materializeGdpx } from './gdpx-materializer.js';
 import {
   GBENCH_AGENTIC_API_URL,
   materializeGbench,
@@ -252,6 +253,7 @@ function rebuildSnapshots(
       { id: 'scale-rsi-bench', reportFn: null },
       { id: 'scale-ai4sci-bench', reportFn: null },
       { id: 'gbench', reportFn: null },
+      { id: 'semianalysis-gdpx', reportFn: null },
       { id: 'biobasicsbench', reportFn: null },
       { id: 'frontier-code', reportFn: null },
       { id: 'frontier-swe', reportFn: null },
@@ -686,6 +688,25 @@ function rebuildSnapshots(
             });
             candidates = result.candidates;
             materializedCosts = [];
+            customReportText = result.validationReport;
+          } else if (src.id === 'semianalysis-gdpx') {
+            const page = evidenceFor(GDPX_PAGE_URL);
+            const chunk = evidenceList.find(
+              (record) => record.mediaType === 'text/javascript',
+            );
+            if (!chunk) throw new Error('Missing GDPx results chunk');
+            const result = materializeGdpx(
+              evidenceText(page),
+              evidenceText(chunk),
+              {
+                pageEvidenceId: page.id,
+                chunkEvidenceId: chunk.id,
+                observedAt: page.retrievedAt,
+                visualModelCount: Number(page.metadata?.renderedModels),
+              },
+            );
+            candidates = result.candidates;
+            materializedCosts = result.costs;
             customReportText = result.validationReport;
           } else if (src.id === 'maxxbench') {
             const page = evidenceFor(MAXXBENCH_PAGE_URL);

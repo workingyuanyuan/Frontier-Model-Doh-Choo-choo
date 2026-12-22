@@ -7554,9 +7554,9 @@
     "evidenceIds": [
       "sha256:5a3324dc664266a20b5e7da9940e279f3a54dc8eee668c779341a8977b19f317"
     ],
-    "exclusionReason": "Persistent mode replaces reasoning effort (up to 24 hours per task) and is not an effort tier; kept as evidence only (user decision 2026-12-12).",
+    "exclusionReason": null,
     "id": "artificial-analysis:aa-briefcase:gpt-6-3-astra-persistent",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "rubric-score",
@@ -7565,7 +7565,7 @@
     },
     "model": {
       "canonicalModelId": "openai-gpt-6-3-astra",
-      "profileId": "openai-gpt-6-3-astra-aa-index",
+      "profileId": "openai-gpt-6-3-astra-persistent-aa-index",
       "rawName": "GPT-6.3 Astra (Persistent)"
     },
     "normalizedScore": 62.62626262626263,
@@ -7573,7 +7573,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 1000000,
-      "effort": null,
+      "effort": "persistent",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -41510,9 +41510,9 @@
     "evidenceIds": [
       "sha256:8836ac09ac41f1e3c4e9c9c74b920bb19e7a6def008e5aca6d6eb3de992452b3"
     ],
-    "exclusionReason": "Persistent mode replaces reasoning effort (up to 24 hours per task) and is not an effort tier; kept as evidence only (user decision 2026-12-12).",
+    "exclusionReason": null,
     "id": "artificial-analysis:aa-omniscience:gpt-6-3-astra-persistent",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -41521,7 +41521,7 @@
     },
     "model": {
       "canonicalModelId": "openai-gpt-6-3-astra",
-      "profileId": "openai-gpt-6-3-astra-aa-index",
+      "profileId": "openai-gpt-6-3-astra-persistent-aa-index",
       "rawName": "GPT-6.3 Astra (Persistent)"
     },
     "normalizedScore": 66.23333333333333,
@@ -41529,7 +41529,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": 1000000,
-      "effort": null,
+      "effort": "persistent",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -41572,7 +41572,7 @@
     },
     "model": {
       "canonicalModelId": "openai-gpt-6-3-astra",
-      "profileId": "openai-gpt-6-3-astra-aa-index",
+      "profileId": "openai-gpt-6-3-astra-persistent-aa-index",
       "rawName": "GPT-6.3 Astra (Persistent)"
     },
     "normalizedScore": null,
@@ -41580,7 +41580,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "persistent",
       "harness": null,
       "quantization": null,
       "thinking": null,
@@ -84216,9 +84216,9 @@
     "evidenceIds": [
       "sha256:8836ac09ac41f1e3c4e9c9c74b920bb19e7a6def008e5aca6d6eb3de992452b3"
     ],
-    "exclusionReason": "Persistent mode replaces reasoning effort (up to 24 hours per task) and is not an effort tier; kept as evidence only (user decision 2026-12-12).",
+    "exclusionReason": null,
     "id": "artificial-analysis:frontier-code-2-0:gpt-6-3-astra-persistent",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "weighted-rubric-score",
@@ -84227,7 +84227,7 @@
     },
     "model": {
       "canonicalModelId": "openai-gpt-6-3-astra",
-      "profileId": "openai-gpt-6-3-astra-aa-index",
+      "profileId": "openai-gpt-6-3-astra-persistent-aa-index",
       "rawName": "GPT-6.3 Astra (Persistent)"
     },
     "normalizedScore": 48.053585858585905,
@@ -84235,7 +84235,7 @@
     "profile": {
       "attempts": 3,
       "contextWindowTokens": 1000000,
-      "effort": null,
+      "effort": "persistent",
       "harness": "Artificial Analysis Stirrup",
       "quantization": null,
       "thinking": "reasoning",
@@ -96915,9 +96915,9 @@
     "evidenceIds": [
       "sha256:8836ac09ac41f1e3c4e9c9c74b920bb19e7a6def008e5aca6d6eb3de992452b3"
     ],
-    "exclusionReason": "Persistent mode replaces reasoning effort (up to 24 hours per task) and is not an effort tier; kept as evidence only (user decision 2026-12-12).",
+    "exclusionReason": null,
     "id": "artificial-analysis:gdp-pdf:gpt-6-3-astra-persistent",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "all-pass",
@@ -96926,7 +96926,7 @@
     },
     "model": {
       "canonicalModelId": "openai-gpt-6-3-astra",
-      "profileId": "openai-gpt-6-3-astra-aa-index",
+      "profileId": "openai-gpt-6-3-astra-persistent-aa-index",
       "rawName": "GPT-6.3 Astra (Persistent)"
     },
     "normalizedScore": 47.8,
@@ -96934,7 +96934,7 @@
     "profile": {
       "attempts": 5,
       "contextWindowTokens": 1000000,
-      "effort": null,
+      "effort": "persistent",
       "harness": "Artificial Analysis GDP.pdf",
       "quantization": null,
       "thinking": "reasoning",
@@ -126444,9 +126444,9 @@
     "evidenceIds": [
       "sha256:8836ac09ac41f1e3c4e9c9c74b920bb19e7a6def008e5aca6d6eb3de992452b3"
     ],
-    "exclusionReason": "Persistent mode replaces reasoning effort (up to 24 hours per task) and is not an effort tier; kept as evidence only (user decision 2026-12-12).",
+    "exclusionReason": null,
     "id": "artificial-analysis:hle-diamond:gpt-6-3-astra-persistent",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -126455,7 +126455,7 @@
     },
     "model": {
       "canonicalModelId": "openai-gpt-6-3-astra",
-      "profileId": "openai-gpt-6-3-astra-aa-index",
+      "profileId": "openai-gpt-6-3-astra-persistent-aa-index",
       "rawName": "GPT-6.3 Astra (Persistent)"
     },
     "normalizedScore": 74.6,
@@ -126463,7 +126463,7 @@
     "profile": {
       "attempts": 1,
       "contextWindowTokens": 1000000,
-      "effort": null,
+      "effort": "persistent",
       "harness": null,
       "quantization": null,
       "thinking": "reasoning",
@@ -200751,9 +200751,9 @@
     "evidenceIds": [
       "sha256:8836ac09ac41f1e3c4e9c9c74b920bb19e7a6def008e5aca6d6eb3de992452b3"
     ],
-    "exclusionReason": "Persistent mode replaces reasoning effort (up to 24 hours per task) and is not an effort tier; kept as evidence only (user decision 2026-12-12).",
+    "exclusionReason": null,
     "id": "artificial-analysis:terminal-bench-4-1:gpt-6-3-astra-persistent",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "resolution-rate",
@@ -200762,7 +200762,7 @@
     },
     "model": {
       "canonicalModelId": "openai-gpt-6-3-astra",
-      "profileId": "openai-gpt-6-3-astra-aa-index",
+      "profileId": "openai-gpt-6-3-astra-persistent-aa-index",
       "rawName": "GPT-6.3 Astra (Persistent)"
     },
     "normalizedScore": 63.636363636363605,
@@ -200770,7 +200770,7 @@
     "profile": {
       "attempts": 3,
       "contextWindowTokens": 1000000,
-      "effort": null,
+      "effort": "persistent",
       "harness": "mini-swe-agent",
       "quantization": null,
       "thinking": "reasoning",
@@ -211767,9 +211767,9 @@
     "evidenceIds": [
       "sha256:8836ac09ac41f1e3c4e9c9c74b920bb19e7a6def008e5aca6d6eb3de992452b3"
     ],
-    "exclusionReason": "Persistent mode replaces reasoning effort (up to 24 hours per task) and is not an effort tier; kept as evidence only (user decision 2026-12-12).",
+    "exclusionReason": null,
     "id": "artificial-analysis:terminal-bench-science:gpt-6-3-astra-persistent",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
       "id": "accuracy",
@@ -211778,7 +211778,7 @@
     },
     "model": {
       "canonicalModelId": "openai-gpt-6-3-astra",
-      "profileId": "openai-gpt-6-3-astra-aa-index",
+      "profileId": "openai-gpt-6-3-astra-persistent-aa-index",
       "rawName": "GPT-6.3 Astra (Persistent)"
     },
     "normalizedScore": 79.047619047619,
@@ -211786,7 +211786,7 @@
     "profile": {
       "attempts": 3,
       "contextWindowTokens": 1000000,
-      "effort": null,
+      "effort": "persistent",
       "harness": "mini-swe-agent",
       "quantization": null,
       "thinking": "reasoning",

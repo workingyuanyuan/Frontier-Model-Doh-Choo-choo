@@ -987,7 +987,7 @@ export const extractArtificialAnalysisVariantSlugs = (html: string): string[] =>
         html
           .replaceAll('\\"', '"')
           .matchAll(
-            /"label":"(?:low|medium|high|xhigh|max|non-reasoning)","href":"\/models\/([a-z0-9-]+)"/gu,
+            /"label":"(?:low|medium|high|xhigh|max|persistent|non-reasoning)","href":"\/models\/([a-z0-9-]+)"/gu,
           ),
         (match) => match[1]!,
       ),
@@ -1356,42 +1356,6 @@ const newestBuildRows = (
   return kept;
 };
 
-/**
- * The tier AA states in the row's own `effort` field: a plain string, or the
- * object AA rows carry, e.g. `{"slug":"high","label":"high","level":40}`.
- * `minimal` is `low`, as it is in a display name (SPEC §4.4).
- */
-/**
- * Parenthetical run modes that are not reasoning-effort tiers. OpenAI's
- * persistent mode replaces reasoning effort (effort unset, up to 24 hours per
- * task), so `GPT-6.3 Astra (Persistent)` is kept as evidence but never scored
- * (user decision 2026-12-12, SPEC §4.4).
- */
-const EXCLUDED_RUN_MODES: ReadonlyMap<string, string> = new Map([
-  [
-    'persistent',
-    'Persistent mode replaces reasoning effort (up to 24 hours per task) and is not an effort tier; kept as evidence only (user decision 2026-12-12).',
-  ],
-]);
-
-const runModeInclusion = (rawName: string) => {
-  const exclusionReason = excludedRunModeReason(rawName);
-  return exclusionReason === null
-    ? { inclusion: 'INCLUDED' as const, exclusionReason: null }
-    : { inclusion: 'EXCLUDED' as const, exclusionReason };
-};
-
-export const excludedRunModeReason = (rawName: string): string | null => {
-  const segments = (rawName.match(/\([^()]+\)/gu) ?? []).flatMap(
-    (parenthetical) => parenthetical.slice(1, -1).split(','),
-  );
-  for (const segment of segments) {
-    const reason = EXCLUDED_RUN_MODES.get(segment.trim().toLowerCase());
-    if (reason) return reason;
-  }
-  return null;
-};
-
 /** Shared with the product layer, which gives such rows no product profile
  * and keeps them out of frontier ranking (`isMinimalBesideLowExclusion`). */
 export const MINIMAL_WITH_LOW_EXCLUSION_REASON =
@@ -1492,6 +1456,11 @@ const includeAsLow = <T extends CandidateResult | CostRecord>(
   record: T,
 ): T => ({ ...record, inclusion: 'INCLUDED', exclusionReason: null });
 
+/**
+ * The tier AA states in the row's own `effort` field: a plain string, or the
+ * object AA rows carry, e.g. `{"slug":"high","label":"high","level":40}`.
+ * `minimal` is `low`, as it is in a display name (SPEC §4.4).
+ */
 const rowFieldEffort = (row: ArtificialAnalysisRow): string | null => {
   const value = readRowField(row, ['effort']);
   const slug = typeof value === 'string' ? value : asRecord(value)?.slug;
@@ -1571,7 +1540,8 @@ const makeScoreCandidate = (
     rawScore,
     normalizedScore: mapping.normalize ? rawScore * 100 : null,
     acquisitionStatus: 'PARTIAL_SOURCE' as const,
-    ...runModeInclusion(identity.rawName),
+    inclusion: 'INCLUDED' as const,
+    exclusionReason: null,
     sourceUrl: observationSourceUrl(
       observation,
       mapping.benchmarkId === 'gdpval-aa',
@@ -1913,7 +1883,8 @@ const makeCostRecord = (
     observedAt: observation.page.retrievedAt,
     sourcePublishedAt: null,
     evidenceIds: [observation.page.evidenceId],
-    ...runModeInclusion(identity.rawName),
+    inclusion: 'INCLUDED' as const,
+    exclusionReason: null,
   };
   const records: CostRecord[] = [];
   if (cost !== null) {

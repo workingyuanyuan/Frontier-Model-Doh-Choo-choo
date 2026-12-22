@@ -405,6 +405,8 @@ export const EFFORT_TIERS = [
   'high',
   'xhigh',
   'max',
+  // OpenAI's persistent mode, a tier above max (user decision 2026-12-22).
+  'persistent',
 ] as const;
 export type EffortTier = (typeof EFFORT_TIERS)[number];
 export type ProductEffort = EffortTier | 'default';
