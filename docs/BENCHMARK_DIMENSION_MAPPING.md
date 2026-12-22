@@ -340,3 +340,15 @@ Limits:
 - GDPx is not GDPval or GDP.xlsx, and vendor-run GDPx results (for example the Chip Design score on OpenAI's Voyager page) are not this score.
 - Rows labelled `Persistent` (GPT-Ada and GPT-6.3 Astra on 2026-12-22) are the effort tier above `max` (user decision 2026-12-22). They run until the task's deadline, so they get far more time and cost than other tiers. `Highest` names no effort tier.
 - SemiAnalysis says some models' scores are held down by safety classifiers in biology, cybersecurity and alignment.
+
+## 2026-12-22 3D and CAD
+
+The user approved these capability assignments for the [research snapshot](research/3d-cad/README.md). All three remain outside scoring pending a separate decision on source and score eligibility.
+
+| Benchmark | Primary | Secondary | Graded endpoint |
+| --- | --- | --- | --- |
+| [AA-3D v2](https://artificialanalysis.ai/methodology/aa-3d) | Coding | Agentic, Reasoning | Build a working interactive three.js scene from a brief. The panel compares the scenes and failed builds count as losses. |
+| [Code Arena WebDev 3D](https://arena.ai/leaderboard/code/3d) | Coding | Reasoning | Build a 3D web app that users prefer in a paired comparison. This classification covers only the 3D category. |
+| [BenchCAD 2.1 Core](https://github.com/BenchCAD-org/benchcad-2-main/tree/v2.1) | Reasoning | Comprehension, Coding, Agentic | Infer geometry, assembly relations or circuit connections from engineering inputs. The grader checks the reconstructed part, assembly or schematic. |
+
+BenchCAD's primary capability applies across harnesses. The standard harness, Claude Code and Codex results remain separate. Secondary capabilities carry no additional weight.

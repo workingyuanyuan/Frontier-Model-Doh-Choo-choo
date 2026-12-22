@@ -2,6 +2,8 @@
 
 AA-3D v2、Arena WebDev 3D 和 BenchCAD 2.1 都收在[研究快照](snapshot.json)，依序看 `aa.rows`、`arena.rows` 和 `cad.byHarness`，另有 `vendor.percentRaw` 可核對 Anthropic 發布表。
 
+2026-12-22 已確認[能力分類](../../BENCHMARK_DIMENSION_MAPPING.md#2026-12-22-3d-and-cad)。AA-3D v2 與 Arena WebDev 3D 歸程式，BenchCAD 2.1 Core 歸推理。三項仍不計分。
+
 ## 同一條件下能比較的模型
 
 - [AA-3D v2](https://artificialanalysis.ai/evaluations/aa-3d/) 的 GPT-6.3 Astra (Max) 為 1360.2591 Elo，Gemini 4 Neon (Xhigh) 為 1219.0756 Elo。兩者均由 Artificial Analysis 以 Stirrup、GPU 沙箱執行 three.js 任務，再由盲評配對投票。20 筆按畫面名次排列，名次區間與 Elo 分開。GPT-6 Luna (Max) 固定為 1000 分，是量尺基準。各列保留模型 ID、原名、effort 和 95% 區間。名稱中的 Default Fallback 也保留，模型發布日不能當評測日。
@@ -25,7 +27,7 @@ AA-3D v2、Arena WebDev 3D 和 BenchCAD 2.1 都收在[研究快照](snapshot.jso
 
 新增研究紀錄、摘錄、擷取與測試腳本和快照，從[文件入口](../../README.md)可達。沿用現有產品，未改來源白名單、模型映射、計分、維度權重、來源優先、Frontier、Overall 或網站。AA 既有採用範圍未擴大。
 
-可維持研究快照，或另核准三項進入非計分展示，依版本、日期、harness 和原生單位分表。若要計分，建議先單獨審議是否接受 BenchCAD 主辦榜的廠商自報、是否只用標準版精確值及維度歸屬。兩個投票榜另需決定固定快照、覆蓋門檻及各自的尺度處理。上述方案均未啟用。
+可維持研究快照，或另核准三項進入非計分展示，依版本、日期、harness 和原生單位分表。若要計分，建議先單獨審議是否接受 BenchCAD 主辦榜的廠商自報、是否只用標準版精確值。兩個投票榜另需決定固定快照、覆蓋門檻及各自的尺度處理。上述方案均未啟用。
 
 ## 重跑與驗收
 
