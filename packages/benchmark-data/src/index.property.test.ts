@@ -39,7 +39,15 @@ const weighted = (trueWeight: number, falseWeight = 1) =>
   mostly(trueWeight, true, ...Array<boolean>(falseWeight).fill(false));
 
 /** Named tiers in canonical rank order; `non-reasoning` declares a mode. */
-const TIER_RANK = ['non-reasoning', 'low', 'medium', 'high', 'xhigh', 'max'];
+const TIER_RANK = [
+  'non-reasoning',
+  'low',
+  'medium',
+  'high',
+  'xhigh',
+  'max',
+  'persistent',
+];
 const INFERABLE = new Set(TIER_RANK.slice(1));
 
 /**
@@ -54,6 +62,7 @@ const EFFORT_SPELLINGS = [
   { field: 'high', name: '', tier: 'high' },
   { field: 'xhigh', name: '', tier: 'xhigh' },
   { field: 'max', name: '', tier: 'max' },
+  { field: 'persistent', name: '', tier: 'persistent' },
   { field: 'non-reasoning', name: '', tier: 'non-reasoning' },
   { field: null, name: ' (high)', tier: 'high' },
   { field: null, name: ' (Max)', tier: 'max' },
@@ -781,7 +790,7 @@ const EMPTY_CATALOG: ModelCatalog = {
 };
 const PROFILE_POLICY: ProfilePolicy = {
   schemaVersion: 'profile-policy-v2',
-  effortOrder: ['non-reasoning', 'low', 'medium', 'high', 'xhigh', 'max'],
+  effortOrder: TIER_RANK,
   defaultEffort: 'default',
 };
 

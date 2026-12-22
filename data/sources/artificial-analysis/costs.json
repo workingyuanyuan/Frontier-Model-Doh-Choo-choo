@@ -7708,15 +7708,15 @@
     "evidenceIds": [
       "sha256:8836ac09ac41f1e3c4e9c9c74b920bb19e7a6def008e5aca6d6eb3de992452b3"
     ],
-    "exclusionReason": "Persistent mode replaces reasoning effort (up to 24 hours per task) and is not an effort tier; kept as evidence only (user decision 2026-12-12).",
+    "exclusionReason": null,
     "id": "artificial-analysis:api-token-price:gpt-6-3-astra-persistent",
-    "inclusion": "EXCLUDED",
+    "inclusion": "INCLUDED",
     "inputPerMillionTokens": 8,
     "metricId": "token-price",
     "metricName": "Artificial Analysis API token price",
     "model": {
       "canonicalModelId": "openai-gpt-6-3-astra",
-      "profileId": null,
+      "profileId": "openai-gpt-6-3-astra-persistent",
       "rawName": "GPT-6.3 Astra (Persistent)"
     },
     "observedAt": "2026-12-21T15:15:33.651Z",
@@ -7724,7 +7724,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "persistent",
       "harness": null,
       "quantization": null,
       "thinking": null,

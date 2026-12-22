@@ -277,6 +277,7 @@ export function stripTrailingConfiguration(rawName: string): string {
  */
 export const LEGAL_SOURCE_EFFORTS: ReadonlySet<string> = new Set([
   'non-reasoning',
+  'persistent',
   'max',
   'xhigh',
   'high',

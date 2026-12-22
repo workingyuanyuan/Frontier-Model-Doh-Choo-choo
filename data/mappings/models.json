@@ -70,6 +70,7 @@
       "displayName": "DeepSeek-V4.1-Flash-1017",
       "aliases": [
         "DeepSeek V4.1 Flash 1017",
+        "DeepSeek 4.1 Flash 1017",
         "DeepSeek-V4.1-Flash-1017",
         "deepseek-v4-1-flash-1017",
         "deepseek-ai/DeepSeek-V4.1-Flash-1017",
@@ -85,6 +86,7 @@
       "displayName": "DeepSeek-V4.1-Flash-1214",
       "aliases": [
         "DeepSeek V4.1 Flash 1214",
+        "DeepSeek 4.1 Flash 1214",
         "DeepSeek-V4.1-Flash-1214",
         "deepseek-v4-1-flash-1214",
         "deepseek-v4.1-flash-1214",
@@ -358,6 +360,34 @@
         "anthropic/claude-sonnet-5-5"
       ],
       "releaseDate": "2026-09-28",
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
+      "modelId": "anthropic-claude-opus-5-6",
+      "providerId": "anthropic",
+      "displayName": "Claude Opus 5.6",
+      "aliases": [
+        "Opus 5.6",
+        "claude-opus-5-6",
+        "claude-opus-5.6",
+        "anthropic/claude-opus-5-6"
+      ],
+      "releaseDate": "2026-12-21",
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
+      "modelId": "anthropic-claude-sonnet-5-6",
+      "providerId": "anthropic",
+      "displayName": "Claude Sonnet 5.6",
+      "aliases": [
+        "Sonnet 5.6",
+        "claude-sonnet-5-6",
+        "claude-sonnet-5.6",
+        "anthropic/claude-sonnet-5-6"
+      ],
+      "releaseDate": "2026-12-21",
       "pricing": [],
       "profilePricing": {}
     },

@@ -287,14 +287,6 @@ This tagged section is generated deterministically for `artificial-analysis`. Ra
 | GLM-5.1 (Reasoning) | `artificial-analysis:terminal-bench-2-1:glm-5-1` | — | `max` | zapier-automationbench | zapier-automationbench:automationbench:glm-5-1-max-rank-117:1-0-6 |
 | GLM-5.1 (Reasoning) | `artificial-analysis:terminal-bench-4-0:glm-5-1` | — | `max` | zapier-automationbench | zapier-automationbench:automationbench:glm-5-1-max-rank-117:1-0-6 |
 | GLM-5.1 (Reasoning) | `artificial-analysis:terminal-bench-4-1:glm-5-1` | — | `max` | zapier-automationbench | zapier-automationbench:automationbench:glm-5-1-max-rank-117:1-0-6 |
-| GPT-6.3 Astra (Persistent) | `artificial-analysis:aa-briefcase:gpt-6-3-astra-persistent` | — | `max` | agents-last-exam | agents-last-exam:agents-last-exam:codex-gpt-6-3-astra-reasoning-max:1-1 |
-| GPT-6.3 Astra (Persistent) | `artificial-analysis:aa-omniscience:gpt-6-3-astra-persistent` | — | `max` | agents-last-exam | agents-last-exam:agents-last-exam:codex-gpt-6-3-astra-reasoning-max:1-1 |
-| GPT-6.3 Astra (Persistent) | `artificial-analysis:aa-omniscience:gpt-6-3-astra-persistent:index` | — | `max` | agents-last-exam | agents-last-exam:agents-last-exam:codex-gpt-6-3-astra-reasoning-max:1-1 |
-| GPT-6.3 Astra (Persistent) | `artificial-analysis:frontier-code-2-0:gpt-6-3-astra-persistent` | — | `max` | agents-last-exam | agents-last-exam:agents-last-exam:codex-gpt-6-3-astra-reasoning-max:1-1 |
-| GPT-6.3 Astra (Persistent) | `artificial-analysis:gdp-pdf:gpt-6-3-astra-persistent` | — | `max` | agents-last-exam | agents-last-exam:agents-last-exam:codex-gpt-6-3-astra-reasoning-max:1-1 |
-| GPT-6.3 Astra (Persistent) | `artificial-analysis:hle-diamond:gpt-6-3-astra-persistent` | — | `max` | agents-last-exam | agents-last-exam:agents-last-exam:codex-gpt-6-3-astra-reasoning-max:1-1 |
-| GPT-6.3 Astra (Persistent) | `artificial-analysis:terminal-bench-4-1:gpt-6-3-astra-persistent` | — | `max` | agents-last-exam | agents-last-exam:agents-last-exam:codex-gpt-6-3-astra-reasoning-max:1-1 |
-| GPT-6.3 Astra (Persistent) | `artificial-analysis:terminal-bench-science:gpt-6-3-astra-persistent` | — | `max` | agents-last-exam | agents-last-exam:agents-last-exam:codex-gpt-6-3-astra-reasoning-max:1-1 |
 | Inkling 2 Mini | `artificial-analysis:aa-briefcase:inkling-2-mini` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
 | Inkling 2 Mini | `artificial-analysis:aa-omniscience:inkling-2-mini` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
 | Inkling 2 Mini | `artificial-analysis:aa-omniscience:inkling-2-mini:index` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |

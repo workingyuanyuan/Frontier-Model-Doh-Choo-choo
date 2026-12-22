@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "data-release-receipt-v1",
+  "runId": "2026-12-22T01-37-01-300Z",
+  "status": "complete",
+  "failedStep": null,
+  "error": null,
+  "head": "e7fd6b3d658d446a980d04308f5813a320b6643b",
+  "startedAt": "2026-12-22T01:37:01.300Z",
+  "finishedAt": "2026-12-22T01:38:48.884Z",
+  "baselineDir": "artifacts/releases/2026-12-22T01-37-01-300Z/baseline",
+  "previousVersionId": "sha256:03011a4dfb6c22695ebd8e5853679c29160ae8d3dcf3f53851d84c95b8aaa651",
+  "versionId": "sha256:e42ff48930685464db7b24cbb4f2a093a014375c2e52ca3e70bdcb8b8a3bd33f",
+  "basePath": "",
+  "steps": [
+    {
+      "id": "sources",
+      "command": null,
+      "exitCode": 0,
+      "ms": 232,
+      "log": null
+    },
+    {
+      "id": "evidence",
+      "command": "node --import tsx packages/acquisition/src/evidence-cli.ts verify",
+      "exitCode": 0,
+      "ms": 11717,
+      "log": "artifacts/releases/2026-12-22T01-37-01-300Z/logs/evidence.log"
+    },
+    {
+      "id": "frontier",
+      "command": "node --import tsx packages/benchmark-data/src/generate-frontier-set.ts .",
+      "exitCode": 0,
+      "ms": 873,
+      "log": "artifacts/releases/2026-12-22T01-37-01-300Z/logs/frontier.log"
+    },
+    {
+      "id": "product",
+      "command": "node --import tsx packages/benchmark-data/src/cli.ts build-workspace .",
+      "exitCode": 0,
+      "ms": 1580,
+      "log": "artifacts/releases/2026-12-22T01-37-01-300Z/logs/product.log"
+    },
+    {
+      "id": "fresh",
+      "command": "node --import tsx packages/benchmark-data/src/cli.ts verify-fresh .",
+      "exitCode": 0,
+      "ms": 1754,
+      "log": "artifacts/releases/2026-12-22T01-37-01-300Z/logs/fresh.log"
+    },
+    {
+      "id": "tests",
+      "command": "pnpm test",
+      "exitCode": 0,
+      "ms": 12617,
+      "log": "artifacts/releases/2026-12-22T01-37-01-300Z/logs/tests.log"
+    },
+    {
+      "id": "site",
+      "command": "pnpm --filter @llm-bench/bench build",
+      "exitCode": 0,
+      "ms": 12328,
+      "log": "artifacts/releases/2026-12-22T01-37-01-300Z/logs/site.log"
+    },
+    {
+      "id": "e2e",
+      "command": "pnpm e2e",
+      "exitCode": 0,
+      "ms": 40577,
+      "log": "artifacts/releases/2026-12-22T01-37-01-300Z/logs/e2e.log"
+    }
+  ],
+  "inputsDigest": "sha256:c4dd52cf3f1bd24052b44d8cbaca5705ec8d020bac18cff558c799641224b55e",
+  "outputsDigest": "sha256:2ebdbb93fba1ddd5e21db11844e40d1ae2181d05a14d122352e7c7cdfdfa85a8",
+  "implementationDigest": "sha256:c315c341b25da95370cb1bb812226808ec3cb04d1848131aba9b44e2c2b81d96",
+  "exportDigest": "sha256:80e5a4669884dbb81ae81b7da17671c6c68372d3723490b27859d7515270a2a4",
+  "seed": {
+    "status": "exported",
+    "directory": "/mnt/g/我的雲端硬碟/Frontier-Model-Doh-Choo-choo/evidence-seed",
+    "log": "artifacts/releases/2026-12-22T01-37-01-300Z/logs/seed.log",
+    "blobs": 441,
+    "bytes": 255501715,
+    "copied": 0,
+    "manifest": "manifests/2026-12-22T01-38-23-587Z.json"
+  }
+}

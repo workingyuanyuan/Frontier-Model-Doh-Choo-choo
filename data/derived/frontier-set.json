@@ -181,8 +181,8 @@
         "candidateProfiles": [
           {
             "profileId": "anthropic-claude-fable-5-2-max",
-            "benchmarkCount": 42,
-            "organizationCount": 12,
+            "benchmarkCount": 43,
+            "organizationCount": 13,
             "aaScore": 61.6210085199667
           },
           {
@@ -219,12 +219,13 @@
           "scale-ai4sci-bench",
           "scale-rsi-bench",
           "scale-swe-atlas",
+          "semianalysis-gdpx",
           "surge",
           "terminal-bench",
           "vals-ai",
           "zapier-automationbench"
         ],
-        "benchmarkCount": 42
+        "benchmarkCount": 43
       },
       {
         "rank": 2,
@@ -298,8 +299,8 @@
         "candidateProfiles": [
           {
             "profileId": "google-gemini-4-neon-xhigh",
-            "benchmarkCount": 36,
-            "organizationCount": 9,
+            "benchmarkCount": 37,
+            "organizationCount": 10,
             "aaScore": 59.1047350754494
           },
           {
@@ -328,11 +329,12 @@
           "livebench",
           "scale-ai4sci-bench",
           "scale-swe-atlas",
+          "semianalysis-gdpx",
           "terminal-bench",
           "vals-ai",
           "zapier-automationbench"
         ],
-        "benchmarkCount": 36
+        "benchmarkCount": 37
       },
       {
         "rank": 4,
@@ -349,8 +351,8 @@
         "candidateProfiles": [
           {
             "profileId": "anthropic-claude-opus-5-5-max",
-            "benchmarkCount": 66,
-            "organizationCount": 13,
+            "benchmarkCount": 67,
+            "organizationCount": 14,
             "aaScore": 55.1326026904028
           },
           {
@@ -388,12 +390,13 @@
           "maxxbench",
           "scale-rsi-bench",
           "scale-swe-atlas",
+          "semianalysis-gdpx",
           "surge",
           "terminal-bench",
           "vals-ai",
           "zapier-automationbench"
         ],
-        "benchmarkCount": 66
+        "benchmarkCount": 67
       },
       {
         "rank": 5,
@@ -410,8 +413,8 @@
         "candidateProfiles": [
           {
             "profileId": "google-gemini-4-carbon-high",
-            "benchmarkCount": 52,
-            "organizationCount": 14,
+            "benchmarkCount": 53,
+            "organizationCount": 15,
             "aaScore": 55.1224907887534
           },
           {
@@ -438,12 +441,13 @@
           "scale-ai4sci-bench",
           "scale-rsi-bench",
           "scale-swe-atlas",
+          "semianalysis-gdpx",
           "surge",
           "terminal-bench",
           "vals-ai",
           "zapier-automationbench"
         ],
-        "benchmarkCount": 52
+        "benchmarkCount": 53
       },
       {
         "rank": 6,
@@ -495,8 +499,8 @@
         "candidateProfiles": [
           {
             "profileId": "openai-gpt-6-2-sol-max",
-            "benchmarkCount": 49,
-            "organizationCount": 11,
+            "benchmarkCount": 50,
+            "organizationCount": 12,
             "aaScore": 53.8089402758824
           },
           {
@@ -532,12 +536,13 @@
           "gbench",
           "livebench",
           "scale-swe-atlas",
+          "semianalysis-gdpx",
           "surge",
           "terminal-bench",
           "vals-ai",
           "zapier-automationbench"
         ],
-        "benchmarkCount": 49
+        "benchmarkCount": 50
       },
       {
         "rank": 8,
@@ -554,8 +559,8 @@
         "candidateProfiles": [
           {
             "profileId": "anthropic-claude-sonnet-5-5-max",
-            "benchmarkCount": 59,
-            "organizationCount": 11,
+            "benchmarkCount": 60,
+            "organizationCount": 12,
             "aaScore": 51.9579804656421
           },
           {
@@ -591,12 +596,13 @@
           "maxxbench",
           "scale-rsi-bench",
           "scale-swe-atlas",
+          "semianalysis-gdpx",
           "surge",
           "terminal-bench",
           "vals-ai",
           "zapier-automationbench"
         ],
-        "benchmarkCount": 59
+        "benchmarkCount": 60
       },
       {
         "rank": 9,
@@ -664,8 +670,8 @@
         "candidateProfiles": [
           {
             "profileId": "openai-gpt-6-1-terra-max",
-            "benchmarkCount": 38,
-            "organizationCount": 9,
+            "benchmarkCount": 39,
+            "organizationCount": 10,
             "aaScore": 46.9858536044553
           },
           {
@@ -706,11 +712,12 @@
           "gbench",
           "livebench",
           "scale-swe-atlas",
+          "semianalysis-gdpx",
           "terminal-bench",
           "vals-ai",
           "zapier-automationbench"
         ],
-        "benchmarkCount": 38
+        "benchmarkCount": 39
       },
       {
         "rank": 11,
@@ -727,13 +734,13 @@
         "candidateProfiles": [
           {
             "profileId": "meta-muse-wonder-full-max",
-            "benchmarkCount": 25,
-            "organizationCount": 2,
+            "benchmarkCount": 26,
+            "organizationCount": 3,
             "aaScore": 46.4893123212574
           }
         ],
-        "organizations": ["surge", "vals-ai"],
-        "benchmarkCount": 25
+        "organizations": ["semianalysis-gdpx", "surge", "vals-ai"],
+        "benchmarkCount": 26
       },
       {
         "rank": 12,
@@ -750,8 +757,8 @@
         "candidateProfiles": [
           {
             "profileId": "moonshot-kimi-k3-1-pro-max",
-            "benchmarkCount": 47,
-            "organizationCount": 9,
+            "benchmarkCount": 48,
+            "organizationCount": 10,
             "aaScore": 43.0565261944611
           }
         ],
@@ -761,12 +768,13 @@
           "gbench",
           "livebench",
           "scale-swe-atlas",
+          "semianalysis-gdpx",
           "surge",
           "terminal-bench",
           "vals-ai",
           "zapier-automationbench"
         ],
-        "benchmarkCount": 47
+        "benchmarkCount": 48
       },
       {
         "rank": 13,
@@ -783,13 +791,13 @@
         "candidateProfiles": [
           {
             "profileId": "minimax-minimax-m4-max",
-            "benchmarkCount": 28,
-            "organizationCount": 2,
+            "benchmarkCount": 29,
+            "organizationCount": 3,
             "aaScore": 42.7126721186827
           }
         ],
-        "organizations": ["livebench", "vals-ai"],
-        "benchmarkCount": 28
+        "organizations": ["livebench", "semianalysis-gdpx", "vals-ai"],
+        "benchmarkCount": 29
       },
       {
         "rank": 14,
@@ -806,8 +814,8 @@
         "candidateProfiles": [
           {
             "profileId": "meta-muse-wonder-max",
-            "benchmarkCount": 50,
-            "organizationCount": 6,
+            "benchmarkCount": 51,
+            "organizationCount": 7,
             "aaScore": 39.8816962357532
           },
           {
@@ -822,10 +830,11 @@
           "gbench",
           "livebench",
           "scale-swe-atlas",
+          "semianalysis-gdpx",
           "surge",
           "vals-ai"
         ],
-        "benchmarkCount": 50
+        "benchmarkCount": 51
       },
       {
         "rank": 15,
@@ -842,8 +851,8 @@
         "candidateProfiles": [
           {
             "profileId": "alibaba-qwen4-max-xhigh",
-            "benchmarkCount": 41,
-            "organizationCount": 7,
+            "benchmarkCount": 42,
+            "organizationCount": 8,
             "aaScore": 39.2375112348723
           }
         ],
@@ -852,11 +861,12 @@
           "gbench",
           "livebench",
           "maxxbench",
+          "semianalysis-gdpx",
           "surge",
           "terminal-bench",
           "vals-ai"
         ],
-        "benchmarkCount": 41
+        "benchmarkCount": 42
       },
       {
         "rank": 16,
@@ -873,19 +883,20 @@
         "candidateProfiles": [
           {
             "profileId": "deepseek-deepseek-v4-1-flash-1214-max",
-            "benchmarkCount": 26,
-            "organizationCount": 5,
+            "benchmarkCount": 27,
+            "organizationCount": 6,
             "aaScore": 37.669652716048
           }
         ],
         "organizations": [
           "arc-prize",
           "livebench",
+          "semianalysis-gdpx",
           "surge",
           "terminal-bench",
           "vals-ai"
         ],
-        "benchmarkCount": 26
+        "benchmarkCount": 27
       },
       {
         "rank": 17,
@@ -977,8 +988,8 @@
         "candidateProfiles": [
           {
             "profileId": "amazon-ergo-1-0-max",
-            "benchmarkCount": 37,
-            "organizationCount": 7,
+            "benchmarkCount": 38,
+            "organizationCount": 8,
             "aaScore": 34.830384422829
           }
         ],
@@ -987,11 +998,12 @@
           "epoch-ai",
           "livebench",
           "scale-swe-atlas",
+          "semianalysis-gdpx",
           "surge",
           "terminal-bench",
           "vals-ai"
         ],
-        "benchmarkCount": 37
+        "benchmarkCount": 38
       }
     ],
     "skipped": [
@@ -8649,6 +8661,7 @@
         "gdp-pdf",
         "gdp-xlsx",
         "gdpval-aa",
+        "gdpx",
         "gpqa-diamond",
         "hlab",
         "hle-diamond",
@@ -8729,6 +8742,7 @@
         "gdp-pdf",
         "gdp-xlsx",
         "gdpval-aa",
+        "gdpx",
         "gpqa-diamond",
         "hlab",
         "hle-diamond",
@@ -8829,6 +8843,7 @@
             "enterprisebench-corecraft",
             "finance-agent-v2",
             "gdpval-aa",
+            "gdpx",
             "hlab",
             "legal-research",
             "livebench-browser",
@@ -9110,6 +9125,15 @@
               "resultId": "artificial-analysis:gdpval-aa:claude-opus-5-5",
               "evidenceIds": [
                 "sha256:64467c48db39274b88a010de9e4f50e984977a0fd9776b9c6ccedf570a2b6350"
+              ]
+            },
+            {
+              "benchmarkId": "gdpx",
+              "score": 11.898030303030303,
+              "resultId": "semianalysis-gdpx:gdpx:claude-opus-5-5",
+              "evidenceIds": [
+                "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+                "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
               ]
             },
             {
@@ -9609,6 +9633,15 @@
               ]
             },
             {
+              "benchmarkId": "gdpx",
+              "score": 8.217878787878787,
+              "resultId": "semianalysis-gdpx:gdpx:claude-sonnet-5-5",
+              "evidenceIds": [
+                "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+                "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+              ]
+            },
+            {
               "benchmarkId": "gpqa-diamond",
               "score": 95.58080808080808,
               "resultId": "epoch-ai:gpqa-diamond:anthropic-claude-sonnet-5-5-max-epoch-inspect-row-41",
@@ -9899,6 +9932,7 @@
         "gdp-pdf",
         "gdp-xlsx",
         "gdpval-aa",
+        "gdpx",
         "hlab",
         "hle-diamond",
         "humanitys-last-exam",
@@ -9965,6 +9999,7 @@
         "gdp-pdf",
         "gdp-xlsx",
         "gdpval-aa",
+        "gdpx",
         "hlab",
         "hle-diamond",
         "legal-research",
@@ -10043,6 +10078,7 @@
             "enterprisebench-corecraft",
             "finance-agent-v2",
             "gdpval-aa",
+            "gdpx",
             "hlab",
             "legal-research",
             "livebench-browser",
@@ -10274,6 +10310,15 @@
               "resultId": "artificial-analysis:gdpval-aa:claude-opus-5-5",
               "evidenceIds": [
                 "sha256:64467c48db39274b88a010de9e4f50e984977a0fd9776b9c6ccedf570a2b6350"
+              ]
+            },
+            {
+              "benchmarkId": "gdpx",
+              "score": 11.898030303030303,
+              "resultId": "semianalysis-gdpx:gdpx:claude-opus-5-5",
+              "evidenceIds": [
+                "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+                "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
               ]
             },
             {
@@ -10675,6 +10720,15 @@
               ]
             },
             {
+              "benchmarkId": "gdpx",
+              "score": 8.217878787878787,
+              "resultId": "semianalysis-gdpx:gdpx:claude-sonnet-5-5",
+              "evidenceIds": [
+                "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+                "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+              ]
+            },
+            {
               "benchmarkId": "hlab",
               "score": 10.417,
               "resultId": "vals-ai:hlab:anthropic-claude-sonnet-5-5",
@@ -11069,6 +11123,15 @@
               "resultId": "artificial-analysis:gdpval-aa:muse-wonder",
               "evidenceIds": [
                 "sha256:25102570788af7c5b97ff73d1a776d39cb08536bb11c4fbbb08644cb734873f9"
+              ]
+            },
+            {
+              "benchmarkId": "gdpx",
+              "score": 6.820454545454544,
+              "resultId": "semianalysis-gdpx:gdpx:muse-wonder",
+              "evidenceIds": [
+                "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+                "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
               ]
             },
             {
@@ -14671,50 +14734,50 @@
       "family": "coverage",
       "targetModelCount": 6,
       "modelIds": [
-        "openai-gpt-6-3-astra",
         "anthropic-claude-opus-5-5",
         "google-gemini-4-carbon",
         "openai-gpt-6-2-sol",
-        "google-gemini-4-hydrogen",
-        "zai-glm-5-4"
+        "anthropic-claude-sonnet-5-5",
+        "moonshot-kimi-k3-1-pro",
+        "meta-muse-wonder"
       ],
       "profileIds": [
-        "openai-gpt-6-3-astra-max",
         "anthropic-claude-opus-5-5-max",
         "google-gemini-4-carbon-high",
         "openai-gpt-6-2-sol-max",
-        "google-gemini-4-hydrogen-xhigh",
-        "zai-glm-5-4-max"
+        "anthropic-claude-sonnet-5-5-max",
+        "moonshot-kimi-k3-1-pro-max",
+        "meta-muse-wonder-max"
       ],
       "representativeProfileIds": [
-        "openai-gpt-6-3-astra-max",
         "anthropic-claude-opus-5-5-max",
         "google-gemini-4-carbon-high",
         "openai-gpt-6-2-sol-max",
-        "google-gemini-4-hydrogen-xhigh",
-        "zai-glm-5-4-max"
+        "anthropic-claude-sonnet-5-5-max",
+        "moonshot-kimi-k3-1-pro-max",
+        "meta-muse-wonder-max"
       ],
       "commonBeforeQuality": [
         "aa-briefcase",
         "aa-omniscience",
         "aime",
-        "chartography",
         "chess-puzzles",
-        "complex-constraints",
         "critpt-v2",
-        "dayjob-accounting",
         "dayjob-finance",
         "dayjob-healthcare",
         "dayjob-law",
         "dayjob-tax",
+        "enterprisebench-corecraft",
         "frontier-code-2-0",
         "frontiermath-tier-4-v2",
         "frontiermath-v2",
         "frontierphysics",
         "furniture-assembly",
+        "gbench-agentic-coding",
         "gdp-pdf",
         "gdp-xlsx",
-        "gpqa-diamond",
+        "gdpval-aa",
+        "gdpx",
         "hlab",
         "hle-diamond",
         "legal-research",
@@ -14727,34 +14790,36 @@
         "livebench-research",
         "mystery-game-puzzles",
         "riemann-bench",
-        "simpleqa-verified",
+        "salesbench",
+        "swe-atlas",
         "terminal-bench-4-0",
         "terminal-bench-4-1",
         "terminal-bench-science",
+        "vibe-code-bench",
         "vibe-code-bench-v1-1-1"
       ],
-      "excludedBenchmarkIds": ["aime", "terminal-bench-4-0"],
+      "excludedBenchmarkIds": ["aime", "terminal-bench-4-0", "vibe-code-bench"],
       "qualityShareRemovedBenchmarkIds": [],
       "benchmarkIds": [
         "aa-briefcase",
         "aa-omniscience",
-        "chartography",
         "chess-puzzles",
-        "complex-constraints",
         "critpt-v2",
-        "dayjob-accounting",
         "dayjob-finance",
         "dayjob-healthcare",
         "dayjob-law",
         "dayjob-tax",
+        "enterprisebench-corecraft",
         "frontier-code-2-0",
         "frontiermath-tier-4-v2",
         "frontiermath-v2",
         "frontierphysics",
         "furniture-assembly",
+        "gbench-agentic-coding",
         "gdp-pdf",
         "gdp-xlsx",
-        "gpqa-diamond",
+        "gdpval-aa",
+        "gdpx",
         "hlab",
         "hle-diamond",
         "legal-research",
@@ -14767,7 +14832,8 @@
         "livebench-research",
         "mystery-game-puzzles",
         "riemann-bench",
-        "simpleqa-verified",
+        "salesbench",
+        "swe-atlas",
         "terminal-bench-4-1",
         "terminal-bench-science",
         "vibe-code-bench-v1-1-1"
@@ -14781,7 +14847,6 @@
             "frontiermath-tier-4-v2",
             "frontiermath-v2",
             "frontierphysics",
-            "gpqa-diamond",
             "livebench-reasoning",
             "mystery-game-puzzles",
             "riemann-bench"
@@ -14789,12 +14854,11 @@
         },
         {
           "id": "knowledge",
-          "benchmarkIds": ["aa-omniscience", "hle-diamond", "simpleqa-verified"]
+          "benchmarkIds": ["aa-omniscience", "hle-diamond"]
         },
         {
           "id": "comprehension",
           "benchmarkIds": [
-            "chartography",
             "furniture-assembly",
             "gdp-pdf",
             "gdp-xlsx",
@@ -14805,8 +14869,10 @@
           "id": "coding",
           "benchmarkIds": [
             "frontier-code-2-0",
+            "gbench-agentic-coding",
             "livebench-coding",
             "livebench-long-agentic",
+            "swe-atlas",
             "vibe-code-bench-v1-1-1"
           ]
         },
@@ -14814,331 +14880,33 @@
           "id": "agentic",
           "benchmarkIds": [
             "aa-briefcase",
-            "dayjob-accounting",
             "dayjob-finance",
             "dayjob-healthcare",
             "dayjob-law",
             "dayjob-tax",
+            "enterprisebench-corecraft",
+            "gdpval-aa",
+            "gdpx",
             "hlab",
             "legal-research",
             "livebench-browser",
             "livebench-design",
             "livebench-research",
+            "salesbench",
             "terminal-bench-4-1",
             "terminal-bench-science"
           ]
         },
-        { "id": "language", "benchmarkIds": ["complex-constraints"] }
+        { "id": "language", "benchmarkIds": [] }
       ],
       "activeDimensionIds": [
         "reasoning",
         "knowledge",
         "comprehension",
         "coding",
-        "agentic",
-        "language"
+        "agentic"
       ],
       "profiles": [
-        {
-          "profileId": "openai-gpt-6-3-astra-max",
-          "results": [
-            {
-              "benchmarkId": "aa-briefcase",
-              "score": 65.05050505050505,
-              "resultId": "artificial-analysis:aa-briefcase:gpt-6-3-astra",
-              "evidenceIds": [
-                "sha256:5a3324dc664266a20b5e7da9940e279f3a54dc8eee668c779341a8977b19f317"
-              ]
-            },
-            {
-              "benchmarkId": "aa-omniscience",
-              "score": 65.36666666666666,
-              "resultId": "artificial-analysis:aa-omniscience:gpt-6-3-astra",
-              "evidenceIds": [
-                "sha256:8836ac09ac41f1e3c4e9c9c74b920bb19e7a6def008e5aca6d6eb3de992452b3"
-              ]
-            },
-            {
-              "benchmarkId": "chartography",
-              "score": 92.3,
-              "resultId": "surge-chartography:chartography:gpt-6-3-astra-max-reasoning",
-              "evidenceIds": [
-                "sha256:4a5417af322a14ea9a75bc5166ea868199219e66c2ffc1689e9ad2916d458122"
-              ]
-            },
-            {
-              "benchmarkId": "chess-puzzles",
-              "score": 85,
-              "resultId": "epoch-ai:chess-puzzles:openai-gpt-6-3-astra-max-epoch-inspect-row-4",
-              "evidenceIds": [
-                "sha256:57220cd0eed52f3bdfe363ac6159ea8e8b52d901f6f171e9aa3c697ea9fc47c0"
-              ]
-            },
-            {
-              "benchmarkId": "complex-constraints",
-              "score": 77.9,
-              "resultId": "surge-complex-constraints:complex-constraints:gpt-6-3-astra-max-reasoning",
-              "evidenceIds": [
-                "sha256:886f96e3d1acc0ccb02b236a8bba44bcf78e0ff6dd04fce96f73c4bd176f579a"
-              ]
-            },
-            {
-              "benchmarkId": "critpt-v2",
-              "score": 84,
-              "resultId": "artificial-analysis:critpt-v2:gpt-6-3-astra",
-              "evidenceIds": [
-                "sha256:b478508329a7e10aea7f0adf9a6e705fd1c048a1c0dd025c832401ab27afd315"
-              ]
-            },
-            {
-              "benchmarkId": "dayjob-accounting",
-              "score": 32,
-              "resultId": "surge-dayjob-accounting:dayjob-accounting:gpt-6-3-astra-max-reasoning",
-              "evidenceIds": [
-                "sha256:c9f9c1d17d9313da011e39d40ed150b78edf5d19bdde336a2be57bf419dd3389"
-              ]
-            },
-            {
-              "benchmarkId": "dayjob-finance",
-              "score": 48.3,
-              "resultId": "surge-dayjob-finance:dayjob-finance:gpt-6-3-astra-max-reasoning",
-              "evidenceIds": [
-                "sha256:a48a6d8a50d98bec98e526a212314925da26a29d514149112b1c8ef2b8485891"
-              ]
-            },
-            {
-              "benchmarkId": "dayjob-healthcare",
-              "score": 43.3,
-              "resultId": "surge-dayjob-healthcare:dayjob-healthcare:gpt-6-3-astra-max-reasoning",
-              "evidenceIds": [
-                "sha256:aa2a1481d3aa1e1d388fe2b86b9a33e2dec4777e511e73a2806dcecb8e4a3772"
-              ]
-            },
-            {
-              "benchmarkId": "dayjob-law",
-              "score": 52.6,
-              "resultId": "surge-dayjob-law:dayjob-law:gpt-6-3-astra-max-reasoning",
-              "evidenceIds": [
-                "sha256:3ac6a679527e90e8b280063f1a4cd58c73aa9f2e9d6361a1a5df509f40115792"
-              ]
-            },
-            {
-              "benchmarkId": "dayjob-tax",
-              "score": 20.7,
-              "resultId": "surge-dayjob-tax:dayjob-tax:gpt-6-3-astra-max-reasoning",
-              "evidenceIds": [
-                "sha256:46be9a95ec918a0dc258907bd557c34266b952c408e5f1cd06d70dbf698cb8a4"
-              ]
-            },
-            {
-              "benchmarkId": "frontier-code-2-0",
-              "score": 44.12,
-              "resultId": "frontier-code:frontier-code-2-0:gpt-6-3-astra-max",
-              "evidenceIds": [
-                "sha256:36c5578ba0641795233da011795e3bdacea6a6fd9c40e20d978ce9f2fa180000",
-                "sha256:c96ac45a0cb33ad2b2c659bcfd0b30dda3d8172191a57f3cb24d4657da606967"
-              ]
-            },
-            {
-              "benchmarkId": "frontiermath-tier-4-v2",
-              "score": 100,
-              "resultId": "epoch-ai:frontiermath-tier-4-v2:openai-gpt-6-3-astra-max-epoch-inspect-row-4:tier-4-v2",
-              "evidenceIds": [
-                "sha256:57220cd0eed52f3bdfe363ac6159ea8e8b52d901f6f171e9aa3c697ea9fc47c0"
-              ]
-            },
-            {
-              "benchmarkId": "frontiermath-v2",
-              "score": 94.38596491228071,
-              "resultId": "epoch-ai:frontiermath-v2:openai-gpt-6-3-astra-max-epoch-inspect-row-4:tiers-1-3-v2",
-              "evidenceIds": [
-                "sha256:57220cd0eed52f3bdfe363ac6159ea8e8b52d901f6f171e9aa3c697ea9fc47c0"
-              ]
-            },
-            {
-              "benchmarkId": "frontierphysics",
-              "score": 35.17607974606853,
-              "resultId": "artificial-analysis:frontierphysics:gpt-6-3-astra",
-              "evidenceIds": [
-                "sha256:8836ac09ac41f1e3c4e9c9c74b920bb19e7a6def008e5aca6d6eb3de992452b3"
-              ]
-            },
-            {
-              "benchmarkId": "furniture-assembly",
-              "score": 89.16666666666667,
-              "resultId": "epoch-ai:furniture-assembly:openai-gpt-6-3-astra-max-epoch-inspect-row-3",
-              "evidenceIds": [
-                "sha256:57220cd0eed52f3bdfe363ac6159ea8e8b52d901f6f171e9aa3c697ea9fc47c0"
-              ]
-            },
-            {
-              "benchmarkId": "gdp-pdf",
-              "score": 47.599999999999994,
-              "resultId": "artificial-analysis:gdp-pdf:gpt-6-3-astra",
-              "evidenceIds": [
-                "sha256:8836ac09ac41f1e3c4e9c9c74b920bb19e7a6def008e5aca6d6eb3de992452b3"
-              ]
-            },
-            {
-              "benchmarkId": "gdp-xlsx",
-              "score": 34.1,
-              "resultId": "surge-gdp-xlsx:gdp-xlsx:gpt-6-3-astra-max-reasoning",
-              "evidenceIds": [
-                "sha256:faafdca49ab51112c89f19b1ef74b89850b94758a55f4bf7fbef75c5f82a3e40"
-              ]
-            },
-            {
-              "benchmarkId": "gpqa-diamond",
-              "score": 96.52777777777779,
-              "resultId": "epoch-ai:gpqa-diamond:openai-gpt-6-3-astra-max-epoch-inspect-row-4",
-              "evidenceIds": [
-                "sha256:57220cd0eed52f3bdfe363ac6159ea8e8b52d901f6f171e9aa3c697ea9fc47c0"
-              ]
-            },
-            {
-              "benchmarkId": "hlab",
-              "score": 17.083,
-              "resultId": "vals-ai:hlab:openai-gpt-6-3-astra",
-              "evidenceIds": [
-                "sha256:177226f04d3f17212f6ada2b9b701e1a80724552b75b24ff6ae3e5afd768de23"
-              ]
-            },
-            {
-              "benchmarkId": "hle-diamond",
-              "score": 73.9,
-              "resultId": "artificial-analysis:hle-diamond:gpt-6-3-astra",
-              "evidenceIds": [
-                "sha256:8836ac09ac41f1e3c4e9c9c74b920bb19e7a6def008e5aca6d6eb3de992452b3"
-              ]
-            },
-            {
-              "benchmarkId": "legal-research",
-              "score": 58.173,
-              "resultId": "vals-ai:legal-research:openai-gpt-6-3-astra",
-              "evidenceIds": [
-                "sha256:0a2edb21859a3c3d1d6aea2c2898b330086c5607b5ea76443832ad45167a1edb"
-              ]
-            },
-            {
-              "benchmarkId": "livebench-browser",
-              "score": 96.6,
-              "resultId": "livebench-2026-12-16:livebench-browser:gpt-6-3-astra",
-              "evidenceIds": [
-                "sha256:c1e2f058a0b3d4352cad40e58ebfd33252b833e31a7d3899240711a6e282fe55",
-                "sha256:b5366a69719445fa91e970de6f248c666115bbc5d8b8d134f33bb5fcc399a7ce",
-                "sha256:11196052c69be94a45c96084ff6db22dce90ec73dd89a1dd83d27c1ce5503d50"
-              ]
-            },
-            {
-              "benchmarkId": "livebench-coding",
-              "score": 88.6,
-              "resultId": "livebench-2026-12-16:livebench-coding:gpt-6-3-astra",
-              "evidenceIds": [
-                "sha256:c1e2f058a0b3d4352cad40e58ebfd33252b833e31a7d3899240711a6e282fe55",
-                "sha256:b5366a69719445fa91e970de6f248c666115bbc5d8b8d134f33bb5fcc399a7ce",
-                "sha256:11196052c69be94a45c96084ff6db22dce90ec73dd89a1dd83d27c1ce5503d50"
-              ]
-            },
-            {
-              "benchmarkId": "livebench-data-analysis",
-              "score": 82.9,
-              "resultId": "livebench-2026-12-16:livebench-data-analysis:gpt-6-3-astra",
-              "evidenceIds": [
-                "sha256:c1e2f058a0b3d4352cad40e58ebfd33252b833e31a7d3899240711a6e282fe55",
-                "sha256:b5366a69719445fa91e970de6f248c666115bbc5d8b8d134f33bb5fcc399a7ce",
-                "sha256:11196052c69be94a45c96084ff6db22dce90ec73dd89a1dd83d27c1ce5503d50"
-              ]
-            },
-            {
-              "benchmarkId": "livebench-design",
-              "score": 84.8,
-              "resultId": "livebench-2026-12-16:livebench-design:gpt-6-3-astra",
-              "evidenceIds": [
-                "sha256:c1e2f058a0b3d4352cad40e58ebfd33252b833e31a7d3899240711a6e282fe55",
-                "sha256:b5366a69719445fa91e970de6f248c666115bbc5d8b8d134f33bb5fcc399a7ce",
-                "sha256:11196052c69be94a45c96084ff6db22dce90ec73dd89a1dd83d27c1ce5503d50"
-              ]
-            },
-            {
-              "benchmarkId": "livebench-long-agentic",
-              "score": 74.4,
-              "resultId": "livebench-2026-12-16:livebench-long-agentic:gpt-6-3-astra",
-              "evidenceIds": [
-                "sha256:c1e2f058a0b3d4352cad40e58ebfd33252b833e31a7d3899240711a6e282fe55",
-                "sha256:b5366a69719445fa91e970de6f248c666115bbc5d8b8d134f33bb5fcc399a7ce",
-                "sha256:11196052c69be94a45c96084ff6db22dce90ec73dd89a1dd83d27c1ce5503d50"
-              ]
-            },
-            {
-              "benchmarkId": "livebench-reasoning",
-              "score": 90.1,
-              "resultId": "livebench-2026-12-16:livebench-reasoning:gpt-6-3-astra",
-              "evidenceIds": [
-                "sha256:c1e2f058a0b3d4352cad40e58ebfd33252b833e31a7d3899240711a6e282fe55",
-                "sha256:b5366a69719445fa91e970de6f248c666115bbc5d8b8d134f33bb5fcc399a7ce",
-                "sha256:11196052c69be94a45c96084ff6db22dce90ec73dd89a1dd83d27c1ce5503d50"
-              ]
-            },
-            {
-              "benchmarkId": "livebench-research",
-              "score": 86.8,
-              "resultId": "livebench-2026-12-16:livebench-research:gpt-6-3-astra",
-              "evidenceIds": [
-                "sha256:c1e2f058a0b3d4352cad40e58ebfd33252b833e31a7d3899240711a6e282fe55",
-                "sha256:b5366a69719445fa91e970de6f248c666115bbc5d8b8d134f33bb5fcc399a7ce",
-                "sha256:11196052c69be94a45c96084ff6db22dce90ec73dd89a1dd83d27c1ce5503d50"
-              ]
-            },
-            {
-              "benchmarkId": "mystery-game-puzzles",
-              "score": 97,
-              "resultId": "epoch-ai:mystery-game-puzzles:openai-gpt-6-3-astra-max-epoch-inspect-row-5",
-              "evidenceIds": [
-                "sha256:57220cd0eed52f3bdfe363ac6159ea8e8b52d901f6f171e9aa3c697ea9fc47c0"
-              ]
-            },
-            {
-              "benchmarkId": "riemann-bench",
-              "score": 80,
-              "resultId": "surge-riemann:riemann-bench:gpt-6-3-astra-max-reasoning",
-              "evidenceIds": [
-                "sha256:3c6cdf1460b53dc498daf3c4b83a6166b950b24c1d835446fda9067a8672bd48"
-              ]
-            },
-            {
-              "benchmarkId": "simpleqa-verified",
-              "score": 76.4,
-              "resultId": "epoch-ai:simpleqa-verified:openai-gpt-6-3-astra-max-epoch-inspect-row-4",
-              "evidenceIds": [
-                "sha256:57220cd0eed52f3bdfe363ac6159ea8e8b52d901f6f171e9aa3c697ea9fc47c0"
-              ]
-            },
-            {
-              "benchmarkId": "terminal-bench-4-1",
-              "score": 68.18,
-              "resultId": "terminal-bench:terminal-bench-4-1:gpt-6-3-astra-codex-max",
-              "evidenceIds": [
-                "sha256:0aa7e3636ae44e95e2bbd2da7e2f185d8e885ae05aad5b2a7939865251f15f1b"
-              ]
-            },
-            {
-              "benchmarkId": "terminal-bench-science",
-              "score": 82.85714285714289,
-              "resultId": "artificial-analysis:terminal-bench-science:gpt-6-3-astra",
-              "evidenceIds": [
-                "sha256:8836ac09ac41f1e3c4e9c9c74b920bb19e7a6def008e5aca6d6eb3de992452b3"
-              ]
-            },
-            {
-              "benchmarkId": "vibe-code-bench-v1-1-1",
-              "score": 85.217,
-              "resultId": "vals-ai:vibe-code-bench-v1-1-1:openai-gpt-6-3-astra",
-              "evidenceIds": [
-                "sha256:f536f8d2234dcb3d7220293189b380a90abf9f3bb4d8c385f287f7f97710a37a"
-              ]
-            }
-          ]
-        },
         {
           "profileId": "anthropic-claude-opus-5-5-max",
           "results": [
@@ -15159,14 +14927,6 @@
               ]
             },
             {
-              "benchmarkId": "chartography",
-              "score": 89.6,
-              "resultId": "surge-chartography:chartography:claude-opus-5-5-adaptive-max",
-              "evidenceIds": [
-                "sha256:4a5417af322a14ea9a75bc5166ea868199219e66c2ffc1689e9ad2916d458122"
-              ]
-            },
-            {
               "benchmarkId": "chess-puzzles",
               "score": 67,
               "resultId": "epoch-ai:chess-puzzles:anthropic-claude-opus-5-5-max-epoch-inspect-row-173",
@@ -15175,27 +14935,11 @@
               ]
             },
             {
-              "benchmarkId": "complex-constraints",
-              "score": 64.4,
-              "resultId": "surge-complex-constraints:complex-constraints:claude-opus-5-5-adaptive-max",
-              "evidenceIds": [
-                "sha256:886f96e3d1acc0ccb02b236a8bba44bcf78e0ff6dd04fce96f73c4bd176f579a"
-              ]
-            },
-            {
               "benchmarkId": "critpt-v2",
               "score": 81.7142857142857,
               "resultId": "artificial-analysis:critpt-v2:claude-opus-5-5",
               "evidenceIds": [
                 "sha256:b478508329a7e10aea7f0adf9a6e705fd1c048a1c0dd025c832401ab27afd315"
-              ]
-            },
-            {
-              "benchmarkId": "dayjob-accounting",
-              "score": 20,
-              "resultId": "surge-dayjob-accounting:dayjob-accounting:claude-opus-5-5-adaptive-max",
-              "evidenceIds": [
-                "sha256:c9f9c1d17d9313da011e39d40ed150b78edf5d19bdde336a2be57bf419dd3389"
               ]
             },
             {
@@ -15228,6 +14972,14 @@
               "resultId": "surge-dayjob-tax:dayjob-tax:claude-opus-5-5-adaptive-max",
               "evidenceIds": [
                 "sha256:46be9a95ec918a0dc258907bd557c34266b952c408e5f1cd06d70dbf698cb8a4"
+              ]
+            },
+            {
+              "benchmarkId": "enterprisebench-corecraft",
+              "score": 74.4,
+              "resultId": "surge-corecraft:enterprisebench-corecraft:claude-opus-5-5-adaptive-max",
+              "evidenceIds": [
+                "sha256:c4a1cb0bfebc8ff1833dfa714625f3aa8526afa14242f143f90e58bf18cbfa24"
               ]
             },
             {
@@ -15272,6 +15024,14 @@
               ]
             },
             {
+              "benchmarkId": "gbench-agentic-coding",
+              "score": 79.62,
+              "resultId": "gbench:gbench-agentic-coding:anthropic-claude-opus-5-5",
+              "evidenceIds": [
+                "sha256:57cf407b2d217bbbe9ae14124c4bd69930653adc33ee1fd792d19644098c72e5"
+              ]
+            },
+            {
               "benchmarkId": "gdp-pdf",
               "score": 39.4,
               "resultId": "artificial-analysis:gdp-pdf:claude-opus-5-5",
@@ -15288,11 +15048,20 @@
               ]
             },
             {
-              "benchmarkId": "gpqa-diamond",
-              "score": 90.59343434343434,
-              "resultId": "epoch-ai:gpqa-diamond:anthropic-claude-opus-5-5-max-epoch-inspect-row-45",
+              "benchmarkId": "gdpval-aa",
+              "score": 68.31349999999999,
+              "resultId": "artificial-analysis:gdpval-aa:claude-opus-5-5",
               "evidenceIds": [
-                "sha256:57220cd0eed52f3bdfe363ac6159ea8e8b52d901f6f171e9aa3c697ea9fc47c0"
+                "sha256:64467c48db39274b88a010de9e4f50e984977a0fd9776b9c6ccedf570a2b6350"
+              ]
+            },
+            {
+              "benchmarkId": "gdpx",
+              "score": 11.898030303030303,
+              "resultId": "semianalysis-gdpx:gdpx:claude-opus-5-5",
+              "evidenceIds": [
+                "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+                "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
               ]
             },
             {
@@ -15406,11 +15175,19 @@
               ]
             },
             {
-              "benchmarkId": "simpleqa-verified",
-              "score": 72.2,
-              "resultId": "epoch-ai:simpleqa-verified:anthropic-claude-opus-5-5-max-epoch-inspect-row-44",
+              "benchmarkId": "salesbench",
+              "score": 50.706,
+              "resultId": "vals-ai:salesbench:anthropic-claude-opus-5-5",
               "evidenceIds": [
-                "sha256:57220cd0eed52f3bdfe363ac6159ea8e8b52d901f6f171e9aa3c697ea9fc47c0"
+                "sha256:49b350a0d55d31c2890e7c4afce7543c425068a9d6d4e7afc31a13d90b5788ec"
+              ]
+            },
+            {
+              "benchmarkId": "swe-atlas",
+              "score": 77.45,
+              "resultId": "scale-swe-atlas:swe-atlas:claude-opus-5-5-claude-code-max",
+              "evidenceIds": [
+                "sha256:0ac8adb73b99c7d3adec192e44d8d50bcf54476e726c78b2b6143d9a7b7da426"
               ]
             },
             {
@@ -15459,14 +15236,6 @@
               ]
             },
             {
-              "benchmarkId": "chartography",
-              "score": 85.5,
-              "resultId": "surge-chartography:chartography:gemini-4-carbon-high-reasoning",
-              "evidenceIds": [
-                "sha256:4a5417af322a14ea9a75bc5166ea868199219e66c2ffc1689e9ad2916d458122"
-              ]
-            },
-            {
               "benchmarkId": "chess-puzzles",
               "score": 78,
               "resultId": "epoch-ai:chess-puzzles:google-gemini-4-carbon-high-epoch-inspect-row-22",
@@ -15475,27 +15244,11 @@
               ]
             },
             {
-              "benchmarkId": "complex-constraints",
-              "score": 70.9,
-              "resultId": "surge-complex-constraints:complex-constraints:gemini-4-carbon-high-reasoning",
-              "evidenceIds": [
-                "sha256:886f96e3d1acc0ccb02b236a8bba44bcf78e0ff6dd04fce96f73c4bd176f579a"
-              ]
-            },
-            {
               "benchmarkId": "critpt-v2",
               "score": 82.28571428571429,
               "resultId": "artificial-analysis:critpt-v2:gemini-4-carbon",
               "evidenceIds": [
                 "sha256:b478508329a7e10aea7f0adf9a6e705fd1c048a1c0dd025c832401ab27afd315"
-              ]
-            },
-            {
-              "benchmarkId": "dayjob-accounting",
-              "score": 16,
-              "resultId": "surge-dayjob-accounting:dayjob-accounting:gemini-4-carbon-high-reasoning",
-              "evidenceIds": [
-                "sha256:c9f9c1d17d9313da011e39d40ed150b78edf5d19bdde336a2be57bf419dd3389"
               ]
             },
             {
@@ -15528,6 +15281,14 @@
               "resultId": "surge-dayjob-tax:dayjob-tax:gemini-4-carbon-high-reasoning",
               "evidenceIds": [
                 "sha256:46be9a95ec918a0dc258907bd557c34266b952c408e5f1cd06d70dbf698cb8a4"
+              ]
+            },
+            {
+              "benchmarkId": "enterprisebench-corecraft",
+              "score": 80.5,
+              "resultId": "surge-corecraft:enterprisebench-corecraft:gemini-4-carbon-high-reasoning",
+              "evidenceIds": [
+                "sha256:c4a1cb0bfebc8ff1833dfa714625f3aa8526afa14242f143f90e58bf18cbfa24"
               ]
             },
             {
@@ -15572,6 +15333,14 @@
               ]
             },
             {
+              "benchmarkId": "gbench-agentic-coding",
+              "score": 86.58,
+              "resultId": "gbench:gbench-agentic-coding:google-gemini-4-carbon",
+              "evidenceIds": [
+                "sha256:57cf407b2d217bbbe9ae14124c4bd69930653adc33ee1fd792d19644098c72e5"
+              ]
+            },
+            {
               "benchmarkId": "gdp-pdf",
               "score": 41.199999999999996,
               "resultId": "artificial-analysis:gdp-pdf:gemini-4-carbon",
@@ -15588,11 +15357,20 @@
               ]
             },
             {
-              "benchmarkId": "gpqa-diamond",
-              "score": 96.52777777777779,
-              "resultId": "epoch-ai:gpqa-diamond:google-gemini-4-carbon-high-epoch-inspect-row-24",
+              "benchmarkId": "gdpval-aa",
+              "score": 61.634,
+              "resultId": "artificial-analysis:gdpval-aa:gemini-4-carbon",
               "evidenceIds": [
-                "sha256:57220cd0eed52f3bdfe363ac6159ea8e8b52d901f6f171e9aa3c697ea9fc47c0"
+                "sha256:0cf226bfdfc3d84eccafb0e40265ff11deca252672254fbd4cde66084d03bd15"
+              ]
+            },
+            {
+              "benchmarkId": "gdpx",
+              "score": 10.87318181818182,
+              "resultId": "semianalysis-gdpx:gdpx:gemini-4-carbon",
+              "evidenceIds": [
+                "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+                "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
               ]
             },
             {
@@ -15706,11 +15484,19 @@
               ]
             },
             {
-              "benchmarkId": "simpleqa-verified",
-              "score": 77.7,
-              "resultId": "epoch-ai:simpleqa-verified:google-gemini-4-carbon-high-epoch-inspect-row-23",
+              "benchmarkId": "salesbench",
+              "score": 37.984,
+              "resultId": "vals-ai:salesbench:google-gemini-4-carbon",
               "evidenceIds": [
-                "sha256:57220cd0eed52f3bdfe363ac6159ea8e8b52d901f6f171e9aa3c697ea9fc47c0"
+                "sha256:49b350a0d55d31c2890e7c4afce7543c425068a9d6d4e7afc31a13d90b5788ec"
+              ]
+            },
+            {
+              "benchmarkId": "swe-atlas",
+              "score": 71.45,
+              "resultId": "scale-swe-atlas:swe-atlas:gemini-4-carbon-antigravity-cli-high",
+              "evidenceIds": [
+                "sha256:0ac8adb73b99c7d3adec192e44d8d50bcf54476e726c78b2b6143d9a7b7da426"
               ]
             },
             {
@@ -15759,14 +15545,6 @@
               ]
             },
             {
-              "benchmarkId": "chartography",
-              "score": 87.7,
-              "resultId": "surge-chartography:chartography:gpt-6-2-sol-max-reasoning",
-              "evidenceIds": [
-                "sha256:4a5417af322a14ea9a75bc5166ea868199219e66c2ffc1689e9ad2916d458122"
-              ]
-            },
-            {
               "benchmarkId": "chess-puzzles",
               "score": 78,
               "resultId": "epoch-ai:chess-puzzles:openai-gpt-6-2-sol-max-epoch-inspect-row-13",
@@ -15775,27 +15553,11 @@
               ]
             },
             {
-              "benchmarkId": "complex-constraints",
-              "score": 69.5,
-              "resultId": "surge-complex-constraints:complex-constraints:gpt-6-2-sol-max-reasoning",
-              "evidenceIds": [
-                "sha256:886f96e3d1acc0ccb02b236a8bba44bcf78e0ff6dd04fce96f73c4bd176f579a"
-              ]
-            },
-            {
               "benchmarkId": "critpt-v2",
               "score": 78.5714285714286,
               "resultId": "artificial-analysis:critpt-v2:gpt-6-2-sol",
               "evidenceIds": [
                 "sha256:b478508329a7e10aea7f0adf9a6e705fd1c048a1c0dd025c832401ab27afd315"
-              ]
-            },
-            {
-              "benchmarkId": "dayjob-accounting",
-              "score": 15.6,
-              "resultId": "surge-dayjob-accounting:dayjob-accounting:gpt-6-2-sol-max-reasoning",
-              "evidenceIds": [
-                "sha256:c9f9c1d17d9313da011e39d40ed150b78edf5d19bdde336a2be57bf419dd3389"
               ]
             },
             {
@@ -15828,6 +15590,14 @@
               "resultId": "surge-dayjob-tax:dayjob-tax:gpt-6-2-sol-max-reasoning",
               "evidenceIds": [
                 "sha256:46be9a95ec918a0dc258907bd557c34266b952c408e5f1cd06d70dbf698cb8a4"
+              ]
+            },
+            {
+              "benchmarkId": "enterprisebench-corecraft",
+              "score": 36.4,
+              "resultId": "surge-corecraft:enterprisebench-corecraft:gpt-6-2-sol-max-reasoning",
+              "evidenceIds": [
+                "sha256:c4a1cb0bfebc8ff1833dfa714625f3aa8526afa14242f143f90e58bf18cbfa24"
               ]
             },
             {
@@ -15872,6 +15642,14 @@
               ]
             },
             {
+              "benchmarkId": "gbench-agentic-coding",
+              "score": 90.89,
+              "resultId": "gbench:gbench-agentic-coding:openai-gpt-6-2-sol",
+              "evidenceIds": [
+                "sha256:57cf407b2d217bbbe9ae14124c4bd69930653adc33ee1fd792d19644098c72e5"
+              ]
+            },
+            {
               "benchmarkId": "gdp-pdf",
               "score": 44.800000000000004,
               "resultId": "artificial-analysis:gdp-pdf:gpt-6-2-sol",
@@ -15888,11 +15666,20 @@
               ]
             },
             {
-              "benchmarkId": "gpqa-diamond",
-              "score": 96.21212121212122,
-              "resultId": "epoch-ai:gpqa-diamond:openai-gpt-6-2-sol-max-epoch-inspect-row-15",
+              "benchmarkId": "gdpval-aa",
+              "score": 52.449,
+              "resultId": "artificial-analysis:gdpval-aa:gpt-6-2-sol",
               "evidenceIds": [
-                "sha256:57220cd0eed52f3bdfe363ac6159ea8e8b52d901f6f171e9aa3c697ea9fc47c0"
+                "sha256:ee009ca936f6a9dfa128ac2e3f52a5dda223853c5473c744b1c86adff2411b6e"
+              ]
+            },
+            {
+              "benchmarkId": "gdpx",
+              "score": 11.465151515151517,
+              "resultId": "semianalysis-gdpx:gdpx:gpt-6-2-sol",
+              "evidenceIds": [
+                "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+                "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
               ]
             },
             {
@@ -16006,11 +15793,19 @@
               ]
             },
             {
-              "benchmarkId": "simpleqa-verified",
-              "score": 70.8,
-              "resultId": "epoch-ai:simpleqa-verified:openai-gpt-6-2-sol-max-epoch-inspect-row-15",
+              "benchmarkId": "salesbench",
+              "score": 54.073,
+              "resultId": "vals-ai:salesbench:openai-gpt-6-2-sol",
               "evidenceIds": [
-                "sha256:57220cd0eed52f3bdfe363ac6159ea8e8b52d901f6f171e9aa3c697ea9fc47c0"
+                "sha256:49b350a0d55d31c2890e7c4afce7543c425068a9d6d4e7afc31a13d90b5788ec"
+              ]
+            },
+            {
+              "benchmarkId": "swe-atlas",
+              "score": 60.48,
+              "resultId": "scale-swe-atlas:swe-atlas:gpt-6-2-sol-codex-max",
+              "evidenceIds": [
+                "sha256:0ac8adb73b99c7d3adec192e44d8d50bcf54476e726c78b2b6143d9a7b7da426"
               ]
             },
             {
@@ -16040,100 +15835,84 @@
           ]
         },
         {
-          "profileId": "google-gemini-4-hydrogen-xhigh",
+          "profileId": "anthropic-claude-sonnet-5-5-max",
           "results": [
             {
               "benchmarkId": "aa-briefcase",
-              "score": 55.959595959595966,
-              "resultId": "artificial-analysis:aa-briefcase:gemini-4-hydrogen",
+              "score": 65.15151515151516,
+              "resultId": "artificial-analysis:aa-briefcase:claude-sonnet-5-5",
               "evidenceIds": [
                 "sha256:5a3324dc664266a20b5e7da9940e279f3a54dc8eee668c779341a8977b19f317"
               ]
             },
             {
               "benchmarkId": "aa-omniscience",
-              "score": 50.46666666666667,
-              "resultId": "artificial-analysis:aa-omniscience:gemini-4-hydrogen",
+              "score": 51.46666666666667,
+              "resultId": "artificial-analysis:aa-omniscience:claude-sonnet-5-5",
               "evidenceIds": [
-                "sha256:787bd177c3d692c64a57c5a58a425d52e5598e75e9766f5c2de557c43abfa71d"
-              ]
-            },
-            {
-              "benchmarkId": "chartography",
-              "score": 87.2,
-              "resultId": "surge-chartography:chartography:gemini-4-hydrogen-xhigh-reasoning",
-              "evidenceIds": [
-                "sha256:4a5417af322a14ea9a75bc5166ea868199219e66c2ffc1689e9ad2916d458122"
+                "sha256:6fc08bf196efe976c675dbfa463a50b23a712c09d684f9a37fbd69944066ff73"
               ]
             },
             {
               "benchmarkId": "chess-puzzles",
-              "score": 60,
-              "resultId": "epoch-ai:chess-puzzles:google-gemini-4-hydrogen-xhigh-epoch-inspect-row-18",
+              "score": 59,
+              "resultId": "epoch-ai:chess-puzzles:anthropic-claude-sonnet-5-5-max-epoch-inspect-row-174",
               "evidenceIds": [
                 "sha256:57220cd0eed52f3bdfe363ac6159ea8e8b52d901f6f171e9aa3c697ea9fc47c0"
               ]
             },
             {
-              "benchmarkId": "complex-constraints",
-              "score": 73.7,
-              "resultId": "surge-complex-constraints:complex-constraints:gemini-4-hydrogen-xhigh-reasoning",
-              "evidenceIds": [
-                "sha256:886f96e3d1acc0ccb02b236a8bba44bcf78e0ff6dd04fce96f73c4bd176f579a"
-              ]
-            },
-            {
               "benchmarkId": "critpt-v2",
-              "score": 80.57142857142861,
-              "resultId": "artificial-analysis:critpt-v2:gemini-4-hydrogen",
+              "score": 75.7142857142857,
+              "resultId": "artificial-analysis:critpt-v2:claude-sonnet-5-5",
               "evidenceIds": [
-                "sha256:90cb5915e600a850a3d77714673879a54f05fd9bfa35d81be8cd5115adfa49be"
-              ]
-            },
-            {
-              "benchmarkId": "dayjob-accounting",
-              "score": 18.4,
-              "resultId": "surge-dayjob-accounting:dayjob-accounting:gemini-4-hydrogen-xhigh-reasoning",
-              "evidenceIds": [
-                "sha256:c9f9c1d17d9313da011e39d40ed150b78edf5d19bdde336a2be57bf419dd3389"
+                "sha256:b478508329a7e10aea7f0adf9a6e705fd1c048a1c0dd025c832401ab27afd315"
               ]
             },
             {
               "benchmarkId": "dayjob-finance",
-              "score": 38.5,
-              "resultId": "surge-dayjob-finance:dayjob-finance:gemini-4-hydrogen-xhigh-reasoning",
+              "score": 40.5,
+              "resultId": "surge-dayjob-finance:dayjob-finance:claude-sonnet-5-5-adaptive-max",
               "evidenceIds": [
                 "sha256:a48a6d8a50d98bec98e526a212314925da26a29d514149112b1c8ef2b8485891"
               ]
             },
             {
               "benchmarkId": "dayjob-healthcare",
-              "score": 24,
-              "resultId": "surge-dayjob-healthcare:dayjob-healthcare:gemini-4-hydrogen-xhigh-reasoning",
+              "score": 34,
+              "resultId": "surge-dayjob-healthcare:dayjob-healthcare:claude-sonnet-5-5-adaptive-max",
               "evidenceIds": [
                 "sha256:aa2a1481d3aa1e1d388fe2b86b9a33e2dec4777e511e73a2806dcecb8e4a3772"
               ]
             },
             {
               "benchmarkId": "dayjob-law",
-              "score": 9.7,
-              "resultId": "surge-dayjob-law:dayjob-law:gemini-4-hydrogen-xhigh-reasoning",
+              "score": 26.8,
+              "resultId": "surge-dayjob-law:dayjob-law:claude-sonnet-5-5-adaptive-max",
               "evidenceIds": [
                 "sha256:3ac6a679527e90e8b280063f1a4cd58c73aa9f2e9d6361a1a5df509f40115792"
               ]
             },
             {
               "benchmarkId": "dayjob-tax",
-              "score": 3.6,
-              "resultId": "surge-dayjob-tax:dayjob-tax:gemini-4-hydrogen-xhigh-reasoning",
+              "score": 10.8,
+              "resultId": "surge-dayjob-tax:dayjob-tax:claude-sonnet-5-5-adaptive-max",
               "evidenceIds": [
                 "sha256:46be9a95ec918a0dc258907bd557c34266b952c408e5f1cd06d70dbf698cb8a4"
               ]
             },
             {
+              "benchmarkId": "enterprisebench-corecraft",
+              "score": 70.8,
+              "resultId": "surge-corecraft:enterprisebench-corecraft:claude-sonnet-5-5-adaptive-max",
+              "evidenceIds": [
+                "sha256:c4a1cb0bfebc8ff1833dfa714625f3aa8526afa14242f143f90e58bf18cbfa24"
+              ]
+            },
+            {
               "benchmarkId": "frontier-code-2-0",
-              "score": 38.87,
-              "resultId": "frontier-code:frontier-code-2-0:gemini-4-hydrogen-xhigh",
+              "score": 42.24,
+              "resultId": "frontier-code:frontier-code-2-0:claude-sonnet-5-5-max",
               "evidenceIds": [
                 "sha256:36c5578ba0641795233da011795e3bdacea6a6fd9c40e20d978ce9f2fa180000",
                 "sha256:c96ac45a0cb33ad2b2c659bcfd0b30dda3d8172191a57f3cb24d4657da606967"
@@ -16141,88 +15920,105 @@
             },
             {
               "benchmarkId": "frontiermath-tier-4-v2",
-              "score": 87.8048780487805,
-              "resultId": "epoch-ai:frontiermath-tier-4-v2:google-gemini-4-hydrogen-xhigh-epoch-inspect-row-17:tier-4-v2",
+              "score": 80.48780487804879,
+              "resultId": "epoch-ai:frontiermath-tier-4-v2:anthropic-claude-sonnet-5-5-max-epoch-inspect-row-31:tier-4-v2",
               "evidenceIds": [
                 "sha256:57220cd0eed52f3bdfe363ac6159ea8e8b52d901f6f171e9aa3c697ea9fc47c0"
               ]
             },
             {
               "benchmarkId": "frontiermath-v2",
-              "score": 88.0701754385965,
-              "resultId": "epoch-ai:frontiermath-v2:google-gemini-4-hydrogen-xhigh-epoch-inspect-row-17:tiers-1-3-v2",
+              "score": 88.7719298245614,
+              "resultId": "epoch-ai:frontiermath-v2:anthropic-claude-sonnet-5-5-max-epoch-inspect-row-31:tiers-1-3-v2",
               "evidenceIds": [
                 "sha256:57220cd0eed52f3bdfe363ac6159ea8e8b52d901f6f171e9aa3c697ea9fc47c0"
               ]
             },
             {
               "benchmarkId": "frontierphysics",
-              "score": 14.77273255905827,
-              "resultId": "artificial-analysis:frontierphysics:gemini-4-hydrogen",
+              "score": 23.43570058839708,
+              "resultId": "artificial-analysis:frontierphysics:claude-sonnet-5-5",
               "evidenceIds": [
-                "sha256:787bd177c3d692c64a57c5a58a425d52e5598e75e9766f5c2de557c43abfa71d"
+                "sha256:6fc08bf196efe976c675dbfa463a50b23a712c09d684f9a37fbd69944066ff73"
               ]
             },
             {
               "benchmarkId": "furniture-assembly",
-              "score": 57.49999999999999,
-              "resultId": "epoch-ai:furniture-assembly:google-gemini-4-hydrogen-xhigh-epoch-inspect-row-14",
+              "score": 75,
+              "resultId": "epoch-ai:furniture-assembly:anthropic-claude-sonnet-5-5-max-epoch-inspect-row-27",
               "evidenceIds": [
                 "sha256:57220cd0eed52f3bdfe363ac6159ea8e8b52d901f6f171e9aa3c697ea9fc47c0"
               ]
             },
             {
-              "benchmarkId": "gdp-pdf",
-              "score": 38,
-              "resultId": "artificial-analysis:gdp-pdf:gemini-4-hydrogen",
+              "benchmarkId": "gbench-agentic-coding",
+              "score": 69.74,
+              "resultId": "gbench:gbench-agentic-coding:anthropic-claude-sonnet-5-5",
               "evidenceIds": [
-                "sha256:787bd177c3d692c64a57c5a58a425d52e5598e75e9766f5c2de557c43abfa71d"
+                "sha256:57cf407b2d217bbbe9ae14124c4bd69930653adc33ee1fd792d19644098c72e5"
+              ]
+            },
+            {
+              "benchmarkId": "gdp-pdf",
+              "score": 44,
+              "resultId": "artificial-analysis:gdp-pdf:claude-sonnet-5-5",
+              "evidenceIds": [
+                "sha256:6fc08bf196efe976c675dbfa463a50b23a712c09d684f9a37fbd69944066ff73"
               ]
             },
             {
               "benchmarkId": "gdp-xlsx",
-              "score": 48.1,
-              "resultId": "surge-gdp-xlsx:gdp-xlsx:gemini-4-hydrogen-xhigh-reasoning",
+              "score": 31.1,
+              "resultId": "surge-gdp-xlsx:gdp-xlsx:claude-sonnet-5-5-adaptive-max",
               "evidenceIds": [
                 "sha256:faafdca49ab51112c89f19b1ef74b89850b94758a55f4bf7fbef75c5f82a3e40"
               ]
             },
             {
-              "benchmarkId": "gpqa-diamond",
-              "score": 96.78030303030303,
-              "resultId": "epoch-ai:gpqa-diamond:google-gemini-4-hydrogen-xhigh-epoch-inspect-row-19",
+              "benchmarkId": "gdpval-aa",
+              "score": 66.891,
+              "resultId": "artificial-analysis:gdpval-aa:claude-sonnet-5-5",
               "evidenceIds": [
-                "sha256:57220cd0eed52f3bdfe363ac6159ea8e8b52d901f6f171e9aa3c697ea9fc47c0"
+                "sha256:6fc08bf196efe976c675dbfa463a50b23a712c09d684f9a37fbd69944066ff73"
+              ]
+            },
+            {
+              "benchmarkId": "gdpx",
+              "score": 8.217878787878787,
+              "resultId": "semianalysis-gdpx:gdpx:claude-sonnet-5-5",
+              "evidenceIds": [
+                "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+                "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
               ]
             },
             {
               "benchmarkId": "hlab",
-              "score": 11.25,
-              "resultId": "vals-ai:hlab:google-gemini-4-hydrogen",
+              "score": 10.417,
+              "resultId": "vals-ai:hlab:anthropic-claude-sonnet-5-5",
               "evidenceIds": [
                 "sha256:177226f04d3f17212f6ada2b9b701e1a80724552b75b24ff6ae3e5afd768de23"
               ]
             },
             {
               "benchmarkId": "hle-diamond",
-              "score": 58.8,
-              "resultId": "artificial-analysis:hle-diamond:gemini-4-hydrogen",
+              "score": 53.300000000000004,
+              "resultId": "artificial-analysis:hle-diamond:claude-sonnet-5-5",
               "evidenceIds": [
-                "sha256:787bd177c3d692c64a57c5a58a425d52e5598e75e9766f5c2de557c43abfa71d"
+                "sha256:6fc08bf196efe976c675dbfa463a50b23a712c09d684f9a37fbd69944066ff73"
               ]
             },
             {
               "benchmarkId": "legal-research",
-              "score": 61.058,
-              "resultId": "vals-ai:legal-research:google-gemini-4-hydrogen",
+              "score": 55.288,
+              "resultId": "vals-ai:legal-research:anthropic-claude-sonnet-5-5",
               "evidenceIds": [
                 "sha256:0a2edb21859a3c3d1d6aea2c2898b330086c5607b5ea76443832ad45167a1edb"
               ]
             },
             {
               "benchmarkId": "livebench-browser",
-              "score": 77.1,
-              "resultId": "livebench-2026-12-16:livebench-browser:gemini-4-hydrogen",
+              "score": 89.3,
+              "resultId": "livebench-2026-12-16:livebench-browser:claude-sonnet-5-5",
               "evidenceIds": [
                 "sha256:c1e2f058a0b3d4352cad40e58ebfd33252b833e31a7d3899240711a6e282fe55",
                 "sha256:b5366a69719445fa91e970de6f248c666115bbc5d8b8d134f33bb5fcc399a7ce",
@@ -16231,8 +16027,8 @@
             },
             {
               "benchmarkId": "livebench-coding",
-              "score": 68.6,
-              "resultId": "livebench-2026-12-16:livebench-coding:gemini-4-hydrogen",
+              "score": 68.7,
+              "resultId": "livebench-2026-12-16:livebench-coding:claude-sonnet-5-5",
               "evidenceIds": [
                 "sha256:c1e2f058a0b3d4352cad40e58ebfd33252b833e31a7d3899240711a6e282fe55",
                 "sha256:b5366a69719445fa91e970de6f248c666115bbc5d8b8d134f33bb5fcc399a7ce",
@@ -16241,8 +16037,8 @@
             },
             {
               "benchmarkId": "livebench-data-analysis",
-              "score": 83.2,
-              "resultId": "livebench-2026-12-16:livebench-data-analysis:gemini-4-hydrogen",
+              "score": 59.5,
+              "resultId": "livebench-2026-12-16:livebench-data-analysis:claude-sonnet-5-5",
               "evidenceIds": [
                 "sha256:c1e2f058a0b3d4352cad40e58ebfd33252b833e31a7d3899240711a6e282fe55",
                 "sha256:b5366a69719445fa91e970de6f248c666115bbc5d8b8d134f33bb5fcc399a7ce",
@@ -16251,8 +16047,8 @@
             },
             {
               "benchmarkId": "livebench-design",
-              "score": 77.8,
-              "resultId": "livebench-2026-12-16:livebench-design:gemini-4-hydrogen",
+              "score": 81.3,
+              "resultId": "livebench-2026-12-16:livebench-design:claude-sonnet-5-5",
               "evidenceIds": [
                 "sha256:c1e2f058a0b3d4352cad40e58ebfd33252b833e31a7d3899240711a6e282fe55",
                 "sha256:b5366a69719445fa91e970de6f248c666115bbc5d8b8d134f33bb5fcc399a7ce",
@@ -16261,8 +16057,8 @@
             },
             {
               "benchmarkId": "livebench-long-agentic",
-              "score": 61.8,
-              "resultId": "livebench-2026-12-16:livebench-long-agentic:gemini-4-hydrogen",
+              "score": 62.5,
+              "resultId": "livebench-2026-12-16:livebench-long-agentic:claude-sonnet-5-5",
               "evidenceIds": [
                 "sha256:c1e2f058a0b3d4352cad40e58ebfd33252b833e31a7d3899240711a6e282fe55",
                 "sha256:b5366a69719445fa91e970de6f248c666115bbc5d8b8d134f33bb5fcc399a7ce",
@@ -16271,8 +16067,8 @@
             },
             {
               "benchmarkId": "livebench-reasoning",
-              "score": 88.6,
-              "resultId": "livebench-2026-12-16:livebench-reasoning:gemini-4-hydrogen",
+              "score": 91.6,
+              "resultId": "livebench-2026-12-16:livebench-reasoning:claude-sonnet-5-5",
               "evidenceIds": [
                 "sha256:c1e2f058a0b3d4352cad40e58ebfd33252b833e31a7d3899240711a6e282fe55",
                 "sha256:b5366a69719445fa91e970de6f248c666115bbc5d8b8d134f33bb5fcc399a7ce",
@@ -16281,8 +16077,8 @@
             },
             {
               "benchmarkId": "livebench-research",
-              "score": 86.8,
-              "resultId": "livebench-2026-12-16:livebench-research:gemini-4-hydrogen",
+              "score": 88,
+              "resultId": "livebench-2026-12-16:livebench-research:claude-sonnet-5-5",
               "evidenceIds": [
                 "sha256:c1e2f058a0b3d4352cad40e58ebfd33252b833e31a7d3899240711a6e282fe55",
                 "sha256:b5366a69719445fa91e970de6f248c666115bbc5d8b8d134f33bb5fcc399a7ce",
@@ -16292,47 +16088,55 @@
             {
               "benchmarkId": "mystery-game-puzzles",
               "score": 65,
-              "resultId": "epoch-ai:mystery-game-puzzles:google-gemini-4-hydrogen-xhigh-epoch-inspect-row-20",
+              "resultId": "epoch-ai:mystery-game-puzzles:anthropic-claude-sonnet-5-5-max-epoch-inspect-row-35",
               "evidenceIds": [
                 "sha256:57220cd0eed52f3bdfe363ac6159ea8e8b52d901f6f171e9aa3c697ea9fc47c0"
               ]
             },
             {
               "benchmarkId": "riemann-bench",
-              "score": 76,
-              "resultId": "surge-riemann:riemann-bench:gemini-4-hydrogen-xhigh-reasoning",
+              "score": 76.8,
+              "resultId": "surge-riemann:riemann-bench:claude-sonnet-5-5-adaptive-max",
               "evidenceIds": [
                 "sha256:3c6cdf1460b53dc498daf3c4b83a6166b950b24c1d835446fda9067a8672bd48"
               ]
             },
             {
-              "benchmarkId": "simpleqa-verified",
-              "score": 70.89999999999999,
-              "resultId": "epoch-ai:simpleqa-verified:google-gemini-4-hydrogen-xhigh-epoch-inspect-row-19",
+              "benchmarkId": "salesbench",
+              "score": 52.076,
+              "resultId": "vals-ai:salesbench:anthropic-claude-sonnet-5-5",
               "evidenceIds": [
-                "sha256:57220cd0eed52f3bdfe363ac6159ea8e8b52d901f6f171e9aa3c697ea9fc47c0"
+                "sha256:49b350a0d55d31c2890e7c4afce7543c425068a9d6d4e7afc31a13d90b5788ec"
+              ]
+            },
+            {
+              "benchmarkId": "swe-atlas",
+              "score": 68.28,
+              "resultId": "scale-swe-atlas:swe-atlas:claude-sonnet-5-5-claude-code-max",
+              "evidenceIds": [
+                "sha256:0ac8adb73b99c7d3adec192e44d8d50bcf54476e726c78b2b6143d9a7b7da426"
               ]
             },
             {
               "benchmarkId": "terminal-bench-4-1",
-              "score": 53.535,
-              "resultId": "vals-ai:terminal-bench-4-1:google-gemini-4-hydrogen",
+              "score": 63.94,
+              "resultId": "terminal-bench:terminal-bench-4-1:sonnet-5-5-claude-code-max",
               "evidenceIds": [
-                "sha256:e2f1fd2d59d2ebebbe86ccaf54b8e26448fa7c85677cfadefe5bd73d29e29661"
+                "sha256:0aa7e3636ae44e95e2bbd2da7e2f185d8e885ae05aad5b2a7939865251f15f1b"
               ]
             },
             {
               "benchmarkId": "terminal-bench-science",
-              "score": 49.5238095238095,
-              "resultId": "artificial-analysis:terminal-bench-science:gemini-4-hydrogen",
+              "score": 53.3333333333333,
+              "resultId": "artificial-analysis:terminal-bench-science:claude-sonnet-5-5",
               "evidenceIds": [
-                "sha256:787bd177c3d692c64a57c5a58a425d52e5598e75e9766f5c2de557c43abfa71d"
+                "sha256:6fc08bf196efe976c675dbfa463a50b23a712c09d684f9a37fbd69944066ff73"
               ]
             },
             {
               "benchmarkId": "vibe-code-bench-v1-1-1",
-              "score": 76.155,
-              "resultId": "vals-ai:vibe-code-bench-v1-1-1:google-gemini-4-hydrogen",
+              "score": 80.88,
+              "resultId": "vals-ai:vibe-code-bench-v1-1-1:anthropic-claude-sonnet-5-5",
               "evidenceIds": [
                 "sha256:f536f8d2234dcb3d7220293189b380a90abf9f3bb4d8c385f287f7f97710a37a"
               ]
@@ -16340,188 +16144,190 @@
           ]
         },
         {
-          "profileId": "zai-glm-5-4-max",
+          "profileId": "moonshot-kimi-k3-1-pro-max",
           "results": [
             {
               "benchmarkId": "aa-briefcase",
-              "score": 53.13131313131313,
-              "resultId": "artificial-analysis:aa-briefcase:glm-5-4",
+              "score": 50.40404040404041,
+              "resultId": "artificial-analysis:aa-briefcase:kimi-k3-1-pro",
               "evidenceIds": [
                 "sha256:5a3324dc664266a20b5e7da9940e279f3a54dc8eee668c779341a8977b19f317"
               ]
             },
             {
               "benchmarkId": "aa-omniscience",
-              "score": 26.033333333333335,
-              "resultId": "artificial-analysis:aa-omniscience:glm-5-4",
+              "score": 48.93333333333334,
+              "resultId": "artificial-analysis:aa-omniscience:kimi-k3-1-pro",
               "evidenceIds": [
-                "sha256:660fda79a03bff82240534c6fcea6c605f78cf6444a84c9fdf67b5c2b7e61517"
-              ]
-            },
-            {
-              "benchmarkId": "chartography",
-              "score": 74.3,
-              "resultId": "surge-chartography:chartography:glm-5-4-max-reasoning",
-              "evidenceIds": [
-                "sha256:4a5417af322a14ea9a75bc5166ea868199219e66c2ffc1689e9ad2916d458122"
+                "sha256:ecf48d8a6ef6c463d421c2be30930761726f1f40a21d17c637a10a3cafe88f84"
               ]
             },
             {
               "benchmarkId": "chess-puzzles",
-              "score": 39,
-              "resultId": "epoch-ai:chess-puzzles:zai-glm-5-4-max-epoch-inspect-row-10",
+              "score": 45,
+              "resultId": "epoch-ai:chess-puzzles:moonshot-kimi-k3-1-pro-max-epoch-inspect-row-21",
               "evidenceIds": [
                 "sha256:57220cd0eed52f3bdfe363ac6159ea8e8b52d901f6f171e9aa3c697ea9fc47c0"
               ]
             },
             {
-              "benchmarkId": "complex-constraints",
-              "score": 53.1,
-              "resultId": "surge-complex-constraints:complex-constraints:glm-5-4-max-reasoning",
-              "evidenceIds": [
-                "sha256:886f96e3d1acc0ccb02b236a8bba44bcf78e0ff6dd04fce96f73c4bd176f579a"
-              ]
-            },
-            {
               "benchmarkId": "critpt-v2",
-              "score": 70,
-              "resultId": "artificial-analysis:critpt-v2:glm-5-4",
+              "score": 70.5714285714286,
+              "resultId": "artificial-analysis:critpt-v2:kimi-k3-1-pro",
               "evidenceIds": [
                 "sha256:b478508329a7e10aea7f0adf9a6e705fd1c048a1c0dd025c832401ab27afd315"
               ]
             },
             {
-              "benchmarkId": "dayjob-accounting",
-              "score": 3.2,
-              "resultId": "surge-dayjob-accounting:dayjob-accounting:glm-5-4-max-reasoning",
-              "evidenceIds": [
-                "sha256:c9f9c1d17d9313da011e39d40ed150b78edf5d19bdde336a2be57bf419dd3389"
-              ]
-            },
-            {
               "benchmarkId": "dayjob-finance",
-              "score": 8.8,
-              "resultId": "surge-dayjob-finance:dayjob-finance:glm-5-4-max-reasoning",
+              "score": 17,
+              "resultId": "surge-dayjob-finance:dayjob-finance:kimi-k3-1-pro-max-reasoning",
               "evidenceIds": [
                 "sha256:a48a6d8a50d98bec98e526a212314925da26a29d514149112b1c8ef2b8485891"
               ]
             },
             {
               "benchmarkId": "dayjob-healthcare",
-              "score": 4,
-              "resultId": "surge-dayjob-healthcare:dayjob-healthcare:glm-5-4-max-reasoning",
+              "score": 8.8,
+              "resultId": "surge-dayjob-healthcare:dayjob-healthcare:kimi-k3-1-pro-max-reasoning",
               "evidenceIds": [
                 "sha256:aa2a1481d3aa1e1d388fe2b86b9a33e2dec4777e511e73a2806dcecb8e4a3772"
               ]
             },
             {
               "benchmarkId": "dayjob-law",
-              "score": 3.7,
-              "resultId": "surge-dayjob-law:dayjob-law:glm-5-4-max-reasoning",
+              "score": 22,
+              "resultId": "surge-dayjob-law:dayjob-law:kimi-k3-1-pro-max-reasoning",
               "evidenceIds": [
                 "sha256:3ac6a679527e90e8b280063f1a4cd58c73aa9f2e9d6361a1a5df509f40115792"
               ]
             },
             {
               "benchmarkId": "dayjob-tax",
-              "score": 0,
-              "resultId": "surge-dayjob-tax:dayjob-tax:glm-5-4-max-reasoning",
+              "score": 1.6,
+              "resultId": "surge-dayjob-tax:dayjob-tax:kimi-k3-1-pro-max-reasoning",
               "evidenceIds": [
                 "sha256:46be9a95ec918a0dc258907bd557c34266b952c408e5f1cd06d70dbf698cb8a4"
               ]
             },
             {
-              "benchmarkId": "frontier-code-2-0",
-              "score": 28.236919191919203,
-              "resultId": "artificial-analysis:frontier-code-2-0:glm-5-4",
+              "benchmarkId": "enterprisebench-corecraft",
+              "score": 66.1,
+              "resultId": "surge-corecraft:enterprisebench-corecraft:kimi-k3-1-pro-max-reasoning",
               "evidenceIds": [
-                "sha256:660fda79a03bff82240534c6fcea6c605f78cf6444a84c9fdf67b5c2b7e61517"
+                "sha256:c4a1cb0bfebc8ff1833dfa714625f3aa8526afa14242f143f90e58bf18cbfa24"
+              ]
+            },
+            {
+              "benchmarkId": "frontier-code-2-0",
+              "score": 19.89,
+              "resultId": "frontier-code:frontier-code-2-0:kimi-k3-1-pro-max",
+              "evidenceIds": [
+                "sha256:36c5578ba0641795233da011795e3bdacea6a6fd9c40e20d978ce9f2fa180000",
+                "sha256:c96ac45a0cb33ad2b2c659bcfd0b30dda3d8172191a57f3cb24d4657da606967"
               ]
             },
             {
               "benchmarkId": "frontiermath-tier-4-v2",
-              "score": 41.46341463414634,
-              "resultId": "epoch-ai:frontiermath-tier-4-v2:zai-glm-5-4-max-epoch-inspect-row-10:tier-4-v2",
+              "score": 65.85365853658537,
+              "resultId": "epoch-ai:frontiermath-tier-4-v2:moonshot-kimi-k3-1-pro-max-epoch-inspect-row-19:tier-4-v2",
               "evidenceIds": [
                 "sha256:57220cd0eed52f3bdfe363ac6159ea8e8b52d901f6f171e9aa3c697ea9fc47c0"
               ]
             },
             {
               "benchmarkId": "frontiermath-v2",
-              "score": 67.36842105263158,
-              "resultId": "epoch-ai:frontiermath-v2:zai-glm-5-4-max-epoch-inspect-row-10:tiers-1-3-v2",
+              "score": 78.24561403508771,
+              "resultId": "epoch-ai:frontiermath-v2:moonshot-kimi-k3-1-pro-max-epoch-inspect-row-19:tiers-1-3-v2",
               "evidenceIds": [
                 "sha256:57220cd0eed52f3bdfe363ac6159ea8e8b52d901f6f171e9aa3c697ea9fc47c0"
               ]
             },
             {
               "benchmarkId": "frontierphysics",
-              "score": 2.2061387630011633,
-              "resultId": "artificial-analysis:frontierphysics:glm-5-4",
+              "score": 4.996654363530588,
+              "resultId": "artificial-analysis:frontierphysics:kimi-k3-1-pro",
               "evidenceIds": [
-                "sha256:660fda79a03bff82240534c6fcea6c605f78cf6444a84c9fdf67b5c2b7e61517"
+                "sha256:ecf48d8a6ef6c463d421c2be30930761726f1f40a21d17c637a10a3cafe88f84"
               ]
             },
             {
               "benchmarkId": "furniture-assembly",
-              "score": 23.333333333333332,
-              "resultId": "epoch-ai:furniture-assembly:zai-glm-5-4-max-epoch-inspect-row-7",
+              "score": 55.833333333333336,
+              "resultId": "epoch-ai:furniture-assembly:moonshot-kimi-k3-1-pro-max-epoch-inspect-row-15",
               "evidenceIds": [
                 "sha256:57220cd0eed52f3bdfe363ac6159ea8e8b52d901f6f171e9aa3c697ea9fc47c0"
               ]
             },
             {
-              "benchmarkId": "gdp-pdf",
-              "score": 42.8,
-              "resultId": "artificial-analysis:gdp-pdf:glm-5-4",
+              "benchmarkId": "gbench-agentic-coding",
+              "score": 64.98,
+              "resultId": "gbench:gbench-agentic-coding:moonshot-kimi-k3-1-pro",
               "evidenceIds": [
-                "sha256:660fda79a03bff82240534c6fcea6c605f78cf6444a84c9fdf67b5c2b7e61517"
+                "sha256:57cf407b2d217bbbe9ae14124c4bd69930653adc33ee1fd792d19644098c72e5"
+              ]
+            },
+            {
+              "benchmarkId": "gdp-pdf",
+              "score": 50.6,
+              "resultId": "artificial-analysis:gdp-pdf:kimi-k3-1-pro",
+              "evidenceIds": [
+                "sha256:ecf48d8a6ef6c463d421c2be30930761726f1f40a21d17c637a10a3cafe88f84"
               ]
             },
             {
               "benchmarkId": "gdp-xlsx",
-              "score": 19.1,
-              "resultId": "surge-gdp-xlsx:gdp-xlsx:glm-5-4-max-reasoning",
+              "score": 24.6,
+              "resultId": "surge-gdp-xlsx:gdp-xlsx:kimi-k3-1-pro-max-reasoning",
               "evidenceIds": [
                 "sha256:faafdca49ab51112c89f19b1ef74b89850b94758a55f4bf7fbef75c5f82a3e40"
               ]
             },
             {
-              "benchmarkId": "gpqa-diamond",
-              "score": 90.53030303030303,
-              "resultId": "epoch-ai:gpqa-diamond:zai-glm-5-4-max-epoch-inspect-row-12",
+              "benchmarkId": "gdpval-aa",
+              "score": 67.998,
+              "resultId": "artificial-analysis:gdpval-aa:kimi-k3-1-pro",
               "evidenceIds": [
-                "sha256:57220cd0eed52f3bdfe363ac6159ea8e8b52d901f6f171e9aa3c697ea9fc47c0"
+                "sha256:ecf48d8a6ef6c463d421c2be30930761726f1f40a21d17c637a10a3cafe88f84"
+              ]
+            },
+            {
+              "benchmarkId": "gdpx",
+              "score": 6.324696969696969,
+              "resultId": "semianalysis-gdpx:gdpx:kimi-k3-1-pro",
+              "evidenceIds": [
+                "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+                "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
               ]
             },
             {
               "benchmarkId": "hlab",
-              "score": 10,
-              "resultId": "vals-ai:hlab:zai-glm-5-4",
+              "score": 11.667,
+              "resultId": "vals-ai:hlab:kimi-kimi-k3-1-pro",
               "evidenceIds": [
                 "sha256:177226f04d3f17212f6ada2b9b701e1a80724552b75b24ff6ae3e5afd768de23"
               ]
             },
             {
               "benchmarkId": "hle-diamond",
-              "score": 36.9,
-              "resultId": "artificial-analysis:hle-diamond:glm-5-4",
+              "score": 37.3,
+              "resultId": "artificial-analysis:hle-diamond:kimi-k3-1-pro",
               "evidenceIds": [
-                "sha256:660fda79a03bff82240534c6fcea6c605f78cf6444a84c9fdf67b5c2b7e61517"
+                "sha256:ecf48d8a6ef6c463d421c2be30930761726f1f40a21d17c637a10a3cafe88f84"
               ]
             },
             {
               "benchmarkId": "legal-research",
-              "score": 53.365,
-              "resultId": "vals-ai:legal-research:zai-glm-5-4",
+              "score": 42.788,
+              "resultId": "vals-ai:legal-research:kimi-kimi-k3-1-pro",
               "evidenceIds": [
                 "sha256:0a2edb21859a3c3d1d6aea2c2898b330086c5607b5ea76443832ad45167a1edb"
               ]
             },
             {
               "benchmarkId": "livebench-browser",
-              "score": 64.5,
-              "resultId": "livebench-2026-12-16:livebench-browser:glm-5-4",
+              "score": 75.9,
+              "resultId": "livebench-2026-12-16:livebench-browser:kimi-k3-1-pro",
               "evidenceIds": [
                 "sha256:c1e2f058a0b3d4352cad40e58ebfd33252b833e31a7d3899240711a6e282fe55",
                 "sha256:b5366a69719445fa91e970de6f248c666115bbc5d8b8d134f33bb5fcc399a7ce",
@@ -16530,8 +16336,8 @@
             },
             {
               "benchmarkId": "livebench-coding",
-              "score": 60.4,
-              "resultId": "livebench-2026-12-16:livebench-coding:glm-5-4",
+              "score": 51,
+              "resultId": "livebench-2026-12-16:livebench-coding:kimi-k3-1-pro",
               "evidenceIds": [
                 "sha256:c1e2f058a0b3d4352cad40e58ebfd33252b833e31a7d3899240711a6e282fe55",
                 "sha256:b5366a69719445fa91e970de6f248c666115bbc5d8b8d134f33bb5fcc399a7ce",
@@ -16540,8 +16346,8 @@
             },
             {
               "benchmarkId": "livebench-data-analysis",
-              "score": 72.2,
-              "resultId": "livebench-2026-12-16:livebench-data-analysis:glm-5-4",
+              "score": 79.1,
+              "resultId": "livebench-2026-12-16:livebench-data-analysis:kimi-k3-1-pro",
               "evidenceIds": [
                 "sha256:c1e2f058a0b3d4352cad40e58ebfd33252b833e31a7d3899240711a6e282fe55",
                 "sha256:b5366a69719445fa91e970de6f248c666115bbc5d8b8d134f33bb5fcc399a7ce",
@@ -16550,8 +16356,8 @@
             },
             {
               "benchmarkId": "livebench-design",
-              "score": 75.8,
-              "resultId": "livebench-2026-12-16:livebench-design:glm-5-4",
+              "score": 76.3,
+              "resultId": "livebench-2026-12-16:livebench-design:kimi-k3-1-pro",
               "evidenceIds": [
                 "sha256:c1e2f058a0b3d4352cad40e58ebfd33252b833e31a7d3899240711a6e282fe55",
                 "sha256:b5366a69719445fa91e970de6f248c666115bbc5d8b8d134f33bb5fcc399a7ce",
@@ -16560,8 +16366,8 @@
             },
             {
               "benchmarkId": "livebench-long-agentic",
-              "score": 41.3,
-              "resultId": "livebench-2026-12-16:livebench-long-agentic:glm-5-4",
+              "score": 38.7,
+              "resultId": "livebench-2026-12-16:livebench-long-agentic:kimi-k3-1-pro",
               "evidenceIds": [
                 "sha256:c1e2f058a0b3d4352cad40e58ebfd33252b833e31a7d3899240711a6e282fe55",
                 "sha256:b5366a69719445fa91e970de6f248c666115bbc5d8b8d134f33bb5fcc399a7ce",
@@ -16570,8 +16376,8 @@
             },
             {
               "benchmarkId": "livebench-reasoning",
-              "score": 85.2,
-              "resultId": "livebench-2026-12-16:livebench-reasoning:glm-5-4",
+              "score": 91.1,
+              "resultId": "livebench-2026-12-16:livebench-reasoning:kimi-k3-1-pro",
               "evidenceIds": [
                 "sha256:c1e2f058a0b3d4352cad40e58ebfd33252b833e31a7d3899240711a6e282fe55",
                 "sha256:b5366a69719445fa91e970de6f248c666115bbc5d8b8d134f33bb5fcc399a7ce",
@@ -16580,8 +16386,8 @@
             },
             {
               "benchmarkId": "livebench-research",
-              "score": 86,
-              "resultId": "livebench-2026-12-16:livebench-research:glm-5-4",
+              "score": 82.1,
+              "resultId": "livebench-2026-12-16:livebench-research:kimi-k3-1-pro",
               "evidenceIds": [
                 "sha256:c1e2f058a0b3d4352cad40e58ebfd33252b833e31a7d3899240711a6e282fe55",
                 "sha256:b5366a69719445fa91e970de6f248c666115bbc5d8b8d134f33bb5fcc399a7ce",
@@ -16590,48 +16396,364 @@
             },
             {
               "benchmarkId": "mystery-game-puzzles",
-              "score": 43,
-              "resultId": "epoch-ai:mystery-game-puzzles:zai-glm-5-4-max-epoch-inspect-row-13",
+              "score": 42,
+              "resultId": "epoch-ai:mystery-game-puzzles:moonshot-kimi-k3-1-pro-max-epoch-inspect-row-22",
               "evidenceIds": [
                 "sha256:57220cd0eed52f3bdfe363ac6159ea8e8b52d901f6f171e9aa3c697ea9fc47c0"
               ]
             },
             {
               "benchmarkId": "riemann-bench",
-              "score": 21.6,
-              "resultId": "surge-riemann:riemann-bench:glm-5-4-max-reasoning",
+              "score": 60.8,
+              "resultId": "surge-riemann:riemann-bench:kimi-k3-1-pro-max-reasoning",
               "evidenceIds": [
                 "sha256:3c6cdf1460b53dc498daf3c4b83a6166b950b24c1d835446fda9067a8672bd48"
               ]
             },
             {
-              "benchmarkId": "simpleqa-verified",
-              "score": 37,
-              "resultId": "epoch-ai:simpleqa-verified:zai-glm-5-4-max-epoch-inspect-row-12",
+              "benchmarkId": "salesbench",
+              "score": 47.164,
+              "resultId": "vals-ai:salesbench:kimi-kimi-k3-1-pro",
               "evidenceIds": [
-                "sha256:57220cd0eed52f3bdfe363ac6159ea8e8b52d901f6f171e9aa3c697ea9fc47c0"
+                "sha256:49b350a0d55d31c2890e7c4afce7543c425068a9d6d4e7afc31a13d90b5788ec"
+              ]
+            },
+            {
+              "benchmarkId": "swe-atlas",
+              "score": 61.11,
+              "resultId": "scale-swe-atlas:swe-atlas:kimi-k3-1-pro-kimi-code-cli-max",
+              "evidenceIds": [
+                "sha256:0ac8adb73b99c7d3adec192e44d8d50bcf54476e726c78b2b6143d9a7b7da426"
               ]
             },
             {
               "benchmarkId": "terminal-bench-4-1",
-              "score": 44.24,
-              "resultId": "terminal-bench:terminal-bench-4-1:glm-5-4-claude-code-max",
+              "score": 59.7,
+              "resultId": "terminal-bench:terminal-bench-4-1:kimi-k3-1-pro-claude-code-max",
               "evidenceIds": [
                 "sha256:0aa7e3636ae44e95e2bbd2da7e2f185d8e885ae05aad5b2a7939865251f15f1b"
               ]
             },
             {
               "benchmarkId": "terminal-bench-science",
-              "score": 24.7619047619048,
-              "resultId": "artificial-analysis:terminal-bench-science:glm-5-4",
+              "score": 34.285714285714306,
+              "resultId": "artificial-analysis:terminal-bench-science:kimi-k3-1-pro",
               "evidenceIds": [
-                "sha256:660fda79a03bff82240534c6fcea6c605f78cf6444a84c9fdf67b5c2b7e61517"
+                "sha256:ecf48d8a6ef6c463d421c2be30930761726f1f40a21d17c637a10a3cafe88f84"
               ]
             },
             {
               "benchmarkId": "vibe-code-bench-v1-1-1",
-              "score": 64.115,
-              "resultId": "vals-ai:vibe-code-bench-v1-1-1:zai-glm-5-4",
+              "score": 71.457,
+              "resultId": "vals-ai:vibe-code-bench-v1-1-1:kimi-kimi-k3-1-pro",
+              "evidenceIds": [
+                "sha256:f536f8d2234dcb3d7220293189b380a90abf9f3bb4d8c385f287f7f97710a37a"
+              ]
+            }
+          ]
+        },
+        {
+          "profileId": "meta-muse-wonder-max",
+          "results": [
+            {
+              "benchmarkId": "aa-briefcase",
+              "score": 61.212121212121204,
+              "resultId": "artificial-analysis:aa-briefcase:muse-wonder",
+              "evidenceIds": [
+                "sha256:5a3324dc664266a20b5e7da9940e279f3a54dc8eee668c779341a8977b19f317"
+              ]
+            },
+            {
+              "benchmarkId": "aa-omniscience",
+              "score": 38.03333333333334,
+              "resultId": "artificial-analysis:aa-omniscience:muse-wonder",
+              "evidenceIds": [
+                "sha256:25102570788af7c5b97ff73d1a776d39cb08536bb11c4fbbb08644cb734873f9"
+              ]
+            },
+            {
+              "benchmarkId": "chess-puzzles",
+              "score": 52,
+              "resultId": "epoch-ai:chess-puzzles:meta-muse-wonder-max-epoch-inspect-row-33",
+              "evidenceIds": [
+                "sha256:57220cd0eed52f3bdfe363ac6159ea8e8b52d901f6f171e9aa3c697ea9fc47c0"
+              ]
+            },
+            {
+              "benchmarkId": "critpt-v2",
+              "score": 71.1428571428571,
+              "resultId": "artificial-analysis:critpt-v2:muse-wonder",
+              "evidenceIds": [
+                "sha256:b478508329a7e10aea7f0adf9a6e705fd1c048a1c0dd025c832401ab27afd315"
+              ]
+            },
+            {
+              "benchmarkId": "dayjob-finance",
+              "score": 38.8,
+              "resultId": "surge-dayjob-finance:dayjob-finance:muse-wonder-1-0-max-reasoning",
+              "evidenceIds": [
+                "sha256:a48a6d8a50d98bec98e526a212314925da26a29d514149112b1c8ef2b8485891"
+              ]
+            },
+            {
+              "benchmarkId": "dayjob-healthcare",
+              "score": 31.2,
+              "resultId": "surge-dayjob-healthcare:dayjob-healthcare:muse-wonder-1-0-max-reasoning",
+              "evidenceIds": [
+                "sha256:aa2a1481d3aa1e1d388fe2b86b9a33e2dec4777e511e73a2806dcecb8e4a3772"
+              ]
+            },
+            {
+              "benchmarkId": "dayjob-law",
+              "score": 20.6,
+              "resultId": "surge-dayjob-law:dayjob-law:muse-wonder-1-0-max-reasoning",
+              "evidenceIds": [
+                "sha256:3ac6a679527e90e8b280063f1a4cd58c73aa9f2e9d6361a1a5df509f40115792"
+              ]
+            },
+            {
+              "benchmarkId": "dayjob-tax",
+              "score": 6,
+              "resultId": "surge-dayjob-tax:dayjob-tax:muse-wonder-1-0-max-reasoning",
+              "evidenceIds": [
+                "sha256:46be9a95ec918a0dc258907bd557c34266b952c408e5f1cd06d70dbf698cb8a4"
+              ]
+            },
+            {
+              "benchmarkId": "enterprisebench-corecraft",
+              "score": 61.5,
+              "resultId": "surge-corecraft:enterprisebench-corecraft:muse-wonder-1-0-max-reasoning",
+              "evidenceIds": [
+                "sha256:c4a1cb0bfebc8ff1833dfa714625f3aa8526afa14242f143f90e58bf18cbfa24"
+              ]
+            },
+            {
+              "benchmarkId": "frontier-code-2-0",
+              "score": 27.875303030303,
+              "resultId": "artificial-analysis:frontier-code-2-0:muse-wonder",
+              "evidenceIds": [
+                "sha256:25102570788af7c5b97ff73d1a776d39cb08536bb11c4fbbb08644cb734873f9"
+              ]
+            },
+            {
+              "benchmarkId": "frontiermath-tier-4-v2",
+              "score": 70.73170731707317,
+              "resultId": "epoch-ai:frontiermath-tier-4-v2:meta-muse-wonder-max-epoch-inspect-row-27:tier-4-v2",
+              "evidenceIds": [
+                "sha256:57220cd0eed52f3bdfe363ac6159ea8e8b52d901f6f171e9aa3c697ea9fc47c0"
+              ]
+            },
+            {
+              "benchmarkId": "frontiermath-v2",
+              "score": 82.10526315789474,
+              "resultId": "epoch-ai:frontiermath-v2:meta-muse-wonder-max-epoch-inspect-row-27:tiers-1-3-v2",
+              "evidenceIds": [
+                "sha256:57220cd0eed52f3bdfe363ac6159ea8e8b52d901f6f171e9aa3c697ea9fc47c0"
+              ]
+            },
+            {
+              "benchmarkId": "frontierphysics",
+              "score": 10.28759531778386,
+              "resultId": "artificial-analysis:frontierphysics:muse-wonder",
+              "evidenceIds": [
+                "sha256:25102570788af7c5b97ff73d1a776d39cb08536bb11c4fbbb08644cb734873f9"
+              ]
+            },
+            {
+              "benchmarkId": "furniture-assembly",
+              "score": 54.166666666666664,
+              "resultId": "epoch-ai:furniture-assembly:meta-muse-wonder-max-epoch-inspect-row-21",
+              "evidenceIds": [
+                "sha256:57220cd0eed52f3bdfe363ac6159ea8e8b52d901f6f171e9aa3c697ea9fc47c0"
+              ]
+            },
+            {
+              "benchmarkId": "gbench-agentic-coding",
+              "score": 67.73,
+              "resultId": "gbench:gbench-agentic-coding:meta-muse-wonder",
+              "evidenceIds": [
+                "sha256:57cf407b2d217bbbe9ae14124c4bd69930653adc33ee1fd792d19644098c72e5"
+              ]
+            },
+            {
+              "benchmarkId": "gdp-pdf",
+              "score": 46.2,
+              "resultId": "artificial-analysis:gdp-pdf:muse-wonder",
+              "evidenceIds": [
+                "sha256:25102570788af7c5b97ff73d1a776d39cb08536bb11c4fbbb08644cb734873f9"
+              ]
+            },
+            {
+              "benchmarkId": "gdp-xlsx",
+              "score": 30.6,
+              "resultId": "surge-gdp-xlsx:gdp-xlsx:muse-wonder-1-0-max-reasoning",
+              "evidenceIds": [
+                "sha256:faafdca49ab51112c89f19b1ef74b89850b94758a55f4bf7fbef75c5f82a3e40"
+              ]
+            },
+            {
+              "benchmarkId": "gdpval-aa",
+              "score": 63.517,
+              "resultId": "artificial-analysis:gdpval-aa:muse-wonder",
+              "evidenceIds": [
+                "sha256:25102570788af7c5b97ff73d1a776d39cb08536bb11c4fbbb08644cb734873f9"
+              ]
+            },
+            {
+              "benchmarkId": "gdpx",
+              "score": 6.820454545454544,
+              "resultId": "semianalysis-gdpx:gdpx:muse-wonder",
+              "evidenceIds": [
+                "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+                "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+              ]
+            },
+            {
+              "benchmarkId": "hlab",
+              "score": 23.75,
+              "resultId": "vals-ai:hlab:meta-muse-wonder",
+              "evidenceIds": [
+                "sha256:177226f04d3f17212f6ada2b9b701e1a80724552b75b24ff6ae3e5afd768de23"
+              ]
+            },
+            {
+              "benchmarkId": "hle-diamond",
+              "score": 39,
+              "resultId": "artificial-analysis:hle-diamond:muse-wonder",
+              "evidenceIds": [
+                "sha256:25102570788af7c5b97ff73d1a776d39cb08536bb11c4fbbb08644cb734873f9"
+              ]
+            },
+            {
+              "benchmarkId": "legal-research",
+              "score": 56.25,
+              "resultId": "vals-ai:legal-research:meta-muse-wonder",
+              "evidenceIds": [
+                "sha256:0a2edb21859a3c3d1d6aea2c2898b330086c5607b5ea76443832ad45167a1edb"
+              ]
+            },
+            {
+              "benchmarkId": "livebench-browser",
+              "score": 60,
+              "resultId": "livebench-2026-12-16:livebench-browser:muse-wonder-1-0",
+              "evidenceIds": [
+                "sha256:c1e2f058a0b3d4352cad40e58ebfd33252b833e31a7d3899240711a6e282fe55",
+                "sha256:b5366a69719445fa91e970de6f248c666115bbc5d8b8d134f33bb5fcc399a7ce",
+                "sha256:11196052c69be94a45c96084ff6db22dce90ec73dd89a1dd83d27c1ce5503d50"
+              ]
+            },
+            {
+              "benchmarkId": "livebench-coding",
+              "score": 56.9,
+              "resultId": "livebench-2026-12-16:livebench-coding:muse-wonder-1-0",
+              "evidenceIds": [
+                "sha256:c1e2f058a0b3d4352cad40e58ebfd33252b833e31a7d3899240711a6e282fe55",
+                "sha256:b5366a69719445fa91e970de6f248c666115bbc5d8b8d134f33bb5fcc399a7ce",
+                "sha256:11196052c69be94a45c96084ff6db22dce90ec73dd89a1dd83d27c1ce5503d50"
+              ]
+            },
+            {
+              "benchmarkId": "livebench-data-analysis",
+              "score": 81.6,
+              "resultId": "livebench-2026-12-16:livebench-data-analysis:muse-wonder-1-0",
+              "evidenceIds": [
+                "sha256:c1e2f058a0b3d4352cad40e58ebfd33252b833e31a7d3899240711a6e282fe55",
+                "sha256:b5366a69719445fa91e970de6f248c666115bbc5d8b8d134f33bb5fcc399a7ce",
+                "sha256:11196052c69be94a45c96084ff6db22dce90ec73dd89a1dd83d27c1ce5503d50"
+              ]
+            },
+            {
+              "benchmarkId": "livebench-design",
+              "score": 71.3,
+              "resultId": "livebench-2026-12-16:livebench-design:muse-wonder-1-0",
+              "evidenceIds": [
+                "sha256:c1e2f058a0b3d4352cad40e58ebfd33252b833e31a7d3899240711a6e282fe55",
+                "sha256:b5366a69719445fa91e970de6f248c666115bbc5d8b8d134f33bb5fcc399a7ce",
+                "sha256:11196052c69be94a45c96084ff6db22dce90ec73dd89a1dd83d27c1ce5503d50"
+              ]
+            },
+            {
+              "benchmarkId": "livebench-long-agentic",
+              "score": 46.2,
+              "resultId": "livebench-2026-12-16:livebench-long-agentic:muse-wonder-1-0",
+              "evidenceIds": [
+                "sha256:c1e2f058a0b3d4352cad40e58ebfd33252b833e31a7d3899240711a6e282fe55",
+                "sha256:b5366a69719445fa91e970de6f248c666115bbc5d8b8d134f33bb5fcc399a7ce",
+                "sha256:11196052c69be94a45c96084ff6db22dce90ec73dd89a1dd83d27c1ce5503d50"
+              ]
+            },
+            {
+              "benchmarkId": "livebench-reasoning",
+              "score": 90.6,
+              "resultId": "livebench-2026-12-16:livebench-reasoning:muse-wonder-1-0",
+              "evidenceIds": [
+                "sha256:c1e2f058a0b3d4352cad40e58ebfd33252b833e31a7d3899240711a6e282fe55",
+                "sha256:b5366a69719445fa91e970de6f248c666115bbc5d8b8d134f33bb5fcc399a7ce",
+                "sha256:11196052c69be94a45c96084ff6db22dce90ec73dd89a1dd83d27c1ce5503d50"
+              ]
+            },
+            {
+              "benchmarkId": "livebench-research",
+              "score": 93,
+              "resultId": "livebench-2026-12-16:livebench-research:muse-wonder-1-0",
+              "evidenceIds": [
+                "sha256:c1e2f058a0b3d4352cad40e58ebfd33252b833e31a7d3899240711a6e282fe55",
+                "sha256:b5366a69719445fa91e970de6f248c666115bbc5d8b8d134f33bb5fcc399a7ce",
+                "sha256:11196052c69be94a45c96084ff6db22dce90ec73dd89a1dd83d27c1ce5503d50"
+              ]
+            },
+            {
+              "benchmarkId": "mystery-game-puzzles",
+              "score": 51,
+              "resultId": "epoch-ai:mystery-game-puzzles:meta-muse-wonder-max-epoch-inspect-row-28",
+              "evidenceIds": [
+                "sha256:57220cd0eed52f3bdfe363ac6159ea8e8b52d901f6f171e9aa3c697ea9fc47c0"
+              ]
+            },
+            {
+              "benchmarkId": "riemann-bench",
+              "score": 59.2,
+              "resultId": "surge-riemann:riemann-bench:muse-wonder-1-0-max-reasoning",
+              "evidenceIds": [
+                "sha256:3c6cdf1460b53dc498daf3c4b83a6166b950b24c1d835446fda9067a8672bd48"
+              ]
+            },
+            {
+              "benchmarkId": "salesbench",
+              "score": 42.184,
+              "resultId": "vals-ai:salesbench:meta-muse-wonder",
+              "evidenceIds": [
+                "sha256:49b350a0d55d31c2890e7c4afce7543c425068a9d6d4e7afc31a13d90b5788ec"
+              ]
+            },
+            {
+              "benchmarkId": "swe-atlas",
+              "score": 64.83,
+              "resultId": "scale-swe-atlas:swe-atlas:muse-wonder-1-0-muse-code-max",
+              "evidenceIds": [
+                "sha256:0ac8adb73b99c7d3adec192e44d8d50bcf54476e726c78b2b6143d9a7b7da426"
+              ]
+            },
+            {
+              "benchmarkId": "terminal-bench-4-1",
+              "score": 50.505,
+              "resultId": "vals-ai:terminal-bench-4-1:meta-muse-wonder",
+              "evidenceIds": [
+                "sha256:e2f1fd2d59d2ebebbe86ccaf54b8e26448fa7c85677cfadefe5bd73d29e29661"
+              ]
+            },
+            {
+              "benchmarkId": "terminal-bench-science",
+              "score": 25.7142857142857,
+              "resultId": "artificial-analysis:terminal-bench-science:muse-wonder",
+              "evidenceIds": [
+                "sha256:25102570788af7c5b97ff73d1a776d39cb08536bb11c4fbbb08644cb734873f9"
+              ]
+            },
+            {
+              "benchmarkId": "vibe-code-bench-v1-1-1",
+              "score": 67.091,
+              "resultId": "vals-ai:vibe-code-bench-v1-1-1:meta-muse-wonder",
               "evidenceIds": [
                 "sha256:f536f8d2234dcb3d7220293189b380a90abf9f3bb4d8c385f287f7f97710a37a"
               ]

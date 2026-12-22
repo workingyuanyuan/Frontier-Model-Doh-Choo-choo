@@ -32,6 +32,7 @@
     "scale-ai4sci-bench",
     "gbench",
     "cwe-bench",
-    "terminal-bench"
+    "terminal-bench",
+    "semianalysis-gdpx"
   ]
 }

@@ -60,6 +60,7 @@
 | `surge-gdp-xlsx`            | https://surgehq.ai/benchmarks/gdp-xlsx                  | ORGANIZER         | 2026-10-03 |
 | `cwe-bench`                 | https://cwe-bench.com/                                  | ORGANIZER         | 2026-11-21 |
 | `terminal-bench`            | https://www.tbench.ai/leaderboard                       | ORGANIZER         | 2026-11-21 |
+| `semianalysis-gdpx`         | https://gdpx.semianalysis.com/                          | ORGANIZER         | 2026-12-22 |
 | `openai-releases`           | https://openai.com/                                     | VENDOR            | 2026-10-02 |
 | `anthropic-releases`        | https://www.anthropic.com/                              | VENDOR            | 2026-10-02 |
 
@@ -121,6 +122,8 @@ benchmark index 動態枚舉每個榜單頁，再重新產生該目錄的五個�
 **`scale-rsi-bench` 於 2026-12-08 納入白名單**（使用者決定）。`refresh-scale-rsi-bench.ts` 取得 [Scale RSI Bench](https://labs.scale.com/leaderboard/rsi-bench) 頁面的 Next.js 資料，核對渲染後列數，物化為 `rsi-bench`。方法說明列出 45 項 LLM 研發任務；每次嘗試的分數是在隱藏測試上補足「校準 baseline 到理論最佳值」差距的比例，頭條分數先在任務內平均嘗試、再跨任務平均；每個模型每題排定三次嘗試。頁面沒有版本，版本保持 null。標籤寫成「模型 (harness) 檔位」，effort 與 harness 取自標籤，模型名稱只以 `models.json` 的精確名稱／alias 對應。單次嘗試可為負分（下限 −100）；平均落在 0–100 以外時 materializer 會停止，等待計分決定。任務數不是 45 時也會停止，需重新審核方法。
 
 **`scale-ai4sci-bench` 於 2026-12-10 納入白名單**（使用者決定）。`refresh-scale-ai4sci-bench.ts` 取得 [Scale AI4Sci-Bench](https://labs.scale.com/leaderboard/ai4sci) 頁面的 Next.js 資料，核對渲染後列數，物化為 `ai4sci-bench`。指標是 Pass@1（單次嘗試通過的比例），100 題端到端科學分析任務、每題三次嘗試；七個模型在各自開發者的 harness 執行，其中三個另以較高 reasoning effort 執行，共十組。頁面列只寫模型名稱，同一模型會出現兩列，所以同次擷取主辦方 [GitHub repository](https://github.com/scaleapi/ai4sci-benchmark-public) 的 `assets/charts/leaderboard_light.svg`，每列的 effort 與 harness 以「模型名稱＋分數（取到 0.1）」對應圖中的組別。同模型同分的兩組依列出順序配對，兩種配對保留的分數相同，validation report 會列出。頁面與圖的列數不同、頁面列找不到對應組別、圖中組別沒有被配對、方法說明的題數不是 100、分數落在 0–100 以外，或頁面出現 variants 時，materializer 會停止。頁面沒有版本，版本保持 null；信賴區間只保存在 Evidence metadata 與 provenance。
+
+**`semianalysis-gdpx` 於 2026-12-22 納入白名單**（使用者決定）。`refresh-gdpx.ts` 取得 [GDPx](https://gdpx.semianalysis.com/) 頁面，依內容找出內嵌成績的 JS chunk，只解碼其中的 JSON、不執行程式，物化為 `gdpx` v1.0 與每題平均成本。來源只公布各夥伴題組的分數，總分依頁面說明的權重重算（11 個領域等權、領域內各夥伴等權），並與伺服器渲染的每一列核對。版本、權重說明、夥伴清單或 reasoning 標籤改變，模型缺任一題組，或畫面與資料的模型數不同時，擷取器停止等待審核。只測單一領域的 specialist 模型沒有總分，不物化。`Persistent` 依 §4.4 歸為 `persistent`；`Highest` 沒有指明檔位，effort 保持 null，依 §4.5 推測。
 
 2026-11-12 同時核准 AA `mka`（Climb WSR，百分比，版本 unknown）與 Vals `a2j`（accuracy）。現行 v2 主維度分別為 comprehension 與 knowledge，次要關聯見 [維度映射](BENCHMARK_DIMENSION_MAPPING.md#2026-11-12-approved-benchmark-additions)。
 
@@ -230,7 +233,7 @@ metric` 認定同一量測，**不含 `benchmarkVersion`**；各站對同一 ben
 推理開關與思考檔位是**同一根軸**，不分成兩個維度：
 
 ```
-non-reasoning  <  low  <  medium  <  high  <  xhigh  <  max
+non-reasoning  <  low  <  medium  <  high  <  xhigh  <  max  <  persistent
 ```
 
 加上 `default`：來源只提供一個未命名配置時使用。`default` **不進入階梯排序**，它是「來源沒說」的誠實標記。
@@ -240,7 +243,7 @@ non-reasoning  <  low  <  medium  <  high  <  xhigh  <  max
 1. **來源明示檔位** → 直接採用。
    - Artificial Analysis 的列另有 `effort` 欄位（物件，例如 `{"slug":"high","label":"high","level":40}`），表示 AA 測試該 profile 時的檔位；同列的 `release.defaultEffort`（頁面「Default effort」）是廠商預設值，不採用。名稱括號已有檔位時以名稱為準，`effort` 欄位只在名稱沒有檔位時採用。理由：`(Non-reasoning, High)` 的欄位是 `high`，依本節單軸規則仍是 `non-reasoning`；`(Minimal)` 的欄位是 `minimal`，依下一條歸為 `low`。2026-11-30 擷取中，名稱與欄位都有檔位的 185 組，除這兩種情況共 4 組外全部一致。
    - AA 一個 slug 的一個 build（同一發布日；AA 會把舊 build 留在新 build 的 slug 下，例如 DeepSeek V4 Pro）是一個 profile，只有一個檔位（名稱檔位，否則 `effort` 欄位；`minimal` 與 `low` 視為同一檔）。某頁的列兩者都沒有時，沿用同 build 其他列得到的檔位（沒有發布日的列與所有列同 build）；現役 profile 同一 build 的列得到不同檔位，視為來源矛盾，擷取停止（已刪除或不在範圍內的 profile 不擋）。由欄位得到的檔位和名稱中的檔位一樣寫進來源 profileId（例如 `moonshot-kimi-k3-1-pro-max-aa-index`）。AA-Briefcase 與 CritPt v2 的保留列沒有原始欄位：名稱沒有檔位時保留當初存下的檔位（`minimal` 視為 `low`），只有存成 null 的列採用同 slug 在本次擷取得到的檔位。
-   - **不是檔位的執行模式**（2026-12-12 使用者裁決）：AA 名稱括號寫 `Persistent` 的列（例如 `GPT-6.3 Astra (Persistent)`）保留為證據，分數與成本都標為 `EXCLUDED`，不進集合、總分或成本圖。依 OpenAI 文件，persistent mode 取代 reasoning effort（effort 留空、每題最多 24 小時），不是 effort 檔位，也和其他列的執行時間不可比。清單在 `artificial-analysis-rsc.ts` 的 `EXCLUDED_RUN_MODES`。
+   - **`Persistent` 是檔位，排在 `max` 之上**（2026-12-22 使用者裁決，取代 2026-12-12「不是檔位、標為 `EXCLUDED`」的裁決）：AA 名稱括號的 `Persistent`（例如 `GPT-6.3 Astra (Persistent)`）與 GDPx reasoning 欄的 `Persistent` 都直接歸為 `persistent`，分數與成本照常計入，也可作為跨來源推測的依據。排序依據是 AA 自己的 `effort` 欄位：`max` 的 `level` 是 60，`persistent` 是 70。依 OpenAI 文件，這個模式會取代 reasoning effort 設定，並持續工作到題目期限，所以執行時間與成本遠高於其他檔位；依同一份文件，單次最長 24 小時；GDPx 的題目期限預設為 8 小時。
    - **1a. 代表「各模型最高檔」的來源標記**（2026-12-10 使用者裁決）：`data/mappings/profile-policy.json` 的 `modelHighestTierLabels` 列出的來源＋benchmark＋標記，不當成字面檔位，而是改用同一模型其他 `INCLUDED` 列直接標明的最高具名檔位（其他來源與同來源的其他 benchmark 都算；同一規則下的列、`non-reasoning`、推測或 `default` 結果不算）。找不到任何依據時維持來源標記。決定依據 `MODEL_HIGHEST` 會與跨來源推測一樣逐筆寫入該來源 validation report 的 C6 區段。目前只有 Vals SalesBench 的 `max`：它對 28 個模型一律標 `max`，包括 Vals 其他頁標為 `xhigh` 或 `high` 的模型。
 2. **來源名稱自報配置** → 依名稱歸檔，不需推測。
    - `(Non-reasoning)` → `non-reasoning`
@@ -279,7 +282,7 @@ N5 重跑時發現暫緩採用的 Zapier 曾替 AA 的 MiniMax-M3 投 `max`，�
 
 **依據是使用者的判準：其餘四個來源都測過 Grok 4.6 的 `high`。** 平手規則（取較高）保留不變——新寫法讓它幾乎不會被觸發，這正是重點：需要靠平手規則來決定的推測，本來就是證據不足的推測。
 
-**`non-reasoning` 不得作為推測結果。** 推測只在 `low`／`medium`／`high`／`xhigh`／`max` 之間進行；若其他來源沒有任何具名檔位可依據，結果為 `default`。
+**`non-reasoning` 不得作為推測結果。** 推測只在 `low`／`medium`／`high`／`xhigh`／`max`／`persistent` 之間進行；若其他來源沒有任何具名檔位可依據，結果為 `default`。
 
 理由：`non-reasoning` 是**模式宣告**，不是強度高低。把它推測到另一個來源，等於替那個來源宣告「它關掉了推理」，這比推測檔位強得多。實例：Artificial Analysis 對 Qwen3.6 27B 同時有 `(Reasoning)` 與 `(Non-reasoning)`，但前者未標檔位而落在 `default`（`default` 不是檔位），於是 `non-reasoning` 成了唯一的具名檔位，LiveBench 的裸名列因此被判定為關閉推理，該 profile 的分數還反超了真正的推理 profile。
 
@@ -769,7 +772,7 @@ checkbox 使用 mixed 狀態。模型層的關閉意圖涵蓋當下不可用的 
   Frontier Code 配 Frontier Code、ARC Prize 配 `arc-agi-2`、Zapier 配 `automationbench-1-5`；目前啟用的各組成立之後才做等權平均。任一來源內部的成本與效能
   仍必須來自同一次量測——2026-08-20 的這條規則沒有放寬，只是套用層級從「一個點」下移到
   「一個點的啟用來源組成」。同樣不得為了湊出 Y 軸而回頭放寬 §5.2。
-- 點依思考強度階梯排序（§4.4 的 `non-reasoning < low < medium < high < xhigh < max`，
+- 點依思考強度階梯排序（§4.4 的 `non-reasoning < low < medium < high < xhigh < max < persistent`，
   `default` 不上梯子、單獨標示）。
 
 **為何 Y 軸不能用 Overall Score**（2026-08-21 實測確認）

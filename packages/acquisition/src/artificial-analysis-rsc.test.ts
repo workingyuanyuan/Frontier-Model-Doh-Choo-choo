@@ -21,7 +21,6 @@ import {
   retainArtificialAnalysisCritptRows,
   retainArtificialAnalysisSnapshotRows,
   artificialAnalysisRetentionReport,
-  excludedRunModeReason,
   MINIMAL_WITH_LOW_EXCLUSION_REASON,
 } from './artificial-analysis-rsc.js';
 
@@ -1617,19 +1616,8 @@ describe('AA-Briefcase leaderboard join', () => {
   });
 });
 
-describe('Artificial Analysis run modes that are not effort tiers', () => {
-  it('excludes Persistent rows and leaves effort tiers alone', () => {
-    expect(excludedRunModeReason('Model X (Persistent)')).toMatch(
-      /not an effort tier/u,
-    );
-    expect(excludedRunModeReason('Model X (Adaptive, persistent)')).toMatch(
-      /not an effort tier/u,
-    );
-    expect(excludedRunModeReason('Model X (Max)')).toBeNull();
-    expect(excludedRunModeReason('Persistent Model X')).toBeNull();
-  });
-
-  it('keeps Persistent score and cost rows as EXCLUDED evidence', () => {
+describe('Artificial Analysis Persistent tier (SPEC §4.4)', () => {
+  it('scores Persistent rows and costs as the persistent tier', () => {
     const row = {
       slug: 'model-x-persistent',
       name: 'Model X (Persistent)',
@@ -1657,8 +1645,8 @@ describe('Artificial Analysis run modes that are not effort tiers', () => {
     expect(scores).toHaveLength(1);
     expect(result.costs.length).toBeGreaterThan(0);
     for (const record of [...scores, ...result.costs]) {
-      expect(record.inclusion).toBe('EXCLUDED');
-      expect(record.exclusionReason).toMatch(/not an effort tier/u);
+      expect(record.inclusion).toBe('INCLUDED');
+      expect(record.profile.effort).toBe('persistent');
     }
   });
 });

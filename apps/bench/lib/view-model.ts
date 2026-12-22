@@ -103,6 +103,7 @@ export const COST_EFFORT_ORDER = [
   'high',
   'xhigh',
   'max',
+  'persistent',
 ] as const;
 
 const COST_EFFORT_RANK: ReadonlyMap<string, number> = new Map(

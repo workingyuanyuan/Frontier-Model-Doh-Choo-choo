@@ -1,0 +1,2048 @@
+[
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "gdpx",
+    "benchmarkVersion": "1.0",
+    "evidenceIds": [
+      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+    ],
+    "exclusionReason": null,
+    "id": "semianalysis-gdpx:gdpx:amazon-ergo",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "gdpx-score",
+      "name": "GDPx score",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "amazon-ergo-1-0",
+      "profileId": "amazon-ergo-1-0-max",
+      "rawName": "Amazon Ergo"
+    },
+    "normalizedScore": 5.136818181818182,
+    "observedAt": "2026-12-22T00:56:40.267Z",
+    "profile": {
+      "attempts": 3,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Claude Code",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[33].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[33].reasoning = \"Max\"",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[33].harness",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.results[?(@.modelId==\"amazon-ergo\")].score; mean over 11 domains of the mean over each domain's partners",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 5.136818181818182,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "semianalysis-gdpx",
+    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://gdpx.semianalysis.com/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "gdpx",
+    "benchmarkVersion": "1.0",
+    "evidenceIds": [
+      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+    ],
+    "exclusionReason": null,
+    "id": "semianalysis-gdpx:gdpx:claude-fable-5-1",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "gdpx-score",
+      "name": "GDPx score",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "anthropic-claude-fable-5-1",
+      "profileId": "anthropic-claude-fable-5-1-max",
+      "rawName": "Claude Fable 5.1"
+    },
+    "normalizedScore": 8.53,
+    "observedAt": "2026-12-22T00:56:40.267Z",
+    "profile": {
+      "attempts": 3,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Claude Code",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[12].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[12].reasoning = \"Max\"",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[12].harness",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.results[?(@.modelId==\"claude-fable-5-1\")].score; mean over 11 domains of the mean over each domain's partners",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 8.53,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "semianalysis-gdpx",
+    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://gdpx.semianalysis.com/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "gdpx",
+    "benchmarkVersion": "1.0",
+    "evidenceIds": [
+      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+    ],
+    "exclusionReason": null,
+    "id": "semianalysis-gdpx:gdpx:claude-fable-5-2",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "gdpx-score",
+      "name": "GDPx score",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "anthropic-claude-fable-5-2",
+      "profileId": "anthropic-claude-fable-5-2-max",
+      "rawName": "Claude Fable 5.2"
+    },
+    "normalizedScore": 16.439999999999998,
+    "observedAt": "2026-12-22T00:56:40.267Z",
+    "profile": {
+      "attempts": 3,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Claude Code",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[0].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[0].reasoning = \"Max\"",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[0].harness",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.results[?(@.modelId==\"claude-fable-5-2\")].score; mean over 11 domains of the mean over each domain's partners",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 16.439999999999998,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "semianalysis-gdpx",
+    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://gdpx.semianalysis.com/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "gdpx",
+    "benchmarkVersion": "1.0",
+    "evidenceIds": [
+      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+    ],
+    "exclusionReason": null,
+    "id": "semianalysis-gdpx:gdpx:claude-haiku-5-5",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "gdpx-score",
+      "name": "GDPx score",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "anthropic-claude-haiku-5-5",
+      "profileId": "anthropic-claude-haiku-5-5-max",
+      "rawName": "Claude Haiku 5.5"
+    },
+    "normalizedScore": 4.9419696969696965,
+    "observedAt": "2026-12-22T00:56:40.267Z",
+    "profile": {
+      "attempts": 3,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Claude Code",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[10].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[10].reasoning = \"Max\"",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[10].harness",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.results[?(@.modelId==\"claude-haiku-5-5\")].score; mean over 11 domains of the mean over each domain's partners",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 4.9419696969696965,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "semianalysis-gdpx",
+    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://gdpx.semianalysis.com/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "gdpx",
+    "benchmarkVersion": "1.0",
+    "evidenceIds": [
+      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+    ],
+    "exclusionReason": null,
+    "id": "semianalysis-gdpx:gdpx:claude-opus-5-5",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "gdpx-score",
+      "name": "GDPx score",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "anthropic-claude-opus-5-5",
+      "profileId": "anthropic-claude-opus-5-5-max",
+      "rawName": "Claude Opus 5.5"
+    },
+    "normalizedScore": 11.898030303030303,
+    "observedAt": "2026-12-22T00:56:40.267Z",
+    "profile": {
+      "attempts": 3,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Claude Code",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[2].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[2].reasoning = \"Max\"",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[2].harness",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.results[?(@.modelId==\"claude-opus-5-5\")].score; mean over 11 domains of the mean over each domain's partners",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 11.898030303030303,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "semianalysis-gdpx",
+    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://gdpx.semianalysis.com/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "gdpx",
+    "benchmarkVersion": "1.0",
+    "evidenceIds": [
+      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+    ],
+    "exclusionReason": null,
+    "id": "semianalysis-gdpx:gdpx:claude-opus-5-6",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "gdpx-score",
+      "name": "GDPx score",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "anthropic-claude-opus-5-6",
+      "profileId": "anthropic-claude-opus-5-6-max",
+      "rawName": "Claude Opus 5.6"
+    },
+    "normalizedScore": 33.69651515151515,
+    "observedAt": "2026-12-22T00:56:40.267Z",
+    "profile": {
+      "attempts": 3,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Claude Code",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[36].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[36].reasoning = \"Max\"",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[36].harness",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.results[?(@.modelId==\"claude-opus-5-6\")].score; mean over 11 domains of the mean over each domain's partners",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 33.69651515151515,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "semianalysis-gdpx",
+    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://gdpx.semianalysis.com/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "gdpx",
+    "benchmarkVersion": "1.0",
+    "evidenceIds": [
+      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+    ],
+    "exclusionReason": null,
+    "id": "semianalysis-gdpx:gdpx:claude-sonnet-5-5",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "gdpx-score",
+      "name": "GDPx score",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "anthropic-claude-sonnet-5-5",
+      "profileId": "anthropic-claude-sonnet-5-5-max",
+      "rawName": "Claude Sonnet 5.5"
+    },
+    "normalizedScore": 8.217878787878787,
+    "observedAt": "2026-12-22T00:56:40.267Z",
+    "profile": {
+      "attempts": 3,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Claude Code",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[7].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[7].reasoning = \"Max\"",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[7].harness",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.results[?(@.modelId==\"claude-sonnet-5-5\")].score; mean over 11 domains of the mean over each domain's partners",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 8.217878787878787,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "semianalysis-gdpx",
+    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://gdpx.semianalysis.com/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "gdpx",
+    "benchmarkVersion": "1.0",
+    "evidenceIds": [
+      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+    ],
+    "exclusionReason": null,
+    "id": "semianalysis-gdpx:gdpx:claude-sonnet-5-6",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "gdpx-score",
+      "name": "GDPx score",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "anthropic-claude-sonnet-5-6",
+      "profileId": "anthropic-claude-sonnet-5-6-max",
+      "rawName": "Claude Sonnet 5.6"
+    },
+    "normalizedScore": 22.078030303030303,
+    "observedAt": "2026-12-22T00:56:40.267Z",
+    "profile": {
+      "attempts": 3,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Claude Code",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[37].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[37].reasoning = \"Max\"",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[37].harness",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.results[?(@.modelId==\"claude-sonnet-5-6\")].score; mean over 11 domains of the mean over each domain's partners",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 22.078030303030303,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "semianalysis-gdpx",
+    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://gdpx.semianalysis.com/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "gdpx",
+    "benchmarkVersion": "1.0",
+    "evidenceIds": [
+      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+    ],
+    "exclusionReason": null,
+    "id": "semianalysis-gdpx:gdpx:deepseek-4-1-flash",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "gdpx-score",
+      "name": "GDPx score",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "deepseek-deepseek-v4-1-flash-1017",
+      "profileId": "deepseek-deepseek-v4-1-flash-1017-default",
+      "rawName": "DeepSeek 4.1 Flash 1017"
+    },
+    "normalizedScore": 5.3931818181818185,
+    "observedAt": "2026-12-22T00:56:40.267Z",
+    "profile": {
+      "attempts": 3,
+      "contextWindowTokens": null,
+      "effort": null,
+      "harness": "DeepSeek Harness",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[16].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[16].reasoning = \"Highest\"",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[16].harness",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.results[?(@.modelId==\"deepseek-4-1-flash\")].score; mean over 11 domains of the mean over each domain's partners",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 5.3931818181818185,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "semianalysis-gdpx",
+    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://gdpx.semianalysis.com/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "gdpx",
+    "benchmarkVersion": "1.0",
+    "evidenceIds": [
+      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+    ],
+    "exclusionReason": null,
+    "id": "semianalysis-gdpx:gdpx:deepseek-4-1-flash-1214",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "gdpx-score",
+      "name": "GDPx score",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "deepseek-deepseek-v4-1-flash-1214",
+      "profileId": "deepseek-deepseek-v4-1-flash-1214-max",
+      "rawName": "DeepSeek 4.1 Flash 1214"
+    },
+    "normalizedScore": 6.548030303030302,
+    "observedAt": "2026-12-22T00:56:40.267Z",
+    "profile": {
+      "attempts": 3,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Claude Code",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[34].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[34].reasoning = \"Max\"",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[34].harness",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.results[?(@.modelId==\"deepseek-4-1-flash-1214\")].score; mean over 11 domains of the mean over each domain's partners",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 6.548030303030302,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "semianalysis-gdpx",
+    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://gdpx.semianalysis.com/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "gdpx",
+    "benchmarkVersion": "1.0",
+    "evidenceIds": [
+      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+    ],
+    "exclusionReason": null,
+    "id": "semianalysis-gdpx:gdpx:gemini-4-argon",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "gdpx-score",
+      "name": "GDPx score",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "google-gemini-4-argon",
+      "profileId": "google-gemini-4-argon-high",
+      "rawName": "Gemini 4 Argon"
+    },
+    "normalizedScore": 7.343030303030304,
+    "observedAt": "2026-12-22T00:56:40.267Z",
+    "profile": {
+      "attempts": 3,
+      "contextWindowTokens": null,
+      "effort": "high",
+      "harness": "Antigravity",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[5].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[5].reasoning = \"High\"",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[5].harness",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.results[?(@.modelId==\"gemini-4-argon\")].score; mean over 11 domains of the mean over each domain's partners",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 7.343030303030304,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "semianalysis-gdpx",
+    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://gdpx.semianalysis.com/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "gdpx",
+    "benchmarkVersion": "1.0",
+    "evidenceIds": [
+      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+    ],
+    "exclusionReason": null,
+    "id": "semianalysis-gdpx:gdpx:gemini-4-carbon",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "gdpx-score",
+      "name": "GDPx score",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "google-gemini-4-carbon",
+      "profileId": "google-gemini-4-carbon-high",
+      "rawName": "Gemini 4 Carbon"
+    },
+    "normalizedScore": 10.87318181818182,
+    "observedAt": "2026-12-22T00:56:40.267Z",
+    "profile": {
+      "attempts": 3,
+      "contextWindowTokens": null,
+      "effort": "high",
+      "harness": "Antigravity",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[9].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[9].reasoning = \"High\"",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[9].harness",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.results[?(@.modelId==\"gemini-4-carbon\")].score; mean over 11 domains of the mean over each domain's partners",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 10.87318181818182,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "semianalysis-gdpx",
+    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://gdpx.semianalysis.com/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "gdpx",
+    "benchmarkVersion": "1.0",
+    "evidenceIds": [
+      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+    ],
+    "exclusionReason": null,
+    "id": "semianalysis-gdpx:gdpx:gemini-4-neon",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "gdpx-score",
+      "name": "GDPx score",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "google-gemini-4-neon",
+      "profileId": "google-gemini-4-neon-xhigh",
+      "rawName": "Gemini 4 Neon"
+    },
+    "normalizedScore": 10.142121212121213,
+    "observedAt": "2026-12-22T00:56:40.267Z",
+    "profile": {
+      "attempts": 3,
+      "contextWindowTokens": null,
+      "effort": "xhigh",
+      "harness": "Antigravity",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[25].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[25].reasoning = \"XHigh\"",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[25].harness",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.results[?(@.modelId==\"gemini-4-neon\")].score; mean over 11 domains of the mean over each domain's partners",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 10.142121212121213,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "semianalysis-gdpx",
+    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://gdpx.semianalysis.com/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "gdpx",
+    "benchmarkVersion": "1.0",
+    "evidenceIds": [
+      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+    ],
+    "exclusionReason": null,
+    "id": "semianalysis-gdpx:gdpx:glm-5-3",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "gdpx-score",
+      "name": "GDPx score",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": null,
+      "profileId": null,
+      "rawName": "GLM 5.3"
+    },
+    "normalizedScore": 2.7753030303030304,
+    "observedAt": "2026-12-22T00:56:40.267Z",
+    "profile": {
+      "attempts": 3,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "ZCode",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[20].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[20].reasoning = \"Max\"",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[20].harness",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.results[?(@.modelId==\"glm-5-3\")].score; mean over 11 domains of the mean over each domain's partners",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 2.7753030303030304,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "semianalysis-gdpx",
+    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://gdpx.semianalysis.com/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "gdpx",
+    "benchmarkVersion": "1.0",
+    "evidenceIds": [
+      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+    ],
+    "exclusionReason": null,
+    "id": "semianalysis-gdpx:gdpx:gpt-6-1-sol",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "gdpx-score",
+      "name": "GDPx score",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "openai-gpt-6-1-sol",
+      "profileId": "openai-gpt-6-1-sol-max",
+      "rawName": "GPT 6.1 Sol"
+    },
+    "normalizedScore": 8.43409090909091,
+    "observedAt": "2026-12-22T00:56:40.267Z",
+    "profile": {
+      "attempts": 3,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Codex",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[6].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[6].reasoning = \"Max\"",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[6].harness",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.results[?(@.modelId==\"gpt-6-1-sol\")].score; mean over 11 domains of the mean over each domain's partners",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 8.43409090909091,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "semianalysis-gdpx",
+    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://gdpx.semianalysis.com/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "gdpx",
+    "benchmarkVersion": "1.0",
+    "evidenceIds": [
+      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+    ],
+    "exclusionReason": null,
+    "id": "semianalysis-gdpx:gdpx:gpt-6-1-terra",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "gdpx-score",
+      "name": "GDPx score",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "openai-gpt-6-1-terra",
+      "profileId": "openai-gpt-6-1-terra-max",
+      "rawName": "GPT 6.1 Terra"
+    },
+    "normalizedScore": 8.483181818181817,
+    "observedAt": "2026-12-22T00:56:40.267Z",
+    "profile": {
+      "attempts": 3,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Codex",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[13].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[13].reasoning = \"Max\"",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[13].harness",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.results[?(@.modelId==\"gpt-6-1-terra\")].score; mean over 11 domains of the mean over each domain's partners",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 8.483181818181817,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "semianalysis-gdpx",
+    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://gdpx.semianalysis.com/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "gdpx",
+    "benchmarkVersion": "1.0",
+    "evidenceIds": [
+      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+    ],
+    "exclusionReason": null,
+    "id": "semianalysis-gdpx:gdpx:gpt-6-2-astra",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "gdpx-score",
+      "name": "GDPx score",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "openai-gpt-6-2-astra",
+      "profileId": "openai-gpt-6-2-astra-max",
+      "rawName": "GPT 6.2 Astra"
+    },
+    "normalizedScore": 19.261212121212118,
+    "observedAt": "2026-12-22T00:56:40.267Z",
+    "profile": {
+      "attempts": 3,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Codex",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[21].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[21].reasoning = \"Max\"",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[21].harness",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.results[?(@.modelId==\"gpt-6-2-astra\")].score; mean over 11 domains of the mean over each domain's partners",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 19.261212121212118,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "semianalysis-gdpx",
+    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://gdpx.semianalysis.com/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "gdpx",
+    "benchmarkVersion": "1.0",
+    "evidenceIds": [
+      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+    ],
+    "exclusionReason": null,
+    "id": "semianalysis-gdpx:gdpx:gpt-6-2-sol",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "gdpx-score",
+      "name": "GDPx score",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "openai-gpt-6-2-sol",
+      "profileId": "openai-gpt-6-2-sol-max",
+      "rawName": "GPT 6.2 Sol"
+    },
+    "normalizedScore": 11.465151515151517,
+    "observedAt": "2026-12-22T00:56:40.267Z",
+    "profile": {
+      "attempts": 3,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Codex",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[22].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[22].reasoning = \"Max\"",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[22].harness",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.results[?(@.modelId==\"gpt-6-2-sol\")].score; mean over 11 domains of the mean over each domain's partners",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 11.465151515151517,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "semianalysis-gdpx",
+    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://gdpx.semianalysis.com/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "gdpx",
+    "benchmarkVersion": "1.0",
+    "evidenceIds": [
+      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+    ],
+    "exclusionReason": null,
+    "id": "semianalysis-gdpx:gdpx:gpt-6-3-astra",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "gdpx-score",
+      "name": "GDPx score",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "openai-gpt-6-3-astra",
+      "profileId": "openai-gpt-6-3-astra-persistent",
+      "rawName": "GPT 6.3 Astra"
+    },
+    "normalizedScore": 29.313181818181818,
+    "observedAt": "2026-12-22T00:56:40.267Z",
+    "profile": {
+      "attempts": 3,
+      "contextWindowTokens": null,
+      "effort": "persistent",
+      "harness": "Codex",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[32].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[32].reasoning = \"Persistent\"",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[32].harness",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.results[?(@.modelId==\"gpt-6-3-astra\")].score; mean over 11 domains of the mean over each domain's partners",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 29.313181818181818,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "semianalysis-gdpx",
+    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://gdpx.semianalysis.com/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "gdpx",
+    "benchmarkVersion": "1.0",
+    "evidenceIds": [
+      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+    ],
+    "exclusionReason": null,
+    "id": "semianalysis-gdpx:gdpx:gpt-6-astra",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "gdpx-score",
+      "name": "GDPx score",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "openai-gpt-6-astra",
+      "profileId": "openai-gpt-6-astra-max",
+      "rawName": "GPT-6 Astra"
+    },
+    "normalizedScore": 9.596969696969698,
+    "observedAt": "2026-12-22T00:56:40.267Z",
+    "profile": {
+      "attempts": 3,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Codex",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[4].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[4].reasoning = \"Max\"",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[4].harness",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.results[?(@.modelId==\"gpt-6-astra\")].score; mean over 11 domains of the mean over each domain's partners",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 9.596969696969698,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "semianalysis-gdpx",
+    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://gdpx.semianalysis.com/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "gdpx",
+    "benchmarkVersion": "1.0",
+    "evidenceIds": [
+      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+    ],
+    "exclusionReason": null,
+    "id": "semianalysis-gdpx:gdpx:gpt-6-luna",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "gdpx-score",
+      "name": "GDPx score",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "openai-gpt-6-luna",
+      "profileId": "openai-gpt-6-luna-max",
+      "rawName": "GPT-6 Luna"
+    },
+    "normalizedScore": 5.112575757575758,
+    "observedAt": "2026-12-22T00:56:40.267Z",
+    "profile": {
+      "attempts": 3,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Codex",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[3].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[3].reasoning = \"Max\"",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[3].harness",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.results[?(@.modelId==\"gpt-6-luna\")].score; mean over 11 domains of the mean over each domain's partners",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 5.112575757575758,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "semianalysis-gdpx",
+    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://gdpx.semianalysis.com/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "gdpx",
+    "benchmarkVersion": "1.0",
+    "evidenceIds": [
+      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+    ],
+    "exclusionReason": null,
+    "id": "semianalysis-gdpx:gdpx:gpt-ada",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "gdpx-score",
+      "name": "GDPx score",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "openai-gpt-ada",
+      "profileId": "openai-gpt-ada-persistent",
+      "rawName": "GPT-Ada"
+    },
+    "normalizedScore": 33.557272727272725,
+    "observedAt": "2026-12-22T00:56:40.267Z",
+    "profile": {
+      "attempts": 3,
+      "contextWindowTokens": null,
+      "effort": "persistent",
+      "harness": "Codex",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[35].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[35].reasoning = \"Persistent\"",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[35].harness",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.results[?(@.modelId==\"gpt-ada\")].score; mean over 11 domains of the mean over each domain's partners",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 33.557272727272725,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "semianalysis-gdpx",
+    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://gdpx.semianalysis.com/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "gdpx",
+    "benchmarkVersion": "1.0",
+    "evidenceIds": [
+      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+    ],
+    "exclusionReason": null,
+    "id": "semianalysis-gdpx:gdpx:grok-4-7",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "gdpx-score",
+      "name": "GDPx score",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "xai-grok-4-7",
+      "profileId": "xai-grok-4-7-xhigh",
+      "rawName": "Grok 4.7"
+    },
+    "normalizedScore": 3.871969696969697,
+    "observedAt": "2026-12-22T00:56:40.267Z",
+    "profile": {
+      "attempts": 3,
+      "contextWindowTokens": null,
+      "effort": "xhigh",
+      "harness": "Grok Build",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[14].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[14].reasoning = \"xHigh\"",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[14].harness",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.results[?(@.modelId==\"grok-4-7\")].score; mean over 11 domains of the mean over each domain's partners",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 3.871969696969697,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "semianalysis-gdpx",
+    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://gdpx.semianalysis.com/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "gdpx",
+    "benchmarkVersion": "1.0",
+    "evidenceIds": [
+      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+    ],
+    "exclusionReason": null,
+    "id": "semianalysis-gdpx:gdpx:inkling",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "gdpx-score",
+      "name": "GDPx score",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "thinking-machines-inkling",
+      "profileId": "thinking-machines-inkling-default",
+      "rawName": "Inkling"
+    },
+    "normalizedScore": 2.337727272727273,
+    "observedAt": "2026-12-22T00:56:40.267Z",
+    "profile": {
+      "attempts": 3,
+      "contextWindowTokens": null,
+      "effort": null,
+      "harness": "OpenCode",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[8].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[8].reasoning = \"Highest\"",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[8].harness",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.results[?(@.modelId==\"inkling\")].score; mean over 11 domains of the mean over each domain's partners",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 2.337727272727273,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "semianalysis-gdpx",
+    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://gdpx.semianalysis.com/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "gdpx",
+    "benchmarkVersion": "1.0",
+    "evidenceIds": [
+      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+    ],
+    "exclusionReason": null,
+    "id": "semianalysis-gdpx:gdpx:kimi-k3",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "gdpx-score",
+      "name": "GDPx score",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "moonshot-kimi-k3",
+      "profileId": "moonshot-kimi-k3-default",
+      "rawName": "Kimi K3"
+    },
+    "normalizedScore": 3.701060606060606,
+    "observedAt": "2026-12-22T00:56:40.267Z",
+    "profile": {
+      "attempts": 3,
+      "contextWindowTokens": null,
+      "effort": null,
+      "harness": "Kimi Code",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[17].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[17].reasoning = \"Highest\"",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[17].harness",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.results[?(@.modelId==\"kimi-k3\")].score; mean over 11 domains of the mean over each domain's partners",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 3.701060606060606,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "semianalysis-gdpx",
+    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://gdpx.semianalysis.com/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "gdpx",
+    "benchmarkVersion": "1.0",
+    "evidenceIds": [
+      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+    ],
+    "exclusionReason": null,
+    "id": "semianalysis-gdpx:gdpx:kimi-k3-1-pro",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "gdpx-score",
+      "name": "GDPx score",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "moonshot-kimi-k3-1-pro",
+      "profileId": "moonshot-kimi-k3-1-pro-max",
+      "rawName": "Kimi K3.1 Pro"
+    },
+    "normalizedScore": 6.324696969696969,
+    "observedAt": "2026-12-22T00:56:40.267Z",
+    "profile": {
+      "attempts": 3,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Kimi Code",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[24].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[24].reasoning = \"Max\"",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[24].harness",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.results[?(@.modelId==\"kimi-k3-1-pro\")].score; mean over 11 domains of the mean over each domain's partners",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 6.324696969696969,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "semianalysis-gdpx",
+    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://gdpx.semianalysis.com/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "gdpx",
+    "benchmarkVersion": "1.0",
+    "evidenceIds": [
+      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+    ],
+    "exclusionReason": null,
+    "id": "semianalysis-gdpx:gdpx:minimax-m3-1-flash",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "gdpx-score",
+      "name": "GDPx score",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "minimax-minimax-m3-1-flash",
+      "profileId": "minimax-minimax-m3-1-flash-default",
+      "rawName": "MiniMax M3.1 Flash"
+    },
+    "normalizedScore": 4.005909090909091,
+    "observedAt": "2026-12-22T00:56:40.267Z",
+    "profile": {
+      "attempts": 3,
+      "contextWindowTokens": null,
+      "effort": null,
+      "harness": "MCode",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[18].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[18].reasoning = \"Highest\"",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[18].harness",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.results[?(@.modelId==\"minimax-m3-1-flash\")].score; mean over 11 domains of the mean over each domain's partners",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 4.005909090909091,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "semianalysis-gdpx",
+    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://gdpx.semianalysis.com/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "gdpx",
+    "benchmarkVersion": "1.0",
+    "evidenceIds": [
+      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+    ],
+    "exclusionReason": null,
+    "id": "semianalysis-gdpx:gdpx:minimax-m4",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "gdpx-score",
+      "name": "GDPx score",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "minimax-minimax-m4",
+      "profileId": "minimax-minimax-m4-max",
+      "rawName": "MiniMax M4"
+    },
+    "normalizedScore": 5.289242424242425,
+    "observedAt": "2026-12-22T00:56:40.267Z",
+    "profile": {
+      "attempts": 3,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Claude Code",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[31].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[31].reasoning = \"Max\"",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[31].harness",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.results[?(@.modelId==\"minimax-m4\")].score; mean over 11 domains of the mean over each domain's partners",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 5.289242424242425,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "semianalysis-gdpx",
+    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://gdpx.semianalysis.com/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "gdpx",
+    "benchmarkVersion": "1.0",
+    "evidenceIds": [
+      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+    ],
+    "exclusionReason": null,
+    "id": "semianalysis-gdpx:gdpx:muse-spark-open",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "gdpx-score",
+      "name": "GDPx score",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "meta-muse-spark-open",
+      "profileId": "meta-muse-spark-open-default",
+      "rawName": "Muse Spark Open"
+    },
+    "normalizedScore": 1.6700000000000002,
+    "observedAt": "2026-12-22T00:56:40.267Z",
+    "profile": {
+      "attempts": 3,
+      "contextWindowTokens": null,
+      "effort": null,
+      "harness": "Muse Code",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[15].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[15].reasoning = \"Highest\"",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[15].harness",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.results[?(@.modelId==\"muse-spark-open\")].score; mean over 11 domains of the mean over each domain's partners",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 1.6700000000000002,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "semianalysis-gdpx",
+    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://gdpx.semianalysis.com/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "gdpx",
+    "benchmarkVersion": "1.0",
+    "evidenceIds": [
+      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+    ],
+    "exclusionReason": null,
+    "id": "semianalysis-gdpx:gdpx:muse-wonder",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "gdpx-score",
+      "name": "GDPx score",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "meta-muse-wonder",
+      "profileId": "meta-muse-wonder-default",
+      "rawName": "Muse Wonder"
+    },
+    "normalizedScore": 6.820454545454544,
+    "observedAt": "2026-12-22T00:56:40.267Z",
+    "profile": {
+      "attempts": 3,
+      "contextWindowTokens": null,
+      "effort": null,
+      "harness": "Muse Code",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[11].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[11].reasoning = \"Highest\"",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[11].harness",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.results[?(@.modelId==\"muse-wonder\")].score; mean over 11 domains of the mean over each domain's partners",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 6.820454545454544,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "semianalysis-gdpx",
+    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://gdpx.semianalysis.com/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "gdpx",
+    "benchmarkVersion": "1.0",
+    "evidenceIds": [
+      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+    ],
+    "exclusionReason": null,
+    "id": "semianalysis-gdpx:gdpx:muse-wonder-full",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "gdpx-score",
+      "name": "GDPx score",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "meta-muse-wonder-full",
+      "profileId": "meta-muse-wonder-full-default",
+      "rawName": "Muse Wonder Full"
+    },
+    "normalizedScore": 8.996818181818183,
+    "observedAt": "2026-12-22T00:56:40.267Z",
+    "profile": {
+      "attempts": 3,
+      "contextWindowTokens": null,
+      "effort": null,
+      "harness": "Muse Code",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[1].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[1].reasoning = \"Highest\"",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[1].harness",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.results[?(@.modelId==\"muse-wonder-full\")].score; mean over 11 domains of the mean over each domain's partners",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 8.996818181818183,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "semianalysis-gdpx",
+    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://gdpx.semianalysis.com/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "gdpx",
+    "benchmarkVersion": "1.0",
+    "evidenceIds": [
+      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+    ],
+    "exclusionReason": null,
+    "id": "semianalysis-gdpx:gdpx:qwen-3-8-max",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "gdpx-score",
+      "name": "GDPx score",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "alibaba-qwen3-8-max",
+      "profileId": "alibaba-qwen3-8-max-default",
+      "rawName": "Qwen 3.8 Max"
+    },
+    "normalizedScore": 3.465757575757576,
+    "observedAt": "2026-12-22T00:56:40.267Z",
+    "profile": {
+      "attempts": 3,
+      "contextWindowTokens": null,
+      "effort": null,
+      "harness": "OpenCode",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[19].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[19].reasoning = \"Highest\"",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[19].harness",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.results[?(@.modelId==\"qwen-3-8-max\")].score; mean over 11 domains of the mean over each domain's partners",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 3.465757575757576,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "semianalysis-gdpx",
+    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://gdpx.semianalysis.com/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "gdpx",
+    "benchmarkVersion": "1.0",
+    "evidenceIds": [
+      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+    ],
+    "exclusionReason": null,
+    "id": "semianalysis-gdpx:gdpx:qwen-4-max",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "gdpx-score",
+      "name": "GDPx score",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "alibaba-qwen4-max",
+      "profileId": "alibaba-qwen4-max-xhigh",
+      "rawName": "Qwen 4 Max"
+    },
+    "normalizedScore": 7.440606060606061,
+    "observedAt": "2026-12-22T00:56:40.267Z",
+    "profile": {
+      "attempts": 3,
+      "contextWindowTokens": null,
+      "effort": "xhigh",
+      "harness": "Claude Code",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[23].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[23].reasoning = \"XHigh\"",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.models[23].harness",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "locator": "$.results[?(@.modelId==\"qwen-4-max\")].score; mean over 11 domains of the mean over each domain's partners",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 7.440606060606061,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "semianalysis-gdpx",
+    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://gdpx.semianalysis.com/"
+  }
+]

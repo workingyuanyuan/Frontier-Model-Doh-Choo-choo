@@ -249,6 +249,16 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 | ------- | --------- | ------------------------------------------------ |
 | None    | —         | No differences detected within the stated scope. |
 
+## semianalysis-gdpx
+
+- Checked: 2026-12-22T00:56:41.192Z
+- Stored score snapshot: 2026-12-22T00:56:40.267Z
+- Scope: snapshot-only
+
+| Finding | Benchmark | Detail                                           |
+| ------- | --------- | ------------------------------------------------ |
+| None    | —         | No differences detected within the stated scope. |
+
 ## surge-chartography
 
 - Checked: 2026-12-21T15:16:47.439Z
