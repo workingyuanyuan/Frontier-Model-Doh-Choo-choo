@@ -7,7 +7,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:amazon-ergo",
@@ -20,7 +20,7 @@
       "profileId": "amazon-ergo-1-0-max",
       "rawName": "Amazon Ergo"
     },
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -67,7 +67,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:claude-fable-5-1",
@@ -80,7 +80,7 @@
       "profileId": "anthropic-claude-fable-5-1-max",
       "rawName": "Claude Fable 5.1"
     },
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -127,7 +127,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:claude-fable-5-2",
@@ -140,7 +140,7 @@
       "profileId": "anthropic-claude-fable-5-2-max",
       "rawName": "Claude Fable 5.2"
     },
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -187,7 +187,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:claude-haiku-5-5",
@@ -200,7 +200,7 @@
       "profileId": "anthropic-claude-haiku-5-5-max",
       "rawName": "Claude Haiku 5.5"
     },
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -247,7 +247,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:claude-opus-5-5",
@@ -260,7 +260,7 @@
       "profileId": "anthropic-claude-opus-5-5-max",
       "rawName": "Claude Opus 5.5"
     },
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -307,7 +307,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:claude-opus-5-6",
@@ -320,7 +320,7 @@
       "profileId": "anthropic-claude-opus-5-6-max",
       "rawName": "Claude Opus 5.6"
     },
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -367,7 +367,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:claude-sonnet-5-5",
@@ -380,7 +380,7 @@
       "profileId": "anthropic-claude-sonnet-5-5-max",
       "rawName": "Claude Sonnet 5.5"
     },
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -427,7 +427,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:claude-sonnet-5-6",
@@ -440,7 +440,7 @@
       "profileId": "anthropic-claude-sonnet-5-6-max",
       "rawName": "Claude Sonnet 5.6"
     },
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -487,7 +487,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:deepseek-4-1-flash",
@@ -500,7 +500,7 @@
       "profileId": "deepseek-deepseek-v4-1-flash-1017-default",
       "rawName": "DeepSeek 4.1 Flash 1017"
     },
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -547,7 +547,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:deepseek-4-1-flash-1214",
@@ -560,7 +560,7 @@
       "profileId": "deepseek-deepseek-v4-1-flash-1214-max",
       "rawName": "DeepSeek 4.1 Flash 1214"
     },
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -607,7 +607,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:gemini-4-argon",
@@ -620,7 +620,7 @@
       "profileId": "google-gemini-4-argon-high",
       "rawName": "Gemini 4 Argon"
     },
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -667,7 +667,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:gemini-4-carbon",
@@ -680,7 +680,7 @@
       "profileId": "google-gemini-4-carbon-high",
       "rawName": "Gemini 4 Carbon"
     },
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -727,7 +727,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:gemini-4-neon",
@@ -740,7 +740,7 @@
       "profileId": "google-gemini-4-neon-xhigh",
       "rawName": "Gemini 4 Neon"
     },
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -787,7 +787,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:glm-5-3",
@@ -800,7 +800,7 @@
       "profileId": null,
       "rawName": "GLM 5.3"
     },
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -847,7 +847,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:gpt-6-1-sol",
@@ -860,7 +860,7 @@
       "profileId": "openai-gpt-6-1-sol-max",
       "rawName": "GPT 6.1 Sol"
     },
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -907,7 +907,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:gpt-6-1-terra",
@@ -920,7 +920,7 @@
       "profileId": "openai-gpt-6-1-terra-max",
       "rawName": "GPT 6.1 Terra"
     },
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -967,7 +967,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:gpt-6-2-astra",
@@ -980,7 +980,7 @@
       "profileId": "openai-gpt-6-2-astra-max",
       "rawName": "GPT 6.2 Astra"
     },
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -1027,7 +1027,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:gpt-6-2-sol",
@@ -1040,7 +1040,7 @@
       "profileId": "openai-gpt-6-2-sol-max",
       "rawName": "GPT 6.2 Sol"
     },
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -1087,7 +1087,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:gpt-6-3-astra",
@@ -1100,7 +1100,7 @@
       "profileId": "openai-gpt-6-3-astra-persistent",
       "rawName": "GPT 6.3 Astra"
     },
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -1147,7 +1147,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:gpt-6-astra",
@@ -1160,7 +1160,7 @@
       "profileId": "openai-gpt-6-astra-max",
       "rawName": "GPT-6 Astra"
     },
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -1207,7 +1207,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:gpt-6-luna",
@@ -1220,7 +1220,7 @@
       "profileId": "openai-gpt-6-luna-max",
       "rawName": "GPT-6 Luna"
     },
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -1267,7 +1267,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:grok-4-7",
@@ -1280,7 +1280,7 @@
       "profileId": "xai-grok-4-7-xhigh",
       "rawName": "Grok 4.7"
     },
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -1327,7 +1327,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:inkling",
@@ -1340,7 +1340,7 @@
       "profileId": "thinking-machines-inkling-default",
       "rawName": "Inkling"
     },
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -1387,7 +1387,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:kimi-k3",
@@ -1400,7 +1400,7 @@
       "profileId": "moonshot-kimi-k3-default",
       "rawName": "Kimi K3"
     },
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -1447,7 +1447,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:kimi-k3-1-pro",
@@ -1460,7 +1460,7 @@
       "profileId": "moonshot-kimi-k3-1-pro-max",
       "rawName": "Kimi K3.1 Pro"
     },
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -1507,7 +1507,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:minimax-m3-1-flash",
@@ -1520,7 +1520,7 @@
       "profileId": "minimax-minimax-m3-1-flash-default",
       "rawName": "MiniMax M3.1 Flash"
     },
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -1567,7 +1567,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:minimax-m4",
@@ -1580,7 +1580,7 @@
       "profileId": "minimax-minimax-m4-max",
       "rawName": "MiniMax M4"
     },
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -1627,7 +1627,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:muse-spark-open",
@@ -1640,7 +1640,7 @@
       "profileId": "meta-muse-spark-open-default",
       "rawName": "Muse Spark Open"
     },
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -1687,7 +1687,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:muse-wonder",
@@ -1700,7 +1700,7 @@
       "profileId": "meta-muse-wonder-default",
       "rawName": "Muse Wonder"
     },
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -1747,7 +1747,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:qwen-3-8-max",
@@ -1760,7 +1760,7 @@
       "profileId": "alibaba-qwen3-8-max-default",
       "rawName": "Qwen 3.8 Max"
     },
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -1807,7 +1807,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:qwen-4-max",
@@ -1820,7 +1820,7 @@
       "profileId": "alibaba-qwen4-max-xhigh",
       "rawName": "Qwen 4 Max"
     },
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,

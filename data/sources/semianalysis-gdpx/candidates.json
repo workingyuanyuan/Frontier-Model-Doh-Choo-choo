@@ -5,7 +5,7 @@
     "benchmarkVersion": "1.0",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:gdpx:amazon-ergo",
@@ -22,7 +22,7 @@
       "rawName": "Amazon Ergo"
     },
     "normalizedScore": 5.136818181818182,
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -67,7 +67,7 @@
     "benchmarkVersion": "1.0",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:gdpx:claude-fable-5-1",
@@ -84,7 +84,7 @@
       "rawName": "Claude Fable 5.1"
     },
     "normalizedScore": 8.53,
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -129,7 +129,7 @@
     "benchmarkVersion": "1.0",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:gdpx:claude-fable-5-2",
@@ -146,7 +146,7 @@
       "rawName": "Claude Fable 5.2"
     },
     "normalizedScore": 16.439999999999998,
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -191,7 +191,7 @@
     "benchmarkVersion": "1.0",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:gdpx:claude-haiku-5-5",
@@ -208,7 +208,7 @@
       "rawName": "Claude Haiku 5.5"
     },
     "normalizedScore": 4.9419696969696965,
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -253,7 +253,7 @@
     "benchmarkVersion": "1.0",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:gdpx:claude-opus-5-5",
@@ -270,7 +270,7 @@
       "rawName": "Claude Opus 5.5"
     },
     "normalizedScore": 11.898030303030303,
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -315,7 +315,7 @@
     "benchmarkVersion": "1.0",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:gdpx:claude-opus-5-6",
@@ -332,7 +332,7 @@
       "rawName": "Claude Opus 5.6"
     },
     "normalizedScore": 33.69651515151515,
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -377,7 +377,7 @@
     "benchmarkVersion": "1.0",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:gdpx:claude-sonnet-5-5",
@@ -394,7 +394,7 @@
       "rawName": "Claude Sonnet 5.5"
     },
     "normalizedScore": 8.217878787878787,
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -439,7 +439,7 @@
     "benchmarkVersion": "1.0",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:gdpx:claude-sonnet-5-6",
@@ -456,7 +456,7 @@
       "rawName": "Claude Sonnet 5.6"
     },
     "normalizedScore": 22.078030303030303,
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -501,7 +501,7 @@
     "benchmarkVersion": "1.0",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:gdpx:deepseek-4-1-flash",
@@ -518,7 +518,7 @@
       "rawName": "DeepSeek 4.1 Flash 1017"
     },
     "normalizedScore": 5.3931818181818185,
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -563,7 +563,7 @@
     "benchmarkVersion": "1.0",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:gdpx:deepseek-4-1-flash-1214",
@@ -580,7 +580,7 @@
       "rawName": "DeepSeek 4.1 Flash 1214"
     },
     "normalizedScore": 6.548030303030302,
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -625,7 +625,7 @@
     "benchmarkVersion": "1.0",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:gdpx:gemini-4-argon",
@@ -642,7 +642,7 @@
       "rawName": "Gemini 4 Argon"
     },
     "normalizedScore": 7.343030303030304,
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -687,7 +687,7 @@
     "benchmarkVersion": "1.0",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:gdpx:gemini-4-carbon",
@@ -704,7 +704,7 @@
       "rawName": "Gemini 4 Carbon"
     },
     "normalizedScore": 10.87318181818182,
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -749,7 +749,7 @@
     "benchmarkVersion": "1.0",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:gdpx:gemini-4-neon",
@@ -766,7 +766,7 @@
       "rawName": "Gemini 4 Neon"
     },
     "normalizedScore": 10.142121212121213,
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -811,7 +811,7 @@
     "benchmarkVersion": "1.0",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:gdpx:glm-5-3",
@@ -828,7 +828,7 @@
       "rawName": "GLM 5.3"
     },
     "normalizedScore": 2.7753030303030304,
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -873,7 +873,7 @@
     "benchmarkVersion": "1.0",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:gdpx:gpt-6-1-sol",
@@ -890,7 +890,7 @@
       "rawName": "GPT 6.1 Sol"
     },
     "normalizedScore": 8.43409090909091,
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -935,7 +935,7 @@
     "benchmarkVersion": "1.0",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:gdpx:gpt-6-1-terra",
@@ -952,7 +952,7 @@
       "rawName": "GPT 6.1 Terra"
     },
     "normalizedScore": 8.483181818181817,
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -997,7 +997,7 @@
     "benchmarkVersion": "1.0",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:gdpx:gpt-6-2-astra",
@@ -1014,7 +1014,7 @@
       "rawName": "GPT 6.2 Astra"
     },
     "normalizedScore": 19.261212121212118,
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -1059,7 +1059,7 @@
     "benchmarkVersion": "1.0",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:gdpx:gpt-6-2-sol",
@@ -1076,7 +1076,7 @@
       "rawName": "GPT 6.2 Sol"
     },
     "normalizedScore": 11.465151515151517,
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -1121,7 +1121,7 @@
     "benchmarkVersion": "1.0",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:gdpx:gpt-6-3-astra",
@@ -1138,7 +1138,7 @@
       "rawName": "GPT 6.3 Astra"
     },
     "normalizedScore": 29.313181818181818,
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -1183,7 +1183,7 @@
     "benchmarkVersion": "1.0",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:gdpx:gpt-6-astra",
@@ -1200,7 +1200,7 @@
       "rawName": "GPT-6 Astra"
     },
     "normalizedScore": 9.596969696969698,
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -1245,7 +1245,7 @@
     "benchmarkVersion": "1.0",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:gdpx:gpt-6-luna",
@@ -1262,7 +1262,7 @@
       "rawName": "GPT-6 Luna"
     },
     "normalizedScore": 5.112575757575758,
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -1307,7 +1307,7 @@
     "benchmarkVersion": "1.0",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:gdpx:gpt-ada",
@@ -1324,7 +1324,7 @@
       "rawName": "GPT-Ada"
     },
     "normalizedScore": 33.557272727272725,
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -1369,7 +1369,7 @@
     "benchmarkVersion": "1.0",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:gdpx:grok-4-7",
@@ -1386,7 +1386,7 @@
       "rawName": "Grok 4.7"
     },
     "normalizedScore": 3.871969696969697,
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -1431,7 +1431,7 @@
     "benchmarkVersion": "1.0",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:gdpx:inkling",
@@ -1448,7 +1448,7 @@
       "rawName": "Inkling"
     },
     "normalizedScore": 2.337727272727273,
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -1493,7 +1493,7 @@
     "benchmarkVersion": "1.0",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:gdpx:kimi-k3",
@@ -1510,7 +1510,7 @@
       "rawName": "Kimi K3"
     },
     "normalizedScore": 3.701060606060606,
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -1555,7 +1555,7 @@
     "benchmarkVersion": "1.0",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:gdpx:kimi-k3-1-pro",
@@ -1572,7 +1572,7 @@
       "rawName": "Kimi K3.1 Pro"
     },
     "normalizedScore": 6.324696969696969,
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -1617,7 +1617,7 @@
     "benchmarkVersion": "1.0",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:gdpx:minimax-m3-1-flash",
@@ -1634,7 +1634,7 @@
       "rawName": "MiniMax M3.1 Flash"
     },
     "normalizedScore": 4.005909090909091,
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -1679,7 +1679,7 @@
     "benchmarkVersion": "1.0",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:gdpx:minimax-m4",
@@ -1696,7 +1696,7 @@
       "rawName": "MiniMax M4"
     },
     "normalizedScore": 5.289242424242425,
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -1741,7 +1741,7 @@
     "benchmarkVersion": "1.0",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:gdpx:muse-spark-open",
@@ -1758,7 +1758,7 @@
       "rawName": "Muse Spark Open"
     },
     "normalizedScore": 1.6700000000000002,
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -1803,7 +1803,7 @@
     "benchmarkVersion": "1.0",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:gdpx:muse-wonder",
@@ -1820,7 +1820,7 @@
       "rawName": "Muse Wonder"
     },
     "normalizedScore": 6.820454545454544,
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -1865,7 +1865,7 @@
     "benchmarkVersion": "1.0",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:gdpx:muse-wonder-full",
@@ -1882,7 +1882,7 @@
       "rawName": "Muse Wonder Full"
     },
     "normalizedScore": 8.996818181818183,
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -1927,7 +1927,7 @@
     "benchmarkVersion": "1.0",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:gdpx:qwen-3-8-max",
@@ -1944,7 +1944,7 @@
       "rawName": "Qwen 3.8 Max"
     },
     "normalizedScore": 3.465757575757576,
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -1989,7 +1989,7 @@
     "benchmarkVersion": "1.0",
     "evidenceIds": [
       "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:ac6f10f0c4eef2dc3025e40778fb09892aec8b587eb483bfd9725959816f74a7"
+      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:gdpx:qwen-4-max",
@@ -2006,7 +2006,7 @@
       "rawName": "Qwen 4 Max"
     },
     "normalizedScore": 7.440606060606061,
-    "observedAt": "2026-12-22T00:56:40.267Z",
+    "observedAt": "2026-12-22T02:08:17.399Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,

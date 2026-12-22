@@ -1,38 +1,148 @@
 {
-  "checkedAt": "2026-12-22T00:56:41.192Z",
+  "checkedAt": "2026-12-22T02:16:40.328Z",
   "schemaVersion": "source-change-report-v1",
   "sources": [
     {
-      "checkedAt": "2026-12-21T15:17:13.766Z",
+      "checkedAt": "2026-12-22T02:07:37.786Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-21T15:17:12.761Z",
+      "snapshotObservedAt": "2026-12-22T02:07:36.178Z",
       "sourceId": "agents-last-exam"
     },
     {
-      "checkedAt": "2026-12-21T15:17:36.010Z",
+      "checkedAt": "2026-12-22T02:07:57.844Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-21T15:17:33.398Z",
+      "snapshotObservedAt": "2026-12-22T02:07:55.223Z",
       "sourceId": "anthropic-releases"
     },
     {
-      "checkedAt": "2026-12-21T15:17:07.277Z",
+      "checkedAt": "2026-12-22T02:07:32.128Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-21T15:17:04.659Z",
+      "snapshotObservedAt": "2026-12-22T02:07:29.572Z",
       "sourceId": "arc-prize"
     },
     {
-      "checkedAt": "2026-12-21T15:16:25.733Z",
+      "checkedAt": "2026-12-22T02:16:29.609Z",
       "error": null,
       "findings": [
+        {
+          "benchmarkId": "aa-briefcase",
+          "detail": "264 -> 278; missing 4: [\"Inkling 2 Small\",null,\"reasoning\",null,null,null,null,1024000], [\"Kimi K3.1 Pro\",\"max\",\"reasoning\",null,null,null,null,1000000], [\"Solar Mini 4.5\",null,\"reasoning\",null,null,null,null,524288], [\"Tencent Hy4\",null,\"reasoning\",null,null,null,null,1048576]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "aa-calendarbench",
+          "detail": "45 -> 45; missing 2: [\"Inkling 2 Small\",null,\"reasoning\",\"Artificial Analysis Stirrup\",true,null,5,1024000], [\"Kimi K3.1 Pro\",\"max\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,5,1000000]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "aa-lcr",
+          "detail": "265 -> 266; missing 2: [\"Inkling 2 Small\",null,\"reasoning\",null,null,null,null,1024000], [\"Kimi K3.1 Pro\",\"max\",\"reasoning\",null,null,null,null,1000000]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "aa-omniscience",
+          "detail": "384 -> 410; missing 8: [\"Inkling 2 Small\",null,\"reasoning\",null,null,null,null,1024000], [\"Inkling 2 Small\",null,null,null,null,null,null,null], [\"Kimi K3.1 Pro\",\"max\",\"reasoning\",null,null,null,null,1000000], [\"Kimi K3.1 Pro\",\"max\",null,null,null,null,null,null], [\"Solar Mini 4.5\",null,\"reasoning\",null,null,null,null,524288], [\"Solar Mini 4.5\",null,null,null,null,null,null,null], [\"Tencent Hy4\",null,\"reasoning\",null,null,null,null,1048576], [\"Tencent Hy4\",null,null,null,null,null,null,null]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "artificial-analysis-intelligence-index",
+          "detail": "96 -> 109; missing 4: [\"Inkling 2 Small\",null,\"reasoning\",null,null,null,null,null], [\"Kimi K3.1 Pro\",\"max\",\"reasoning\",null,null,null,null,null], [\"Solar Mini 4.5\",null,\"reasoning\",null,null,null,null,null], [\"Tencent Hy4\",null,\"reasoning\",null,null,null,null,null]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "atlas-finance-aa",
+          "detail": "17 -> 27; missing 1: [\"Kimi K3.1 Pro\",\"max\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1000000]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "critpt",
+          "detail": "267 -> 268; missing 1: [\"Kimi K3.1 Pro\",\"max\",\"reasoning\",null,null,null,null,1000000]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "critpt-v2",
+          "detail": "85 -> 87; missing 4: [\"Inkling 2 Small\",null,\"reasoning\",\"Artificial Analysis Stirrup\",true,null,null,null], [\"Kimi K3.1 Pro\",\"max\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,null,null], [\"Solar Mini 4.5\",null,\"reasoning\",\"Artificial Analysis Stirrup\",true,null,null,null], [\"Tencent Hy4\",null,\"reasoning\",\"Artificial Analysis Stirrup\",true,null,null,null]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "critpt-v2",
+          "detail": "54 -> 57 included rows carried forward from earlier observations (30 of 87 observed in this snapshot)",
+          "kind": "retained-rows-increased"
+        },
+        {
+          "benchmarkId": "frontier-code-2-0",
+          "detail": "183 -> 196; missing 4: [\"Inkling 2 Small\",null,\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1024000], [\"Kimi K3.1 Pro\",\"max\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1000000], [\"Solar Mini 4.5\",null,\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,524288], [\"Tencent Hy4\",null,\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1048576]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "frontierphysics",
+          "detail": "105 -> 118; missing 4: [\"Inkling 2 Small\",null,\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1024000], [\"Kimi K3.1 Pro\",\"max\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1000000], [\"Solar Mini 4.5\",null,\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,524288], [\"Tencent Hy4\",null,\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1048576]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "gdp-pdf",
+          "detail": "102 -> 115; missing 4: [\"Inkling 2 Small\",null,\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1024000], [\"Kimi K3.1 Pro\",\"max\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"Solar Mini 4.5\",null,\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,524288], [\"Tencent Hy4\",null,\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1048576]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "gdpval-aa",
+          "detail": "216 -> 226; missing 2: [\"Inkling 2 Small\",null,\"reasoning\",null,null,null,null,1024000], [\"Kimi K3.1 Pro\",\"max\",\"reasoning\",null,null,null,null,1000000]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "hle-diamond",
+          "detail": "205 -> 218; missing 4: [\"Inkling 2 Small\",null,\"reasoning\",null,false,null,1,1024000], [\"Kimi K3.1 Pro\",\"max\",\"reasoning\",null,false,null,1,1000000], [\"Solar Mini 4.5\",null,\"reasoning\",null,false,null,1,524288], [\"Tencent Hy4\",null,\"reasoning\",null,false,null,1,1048576]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "humanitys-last-exam",
+          "detail": "265 -> 266; missing 2: [\"Inkling 2 Small\",null,\"reasoning\",null,null,null,null,1024000], [\"Kimi K3.1 Pro\",\"max\",\"reasoning\",null,null,null,null,1000000]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "mka",
+          "detail": "28 -> 38; missing 1: [\"Kimi K3.1 Pro\",\"max\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,1,1000000]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "scicode",
+          "detail": "190 -> 190; missing 2: [\"Inkling 2 Small\",null,\"reasoning\",null,null,null,null,1024000], [\"Kimi K3.1 Pro\",\"max\",\"reasoning\",null,null,null,null,1000000]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "tau3-banking",
+          "detail": "130 -> 130; missing 1: [\"Inkling 2 Small\",null,\"reasoning\",null,null,null,null,1024000]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "terminal-bench-2-1",
+          "detail": "139 -> 139; missing 1: [\"Inkling 2 Small\",null,\"reasoning\",null,null,null,null,1024000]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "terminal-bench-4-0",
+          "detail": "226 -> 226; missing 3: [\"Inkling 2 Small\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,1024000], [\"Kimi K3.1 Pro\",\"max\",\"reasoning\",\"mini-swe-agent\",true,null,3,1000000], [\"Tencent Hy4\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,1048576]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "terminal-bench-4-1",
+          "detail": "258 -> 271; missing 4: [\"Inkling 2 Small\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,1024000], [\"Kimi K3.1 Pro\",\"max\",\"reasoning\",\"mini-swe-agent\",true,null,3,1000000], [\"Solar Mini 4.5\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,524288], [\"Tencent Hy4\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,1048576]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "terminal-bench-science",
+          "detail": "195 -> 208; missing 4: [\"Inkling 2 Small\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,1024000], [\"Kimi K3.1 Pro\",\"max\",\"reasoning\",\"mini-swe-agent\",true,null,3,1000000], [\"Solar Mini 4.5\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,524288], [\"Tencent Hy4\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,1048576]",
+          "kind": "profiles-lost"
+        },
         {
           "benchmarkId": "aa-3d",
           "detail": "https://artificialanalysis.ai/evaluations/aa-3d",
@@ -587,7 +697,7 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-21T15:15:33.651Z",
+      "snapshotObservedAt": "2026-12-22T02:14:39.894Z",
       "sourceId": "artificial-analysis"
     },
     {
@@ -600,57 +710,57 @@
       "sourceId": "biobasicsbench"
     },
     {
-      "checkedAt": "2026-12-21T15:17:42.629Z",
+      "checkedAt": "2026-12-22T02:08:04.183Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-21T15:17:41.720Z",
+      "snapshotObservedAt": "2026-12-22T02:08:03.220Z",
       "sourceId": "cwe-bench"
     },
     {
-      "checkedAt": "2026-12-21T15:16:31.684Z",
+      "checkedAt": "2026-12-22T02:06:58.812Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-21T15:16:31.362Z",
+      "snapshotObservedAt": "2026-12-22T02:06:58.455Z",
       "sourceId": "deepswe"
     },
     {
-      "checkedAt": "2026-12-21T15:17:03.026Z",
+      "checkedAt": "2026-12-22T02:16:40.328Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-21T15:17:01.227Z",
+      "snapshotObservedAt": "2026-12-22T02:16:38.486Z",
       "sourceId": "epoch-ai"
     },
     {
-      "checkedAt": "2026-12-21T15:16:39.735Z",
+      "checkedAt": "2026-12-22T02:07:06.396Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-21T15:16:39.269Z",
+      "snapshotObservedAt": "2026-12-22T02:07:06.090Z",
       "sourceId": "frontier-code"
     },
     {
-      "checkedAt": "2026-12-21T15:16:44.941Z",
+      "checkedAt": "2026-12-22T02:07:11.458Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-21T15:16:41.003Z",
+      "snapshotObservedAt": "2026-12-22T02:07:07.636Z",
       "sourceId": "frontier-swe"
     },
     {
-      "checkedAt": "2026-12-21T15:17:49.391Z",
+      "checkedAt": "2026-12-22T02:08:10.715Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-21T15:17:47.350Z",
+      "snapshotObservedAt": "2026-12-22T02:08:08.786Z",
       "sourceId": "gbench"
     },
     {
@@ -663,25 +773,25 @@
       "sourceId": "google-releases"
     },
     {
-      "checkedAt": "2026-12-21T15:16:30.057Z",
+      "checkedAt": "2026-12-22T02:06:57.159Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-21T15:16:28.559Z",
+      "snapshotObservedAt": "2026-12-22T02:06:55.971Z",
       "sourceId": "livebench"
     },
     {
-      "checkedAt": "2026-12-21T15:16:34.845Z",
+      "checkedAt": "2026-12-22T02:07:01.793Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-21T15:16:32.888Z",
+      "snapshotObservedAt": "2026-12-22T02:07:00.009Z",
       "sourceId": "maxxbench"
     },
     {
-      "checkedAt": "2026-12-21T15:17:36.010Z",
+      "checkedAt": "2026-12-22T02:07:57.844Z",
       "error": null,
       "findings": [],
       "inventory": [],
@@ -699,34 +809,34 @@
       "sourceId": "scale-ai4sci-bench"
     },
     {
-      "checkedAt": "2026-12-21T15:17:51.140Z",
+      "checkedAt": "2026-12-22T02:08:12.537Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-21T15:17:50.631Z",
+      "snapshotObservedAt": "2026-12-22T02:08:11.931Z",
       "sourceId": "scale-rsi-bench"
     },
     {
-      "checkedAt": "2026-12-21T15:16:36.993Z",
+      "checkedAt": "2026-12-22T02:07:03.852Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-21T15:16:36.047Z",
+      "snapshotObservedAt": "2026-12-22T02:07:02.989Z",
       "sourceId": "scale-swe-atlas"
     },
     {
-      "checkedAt": "2026-12-22T00:56:41.192Z",
+      "checkedAt": "2026-12-22T02:08:18.296Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-22T00:56:40.267Z",
+      "snapshotObservedAt": "2026-12-22T02:08:17.399Z",
       "sourceId": "semianalysis-gdpx"
     },
     {
-      "checkedAt": "2026-12-21T15:16:47.439Z",
+      "checkedAt": "2026-12-22T02:07:12.886Z",
       "error": null,
       "findings": [
         {
@@ -908,11 +1018,11 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-21T15:16:46.177Z",
+      "snapshotObservedAt": "2026-12-22T02:07:12.671Z",
       "sourceId": "surge-chartography"
     },
     {
-      "checkedAt": "2026-12-21T15:16:50.104Z",
+      "checkedAt": "2026-12-22T02:07:14.510Z",
       "error": null,
       "findings": [
         {
@@ -1094,11 +1204,11 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-21T15:16:49.868Z",
+      "snapshotObservedAt": "2026-12-22T02:07:14.287Z",
       "sourceId": "surge-complex-constraints"
     },
     {
-      "checkedAt": "2026-12-21T15:16:51.697Z",
+      "checkedAt": "2026-12-22T02:07:16.142Z",
       "error": null,
       "findings": [
         {
@@ -1280,11 +1390,11 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-21T15:16:51.477Z",
+      "snapshotObservedAt": "2026-12-22T02:07:15.925Z",
       "sourceId": "surge-corecraft"
     },
     {
-      "checkedAt": "2026-12-21T15:17:54.290Z",
+      "checkedAt": "2026-12-22T02:08:15.992Z",
       "error": null,
       "findings": [
         {
@@ -1466,11 +1576,11 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-21T15:17:54.067Z",
+      "snapshotObservedAt": "2026-12-22T02:08:15.723Z",
       "sourceId": "surge-dayjob-accounting"
     },
     {
-      "checkedAt": "2026-12-21T15:16:54.909Z",
+      "checkedAt": "2026-12-22T02:07:19.330Z",
       "error": null,
       "findings": [
         {
@@ -1652,11 +1762,11 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-21T15:16:54.678Z",
+      "snapshotObservedAt": "2026-12-22T02:07:19.093Z",
       "sourceId": "surge-dayjob-finance"
     },
     {
-      "checkedAt": "2026-12-21T15:16:56.493Z",
+      "checkedAt": "2026-12-22T02:07:20.898Z",
       "error": null,
       "findings": [
         {
@@ -1838,11 +1948,11 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-21T15:16:56.256Z",
+      "snapshotObservedAt": "2026-12-22T02:07:20.676Z",
       "sourceId": "surge-dayjob-healthcare"
     },
     {
-      "checkedAt": "2026-12-21T15:17:40.361Z",
+      "checkedAt": "2026-12-22T02:08:01.875Z",
       "error": null,
       "findings": [
         {
@@ -2024,11 +2134,11 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-21T15:17:40.120Z",
+      "snapshotObservedAt": "2026-12-22T02:08:01.652Z",
       "sourceId": "surge-dayjob-law"
     },
     {
-      "checkedAt": "2026-12-21T15:16:58.101Z",
+      "checkedAt": "2026-12-22T02:07:22.553Z",
       "error": null,
       "findings": [
         {
@@ -2210,11 +2320,11 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-21T15:16:57.872Z",
+      "snapshotObservedAt": "2026-12-22T02:07:22.302Z",
       "sourceId": "surge-dayjob-tax"
     },
     {
-      "checkedAt": "2026-12-21T15:16:59.760Z",
+      "checkedAt": "2026-12-22T02:07:24.282Z",
       "error": null,
       "findings": [
         {
@@ -2396,11 +2506,11 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-21T15:16:59.508Z",
+      "snapshotObservedAt": "2026-12-22T02:07:24.065Z",
       "sourceId": "surge-gdp-xlsx"
     },
     {
-      "checkedAt": "2026-12-21T15:16:53.325Z",
+      "checkedAt": "2026-12-22T02:07:17.725Z",
       "error": null,
       "findings": [
         {
@@ -2582,22 +2692,32 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-21T15:16:53.077Z",
+      "snapshotObservedAt": "2026-12-22T02:07:17.500Z",
       "sourceId": "surge-riemann"
     },
     {
-      "checkedAt": "2026-12-21T15:17:46.136Z",
+      "checkedAt": "2026-12-22T02:08:07.579Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-21T15:17:43.828Z",
+      "snapshotObservedAt": "2026-12-22T02:08:05.368Z",
       "sourceId": "terminal-bench"
     },
     {
-      "checkedAt": "2026-12-21T15:17:30.092Z",
+      "checkedAt": "2026-12-22T02:07:51.815Z",
       "error": null,
       "findings": [
+        {
+          "benchmarkId": "mysterymechanism",
+          "detail": "40 -> 42; missing 1: [\"amazon/ergo-1.0-2026-12-11\",\"max\",null,null,null,null,null,null]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "web-search",
+          "detail": "16 -> 19; missing 5: [\"anthropic/claude-fable-5-exa\",\"max\",null,\"Exa\",null,null,null,null], [\"google/gemini-3.5-flash-exa\",\"high\",null,\"Exa\",null,null,null,null], [\"grok/grok-4.5-exa\",\"high\",null,\"Exa\",null,null,null,null], [\"openai/gpt-5.6-sol-exa\",\"max\",null,\"Exa\",null,null,null,null], [\"openai/gpt-5.6-sol-keenable\",\"max\",null,\"Keenable\",null,null,null,null]",
+          "kind": "profiles-lost"
+        },
         {
           "benchmarkId": "aime",
           "detail": "https://www.vals.ai/benchmarks/aime",
@@ -3572,7 +3692,7 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-21T15:17:15.286Z",
+      "snapshotObservedAt": "2026-12-22T02:07:39.343Z",
       "sourceId": "vals-ai"
     },
     {
@@ -3585,12 +3705,12 @@
       "sourceId": "xai-releases"
     },
     {
-      "checkedAt": "2026-12-21T15:17:11.470Z",
+      "checkedAt": "2026-12-22T02:07:34.839Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-21T15:17:08.590Z",
+      "snapshotObservedAt": "2026-12-22T02:07:33.513Z",
       "sourceId": "zapier-automationbench"
     }
   ]

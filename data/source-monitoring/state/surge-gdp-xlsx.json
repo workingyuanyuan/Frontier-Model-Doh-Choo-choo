@@ -97,7 +97,7 @@
       "version": null
     }
   ],
-  "checkedAt": "2026-12-21T15:16:59.760Z",
+  "checkedAt": "2026-12-22T02:07:24.282Z",
   "evidence": {
     "artifactPath": "artifacts/sha256/17/1724352c95861e9202e469f19d787efef5b460b1c29e3c6d668b6cb65769aac2.html",
     "byteLength": 1410164,
@@ -109,7 +109,7 @@
     },
     "method": "DOM",
     "requestUrl": "https://surgehq.ai/benchmarks",
-    "retrievedAt": "2026-12-21T15:16:59.760Z",
+    "retrievedAt": "2026-12-22T02:07:24.282Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:1724352c95861e9202e469f19d787efef5b460b1c29e3c6d668b6cb65769aac2",
     "sourceId": "surge-gdp-xlsx"
@@ -248,7 +248,7 @@
         "versions": ["(unknown)"]
       }
     ],
-    "observedAt": "2026-12-21T15:16:59.508Z",
+    "observedAt": "2026-12-22T02:07:24.065Z",
     "sourceId": "surge-gdp-xlsx"
   }
 }

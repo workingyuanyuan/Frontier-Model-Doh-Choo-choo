@@ -1,6 +1,6 @@
 {
   "catalog": null,
-  "checkedAt": "2026-12-21T15:17:07.277Z",
+  "checkedAt": "2026-12-22T02:07:32.128Z",
   "evidence": null,
   "schemaVersion": "source-monitor-state-v1",
   "snapshot": {
@@ -8,7 +8,7 @@
       {
         "id": "arc-agi-2",
         "includedRetainedRows": 0,
-        "includedRows": 325,
+        "includedRows": 335,
         "metrics": ["score:fraction:true"],
         "models": [
           "alibaba-qwen3-8-27b",
@@ -23,8 +23,10 @@
           "anthropic-claude-opus-4-8",
           "anthropic-claude-opus-5",
           "anthropic-claude-opus-5-5",
+          "anthropic-claude-opus-5-6",
           "anthropic-claude-sonnet-4-6",
           "anthropic-claude-sonnet-5-5",
+          "anthropic-claude-sonnet-5-6",
           "deepseek-deepseek-v4-1-flash-1017",
           "deepseek-deepseek-v4-1-flash-1214",
           "deepseek-deepseek-v4-flash",
@@ -127,6 +129,11 @@
           "[\"Claude Opus 5.5 (Max)\",\"max\",null,null,null,null,null,null]",
           "[\"Claude Opus 5.5 (Medium)\",\"medium\",null,null,null,null,null,null]",
           "[\"Claude Opus 5.5 (XHigh)\",\"xhigh\",null,null,null,null,null,null]",
+          "[\"Claude Opus 5.6 (High)\",\"high\",null,null,null,null,null,null]",
+          "[\"Claude Opus 5.6 (Low)\",\"low\",null,null,null,null,null,null]",
+          "[\"Claude Opus 5.6 (Max)\",\"max\",null,null,null,null,null,null]",
+          "[\"Claude Opus 5.6 (Medium)\",\"medium\",null,null,null,null,null,null]",
+          "[\"Claude Opus 5.6 (XHigh)\",\"xhigh\",null,null,null,null,null,null]",
           "[\"Claude Sonnet 3.7 (16K)\",null,null,null,null,null,null,null]",
           "[\"Claude Sonnet 3.7 (1K)\",null,null,null,null,null,null,null]",
           "[\"Claude Sonnet 3.7 (8K)\",null,null,null,null,null,null,null]",
@@ -146,6 +153,11 @@
           "[\"Claude Sonnet 5.5 (Low)\",\"low\",null,null,null,null,null,null]",
           "[\"Claude Sonnet 5.5 (Medium)\",\"medium\",null,null,null,null,null,null]",
           "[\"Claude Sonnet 5.5 (XHigh)\",\"xhigh\",null,null,null,null,null,null]",
+          "[\"Claude Sonnet 5.6 (High)\",\"high\",null,null,null,null,null,null]",
+          "[\"Claude Sonnet 5.6 (Low)\",\"low\",null,null,null,null,null,null]",
+          "[\"Claude Sonnet 5.6 (Max)\",\"max\",null,null,null,null,null,null]",
+          "[\"Claude Sonnet 5.6 (Medium)\",\"medium\",null,null,null,null,null,null]",
+          "[\"Claude Sonnet 5.6 (XHigh)\",\"xhigh\",null,null,null,null,null,null]",
           "[\"Codex Mini (Latest)\",null,null,null,null,null,null,null]",
           "[\"DeepSeek R1 (05/28)\",null,null,null,null,null,null,null]",
           "[\"DeepSeek R1\",null,null,null,null,null,null,null]",
@@ -462,6 +474,11 @@
           "Claude Opus 5.5 (Max)",
           "Claude Opus 5.5 (Medium)",
           "Claude Opus 5.5 (XHigh)",
+          "Claude Opus 5.6 (High)",
+          "Claude Opus 5.6 (Low)",
+          "Claude Opus 5.6 (Max)",
+          "Claude Opus 5.6 (Medium)",
+          "Claude Opus 5.6 (XHigh)",
           "Claude Sonnet 3.7",
           "Claude Sonnet 3.7 (16K)",
           "Claude Sonnet 3.7 (1K)",
@@ -481,6 +498,11 @@
           "Claude Sonnet 5.5 (Low)",
           "Claude Sonnet 5.5 (Medium)",
           "Claude Sonnet 5.5 (XHigh)",
+          "Claude Sonnet 5.6 (High)",
+          "Claude Sonnet 5.6 (Low)",
+          "Claude Sonnet 5.6 (Max)",
+          "Claude Sonnet 5.6 (Medium)",
+          "Claude Sonnet 5.6 (XHigh)",
           "Codex Mini (Latest)",
           "DeepSeek R1",
           "DeepSeek R1 (05/28)",
@@ -740,12 +762,12 @@
           "o4-mini (Low)",
           "o4-mini (Medium)"
         ],
-        "rows": 333,
+        "rows": 343,
         "sourceUrls": ["https://arcprize.org/leaderboard"],
         "versions": ["ARC-AGI-2-v2_Semi_Private"]
       }
     ],
-    "observedAt": "2026-12-21T15:17:04.659Z",
+    "observedAt": "2026-12-22T02:07:29.572Z",
     "sourceId": "arc-prize"
   }
 }
