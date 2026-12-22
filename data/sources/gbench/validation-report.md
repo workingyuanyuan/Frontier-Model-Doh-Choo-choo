@@ -1,8 +1,8 @@
 # GBENCH acquisition validation
 
 - Source https://gertlabs.com/rankings?mode=agentic_coding; data https://gertlabs.com/api/v1/global/rankings?mode=agentic_coding&limit=500
-- Observed 2026-12-21T15:17:47.350Z
-- Evidence `sha256:57cf407b2d217bbbe9ae14124c4bd69930653adc33ee1fd792d19644098c72e5`
+- Observed 2026-12-22T02:08:08.786Z
+- Evidence `sha256:4f834b14eec6bbe48ca0c481f0caf75f15fea81ca31576f36e32038ec7cbc6b2`
 - Ranked rows 112; rendered Agentic Coding rows 100 (the page shows the first 100); non-model rows excluded 2 (custom/human, baseline/random); rows without a published score 0 (none); candidates 110; resolved identities 76.
 - Only the Agentic Coding GScore is scored, as `gbench-agentic-coding` (2026-11-21 user decision). The combined, one-shot and decision-making scores remain in the raw artifact.
 - GScore is published on 0–1 and multiplied by 100. It is a relative score: population-adjusted percentiles against the other ranked models, so earlier models move when models or games are added. GBENCH publishes no benchmark version, so `benchmarkVersion` is null.
@@ -176,7 +176,7 @@ This tagged section is generated deterministically for `gbench`. Raw `profile.ef
 | moonshot/kimi-k3.1-pro | `gbench:gbench-agentic-coding:moonshot-kimi-k3-1-pro` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:kimi-k3-1-pro |
 | nvidia/nemotron-3.5-super-vl | `gbench:gbench-agentic-coding:nvidia-nemotron-3-5-super-vl` | — | `high` | arc-prize | arc-prize:arc-agi-2:nvidia-nemotron-3-5-super-vl-120b-a12b-high:arc-agi-2-v2-semi-private |
 | openai/gpt-5.2-codex | `gbench:gbench-agentic-coding:openai-gpt-5-2-codex` | — | `xhigh` | artificial-analysis | artificial-analysis:aa-lcr:gpt-5-2-codex |
-| openai/gpt-5.3-codex | `gbench:gbench-agentic-coding:openai-gpt-5-3-codex` | — | `xhigh` | vals-ai | vals-ai:ioi:openai-gpt-5-3-codex |
+| openai/gpt-5.3-codex | `gbench:gbench-agentic-coding:openai-gpt-5-3-codex` | — | `xhigh` | artificial-analysis | artificial-analysis:aa-briefcase:gpt-5-3-codex |
 | openai/gpt-5.4 | `gbench:gbench-agentic-coding:openai-gpt-5-4` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:gpt-5-4-xhigh:arc-agi-2-v2-semi-private |
 | openai/gpt-5.5 | `gbench:gbench-agentic-coding:openai-gpt-5-5` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:gpt-5-5-2026-04-22-thinking-xhigh:arc-agi-2-v2-semi-private |
 | openai/gpt-5.6-luna | `gbench:gbench-agentic-coding:openai-gpt-5-6-luna` | — | `max` | arc-prize | arc-prize:arc-agi-2:openai-gpt-5-6-luna-max:arc-agi-2-v2-semi-private |

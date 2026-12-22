@@ -1,6 +1,6 @@
 {
   "catalog": null,
-  "checkedAt": "2026-12-21T15:16:39.735Z",
+  "checkedAt": "2026-12-22T02:07:06.396Z",
   "evidence": null,
   "schemaVersion": "source-monitor-state-v1",
   "snapshot": {
@@ -249,7 +249,7 @@
       {
         "id": "frontier-code-2-0",
         "includedRetainedRows": 0,
-        "includedRows": 153,
+        "includedRows": 163,
         "metrics": ["weighted-rubric-score:percent:true"],
         "models": [
           "anthropic-claude-fable-5-1",
@@ -258,7 +258,9 @@
           "anthropic-claude-opus-4-8",
           "anthropic-claude-opus-5",
           "anthropic-claude-opus-5-5",
+          "anthropic-claude-opus-5-6",
           "anthropic-claude-sonnet-5-5",
+          "anthropic-claude-sonnet-5-6",
           "cognition-swe-2-1",
           "cognition-swe-2-flash",
           "deepseek-deepseek-v4-1-flash-1017",
@@ -324,11 +326,21 @@
           "[\"Claude Opus 5.5\",\"max\",null,\"Claude Code\",null,null,null,null]",
           "[\"Claude Opus 5.5\",\"medium\",null,\"Claude Code\",null,null,null,null]",
           "[\"Claude Opus 5.5\",\"xhigh\",null,\"Claude Code\",null,null,null,null]",
+          "[\"Claude Opus 5.6\",\"high\",null,\"Claude Code\",null,null,null,null]",
+          "[\"Claude Opus 5.6\",\"low\",null,\"Claude Code\",null,null,null,null]",
+          "[\"Claude Opus 5.6\",\"max\",null,\"Claude Code\",null,null,null,null]",
+          "[\"Claude Opus 5.6\",\"medium\",null,\"Claude Code\",null,null,null,null]",
+          "[\"Claude Opus 5.6\",\"xhigh\",null,\"Claude Code\",null,null,null,null]",
           "[\"Claude Sonnet 5.5\",\"high\",null,\"Claude Code\",null,null,null,null]",
           "[\"Claude Sonnet 5.5\",\"low\",null,\"Claude Code\",null,null,null,null]",
           "[\"Claude Sonnet 5.5\",\"max\",null,\"Claude Code\",null,null,null,null]",
           "[\"Claude Sonnet 5.5\",\"medium\",null,\"Claude Code\",null,null,null,null]",
           "[\"Claude Sonnet 5.5\",\"xhigh\",null,\"Claude Code\",null,null,null,null]",
+          "[\"Claude Sonnet 5.6\",\"high\",null,\"Claude Code\",null,null,null,null]",
+          "[\"Claude Sonnet 5.6\",\"low\",null,\"Claude Code\",null,null,null,null]",
+          "[\"Claude Sonnet 5.6\",\"max\",null,\"Claude Code\",null,null,null,null]",
+          "[\"Claude Sonnet 5.6\",\"medium\",null,\"Claude Code\",null,null,null,null]",
+          "[\"Claude Sonnet 5.6\",\"xhigh\",null,\"Claude Code\",null,null,null,null]",
           "[\"DeepSeek V4.1 Flash 1017\",\"high\",null,\"Devin CLI\",null,null,null,null]",
           "[\"DeepSeek V4.1 Flash 1017\",\"low\",null,\"Devin CLI\",null,null,null,null]",
           "[\"DeepSeek V4.1 Flash 1017\",\"max\",null,\"Devin CLI\",null,null,null,null]",
@@ -450,7 +462,9 @@
           "Claude Opus 4.8",
           "Claude Opus 5",
           "Claude Opus 5.5",
+          "Claude Opus 5.6",
           "Claude Sonnet 5.5",
+          "Claude Sonnet 5.6",
           "DeepSeek V4.1 Flash 1017",
           "GLM 5.3",
           "GLM 5.3 Flash",
@@ -482,12 +496,12 @@
           "SWE-2 Flash",
           "SWE-2.1"
         ],
-        "rows": 153,
+        "rows": 163,
         "sourceUrls": ["https://cognition.com/frontiercode"],
         "versions": ["2.0"]
       }
     ],
-    "observedAt": "2026-12-21T15:16:39.269Z",
+    "observedAt": "2026-12-22T02:07:06.090Z",
     "sourceId": "frontier-code"
   }
 }

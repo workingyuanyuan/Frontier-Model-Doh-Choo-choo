@@ -1,7 +1,7 @@
 # Vals AI acquisition validation
 
-- Index evidence: `sha256:79730517327ab0feccba19e83cf5b1fc18ec5012669baedcc8dbacf542d33273`
-- Observed at: 2026-12-21T15:17:15.286Z
+- Index evidence: `sha256:27e64bced81a359f826ace39380bc5cc5f1571aac1e48c7370a3df0c0ff1a5f3`
+- Observed at: 2026-12-22T02:07:39.343Z
 
 ## Exact counts
 
@@ -10,23 +10,23 @@
 | Benchmark slugs discovered from index | 77 |
 | Approved pages captured without an index link | 1 |
 | Benchmark pages with BenchmarkView data | 72 |
-| CandidateResults | 4112 |
-| Included CandidateResults | 2354 |
-| Excluded CandidateResults | 1758 |
+| CandidateResults | 4167 |
+| Included CandidateResults | 2378 |
+| Excluded CandidateResults | 1789 |
 | Non-percent raw scores retained without normalization | 17 |
-| CostRecords retained | 3954 |
-| Included vals_index CostRecords | 36 |
-| Canonically unresolved rows | 1882 |
-| Distinct canonically unresolved models | 277 |
+| CostRecords retained | 4009 |
+| Included vals_index CostRecords | 38 |
+| Canonically unresolved rows | 1888 |
+| Distinct canonically unresolved models | 283 |
 
 ## Per-page completeness
 
 | Slug | Parsed overall rows | Scoring status |
 |---|---:|---|
-| `a2j` | 25 | APPROVED |
+| `a2j` | 27 | APPROVED |
 | `aime` | 96 | EXCLUDED |
-| `autoform_hard` | 11 | APPROVED |
-| `biomysterybench` | 39 | EXCLUDED |
+| `autoform_hard` | 13 | APPROVED |
+| `biomysterybench` | 41 | EXCLUDED |
 | `case_law_v2` | 54 | EXCLUDED |
 | `claimbench` | 41 | APPROVED |
 | `code-migration` | 79 | APPROVED |
@@ -37,26 +37,26 @@
 | `community/salesbench` | 28 | APPROVED |
 | `corp_fin_v2` | 134 | APPROVED |
 | `cua_bench` | 9 | EXCLUDED |
-| `cua_work` | 7 | APPROVED |
+| `cua_work` | 9 | APPROVED |
 | `cyber` | 50 | APPROVED |
 | `cyber_offense` | 0 | EXCLUDED |
 | `emb` | 77 | APPROVED |
-| `emb-v1-1` | 57 | EXCLUDED |
+| `emb-v1-1` | 59 | EXCLUDED |
 | `fabv2` | 81 | APPROVED |
-| `fabv2-1` | 56 | EXCLUDED |
-| `finance_index` | 55 | EXCLUDED |
+| `fabv2-1` | 58 | EXCLUDED |
+| `finance_index` | 57 | EXCLUDED |
 | `financial-coaching-bench` | 28 | EXCLUDED |
 | `gpqa` | 138 | APPROVED |
 | `harness-benchmark` | 9 | EXCLUDED |
-| `hlab` | 54 | APPROVED |
+| `hlab` | 56 | APPROVED |
 | `hlab-v1` | 81 | EXCLUDED |
-| `immigration` | 27 | EXCLUDED |
+| `immigration` | 29 | EXCLUDED |
 | `inference_provider` | 0 | EXCLUDED |
-| `ioi` | 50 | APPROVED |
+| `ioi` | 52 | APPROVED |
 | `lcb` | 143 | APPROVED |
 | `legal_bench` | 154 | APPROVED |
-| `legal_index` | 47 | EXCLUDED |
-| `legal_research` | 50 | APPROVED |
+| `legal_index` | 49 | EXCLUDED |
+| `legal_research` | 52 | APPROVED |
 | `legal_research_v1` | 108 | EXCLUDED |
 | `math500` | 60 | EXCLUDED |
 | `medcode` | 110 | APPROVED |
@@ -68,39 +68,39 @@
 | `mmmu` | 93 | EXCLUDED |
 | `mortgage_tax` | 98 | EXCLUDED |
 | `multilingual-healthcare-tts` | 18 | EXCLUDED |
-| `mysterymechanism` | 40 | EXCLUDED |
+| `mysterymechanism` | 42 | EXCLUDED |
 | `poker_agent` | 17 | EXCLUDED |
-| `programbench` | 69 | APPROVED |
+| `programbench` | 71 | APPROVED |
 | `proof_bench` | 57 | APPROVED |
-| `public-benefits-bench` | 52 | APPROVED |
+| `public-benefits-bench` | 54 | APPROVED |
 | `public-benefits-bench-v1` | 13 | EXCLUDED |
 | `rctbench` | 20 | APPROVED |
-| `robo_bench` | 31 | EXCLUDED |
+| `robo_bench` | 35 | EXCLUDED |
 | `rsi_index` | 0 | EXCLUDED |
 | `sage` | 32 | EXCLUDED |
-| `science_index` | 33 | EXCLUDED |
-| `skillsbench` | 37 | APPROVED |
+| `science_index` | 35 | EXCLUDED |
+| `skillsbench` | 39 | APPROVED |
 | `srebench` | 40 | EXCLUDED |
 | `swarm_speed` | 0 | EXCLUDED |
 | `swebench` | 88 | APPROVED |
-| `swebench-multimodal` | 25 | EXCLUDED |
-| `tax_agent_bench` | 101 | EXCLUDED |
+| `swebench-multimodal` | 27 | EXCLUDED |
+| `tax_agent_bench` | 103 | EXCLUDED |
 | `tax_eval_v2` | 145 | APPROVED |
 | `terminal-bench-2` | 67 | EXCLUDED |
 | `terminal-bench-2-1` | 76 | APPROVED |
 | `terminal-bench-4` | 75 | APPROVED |
-| `terminal-bench-4-1` | 46 | APPROVED |
-| `terminal-bench-science` | 52 | EXCLUDED |
+| `terminal-bench-4-1` | 48 | APPROVED |
+| `terminal-bench-science` | 54 | EXCLUDED |
 | `time_horizon_index` | 13 | EXCLUDED |
-| `vals_index` | 37 | EXCLUDED |
+| `vals_index` | 39 | EXCLUDED |
 | `vals_multimodal_index` | 33 | EXCLUDED |
 | `vals_router_index` | 0 | EXCLUDED |
 | `vcb-1-100` | 26 | EXCLUDED |
-| `vcb-1-100-v1-1` | 13 | APPROVED |
+| `vcb-1-100-v1-1` | 15 | APPROVED |
 | `vibe-code-v1-1` | 134 | APPROVED |
-| `vibe-code-v1-1-1` | 60 | APPROVED |
+| `vibe-code-v1-1-1` | 62 | APPROVED |
 | `voice-code-bench` | 20 | EXCLUDED |
-| `web_search` | 16 | EXCLUDED |
+| `web_search` | 19 | EXCLUDED |
 
 Every parsed page passed the strict `metadata.total_models === Object.keys(tasks.overall).length` check.
 
@@ -296,14 +296,19 @@ Effort uses the first source-declared value (`reasoning_effort`, otherwise `comp
 - anthropic/claude-opus-5-5-medium-pi
 - anthropic/claude-opus-5-5-parallel-advanced
 - anthropic/claude-opus-5-5-parallel-fast
+- anthropic/claude-opus-5-5-perplexity-fast
 - anthropic/claude-opus-5-5-range
 - anthropic/claude-opus-5-5::low
 - anthropic/claude-opus-5-5::max
+- anthropic/claude-opus-5-6::low
+- anthropic/claude-opus-5-6::max
 - anthropic/claude-sonnet-4-20250514
 - anthropic/claude-sonnet-4-20250514-thinking
 - anthropic/claude-sonnet-4-5-20250929
 - anthropic/claude-sonnet-4-5-20250929-thinking
 - anthropic/claude-sonnet-4-6-claude-code
+- anthropic/claude-sonnet-5-6::low
+- anthropic/claude-sonnet-5-6::max
 - anthropic/claude-sonnet-5-range
 - arcee-ai/trinity-large-thinking
 - aristotle/aristotle
@@ -384,6 +389,7 @@ Effort uses the first source-declared value (`reasoning_effort`, otherwise `comp
 - google/gemini-4-neon-medium-antigravity
 - google/gemini-4-neon-medium-opencode
 - google/gemini-4-neon-medium-pi
+- google/gemini-4-neon-xhigh-perplexity-fast
 - google/gemini-4-neon::high
 - google/gemini-4-neon::low
 - grok/grok-2-1212
@@ -576,9 +582,9 @@ The N3a user ruling remains authoritative. The deferred multimodal watchlist inc
 | Check | Previous | Refreshed | Delta |
 |---|---:|---:|---:|
 | Benchmark slugs discovered from index | 77 | 77 | +0 |
-| CandidateResults | 4109 | 4112 | +3 |
-| CostRecords retained | 3951 | 3954 | +3 |
-| Canonically unresolved rows | 1880 | 1882 | +2 |
+| CandidateResults | 4112 | 4167 | +55 |
+| CostRecords retained | 3954 | 4009 | +55 |
+| Canonically unresolved rows | 1882 | 1888 | +6 |
 
 Previous content-addressed artifacts remain preserved; this report compares the prior tracked snapshot with the refreshed snapshot.
 

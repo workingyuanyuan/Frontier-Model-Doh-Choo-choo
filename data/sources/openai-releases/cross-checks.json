@@ -2294,24 +2294,24 @@
     "sha256": "sha256:b408dbffdabb64f17648ddb4e6b1cae2a0765f8010bd80924a3ae20b853dff8a",
     "sourceId": "anthropic-releases"
   },
-  "cursorFallbackNote": "Cursor's live chart now shows CursorBench 4.1 (sha256:a7bd997f48badfed7be421e28c5151498288be8dbe0b85c22571d2bcf41008fe, retrieved 2026-12-21T15:17:33.398Z). CursorBench 4.0 rows are cross-checked against the last reviewed 4.0 capture (sha256:b408dbffdabb64f17648ddb4e6b1cae2a0765f8010bd80924a3ae20b853dff8a, retrieved 2026-11-18T04:58:48.889Z).",
+  "cursorFallbackNote": "Cursor's live chart now shows CursorBench 4.1 (sha256:e6beaa9c9aa9404441b2d9e2fcdadaff1248199e0cf0bc181a2a8c89d31b294d, retrieved 2026-12-22T02:07:55.223Z). CursorBench 4.0 rows are cross-checked against the last reviewed 4.0 capture (sha256:b408dbffdabb64f17648ddb4e6b1cae2a0765f8010bd80924a3ae20b853dff8a, retrieved 2026-11-18T04:58:48.889Z).",
   "liveCursorEvidence": {
-    "artifactPath": "artifacts/sha256/a7/a7bd997f48badfed7be421e28c5151498288be8dbe0b85c22571d2bcf41008fe.html",
-    "byteLength": 257010,
+    "artifactPath": "artifacts/sha256/e6/e6beaa9c9aa9404441b2d9e2fcdadaff1248199e0cf0bc181a2a8c89d31b294d.html",
+    "byteLength": 263269,
     "finalUrl": "https://prod.cursor.com/evals",
-    "id": "sha256:a7bd997f48badfed7be421e28c5151498288be8dbe0b85c22571d2bcf41008fe",
+    "id": "sha256:e6beaa9c9aa9404441b2d9e2fcdadaff1248199e0cf0bc181a2a8c89d31b294d",
     "mediaType": "text/html",
     "metadata": {
       "scope": "Organizer cross-check; visible chart aria-label score/effort pairs"
     },
     "method": "DOM",
     "requestUrl": "https://prod.cursor.com/evals",
-    "retrievedAt": "2026-12-21T15:17:33.398Z",
+    "retrievedAt": "2026-12-22T02:07:55.223Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:a7bd997f48badfed7be421e28c5151498288be8dbe0b85c22571d2bcf41008fe",
+    "sha256": "sha256:e6beaa9c9aa9404441b2d9e2fcdadaff1248199e0cf0bc181a2a8c89d31b294d",
     "sourceId": "anthropic-releases"
   },
-  "observedAt": "2026-12-21T15:17:33.398Z",
+  "observedAt": "2026-12-22T02:07:55.223Z",
   "references": [
     {
       "evidence": [
@@ -2329,7 +2329,7 @@
           },
           "method": "DOM",
           "requestUrl": "https://deepswe.datacurve.ai/",
-          "retrievedAt": "2026-12-21T15:16:31.362Z",
+          "retrievedAt": "2026-12-22T02:06:58.455Z",
           "schemaVersion": "evidence-record-v1",
           "sha256": "sha256:4ad6365bf7625f9fe176a5c6c709855ecaa74d3c829dadfb407546d0aefcfae2",
           "sourceId": "deepswe"
@@ -2349,7 +2349,7 @@
           },
           "method": "API_RESPONSE",
           "requestUrl": "https://deepswe.datacurve.ai/artifacts/v1.1/leaderboard-live.json",
-          "retrievedAt": "2026-12-21T15:16:31.362Z",
+          "retrievedAt": "2026-12-22T02:06:58.455Z",
           "schemaVersion": "evidence-record-v1",
           "sha256": "sha256:a7c15d66288fd249c020b9931c017b92d1a3b90e480b3ff34974b752bd030019",
           "sourceId": "deepswe"
@@ -2360,45 +2360,45 @@
     {
       "evidence": [
         {
-          "artifactPath": "artifacts/sha256/16/16b43d406f954cbf991912c2835f24a4671753b7cf0415e765b329a39ff6c926.js",
-          "byteLength": 138517,
-          "finalUrl": "https://framerusercontent.com/sites/4WTSl4BNjd1q9QFEFibC6h/MNsf504AbrREP6SvJr34fgVxXDRwbazdBMGdg53E1is.BNXSRBVE.mjs",
-          "id": "sha256:16b43d406f954cbf991912c2835f24a4671753b7cf0415e765b329a39ff6c926",
+          "artifactPath": "artifacts/sha256/43/4346c285d815c57bcc6af3211473d75160c166249d25322ce8b4359551009ef4.js",
+          "byteLength": 140479,
+          "finalUrl": "https://framerusercontent.com/sites/4WTSl4BNjd1q9QFEFibC6h/MNsf504AbrREP6SvJr34fgVxXDRwbazdBMGdg53E1is.CVE9NHts.mjs",
+          "id": "sha256:4346c285d815c57bcc6af3211473d75160c166249d25322ce8b4359551009ef4",
           "mediaType": "text/javascript",
           "metadata": {
-            "automationBench15MaximumRank": 125,
-            "automationBench15ParsedRows": 125,
+            "automationBench15MaximumRank": 135,
+            "automationBench15ParsedRows": 135,
             "automationBench15Version": "1.5.3",
             "automationBenchVersion": "1.0.6",
             "captureScope": "Framer route module containing AutomationBench table",
-            "costRecords": 275,
+            "costRecords": 285,
             "maximumRank": 151,
             "parsedRows": 151,
             "selectedByContentFeature": "task_completed_correctly"
           },
           "method": "EMBEDDED_JSON",
-          "requestUrl": "https://framerusercontent.com/sites/4WTSl4BNjd1q9QFEFibC6h/MNsf504AbrREP6SvJr34fgVxXDRwbazdBMGdg53E1is.BNXSRBVE.mjs",
-          "retrievedAt": "2026-12-21T15:17:08.590Z",
+          "requestUrl": "https://framerusercontent.com/sites/4WTSl4BNjd1q9QFEFibC6h/MNsf504AbrREP6SvJr34fgVxXDRwbazdBMGdg53E1is.CVE9NHts.mjs",
+          "retrievedAt": "2026-12-22T02:07:33.513Z",
           "schemaVersion": "evidence-record-v1",
-          "sha256": "sha256:16b43d406f954cbf991912c2835f24a4671753b7cf0415e765b329a39ff6c926",
+          "sha256": "sha256:4346c285d815c57bcc6af3211473d75160c166249d25322ce8b4359551009ef4",
           "sourceId": "zapier-automationbench"
         },
         {
-          "artifactPath": "artifacts/sha256/ab/ab0f41d67531f44772a5a203cf4e047aac09e90ef45b5ba8b2e7fc4c8fc618ac.html",
-          "byteLength": 266469,
+          "artifactPath": "artifacts/sha256/e1/e162d28ba880c3f4327fc6515734a98c6e462fa61f6f91e791a8465ee41ef7f2.html",
+          "byteLength": 272713,
           "finalUrl": "https://zapier.com/benchmarks",
-          "id": "sha256:ab0f41d67531f44772a5a203cf4e047aac09e90ef45b5ba8b2e7fc4c8fc618ac",
+          "id": "sha256:e162d28ba880c3f4327fc6515734a98c6e462fa61f6f91e791a8465ee41ef7f2",
           "mediaType": "text/html",
           "metadata": {
             "captureScope": "official AutomationBench page and module list",
             "discoveredModuleCount": 10,
-            "selectedModuleUrl": "https://framerusercontent.com/sites/4WTSl4BNjd1q9QFEFibC6h/MNsf504AbrREP6SvJr34fgVxXDRwbazdBMGdg53E1is.BNXSRBVE.mjs"
+            "selectedModuleUrl": "https://framerusercontent.com/sites/4WTSl4BNjd1q9QFEFibC6h/MNsf504AbrREP6SvJr34fgVxXDRwbazdBMGdg53E1is.CVE9NHts.mjs"
           },
           "method": "DOM",
           "requestUrl": "https://zapier.com/benchmarks",
-          "retrievedAt": "2026-12-21T15:17:08.590Z",
+          "retrievedAt": "2026-12-22T02:07:33.513Z",
           "schemaVersion": "evidence-record-v1",
-          "sha256": "sha256:ab0f41d67531f44772a5a203cf4e047aac09e90ef45b5ba8b2e7fc4c8fc618ac",
+          "sha256": "sha256:e162d28ba880c3f4327fc6515734a98c6e462fa61f6f91e791a8465ee41ef7f2",
           "sourceId": "zapier-automationbench"
         }
       ],
@@ -2407,25 +2407,25 @@
     {
       "evidence": [
         {
-          "artifactPath": "artifacts/sha256/36/36c5578ba0641795233da011795e3bdacea6a6fd9c40e20d978ce9f2fa180000.json",
-          "byteLength": 31003,
+          "artifactPath": "artifacts/sha256/c5/c5d4c0e3926e9160e4aa81111911a7783c016ad3ccf7aceb0e0e974597a604e8.json",
+          "byteLength": 32985,
           "finalUrl": "https://cognition.com/data/frontier-code-2.0/data.json",
-          "id": "sha256:36c5578ba0641795233da011795e3bdacea6a6fd9c40e20d978ce9f2fa180000",
+          "id": "sha256:c5d4c0e3926e9160e4aa81111911a7783c016ad3ccf7aceb0e0e974597a604e8",
           "mediaType": "application/json",
           "metadata": {
-            "configurationRows": 153,
+            "configurationRows": 163,
             "dataset": "Main",
-            "distinctModels": 38,
+            "distinctModels": 40,
             "format": "official-static-json",
             "hiddenModels": [],
-            "modelsWithMultipleEfforts": 36,
+            "modelsWithMultipleEfforts": 38,
             "version": "2.0"
           },
           "method": "EXPORT",
           "requestUrl": "https://cognition.com/data/frontier-code-2.0/data.json",
-          "retrievedAt": "2026-12-21T15:16:39.269Z",
+          "retrievedAt": "2026-12-22T02:07:06.090Z",
           "schemaVersion": "evidence-record-v1",
-          "sha256": "sha256:36c5578ba0641795233da011795e3bdacea6a6fd9c40e20d978ce9f2fa180000",
+          "sha256": "sha256:c5d4c0e3926e9160e4aa81111911a7783c016ad3ccf7aceb0e0e974597a604e8",
           "sourceId": "frontier-code"
         },
         {
@@ -2515,24 +2515,24 @@
           "sourceId": "frontier-code"
         },
         {
-          "artifactPath": "artifacts/sha256/c9/c96ac45a0cb33ad2b2c659bcfd0b30dda3d8172191a57f3cb24d4657da606967.html",
-          "byteLength": 469146,
+          "artifactPath": "artifacts/sha256/67/6732952e4b7dc0c1978dd838c454e72497f49e885c83c66bab7ad61d6f727fd0.html",
+          "byteLength": 471363,
           "finalUrl": "https://cognition.com/frontiercode",
-          "id": "sha256:c96ac45a0cb33ad2b2c659bcfd0b30dda3d8172191a57f3cb24d4657da606967",
+          "id": "sha256:6732952e4b7dc0c1978dd838c454e72497f49e885c83c66bab7ad61d6f727fd0",
           "mediaType": "text/html",
           "metadata": {
             "dataset": "Main",
             "jsonLdLeaderboardRows": 10,
-            "renderedAllRows": 153,
-            "renderedRows": 38,
+            "renderedAllRows": 163,
+            "renderedRows": 40,
             "renderedTopTenMatched": true,
             "version": "2.0"
           },
           "method": "EMBEDDED_JSON",
           "requestUrl": "https://cognition.com/frontiercode",
-          "retrievedAt": "2026-12-21T15:16:39.269Z",
+          "retrievedAt": "2026-12-22T02:07:06.090Z",
           "schemaVersion": "evidence-record-v1",
-          "sha256": "sha256:c96ac45a0cb33ad2b2c659bcfd0b30dda3d8172191a57f3cb24d4657da606967",
+          "sha256": "sha256:6732952e4b7dc0c1978dd838c454e72497f49e885c83c66bab7ad61d6f727fd0",
           "sourceId": "frontier-code"
         }
       ],

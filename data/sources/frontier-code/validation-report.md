@@ -3,25 +3,25 @@
 - Page (renders FrontierCode 2.0 only since 2026-10-27): <https://cognition.com/frontiercode>
 - FrontierCode 2.0 export: <https://cognition.com/data/frontier-code-2.0/data.json>
 - FrontierCode 1.1 export (no longer rendered): <https://cognition.com/data/frontiercode-leaderboard/data.json>
-- Page/JSON-LD evidence: `sha256:c96ac45a0cb33ad2b2c659bcfd0b30dda3d8172191a57f3cb24d4657da606967`
+- Page/JSON-LD evidence: `sha256:6732952e4b7dc0c1978dd838c454e72497f49e885c83c66bab7ad61d6f727fd0`
 - 1.1 export evidence: `sha256:9306c93c1029981c8e5bd3e1cf6d18d4d669690622e92b88f23d939e9abb8070`
 
 FrontierCode 1.1 (`frontier-code-1-1`) and FrontierCode 2.0 (`frontier-code-2-0`) are different benchmarks. Neither replaces the other; their scores are never merged.
 
 ## FrontierCode 2.0
 
-- 2.0 export evidence: `sha256:36c5578ba0641795233da011795e3bdacea6a6fd9c40e20d978ce9f2fa180000`
+- 2.0 export evidence: `sha256:c5d4c0e3926e9160e4aa81111911a7783c016ad3ccf7aceb0e0e974597a604e8`
 
 | Check | Count |
 |---|---:|
-| 2.0 visible models | 38 |
-| 2.0 Main configurations | 153 |
-| 2.0 configurations with costs (materialized, INCLUDED) | 153 |
-| 2.0 models with multiple efforts | 36 |
+| 2.0 visible models | 40 |
+| 2.0 Main configurations | 163 |
+| 2.0 configurations with costs (materialized, INCLUDED) | 163 |
+| 2.0 models with multiple efforts | 38 |
 | 2.0 hidden export models | 0 |
 | 2.0 canonically unresolved models | 4 |
 
-- Rendered Best reasoning mode rows: 38; All reasoning levels rows: 153; both equal the export after removing the page's hidden models (none).
+- Rendered Best reasoning mode rows: 40; All reasoning levels rows: 163; both equal the export after removing the page's hidden models (none).
 - JSON-LD `FrontierCode 2.0 Leaderboard` Top 10 exact rank/name/one-decimal-score matches: 10/10; mismatches: none.
 - The rendered Top 10 matched the JSON-LD and export: yes.
 - Hidden models stay in the raw artifact and are not materialized; neither are their costs.
@@ -63,10 +63,10 @@ Cognition FrontierCode percentages use the dedicated `frontier-code-1-1` and `fr
 |---|---:|---:|---:|
 | Distinct models | 47 | 47 | +0 |
 | Main configurations | 141 | 141 | +0 |
-| Materialized costs | 294 | 294 | +0 |
-| 2.0 costs | 153 | 153 | +0 |
-| 2.0 models | 38 | 38 | +0 |
-| 2.0 configurations | 153 | 153 | +0 |
+| Materialized costs | 294 | 304 | +10 |
+| 2.0 costs | 153 | 163 | +10 |
+| 2.0 models | 38 | 40 | +2 |
+| 2.0 configurations | 153 | 163 | +10 |
 
 Previous content-addressed artifacts remain preserved; this report compares the prior tracked snapshot with the refreshed snapshot.
 

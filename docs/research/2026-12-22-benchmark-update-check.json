@@ -1,0 +1,241 @@
+{
+ "date": "2026-12-22",
+ "previousRun": "docs/research/2026-12-21-benchmark-update-check.json",
+ "baselineCommit": "31f2392",
+ "baselineVersion": "sha256:e42ff48930685464db7b24cbb4f2a093a014375c2e52ca3e70bdcb8b8a3bd33f",
+ "newVersionId": "sha256:eb3279d305a7527dd4cb70e3ab25aae8666012350c76d0c20801d9204951a477",
+ "releaseRunId": "2026-12-22T02-16-52-660Z",
+ "failedReleaseRunIds": [],
+ "supersededReleaseRunIds": [],
+ "comparedWithCapture": "2026-12-21 (12:34 UTC)",
+ "manifestVerification": {
+  "vendorUrls": 67,
+  "leadUrls": 57,
+  "changedFiles": 86,
+  "fetchedAt": "2026-12-22T02:06:36Z",
+  "httpErrors": [
+   {
+    "url": "https://www.perplexity.ai/hub/blog/wandr-benchmark-evaluating-research-agents-that-must-search-wide-and-deep",
+    "httpStatus": 403
+   }
+  ],
+  "urlFixes": {
+   "https://platform.openai.com/docs/models": "https://developers.openai.com/api/docs/models",
+   "https://blog.google/technology/ai/": "https://blog.google/innovation-and-ai/technology/ai/",
+   "https://deepmind.google/discover/blog/": "https://deepmind.google/blog/",
+   "https://ai.google.dev/gemini-api/docs/models/gemini": "https://aistudio.google.com/docs/models?auto_signin=false",
+   "https://ai.google.dev/pricing": "https://aistudio.google.com/docs/pricing?auto_signin=false",
+   "https://ai.google.dev/gemini-api/docs/models/gemini-4-hydrogen": "https://aistudio.google.com/docs/models/gemini-4-hydrogen?auto_signin=false",
+   "https://deepmind.google/models/evals-methodology/gemini-4-hydrogen/": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_hydrogen_model_evaluation.pdf",
+   "https://ai.meta.com/blog/": "https://research.meta.ai/",
+   "https://x.ai/news": "https://spacexsi.com/news",
+   "https://docs.x.ai/docs/models": "https://docs.grok.com/developers/models",
+   "https://api-docs.deepseek.com/news/news1106": "https://api-docs.deepseek.com/updates/",
+   "https://platform.moonshot.cn/docs/pricing": "https://platform.kimi.com/docs/pricing/chat",
+   "https://docs.mistral.ai/getting-started/models/": "https://docs.mistral.ai/models",
+   "https://open.bigmodel.cn/dev/howuse/model": "https://docs.bigmodel.cn/cn/guide/start/introduction",
+   "https://ai.google.dev/gemini-api/docs/models/gemini-helium": "https://aistudio.google.com/docs/models/gemini-helium?auto_signin=false",
+   "https://ai.google.dev/gemini-api/docs/whats-new-gemini-helium": "https://aistudio.google.com/docs/whats-new-gemini-helium?auto_signin=false",
+   "https://deepmind.google/models/evals-methodology/gemini-helium/": "https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_model_evaluation.pdf",
+   "https://scale.com/leaderboard": "https://labs.scale.com/leaderboard",
+   "https://maxxbench.unlap.ai/": "https://unlap.ai/maxxbench/",
+   "https://maxxbench.unlap.ai/changelog": "https://unlap.ai/maxxbench/changelog/"
+  }
+ },
+ "officialEvidence": [
+  {
+   "file": "artifacts/research/2026-12-22-benchmark-check/web/evidence/aa-models-subq-savant-1-5.html",
+   "sha256": "cdb9248527e644ae04cd5b6c3283d3a921be343ab231c6e6efb7d8590d09a164"
+  },
+  {
+   "file": "artifacts/research/2026-12-22-benchmark-check/web/evidence/anthropic-opus-5-6-and-sonnet-5-6.raw.html",
+   "sha256": "f6c27c134d9cf3cdce477d13b4ee7aff22a15cdc2dc5c3c29f843baa0bf7a180"
+  },
+  {
+   "file": "artifacts/research/2026-12-22-benchmark-check/web/evidence/anthropic-opus-5-6-and-sonnet-5-6.txt",
+   "sha256": "0efd497c1f111f429568612d2c342a866342e0d3ec1c69d9fb34f0f365301924"
+  },
+  {
+   "file": "artifacts/research/2026-12-22-benchmark-check/web/evidence/anthropic-system-cards.html",
+   "sha256": "7adad6ed08f1287f2bbea1daf2f0f4102705afbef5c1b7aad9bb46a420b0b441"
+  },
+  {
+   "file": "artifacts/research/2026-12-22-benchmark-check/web/evidence/chart-points.txt",
+   "sha256": "d1dd6c6bda8519f1b12c72d187729ffd030390de9460a5270355e050a21be7e8"
+  },
+  {
+   "file": "artifacts/research/2026-12-22-benchmark-check/web/evidence/claude-docs-effort.md",
+   "sha256": "e26fd27126cd8d93f82949d991bc7ff6ae5a84983332cc127affe37e43a9dc09"
+  },
+  {
+   "file": "artifacts/research/2026-12-22-benchmark-check/web/evidence/claude-docs-models-overview.md",
+   "sha256": "1eb4d520c2aee253ca3a435bf01e12d55302697659980238385c2e110e6e439b"
+  },
+  {
+   "file": "artifacts/research/2026-12-22-benchmark-check/web/evidence/claude-docs-opus-5-6-overview.md",
+   "sha256": "76acdbbd91bc87ec704cdba392267d2806073eed8c437a8fade1d7b2d773bfec"
+  },
+  {
+   "file": "artifacts/research/2026-12-22-benchmark-check/web/evidence/claude-docs-pricing.md",
+   "sha256": "04f664dbf11c8bcafb8317f951666f3b4d736c542b754cb82b47c92933d7d5c2"
+  },
+  {
+   "file": "artifacts/research/2026-12-22-benchmark-check/web/evidence/claude-docs-sonnet-5-6-overview.md",
+   "sha256": "5a1f37fe6344862cdd1f6f95e363fe399aa0cacedbfcdcad0fd9164c56841995"
+  },
+  {
+   "file": "artifacts/research/2026-12-22-benchmark-check/web/evidence/claude-opus-5-6-sonnet-5-6-system-card.pdf",
+   "sha256": "50da45ba20630f31cea1fb4860826e09deb7573fe7503f0b6537f0a16b38ec49"
+  },
+  {
+   "file": "artifacts/research/2026-12-22-benchmark-check/web/evidence/hf-mistral-5-nano-preview-README.md",
+   "sha256": "be54cc52f7d865b7ce6fe4f7aad3e2062e53c7f828327836404587cef1bed436"
+  },
+  {
+   "file": "artifacts/research/2026-12-22-benchmark-check/web/evidence/kimi-k3-2-flash-benchmarks.webp",
+   "sha256": "bf74eda80f5f00fa7a7506c39c3eda1c7ba15280a9ce8f4870ee6168f2a153f8"
+  },
+  {
+   "file": "artifacts/research/2026-12-22-benchmark-check/web/evidence/kimi-k3-2-flash.dom.html",
+   "sha256": "60945a96c07a270d28daec4cd2378e9417935908a081ae7d3578c885700c3091"
+  },
+  {
+   "file": "artifacts/research/2026-12-22-benchmark-check/web/evidence/kimi-k3-2-flash.raw.html",
+   "sha256": "51c82b34c95219e002af2d06a6e72d6ff42d93a6f7986307c628a2d9a34efcd2"
+  },
+  {
+   "file": "artifacts/research/2026-12-22-benchmark-check/web/evidence/kimi-k3-2-flash.txt",
+   "sha256": "4f48a258f54d703227463b0839e4e98750d4f76a9f7f88a9d68374d7016f367e"
+  },
+  {
+   "file": "artifacts/research/2026-12-22-benchmark-check/web/evidence/kimi-platform-llms.txt",
+   "sha256": "8acf2d605edbb21d424384b205dca998531b747e14c28a556c1ff5e30a230e62"
+  },
+  {
+   "file": "artifacts/research/2026-12-22-benchmark-check/web/evidence/kimi-platform-models.html",
+   "sha256": "78b882000b617145683a555f2c3997f9ec07d8d656609012bf9187d9b143c55f"
+  },
+  {
+   "file": "artifacts/research/2026-12-22-benchmark-check/web/evidence/kimi-platform-pricing.html",
+   "sha256": "d1263fc228ffdcae017742d26c18de363542170f4033617afae4636fbb0fb542"
+  },
+  {
+   "file": "artifacts/research/2026-12-22-benchmark-check/web/evidence/mistral-docs-changelog.html",
+   "sha256": "f4f47fe973590066f0d84290ae3dbbc3b7e26eaef63a8b4755ee5c3757e26cec"
+  },
+  {
+   "file": "artifacts/research/2026-12-22-benchmark-check/web/evidence/openai-api-model-gpt-6.2-cyber.html",
+   "sha256": "8532dee951f96a92604592222f1f072855e9727292cf5c4b2fea67222f7f60f9"
+  },
+  {
+   "file": "artifacts/research/2026-12-22-benchmark-check/web/evidence/openai-api-model-gpt-ada.html",
+   "sha256": "96420a1f369f6aa82eb5f9619ffce2ba82409bb190fbb71631e3204a4227a5c0"
+  },
+  {
+   "file": "artifacts/research/2026-12-22-benchmark-check/web/evidence/openai-gpt-6-2-cyber.raw.html",
+   "sha256": "d40f45a70024d7468ff16c50d7720319e6907daf7ec207aa4b3c53ab7a5a4355"
+  },
+  {
+   "file": "artifacts/research/2026-12-22-benchmark-check/web/evidence/openai-introducing-gpt-6-2-cyber.dom.html",
+   "sha256": "d6d0194675ac876c1a14301b05630b923ed8d0a88d02b76892c443a5db4df9e5"
+  },
+  {
+   "file": "artifacts/research/2026-12-22-benchmark-check/web/evidence/openai-introducing-gpt-6-2-cyber.raw.html",
+   "sha256": "609ab0dcf4e870da947829ae15aa389418bb7363422131bb82b58dcf8672b5f1"
+  },
+  {
+   "file": "artifacts/research/2026-12-22-benchmark-check/web/evidence/openai-introducing-gpt-6-2-cyber.txt",
+   "sha256": "7c90cd7f25473a941748ae3581acdf9b0a73a46e50a39276f79208127ef79d2b"
+  },
+  {
+   "file": "artifacts/research/2026-12-22-benchmark-check/web/evidence/openai-voyager.raw.html",
+   "sha256": "c8539d5867c895b5f2f3977ed6916a64cde22d90306a602c2076842816cbc6e6"
+  },
+  {
+   "file": "artifacts/research/2026-12-22-benchmark-check/web/evidence/sc.txt",
+   "sha256": "6c486bb45aa14a031e8c47dd6caece9ce3a9fa1d4681e39a5e95ab4671953fb3"
+  },
+  {
+   "file": "artifacts/research/2026-12-22-benchmark-check/web/evidence/subq-docs-home.html",
+   "sha256": "db0d08fa974417dd22beb9b0d928b3381b1ded9b0bb1a61d6381d89e87904066"
+  },
+  {
+   "file": "artifacts/research/2026-12-22-benchmark-check/web/evidence/subq-docs-llms.txt",
+   "sha256": "c0d3c648825b8287652a7bf9748652ec7229c06657bfab6c151395faef287a38"
+  },
+  {
+   "file": "artifacts/research/2026-12-22-benchmark-check/web/evidence/subq-introducing-savant.html",
+   "sha256": "57f06f51aba6ee247267ea58336583e43d89c89f5e1458bf87c21ff1d4ef9eb0"
+  },
+  {
+   "file": "artifacts/research/2026-12-22-benchmark-check/web/evidence/subq-news.html",
+   "sha256": "a8ea4c5cbc7f72fe7ab79f6b8568532a33fbd0126980b63b2f055d0595159ee6"
+  },
+  {
+   "file": "artifacts/research/2026-12-22-benchmark-check/web/evidence/subq-pricing.html",
+   "sha256": "6508f1047fcfa9f20aea24d08f0b3651548f8a941ed2d89ad5c2a149abb644f5"
+  },
+  {
+   "file": "artifacts/research/2026-12-22-benchmark-check/web/evidence/subq-savant-1-5.html",
+   "sha256": "525aa4980a2166339c54a366987f64995d8018af5e7d426ed623d5220fb4ed3d"
+  }
+ ],
+ "newModels": [
+  {
+   "modelId": "subquadratic-subq-savant-1-5",
+   "displayName": "SubQ Savant 1.5",
+   "releaseDate": "2026-12-21",
+   "evidence": [
+    "https://subq.ai/subq-savant-1-5"
+   ]
+  }
+ ],
+ "aliasAdded": [
+  {
+   "modelId": "mistral-mistral-5-nano",
+   "alias": "Mistral 5 Nano Preview",
+   "evidence": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+  }
+ ],
+ "notRegistered": [
+  "Kimi K3.2 Flash (no active source lists it; API ID unpublished)",
+  "GPT-6.2 Cyber (no active source lists it; restricted access)"
+ ],
+ "failedSources": [
+  {
+   "sourceId": "scale-ai4sci-bench",
+   "error": "AI4Sci-Bench page rows (10) and chart arms (12) differ",
+   "cause": "organizer GitHub chart byte-identical to 12-21",
+   "action": "kept 2026-12-16 snapshot (equals live page)"
+  }
+ ],
+ "sourceVersionChanges": {
+  "artificial-analysis": {
+   "intelligenceIndex": "v5.1 96 -> 109 rows",
+   "decisionIndex": "unchanged"
+  }
+ },
+ "defaultPreset": {
+  "before": "aa-top-10 (9 tests)",
+  "after": "aa-top-8 (11 tests)",
+  "reason": "the top 8 share 11 tests, the top 9 only 9"
+ },
+ "effortInferences": {
+  "total": 1786,
+  "crossSource": 902,
+  "default": 884,
+  "inDefaultPreset": 0,
+  "file": "docs/refresh/2026-12-22-effort-inferences.json"
+ },
+ "spotCheck": {
+  "samples": 59,
+  "match": 59,
+  "identities": 3,
+  "dir": "artifacts/research/2026-12-22-benchmark-check/spot-check/"
+ },
+ "evidenceSeed": "exported 446 files to the Google Drive evidence-seed (333 new)",
+ "restoredFromHead": [],
+ "codeChanges": [],
+ "reviews": [],
+ "userDecisions": []
+}

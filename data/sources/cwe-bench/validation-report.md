@@ -1,7 +1,7 @@
 # CWE-bench v2 acquisition validation
 
 - Source: <https://cwe-bench.com/>
-- Evidence: `sha256:a3a5e5ddbaaee6279b737bb270e80c3f0d0cfb64e1e19f7f6db77ae92e6baf69`
+- Evidence: `sha256:7135aa96812134325d745ae5a9d9c892e593d94fc30c8650a5daf72ae7c2f617`
 - Results as of 2026-12-16; leaderboard rows: 27; rendered browser count: 27.
 - Each row's Combined Pass@1 attribute equals the displayed default column, and Pass@4 is never below Pass@1.
 - Unresolved catalog identities (7): Gemini Titanium; GLM-5.3; GPT-5.6 Cyber; Hy4 Preview; MiniMax-M3.1-Flash (max); MiniMax-M4 (max); Qwen3.8-Max (0902).
