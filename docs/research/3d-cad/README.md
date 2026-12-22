@@ -27,7 +27,17 @@ AA-3D v2、Arena WebDev 3D 和 BenchCAD 2.1 都收在[研究快照](snapshot.jso
 
 新增研究紀錄、摘錄、擷取與測試腳本和快照，從[文件入口](../../README.md)可達。沿用現有產品，未改來源白名單、模型映射、計分、維度權重、來源優先、Frontier、Overall 或網站。AA 既有採用範圍未擴大。
 
-可維持研究快照，或另核准三項進入非計分展示，依版本、日期、harness 和原生單位分表。若要計分，建議先單獨審議是否接受 BenchCAD 主辦榜的廠商自報、是否只用標準版精確值。兩個投票榜另需決定固定快照、覆蓋門檻及各自的尺度處理。上述方案均未啟用。
+可維持研究快照，或另核准三項進入非計分展示，依版本、日期、harness 和原生單位分表。若要計分，建議先單獨審議是否接受 BenchCAD 主辦榜的廠商自報、是否只用標準版精確值。Arena 的固定快照、覆蓋門檻及尺度處理尚未決定。上述方案均未啟用。
+
+## AA-3D v2 計分決定與換算查核 · 2026-12-22
+
+已核准在確認 Elo 換算後，將 AA-3D v2 納入預設可選的程式受限測試。依[計分方法](../../SCORING_METHODOLOGY.md)，必須全組模型與檔位都有相容成績，且同維度每一項受限測試須搭配至少兩項無限制測試。暫未啟用。
+
+[AA-3D v2 方法](https://artificialanalysis.ai/methodology/aa-3d#quality-elo)明列 Bradley–Terry 最大概似估計與 GPT-6 Luna (Max) 固定 1000 分。[榜單](https://artificialanalysis.ai/evaluations/aa-3d/)的 20 筆模型 ID 與 Elo 重抓一致。官方未列分差對應的勝算或可重算的配對票數。[AA-PersonalityBench](https://artificialanalysis.ai/methodology/aa-personalitybench)明列 400 分差對應 10 比 1 勝算，僅能作為另一項評測的先例。
+
+候選換算為 `100 / (1 + 10 ** ((1000 - Elo) / 400))`。在此假設下，1000 分對應 50，1400 分對應 90.91。若除數改成 500，1000 分仍對應 50，1400 分則對應 86.32。單憑基準點無法確定除數。須取得 v2 的尺度定義、可核對的非零分差預期勝率，或另行核准本站自訂換算，才可實作。
+
+目前產品的 `aa-top-8` 只有一項共同程式測試。快照也缺 Claude Opus 5.6、Claude Sonnet 5.6、Gemini Helium，因此這期不會通過共同測試與受限門檻。
 
 ## 重跑與驗收
 
@@ -43,4 +53,4 @@ python3 "$d/collect.py" "$run" --fetch > "$run.json" && diff -u "$d/snapshot.jso
 
 最後一步使用新目錄，時間戳會產生差異。預設重用 Arena 摘錄。更新 Arena 時，在官方頁確認 WebDev 與 3D 標記，同一次讀取依 arena.txt 的格式保存網址、UTC 時點、榜面日期、票數、模型數和兩段清單。以方括號包住完整模型名，保留大小寫、檔位和美元符號。將新檔放在 artifacts 下，重跑時加 `--arena artifacts/arena-new.txt`。摘錄雜湊只涵蓋文字，無法驗證原始 HTML。
 
-驗收通過三組合成測試、離線逐位元組重播及三頁重新下載比對，重抓的擷取時間及一次 Anthropic HTML 雜湊不同，解析出的所有欄位一致。獨立代理抽查 AA、BenchCAD 的分數與分組、發布表缺值和 Arena 摘錄，未能獨立讀取 Arena 原始 HTML。沒有變更 release 納管輸入，未跑 data:release 或網站 e2e。尚未提交或部署。
+驗收通過三組合成測試、離線逐位元組重播及三頁重新下載比對，重抓的擷取時間及一次 Anthropic HTML 雜湊不同，解析出的所有欄位一致。獨立代理抽查 AA、BenchCAD 的分數與分組、發布表缺值和 Arena 摘錄，未能獨立讀取 Arena 原始 HTML。沒有變更 release 納管輸入，未跑 data:release 或網站 e2e。研究快照已推送至分支，未部署。
