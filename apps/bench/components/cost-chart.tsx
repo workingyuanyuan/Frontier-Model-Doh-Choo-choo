@@ -9,6 +9,7 @@ import {
   type ReactNode,
 } from 'react';
 
+import { placePointLabels } from '../lib/chart-labels';
 import { getChartDomain, hoverCardShift } from '../lib/chart-scale';
 import {
   ADVANCED_COST_SOURCE_IDS,
@@ -196,6 +197,9 @@ function CostHoverCard({
  * same bounds to tests.
  */
 type CostDomain = ReturnType<typeof getChartDomain>;
+
+/** Chart units; the phone size of `.cost-point-label` in globals.css. */
+const POINT_LABEL_MAX_FONT_SIZE = 20;
 
 const costCoordinates = (
   xDomain: CostDomain,
@@ -678,6 +682,36 @@ export const DefaultCostPlot = memo(function DefaultCostPlot({
     )
     .join(' ');
 
+  const labels = useMemo(() => {
+    const plotted = costCoordinates(xDomain, yDomain, left, right, top, bottom);
+    const at = (point: WeightedCostPoint) => ({
+      x: plotted.x(point.normalizedCost),
+      y: plotted.y(point.performance),
+    });
+    const modelCounts = new Map<string, number>();
+    for (const { modelId } of points) {
+      modelCounts.set(modelId, (modelCounts.get(modelId) ?? 0) + 1);
+    }
+    return placePointLabels(
+      // Best first, so a crowded chart keeps the leaders' names.
+      frontier.toReversed().map((point) => ({
+        id: point.profileId,
+        // The effort only matters when one model has several points.
+        label:
+          modelCounts.get(point.modelId)! > 1
+            ? point.displayName
+            : point.displayName.split(' · ')[0]!,
+        ...at(point),
+      })),
+      points.map(at),
+      { left: left + 2, right: right + 45, top: top - 8, bottom: bottom - 2 },
+      POINT_LABEL_MAX_FONT_SIZE,
+      undefined,
+      // The "Better value" hint in the top left corner.
+      [{ left, right: left + 210, top: top - 8, bottom: top + 20 }],
+    );
+  }, [frontier, points, xDomain, yDomain]);
+
   const handleToggle = (point: WeightedCostPoint) => {
     if (defaultPointIsSelected(point, selectedProfileId)) {
       onToggleSelect?.(null);
@@ -717,6 +751,17 @@ export const DefaultCostPlot = memo(function DefaultCostPlot({
                     aria-hidden="true"
                   />
                 ) : null}
+                {labels.map(({ id, label, x: labelX, y: labelY, anchor }) => (
+                  <text
+                    key={id}
+                    className="cost-point-label"
+                    x={labelX}
+                    y={labelY}
+                    textAnchor={anchor}
+                  >
+                    {`${label} `}
+                  </text>
+                ))}
                 {points.map((point) => {
                   const selected = defaultPointIsSelected(
                     point,

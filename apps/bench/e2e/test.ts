@@ -27,6 +27,28 @@ export const test = base.extend({
 export { expect, type Page } from '@playwright/test';
 
 /**
+ * Pins the effort a model shows, to compare another one with it. On a phone
+ * the button appears once the model is open, so open it first.
+ */
+export const keepEffort = async (
+  page: Page,
+  modelName: string,
+  name: string | RegExp,
+): Promise<void> => {
+  const model = page
+    .locator('.leaderboard-table')
+    .getByRole('button', { name: modelName, exact: true })
+    .first();
+  const keep = page.getByRole('button', {
+    name,
+    exact: typeof name === 'string',
+  });
+  const phone = (page.viewportSize()?.width ?? 0) <= 768;
+  if (phone) await model.click();
+  await keep.click();
+};
+
+/**
  * Opens the advanced cost chart with every model shown and its Models menu
  * open. The chart starts from the models the leaderboard lists, so a test
  * about some other model widens it first.

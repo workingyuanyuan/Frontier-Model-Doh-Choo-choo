@@ -1,4 +1,9 @@
-import { expect, openAdvancedCostChartWithEveryModel, test } from './test';
+import {
+  expect,
+  keepEffort,
+  openAdvancedCostChartWithEveryModel,
+  test,
+} from './test';
 import {
   effortSelect,
   findModels,
@@ -120,12 +125,11 @@ test('copies the visible scores, selected efforts and sort order as Markdown', a
   await page.keyboard.press('Escape');
   const effort = effortSelect(page, model!);
   await effort.selectOption(kept!);
-  await page
-    .getByRole('button', {
-      name: `Keep ${profileLabel(kept!).replace(' · ', ' ')} for comparison`,
-      exact: true,
-    })
-    .click();
+  await keepEffort(
+    page,
+    model!.name,
+    `Keep ${profileLabel(kept!).replace(' · ', ' ')} for comparison`,
+  );
   await effort.selectOption(compared!);
   if (!isMobile) {
     await page

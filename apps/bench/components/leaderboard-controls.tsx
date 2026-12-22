@@ -134,9 +134,12 @@ export function ModelPicker({
         aria-controls="picker-popover"
         onClick={() => setIsOpen((current) => !current)}
       >
-        <span>Search Models</span>{' '}
+        <span>
+          Search<span className="picker-trigger-unit"> Models</span>
+        </span>{' '}
         <span className="selected-badge">
-          {checkedModelIds.length} selected
+          {checkedModelIds.length}
+          <span className="selected-badge-unit"> selected</span>
         </span>
       </button>
 
