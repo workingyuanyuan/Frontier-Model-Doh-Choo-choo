@@ -200,6 +200,7 @@ This tagged section is generated deterministically for `artificial-analysis`. Ra
 
 | Model | Target candidate | Raw effort | Product effort | Basis source | Basis candidate |
 |---|---|---|---|---|---|
+| Amazon Ergo | `artificial-analysis:aa-3d-v2:amazon-ergo` | — | `max` | livebench | livebench-2026-12-16:livebench-browser:ergo-1-0 |
 | Amazon Ergo | `artificial-analysis:aa-briefcase:amazon-ergo` | — | `max` | livebench | livebench-2026-12-16:livebench-browser:ergo-1-0 |
 | Amazon Ergo | `artificial-analysis:aa-omniscience:amazon-ergo` | — | `max` | livebench | livebench-2026-12-16:livebench-browser:ergo-1-0 |
 | Amazon Ergo | `artificial-analysis:aa-omniscience:amazon-ergo:index` | — | `max` | livebench | livebench-2026-12-16:livebench-browser:ergo-1-0 |
@@ -320,6 +321,7 @@ This tagged section is generated deterministically for `artificial-analysis`. Ra
 | Inkling Small | `artificial-analysis:terminal-bench-4-0:inkling-small` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-small-xhigh:arc-agi-2-v2-semi-private |
 | Inkling Small | `artificial-analysis:terminal-bench-4-1:inkling-small` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-small-xhigh:arc-agi-2-v2-semi-private |
 | Inkling Small | `artificial-analysis:terminal-bench-science:inkling-small` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-small-xhigh:arc-agi-2-v2-semi-private |
+| MiniMax-M3 | `artificial-analysis:aa-3d-v2:minimax-m3` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:minimax-m3-mini-swe-agent-max |
 | MiniMax-M3 | `artificial-analysis:aa-briefcase:minimax-m3` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:minimax-m3-mini-swe-agent-max |
 | MiniMax-M3 | `artificial-analysis:aa-lcr:minimax-m3` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:minimax-m3-mini-swe-agent-max |
 | MiniMax-M3 | `artificial-analysis:aa-omniscience:minimax-m3` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:minimax-m3-mini-swe-agent-max |
@@ -352,6 +354,7 @@ This tagged section is generated deterministically for `artificial-analysis`. Ra
 | Mistral Large 4 Preview | `artificial-analysis:terminal-bench-4-0:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-41 |
 | Mistral Large 4 Preview | `artificial-analysis:terminal-bench-4-1:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-41 |
 | Mistral Large 4 Preview | `artificial-analysis:terminal-bench-science:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-41 |
+| Nemotron 3 Ultra 550B A55B (Reasoning) | `artificial-analysis:aa-3d-v2:nvidia-nemotron-3-ultra-550b-a55b` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:nemotron-3-ultra-mini-swe-agent-max |
 | Nemotron 3 Ultra 550B A55B (Reasoning) | `artificial-analysis:aa-briefcase:nvidia-nemotron-3-ultra-550b-a55b` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:nemotron-3-ultra-mini-swe-agent-max |
 | Nemotron 3 Ultra 550B A55B (Reasoning) | `artificial-analysis:aa-lcr:nvidia-nemotron-3-ultra-550b-a55b` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:nemotron-3-ultra-mini-swe-agent-max |
 | Nemotron 3 Ultra 550B A55B (Reasoning) | `artificial-analysis:aa-omniscience:nvidia-nemotron-3-ultra-550b-a55b` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:nemotron-3-ultra-mini-swe-agent-max |
@@ -1007,3 +1010,8 @@ This tagged section is generated deterministically for `artificial-analysis`. Ra
 | SubQ Snap 1.3 | `artificial-analysis:when2call:subq-snap-1-3` | — | `default` | — | — |
 
 <!-- C6-EFFORT-INFERENCE:END -->
+## AA-3D v2 standalone refresh
+
+AA-3D v2 · 本站估算對 GPT-6 Luna (Max) 的預期勝率，100 / (1 + 10 ** ((1000 - Elo) / 400))。400 為本站假設，非 AA 公布的尺度。
+
+Observed 2026-12-22T06:57:47.266Z. Displayed rows, initial models and leaderboard Elo rows agree at 20. Total candidates after this update: 4502. Counts above describe the preceding full capture.

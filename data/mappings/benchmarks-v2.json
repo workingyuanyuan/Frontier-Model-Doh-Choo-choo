@@ -601,6 +601,11 @@
       "secondaryDimensions": ["reasoning", "knowledge"]
     },
     {
+      "id": "aa-3d-v2",
+      "primaryDimension": "coding",
+      "secondaryDimensions": ["agentic", "reasoning"]
+    },
+    {
       "id": "vibe-code-bench",
       "primaryDimension": "coding",
       "secondaryDimensions": ["agentic", "reasoning"]

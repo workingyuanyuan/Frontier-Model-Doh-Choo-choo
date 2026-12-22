@@ -136,7 +136,7 @@ This tagged section is generated deterministically for `gbench`. Raw `profile.ef
 | anthropic/claude-fable-5 | `gbench:gbench-agentic-coding:anthropic-claude-fable-5` | — | `max` | arc-prize | arc-prize:arc-agi-2:anthropic-claude-fable-5-max:arc-agi-2-v2-semi-private |
 | anthropic/claude-fable-5-1 | `gbench:gbench-agentic-coding:anthropic-claude-fable-5-1` | — | `max` | anthropic-releases | anthropic-releases:cursorbench-4:fable51-max |
 | anthropic/claude-fable-5-2 | `gbench:gbench-agentic-coding:anthropic-claude-fable-5-2` | — | `max` | agents-last-exam | agents-last-exam:agents-last-exam:claude-code-claude-fable-5-2-reasoning-max:1-1 |
-| anthropic/claude-haiku-5-5 | `gbench:gbench-agentic-coding:anthropic-claude-haiku-5-5` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:claude-haiku-5-5 |
+| anthropic/claude-haiku-5-5 | `gbench:gbench-agentic-coding:anthropic-claude-haiku-5-5` | — | `max` | artificial-analysis | artificial-analysis:aa-3d-v2:claude-haiku-5-5 |
 | anthropic/claude-opus-4-5 | `gbench:gbench-agentic-coding:anthropic-claude-opus-4-5` | — | `max` | surge-riemann | surge-riemann:riemann-bench:claude-opus-4-5-adaptive-max |
 | anthropic/claude-opus-4-6 | `gbench:gbench-agentic-coding:anthropic-claude-opus-4-6` | — | `max` | arc-prize | arc-prize:arc-agi-2:claude-opus-4-6-thinking-120k-max:arc-agi-2-v2-semi-private |
 | anthropic/claude-opus-4-7 | `gbench:gbench-agentic-coding:anthropic-claude-opus-4-7` | — | `max` | arc-prize | arc-prize:arc-agi-2:claude-4-7-max:arc-agi-2-v2-semi-private |
@@ -165,15 +165,15 @@ This tagged section is generated deterministically for `gbench`. Raw `profile.ef
 | meta/muse-glimmer-30b | `gbench:gbench-agentic-coding:meta-muse-glimmer-30b` | — | `xhigh` | surge-chartography | surge-chartography:chartography:muse-glimmer-30b-xhigh-reasoning |
 | meta/muse-spark-1.1 | `gbench:gbench-agentic-coding:meta-muse-spark-1-1` | — | `xhigh` | artificial-analysis | artificial-analysis:aa-briefcase:muse-spark-1-1 |
 | meta/muse-spark-1.2 | `gbench:gbench-agentic-coding:meta-muse-spark-1-2` | — | `xhigh` | artificial-analysis | artificial-analysis:aa-briefcase:muse-spark-1-2 |
-| meta/muse-spark-1.3 | `gbench:gbench-agentic-coding:meta-muse-spark-1-3` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:muse-spark-1-3 |
+| meta/muse-spark-1.3 | `gbench:gbench-agentic-coding:meta-muse-spark-1-3` | — | `max` | artificial-analysis | artificial-analysis:aa-3d-v2:muse-spark-1-3 |
 | meta/muse-spark-open | `gbench:gbench-agentic-coding:meta-muse-spark-open` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:meta-muse-spark-open-xhigh:arc-agi-2-v2-semi-private |
 | meta/muse-wonder | `gbench:gbench-agentic-coding:meta-muse-wonder` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:muse-wonder |
 | minimax/minimax-m3 | `gbench:gbench-agentic-coding:minimax-minimax-m3` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:minimax-m3-mini-swe-agent-max |
 | minimax/minimax-m3.1-flash | `gbench:gbench-agentic-coding:minimax-minimax-m3-1-flash` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:minimax-m3-1-flash |
-| mistral/mistral-large-4-0 | `gbench:gbench-agentic-coding:mistral-mistral-large-4-0` | — | `high` | artificial-analysis | artificial-analysis:aa-briefcase:mistral-large-4 |
+| mistral/mistral-large-4-0 | `gbench:gbench-agentic-coding:mistral-mistral-large-4-0` | — | `high` | artificial-analysis | artificial-analysis:aa-3d-v2:mistral-large-4 |
 | moonshot/kimi-k2.7-code | `gbench:gbench-agentic-coding:moonshot-kimi-k2-7-code` | — | `max` | surge-chartography | surge-chartography:chartography:kimi-k2-7-code-max-reasoning |
 | moonshot/kimi-k3 | `gbench:gbench-agentic-coding:moonshot-kimi-k3` | — | `max` | agents-last-exam | agents-last-exam:agents-last-exam:kimi-code-kimi-k3-reasoning-max:1-1 |
-| moonshot/kimi-k3.1-pro | `gbench:gbench-agentic-coding:moonshot-kimi-k3-1-pro` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:kimi-k3-1-pro |
+| moonshot/kimi-k3.1-pro | `gbench:gbench-agentic-coding:moonshot-kimi-k3-1-pro` | — | `max` | artificial-analysis | artificial-analysis:aa-3d-v2:kimi-k3-1-pro |
 | nvidia/nemotron-3.5-super-vl | `gbench:gbench-agentic-coding:nvidia-nemotron-3-5-super-vl` | — | `high` | arc-prize | arc-prize:arc-agi-2:nvidia-nemotron-3-5-super-vl-120b-a12b-high:arc-agi-2-v2-semi-private |
 | openai/gpt-5.2-codex | `gbench:gbench-agentic-coding:openai-gpt-5-2-codex` | — | `xhigh` | artificial-analysis | artificial-analysis:aa-lcr:gpt-5-2-codex |
 | openai/gpt-5.3-codex | `gbench:gbench-agentic-coding:openai-gpt-5-3-codex` | — | `xhigh` | artificial-analysis | artificial-analysis:aa-briefcase:gpt-5-3-codex |

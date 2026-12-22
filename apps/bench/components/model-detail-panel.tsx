@@ -58,6 +58,7 @@ export const DIMENSION_DISPLAY_NAMES: Record<DimensionId, string> = {
 };
 
 const BENCHMARK_DISPLAY_NAMES: Record<string, string> = {
+  'aa-3d-v2': 'AA-3D v2 (site estimate)',
   'aa-lcr': 'AA-LCR',
   'aa-omniscience': 'AA-Omniscience',
   'arc-agi-2': 'ARC-AGI 2',
@@ -470,6 +471,16 @@ export function ModelDetailPanel({
                     </span>
                   </dd>
                 </div>
+                {bmId === 'aa-3d-v2' ? (
+                  <div>
+                    <dt>Site estimate</dt>
+                    <dd>
+                      Estimated preference against GPT-6 Luna (Max), fixed at
+                      1000 Elo. We use 10:1 odds per 400 points. AA publishes
+                      the original Elo rating.
+                    </dd>
+                  </div>
+                ) : null}
                 {detailedEvidence ? (
                   <>
                     <div>

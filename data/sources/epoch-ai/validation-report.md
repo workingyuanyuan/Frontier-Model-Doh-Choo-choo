@@ -124,7 +124,7 @@ This tagged section is generated deterministically for `epoch-ai`. Raw `profile.
 | Claude Fable 5 | `epoch-ai:epoch-capabilities-index:anthropic-claude-fable-5-default-epoch-inspect-row-18` | — | `max` | arc-prize | arc-prize:arc-agi-2:anthropic-claude-fable-5-max:arc-agi-2-v2-semi-private |
 | Claude Fable 5.1 | `epoch-ai:epoch-capabilities-index:anthropic-claude-fable-5-1-default-epoch-inspect-row-13` | — | `max` | anthropic-releases | anthropic-releases:cursorbench-4:fable51-max |
 | Claude Fable 5.2 | `epoch-ai:epoch-capabilities-index:anthropic-claude-fable-5-2-default-epoch-inspect-row-3` | — | `max` | agents-last-exam | agents-last-exam:agents-last-exam:claude-code-claude-fable-5-2-reasoning-max:1-1 |
-| Claude Haiku 5.5 | `epoch-ai:epoch-capabilities-index:anthropic-claude-haiku-5-5-default-epoch-inspect-row-29` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:claude-haiku-5-5 |
+| Claude Haiku 5.5 | `epoch-ai:epoch-capabilities-index:anthropic-claude-haiku-5-5-default-epoch-inspect-row-29` | — | `max` | artificial-analysis | artificial-analysis:aa-3d-v2:claude-haiku-5-5 |
 | Claude Opus 4.5 | `epoch-ai:epoch-capabilities-index:anthropic-claude-opus-4-5-default-epoch-inspect-row-79` | — | `max` | surge-riemann | surge-riemann:riemann-bench:claude-opus-4-5-adaptive-max |
 | Claude Opus 4.5 (16k thinking) | `epoch-ai:aime:anthropic-claude-opus-4-5-default-epoch-inspect-row-239` | — | `max` | surge-riemann | surge-riemann:riemann-bench:claude-opus-4-5-adaptive-max |
 | Claude Opus 4.5 (16k thinking) | `epoch-ai:frontiermath-tier-4:anthropic-claude-opus-4-5-default-epoch-inspect-row-41:tier-4` | — | `max` | surge-riemann | surge-riemann:riemann-bench:claude-opus-4-5-adaptive-max |
@@ -225,7 +225,7 @@ This tagged section is generated deterministically for `epoch-ai`. Raw `profile.
 | GLM-5.1 | `epoch-ai:swe-bench:zai-glm-5-1-default-epoch-inspect-row-6` | — | `max` | zapier-automationbench | zapier-automationbench:automationbench:glm-5-1-max-rank-117:1-0-6 |
 | GLM-5.2 | `epoch-ai:epoch-capabilities-index:zai-glm-5-2-default-epoch-inspect-row-70` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:glm-5-2 |
 | GLM-5.3-Flash | `epoch-ai:epoch-capabilities-index:zai-glm-5-3-flash-default-epoch-inspect-row-69` | — | `max` | arc-prize | arc-prize:arc-agi-2:zai-glm-5-3-flash-max:arc-agi-2-v2-semi-private |
-| GLM-5.4 | `epoch-ai:epoch-capabilities-index:zai-glm-5-4-default-epoch-inspect-row-41` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:glm-5-4 |
+| GLM-5.4 | `epoch-ai:epoch-capabilities-index:zai-glm-5-4-default-epoch-inspect-row-41` | — | `max` | artificial-analysis | artificial-analysis:aa-3d-v2:glm-5-4 |
 | GPT-5.2 | `epoch-ai:epoch-capabilities-index:openai-gpt-5-2-default-epoch-inspect-row-66` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:gpt-5-2-2025-12-11-thinking-xhigh:arc-agi-2-v2-semi-private |
 | GPT-5.2 Pro | `epoch-ai:epoch-capabilities-index:openai-gpt-5-2-pro-xhigh-epoch-inspect-row-45` | — | `high` | arc-prize | arc-prize:arc-agi-2:gpt-5-2-pro-2025-12-11-high:arc-agi-2-v2-semi-private |
 | GPT-5.2 Pro (web) | `epoch-ai:frontiermath-tier-4:openai-gpt-5-2-pro-default-epoch-inspect-row-29:tier-4` | — | `high` | arc-prize | arc-prize:arc-agi-2:gpt-5-2-pro-2025-12-11-high:arc-agi-2-v2-semi-private |
@@ -263,7 +263,7 @@ This tagged section is generated deterministically for `epoch-ai`. Raw `profile.
 | Kimi K2.7 Code | `epoch-ai:gpqa-diamond:moonshot-kimi-k2-7-code-default-epoch-inspect-row-119` | — | `max` | surge-chartography | surge-chartography:chartography:kimi-k2-7-code-max-reasoning |
 | Kimi K2.7 Code | `epoch-ai:simpleqa-verified:moonshot-kimi-k2-7-code-default-epoch-inspect-row-71` | — | `max` | surge-chartography | surge-chartography:chartography:kimi-k2-7-code-max-reasoning |
 | Kimi K3 | `epoch-ai:epoch-capabilities-index:moonshot-kimi-k3-default-epoch-inspect-row-34` | — | `max` | agents-last-exam | agents-last-exam:agents-last-exam:kimi-code-kimi-k3-reasoning-max:1-1 |
-| Kimi K3.1 Pro | `epoch-ai:epoch-capabilities-index:moonshot-kimi-k3-1-pro-default-epoch-inspect-row-22` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:kimi-k3-1-pro |
+| Kimi K3.1 Pro | `epoch-ai:epoch-capabilities-index:moonshot-kimi-k3-1-pro-default-epoch-inspect-row-22` | — | `max` | artificial-analysis | artificial-analysis:aa-3d-v2:kimi-k3-1-pro |
 | MiniMax-M3 | `epoch-ai:aime:minimax-minimax-m3-default-epoch-inspect-row-112` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:minimax-m3-mini-swe-agent-max |
 | MiniMax-M3 | `epoch-ai:chess-puzzles:minimax-minimax-m3-default-epoch-inspect-row-162` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:minimax-m3-mini-swe-agent-max |
 | MiniMax-M3 | `epoch-ai:epoch-capabilities-index:minimax-minimax-m3-default-epoch-inspect-row-95` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:minimax-m3-mini-swe-agent-max |
@@ -271,16 +271,16 @@ This tagged section is generated deterministically for `epoch-ai`. Raw `profile.
 | MiniMax-M3 | `epoch-ai:mystery-game-puzzles:minimax-minimax-m3-default-epoch-inspect-row-68` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:minimax-m3-mini-swe-agent-max |
 | Mistral 5 Flash Preview | `epoch-ai:epoch-capabilities-index:mistral-mistral-5-flash-default-epoch-inspect-row-27` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:mistral-5-0-flash |
 | Mistral 5 Nano Preview | `epoch-ai:epoch-capabilities-index:mistral-mistral-5-nano-default-epoch-inspect-row-44` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:mistral-5-0-nano |
-| Mistral Large 4 | `epoch-ai:epoch-capabilities-index:mistral-mistral-large-4-default-epoch-inspect-row-68` | — | `high` | artificial-analysis | artificial-analysis:aa-briefcase:mistral-large-4 |
+| Mistral Large 4 | `epoch-ai:epoch-capabilities-index:mistral-mistral-large-4-default-epoch-inspect-row-68` | — | `high` | artificial-analysis | artificial-analysis:aa-3d-v2:mistral-large-4 |
 | Mistral Large 4 Preview | `epoch-ai:epoch-capabilities-index:mistral-mistral-large-4-preview-default-epoch-inspect-row-72` | — | `high` | frontier-code | frontier-code:frontier-code-1-1:mistral-large-4-preview-high |
 | Mistral Medium 3.5 | `epoch-ai:epoch-capabilities-index:mistral-mistral-medium-3-5-default-epoch-inspect-row-151` | — | `high` | artificial-analysis | artificial-analysis:aa-briefcase:mistral-medium-3-5 |
 | Muse Ember | `epoch-ai:epoch-capabilities-index:meta-muse-ember-default-epoch-inspect-row-38` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:muse-ember |
-| Muse Ember 1.1 | `epoch-ai:epoch-capabilities-index:meta-muse-ember-1-1-default-epoch-inspect-row-26` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:muse-ember-1-1 |
+| Muse Ember 1.1 | `epoch-ai:epoch-capabilities-index:meta-muse-ember-1-1-default-epoch-inspect-row-26` | — | `max` | artificial-analysis | artificial-analysis:aa-3d-v2:muse-ember-1-1 |
 | Muse Glimmer 1.5 | `epoch-ai:epoch-capabilities-index:meta-muse-glimmer-1-5-default-epoch-inspect-row-52` | — | `xhigh` | artificial-analysis | artificial-analysis:aa-briefcase:muse-glimmer-1-5 |
 | Muse Spark 1.1 | `epoch-ai:epoch-capabilities-index:meta-muse-spark-1-1-default-epoch-inspect-row-64` | — | `xhigh` | artificial-analysis | artificial-analysis:aa-briefcase:muse-spark-1-1 |
 | Muse Spark 1.1 | `epoch-ai:simpleqa-verified:meta-muse-spark-1-1-default-epoch-inspect-row-59` | — | `xhigh` | artificial-analysis | artificial-analysis:aa-briefcase:muse-spark-1-1 |
 | Muse Spark 1.2 | `epoch-ai:epoch-capabilities-index:meta-muse-spark-1-2-default-epoch-inspect-row-63` | — | `xhigh` | artificial-analysis | artificial-analysis:aa-briefcase:muse-spark-1-2 |
-| Muse Spark 1.3 | `epoch-ai:epoch-capabilities-index:meta-muse-spark-1-3-default-epoch-inspect-row-37` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:muse-spark-1-3 |
+| Muse Spark 1.3 | `epoch-ai:epoch-capabilities-index:meta-muse-spark-1-3-default-epoch-inspect-row-37` | — | `max` | artificial-analysis | artificial-analysis:aa-3d-v2:muse-spark-1-3 |
 | Muse Spark Open | `epoch-ai:epoch-capabilities-index:meta-muse-spark-open-default-epoch-inspect-row-58` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:meta-muse-spark-open-xhigh:arc-agi-2-v2-semi-private |
 | Muse Wonder | `epoch-ai:epoch-capabilities-index:meta-muse-wonder-default-epoch-inspect-row-21` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:muse-wonder |
 | Nemotron 3 Ultra | `epoch-ai:epoch-capabilities-index:nvidia-nemotron-3-ultra-default-epoch-inspect-row-105` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:nemotron-3-ultra-mini-swe-agent-max |

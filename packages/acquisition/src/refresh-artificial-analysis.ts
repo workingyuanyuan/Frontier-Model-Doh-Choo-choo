@@ -1,3 +1,9 @@
+import {
+  AA_3D_URL,
+  AA_3D_ID,
+  AA_3D_NOTE,
+  materializeAA3D,
+} from './artificial-analysis-3d.js';
 import { getWorkspaceRoot } from './workspace-root.js';
 import {
   acquireEvidenceResponse,
@@ -284,11 +290,95 @@ const fetchApi = async (
   }
 };
 
+const capture3D = async (root: string, retrievedAt: string) => {
+  const { record, body } = await capture(
+    root,
+    AA_3D_URL,
+    retrievedAt,
+    'NEXT_RSC',
+    {
+      kind: 'evaluation',
+      slug: 'aa-3d',
+      captureScope: 'complete evaluation response',
+    },
+  );
+  const candidates = materializeAA3D(body, record);
+  return { record, candidates };
+};
+
+const refresh3DOnly = async (root: string) => {
+  const directory = join(root, 'data', 'sources', SOURCE_ID);
+  if (
+    process.argv.some(
+      (arg) =>
+        arg === '--baseline-directory' ||
+        arg.startsWith('--baseline-directory='),
+    )
+  )
+    throw new Error(
+      '--aa-3d-only requires the current snapshot and cannot use --baseline-directory',
+    );
+  const { previousEvidence, previousCandidates } = await readBaselineSnapshot(
+    root,
+    directory,
+  );
+  const manifestPath = join(directory, 'manifest.json');
+  const manifest = await readJson<{
+    targetUrls: string[];
+    benchmarkIds: string[];
+    notes: string[];
+  }>(manifestPath);
+  const reportPath = join(directory, 'validation-report.md');
+  const report = await readFile(reportPath, 'utf8');
+  const { record, candidates } = await capture3D(
+    root,
+    new Date().toISOString(),
+  );
+  const updated = [
+    ...previousCandidates.filter((row) => row.benchmarkId !== AA_3D_ID),
+    ...candidates,
+  ].toSorted((a, b) => a.id.localeCompare(b.id));
+  const evidence = [
+    ...previousEvidence.filter((row) => row.requestUrl !== AA_3D_URL),
+    record,
+  ].toSorted(
+    (a, b) =>
+      a.requestUrl.localeCompare(b.requestUrl) || a.id.localeCompare(b.id),
+  );
+  await writeMetadataJson(join(directory, 'evidence-index.json'), evidence);
+  await writeFile(
+    join(directory, 'candidates.json'),
+    prettyDeterministicJson(updated),
+  );
+  await writeMetadataJson(manifestPath, {
+    ...manifest,
+    targetUrls: [...new Set([...manifest.targetUrls, AA_3D_URL])].toSorted(),
+    benchmarkIds: [...new Set([...manifest.benchmarkIds, AA_3D_ID])].toSorted(),
+    notes: [...new Set([...manifest.notes, AA_3D_NOTE])],
+  });
+  const summary = [
+    '## AA-3D v2 standalone refresh',
+    '',
+    AA_3D_NOTE,
+    '',
+    `Observed ${record.retrievedAt}. Displayed rows, initial models and leaderboard Elo rows agree at ${candidates.length}. Total candidates after this update: ${updated.length}. Counts above describe the preceding full capture.`,
+    '',
+  ].join('\n');
+  await writeFile(
+    reportPath,
+    report.split('## AA-3D v2 standalone refresh')[0]!.trimEnd() +
+      '\n\n' +
+      summary,
+  );
+  console.log(summary);
+};
+
 const main = async () => {
   const rootArgument = process.argv
     .slice(2)
     .find((argument) => !argument.startsWith('--'));
   const root = resolve(rootArgument ?? getWorkspaceRoot());
+  if (process.argv.includes('--aa-3d-only')) return refresh3DOnly(root);
   const visualProfileCountArgument = process.argv.find((argument) =>
     argument.startsWith('--visual-profile-count='),
   );
@@ -467,12 +557,15 @@ const main = async () => {
   pages.push(...variants.pages);
   records.push(...variants.records);
 
+  const threeD = await capture3D(root, retrievedAt);
+  records.push(threeD.record);
   const api = await fetchApi(root, retrievedAt);
   if (api.record) records.push(api.record);
   const { materialized, retention } = materializeArtificialAnalysisSnapshot(
     pages,
     api.page,
     baseline.previousCandidates,
+    threeD.candidates,
   );
   const result = { ...materialized, candidates: retention.candidates };
   const baselineEvidence = new Map(
@@ -628,6 +721,7 @@ const main = async () => {
       ...ARTIFICIAL_ANALYSIS_EVALUATION_SLUGS.map(
         (slug) => `https://artificialanalysis.ai/evaluations/${slug}`,
       ),
+      AA_3D_URL,
       ARTICLE_URL,
     ].toSorted(),
     accessMethods: ['NEXT_RSC', 'API_RESPONSE', 'DOM'],
@@ -646,6 +740,7 @@ const main = async () => {
       `Materialized ${result.intelligenceIndexRows} Intelligence Index candidates (all EXCLUDED) and ${result.gdpvalRows} GDPval-AA normalized candidates.`,
       retentionReport.briefcaseNote,
       retentionReport.critptNote,
+      AA_3D_NOTE,
     ],
   };
   await writeMetadataJson(

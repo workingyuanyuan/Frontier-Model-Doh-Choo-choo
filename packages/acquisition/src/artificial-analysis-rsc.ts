@@ -1,4 +1,9 @@
 import {
+  AA_3D_URL,
+  AA_3D_NOTE,
+  materializeAA3D,
+} from './artificial-analysis-3d.js';
+import {
   CandidateResultSchema,
   CostRecordSchema,
   MINIMAL_BESIDE_LOW_EXCLUSION_REASON,
@@ -2201,6 +2206,7 @@ const atlasFinanceCrossCheck = (
 export const materializeArtificialAnalysisRsc = (
   allPages: readonly ArtificialAnalysisPage[],
   api: ArtificialAnalysisApiPage | null = null,
+  threeD: readonly CandidateResult[] = [],
 ): ArtificialAnalysisMaterializeResult => {
   const pages = allPages.filter(({ kind }) => kind !== 'decision');
   if (pages.length === 0)
@@ -2490,7 +2496,7 @@ export const materializeArtificialAnalysisRsc = (
     );
   }
 
-  for (const candidate of decision.candidates) {
+  for (const candidate of [...decision.candidates, ...threeD]) {
     if (candidateIds.has(candidate.id))
       throw new Error(`Duplicate AA candidate ${candidate.id}`);
     candidateIds.add(candidate.id);
@@ -2618,6 +2624,15 @@ export const materializeArtificialAnalysisRsc = (
     }.`,
     '',
     ...decision.report,
+    ...(threeD.length
+      ? [
+          '## AA-3D v2',
+          '',
+          AA_3D_NOTE,
+          `Displayed rows matching the two payload counts: ${threeD.length}.`,
+          '',
+        ]
+      : []),
     '## AA-Briefcase leaderboard join',
     '',
     `- \`/evaluations/aa-briefcase\` leaderboard rows (display name and internal UUID, no slug): ${briefcaseLeaderboard.total}.`,
@@ -2726,7 +2741,10 @@ export const currentArtificialAnalysisCapture = (
   evidence: readonly EvidenceRecord[],
   readArtifact: (record: EvidenceRecord) => string,
 ): { pages: ArtificialAnalysisPage[]; apiRecord: EvidenceRecord | null } => {
-  const pageRecords = evidence.filter(isPageEvidence);
+  // The standalone 3D leaderboard may have been refreshed separately.
+  const pageRecords = evidence.filter(
+    (record) => isPageEvidence(record) && record.requestUrl !== AA_3D_URL,
+  );
   const capturedAt = pageRecords
     .map(({ retrievedAt }) => retrievedAt)
     .toSorted()
@@ -3137,11 +3155,12 @@ export const materializeArtificialAnalysisSnapshot = (
   pages: readonly ArtificialAnalysisPage[],
   api: ArtificialAnalysisApiPage | null,
   previousCandidates: readonly CandidateResult[],
+  threeD: readonly CandidateResult[] = [],
 ): {
   materialized: ArtificialAnalysisMaterializeResult;
   retention: ReturnType<typeof retainArtificialAnalysisSnapshotRows>;
 } => {
-  const materialized = materializeArtificialAnalysisRsc(pages, api);
+  const materialized = materializeArtificialAnalysisRsc(pages, api, threeD);
   // SPEC §4.4 rule 2 is decided again for stored rows before the carry-forward
   // coverage check: a `minimal` row whose profile has a `low` sibling today is
   // excluded (and so kept beside the `low` row), and one excluded earlier is
@@ -3196,5 +3215,13 @@ export const rebuildArtificialAnalysisSnapshot = (
         payload: JSON.parse(readArtifact(apiRecord)) as unknown,
       }
     : null;
-  return materializeArtificialAnalysisSnapshot(pages, api, previousCandidates);
+  const leaderboard = evidence.find(
+    (record) => record.requestUrl === AA_3D_URL,
+  );
+  return materializeArtificialAnalysisSnapshot(
+    pages,
+    api,
+    previousCandidates,
+    leaderboard ? materializeAA3D(readArtifact(leaderboard), leaderboard) : [],
+  );
 };

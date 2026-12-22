@@ -598,7 +598,7 @@ This tagged section is generated deterministically for `vals-ai`. Raw `profile.e
 | Model | Target candidate | Raw effort | Product effort | Basis source | Basis candidate |
 |---|---|---|---|---|---|
 | anthropic/claude-fable-5-2 | `vals-ai:salesbench:anthropic-claude-fable-5-2` | max | `max` | agents-last-exam | agents-last-exam:agents-last-exam:claude-code-claude-fable-5-2-reasoning-max:1-1 |
-| anthropic/claude-haiku-5-5 | `vals-ai:salesbench:anthropic-claude-haiku-5-5` | max | `max` | artificial-analysis | artificial-analysis:aa-briefcase:claude-haiku-5-5 |
+| anthropic/claude-haiku-5-5 | `vals-ai:salesbench:anthropic-claude-haiku-5-5` | max | `max` | artificial-analysis | artificial-analysis:aa-3d-v2:claude-haiku-5-5 |
 | anthropic/claude-opus-4-8 | `vals-ai:salesbench:anthropic-claude-opus-4-8` | max | `max` | artificial-analysis | artificial-analysis:aa-briefcase:claude-opus-4-8 |
 | anthropic/claude-opus-5 | `vals-ai:salesbench:anthropic-claude-opus-5` | max | `max` | anthropic-releases | anthropic-releases:cursorbench-4:opus5-max |
 | anthropic/claude-opus-5-5 | `vals-ai:salesbench:anthropic-claude-opus-5-5` | max | `max` | agents-last-exam | agents-last-exam:agents-last-exam:claude-code-claude-opus-5-5-reasoning-max:1-1 |
@@ -608,8 +608,8 @@ This tagged section is generated deterministically for `vals-ai`. Raw `profile.e
 | google/gemini-4-hydrogen | `vals-ai:salesbench:google-gemini-4-hydrogen` | max | `xhigh` | agents-last-exam | agents-last-exam:agents-last-exam:antigravity-cli-gemini-4-hydrogen-reasoning-xhigh:1-1 |
 | google/gemini-4-neon | `vals-ai:salesbench:google-gemini-4-neon` | max | `xhigh` | arc-prize | arc-prize:arc-agi-2:google-gemini-4-neon-xhigh:arc-agi-2-v2-semi-private |
 | grok/grok-4.7 | `vals-ai:salesbench:grok-grok-4-7` | max | `xhigh` | arc-prize | arc-prize:arc-agi-2:xai-grok-4-7-xhigh:arc-agi-2-v2-semi-private |
-| kimi/kimi-k3.1-pro | `vals-ai:salesbench:kimi-kimi-k3-1-pro` | max | `max` | artificial-analysis | artificial-analysis:aa-briefcase:kimi-k3-1-pro |
-| meta/muse_spark_1_3 | `vals-ai:salesbench:meta-muse-spark-1-3` | max | `max` | artificial-analysis | artificial-analysis:aa-briefcase:muse-spark-1-3 |
+| kimi/kimi-k3.1-pro | `vals-ai:salesbench:kimi-kimi-k3-1-pro` | max | `max` | artificial-analysis | artificial-analysis:aa-3d-v2:kimi-k3-1-pro |
+| meta/muse_spark_1_3 | `vals-ai:salesbench:meta-muse-spark-1-3` | max | `max` | artificial-analysis | artificial-analysis:aa-3d-v2:muse-spark-1-3 |
 | meta/muse-spark-open | `vals-ai:salesbench:meta-muse-spark-open` | max | `xhigh` | arc-prize | arc-prize:arc-agi-2:meta-muse-spark-open-xhigh:arc-agi-2-v2-semi-private |
 | meta/muse-wonder | `vals-ai:salesbench:meta-muse-wonder` | max | `max` | artificial-analysis | artificial-analysis:aa-briefcase:muse-wonder |
 | nvidia/nemotron-3-ultra-550b-a55b | `vals-ai:salesbench:nvidia-nemotron-3-ultra-550b-a55b` | max | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:nemotron-3-ultra-mini-swe-agent-max |
@@ -689,7 +689,7 @@ This tagged section is generated deterministically for `vals-ai`. Raw `profile.e
 | google/gemini-3.1-flash-lite-preview | `vals-ai:mmlu-pro:google-gemini-3-1-flash-lite-preview` | — | `high` | artificial-analysis | artificial-analysis:aa-briefcase:gemini-3-1-flash-lite-preview |
 | google/gemini-4-carbon | `vals-ai:cua-bench-work:google-gemini-4-carbon` | — | `high` | agents-last-exam | agents-last-exam:agents-last-exam:ale-claw-gemini-4-carbon-reasoning-high:1-1 |
 | google/gemini-4-neon | `vals-ai:cua-bench-work:google-gemini-4-neon` | — | `high` | arc-prize | arc-prize:arc-agi-2:google-gemini-4-neon-high:arc-agi-2-v2-semi-private |
-| kimi/kimi-k3.1-pro | `vals-ai:cua-bench-work:kimi-kimi-k3-1-pro` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:kimi-k3-1-pro |
+| kimi/kimi-k3.1-pro | `vals-ai:cua-bench-work:kimi-kimi-k3-1-pro` | — | `max` | artificial-analysis | artificial-analysis:aa-3d-v2:kimi-k3-1-pro |
 | meta/muse_spark_1_2 | `vals-ai:vals-multimodal-index:meta-muse-spark-1-2` | — | `xhigh` | artificial-analysis | artificial-analysis:aa-briefcase:muse-spark-1-2 |
 | minimax/MiniMax-M3 | `vals-ai:a2j:minimax-minimax-m3` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:minimax-m3-mini-swe-agent-max |
 | minimax/MiniMax-M3 | `vals-ai:code-migration-v1-1:minimax-minimax-m3` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:minimax-m3-mini-swe-agent-max |

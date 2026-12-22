@@ -1,6 +1,1026 @@
 [
   {
     "acquisitionStatus": "PARTIAL_SOURCE",
+    "benchmarkId": "aa-3d-v2",
+    "benchmarkVersion": "v2",
+    "evidenceIds": [
+      "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa"
+    ],
+    "exclusionReason": null,
+    "id": "artificial-analysis:aa-3d-v2:amazon-ergo",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "elo-win-probability",
+      "name": "Elo（本站估算對 GPT-6 Luna (Max) 的預期勝率）",
+      "unit": "Elo"
+    },
+    "model": {
+      "canonicalModelId": "amazon-ergo-1-0",
+      "profileId": "amazon-ergo-1-0-aa-index",
+      "rawName": "Amazon Ergo"
+    },
+    "normalizedScore": 38.673674835055365,
+    "observedAt": "2026-12-22T06:57:47.266Z",
+    "profile": {
+      "attempts": null,
+      "contextWindowTokens": null,
+      "effort": null,
+      "harness": "Stirrup",
+      "quantization": null,
+      "thinking": "reasoning",
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa",
+        "locator": "initialModels[id=d17d37b6-218d-4933-a82e-02a44da5d142, slug=amazon-ergo].name",
+        "method": "NEXT_RSC"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa",
+        "locator": "AA-3D v2 Leaderboard models[id=d17d37b6-218d-4933-a82e-02a44da5d142].elo",
+        "method": "NEXT_RSC"
+      }
+    },
+    "rawScore": 919.9074,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "artificial-analysis",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://artificialanalysis.ai/evaluations/aa-3d/"
+  },
+  {
+    "acquisitionStatus": "PARTIAL_SOURCE",
+    "benchmarkId": "aa-3d-v2",
+    "benchmarkVersion": "v2",
+    "evidenceIds": [
+      "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa"
+    ],
+    "exclusionReason": null,
+    "id": "artificial-analysis:aa-3d-v2:claude-fable-5-2",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "elo-win-probability",
+      "name": "Elo（本站估算對 GPT-6 Luna (Max) 的預期勝率）",
+      "unit": "Elo"
+    },
+    "model": {
+      "canonicalModelId": "anthropic-claude-fable-5-2",
+      "profileId": "anthropic-claude-fable-5-2-max-aa-index",
+      "rawName": "Claude Fable 5.2 (Max, Default Fallback)"
+    },
+    "normalizedScore": 76.84811038524472,
+    "observedAt": "2026-12-22T06:57:47.266Z",
+    "profile": {
+      "attempts": null,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Stirrup",
+      "quantization": null,
+      "thinking": "reasoning",
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa",
+        "locator": "initialModels[id=593f2d23-247b-41c9-a679-cebd225f0a9a, slug=claude-fable-5-2].name",
+        "method": "NEXT_RSC"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa",
+        "locator": "AA-3D v2 Leaderboard models[id=593f2d23-247b-41c9-a679-cebd225f0a9a].elo",
+        "method": "NEXT_RSC"
+      }
+    },
+    "rawScore": 1208.4187,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "artificial-analysis",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://artificialanalysis.ai/evaluations/aa-3d/"
+  },
+  {
+    "acquisitionStatus": "PARTIAL_SOURCE",
+    "benchmarkId": "aa-3d-v2",
+    "benchmarkVersion": "v2",
+    "evidenceIds": [
+      "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa"
+    ],
+    "exclusionReason": null,
+    "id": "artificial-analysis:aa-3d-v2:claude-haiku-5-5",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "elo-win-probability",
+      "name": "Elo（本站估算對 GPT-6 Luna (Max) 的預期勝率）",
+      "unit": "Elo"
+    },
+    "model": {
+      "canonicalModelId": "anthropic-claude-haiku-5-5",
+      "profileId": "anthropic-claude-haiku-5-5-max-aa-index",
+      "rawName": "Claude Haiku 5.5 (Max)"
+    },
+    "normalizedScore": 34.850490783059875,
+    "observedAt": "2026-12-22T06:57:47.266Z",
+    "profile": {
+      "attempts": null,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Stirrup",
+      "quantization": null,
+      "thinking": "reasoning",
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa",
+        "locator": "initialModels[id=7d064a11-6e78-4030-b535-cdf940615041, slug=claude-haiku-5-5].name",
+        "method": "NEXT_RSC"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa",
+        "locator": "AA-3D v2 Leaderboard models[id=7d064a11-6e78-4030-b535-cdf940615041].elo",
+        "method": "NEXT_RSC"
+      }
+    },
+    "rawScore": 891.3191,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "artificial-analysis",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://artificialanalysis.ai/evaluations/aa-3d/"
+  },
+  {
+    "acquisitionStatus": "PARTIAL_SOURCE",
+    "benchmarkId": "aa-3d-v2",
+    "benchmarkVersion": "v2",
+    "evidenceIds": [
+      "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa"
+    ],
+    "exclusionReason": null,
+    "id": "artificial-analysis:aa-3d-v2:claude-opus-5-5",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "elo-win-probability",
+      "name": "Elo（本站估算對 GPT-6 Luna (Max) 的預期勝率）",
+      "unit": "Elo"
+    },
+    "model": {
+      "canonicalModelId": "anthropic-claude-opus-5-5",
+      "profileId": "anthropic-claude-opus-5-5-max-aa-index",
+      "rawName": "Claude Opus 5.5 (Max, Default Fallback)"
+    },
+    "normalizedScore": 65.99748008588972,
+    "observedAt": "2026-12-22T06:57:47.266Z",
+    "profile": {
+      "attempts": null,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Stirrup",
+      "quantization": null,
+      "thinking": "reasoning",
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa",
+        "locator": "initialModels[id=2f3c4dc9-a450-4303-8697-0237257cf08f, slug=claude-opus-5-5].name",
+        "method": "NEXT_RSC"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa",
+        "locator": "AA-3D v2 Leaderboard models[id=2f3c4dc9-a450-4303-8697-0237257cf08f].elo",
+        "method": "NEXT_RSC"
+      }
+    },
+    "rawScore": 1115.2065,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "artificial-analysis",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://artificialanalysis.ai/evaluations/aa-3d/"
+  },
+  {
+    "acquisitionStatus": "PARTIAL_SOURCE",
+    "benchmarkId": "aa-3d-v2",
+    "benchmarkVersion": "v2",
+    "evidenceIds": [
+      "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa"
+    ],
+    "exclusionReason": null,
+    "id": "artificial-analysis:aa-3d-v2:claude-sonnet-5-5",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "elo-win-probability",
+      "name": "Elo（本站估算對 GPT-6 Luna (Max) 的預期勝率）",
+      "unit": "Elo"
+    },
+    "model": {
+      "canonicalModelId": "anthropic-claude-sonnet-5-5",
+      "profileId": "anthropic-claude-sonnet-5-5-max-aa-index",
+      "rawName": "Claude Sonnet 5.5 (Max, Default Fallback)"
+    },
+    "normalizedScore": 65.3006544488468,
+    "observedAt": "2026-12-22T06:57:47.266Z",
+    "profile": {
+      "attempts": null,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Stirrup",
+      "quantization": null,
+      "thinking": "reasoning",
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa",
+        "locator": "initialModels[id=b171d979-5ec1-45de-b8b9-db1ee65e77ec, slug=claude-sonnet-5-5].name",
+        "method": "NEXT_RSC"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa",
+        "locator": "AA-3D v2 Leaderboard models[id=b171d979-5ec1-45de-b8b9-db1ee65e77ec].elo",
+        "method": "NEXT_RSC"
+      }
+    },
+    "rawScore": 1109.8385,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "artificial-analysis",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://artificialanalysis.ai/evaluations/aa-3d/"
+  },
+  {
+    "acquisitionStatus": "PARTIAL_SOURCE",
+    "benchmarkId": "aa-3d-v2",
+    "benchmarkVersion": "v2",
+    "evidenceIds": [
+      "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa"
+    ],
+    "exclusionReason": null,
+    "id": "artificial-analysis:aa-3d-v2:gemini-4-carbon",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "elo-win-probability",
+      "name": "Elo（本站估算對 GPT-6 Luna (Max) 的預期勝率）",
+      "unit": "Elo"
+    },
+    "model": {
+      "canonicalModelId": "google-gemini-4-carbon",
+      "profileId": "google-gemini-4-carbon-high-aa-index",
+      "rawName": "Gemini 4 Carbon (High)"
+    },
+    "normalizedScore": 73.16443365458365,
+    "observedAt": "2026-12-22T06:57:47.266Z",
+    "profile": {
+      "attempts": null,
+      "contextWindowTokens": null,
+      "effort": "high",
+      "harness": "Stirrup",
+      "quantization": null,
+      "thinking": "reasoning",
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa",
+        "locator": "initialModels[id=909ed0ba-bcc5-4f38-8162-08a4e187a772, slug=gemini-4-carbon].name",
+        "method": "NEXT_RSC"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa",
+        "locator": "AA-3D v2 Leaderboard models[id=909ed0ba-bcc5-4f38-8162-08a4e187a772].elo",
+        "method": "NEXT_RSC"
+      }
+    },
+    "rawScore": 1174.2357,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "artificial-analysis",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://artificialanalysis.ai/evaluations/aa-3d/"
+  },
+  {
+    "acquisitionStatus": "PARTIAL_SOURCE",
+    "benchmarkId": "aa-3d-v2",
+    "benchmarkVersion": "v2",
+    "evidenceIds": [
+      "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa"
+    ],
+    "exclusionReason": null,
+    "id": "artificial-analysis:aa-3d-v2:gemini-4-hydrogen",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "elo-win-probability",
+      "name": "Elo（本站估算對 GPT-6 Luna (Max) 的預期勝率）",
+      "unit": "Elo"
+    },
+    "model": {
+      "canonicalModelId": "google-gemini-4-hydrogen",
+      "profileId": "google-gemini-4-hydrogen-xhigh-aa-index",
+      "rawName": "Gemini 4 Hydrogen (Xhigh)"
+    },
+    "normalizedScore": 66.4953530389245,
+    "observedAt": "2026-12-22T06:57:47.266Z",
+    "profile": {
+      "attempts": null,
+      "contextWindowTokens": null,
+      "effort": "xhigh",
+      "harness": "Stirrup",
+      "quantization": null,
+      "thinking": "reasoning",
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa",
+        "locator": "initialModels[id=dad0e3b1-e3e7-477a-99f9-c14457a91114, slug=gemini-4-hydrogen].name",
+        "method": "NEXT_RSC"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa",
+        "locator": "AA-3D v2 Leaderboard models[id=dad0e3b1-e3e7-477a-99f9-c14457a91114].elo",
+        "method": "NEXT_RSC"
+      }
+    },
+    "rawScore": 1119.0745,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "artificial-analysis",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://artificialanalysis.ai/evaluations/aa-3d/"
+  },
+  {
+    "acquisitionStatus": "PARTIAL_SOURCE",
+    "benchmarkId": "aa-3d-v2",
+    "benchmarkVersion": "v2",
+    "evidenceIds": [
+      "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa"
+    ],
+    "exclusionReason": null,
+    "id": "artificial-analysis:aa-3d-v2:gemini-4-neon",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "elo-win-probability",
+      "name": "Elo（本站估算對 GPT-6 Luna (Max) 的預期勝率）",
+      "unit": "Elo"
+    },
+    "model": {
+      "canonicalModelId": "google-gemini-4-neon",
+      "profileId": "google-gemini-4-neon-xhigh-aa-index",
+      "rawName": "Gemini 4 Neon (Xhigh)"
+    },
+    "normalizedScore": 77.92154991970447,
+    "observedAt": "2026-12-22T06:57:47.266Z",
+    "profile": {
+      "attempts": null,
+      "contextWindowTokens": null,
+      "effort": "xhigh",
+      "harness": "Stirrup",
+      "quantization": null,
+      "thinking": "reasoning",
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa",
+        "locator": "initialModels[id=7c667f2d-0149-4eb1-864c-7e66c166ad88, slug=gemini-4-neon].name",
+        "method": "NEXT_RSC"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa",
+        "locator": "AA-3D v2 Leaderboard models[id=7c667f2d-0149-4eb1-864c-7e66c166ad88].elo",
+        "method": "NEXT_RSC"
+      }
+    },
+    "rawScore": 1219.0756,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "artificial-analysis",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://artificialanalysis.ai/evaluations/aa-3d/"
+  },
+  {
+    "acquisitionStatus": "PARTIAL_SOURCE",
+    "benchmarkId": "aa-3d-v2",
+    "benchmarkVersion": "v2",
+    "evidenceIds": [
+      "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa"
+    ],
+    "exclusionReason": null,
+    "id": "artificial-analysis:aa-3d-v2:glm-5-4",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "elo-win-probability",
+      "name": "Elo（本站估算對 GPT-6 Luna (Max) 的預期勝率）",
+      "unit": "Elo"
+    },
+    "model": {
+      "canonicalModelId": "zai-glm-5-4",
+      "profileId": "zai-glm-5-4-max-aa-index",
+      "rawName": "GLM-5.4 (Max)"
+    },
+    "normalizedScore": 56.53251252652348,
+    "observedAt": "2026-12-22T06:57:47.266Z",
+    "profile": {
+      "attempts": null,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Stirrup",
+      "quantization": null,
+      "thinking": "reasoning",
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa",
+        "locator": "initialModels[id=fb2872e1-cd16-4f4d-8ef1-fcd7682ec0b5, slug=glm-5-4].name",
+        "method": "NEXT_RSC"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa",
+        "locator": "AA-3D v2 Leaderboard models[id=fb2872e1-cd16-4f4d-8ef1-fcd7682ec0b5].elo",
+        "method": "NEXT_RSC"
+      }
+    },
+    "rawScore": 1045.6535,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "artificial-analysis",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://artificialanalysis.ai/evaluations/aa-3d/"
+  },
+  {
+    "acquisitionStatus": "PARTIAL_SOURCE",
+    "benchmarkId": "aa-3d-v2",
+    "benchmarkVersion": "v2",
+    "evidenceIds": [
+      "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa"
+    ],
+    "exclusionReason": null,
+    "id": "artificial-analysis:aa-3d-v2:gpt-6-2-sol",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "elo-win-probability",
+      "name": "Elo（本站估算對 GPT-6 Luna (Max) 的預期勝率）",
+      "unit": "Elo"
+    },
+    "model": {
+      "canonicalModelId": "openai-gpt-6-2-sol",
+      "profileId": "openai-gpt-6-2-sol-max-aa-index",
+      "rawName": "GPT-6.2 Sol (Max)"
+    },
+    "normalizedScore": 83.47796291679562,
+    "observedAt": "2026-12-22T06:57:47.266Z",
+    "profile": {
+      "attempts": null,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Stirrup",
+      "quantization": null,
+      "thinking": "reasoning",
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa",
+        "locator": "initialModels[id=a1a84b18-e8c9-48fb-8e04-6003bd9f6ff4, slug=gpt-6-2-sol].name",
+        "method": "NEXT_RSC"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa",
+        "locator": "AA-3D v2 Leaderboard models[id=a1a84b18-e8c9-48fb-8e04-6003bd9f6ff4].elo",
+        "method": "NEXT_RSC"
+      }
+    },
+    "rawScore": 1281.4033,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "artificial-analysis",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://artificialanalysis.ai/evaluations/aa-3d/"
+  },
+  {
+    "acquisitionStatus": "PARTIAL_SOURCE",
+    "benchmarkId": "aa-3d-v2",
+    "benchmarkVersion": "v2",
+    "evidenceIds": [
+      "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa"
+    ],
+    "exclusionReason": null,
+    "id": "artificial-analysis:aa-3d-v2:gpt-6-3-astra",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "elo-win-probability",
+      "name": "Elo（本站估算對 GPT-6 Luna (Max) 的預期勝率）",
+      "unit": "Elo"
+    },
+    "model": {
+      "canonicalModelId": "openai-gpt-6-3-astra",
+      "profileId": "openai-gpt-6-3-astra-max-aa-index",
+      "rawName": "GPT-6.3 Astra (Max)"
+    },
+    "normalizedScore": 88.83322697773312,
+    "observedAt": "2026-12-22T06:57:47.266Z",
+    "profile": {
+      "attempts": null,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Stirrup",
+      "quantization": null,
+      "thinking": "reasoning",
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa",
+        "locator": "initialModels[id=1bb40beb-8574-4b7a-94ed-501ebca201d2, slug=gpt-6-3-astra].name",
+        "method": "NEXT_RSC"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa",
+        "locator": "AA-3D v2 Leaderboard models[id=1bb40beb-8574-4b7a-94ed-501ebca201d2].elo",
+        "method": "NEXT_RSC"
+      }
+    },
+    "rawScore": 1360.2591,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "artificial-analysis",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://artificialanalysis.ai/evaluations/aa-3d/"
+  },
+  {
+    "acquisitionStatus": "PARTIAL_SOURCE",
+    "benchmarkId": "aa-3d-v2",
+    "benchmarkVersion": "v2",
+    "evidenceIds": [
+      "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa"
+    ],
+    "exclusionReason": null,
+    "id": "artificial-analysis:aa-3d-v2:gpt-6-luna",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "elo-win-probability",
+      "name": "Elo（本站估算對 GPT-6 Luna (Max) 的預期勝率）",
+      "unit": "Elo"
+    },
+    "model": {
+      "canonicalModelId": "openai-gpt-6-luna",
+      "profileId": "openai-gpt-6-luna-max-aa-index",
+      "rawName": "GPT-6 Luna (Max)"
+    },
+    "normalizedScore": 50,
+    "observedAt": "2026-12-22T06:57:47.266Z",
+    "profile": {
+      "attempts": null,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Stirrup",
+      "quantization": null,
+      "thinking": "reasoning",
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa",
+        "locator": "initialModels[id=6fb13851-40ce-4bda-ad3f-6b38e0c5daa7, slug=gpt-6-luna].name",
+        "method": "NEXT_RSC"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa",
+        "locator": "AA-3D v2 Leaderboard models[id=6fb13851-40ce-4bda-ad3f-6b38e0c5daa7].elo",
+        "method": "NEXT_RSC"
+      }
+    },
+    "rawScore": 1000,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "artificial-analysis",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://artificialanalysis.ai/evaluations/aa-3d/"
+  },
+  {
+    "acquisitionStatus": "PARTIAL_SOURCE",
+    "benchmarkId": "aa-3d-v2",
+    "benchmarkVersion": "v2",
+    "evidenceIds": [
+      "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa"
+    ],
+    "exclusionReason": null,
+    "id": "artificial-analysis:aa-3d-v2:grok-4-7",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "elo-win-probability",
+      "name": "Elo（本站估算對 GPT-6 Luna (Max) 的預期勝率）",
+      "unit": "Elo"
+    },
+    "model": {
+      "canonicalModelId": "xai-grok-4-7",
+      "profileId": "xai-grok-4-7-xhigh-aa-index",
+      "rawName": "Grok 4.7 (Xhigh)"
+    },
+    "normalizedScore": 36.66205040042076,
+    "observedAt": "2026-12-22T06:57:47.266Z",
+    "profile": {
+      "attempts": null,
+      "contextWindowTokens": null,
+      "effort": "xhigh",
+      "harness": "Stirrup",
+      "quantization": null,
+      "thinking": "reasoning",
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa",
+        "locator": "initialModels[id=59627802-1546-422c-9a65-65b61c022d36, slug=grok-4-7].name",
+        "method": "NEXT_RSC"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa",
+        "locator": "AA-3D v2 Leaderboard models[id=59627802-1546-422c-9a65-65b61c022d36].elo",
+        "method": "NEXT_RSC"
+      }
+    },
+    "rawScore": 905.0211,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "artificial-analysis",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://artificialanalysis.ai/evaluations/aa-3d/"
+  },
+  {
+    "acquisitionStatus": "PARTIAL_SOURCE",
+    "benchmarkId": "aa-3d-v2",
+    "benchmarkVersion": "v2",
+    "evidenceIds": [
+      "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa"
+    ],
+    "exclusionReason": null,
+    "id": "artificial-analysis:aa-3d-v2:inkling-2-small",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "elo-win-probability",
+      "name": "Elo（本站估算對 GPT-6 Luna (Max) 的預期勝率）",
+      "unit": "Elo"
+    },
+    "model": {
+      "canonicalModelId": "thinking-machines-inkling-2-small",
+      "profileId": "thinking-machines-inkling-2-small-xhigh-aa-index",
+      "rawName": "Inkling 2 Small"
+    },
+    "normalizedScore": 49.92621659248327,
+    "observedAt": "2026-12-22T06:57:47.266Z",
+    "profile": {
+      "attempts": null,
+      "contextWindowTokens": null,
+      "effort": "xhigh",
+      "harness": "Stirrup",
+      "quantization": null,
+      "thinking": "reasoning",
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa",
+        "locator": "initialModels[id=e2ed7885-d46b-4da7-a873-f12f88af0081, slug=inkling-2-small].name",
+        "method": "NEXT_RSC"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa",
+        "locator": "AA-3D v2 Leaderboard models[id=e2ed7885-d46b-4da7-a873-f12f88af0081].elo",
+        "method": "NEXT_RSC"
+      }
+    },
+    "rawScore": 999.4873,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "artificial-analysis",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://artificialanalysis.ai/evaluations/aa-3d/"
+  },
+  {
+    "acquisitionStatus": "PARTIAL_SOURCE",
+    "benchmarkId": "aa-3d-v2",
+    "benchmarkVersion": "v2",
+    "evidenceIds": [
+      "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa"
+    ],
+    "exclusionReason": null,
+    "id": "artificial-analysis:aa-3d-v2:kimi-k3-1-pro",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "elo-win-probability",
+      "name": "Elo（本站估算對 GPT-6 Luna (Max) 的預期勝率）",
+      "unit": "Elo"
+    },
+    "model": {
+      "canonicalModelId": "moonshot-kimi-k3-1-pro",
+      "profileId": "moonshot-kimi-k3-1-pro-max-aa-index",
+      "rawName": "Kimi K3.1 Pro (Max)"
+    },
+    "normalizedScore": 65.85692154844057,
+    "observedAt": "2026-12-22T06:57:47.266Z",
+    "profile": {
+      "attempts": null,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Stirrup",
+      "quantization": null,
+      "thinking": "reasoning",
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa",
+        "locator": "initialModels[id=665c67ca-09eb-48f0-a7a3-0096e1d5de51, slug=kimi-k3-1-pro].name",
+        "method": "NEXT_RSC"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa",
+        "locator": "AA-3D v2 Leaderboard models[id=665c67ca-09eb-48f0-a7a3-0096e1d5de51].elo",
+        "method": "NEXT_RSC"
+      }
+    },
+    "rawScore": 1114.1195,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "artificial-analysis",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://artificialanalysis.ai/evaluations/aa-3d/"
+  },
+  {
+    "acquisitionStatus": "PARTIAL_SOURCE",
+    "benchmarkId": "aa-3d-v2",
+    "benchmarkVersion": "v2",
+    "evidenceIds": [
+      "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa"
+    ],
+    "exclusionReason": null,
+    "id": "artificial-analysis:aa-3d-v2:minimax-m3",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "elo-win-probability",
+      "name": "Elo（本站估算對 GPT-6 Luna (Max) 的預期勝率）",
+      "unit": "Elo"
+    },
+    "model": {
+      "canonicalModelId": "minimax-minimax-m3",
+      "profileId": "minimax-minimax-m3-aa-index",
+      "rawName": "MiniMax-M3"
+    },
+    "normalizedScore": 13.909450680432329,
+    "observedAt": "2026-12-22T06:57:47.266Z",
+    "profile": {
+      "attempts": null,
+      "contextWindowTokens": null,
+      "effort": null,
+      "harness": "Stirrup",
+      "quantization": null,
+      "thinking": "reasoning",
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa",
+        "locator": "initialModels[id=277f939a-985b-4b37-859d-b3eabc7c0b26, slug=minimax-m3].name",
+        "method": "NEXT_RSC"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa",
+        "locator": "AA-3D v2 Leaderboard models[id=277f939a-985b-4b37-859d-b3eabc7c0b26].elo",
+        "method": "NEXT_RSC"
+      }
+    },
+    "rawScore": 683.3418,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "artificial-analysis",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://artificialanalysis.ai/evaluations/aa-3d/"
+  },
+  {
+    "acquisitionStatus": "PARTIAL_SOURCE",
+    "benchmarkId": "aa-3d-v2",
+    "benchmarkVersion": "v2",
+    "evidenceIds": [
+      "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa"
+    ],
+    "exclusionReason": null,
+    "id": "artificial-analysis:aa-3d-v2:mistral-large-4",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "elo-win-probability",
+      "name": "Elo（本站估算對 GPT-6 Luna (Max) 的預期勝率）",
+      "unit": "Elo"
+    },
+    "model": {
+      "canonicalModelId": "mistral-mistral-large-4",
+      "profileId": "mistral-mistral-large-4-high-aa-index",
+      "rawName": "Mistral Large 4 (High)"
+    },
+    "normalizedScore": 34.24079316451105,
+    "observedAt": "2026-12-22T06:57:47.266Z",
+    "profile": {
+      "attempts": null,
+      "contextWindowTokens": null,
+      "effort": "high",
+      "harness": "Stirrup",
+      "quantization": null,
+      "thinking": "reasoning",
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa",
+        "locator": "initialModels[id=ea5019ae-b0b7-49a5-80b3-0e584807af0f, slug=mistral-large-4].name",
+        "method": "NEXT_RSC"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa",
+        "locator": "AA-3D v2 Leaderboard models[id=ea5019ae-b0b7-49a5-80b3-0e584807af0f].elo",
+        "method": "NEXT_RSC"
+      }
+    },
+    "rawScore": 886.6349,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "artificial-analysis",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://artificialanalysis.ai/evaluations/aa-3d/"
+  },
+  {
+    "acquisitionStatus": "PARTIAL_SOURCE",
+    "benchmarkId": "aa-3d-v2",
+    "benchmarkVersion": "v2",
+    "evidenceIds": [
+      "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa"
+    ],
+    "exclusionReason": null,
+    "id": "artificial-analysis:aa-3d-v2:muse-ember-1-1",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "elo-win-probability",
+      "name": "Elo（本站估算對 GPT-6 Luna (Max) 的預期勝率）",
+      "unit": "Elo"
+    },
+    "model": {
+      "canonicalModelId": "meta-muse-ember-1-1",
+      "profileId": "meta-muse-ember-1-1-max-aa-index",
+      "rawName": "Muse Ember 1.1 (Max)"
+    },
+    "normalizedScore": 64.18829015276602,
+    "observedAt": "2026-12-22T06:57:47.266Z",
+    "profile": {
+      "attempts": null,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Stirrup",
+      "quantization": null,
+      "thinking": "reasoning",
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa",
+        "locator": "initialModels[id=77d3633a-0341-4326-965b-6dd3fc23cb55, slug=muse-ember-1-1].name",
+        "method": "NEXT_RSC"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa",
+        "locator": "AA-3D v2 Leaderboard models[id=77d3633a-0341-4326-965b-6dd3fc23cb55].elo",
+        "method": "NEXT_RSC"
+      }
+    },
+    "rawScore": 1101.3723,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "artificial-analysis",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://artificialanalysis.ai/evaluations/aa-3d/"
+  },
+  {
+    "acquisitionStatus": "PARTIAL_SOURCE",
+    "benchmarkId": "aa-3d-v2",
+    "benchmarkVersion": "v2",
+    "evidenceIds": [
+      "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa"
+    ],
+    "exclusionReason": null,
+    "id": "artificial-analysis:aa-3d-v2:muse-spark-1-3",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "elo-win-probability",
+      "name": "Elo（本站估算對 GPT-6 Luna (Max) 的預期勝率）",
+      "unit": "Elo"
+    },
+    "model": {
+      "canonicalModelId": "meta-muse-spark-1-3",
+      "profileId": "meta-muse-spark-1-3-max-aa-index",
+      "rawName": "Muse Spark 1.3 (Max)"
+    },
+    "normalizedScore": 58.56506680233676,
+    "observedAt": "2026-12-22T06:57:47.266Z",
+    "profile": {
+      "attempts": null,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Stirrup",
+      "quantization": null,
+      "thinking": "reasoning",
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa",
+        "locator": "initialModels[id=9999672c-b687-4026-9c15-5cef02ff53bb, slug=muse-spark-1-3].name",
+        "method": "NEXT_RSC"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa",
+        "locator": "AA-3D v2 Leaderboard models[id=9999672c-b687-4026-9c15-5cef02ff53bb].elo",
+        "method": "NEXT_RSC"
+      }
+    },
+    "rawScore": 1060.1088,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "artificial-analysis",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://artificialanalysis.ai/evaluations/aa-3d/"
+  },
+  {
+    "acquisitionStatus": "PARTIAL_SOURCE",
+    "benchmarkId": "aa-3d-v2",
+    "benchmarkVersion": "v2",
+    "evidenceIds": [
+      "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa"
+    ],
+    "exclusionReason": null,
+    "id": "artificial-analysis:aa-3d-v2:nvidia-nemotron-3-ultra-550b-a55b",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "elo-win-probability",
+      "name": "Elo（本站估算對 GPT-6 Luna (Max) 的預期勝率）",
+      "unit": "Elo"
+    },
+    "model": {
+      "canonicalModelId": "nvidia-nemotron-3-ultra",
+      "profileId": "nvidia-nemotron-3-ultra-aa-index",
+      "rawName": "Nemotron 3 Ultra 550B A55B (Reasoning)"
+    },
+    "normalizedScore": 5.274806136646628,
+    "observedAt": "2026-12-22T06:57:47.266Z",
+    "profile": {
+      "attempts": null,
+      "contextWindowTokens": null,
+      "effort": null,
+      "harness": "Stirrup",
+      "quantization": null,
+      "thinking": "reasoning",
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa",
+        "locator": "initialModels[id=5b52def2-ac9b-4465-ad80-91ea8079e253, slug=nvidia-nemotron-3-ultra-550b-a55b].name",
+        "method": "NEXT_RSC"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:3641aff922445605ce1fe9821080c9f554d8f9472704496bbdb1fc0ce3d704fa",
+        "locator": "AA-3D v2 Leaderboard models[id=5b52def2-ac9b-4465-ad80-91ea8079e253].elo",
+        "method": "NEXT_RSC"
+      }
+    },
+    "rawScore": 498.2964,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "artificial-analysis",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://artificialanalysis.ai/evaluations/aa-3d/"
+  },
+  {
+    "acquisitionStatus": "PARTIAL_SOURCE",
     "benchmarkId": "aa-briefcase",
     "benchmarkVersion": "v1.1",
     "evidenceIds": [

@@ -127,7 +127,7 @@ export interface DecisionPage {
  * string literal decoded with JSON rules and concatenated, so an object split
  * across pushes is whole again. Text without pushes is returned unchanged.
  */
-const flightText = (html: string): string => {
+export const flightText = (html: string): string => {
   const parts: string[] = [];
   for (const match of html.matchAll(
     /self\.__next_f\.push\(\[1,"((?:[^"\\]|\\.)*)"\]\)/gu,
@@ -137,7 +137,7 @@ const flightText = (html: string): string => {
   return parts.length ? parts.join('') : html;
 };
 
-const balancedArray = (text: string, start: number): string | null => {
+export const balancedArray = (text: string, start: number): string | null => {
   let depth = 0;
   let inString = false;
   let escaped = false;

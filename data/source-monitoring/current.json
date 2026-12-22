@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-22T02:16:40.328Z",
+  "checkedAt": "2026-12-22T06:57:47.831Z",
   "schemaVersion": "source-change-report-v1",
   "sources": [
     {
@@ -30,123 +30,13 @@
       "sourceId": "arc-prize"
     },
     {
-      "checkedAt": "2026-12-22T02:16:29.609Z",
+      "checkedAt": "2026-12-22T06:57:47.831Z",
       "error": null,
       "findings": [
         {
-          "benchmarkId": "aa-briefcase",
-          "detail": "264 -> 278; missing 4: [\"Inkling 2 Small\",null,\"reasoning\",null,null,null,null,1024000], [\"Kimi K3.1 Pro\",\"max\",\"reasoning\",null,null,null,null,1000000], [\"Solar Mini 4.5\",null,\"reasoning\",null,null,null,null,524288], [\"Tencent Hy4\",null,\"reasoning\",null,null,null,null,1048576]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "aa-calendarbench",
-          "detail": "45 -> 45; missing 2: [\"Inkling 2 Small\",null,\"reasoning\",\"Artificial Analysis Stirrup\",true,null,5,1024000], [\"Kimi K3.1 Pro\",\"max\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,5,1000000]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "aa-lcr",
-          "detail": "265 -> 266; missing 2: [\"Inkling 2 Small\",null,\"reasoning\",null,null,null,null,1024000], [\"Kimi K3.1 Pro\",\"max\",\"reasoning\",null,null,null,null,1000000]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "aa-omniscience",
-          "detail": "384 -> 410; missing 8: [\"Inkling 2 Small\",null,\"reasoning\",null,null,null,null,1024000], [\"Inkling 2 Small\",null,null,null,null,null,null,null], [\"Kimi K3.1 Pro\",\"max\",\"reasoning\",null,null,null,null,1000000], [\"Kimi K3.1 Pro\",\"max\",null,null,null,null,null,null], [\"Solar Mini 4.5\",null,\"reasoning\",null,null,null,null,524288], [\"Solar Mini 4.5\",null,null,null,null,null,null,null], [\"Tencent Hy4\",null,\"reasoning\",null,null,null,null,1048576], [\"Tencent Hy4\",null,null,null,null,null,null,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "artificial-analysis-intelligence-index",
-          "detail": "96 -> 109; missing 4: [\"Inkling 2 Small\",null,\"reasoning\",null,null,null,null,null], [\"Kimi K3.1 Pro\",\"max\",\"reasoning\",null,null,null,null,null], [\"Solar Mini 4.5\",null,\"reasoning\",null,null,null,null,null], [\"Tencent Hy4\",null,\"reasoning\",null,null,null,null,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "atlas-finance-aa",
-          "detail": "17 -> 27; missing 1: [\"Kimi K3.1 Pro\",\"max\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1000000]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "critpt",
-          "detail": "267 -> 268; missing 1: [\"Kimi K3.1 Pro\",\"max\",\"reasoning\",null,null,null,null,1000000]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "critpt-v2",
-          "detail": "85 -> 87; missing 4: [\"Inkling 2 Small\",null,\"reasoning\",\"Artificial Analysis Stirrup\",true,null,null,null], [\"Kimi K3.1 Pro\",\"max\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,null,null], [\"Solar Mini 4.5\",null,\"reasoning\",\"Artificial Analysis Stirrup\",true,null,null,null], [\"Tencent Hy4\",null,\"reasoning\",\"Artificial Analysis Stirrup\",true,null,null,null]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "critpt-v2",
-          "detail": "54 -> 57 included rows carried forward from earlier observations (30 of 87 observed in this snapshot)",
-          "kind": "retained-rows-increased"
-        },
-        {
-          "benchmarkId": "frontier-code-2-0",
-          "detail": "183 -> 196; missing 4: [\"Inkling 2 Small\",null,\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1024000], [\"Kimi K3.1 Pro\",\"max\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1000000], [\"Solar Mini 4.5\",null,\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,524288], [\"Tencent Hy4\",null,\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1048576]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "frontierphysics",
-          "detail": "105 -> 118; missing 4: [\"Inkling 2 Small\",null,\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1024000], [\"Kimi K3.1 Pro\",\"max\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1000000], [\"Solar Mini 4.5\",null,\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,524288], [\"Tencent Hy4\",null,\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1048576]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "gdp-pdf",
-          "detail": "102 -> 115; missing 4: [\"Inkling 2 Small\",null,\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1024000], [\"Kimi K3.1 Pro\",\"max\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000], [\"Solar Mini 4.5\",null,\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,524288], [\"Tencent Hy4\",null,\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1048576]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "gdpval-aa",
-          "detail": "216 -> 226; missing 2: [\"Inkling 2 Small\",null,\"reasoning\",null,null,null,null,1024000], [\"Kimi K3.1 Pro\",\"max\",\"reasoning\",null,null,null,null,1000000]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "hle-diamond",
-          "detail": "205 -> 218; missing 4: [\"Inkling 2 Small\",null,\"reasoning\",null,false,null,1,1024000], [\"Kimi K3.1 Pro\",\"max\",\"reasoning\",null,false,null,1,1000000], [\"Solar Mini 4.5\",null,\"reasoning\",null,false,null,1,524288], [\"Tencent Hy4\",null,\"reasoning\",null,false,null,1,1048576]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "humanitys-last-exam",
-          "detail": "265 -> 266; missing 2: [\"Inkling 2 Small\",null,\"reasoning\",null,null,null,null,1024000], [\"Kimi K3.1 Pro\",\"max\",\"reasoning\",null,null,null,null,1000000]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "mka",
-          "detail": "28 -> 38; missing 1: [\"Kimi K3.1 Pro\",\"max\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,1,1000000]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "scicode",
-          "detail": "190 -> 190; missing 2: [\"Inkling 2 Small\",null,\"reasoning\",null,null,null,null,1024000], [\"Kimi K3.1 Pro\",\"max\",\"reasoning\",null,null,null,null,1000000]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "tau3-banking",
-          "detail": "130 -> 130; missing 1: [\"Inkling 2 Small\",null,\"reasoning\",null,null,null,null,1024000]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "terminal-bench-2-1",
-          "detail": "139 -> 139; missing 1: [\"Inkling 2 Small\",null,\"reasoning\",null,null,null,null,1024000]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "terminal-bench-4-0",
-          "detail": "226 -> 226; missing 3: [\"Inkling 2 Small\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,1024000], [\"Kimi K3.1 Pro\",\"max\",\"reasoning\",\"mini-swe-agent\",true,null,3,1000000], [\"Tencent Hy4\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,1048576]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "terminal-bench-4-1",
-          "detail": "258 -> 271; missing 4: [\"Inkling 2 Small\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,1024000], [\"Kimi K3.1 Pro\",\"max\",\"reasoning\",\"mini-swe-agent\",true,null,3,1000000], [\"Solar Mini 4.5\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,524288], [\"Tencent Hy4\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,1048576]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "terminal-bench-science",
-          "detail": "195 -> 208; missing 4: [\"Inkling 2 Small\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,1024000], [\"Kimi K3.1 Pro\",\"max\",\"reasoning\",\"mini-swe-agent\",true,null,3,1000000], [\"Solar Mini 4.5\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,524288], [\"Tencent Hy4\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,1048576]",
-          "kind": "profiles-lost"
-        },
-        {
-          "benchmarkId": "aa-3d",
-          "detail": "https://artificialanalysis.ai/evaluations/aa-3d",
-          "kind": "unintegrated"
+          "benchmarkId": "aa-3d-v2",
+          "detail": "20 rows; 20 included",
+          "kind": "benchmark-materialized"
         },
         {
           "benchmarkId": "aa-analyst-agent",
@@ -246,11 +136,11 @@
       ],
       "inventory": [
         {
-          "benchmarkId": null,
-          "captureRegistered": false,
+          "benchmarkId": "aa-3d-v2",
+          "captureRegistered": true,
           "id": "aa-3d",
-          "reason": null,
-          "status": "unintegrated",
+          "reason": "2026-12-22 user decision: score AA-3D v2 as aa-3d-v2, a limited benchmark eligible for default scoring. Primary coding, secondary agentic and reasoning. Use the site's 0-100 expected win probability estimate, 100 / (1 + 10 ** ((1000 - Elo) / 400)), against GPT-6 Luna (Max). Artificial Analysis supplies Elo and fixes the reference at 1000. The site assumes the 400-point scale.",
+          "status": "scored",
           "title": "AA-3D v2",
           "url": "https://artificialanalysis.ai/evaluations/aa-3d",
           "version": "v2"
