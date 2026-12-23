@@ -2,8 +2,8 @@
 
 - Source: <https://surgehq.ai/benchmarks/complex-constraints>
 - Benchmark version: v1.1.
-- Evidence: `sha256:886f96e3d1acc0ccb02b236a8bba44bcf78e0ff6dd04fce96f73c4bd176f579a`
-- Main leaderboard: 32 rows; rendered browser count: 32.
+- Evidence: `sha256:6fedbb246d3e732edf82244e7a0ce3088ca6c2fd7352ed8ea6c13afd0a0414a7`
+- Main leaderboard: 33 rows; rendered browser count: 33.
 - Every row contains one numeric score; empty score attributes require the published percent marker. Numeric attributes agree with displayed text; no pagination.
 - Unresolved catalog identities (3): GLM 5.3 (Max reasoning); Hy Hy4 (High reasoning); Hy Hy4 Preview (High reasoning).
 
@@ -13,7 +13,7 @@ The official harness defines the leaderboard task pass rate as all_pass/mean (Pa
 
 ## Preserved rows omitted from the current leaderboard
 
-Current rendered rows: 32; preserved: 34; total stored: 66. Preserved rows retain their original version, timestamp, score and Evidence and are not current-version reruns; their model identity and effort follow the current catalog and configuration rules.
+Current rendered rows: 33; preserved: 34; total stored: 67. Preserved rows retain their original version, timestamp, score and Evidence and are not current-version reruns; their model identity and effort follow the current catalog and configuration rules.
 
 - surge-complex-constraints:complex-constraints:claude-fable-5-max-reasoning: 38.1; version unpublished; observed 2026-11-02T03:15:46.661Z; Evidence sha256:e17daabadabc6c433d99d39cea28df0bfdf781f4869df509e8619a6c1a63bfc5.
 - surge-complex-constraints:complex-constraints:claude-opus-4-8-max-reasoning: 35.6; version unpublished; observed 2026-11-02T03:15:46.661Z; Evidence sha256:e17daabadabc6c433d99d39cea28df0bfdf781f4869df509e8619a6c1a63bfc5.

@@ -16,7 +16,7 @@
     "overall[].costPerTask": "cost",
     "results[].score": "rawScore = mean over domains of the mean over partners"
   },
-  "lastVerifiedAt": "2026-12-22T02:08:17.399Z",
+  "lastVerifiedAt": "2026-12-23T06:57:17.063Z",
   "notes": [
     "GDPx score only (2026-12-22 user decision); domain, partner and partial scores stay in raw evidence.",
     "`Persistent` is the effort tier above `max` (user decision 2026-12-22).",

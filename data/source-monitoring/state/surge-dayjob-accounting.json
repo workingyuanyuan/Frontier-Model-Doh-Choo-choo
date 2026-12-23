@@ -97,21 +97,21 @@
       "version": null
     }
   ],
-  "checkedAt": "2026-12-22T02:08:15.992Z",
+  "checkedAt": "2026-12-23T06:57:13.101Z",
   "evidence": {
-    "artifactPath": "artifacts/sha256/17/1724352c95861e9202e469f19d787efef5b460b1c29e3c6d668b6cb65769aac2.html",
-    "byteLength": 1410164,
+    "artifactPath": "artifacts/sha256/21/21fbf12541f444882b5d34ed22d1746733ec69043dfa0a1b71458355dbb7b6cd.html",
+    "byteLength": 1431462,
     "finalUrl": "https://surgehq.ai/benchmarks",
-    "id": "sha256:1724352c95861e9202e469f19d787efef5b460b1c29e3c6d668b6cb65769aac2",
+    "id": "sha256:21fbf12541f444882b5d34ed22d1746733ec69043dfa0a1b71458355dbb7b6cd",
     "mediaType": "text/html",
     "metadata": {
       "captureScope": "benchmark directory change detection"
     },
     "method": "DOM",
     "requestUrl": "https://surgehq.ai/benchmarks",
-    "retrievedAt": "2026-12-22T02:08:15.992Z",
+    "retrievedAt": "2026-12-23T06:57:13.101Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:1724352c95861e9202e469f19d787efef5b460b1c29e3c6d668b6cb65769aac2",
+    "sha256": "sha256:21fbf12541f444882b5d34ed22d1746733ec69043dfa0a1b71458355dbb7b6cd",
     "sourceId": "surge-dayjob-accounting"
   },
   "schemaVersion": "source-monitor-state-v1",
@@ -120,7 +120,7 @@
       {
         "id": "dayjob-accounting",
         "includedRetainedRows": 0,
-        "includedRows": 28,
+        "includedRows": 29,
         "metrics": ["pass-at-1:percent:true"],
         "models": [
           "alibaba-qwen4-max",
@@ -128,6 +128,7 @@
           "anthropic-claude-fable-5-1",
           "anthropic-claude-fable-5-2",
           "anthropic-claude-opus-5-5",
+          "anthropic-claude-opus-5-6",
           "deepseek-deepseek-v4-1-flash-1017",
           "deepseek-deepseek-v4-1-flash-1214",
           "google-gemini-4-argon",
@@ -156,6 +157,7 @@
           "[\"Claude Fable 5.1 (Adaptive/Max)\",\"max\",\"Adaptive/Max\",null,null,null,5,null]",
           "[\"Claude Fable 5.2 (Adaptive/Max)\",\"max\",\"Adaptive/Max\",null,null,null,5,null]",
           "[\"Claude Opus 5.5 (Adaptive/Max)\",\"max\",\"Adaptive/Max\",null,null,null,5,null]",
+          "[\"Claude Opus 5.6 (Adaptive/Max)\",\"max\",\"Adaptive/Max\",null,null,null,5,null]",
           "[\"DeepSeek V4.1 Flash 1017 (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
           "[\"DeepSeek V4.1 Flash 1214 (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
           "[\"Ergo 1.0 (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,5,null]",
@@ -186,6 +188,7 @@
           "Claude Fable 5.1 (Adaptive/Max)",
           "Claude Fable 5.2 (Adaptive/Max)",
           "Claude Opus 5.5 (Adaptive/Max)",
+          "Claude Opus 5.6 (Adaptive/Max)",
           "DeepSeek V4.1 Flash 1017 (Max reasoning)",
           "DeepSeek V4.1 Flash 1214 (Max reasoning)",
           "Ergo 1.0 (Max reasoning)",
@@ -211,12 +214,12 @@
           "Muse Wonder 1.0 (Max reasoning)",
           "Qwen 4 Max (xHigh reasoning)"
         ],
-        "rows": 28,
+        "rows": 29,
         "sourceUrls": ["https://surgehq.ai/benchmarks/dayjob-accounting"],
         "versions": ["(unknown)"]
       }
     ],
-    "observedAt": "2026-12-22T02:08:15.723Z",
+    "observedAt": "2026-12-23T06:57:12.707Z",
     "sourceId": "surge-dayjob-accounting"
   }
 }

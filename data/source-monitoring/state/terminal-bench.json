@@ -1,6 +1,6 @@
 {
   "catalog": null,
-  "checkedAt": "2026-12-22T02:08:07.579Z",
+  "checkedAt": "2026-12-23T06:56:56.265Z",
   "evidence": null,
   "schemaVersion": "source-monitor-state-v1",
   "snapshot": {
@@ -8,7 +8,7 @@
       {
         "id": "terminal-bench-4-1",
         "includedRetainedRows": 0,
-        "includedRows": 74,
+        "includedRows": 76,
         "metrics": ["resolution-rate:percent:true"],
         "models": [
           "alibaba-qwen4-max",
@@ -20,8 +20,10 @@
           "anthropic-claude-opus-4-8",
           "anthropic-claude-opus-5",
           "anthropic-claude-opus-5-5",
+          "anthropic-claude-opus-5-6",
           "anthropic-claude-sonnet-5",
           "anthropic-claude-sonnet-5-5",
+          "anthropic-claude-sonnet-5-6",
           "deepseek-deepseek-v4-1-flash-1017",
           "deepseek-deepseek-v4-1-flash-1214",
           "deepseek-deepseek-v4-pro",
@@ -136,10 +138,12 @@
           "[\"Opus 5\",\"medium\",null,\"Claude Code\",true,null,5,null]",
           "[\"Opus 5\",\"xhigh\",null,\"Claude Code\",true,null,5,null]",
           "[\"Opus 5.5\",\"max\",null,\"Claude Code\",true,null,5,null]",
+          "[\"Opus 5.6\",\"max\",null,\"Claude Code\",true,null,5,null]",
           "[\"Qwen3.8-Max-0902\",\"max\",null,\"Claude Code\",true,null,5,null]",
           "[\"Qwen4 Max\",\"xhigh\",null,\"mini-swe-agent\",true,null,5,null]",
           "[\"Sonnet 5\",\"max\",null,\"Claude Code\",true,null,5,null]",
-          "[\"Sonnet 5.5\",\"max\",null,\"Claude Code\",true,null,5,null]"
+          "[\"Sonnet 5.5\",\"max\",null,\"Claude Code\",true,null,5,null]",
+          "[\"Sonnet 5.6\",\"max\",null,\"Claude Code\",true,null,5,null]"
         ],
         "rawLabels": [
           "Amazon Ergo 1.0",
@@ -199,17 +203,19 @@
           "Opus 4.8",
           "Opus 5",
           "Opus 5.5",
+          "Opus 5.6",
           "Qwen3.8-Max-0902",
           "Qwen4 Max",
           "Sonnet 5",
-          "Sonnet 5.5"
+          "Sonnet 5.5",
+          "Sonnet 5.6"
         ],
-        "rows": 74,
+        "rows": 76,
         "sourceUrls": ["https://www.tbench.ai/leaderboard"],
         "versions": ["4.1"]
       }
     ],
-    "observedAt": "2026-12-22T02:08:05.368Z",
+    "observedAt": "2026-12-23T06:56:54.244Z",
     "sourceId": "terminal-bench"
   }
 }

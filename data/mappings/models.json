@@ -820,6 +820,15 @@
       "profilePricing": {}
     },
     {
+      "modelId": "moonshot-kimi-k3-2-flash",
+      "providerId": "moonshot",
+      "displayName": "Kimi K3.2 Flash",
+      "aliases": ["kimi-k3-2-flash", "kimi-k3.2-flash"],
+      "releaseDate": "2026-12-22",
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
       "modelId": "nvidia-nemotron-3-ultra",
       "providerId": "nvidia",
       "displayName": "Nemotron 3 Ultra",
@@ -1177,6 +1186,7 @@
       "displayName": "Mistral 5 Flash",
       "aliases": [
         "mistral-5-flash",
+        "mistralai/mistral-5-flash",
         "mistral-5-0-flash",
         "Mistral 5 Flash Preview",
         "mistralai/NemoChonk-Flash-422B-A24B-Preview"
@@ -1191,6 +1201,7 @@
       "displayName": "Mistral 5 Nano",
       "aliases": [
         "mistral-5-nano",
+        "mistralai/mistral-5-nano",
         "Mistral 5 Nano Preview",
         "mistralai/NemoChonk-Nano-95B-A7B-Preview"
       ],

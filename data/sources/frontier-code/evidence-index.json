@@ -16,7 +16,7 @@
     },
     "method": "EXPORT",
     "requestUrl": "https://cognition.com/data/frontier-code-2.0/data.json",
-    "retrievedAt": "2026-12-22T02:07:06.090Z",
+    "retrievedAt": "2026-12-23T06:54:52.071Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:c5d4c0e3926e9160e4aa81111911a7783c016ad3ccf7aceb0e0e974597a604e8",
     "sourceId": "frontier-code"
@@ -108,10 +108,10 @@
     "sourceId": "frontier-code"
   },
   {
-    "artifactPath": "artifacts/sha256/67/6732952e4b7dc0c1978dd838c454e72497f49e885c83c66bab7ad61d6f727fd0.html",
+    "artifactPath": "artifacts/sha256/d9/d90fd9406be5183735edb7a169cc40e712a6f841b8f227450bb2ef95d4e0c4f1.html",
     "byteLength": 471363,
     "finalUrl": "https://cognition.com/frontiercode",
-    "id": "sha256:6732952e4b7dc0c1978dd838c454e72497f49e885c83c66bab7ad61d6f727fd0",
+    "id": "sha256:d90fd9406be5183735edb7a169cc40e712a6f841b8f227450bb2ef95d4e0c4f1",
     "mediaType": "text/html",
     "metadata": {
       "dataset": "Main",
@@ -123,9 +123,9 @@
     },
     "method": "EMBEDDED_JSON",
     "requestUrl": "https://cognition.com/frontiercode",
-    "retrievedAt": "2026-12-22T02:07:06.090Z",
+    "retrievedAt": "2026-12-23T06:54:52.071Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:6732952e4b7dc0c1978dd838c454e72497f49e885c83c66bab7ad61d6f727fd0",
+    "sha256": "sha256:d90fd9406be5183735edb7a169cc40e712a6f841b8f227450bb2ef95d4e0c4f1",
     "sourceId": "frontier-code"
   }
 ]

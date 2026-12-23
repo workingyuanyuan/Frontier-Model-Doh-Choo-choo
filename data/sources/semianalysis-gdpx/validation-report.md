@@ -1,9 +1,9 @@
 # SemiAnalysis GDPx acquisition validation
 
-- Source https://gdpx.semianalysis.com/; version 1.0; results updated 2026-12-21
-- Observed 2026-12-22T02:08:17.399Z
-- Evidence `sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4` (results), `sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef` (page)
-- Models 33; rendered model count 33; one-domain specialist models omitted 5 (Kimi K3.1 Pro Abliterated, DeepSeek 4.1 Flash 1017 Abliterated, HO1, GPT-6 Cyber, GPT 5.6 Cyber).
+- Source https://gdpx.semianalysis.com/; version 1.0; results updated 2026-12-22
+- Observed 2026-12-23T06:57:17.063Z
+- Evidence `sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b` (results), `sha256:1dd1c7bc1078963be91bde2f4316f7211fce9a2232bd09e1f714b966d1ac5ea4` (page)
+- Models 33; rendered model count 33; one-domain specialist models omitted 6 (Kimi K3.1 Pro Abliterated, DeepSeek 4.1 Flash 1017 Abliterated, HO1, GPT-6 Cyber, GPT 5.6 Cyber, GPT 6.2 Cyber).
 - Materialized costs 31; models without a public price 2.
 - The GDPx score is recomputed from the published partner scores with the page's stated weights (11 equal domains, equal partners within a domain). It equals the displayed score on all 15 server-rendered leaderboard rows.
 - `Persistent` is the effort tier above `max` (user decision 2026-12-22).

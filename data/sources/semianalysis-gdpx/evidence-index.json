@@ -1,9 +1,9 @@
 [
   {
-    "artifactPath": "artifacts/sha256/68/68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef.html",
-    "byteLength": 243612,
+    "artifactPath": "artifacts/sha256/1d/1dd1c7bc1078963be91bde2f4316f7211fce9a2232bd09e1f714b966d1ac5ea4.html",
+    "byteLength": 243722,
     "finalUrl": "https://gdpx.semianalysis.com/",
-    "id": "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef",
+    "id": "sha256:1dd1c7bc1078963be91bde2f4316f7211fce9a2232bd09e1f714b966d1ac5ea4",
     "mediaType": "text/html",
     "metadata": {
       "captureScope": "complete server-rendered GDPx leaderboard page",
@@ -11,25 +11,25 @@
     },
     "method": "DOM",
     "requestUrl": "https://gdpx.semianalysis.com/",
-    "retrievedAt": "2026-12-22T02:08:17.399Z",
+    "retrievedAt": "2026-12-23T06:57:17.063Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef",
+    "sha256": "sha256:1dd1c7bc1078963be91bde2f4316f7211fce9a2232bd09e1f714b966d1ac5ea4",
     "sourceId": "semianalysis-gdpx"
   },
   {
-    "artifactPath": "artifacts/sha256/0e/0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4.js",
-    "byteLength": 114908,
-    "finalUrl": "https://gdpx.semianalysis.com/_next/static/immutable/chunks/33e0_d6a0bc0b.js",
-    "id": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+    "artifactPath": "artifacts/sha256/11/11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b.js",
+    "byteLength": 115511,
+    "finalUrl": "https://gdpx.semianalysis.com/_next/static/immutable/chunks/18g40s42788vk.js",
+    "id": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
     "mediaType": "text/javascript",
     "metadata": {
       "captureScope": "page chunk with the GDPx results"
     },
     "method": "EMBEDDED_JSON",
-    "requestUrl": "https://gdpx.semianalysis.com/_next/static/immutable/chunks/33e0_d6a0bc0b.js",
-    "retrievedAt": "2026-12-22T02:08:17.399Z",
+    "requestUrl": "https://gdpx.semianalysis.com/_next/static/immutable/chunks/18g40s42788vk.js",
+    "retrievedAt": "2026-12-23T06:57:17.063Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+    "sha256": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
     "sourceId": "semianalysis-gdpx"
   }
 ]
