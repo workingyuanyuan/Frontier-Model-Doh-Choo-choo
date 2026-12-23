@@ -32429,7 +32429,7 @@
   },
   {
     "assumptionId": null,
-    "benchmarkId": "fabv2-1",
+    "benchmarkId": "finance-agent-v2-1",
     "benchmarkVersion": "2.1",
     "cost": 2.992239,
     "costType": "AGENT_TASK",
@@ -32437,7 +32437,7 @@
       "sha256:0eb34274625868b55c9b42883dba92eaa73d9eee4cfe562f122ad8fcf3abedc2"
     ],
     "exclusionReason": "Only vals_index cost_per_test is approved as the Vals source cost for the default chart.",
-    "id": "vals-ai:cost-per-test:fabv2-1:alibaba-qwen3-8-max-0902",
+    "id": "vals-ai:cost-per-test:finance-agent-v2-1:alibaba-qwen3-8-max-0902",
     "inclusion": "EXCLUDED",
     "inputPerMillionTokens": null,
     "metricId": "cost-per-test",
@@ -32473,7 +32473,7 @@
   },
   {
     "assumptionId": null,
-    "benchmarkId": "fabv2-1",
+    "benchmarkId": "finance-agent-v2-1",
     "benchmarkVersion": "2.1",
     "cost": 1.741142,
     "costType": "AGENT_TASK",
@@ -32481,7 +32481,7 @@
       "sha256:0eb34274625868b55c9b42883dba92eaa73d9eee4cfe562f122ad8fcf3abedc2"
     ],
     "exclusionReason": "Only vals_index cost_per_test is approved as the Vals source cost for the default chart.",
-    "id": "vals-ai:cost-per-test:fabv2-1:alibaba-qwen4-max",
+    "id": "vals-ai:cost-per-test:finance-agent-v2-1:alibaba-qwen4-max",
     "inclusion": "EXCLUDED",
     "inputPerMillionTokens": null,
     "metricId": "cost-per-test",
@@ -32517,7 +32517,7 @@
   },
   {
     "assumptionId": null,
-    "benchmarkId": "fabv2-1",
+    "benchmarkId": "finance-agent-v2-1",
     "benchmarkVersion": "2.1",
     "cost": 0.869106,
     "costType": "AGENT_TASK",
@@ -32525,7 +32525,7 @@
       "sha256:0eb34274625868b55c9b42883dba92eaa73d9eee4cfe562f122ad8fcf3abedc2"
     ],
     "exclusionReason": "Only vals_index cost_per_test is approved as the Vals source cost for the default chart.",
-    "id": "vals-ai:cost-per-test:fabv2-1:amazon-ergo-1-0",
+    "id": "vals-ai:cost-per-test:finance-agent-v2-1:amazon-ergo-1-0",
     "inclusion": "EXCLUDED",
     "inputPerMillionTokens": null,
     "metricId": "cost-per-test",
@@ -32561,7 +32561,7 @@
   },
   {
     "assumptionId": null,
-    "benchmarkId": "fabv2-1",
+    "benchmarkId": "finance-agent-v2-1",
     "benchmarkVersion": "2.1",
     "cost": 0.820184,
     "costType": "AGENT_TASK",
@@ -32569,7 +32569,7 @@
       "sha256:0eb34274625868b55c9b42883dba92eaa73d9eee4cfe562f122ad8fcf3abedc2"
     ],
     "exclusionReason": "Only vals_index cost_per_test is approved as the Vals source cost for the default chart.",
-    "id": "vals-ai:cost-per-test:fabv2-1:amazon-ergo-1-0-2026-12-11",
+    "id": "vals-ai:cost-per-test:finance-agent-v2-1:amazon-ergo-1-0-2026-12-11",
     "inclusion": "EXCLUDED",
     "inputPerMillionTokens": null,
     "metricId": "cost-per-test",
@@ -32605,7 +32605,7 @@
   },
   {
     "assumptionId": null,
-    "benchmarkId": "fabv2-1",
+    "benchmarkId": "finance-agent-v2-1",
     "benchmarkVersion": "2.1",
     "cost": 4.833915,
     "costType": "AGENT_TASK",
@@ -32613,7 +32613,7 @@
       "sha256:0eb34274625868b55c9b42883dba92eaa73d9eee4cfe562f122ad8fcf3abedc2"
     ],
     "exclusionReason": "Only vals_index cost_per_test is approved as the Vals source cost for the default chart.",
-    "id": "vals-ai:cost-per-test:fabv2-1:anthropic-claude-fable-5-2",
+    "id": "vals-ai:cost-per-test:finance-agent-v2-1:anthropic-claude-fable-5-2",
     "inclusion": "EXCLUDED",
     "inputPerMillionTokens": null,
     "metricId": "cost-per-test",
@@ -32649,7 +32649,7 @@
   },
   {
     "assumptionId": null,
-    "benchmarkId": "fabv2-1",
+    "benchmarkId": "finance-agent-v2-1",
     "benchmarkVersion": "2.1",
     "cost": 1.637243,
     "costType": "AGENT_TASK",
@@ -32657,7 +32657,7 @@
       "sha256:0eb34274625868b55c9b42883dba92eaa73d9eee4cfe562f122ad8fcf3abedc2"
     ],
     "exclusionReason": "Only vals_index cost_per_test is approved as the Vals source cost for the default chart.",
-    "id": "vals-ai:cost-per-test:fabv2-1:anthropic-claude-haiku-5-5",
+    "id": "vals-ai:cost-per-test:finance-agent-v2-1:anthropic-claude-haiku-5-5",
     "inclusion": "EXCLUDED",
     "inputPerMillionTokens": null,
     "metricId": "cost-per-test",
@@ -32693,7 +32693,7 @@
   },
   {
     "assumptionId": null,
-    "benchmarkId": "fabv2-1",
+    "benchmarkId": "finance-agent-v2-1",
     "benchmarkVersion": "2.1",
     "cost": 8.908721,
     "costType": "AGENT_TASK",
@@ -32701,7 +32701,7 @@
       "sha256:0eb34274625868b55c9b42883dba92eaa73d9eee4cfe562f122ad8fcf3abedc2"
     ],
     "exclusionReason": "Only vals_index cost_per_test is approved as the Vals source cost for the default chart.",
-    "id": "vals-ai:cost-per-test:fabv2-1:anthropic-claude-opus-5-5",
+    "id": "vals-ai:cost-per-test:finance-agent-v2-1:anthropic-claude-opus-5-5",
     "inclusion": "EXCLUDED",
     "inputPerMillionTokens": null,
     "metricId": "cost-per-test",
@@ -32737,7 +32737,7 @@
   },
   {
     "assumptionId": null,
-    "benchmarkId": "fabv2-1",
+    "benchmarkId": "finance-agent-v2-1",
     "benchmarkVersion": "2.1",
     "cost": 2.867773,
     "costType": "AGENT_TASK",
@@ -32745,7 +32745,7 @@
       "sha256:0eb34274625868b55c9b42883dba92eaa73d9eee4cfe562f122ad8fcf3abedc2"
     ],
     "exclusionReason": "Only vals_index cost_per_test is approved as the Vals source cost for the default chart.",
-    "id": "vals-ai:cost-per-test:fabv2-1:anthropic-claude-opus-5-6",
+    "id": "vals-ai:cost-per-test:finance-agent-v2-1:anthropic-claude-opus-5-6",
     "inclusion": "EXCLUDED",
     "inputPerMillionTokens": null,
     "metricId": "cost-per-test",
@@ -32781,7 +32781,7 @@
   },
   {
     "assumptionId": null,
-    "benchmarkId": "fabv2-1",
+    "benchmarkId": "finance-agent-v2-1",
     "benchmarkVersion": "2.1",
     "cost": 6.950246,
     "costType": "AGENT_TASK",
@@ -32789,7 +32789,7 @@
       "sha256:0eb34274625868b55c9b42883dba92eaa73d9eee4cfe562f122ad8fcf3abedc2"
     ],
     "exclusionReason": "Only vals_index cost_per_test is approved as the Vals source cost for the default chart.",
-    "id": "vals-ai:cost-per-test:fabv2-1:anthropic-claude-sonnet-5-5",
+    "id": "vals-ai:cost-per-test:finance-agent-v2-1:anthropic-claude-sonnet-5-5",
     "inclusion": "EXCLUDED",
     "inputPerMillionTokens": null,
     "metricId": "cost-per-test",
@@ -32825,7 +32825,7 @@
   },
   {
     "assumptionId": null,
-    "benchmarkId": "fabv2-1",
+    "benchmarkId": "finance-agent-v2-1",
     "benchmarkVersion": "2.1",
     "cost": 1.387184,
     "costType": "AGENT_TASK",
@@ -32833,7 +32833,7 @@
       "sha256:0eb34274625868b55c9b42883dba92eaa73d9eee4cfe562f122ad8fcf3abedc2"
     ],
     "exclusionReason": "Only vals_index cost_per_test is approved as the Vals source cost for the default chart.",
-    "id": "vals-ai:cost-per-test:fabv2-1:anthropic-claude-sonnet-5-6",
+    "id": "vals-ai:cost-per-test:finance-agent-v2-1:anthropic-claude-sonnet-5-6",
     "inclusion": "EXCLUDED",
     "inputPerMillionTokens": null,
     "metricId": "cost-per-test",
@@ -32869,7 +32869,7 @@
   },
   {
     "assumptionId": null,
-    "benchmarkId": "fabv2-1",
+    "benchmarkId": "finance-agent-v2-1",
     "benchmarkVersion": "2.1",
     "cost": 0.106934,
     "costType": "AGENT_TASK",
@@ -32877,7 +32877,7 @@
       "sha256:0eb34274625868b55c9b42883dba92eaa73d9eee4cfe562f122ad8fcf3abedc2"
     ],
     "exclusionReason": "Only vals_index cost_per_test is approved as the Vals source cost for the default chart.",
-    "id": "vals-ai:cost-per-test:fabv2-1:baseten-nemotron-3-5-super-vl-120b-a12b",
+    "id": "vals-ai:cost-per-test:finance-agent-v2-1:baseten-nemotron-3-5-super-vl-120b-a12b",
     "inclusion": "EXCLUDED",
     "inputPerMillionTokens": null,
     "metricId": "cost-per-test",
@@ -32913,7 +32913,7 @@
   },
   {
     "assumptionId": null,
-    "benchmarkId": "fabv2-1",
+    "benchmarkId": "finance-agent-v2-1",
     "benchmarkVersion": "2.1",
     "cost": 0.366574,
     "costType": "AGENT_TASK",
@@ -32921,7 +32921,7 @@
       "sha256:0eb34274625868b55c9b42883dba92eaa73d9eee4cfe562f122ad8fcf3abedc2"
     ],
     "exclusionReason": "Only vals_index cost_per_test is approved as the Vals source cost for the default chart.",
-    "id": "vals-ai:cost-per-test:fabv2-1:deepseek-deepseek-v4-1-flash",
+    "id": "vals-ai:cost-per-test:finance-agent-v2-1:deepseek-deepseek-v4-1-flash",
     "inclusion": "EXCLUDED",
     "inputPerMillionTokens": null,
     "metricId": "cost-per-test",
@@ -32957,7 +32957,7 @@
   },
   {
     "assumptionId": null,
-    "benchmarkId": "fabv2-1",
+    "benchmarkId": "finance-agent-v2-1",
     "benchmarkVersion": "2.1",
     "cost": 0.466261,
     "costType": "AGENT_TASK",
@@ -32965,7 +32965,7 @@
       "sha256:0eb34274625868b55c9b42883dba92eaa73d9eee4cfe562f122ad8fcf3abedc2"
     ],
     "exclusionReason": "Only vals_index cost_per_test is approved as the Vals source cost for the default chart.",
-    "id": "vals-ai:cost-per-test:fabv2-1:deepseek-deepseek-v4-1-flash-1017",
+    "id": "vals-ai:cost-per-test:finance-agent-v2-1:deepseek-deepseek-v4-1-flash-1017",
     "inclusion": "EXCLUDED",
     "inputPerMillionTokens": null,
     "metricId": "cost-per-test",
@@ -33001,7 +33001,7 @@
   },
   {
     "assumptionId": null,
-    "benchmarkId": "fabv2-1",
+    "benchmarkId": "finance-agent-v2-1",
     "benchmarkVersion": "2.1",
     "cost": 0.30926,
     "costType": "AGENT_TASK",
@@ -33009,7 +33009,7 @@
       "sha256:0eb34274625868b55c9b42883dba92eaa73d9eee4cfe562f122ad8fcf3abedc2"
     ],
     "exclusionReason": "Only vals_index cost_per_test is approved as the Vals source cost for the default chart.",
-    "id": "vals-ai:cost-per-test:fabv2-1:deepseek-deepseek-v4-1-flash-1214",
+    "id": "vals-ai:cost-per-test:finance-agent-v2-1:deepseek-deepseek-v4-1-flash-1214",
     "inclusion": "EXCLUDED",
     "inputPerMillionTokens": null,
     "metricId": "cost-per-test",
@@ -33045,7 +33045,7 @@
   },
   {
     "assumptionId": null,
-    "benchmarkId": "fabv2-1",
+    "benchmarkId": "finance-agent-v2-1",
     "benchmarkVersion": "2.1",
     "cost": 0.82234,
     "costType": "AGENT_TASK",
@@ -33053,7 +33053,7 @@
       "sha256:0eb34274625868b55c9b42883dba92eaa73d9eee4cfe562f122ad8fcf3abedc2"
     ],
     "exclusionReason": "Only vals_index cost_per_test is approved as the Vals source cost for the default chart.",
-    "id": "vals-ai:cost-per-test:fabv2-1:deepseek-deepseek-v4-pro-0813",
+    "id": "vals-ai:cost-per-test:finance-agent-v2-1:deepseek-deepseek-v4-pro-0813",
     "inclusion": "EXCLUDED",
     "inputPerMillionTokens": null,
     "metricId": "cost-per-test",
@@ -33089,7 +33089,7 @@
   },
   {
     "assumptionId": null,
-    "benchmarkId": "fabv2-1",
+    "benchmarkId": "finance-agent-v2-1",
     "benchmarkVersion": "2.1",
     "cost": 1.991077,
     "costType": "AGENT_TASK",
@@ -33097,7 +33097,7 @@
       "sha256:0eb34274625868b55c9b42883dba92eaa73d9eee4cfe562f122ad8fcf3abedc2"
     ],
     "exclusionReason": "Only vals_index cost_per_test is approved as the Vals source cost for the default chart.",
-    "id": "vals-ai:cost-per-test:fabv2-1:google-gemini-3-8-flash",
+    "id": "vals-ai:cost-per-test:finance-agent-v2-1:google-gemini-3-8-flash",
     "inclusion": "EXCLUDED",
     "inputPerMillionTokens": null,
     "metricId": "cost-per-test",
@@ -33133,7 +33133,7 @@
   },
   {
     "assumptionId": null,
-    "benchmarkId": "fabv2-1",
+    "benchmarkId": "finance-agent-v2-1",
     "benchmarkVersion": "2.1",
     "cost": 4.315759,
     "costType": "AGENT_TASK",
@@ -33141,7 +33141,7 @@
       "sha256:0eb34274625868b55c9b42883dba92eaa73d9eee4cfe562f122ad8fcf3abedc2"
     ],
     "exclusionReason": "Only vals_index cost_per_test is approved as the Vals source cost for the default chart.",
-    "id": "vals-ai:cost-per-test:fabv2-1:google-gemini-4-argon",
+    "id": "vals-ai:cost-per-test:finance-agent-v2-1:google-gemini-4-argon",
     "inclusion": "EXCLUDED",
     "inputPerMillionTokens": null,
     "metricId": "cost-per-test",
@@ -33177,7 +33177,7 @@
   },
   {
     "assumptionId": null,
-    "benchmarkId": "fabv2-1",
+    "benchmarkId": "finance-agent-v2-1",
     "benchmarkVersion": "2.1",
     "cost": 7.290456,
     "costType": "AGENT_TASK",
@@ -33185,7 +33185,7 @@
       "sha256:0eb34274625868b55c9b42883dba92eaa73d9eee4cfe562f122ad8fcf3abedc2"
     ],
     "exclusionReason": "Only vals_index cost_per_test is approved as the Vals source cost for the default chart.",
-    "id": "vals-ai:cost-per-test:fabv2-1:google-gemini-4-carbon",
+    "id": "vals-ai:cost-per-test:finance-agent-v2-1:google-gemini-4-carbon",
     "inclusion": "EXCLUDED",
     "inputPerMillionTokens": null,
     "metricId": "cost-per-test",
@@ -33221,7 +33221,7 @@
   },
   {
     "assumptionId": null,
-    "benchmarkId": "fabv2-1",
+    "benchmarkId": "finance-agent-v2-1",
     "benchmarkVersion": "2.1",
     "cost": 4.358646,
     "costType": "AGENT_TASK",
@@ -33229,7 +33229,7 @@
       "sha256:0eb34274625868b55c9b42883dba92eaa73d9eee4cfe562f122ad8fcf3abedc2"
     ],
     "exclusionReason": "Only vals_index cost_per_test is approved as the Vals source cost for the default chart.",
-    "id": "vals-ai:cost-per-test:fabv2-1:google-gemini-4-hydrogen",
+    "id": "vals-ai:cost-per-test:finance-agent-v2-1:google-gemini-4-hydrogen",
     "inclusion": "EXCLUDED",
     "inputPerMillionTokens": null,
     "metricId": "cost-per-test",
@@ -33265,7 +33265,7 @@
   },
   {
     "assumptionId": null,
-    "benchmarkId": "fabv2-1",
+    "benchmarkId": "finance-agent-v2-1",
     "benchmarkVersion": "2.1",
     "cost": 5.854933,
     "costType": "AGENT_TASK",
@@ -33273,7 +33273,7 @@
       "sha256:0eb34274625868b55c9b42883dba92eaa73d9eee4cfe562f122ad8fcf3abedc2"
     ],
     "exclusionReason": "Only vals_index cost_per_test is approved as the Vals source cost for the default chart.",
-    "id": "vals-ai:cost-per-test:fabv2-1:google-gemini-4-neon",
+    "id": "vals-ai:cost-per-test:finance-agent-v2-1:google-gemini-4-neon",
     "inclusion": "EXCLUDED",
     "inputPerMillionTokens": null,
     "metricId": "cost-per-test",
@@ -33309,7 +33309,7 @@
   },
   {
     "assumptionId": null,
-    "benchmarkId": "fabv2-1",
+    "benchmarkId": "finance-agent-v2-1",
     "benchmarkVersion": "2.1",
     "cost": 1.708292,
     "costType": "AGENT_TASK",
@@ -33317,7 +33317,7 @@
       "sha256:0eb34274625868b55c9b42883dba92eaa73d9eee4cfe562f122ad8fcf3abedc2"
     ],
     "exclusionReason": "Only vals_index cost_per_test is approved as the Vals source cost for the default chart.",
-    "id": "vals-ai:cost-per-test:fabv2-1:google-gemini-helium",
+    "id": "vals-ai:cost-per-test:finance-agent-v2-1:google-gemini-helium",
     "inclusion": "EXCLUDED",
     "inputPerMillionTokens": null,
     "metricId": "cost-per-test",
@@ -33353,7 +33353,7 @@
   },
   {
     "assumptionId": null,
-    "benchmarkId": "fabv2-1",
+    "benchmarkId": "finance-agent-v2-1",
     "benchmarkVersion": "2.1",
     "cost": 2.238652,
     "costType": "AGENT_TASK",
@@ -33361,7 +33361,7 @@
       "sha256:0eb34274625868b55c9b42883dba92eaa73d9eee4cfe562f122ad8fcf3abedc2"
     ],
     "exclusionReason": "Only vals_index cost_per_test is approved as the Vals source cost for the default chart.",
-    "id": "vals-ai:cost-per-test:fabv2-1:grok-grok-4-7",
+    "id": "vals-ai:cost-per-test:finance-agent-v2-1:grok-grok-4-7",
     "inclusion": "EXCLUDED",
     "inputPerMillionTokens": null,
     "metricId": "cost-per-test",
@@ -33397,7 +33397,7 @@
   },
   {
     "assumptionId": null,
-    "benchmarkId": "fabv2-1",
+    "benchmarkId": "finance-agent-v2-1",
     "benchmarkVersion": "2.1",
     "cost": 0.064622,
     "costType": "AGENT_TASK",
@@ -33405,7 +33405,7 @@
       "sha256:0eb34274625868b55c9b42883dba92eaa73d9eee4cfe562f122ad8fcf3abedc2"
     ],
     "exclusionReason": "Only vals_index cost_per_test is approved as the Vals source cost for the default chart.",
-    "id": "vals-ai:cost-per-test:fabv2-1:inception-mercury-3",
+    "id": "vals-ai:cost-per-test:finance-agent-v2-1:inception-mercury-3",
     "inclusion": "EXCLUDED",
     "inputPerMillionTokens": null,
     "metricId": "cost-per-test",
@@ -33441,7 +33441,7 @@
   },
   {
     "assumptionId": null,
-    "benchmarkId": "fabv2-1",
+    "benchmarkId": "finance-agent-v2-1",
     "benchmarkVersion": "2.1",
     "cost": 1.881233,
     "costType": "AGENT_TASK",
@@ -33449,7 +33449,7 @@
       "sha256:0eb34274625868b55c9b42883dba92eaa73d9eee4cfe562f122ad8fcf3abedc2"
     ],
     "exclusionReason": "Only vals_index cost_per_test is approved as the Vals source cost for the default chart.",
-    "id": "vals-ai:cost-per-test:fabv2-1:kimi-kimi-k3",
+    "id": "vals-ai:cost-per-test:finance-agent-v2-1:kimi-kimi-k3",
     "inclusion": "EXCLUDED",
     "inputPerMillionTokens": null,
     "metricId": "cost-per-test",
@@ -33485,7 +33485,7 @@
   },
   {
     "assumptionId": null,
-    "benchmarkId": "fabv2-1",
+    "benchmarkId": "finance-agent-v2-1",
     "benchmarkVersion": "2.1",
     "cost": 2.290605,
     "costType": "AGENT_TASK",
@@ -33493,7 +33493,7 @@
       "sha256:0eb34274625868b55c9b42883dba92eaa73d9eee4cfe562f122ad8fcf3abedc2"
     ],
     "exclusionReason": "Only vals_index cost_per_test is approved as the Vals source cost for the default chart.",
-    "id": "vals-ai:cost-per-test:fabv2-1:kimi-kimi-k3-1-pro",
+    "id": "vals-ai:cost-per-test:finance-agent-v2-1:kimi-kimi-k3-1-pro",
     "inclusion": "EXCLUDED",
     "inputPerMillionTokens": null,
     "metricId": "cost-per-test",
@@ -33529,7 +33529,7 @@
   },
   {
     "assumptionId": null,
-    "benchmarkId": "fabv2-1",
+    "benchmarkId": "finance-agent-v2-1",
     "benchmarkVersion": "2.1",
     "cost": 0.056396,
     "costType": "AGENT_TASK",
@@ -33537,7 +33537,7 @@
       "sha256:0eb34274625868b55c9b42883dba92eaa73d9eee4cfe562f122ad8fcf3abedc2"
     ],
     "exclusionReason": "Only vals_index cost_per_test is approved as the Vals source cost for the default chart.",
-    "id": "vals-ai:cost-per-test:fabv2-1:meta-muse-ember",
+    "id": "vals-ai:cost-per-test:finance-agent-v2-1:meta-muse-ember",
     "inclusion": "EXCLUDED",
     "inputPerMillionTokens": null,
     "metricId": "cost-per-test",
@@ -33573,7 +33573,7 @@
   },
   {
     "assumptionId": null,
-    "benchmarkId": "fabv2-1",
+    "benchmarkId": "finance-agent-v2-1",
     "benchmarkVersion": "2.1",
     "cost": 0.041982,
     "costType": "AGENT_TASK",
@@ -33581,7 +33581,7 @@
       "sha256:0eb34274625868b55c9b42883dba92eaa73d9eee4cfe562f122ad8fcf3abedc2"
     ],
     "exclusionReason": "Only vals_index cost_per_test is approved as the Vals source cost for the default chart.",
-    "id": "vals-ai:cost-per-test:fabv2-1:meta-muse-ember-1-1",
+    "id": "vals-ai:cost-per-test:finance-agent-v2-1:meta-muse-ember-1-1",
     "inclusion": "EXCLUDED",
     "inputPerMillionTokens": null,
     "metricId": "cost-per-test",
@@ -33617,7 +33617,7 @@
   },
   {
     "assumptionId": null,
-    "benchmarkId": "fabv2-1",
+    "benchmarkId": "finance-agent-v2-1",
     "benchmarkVersion": "2.1",
     "cost": 0.176379,
     "costType": "AGENT_TASK",
@@ -33625,7 +33625,7 @@
       "sha256:0eb34274625868b55c9b42883dba92eaa73d9eee4cfe562f122ad8fcf3abedc2"
     ],
     "exclusionReason": "Only vals_index cost_per_test is approved as the Vals source cost for the default chart.",
-    "id": "vals-ai:cost-per-test:fabv2-1:meta-muse-glimmer-1-5-30b",
+    "id": "vals-ai:cost-per-test:finance-agent-v2-1:meta-muse-glimmer-1-5-30b",
     "inclusion": "EXCLUDED",
     "inputPerMillionTokens": null,
     "metricId": "cost-per-test",
@@ -33661,7 +33661,7 @@
   },
   {
     "assumptionId": null,
-    "benchmarkId": "fabv2-1",
+    "benchmarkId": "finance-agent-v2-1",
     "benchmarkVersion": "2.1",
     "cost": 2.758047,
     "costType": "AGENT_TASK",
@@ -33669,7 +33669,7 @@
       "sha256:0eb34274625868b55c9b42883dba92eaa73d9eee4cfe562f122ad8fcf3abedc2"
     ],
     "exclusionReason": "Only vals_index cost_per_test is approved as the Vals source cost for the default chart.",
-    "id": "vals-ai:cost-per-test:fabv2-1:meta-muse-spark-open",
+    "id": "vals-ai:cost-per-test:finance-agent-v2-1:meta-muse-spark-open",
     "inclusion": "EXCLUDED",
     "inputPerMillionTokens": null,
     "metricId": "cost-per-test",
@@ -33705,7 +33705,7 @@
   },
   {
     "assumptionId": null,
-    "benchmarkId": "fabv2-1",
+    "benchmarkId": "finance-agent-v2-1",
     "benchmarkVersion": "2.1",
     "cost": 2.620705,
     "costType": "AGENT_TASK",
@@ -33713,7 +33713,7 @@
       "sha256:0eb34274625868b55c9b42883dba92eaa73d9eee4cfe562f122ad8fcf3abedc2"
     ],
     "exclusionReason": "Only vals_index cost_per_test is approved as the Vals source cost for the default chart.",
-    "id": "vals-ai:cost-per-test:fabv2-1:meta-muse-wonder",
+    "id": "vals-ai:cost-per-test:finance-agent-v2-1:meta-muse-wonder",
     "inclusion": "EXCLUDED",
     "inputPerMillionTokens": null,
     "metricId": "cost-per-test",
@@ -33749,7 +33749,7 @@
   },
   {
     "assumptionId": null,
-    "benchmarkId": "fabv2-1",
+    "benchmarkId": "finance-agent-v2-1",
     "benchmarkVersion": "2.1",
     "cost": 2.680843,
     "costType": "AGENT_TASK",
@@ -33757,7 +33757,7 @@
       "sha256:0eb34274625868b55c9b42883dba92eaa73d9eee4cfe562f122ad8fcf3abedc2"
     ],
     "exclusionReason": "Only vals_index cost_per_test is approved as the Vals source cost for the default chart.",
-    "id": "vals-ai:cost-per-test:fabv2-1:meta-muse-wonder-full",
+    "id": "vals-ai:cost-per-test:finance-agent-v2-1:meta-muse-wonder-full",
     "inclusion": "EXCLUDED",
     "inputPerMillionTokens": null,
     "metricId": "cost-per-test",
@@ -33793,7 +33793,7 @@
   },
   {
     "assumptionId": null,
-    "benchmarkId": "fabv2-1",
+    "benchmarkId": "finance-agent-v2-1",
     "benchmarkVersion": "2.1",
     "cost": 0.302923,
     "costType": "AGENT_TASK",
@@ -33801,7 +33801,7 @@
       "sha256:0eb34274625868b55c9b42883dba92eaa73d9eee4cfe562f122ad8fcf3abedc2"
     ],
     "exclusionReason": "Only vals_index cost_per_test is approved as the Vals source cost for the default chart.",
-    "id": "vals-ai:cost-per-test:fabv2-1:minimax-minimax-m3",
+    "id": "vals-ai:cost-per-test:finance-agent-v2-1:minimax-minimax-m3",
     "inclusion": "EXCLUDED",
     "inputPerMillionTokens": null,
     "metricId": "cost-per-test",
@@ -33837,7 +33837,7 @@
   },
   {
     "assumptionId": null,
-    "benchmarkId": "fabv2-1",
+    "benchmarkId": "finance-agent-v2-1",
     "benchmarkVersion": "2.1",
     "cost": 0.158978,
     "costType": "AGENT_TASK",
@@ -33845,7 +33845,7 @@
       "sha256:0eb34274625868b55c9b42883dba92eaa73d9eee4cfe562f122ad8fcf3abedc2"
     ],
     "exclusionReason": "Only vals_index cost_per_test is approved as the Vals source cost for the default chart.",
-    "id": "vals-ai:cost-per-test:fabv2-1:minimax-minimax-m3-1-flash",
+    "id": "vals-ai:cost-per-test:finance-agent-v2-1:minimax-minimax-m3-1-flash",
     "inclusion": "EXCLUDED",
     "inputPerMillionTokens": null,
     "metricId": "cost-per-test",
@@ -33881,7 +33881,7 @@
   },
   {
     "assumptionId": null,
-    "benchmarkId": "fabv2-1",
+    "benchmarkId": "finance-agent-v2-1",
     "benchmarkVersion": "2.1",
     "cost": 1.008306,
     "costType": "AGENT_TASK",
@@ -33889,7 +33889,7 @@
       "sha256:0eb34274625868b55c9b42883dba92eaa73d9eee4cfe562f122ad8fcf3abedc2"
     ],
     "exclusionReason": "Only vals_index cost_per_test is approved as the Vals source cost for the default chart.",
-    "id": "vals-ai:cost-per-test:fabv2-1:minimax-minimax-m4",
+    "id": "vals-ai:cost-per-test:finance-agent-v2-1:minimax-minimax-m4",
     "inclusion": "EXCLUDED",
     "inputPerMillionTokens": null,
     "metricId": "cost-per-test",
@@ -33925,7 +33925,7 @@
   },
   {
     "assumptionId": null,
-    "benchmarkId": "fabv2-1",
+    "benchmarkId": "finance-agent-v2-1",
     "benchmarkVersion": "2.1",
     "cost": 0.314708,
     "costType": "AGENT_TASK",
@@ -33933,7 +33933,7 @@
       "sha256:0eb34274625868b55c9b42883dba92eaa73d9eee4cfe562f122ad8fcf3abedc2"
     ],
     "exclusionReason": "Only vals_index cost_per_test is approved as the Vals source cost for the default chart.",
-    "id": "vals-ai:cost-per-test:fabv2-1:mistralai-mistral-5-flash",
+    "id": "vals-ai:cost-per-test:finance-agent-v2-1:mistralai-mistral-5-flash",
     "inclusion": "EXCLUDED",
     "inputPerMillionTokens": null,
     "metricId": "cost-per-test",
@@ -33969,7 +33969,7 @@
   },
   {
     "assumptionId": null,
-    "benchmarkId": "fabv2-1",
+    "benchmarkId": "finance-agent-v2-1",
     "benchmarkVersion": "2.1",
     "cost": 0.180387,
     "costType": "AGENT_TASK",
@@ -33977,7 +33977,7 @@
       "sha256:0eb34274625868b55c9b42883dba92eaa73d9eee4cfe562f122ad8fcf3abedc2"
     ],
     "exclusionReason": "Only vals_index cost_per_test is approved as the Vals source cost for the default chart.",
-    "id": "vals-ai:cost-per-test:fabv2-1:mistralai-mistral-5-nano",
+    "id": "vals-ai:cost-per-test:finance-agent-v2-1:mistralai-mistral-5-nano",
     "inclusion": "EXCLUDED",
     "inputPerMillionTokens": null,
     "metricId": "cost-per-test",
@@ -34013,7 +34013,7 @@
   },
   {
     "assumptionId": null,
-    "benchmarkId": "fabv2-1",
+    "benchmarkId": "finance-agent-v2-1",
     "benchmarkVersion": "2.1",
     "cost": 0.521834,
     "costType": "AGENT_TASK",
@@ -34021,7 +34021,7 @@
       "sha256:0eb34274625868b55c9b42883dba92eaa73d9eee4cfe562f122ad8fcf3abedc2"
     ],
     "exclusionReason": "Only vals_index cost_per_test is approved as the Vals source cost for the default chart.",
-    "id": "vals-ai:cost-per-test:fabv2-1:mistralai-mistral-large-4",
+    "id": "vals-ai:cost-per-test:finance-agent-v2-1:mistralai-mistral-large-4",
     "inclusion": "EXCLUDED",
     "inputPerMillionTokens": null,
     "metricId": "cost-per-test",
@@ -34057,7 +34057,7 @@
   },
   {
     "assumptionId": null,
-    "benchmarkId": "fabv2-1",
+    "benchmarkId": "finance-agent-v2-1",
     "benchmarkVersion": "2.1",
     "cost": 0.353164,
     "costType": "AGENT_TASK",
@@ -34065,7 +34065,7 @@
       "sha256:0eb34274625868b55c9b42883dba92eaa73d9eee4cfe562f122ad8fcf3abedc2"
     ],
     "exclusionReason": "Only vals_index cost_per_test is approved as the Vals source cost for the default chart.",
-    "id": "vals-ai:cost-per-test:fabv2-1:mistralai-mistral-large-4-oss",
+    "id": "vals-ai:cost-per-test:finance-agent-v2-1:mistralai-mistral-large-4-oss",
     "inclusion": "EXCLUDED",
     "inputPerMillionTokens": null,
     "metricId": "cost-per-test",
@@ -34101,7 +34101,7 @@
   },
   {
     "assumptionId": null,
-    "benchmarkId": "fabv2-1",
+    "benchmarkId": "finance-agent-v2-1",
     "benchmarkVersion": "2.1",
     "cost": 1.626543,
     "costType": "AGENT_TASK",
@@ -34109,7 +34109,7 @@
       "sha256:0eb34274625868b55c9b42883dba92eaa73d9eee4cfe562f122ad8fcf3abedc2"
     ],
     "exclusionReason": "Only vals_index cost_per_test is approved as the Vals source cost for the default chart.",
-    "id": "vals-ai:cost-per-test:fabv2-1:openai-gpt-6-1-sol",
+    "id": "vals-ai:cost-per-test:finance-agent-v2-1:openai-gpt-6-1-sol",
     "inclusion": "EXCLUDED",
     "inputPerMillionTokens": null,
     "metricId": "cost-per-test",
@@ -34145,7 +34145,7 @@
   },
   {
     "assumptionId": null,
-    "benchmarkId": "fabv2-1",
+    "benchmarkId": "finance-agent-v2-1",
     "benchmarkVersion": "2.1",
     "cost": 1.922848,
     "costType": "AGENT_TASK",
@@ -34153,7 +34153,7 @@
       "sha256:0eb34274625868b55c9b42883dba92eaa73d9eee4cfe562f122ad8fcf3abedc2"
     ],
     "exclusionReason": "Only vals_index cost_per_test is approved as the Vals source cost for the default chart.",
-    "id": "vals-ai:cost-per-test:fabv2-1:openai-gpt-6-1-terra",
+    "id": "vals-ai:cost-per-test:finance-agent-v2-1:openai-gpt-6-1-terra",
     "inclusion": "EXCLUDED",
     "inputPerMillionTokens": null,
     "metricId": "cost-per-test",
@@ -34189,7 +34189,7 @@
   },
   {
     "assumptionId": null,
-    "benchmarkId": "fabv2-1",
+    "benchmarkId": "finance-agent-v2-1",
     "benchmarkVersion": "2.1",
     "cost": 7.976553,
     "costType": "AGENT_TASK",
@@ -34197,7 +34197,7 @@
       "sha256:0eb34274625868b55c9b42883dba92eaa73d9eee4cfe562f122ad8fcf3abedc2"
     ],
     "exclusionReason": "Only vals_index cost_per_test is approved as the Vals source cost for the default chart.",
-    "id": "vals-ai:cost-per-test:fabv2-1:openai-gpt-6-2-astra",
+    "id": "vals-ai:cost-per-test:finance-agent-v2-1:openai-gpt-6-2-astra",
     "inclusion": "EXCLUDED",
     "inputPerMillionTokens": null,
     "metricId": "cost-per-test",
@@ -34233,7 +34233,7 @@
   },
   {
     "assumptionId": null,
-    "benchmarkId": "fabv2-1",
+    "benchmarkId": "finance-agent-v2-1",
     "benchmarkVersion": "2.1",
     "cost": 2.062252,
     "costType": "AGENT_TASK",
@@ -34241,7 +34241,7 @@
       "sha256:0eb34274625868b55c9b42883dba92eaa73d9eee4cfe562f122ad8fcf3abedc2"
     ],
     "exclusionReason": "Only vals_index cost_per_test is approved as the Vals source cost for the default chart.",
-    "id": "vals-ai:cost-per-test:fabv2-1:openai-gpt-6-2-sol",
+    "id": "vals-ai:cost-per-test:finance-agent-v2-1:openai-gpt-6-2-sol",
     "inclusion": "EXCLUDED",
     "inputPerMillionTokens": null,
     "metricId": "cost-per-test",
@@ -34277,7 +34277,7 @@
   },
   {
     "assumptionId": null,
-    "benchmarkId": "fabv2-1",
+    "benchmarkId": "finance-agent-v2-1",
     "benchmarkVersion": "2.1",
     "cost": 10.193945,
     "costType": "AGENT_TASK",
@@ -34285,7 +34285,7 @@
       "sha256:0eb34274625868b55c9b42883dba92eaa73d9eee4cfe562f122ad8fcf3abedc2"
     ],
     "exclusionReason": "Only vals_index cost_per_test is approved as the Vals source cost for the default chart.",
-    "id": "vals-ai:cost-per-test:fabv2-1:openai-gpt-6-3-astra",
+    "id": "vals-ai:cost-per-test:finance-agent-v2-1:openai-gpt-6-3-astra",
     "inclusion": "EXCLUDED",
     "inputPerMillionTokens": null,
     "metricId": "cost-per-test",
@@ -34321,7 +34321,7 @@
   },
   {
     "assumptionId": null,
-    "benchmarkId": "fabv2-1",
+    "benchmarkId": "finance-agent-v2-1",
     "benchmarkVersion": "2.1",
     "cost": 7.823464,
     "costType": "AGENT_TASK",
@@ -34329,7 +34329,7 @@
       "sha256:0eb34274625868b55c9b42883dba92eaa73d9eee4cfe562f122ad8fcf3abedc2"
     ],
     "exclusionReason": "Only vals_index cost_per_test is approved as the Vals source cost for the default chart.",
-    "id": "vals-ai:cost-per-test:fabv2-1:openai-gpt-6-astra",
+    "id": "vals-ai:cost-per-test:finance-agent-v2-1:openai-gpt-6-astra",
     "inclusion": "EXCLUDED",
     "inputPerMillionTokens": null,
     "metricId": "cost-per-test",
@@ -34365,7 +34365,7 @@
   },
   {
     "assumptionId": null,
-    "benchmarkId": "fabv2-1",
+    "benchmarkId": "finance-agent-v2-1",
     "benchmarkVersion": "2.1",
     "cost": 0.120919,
     "costType": "AGENT_TASK",
@@ -34373,7 +34373,7 @@
       "sha256:0eb34274625868b55c9b42883dba92eaa73d9eee4cfe562f122ad8fcf3abedc2"
     ],
     "exclusionReason": "Only vals_index cost_per_test is approved as the Vals source cost for the default chart.",
-    "id": "vals-ai:cost-per-test:fabv2-1:openai-gpt-6-luna",
+    "id": "vals-ai:cost-per-test:finance-agent-v2-1:openai-gpt-6-luna",
     "inclusion": "EXCLUDED",
     "inputPerMillionTokens": null,
     "metricId": "cost-per-test",
@@ -34409,7 +34409,7 @@
   },
   {
     "assumptionId": null,
-    "benchmarkId": "fabv2-1",
+    "benchmarkId": "finance-agent-v2-1",
     "benchmarkVersion": "2.1",
     "cost": 0.057912,
     "costType": "AGENT_TASK",
@@ -34417,7 +34417,7 @@
       "sha256:0eb34274625868b55c9b42883dba92eaa73d9eee4cfe562f122ad8fcf3abedc2"
     ],
     "exclusionReason": "Only vals_index cost_per_test is approved as the Vals source cost for the default chart.",
-    "id": "vals-ai:cost-per-test:fabv2-1:perplexity-hydra-1-flash",
+    "id": "vals-ai:cost-per-test:finance-agent-v2-1:perplexity-hydra-1-flash",
     "inclusion": "EXCLUDED",
     "inputPerMillionTokens": null,
     "metricId": "cost-per-test",
@@ -34453,7 +34453,7 @@
   },
   {
     "assumptionId": null,
-    "benchmarkId": "fabv2-1",
+    "benchmarkId": "finance-agent-v2-1",
     "benchmarkVersion": "2.1",
     "cost": 0.575115,
     "costType": "AGENT_TASK",
@@ -34461,7 +34461,7 @@
       "sha256:0eb34274625868b55c9b42883dba92eaa73d9eee4cfe562f122ad8fcf3abedc2"
     ],
     "exclusionReason": "Only vals_index cost_per_test is approved as the Vals source cost for the default chart.",
-    "id": "vals-ai:cost-per-test:fabv2-1:stepfun-step-5-preview",
+    "id": "vals-ai:cost-per-test:finance-agent-v2-1:stepfun-step-5-preview",
     "inclusion": "EXCLUDED",
     "inputPerMillionTokens": null,
     "metricId": "cost-per-test",
@@ -34497,7 +34497,7 @@
   },
   {
     "assumptionId": null,
-    "benchmarkId": "fabv2-1",
+    "benchmarkId": "finance-agent-v2-1",
     "benchmarkVersion": "2.1",
     "cost": 1.277206,
     "costType": "AGENT_TASK",
@@ -34505,7 +34505,7 @@
       "sha256:0eb34274625868b55c9b42883dba92eaa73d9eee4cfe562f122ad8fcf3abedc2"
     ],
     "exclusionReason": "Only vals_index cost_per_test is approved as the Vals source cost for the default chart.",
-    "id": "vals-ai:cost-per-test:fabv2-1:tencent-hy4",
+    "id": "vals-ai:cost-per-test:finance-agent-v2-1:tencent-hy4",
     "inclusion": "EXCLUDED",
     "inputPerMillionTokens": null,
     "metricId": "cost-per-test",
@@ -34541,7 +34541,7 @@
   },
   {
     "assumptionId": null,
-    "benchmarkId": "fabv2-1",
+    "benchmarkId": "finance-agent-v2-1",
     "benchmarkVersion": "2.1",
     "cost": 0.051951,
     "costType": "AGENT_TASK",
@@ -34549,7 +34549,7 @@
       "sha256:0eb34274625868b55c9b42883dba92eaa73d9eee4cfe562f122ad8fcf3abedc2"
     ],
     "exclusionReason": "Only vals_index cost_per_test is approved as the Vals source cost for the default chart.",
-    "id": "vals-ai:cost-per-test:fabv2-1:tencent-hy4-flash",
+    "id": "vals-ai:cost-per-test:finance-agent-v2-1:tencent-hy4-flash",
     "inclusion": "EXCLUDED",
     "inputPerMillionTokens": null,
     "metricId": "cost-per-test",
@@ -34585,7 +34585,7 @@
   },
   {
     "assumptionId": null,
-    "benchmarkId": "fabv2-1",
+    "benchmarkId": "finance-agent-v2-1",
     "benchmarkVersion": "2.1",
     "cost": 0.667449,
     "costType": "AGENT_TASK",
@@ -34593,7 +34593,7 @@
       "sha256:0eb34274625868b55c9b42883dba92eaa73d9eee4cfe562f122ad8fcf3abedc2"
     ],
     "exclusionReason": "Only vals_index cost_per_test is approved as the Vals source cost for the default chart.",
-    "id": "vals-ai:cost-per-test:fabv2-1:tencent-hy4-preview",
+    "id": "vals-ai:cost-per-test:finance-agent-v2-1:tencent-hy4-preview",
     "inclusion": "EXCLUDED",
     "inputPerMillionTokens": null,
     "metricId": "cost-per-test",
@@ -34629,7 +34629,7 @@
   },
   {
     "assumptionId": null,
-    "benchmarkId": "fabv2-1",
+    "benchmarkId": "finance-agent-v2-1",
     "benchmarkVersion": "2.1",
     "cost": 0.891309,
     "costType": "AGENT_TASK",
@@ -34637,7 +34637,7 @@
       "sha256:0eb34274625868b55c9b42883dba92eaa73d9eee4cfe562f122ad8fcf3abedc2"
     ],
     "exclusionReason": "Only vals_index cost_per_test is approved as the Vals source cost for the default chart.",
-    "id": "vals-ai:cost-per-test:fabv2-1:thinkingmachines-inkling",
+    "id": "vals-ai:cost-per-test:finance-agent-v2-1:thinkingmachines-inkling",
     "inclusion": "EXCLUDED",
     "inputPerMillionTokens": null,
     "metricId": "cost-per-test",
@@ -34673,7 +34673,7 @@
   },
   {
     "assumptionId": null,
-    "benchmarkId": "fabv2-1",
+    "benchmarkId": "finance-agent-v2-1",
     "benchmarkVersion": "2.1",
     "cost": 0.119776,
     "costType": "AGENT_TASK",
@@ -34681,7 +34681,7 @@
       "sha256:0eb34274625868b55c9b42883dba92eaa73d9eee4cfe562f122ad8fcf3abedc2"
     ],
     "exclusionReason": "Only vals_index cost_per_test is approved as the Vals source cost for the default chart.",
-    "id": "vals-ai:cost-per-test:fabv2-1:thinkingmachines-inkling-2-mini",
+    "id": "vals-ai:cost-per-test:finance-agent-v2-1:thinkingmachines-inkling-2-mini",
     "inclusion": "EXCLUDED",
     "inputPerMillionTokens": null,
     "metricId": "cost-per-test",
@@ -34717,7 +34717,7 @@
   },
   {
     "assumptionId": null,
-    "benchmarkId": "fabv2-1",
+    "benchmarkId": "finance-agent-v2-1",
     "benchmarkVersion": "2.1",
     "cost": 0.175784,
     "costType": "AGENT_TASK",
@@ -34725,7 +34725,7 @@
       "sha256:0eb34274625868b55c9b42883dba92eaa73d9eee4cfe562f122ad8fcf3abedc2"
     ],
     "exclusionReason": "Only vals_index cost_per_test is approved as the Vals source cost for the default chart.",
-    "id": "vals-ai:cost-per-test:fabv2-1:thinkingmachines-inkling-2-small",
+    "id": "vals-ai:cost-per-test:finance-agent-v2-1:thinkingmachines-inkling-2-small",
     "inclusion": "EXCLUDED",
     "inputPerMillionTokens": null,
     "metricId": "cost-per-test",
@@ -34761,7 +34761,7 @@
   },
   {
     "assumptionId": null,
-    "benchmarkId": "fabv2-1",
+    "benchmarkId": "finance-agent-v2-1",
     "benchmarkVersion": "2.1",
     "cost": 0.207921,
     "costType": "AGENT_TASK",
@@ -34769,7 +34769,7 @@
       "sha256:0eb34274625868b55c9b42883dba92eaa73d9eee4cfe562f122ad8fcf3abedc2"
     ],
     "exclusionReason": "Only vals_index cost_per_test is approved as the Vals source cost for the default chart.",
-    "id": "vals-ai:cost-per-test:fabv2-1:thinkingmachines-inkling-small",
+    "id": "vals-ai:cost-per-test:finance-agent-v2-1:thinkingmachines-inkling-small",
     "inclusion": "EXCLUDED",
     "inputPerMillionTokens": null,
     "metricId": "cost-per-test",
@@ -34805,7 +34805,7 @@
   },
   {
     "assumptionId": null,
-    "benchmarkId": "fabv2-1",
+    "benchmarkId": "finance-agent-v2-1",
     "benchmarkVersion": "2.1",
     "cost": 0.066534,
     "costType": "AGENT_TASK",
@@ -34813,7 +34813,7 @@
       "sha256:0eb34274625868b55c9b42883dba92eaa73d9eee4cfe562f122ad8fcf3abedc2"
     ],
     "exclusionReason": "Only vals_index cost_per_test is approved as the Vals source cost for the default chart.",
-    "id": "vals-ai:cost-per-test:fabv2-1:xiaomi-mimo-v2-6-flash",
+    "id": "vals-ai:cost-per-test:finance-agent-v2-1:xiaomi-mimo-v2-6-flash",
     "inclusion": "EXCLUDED",
     "inputPerMillionTokens": null,
     "metricId": "cost-per-test",
@@ -34849,7 +34849,7 @@
   },
   {
     "assumptionId": null,
-    "benchmarkId": "fabv2-1",
+    "benchmarkId": "finance-agent-v2-1",
     "benchmarkVersion": "2.1",
     "cost": 0.183321,
     "costType": "AGENT_TASK",
@@ -34857,7 +34857,7 @@
       "sha256:0eb34274625868b55c9b42883dba92eaa73d9eee4cfe562f122ad8fcf3abedc2"
     ],
     "exclusionReason": "Only vals_index cost_per_test is approved as the Vals source cost for the default chart.",
-    "id": "vals-ai:cost-per-test:fabv2-1:xiaomi-mimo-v2-6-pro",
+    "id": "vals-ai:cost-per-test:finance-agent-v2-1:xiaomi-mimo-v2-6-pro",
     "inclusion": "EXCLUDED",
     "inputPerMillionTokens": null,
     "metricId": "cost-per-test",
@@ -34893,7 +34893,7 @@
   },
   {
     "assumptionId": null,
-    "benchmarkId": "fabv2-1",
+    "benchmarkId": "finance-agent-v2-1",
     "benchmarkVersion": "2.1",
     "cost": 1.030939,
     "costType": "AGENT_TASK",
@@ -34901,7 +34901,7 @@
       "sha256:0eb34274625868b55c9b42883dba92eaa73d9eee4cfe562f122ad8fcf3abedc2"
     ],
     "exclusionReason": "Only vals_index cost_per_test is approved as the Vals source cost for the default chart.",
-    "id": "vals-ai:cost-per-test:fabv2-1:zai-glm-5-3",
+    "id": "vals-ai:cost-per-test:finance-agent-v2-1:zai-glm-5-3",
     "inclusion": "EXCLUDED",
     "inputPerMillionTokens": null,
     "metricId": "cost-per-test",
@@ -34937,7 +34937,7 @@
   },
   {
     "assumptionId": null,
-    "benchmarkId": "fabv2-1",
+    "benchmarkId": "finance-agent-v2-1",
     "benchmarkVersion": "2.1",
     "cost": 0.072473,
     "costType": "AGENT_TASK",
@@ -34945,7 +34945,7 @@
       "sha256:0eb34274625868b55c9b42883dba92eaa73d9eee4cfe562f122ad8fcf3abedc2"
     ],
     "exclusionReason": "Only vals_index cost_per_test is approved as the Vals source cost for the default chart.",
-    "id": "vals-ai:cost-per-test:fabv2-1:zai-glm-5-3-flash",
+    "id": "vals-ai:cost-per-test:finance-agent-v2-1:zai-glm-5-3-flash",
     "inclusion": "EXCLUDED",
     "inputPerMillionTokens": null,
     "metricId": "cost-per-test",
@@ -34981,7 +34981,7 @@
   },
   {
     "assumptionId": null,
-    "benchmarkId": "fabv2-1",
+    "benchmarkId": "finance-agent-v2-1",
     "benchmarkVersion": "2.1",
     "cost": 0.630389,
     "costType": "AGENT_TASK",
@@ -34989,7 +34989,7 @@
       "sha256:0eb34274625868b55c9b42883dba92eaa73d9eee4cfe562f122ad8fcf3abedc2"
     ],
     "exclusionReason": "Only vals_index cost_per_test is approved as the Vals source cost for the default chart.",
-    "id": "vals-ai:cost-per-test:fabv2-1:zai-glm-5-4",
+    "id": "vals-ai:cost-per-test:finance-agent-v2-1:zai-glm-5-4",
     "inclusion": "EXCLUDED",
     "inputPerMillionTokens": null,
     "metricId": "cost-per-test",

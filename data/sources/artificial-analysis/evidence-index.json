@@ -29,7 +29,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/evaluations/aa-3d/",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:29b0d6a462a52ce9d91d729148d8b36682b548a408c80fb57e8c6b36048f45cd",
     "sourceId": "artificial-analysis"
@@ -65,7 +65,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/evaluations/aa-analyst-agent",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:f47e54c01db8e5855d61c35899d36a7639f72bd4ea128c36e941da7beffe036c",
     "sourceId": "artificial-analysis"
@@ -83,7 +83,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/evaluations/aa-briefcase",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:32b835578764dc15669f7c1d52a5fee3f41ecd83395e4654a8249624377a8a98",
     "sourceId": "artificial-analysis"
@@ -101,7 +101,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/evaluations/aa-calendarbench",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:4cc77ce947c80184f0a32fdb6532ca87a9fadcc9bce415d170afe9f6e8d70b6c",
     "sourceId": "artificial-analysis"
@@ -119,7 +119,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/evaluations/aa-omniscience-decision",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:f94c8849e366fbaaab014191215cfe78f3977149b7c484648d6fa06575b3d495",
     "sourceId": "artificial-analysis"
@@ -137,7 +137,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/evaluations/aa-paperclip",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:b24743fa59b522359eb20d48196836bcc31fe35a3879cac64ace8f8850d9029e",
     "sourceId": "artificial-analysis"
@@ -155,7 +155,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/evaluations/aa-symmetry",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:57f25e9eab3b78795bdbb5a593dccd13c447a2a51463eab776761e76f763d2c6",
     "sourceId": "artificial-analysis"
@@ -191,7 +191,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/evaluations/apex-agents-aa",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:e249c2015626b197f1403059cf9e1e408ac8a03748cf46978ba0012b76b3fbe1",
     "sourceId": "artificial-analysis"
@@ -209,7 +209,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:731e483f9e4efe4d42dc07b3d46631f79b088c469fa39a89e5c41989f1979bba",
     "sourceId": "artificial-analysis"
@@ -227,7 +227,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/evaluations/artificial-analysis-long-context-reasoning",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:a0d7825b1cf51e43b2f3cfa1fc39e56dc002664bbb0ef24ec9ef4d40cc1fea01",
     "sourceId": "artificial-analysis"
@@ -263,7 +263,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/evaluations/atlas-finance-aa",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:30322b9dfc2661e318d5310c095cca55b74ff87a7ae4237d9b3be53fb9b95e93",
     "sourceId": "artificial-analysis"
@@ -281,7 +281,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/evaluations/automationbench-aa",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:4d3ee1bfc5f6005aa0f76ebf32513cca08463fefe6e0f8d9e6ed9384a9607a72",
     "sourceId": "artificial-analysis"
@@ -299,7 +299,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/evaluations/critpt",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:8646e114db4e89780b9ad2c769195c89dc820cb33317d7ee9ebcf627ea8e9eed",
     "sourceId": "artificial-analysis"
@@ -389,7 +389,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/evaluations/critpt-v2",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:430dbdfdf7b77a9c920dfe136e89de66fcee02f9c7b43d111b440beb5266bbe1",
     "sourceId": "artificial-analysis"
@@ -479,7 +479,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/evaluations/enterprise-ops-gym-aa",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:928e6b93e5ee898c6f790bad49f3559f22426f03d1a8fb1de46d422b7c11407d",
     "sourceId": "artificial-analysis"
@@ -497,7 +497,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/evaluations/evalsafe-onet-aa",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:5d8854373f8985dc046a47f5937b7c06a3ba93d107f67e48f48f6f1168b1d307",
     "sourceId": "artificial-analysis"
@@ -515,7 +515,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:6404e935666ba04755e0e050bfb26c333cafaede88e31be738859caf3ebb156c",
     "sourceId": "artificial-analysis"
@@ -533,7 +533,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/evaluations/frontierphysics",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:1d69c9b86a95d0b62d56ed0413d26ca82ed2356b9e42bc6df5280ad1446cf81d",
     "sourceId": "artificial-analysis"
@@ -551,7 +551,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/evaluations/gdp-pdf",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:fa3c68a6a4f89b7d758e8006567e31cf0d0a88d91c1cd80bfdcf6bc57756e2d1",
     "sourceId": "artificial-analysis"
@@ -569,7 +569,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/evaluations/gdpval-aa",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:00e49261479d4b24e00b8be68590539807a3342b938b27c55aa3b72d7d53213b",
     "sourceId": "artificial-analysis"
@@ -605,7 +605,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/evaluations/gpqa-diamond",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:1a2911f67401346fffa200bc3ff045e4d7e896435e322eaf270399ff4131612b",
     "sourceId": "artificial-analysis"
@@ -641,7 +641,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/evaluations/harvey-lab-aa",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:34cf6242f3841b8bd19f0d5c032d6f284ae49de68dca02ea486030c12723f13d",
     "sourceId": "artificial-analysis"
@@ -677,7 +677,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/evaluations/hle-diamond",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:ae39ce33a4a3a4b27f660dbbed7887bd874aeb8b1a4e9f332f531c97b8761d90",
     "sourceId": "artificial-analysis"
@@ -695,7 +695,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/evaluations/hle-multichoice",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:84551e1ba8cfb87aeb8e05d73362c8b5f7387774c9f7eda40197d03d991a8a92",
     "sourceId": "artificial-analysis"
@@ -731,7 +731,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/evaluations/humanitys-last-exam",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:dcd96e0d1dc52cf14c3e2a54927cf2040ffa849417c240827579333f1b3e5a25",
     "sourceId": "artificial-analysis"
@@ -767,7 +767,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/evaluations/ifbench",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:bf3c149aeedecd3b43c498b33184477dc0d1f93b52bac4bc2a790c75e4acb619",
     "sourceId": "artificial-analysis"
@@ -785,7 +785,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/evaluations/itbench-aa",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:ff9ea80d38fee3958cb8a8be48c8b610584bdb3683b958e82d50db686d3d45e4",
     "sourceId": "artificial-analysis"
@@ -821,9 +821,27 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/evaluations/mka",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:4fefe5b1e9dfc6e88c3552f7b1be22d6bd832386c280a870aa68a9b056a490ef",
+    "sourceId": "artificial-analysis"
+  },
+  {
+    "artifactPath": "artifacts/sha256/73/739668876caf88dd4771657451a76d68b3d37cfb977d6dba30c5b33bfe29eb1c.html",
+    "byteLength": 465197,
+    "finalUrl": "https://artificialanalysis.ai/evaluations/mlcr-aa",
+    "id": "sha256:739668876caf88dd4771657451a76d68b3d37cfb977d6dba30c5b33bfe29eb1c",
+    "mediaType": "text/html",
+    "metadata": {
+      "captureScope": "complete evaluation response",
+      "kind": "evaluation",
+      "slug": "mlcr-aa"
+    },
+    "method": "NEXT_RSC",
+    "requestUrl": "https://artificialanalysis.ai/evaluations/mlcr-aa",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
+    "schemaVersion": "evidence-record-v1",
+    "sha256": "sha256:739668876caf88dd4771657451a76d68b3d37cfb977d6dba30c5b33bfe29eb1c",
     "sourceId": "artificial-analysis"
   },
   {
@@ -839,7 +857,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/evaluations/mmmu-pro",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:3bbc1a0d6fa2a375e3bd8aabd785b02162a315c10653b6fb7691e65cdd29f4a2",
     "sourceId": "artificial-analysis"
@@ -875,7 +893,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/evaluations/omniscience",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:9bd923f7d4484d52a10fb6ab322f77fa8ae7c2bb6a4e6853963cb4afac954717",
     "sourceId": "artificial-analysis"
@@ -911,7 +929,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/evaluations/scicode",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:c42a9141998af0601f349fac36aceb9cc5b22d13ad9b5bc92e0426ede2b5f0a2",
     "sourceId": "artificial-analysis"
@@ -929,7 +947,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/evaluations/tau3-banking",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:158ca3a4f2e6231b489bb56258c94d610baf8d062c02b3dc5b2ab0c7f66e5cd9",
     "sourceId": "artificial-analysis"
@@ -947,7 +965,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/evaluations/terminal-bench-science",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:7427d7357e36bd8588eaa2a2398a0ceb5117c37527b60fc01ec07c25f70d1e48",
     "sourceId": "artificial-analysis"
@@ -965,7 +983,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/evaluations/terminalbench-4-0",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:27652401419b17de2c8169f0dfbba37e9fc93ab68a5e05e4f4670ab552116529",
     "sourceId": "artificial-analysis"
@@ -983,7 +1001,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:97ba9d54fe2d986ba7d4445329ecdfcaa56e9a693a7a5342f98fd83a5ce31565",
     "sourceId": "artificial-analysis"
@@ -1001,7 +1019,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/evaluations/terminalbench-v2-1",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:0959175b7b811099617accf0aa0c1255f55fe1a7b43a4ff72eb5f02d3358c8d2",
     "sourceId": "artificial-analysis"
@@ -1037,7 +1055,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/evaluations/when2call",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:3b5dd49b0c27c191b252414682ffe0b79fb829ec8a1466ee3e0adfcbbdc4e3c5",
     "sourceId": "artificial-analysis"
@@ -1053,7 +1071,7 @@
     },
     "method": "DOM",
     "requestUrl": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:3e020b540a24ef0cfc90ae2be61c76e97134b10fa78c3e805b377f48f641552b",
     "sourceId": "artificial-analysis"
@@ -1245,6 +1263,12 @@
           "kind": "evaluation",
           "slug": "atlas-finance-aa",
           "sourceUrl": "https://artificialanalysis.ai/evaluations/atlas-finance-aa"
+        },
+        {
+          "evidenceId": "sha256:739668876caf88dd4771657451a76d68b3d37cfb977d6dba30c5b33bfe29eb1c",
+          "kind": "evaluation",
+          "slug": "mlcr-aa",
+          "sourceUrl": "https://artificialanalysis.ai/evaluations/mlcr-aa"
         },
         {
           "evidenceId": "sha256:731e483f9e4efe4d42dc07b3d46631f79b088c469fa39a89e5c41989f1979bba",
@@ -1639,6 +1663,12 @@
         {
           "evidenceId": "sha256:ad865b58c35a08ec0375ddd9e86270123a9ec5df58b99c029bfda133f5b76d06",
           "kind": "model-detail",
+          "slug": "claude-sonnet-5-non-reasoning",
+          "sourceUrl": "https://artificialanalysis.ai/models/claude-sonnet-5-non-reasoning"
+        },
+        {
+          "evidenceId": "sha256:ad865b58c35a08ec0375ddd9e86270123a9ec5df58b99c029bfda133f5b76d06",
+          "kind": "model-detail",
           "slug": "claude-sonnet-5-xhigh",
           "sourceUrl": "https://artificialanalysis.ai/models/claude-sonnet-5-xhigh"
         },
@@ -1989,6 +2019,12 @@
           "kind": "model-detail",
           "slug": "gemma-4-26b-a4b",
           "sourceUrl": "https://artificialanalysis.ai/models/gemma-4-26b-a4b"
+        },
+        {
+          "evidenceId": "sha256:3f85f38b94ba19e46a53c1830b0c77fb01b1e91db2fdfa5ab2d7895e97341508",
+          "kind": "model-detail",
+          "slug": "gemma-4-26b-a4b-non-reasoning",
+          "sourceUrl": "https://artificialanalysis.ai/models/gemma-4-26b-a4b-non-reasoning"
         },
         {
           "evidenceId": "sha256:b948a5e0824155cde0eeccf08bf4702b43b8047fbbece96231d011b97ad2600b",
@@ -3410,7 +3446,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:a708f3aec2819ebfb1267550e8ab47536ad0e530c5302d0e4201dbcf65823813",
     "sourceId": "artificial-analysis"
@@ -3428,7 +3464,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/agnes-2-5-pro-theta",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:42cee551e695ffac023402b7c447ffc49f040e23440e7e70328934ac80db6928",
     "sourceId": "artificial-analysis"
@@ -3446,7 +3482,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/amazon-ergo",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:d0b66a6fc3da24effffb9b24c1fd7ada4f949061c9d9696f724e44411fb38652",
     "sourceId": "artificial-analysis"
@@ -3464,7 +3500,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/apertus-70b-instruct",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:63d1ec70d8a060a6eb9008d53c9af644ead4bf53707d5c1fb37c162f5cd6dd55",
     "sourceId": "artificial-analysis"
@@ -3482,7 +3518,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/apodex-1-1",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:993d3399f090abf80a1e11b896dba7a62c62b81c14c4be392a0d5edb30654a46",
     "sourceId": "artificial-analysis"
@@ -3500,7 +3536,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/astra-for-law-6-2",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:5de6f0a08ab1bf253dec9d023c204eb5a32e4e583fa9caee52822a63fb463567",
     "sourceId": "artificial-analysis"
@@ -3518,7 +3554,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/claude-fable-5",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:343308335ed59bf5818a90b456184296f7655e95b646a4dbff875efa51ef5893",
     "sourceId": "artificial-analysis"
@@ -3536,7 +3572,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/claude-fable-5-1-xhigh",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:dbd3e41a4444dc59b75946734849c5d72bd15b645ac85097bd4507be75046a59",
     "sourceId": "artificial-analysis"
@@ -3554,7 +3590,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/claude-fable-5-2-xhigh",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:7d8ceea13f67a07942d81226d7218efdba20c3c327ba688e45bb2ffac69f6051",
     "sourceId": "artificial-analysis"
@@ -3572,7 +3608,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/claude-haiku-5-5-xhigh",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:ad2bd013b400c6b50dd4186e0f5006890db886381d5cd1a96c82471180a02d24",
     "sourceId": "artificial-analysis"
@@ -3590,7 +3626,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/claude-opus-4-6-adaptive",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:f57d331e333668441d6cea37f4e411a7018dbbcb4d2ae20bdb618a1006cc288a",
     "sourceId": "artificial-analysis"
@@ -3608,7 +3644,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/claude-opus-4-7-non-reasoning",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:e5c68aaa3444a0c6aa604b484f92f361c3e1014486bd079b05c48543fd40cfce",
     "sourceId": "artificial-analysis"
@@ -3626,7 +3662,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/claude-opus-4-8",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:c2e7e8ff10041c56939faca7f70fbf0305dfb11094245faad3c7b643d219c099",
     "sourceId": "artificial-analysis"
@@ -3644,7 +3680,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/claude-opus-5-5-xhigh",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:3617f76a013122f2631f3733f48393d83fe3641c92e1d555b11910a25e9111fe",
     "sourceId": "artificial-analysis"
@@ -3662,7 +3698,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/claude-opus-5-6-xhigh",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:f088ac8fe1dbab3d1e312b296b7681883b18dc1d440969f86b3f0cb3230509e1",
     "sourceId": "artificial-analysis"
@@ -3680,7 +3716,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/claude-opus-5-xhigh",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:dbad6141b9064ab3397a0c712118ed28a3a2c9c4568e18d3de5a4d64cb808680",
     "sourceId": "artificial-analysis"
@@ -3698,7 +3734,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/claude-sonnet-4-6-non-reasoning-low-effort",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:8aa243ab7961f9d4696047285a797756c4cc7a9b0da2de4e30d46d0952f6adec",
     "sourceId": "artificial-analysis"
@@ -3716,7 +3752,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/claude-sonnet-5-5-xhigh",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:e0ade2fa174acdf15e329762f3f4a6a30c0ee79542ac2281f992cd31404c7e2d",
     "sourceId": "artificial-analysis"
@@ -3734,7 +3770,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/claude-sonnet-5-6-xhigh",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:63751acd9bf5eb7787a4086b48c3c8f9075f23f42beaea940492bb1f658f86dc",
     "sourceId": "artificial-analysis"
@@ -3752,7 +3788,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/claude-sonnet-5-xhigh",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:ad865b58c35a08ec0375ddd9e86270123a9ec5df58b99c029bfda133f5b76d06",
     "sourceId": "artificial-analysis"
@@ -3770,7 +3806,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/command-a-plus",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:74fe054d8c7c382b122075fc10dd4727933ef0a5f5e189386add9530e42c9cd4",
     "sourceId": "artificial-analysis"
@@ -3788,7 +3824,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/deepseek-v3-2-reasoning",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:945baa67235c3e162e0dda24bbabae5a4b2a87a0e8d84cc00224512ceefd0242",
     "sourceId": "artificial-analysis"
@@ -3806,7 +3842,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017-non-reasoning",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:c8f896a156cd89095e30dc7a9bc43dbd31ec49c8f048b773c3518e592f28975a",
     "sourceId": "artificial-analysis"
@@ -3824,7 +3860,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1214-high",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:10ffb1c64c212564398fab7601021cdba4c7f5848f162b6f1bf2e40d51dd072b",
     "sourceId": "artificial-analysis"
@@ -3842,7 +3878,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/deepseek-v4-1-flash-non-reasoning",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:93eb5b83b898de2e404e4350a088a11f18c8ded2732e5ad11b4be64eb28f3c97",
     "sourceId": "artificial-analysis"
@@ -3860,7 +3896,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/deepseek-v4-flash",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:69453ec9ee0f5274dacde0d299b1ceee330e99e849111b91a1e008b15cb6a6f1",
     "sourceId": "artificial-analysis"
@@ -3878,7 +3914,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/deepseek-v4-flash-0420-non-reasoning",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:7401a3c704294d8dd6a5a1c18a51239ce28cc95d5a32a69d439b4fb1f9df4ea7",
     "sourceId": "artificial-analysis"
@@ -3896,7 +3932,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/deepseek-v4-flash-vision",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:769209092c23b62dcbaa86681f34075c4cbf378293c779bbc410afba7e33956b",
     "sourceId": "artificial-analysis"
@@ -3914,7 +3950,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/deepseek-v4-pro-0424-non-reasoning",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:17444edf78973da7b2cc62a60a5b29c8544ee91dcd510e3a7916514af836c0f8",
     "sourceId": "artificial-analysis"
@@ -3932,7 +3968,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/deepseek-v4-pro-non-reasoning",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:620c5e1c770339ed23e573e4289f6f34fbf46ca98fe1d9cbe43ac782d7ffb547",
     "sourceId": "artificial-analysis"
@@ -3950,7 +3986,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/ernie-5-5-flash",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:f55b60d9e089d8b4c1a28816a35c356cd3b8e3ddbe59f1d048e2c3732fcdbe37",
     "sourceId": "artificial-analysis"
@@ -3968,7 +4004,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/gemini-3-1-flash-lite-preview",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:00d0332948028cd77570c91823b4a826ff6e10a33c34cdbf077f09eaaa291fa6",
     "sourceId": "artificial-analysis"
@@ -3986,7 +4022,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/gemini-3-1-pro-preview",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:2ebf4158fe694ace8433c46e787d90eb1fc34a825af33f10eecc41b31b1cfa69",
     "sourceId": "artificial-analysis"
@@ -4004,7 +4040,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/gemini-3-5-flash-lite",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:e0c0f9fd623ffdc9d77f265220e0c18afe611a7f76cd8af82a448f958f57add1",
     "sourceId": "artificial-analysis"
@@ -4022,7 +4058,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/gemini-3-5-flash-minimal",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:d4be7420b6b09f977a3bfecdaba8629f18af1d544e1738de62fc06dce0ad214e",
     "sourceId": "artificial-analysis"
@@ -4040,7 +4076,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/gemini-3-6-flash",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:d849421c932aa3c15bf93e45784d408ac98f49907d66bb0196f5227d9e04f571",
     "sourceId": "artificial-analysis"
@@ -4058,7 +4094,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/gemini-3-7-flash-medium",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:fbc62379c5dc18288b59deee24fc9c99dc3baab8bc65296090792af751e27376",
     "sourceId": "artificial-analysis"
@@ -4076,7 +4112,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/gemini-3-8-flash-medium",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:0cdd8ded5094a3f89d2d58930b47ddbc5de00ce3a9f167e262b6e579409d9b9a",
     "sourceId": "artificial-analysis"
@@ -4094,7 +4130,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/gemini-3-flash-reasoning",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:60e099381444bbbbc5184f0a68eea8eb06b2d2a9502081de4948782705be95ec",
     "sourceId": "artificial-analysis"
@@ -4112,7 +4148,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/gemini-4-argon-medium",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:85816c789d1f45b4e295a27cdfc18af8548e52d7428ab1ef705dfc4778b42c69",
     "sourceId": "artificial-analysis"
@@ -4130,7 +4166,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/gemini-4-carbon-medium",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:633ce27fe28ab777e3b27491b960fb5352b4abeb36bb7b7262e827e75c6937c8",
     "sourceId": "artificial-analysis"
@@ -4148,7 +4184,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/gemini-4-hydrogen-medium",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:79f4d91ebd4ca2d8cbe1321f63d2dbcc447fc936df85c58d3e258f479bf5bd74",
     "sourceId": "artificial-analysis"
@@ -4166,7 +4202,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/gemini-4-neon-medium",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:0e45a2bbbcca7f2a3e9accc1f7be6a73df70f69cec4000368dbd059c896962cc",
     "sourceId": "artificial-analysis"
@@ -4184,7 +4220,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/gemini-helium-minimal",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:5f08ab5c4799d91b0858dae6bf97a24d4c615b689547ad351aea3e929a0e7331",
     "sourceId": "artificial-analysis"
@@ -4202,7 +4238,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/gemma-4-12b-non-reasoning",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:56eb98655076fd88d2c5543775ac0daff857ec3f0e7c4fb435df91c189b61eda",
     "sourceId": "artificial-analysis"
@@ -4216,11 +4252,11 @@
     "metadata": {
       "captureScope": "complete model detail response",
       "kind": "model-detail",
-      "slug": "gemma-4-26b-a4b"
+      "slug": "gemma-4-26b-a4b-non-reasoning"
     },
     "method": "NEXT_RSC",
-    "requestUrl": "https://artificialanalysis.ai/models/gemma-4-26b-a4b",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "requestUrl": "https://artificialanalysis.ai/models/gemma-4-26b-a4b-non-reasoning",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:3f85f38b94ba19e46a53c1830b0c77fb01b1e91db2fdfa5ab2d7895e97341508",
     "sourceId": "artificial-analysis"
@@ -4238,7 +4274,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/gemma-4-31b-non-reasoning",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:b948a5e0824155cde0eeccf08bf4702b43b8047fbbece96231d011b97ad2600b",
     "sourceId": "artificial-analysis"
@@ -4256,7 +4292,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/gemma-4-e4b-non-reasoning",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:98ce082d3c3e08da96d6c2d04e4b214e3d300965932236ac36fcf88b189c341c",
     "sourceId": "artificial-analysis"
@@ -4274,7 +4310,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/glm-5-1-non-reasoning",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:9210f6b34eba4da1c8ab31a178e915bec96d7b9103c60c0903ced74128b8f3dd",
     "sourceId": "artificial-analysis"
@@ -4292,7 +4328,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/glm-5-2-non-reasoning",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:5a0edf730817db6628b0566a1f04b6a1c1291f1961af724fea70edb6169755c0",
     "sourceId": "artificial-analysis"
@@ -4310,7 +4346,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/glm-5-3-flash",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:559ca9df5e0e774abc8098cb5ab8e8cdc3e52a9c39fe13d45775993aa63db19d",
     "sourceId": "artificial-analysis"
@@ -4328,7 +4364,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/glm-5-3-low",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:5173265e8f5ad2d9eeadce68eb48a3e29b2f41c909678b0da0b7212754a984be",
     "sourceId": "artificial-analysis"
@@ -4346,7 +4382,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/glm-5-4-low",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:b9ad40ea51ed6ebe8b07cadce3572452bbedbe0cb7c8150661bd6bebb7f4b802",
     "sourceId": "artificial-analysis"
@@ -4364,7 +4400,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/glm-5-non-reasoning",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:033ac24385142c42b9d816bb7c3bf84786a6638fafd91e58f997772ec9c5d46f",
     "sourceId": "artificial-analysis"
@@ -4382,7 +4418,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/gpt-5-2-codex",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:ca62db36eb8ad3ed231f797331db8136406b3d53d1448edf8bcd5bbf120506e8",
     "sourceId": "artificial-analysis"
@@ -4400,7 +4436,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/gpt-5-3-codex",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:cf3bbaca036adc1bf318e1e501a9229c1b712e6e67ff36dde4ce985e7b52aad8",
     "sourceId": "artificial-analysis"
@@ -4418,7 +4454,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/gpt-5-4-mini-non-reasoning",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:4a5be5400aa6a3d436d3e3d0670b7fc218c122bf41824b508b7d7ed52bb4a3ec",
     "sourceId": "artificial-analysis"
@@ -4436,7 +4472,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/gpt-5-4-nano-non-reasoning",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:806292e3498589fa3ffb00721f028ab14bb75d31c5b40474042be86c62865fbe",
     "sourceId": "artificial-analysis"
@@ -4454,7 +4490,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/gpt-5-4-non-reasoning",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:4ee358ab73dfb59337022261eef4f4ae1aab2fa46af85cb6e39393272e847d14",
     "sourceId": "artificial-analysis"
@@ -4472,7 +4508,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/gpt-5-4-pro",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:dc37cf6fcaf5d2529cbccfc52129ff7489785b5e83b6979351718741b88105b2",
     "sourceId": "artificial-analysis"
@@ -4490,7 +4526,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/gpt-5-5-non-reasoning",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:75c5162792c4422d2c958d14afc77f5ea5d60e2a3836bc260f450edd64583a12",
     "sourceId": "artificial-analysis"
@@ -4508,7 +4544,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/gpt-5-5-pro",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:66810626b84caf2d71f652888a1c96eca2fc90ac4e1eedf32b78eeacaba08227",
     "sourceId": "artificial-analysis"
@@ -4526,7 +4562,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/gpt-5-6-luna-xhigh",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:afd58a24b9868319aeabac86058eb9bed8909f9a565db0c941b11ddf4b48e196",
     "sourceId": "artificial-analysis"
@@ -4544,7 +4580,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/gpt-5-6-sol-xhigh",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:78a9527d6373b7af3e90b32f1ba4e5cf365845b03facd1113b0ba160f7f5f44d",
     "sourceId": "artificial-analysis"
@@ -4562,7 +4598,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/gpt-5-6-terra-xhigh",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:37ec99ff6497036c5c8740c7f72e69d97c688e7d19e628853186543e79f1b4fc",
     "sourceId": "artificial-analysis"
@@ -4580,7 +4616,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/gpt-6-1-sol-xhigh",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:fe5e200876ebab49a21bc0aa12308eb4bfb5a4118b5bcb63ccd23da3e2f448fa",
     "sourceId": "artificial-analysis"
@@ -4598,7 +4634,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/gpt-6-1-terra-xhigh",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:03df66f2e26ed5fa3f1b42565a6ab7e4fc43dfb30ebcf07d68ed9d809b1bd4cb",
     "sourceId": "artificial-analysis"
@@ -4616,7 +4652,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/gpt-6-2-astra-xhigh",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:1042cb9c24c53d2422db825820b8c5844f97f900236331ac573fbe6bb7db6d72",
     "sourceId": "artificial-analysis"
@@ -4634,7 +4670,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/gpt-6-2-sol-xhigh",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:cac7c8612e9f7b028f706741b2480b82dade319e5439da42c18711870d5efbf9",
     "sourceId": "artificial-analysis"
@@ -4652,7 +4688,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/gpt-6-3-astra-xhigh",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:a05fcfb2c859300139c4f2159f3d7f8260d3e38a699db9e948c655eb6b85ec02",
     "sourceId": "artificial-analysis"
@@ -4670,7 +4706,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/gpt-6-astra-xhigh",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:6cfb252cdd2af44eb7f48897cf47244f19439e41f74dc174aabaa13d6d8361ee",
     "sourceId": "artificial-analysis"
@@ -4688,7 +4724,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/gpt-6-luna-xhigh",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:3dfd463482710329b1deca0406d3c9ced6417e4940ee94b99e85f1ba9c1ade84",
     "sourceId": "artificial-analysis"
@@ -4706,7 +4742,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/gpt-6-sol-xhigh",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:949204ab84f8af42298552a63606977cf0c0612327532d1e2e56f9f18533d9a9",
     "sourceId": "artificial-analysis"
@@ -4724,7 +4760,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/granite-4-2-30b",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:4a47ce09d696e2eebeb3a28d675f39f65932debea4b03e4c0aaa6701f1594939",
     "sourceId": "artificial-analysis"
@@ -4742,7 +4778,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/granite-4-2-8b",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:087bb77b16c97db5b13be66aaff985da809265bb05db7dd11e4c64bc4e9ad3ea",
     "sourceId": "artificial-analysis"
@@ -4760,7 +4796,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/grok-4-20-0309-non-reasoning",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:e50ee410e6f15cf02433f0ca43ec5f73703a72966c9a071f579b0917f5aefddc",
     "sourceId": "artificial-analysis"
@@ -4778,7 +4814,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/grok-4-20-non-reasoning",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:97d88cbd47c514c875e7f71119ea1e315a62fdaef8d78c4f07ecf155fc03e8db",
     "sourceId": "artificial-analysis"
@@ -4796,7 +4832,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/grok-4-3-non-reasoning",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:be6ec43a0fe5c03e18f7f2e7058ee571fa71444ce5776fb9130af57a79dd8f59",
     "sourceId": "artificial-analysis"
@@ -4814,7 +4850,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/grok-4-5",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:27b99b62c23e4f0eaabd2e065012130c8d272b4be2e6ec7e4fb31c6c59bd3bc3",
     "sourceId": "artificial-analysis"
@@ -4832,7 +4868,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/grok-4-6-xhigh",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:55736225fd0eb90dc98ddb8263c8d5c1bb1f284815b125b464e91caaa6036b87",
     "sourceId": "artificial-analysis"
@@ -4850,7 +4886,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/grok-4-7-low",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:a3c0f361b1a55a6dbe07dd440e0f3946e96df731bcf1722cea446c587ae03b25",
     "sourceId": "artificial-analysis"
@@ -4868,7 +4904,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/hermes-4-llama-3-1-70b-reasoning",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:fee3558b7ecb80307f4a0637b44541d0f80c4d3b758d4553b77a539692326813",
     "sourceId": "artificial-analysis"
@@ -4886,7 +4922,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/hyperclova-x-seed-think-32b",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:83426fa4f89c125dcce452bae6ae0b7b9282ba05c1863088e0a68ce02835a06e",
     "sourceId": "artificial-analysis"
@@ -4904,7 +4940,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/hypernova-60b",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:93ac18a2c42303796ec28104ff8d95565b1ed305a352cec750fda901da5e0dca",
     "sourceId": "artificial-analysis"
@@ -4922,7 +4958,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/inkling-2-mini",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:317fbb6a4c4fa0b7d8709d63098bbaf96cc933c97e3255ca78a3a41ebf9aec8d",
     "sourceId": "artificial-analysis"
@@ -4940,7 +4976,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/inkling-2-small",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:326d96a435949f915c3ddb6064c4a2d10e9e305755fbcbba26bdcf5f3fae124f",
     "sourceId": "artificial-analysis"
@@ -4958,7 +4994,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/inkling-high",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:488f4854f7784f72215afd00944815d45036a479508d6bb354dac03b899a7a6e",
     "sourceId": "artificial-analysis"
@@ -4976,7 +5012,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/inkling-small-high",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:a465d3c4fc2da0a411719c0820cacbdd389779430b3e69b89d13221b5d03d730",
     "sourceId": "artificial-analysis"
@@ -4994,7 +5030,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/intellect-3",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:98f505d7fb0906c80a28141b7a709cf75d2b524ab29db3ae9f1cd0f3751a7f53",
     "sourceId": "artificial-analysis"
@@ -5012,7 +5048,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/k2-horizon-32b",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:d476952bb7c44f79c8d4b6451bdf9b164636ca73d91a0d6d4b2cebd6b0d6468e",
     "sourceId": "artificial-analysis"
@@ -5030,7 +5066,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/k2-horizon-375b-a23b",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:93c015dbd73c8aa2aa8dcdc90b290f2d2bb0ef03278d34ca4937c87dd22483e7",
     "sourceId": "artificial-analysis"
@@ -5048,7 +5084,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/k2-horizon-7b",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:62469db4483d6108f38f42b96d1c6d9764a1bdad4064a7c8003f791cd23e3174",
     "sourceId": "artificial-analysis"
@@ -5066,7 +5102,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/k2-horizon-mova-36b-a4b",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:1c12361a7be32779a6bb50c542712553b8acf1d6d9570d38da95ef45cb4c4044",
     "sourceId": "artificial-analysis"
@@ -5084,7 +5120,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/kimi-k2-6-non-reasoning",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:257ae868e4fdb042520aca1c33a20312ddca1259a23209e91fff01d23a7ed356",
     "sourceId": "artificial-analysis"
@@ -5102,7 +5138,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:acf49c57c58412f668a5383df601f5e437717533a4db4cbabe14e6f1c09d365f",
     "sourceId": "artificial-analysis"
@@ -5120,7 +5156,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/kimi-k3-2-flash",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:7021e4b2b06af21a7df468a26b336265d6600da8042f3fe4f7f8e594fd118af4",
     "sourceId": "artificial-analysis"
@@ -5138,7 +5174,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/kimi-k3-low",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:4a13639dc8a0a86167d4d3e6ec43688b3afbfa6c7177e61b762f5dacb09219cc",
     "sourceId": "artificial-analysis"
@@ -5156,7 +5192,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/kimi-linear-48b-a3b-instruct",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:3949c9502eb5a6081ba59f8f27b39b01c9b4ab0424fb72afdd10518c0327bd76",
     "sourceId": "artificial-analysis"
@@ -5174,7 +5210,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/ling-3-0-flash-fin",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:c64bf15d71930743f2a0a6512ee164a971e82a4d0a239c6e4fbf889c6d7667bf",
     "sourceId": "artificial-analysis"
@@ -5192,7 +5228,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/ling-3-0-flash-vl",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:b0d62fc3187925d4c64b74f9e3830b3f7d16532e20d42a149b620249a9b0f1c2",
     "sourceId": "artificial-analysis"
@@ -5210,7 +5246,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/ling-3-1-flash",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:346a2ec50c550a02965b3da99e7d0e5b2fe6bd67db3365b1523558ee3a4038cc",
     "sourceId": "artificial-analysis"
@@ -5228,7 +5264,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/ling-3-2-air",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:3c415de770df5ba2e424e6a1fed6ea72b70fa17bfa88812757ce2ffefcedb915",
     "sourceId": "artificial-analysis"
@@ -5246,7 +5282,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/ling-3-2-flash",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:537b093455e073e24d167c61621b923a3b0b08633ecd7155f4473a010db5e3bb",
     "sourceId": "artificial-analysis"
@@ -5264,7 +5300,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/longcat-flash-lite",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:e7650fe51977e059239a60e54a9132a2a2d779d280f31767ce5d663a43344c14",
     "sourceId": "artificial-analysis"
@@ -5282,7 +5318,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/mimo-v2-5-pro-non-reasoning",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:4ff4eb2643c2f7c56466a23185fb2524bd5787ab8b634808b8e2ddeb798a284b",
     "sourceId": "artificial-analysis"
@@ -5300,7 +5336,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/mimo-v2-6-flash",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:8a69edc2f0baf0492b50bf389c7791fd3bc74a465d83ef216d4670f83d46dac0",
     "sourceId": "artificial-analysis"
@@ -5318,7 +5354,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/mimo-v2-6-pro",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:15509423f2ac9c5ff81e9a8304a7a106e833b145b0c6f5a7126264f0ca29502c",
     "sourceId": "artificial-analysis"
@@ -5336,7 +5372,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/minimax-m2-7",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:f0ba9a81bb22100f6d80fa8b8794639c260dc1c763ab84dabfcc1dcdecaa0a35",
     "sourceId": "artificial-analysis"
@@ -5354,7 +5390,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/minimax-m3",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:8e195210cec74653652983c0e80cfbcdbabfe939b704e4251f859dcc48e27a9e",
     "sourceId": "artificial-analysis"
@@ -5372,7 +5408,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/minimax-m3-1-flash",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:ebcb17280aca49d32b9e794bd59aada47867cdba45ca8c3dcf51536d2b5a1870",
     "sourceId": "artificial-analysis"
@@ -5390,7 +5426,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/minimax-m4-xhigh",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:31067832dcfc157efc23379ce5bf69ba99fb68b53b6b20e9abac4b2673dce7e6",
     "sourceId": "artificial-analysis"
@@ -5408,7 +5444,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/mistral-5-0-flash",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:c716c3ae46adfef78ef10474833dbf6c6921c167e733707aeab22d34ea04aac0",
     "sourceId": "artificial-analysis"
@@ -5426,7 +5462,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/mistral-5-0-nano",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:fdd41eccb1d38afaa8a4d2c60c43b420de441a0176e5a25fc0cebcaa4fa0d561",
     "sourceId": "artificial-analysis"
@@ -5444,7 +5480,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/mistral-large-4-medium",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:0bbefe98996b508fa2e756b80567a0d3a6882f5a4479d1f559ee6cc5da41b859",
     "sourceId": "artificial-analysis"
@@ -5462,7 +5498,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/mistral-large-4-preview",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:39cab64cf166136523ec415b83560d5eb59d8e3bb0fd8ea256b253028279e36c",
     "sourceId": "artificial-analysis"
@@ -5480,7 +5516,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/mistral-medium-3-5",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:ffadda2e52202dd56470cfe9eb395f7c88ad0fd7759849d07d88470f9fb6b1db",
     "sourceId": "artificial-analysis"
@@ -5498,7 +5534,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/mistral-small-4-non-reasoning",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:33b22d5a5afa30d1fb63754e6c525959594f269d3039f391658749e6422e98c2",
     "sourceId": "artificial-analysis"
@@ -5516,7 +5552,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/muse-ember-1-1-xhigh",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:09d2fb4c168f4feac8fa49f3cfd1e9b4beb9f11a12a81c89a57c2afcd595aa99",
     "sourceId": "artificial-analysis"
@@ -5534,7 +5570,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/muse-ember-xhigh",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:d69f187cc6af1ef4725abad2a51c25f9efbe89849ac0532b6f0bb58e1faf7e43",
     "sourceId": "artificial-analysis"
@@ -5552,7 +5588,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/muse-glimmer",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:09fbcc0c4449f14ba6ffda221fc73fca4fecabe4df3532e8d59a5610743d63a0",
     "sourceId": "artificial-analysis"
@@ -5570,7 +5606,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/muse-glimmer-1-5",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:6febb5451e7fceedf9505eea77f2fb227c8617d0699872d00c5f9832d9ac56bb",
     "sourceId": "artificial-analysis"
@@ -5588,7 +5624,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/muse-spark",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:a873fd1f946f1c9fa8ee115904ef75169550cc1d3646a9b35c9f77d275c22279",
     "sourceId": "artificial-analysis"
@@ -5606,7 +5642,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/muse-spark-1-1",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:88db821fa5a17bc5a0487aab8cccdd6104f5fdfd0857bf1f2ad635777f8fdc62",
     "sourceId": "artificial-analysis"
@@ -5624,7 +5660,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/muse-spark-1-2",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:e8d28712acea2e367819f22cf6036f2ee7f767cfd74dc5310d5d2f467307001c",
     "sourceId": "artificial-analysis"
@@ -5642,7 +5678,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/muse-spark-1-3-xhigh",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:23409390db50a1f7d0507ecf4a9a0a4fa3db58c7816e43387601c950853e2141",
     "sourceId": "artificial-analysis"
@@ -5660,7 +5696,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/muse-spark-open",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:206d571d6008a9960bfcaaa52bc9b7b30d51ec4f0b8ce2051a6afd7b7e2f9527",
     "sourceId": "artificial-analysis"
@@ -5678,7 +5714,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/muse-wonder-full",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:9184f4ea79596eea55ff32fce42167272c6bd4b86b7fffa952d0adde2ed6d42b",
     "sourceId": "artificial-analysis"
@@ -5696,7 +5732,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/muse-wonder-high",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:b46d30057e30c68a9465b93a82ed392d51874c25f53c018b1da99f185bbefe04",
     "sourceId": "artificial-analysis"
@@ -5714,7 +5750,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/nanbeige4-3-33b",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:b82b89beafad1e038a379f8c9ba7ca59c31d2c741e012ce48108094bbedd7cd9",
     "sourceId": "artificial-analysis"
@@ -5732,7 +5768,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/nemotron-3-5-bolt-74b-a9b",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:f409316ffb2d82e10ad3f231a87f447a45e4440db1dc32d2227b321242cc3a75",
     "sourceId": "artificial-analysis"
@@ -5750,7 +5786,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/nemotron-3-5-lightning",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:47afa093e0090821c824a7ed0daa94e2006cb4a3a9410ef3c1e460df6f23c491",
     "sourceId": "artificial-analysis"
@@ -5768,7 +5804,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/nemotron-3-5-super-vl",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:603d1a705ac90b0f27d58ecd16829b4ecd83b5bc259265281de68348cfec0799",
     "sourceId": "artificial-analysis"
@@ -5786,7 +5822,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/nemotron-cascade-2-30b-a3b",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:e3c9f1322f84c1c3c21bc81f9bbf1d05ffc5875ea3df0a2d6b8e1d75ad08c524",
     "sourceId": "artificial-analysis"
@@ -5804,7 +5840,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/north-mini-code",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:febf7293ad85c2a438552da69d52d6594f6f0a8da695618143e3acd88e2913d8",
     "sourceId": "artificial-analysis"
@@ -5822,7 +5858,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/nova-2-0-pro-reasoning-medium",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:d74fc939cbdd3411f32a72f500cbf3a242dd6a4716d863d747897b6cdc89cf6b",
     "sourceId": "artificial-analysis"
@@ -5840,7 +5876,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/nvidia-nemotron-3-nano-30b-a3b-reasoning",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:90b3e2b01e8864ecb81d993da0ac257c552b8a7f308a7f4259832a6fb593c2c6",
     "sourceId": "artificial-analysis"
@@ -5858,7 +5894,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/nvidia-nemotron-3-ultra-550b-a55b",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:c73665a8227163efd3001ed42684a12571e86a56c127cee0f1cebf65e8859fe5",
     "sourceId": "artificial-analysis"
@@ -5876,7 +5912,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/nvidia-nemotron-nano-9b-v2-reasoning",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:a8cb172cfcfa766d3c74a7ab1bfa6a3721d08228a26e9c2f701329c6dfa2481e",
     "sourceId": "artificial-analysis"
@@ -5894,7 +5930,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/olmo-3-7b-think",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:4e79df507130e6576205d3d32da4a8b16741682a58685d4b4584a297e17f8dd9",
     "sourceId": "artificial-analysis"
@@ -5912,7 +5948,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/quasar-1-2-358b",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:db633dc13d02bf2e446ef4cf4e1dbfc8963f15e555e66fd81edd0976c8fd763d",
     "sourceId": "artificial-analysis"
@@ -5930,7 +5966,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/qwen3-5-122b-a10b-non-reasoning",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:1c1bd2ede89ab16725e698f742b6eb37ab4d8f036cc035ec9e172bb6bf56a880",
     "sourceId": "artificial-analysis"
@@ -5948,7 +5984,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/qwen3-5-27b-non-reasoning",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:08b968b2d80f285ae75dce8cdb6ae7466b7fcc68afdea80dc57c94af13a95e99",
     "sourceId": "artificial-analysis"
@@ -5966,7 +6002,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/qwen3-5-397b-a17b-non-reasoning",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:ce56d1baaed275dcd00f3cb2339b270944ddee125fa4c627310bbee81e986088",
     "sourceId": "artificial-analysis"
@@ -5984,7 +6020,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/qwen3-5-4b-non-reasoning",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:982b10f102b696a30ef50fc8f6b1a2e928b0bc514016eca69082e05fd00d3302",
     "sourceId": "artificial-analysis"
@@ -6002,7 +6038,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/qwen3-5-9b-non-reasoning",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:316051fe73e9d818512124911f3c8a349239d37f0d39b145029695653b6ad00a",
     "sourceId": "artificial-analysis"
@@ -6020,7 +6056,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/qwen3-6-max",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:32c1c2ca3494d3ee945c4d50f2f8c26e8970b00c6d111939389db3e1e32827eb",
     "sourceId": "artificial-analysis"
@@ -6038,7 +6074,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/qwen3-7-max",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:e4ab4611b2af50ae2f44f432f4b31082020ca7b5df8d684f102cb167d31938f1",
     "sourceId": "artificial-analysis"
@@ -6056,7 +6092,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/qwen3-7-plus",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:a74881446d7732dee37394bc376db12be82c7213792d8460fec0d5eb1dcf7729",
     "sourceId": "artificial-analysis"
@@ -6074,7 +6110,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/qwen3-8-2-4t-a95b",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:0ddc5ce8c6d8b944720a913bcfc60ec8d96e947d2fb5e2bd7cb7df5496aa3366",
     "sourceId": "artificial-analysis"
@@ -6092,7 +6128,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/qwen3-8-27b-non-reasoning",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:e80509a8a069d3b51fdef8708e5a040e289cf54a8f5359ffa9dec3dad2e38eeb",
     "sourceId": "artificial-analysis"
@@ -6110,7 +6146,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/qwen3-8-flash-next",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:f0634d1bb53bb817ef78f4225786335bc10a59d47540070f71f7f7c4f7baeb1f",
     "sourceId": "artificial-analysis"
@@ -6128,7 +6164,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/qwen3-8-max",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:49554dd6a2411ae170deaf697b446af6a8fb7e5124ee5532c92986bd48399426",
     "sourceId": "artificial-analysis"
@@ -6146,7 +6182,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/qwen3-8-max-0803",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:741a101fe5fbaf18a1d83e7e58352d170417eda2d81b605fcb458bcc19b86e9d",
     "sourceId": "artificial-analysis"
@@ -6164,7 +6200,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/qwen3-next-80b-a3b-instruct",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:20078d70fa74ffccc401f0d45f0d23450375bfd53723f3b42bd7b97635d7a309",
     "sourceId": "artificial-analysis"
@@ -6182,7 +6218,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/qwen3-next-80b-a3b-reasoning",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:fe2e6c9a73b043c340b4d7ddf20c29abc7de7ef82a3ec2e550fc8833da0d075e",
     "sourceId": "artificial-analysis"
@@ -6200,7 +6236,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/qwen3-omni-30b-a3b-instruct",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:c5de56fb4001b08a29e5aeb183b4fa704814b8fd9340db1f60acbbef19e76e4a",
     "sourceId": "artificial-analysis"
@@ -6218,7 +6254,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/qwen4-35b-a3b-non-reasoning",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:b6909bc49f48167ceac5c8b53645d922e13b3732f657f899957164bcaad710df",
     "sourceId": "artificial-analysis"
@@ -6236,7 +6272,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/qwen4-max",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:9099dc37339605ba43362c97d0968634df2ae4a67e7e8dce3828783df2bb2537",
     "sourceId": "artificial-analysis"
@@ -6254,7 +6290,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/reflection-beam",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:88582fe983570722eda1125787fe20f1416968a93897abe6ee0e2a5d2a1c8824",
     "sourceId": "artificial-analysis"
@@ -6272,7 +6308,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/ring-flash-2-0",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:1798f8070df2b5b3f3e6de7d5eb01e7a0466fdf9881e04e97ef3a9fcebd558df",
     "sourceId": "artificial-analysis"
@@ -6290,7 +6326,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/sarvam-105b",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:571b260987f70d0e317e64b980f110596de30811864ba3f4dfe286dfece932b8",
     "sourceId": "artificial-analysis"
@@ -6308,7 +6344,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/solar-mini-4-5",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:c4e8472ee1de1bddc8010244c80146b249f852ce1c60c63c60be6ac2a0c81a19",
     "sourceId": "artificial-analysis"
@@ -6326,7 +6362,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/solar-open-100b-reasoning",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:4d90494b8fdacbb12b1a8db8bc7211e2ea078b8fb15cf7dd6757f08548a6c06e",
     "sourceId": "artificial-analysis"
@@ -6344,7 +6380,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/solar-pro4",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:390cfea56442a1e2703edab8980bb8e02a15fc8caafc6a1a39859f090470170d",
     "sourceId": "artificial-analysis"
@@ -6362,7 +6398,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/step-3-7-flash",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:65a7acaf1ecab04d3c58a7d3794bd91a6fe88f8300b29e82e71bfe4676a9a4a3",
     "sourceId": "artificial-analysis"
@@ -6380,7 +6416,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/step-5",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:c35a27c47d456caf9ae6116d50701021fe77f928acbb4e28da8c783be0e15d6b",
     "sourceId": "artificial-analysis"
@@ -6398,7 +6434,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/step-5-preview",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:ab5ec5ae5a531ae94865dcb9befd757dbd3f98eb0cfff156987aec0072af96cb",
     "sourceId": "artificial-analysis"
@@ -6416,7 +6452,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/subq-savant-1-5",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:347466e688fad28116232f042d3a253974aa6ed8e94bf06fa3aeb287cef079f1",
     "sourceId": "artificial-analysis"
@@ -6434,7 +6470,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/tencent-hy4",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:70816d920293983853812031830f50688041ff306d1d49341448f9a6cd739ce2",
     "sourceId": "artificial-analysis"
@@ -6452,7 +6488,7 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/models/tencent-hy4-flash",
-    "retrievedAt": "2026-12-23T07:02:23.979Z",
+    "retrievedAt": "2026-12-23T08:09:20.195Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:054579fea5c77c5ebc07ff61c4d9f25ae3919d606edb4845e48109954a578b57",
     "sourceId": "artificial-analysis"

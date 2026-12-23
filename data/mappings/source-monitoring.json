@@ -25,14 +25,18 @@
       "when2call": "2026-12-16 user decision: score the When2Call headline Decision Score (field when2callDecisionScore; NVIDIA's When2Call as one choice among answer, call a tool, ask for more information or decline) as when2call; dimensions proposed by the agent and approved by the user the same day: primary agentic, secondary reasoning. The page states no version.",
       "aa-omniscience-decision": "2026-12-16 user decision: score the AA-Omniscience-Decision v1.1 headline Decision Score (field omniscienceDecisionScore; a confident wrong answer scores 0, declining 50) as aa-omniscience-decision; dimensions proposed by the agent and approved by the user the same day: primary knowledge, secondary reasoning, like aa-omniscience.",
       "hle-multichoice": "2026-12-16 user decision: score the HLE-MultiChoice v1.1 headline Decision Score (field hleDecisionScore; 509 text-only multiple-choice HLE questions with a decline option) as hle-multichoice; dimensions proposed by the agent and approved by the user the same day: primary knowledge, secondary reasoning, like humanitys-last-exam and hle-diamond.",
-      "aa-symmetry": "2026-12-16 user decision: score the AA-Symmetry v1.1 headline Symmetry Score (field invarianceSymmetry; 120 questions asked as 460 forms that mean the same, 0 when the most probable option changes) as aa-symmetry; dimensions proposed by the agent and approved by the user the same day: primary comprehension, secondary reasoning."
+      "aa-symmetry": "2026-12-16 user decision: score the AA-Symmetry v1.1 headline Symmetry Score (field invarianceSymmetry; 120 questions asked as 460 forms that mean the same, 0 when the most probable option changes) as aa-symmetry; dimensions proposed by the agent and approved by the user the same day: primary comprehension, secondary reasoning.",
+      "mlcr-aa": "2026-12-23 user decision: score MLCR-AA Pass rate (field mlcrOverall on the model pages; 60 private questions on long medical records, three attempts each; the evaluation page's generic score is only cross-checked) as mlcr-aa; primary comprehension, secondary reasoning, like aa-lcr. Accuracy and completeness are not scored. No version is published."
     },
     "vals-ai": {
       "a2j": "2026-11-12 user decision: score Access to Justice source accuracy as a2j; primary knowledge, secondary reasoning and language.",
       "cua_work": "2026-12-08 user decision: score CUA-bench Work accuracy (share of valid tasks passed; 40 desktop-application tasks, one attempt) as cua-bench-work v1; primary agentic, secondary reasoning, like OSWorld. CUA-bench Game (cua_bench) is not adopted.",
       "community/salesbench": "2026-12-10 user decision: score the Vals Community benchmark SalesBench (built by Actively AI, hosted on Vals; 275 sales tasks: deal review, buyer emails, internal and external artifacts) accuracy as salesbench; primary agentic, secondary language and reasoning. The version is taken from the page. Other community pages are not adopted.",
       "claimbench": "2026-12-16 user decision: score Vals ClaimBench accuracy (1,960 claims, each judged as supported, contradicted or not addressed by a 10-K excerpt) as claimbench v1; dimensions proposed by the agent and approved by the user the same day: primary comprehension, secondary knowledge. Vals-owned, ORGANIZER.",
-      "rctbench": "2026-12-16 user decision: score Vals RollerCoasterTycoonBench accuracy (mean run score over three RollerCoaster Tycoon 2 park runs of 96 weekly multiple-choice turns) as rctbench v1; dimensions proposed by the agent and approved by the user the same day: primary agentic, secondary reasoning. Vals-owned, ORGANIZER."
+      "rctbench": "2026-12-16 user decision: score Vals RollerCoasterTycoonBench accuracy (mean run score over three RollerCoaster Tycoon 2 park runs of 96 weekly multiple-choice turns) as rctbench v1; dimensions proposed by the agent and approved by the user the same day: primary agentic, secondary reasoning. Vals-owned, ORGANIZER.",
+      "code-migration-v1-1": "2026-12-23 user decision: score this revision as code-migration-v1-1, with the same dimensions as code-migration. Vals archived code-migration; it is kept as evidence and excluded from scoring.",
+      "fabv2-1": "2026-12-23 user decision: score this revision as finance-agent-v2-1, with the same dimensions as finance-agent-v2. Vals archived finance-agent-v2; it is kept as evidence and excluded from scoring.",
+      "emb-v1-1": "2026-12-23 user decision: score this revision as emb-v1-1, with the same dimensions as emb. Vals archived emb; it is kept as evidence and excluded from scoring."
     },
     "semianalysis-gdpx": {
       "gdpx": "2026-12-22 user decision: adopt SemiAnalysis GDPx. Score only the overall GDPx score (v1.0; 11 equal domains, 206 tasks, three attempts) as gdpx; dimensions proposed by the agent and approved by the user the same day: primary agentic, secondary reasoning, knowledge and coding."
@@ -54,6 +58,9 @@
     },
     "epoch-ai": {
       "ebr-bench-before-practice": "2026-12-08 user decision: score the live benchmarks.csv task EBR-bench (before practice) (two playthroughs, both scored, no learning playthroughs; per sample the topline score is the share of 21 objectives in the better of the two; mean_score is the mean over Epoch's samples, published with stderr) as ebr-bench-before-practice; primary reasoning, secondary agentic. The with-practice EBR-bench (ebr_bench.csv) stays unpromoted."
+    },
+    "frontiercs": {
+      "frontiercs-2": "2026-12-23 user decision: adopt FrontierCS 2. Score only the pass rate over 48 tasks as frontiercs-2; primary coding, secondary agentic and reasoning. Efforts come from a reviewed list because the page states none. FCI, mean score and estimated cost stay in raw evidence."
     }
   }
 }

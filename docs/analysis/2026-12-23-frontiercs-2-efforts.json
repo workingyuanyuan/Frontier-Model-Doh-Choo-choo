@@ -1,0 +1,629 @@
+{
+  "schemaVersion": "frontiercs-effort-review-v1",
+  "reviewedAt": "2026-12-23",
+  "method": "The FrontierCS 2 page states no reasoning effort. Efforts come from the paper's agent settings table, the run dataset's candidate names and README, and the effort each harness sent with its main-agent requests in two published traces per model (the smallest archives). Some traces also hold calls at a lower effort beside the main agent's: the paper's Appendix C describes this for Muse Code, and the Antigravity traces show minimal and low calls next to the high ones.",
+  "sources": [
+    "https://arxiv.org/abs/2610.29932",
+    "https://huggingface.co/datasets/FrontierCS2/FrontierCS-2-runs"
+  ],
+  "datasetRevision": "8e00e3f94c040388e7b09d94330f2742aae736d7",
+  "disclosures": [
+    "Gemini 4 Neon: 22 of 48 tasks use its Pi run, because the Antigravity run was cut short; both harnesses requested high (two traces checked for each).",
+    "Claude Opus 5.5: in one task (Progent) a refusal switched the rest of the run to Claude Opus 4.8.",
+    "Claude Fable 5.1: in one task (MuJoCo Playground) a refusal switched the rest of the run to Claude Opus 4.8.",
+    "Each model has one run per task."
+  ],
+  "models": [
+    {
+      "siteModelId": "astra",
+      "datasetModelId": "astra",
+      "model": "GPT-6 Astra",
+      "harness": "Codex CLI",
+      "effort": "xhigh",
+      "evidence": [
+        "paper Table 4",
+        "requested effort in published traces"
+      ],
+      "tracesChecked": [
+        {
+          "path": "traces/approximate_mips_global_probing/astra/evidence.tar.zst",
+          "sha256": "sha256:d20a9177c5b50bf8966bf8df2d8c9268cbeb57e5ef6fedf03c363860d586131e"
+        },
+        {
+          "path": "traces/hypergraph_core_numbers/astra/evidence.tar.zst",
+          "sha256": "sha256:9576091d18b03df07655e3c7cac15d1135ae19430bf04a0b5336101176f9e256"
+        }
+      ]
+    },
+    {
+      "siteModelId": "astra62",
+      "datasetModelId": "astra62",
+      "model": "GPT-6.2 Astra",
+      "harness": "Codex CLI",
+      "effort": "xhigh",
+      "evidence": [
+        "requested effort in published traces"
+      ],
+      "tracesChecked": [
+        {
+          "path": "traces/lrr/astra62/evidence.tar.zst",
+          "sha256": "sha256:411d53cb9868245c0534da45293b7bd8e0cf80895738aeccb8866f1e79caf733"
+        },
+        {
+          "path": "traces/shockwave_dynamic_gpu_allocation/astra62/evidence.tar.zst",
+          "sha256": "sha256:2324450980b510d943ea623007600fa0531a33566ceaa3e56ac737af7ca57246"
+        }
+      ]
+    },
+    {
+      "siteModelId": "astra63",
+      "datasetModelId": "astra63",
+      "model": "GPT-6.3 Astra",
+      "harness": "Codex CLI",
+      "effort": "xhigh",
+      "evidence": [
+        "requested effort in published traces"
+      ],
+      "tracesChecked": [
+        {
+          "path": "traces/cute_crest/astra63/evidence.tar.zst",
+          "sha256": "sha256:5d1189fa9220f24f7b2cfa790869ea72a942c8c0166ba6c653af39a38cc0cd6c"
+        },
+        {
+          "path": "traces/glenside/astra63/evidence.tar.zst",
+          "sha256": "sha256:d97543dacf19a69a8f2d7ee64d5aeb81b348a85e492b21e2e19f3e1a85d98cec"
+        }
+      ]
+    },
+    {
+      "siteModelId": "carbon",
+      "datasetModelId": "carbon-g",
+      "model": "Gemini 4 Carbon",
+      "harness": "Antigravity",
+      "effort": "high",
+      "evidence": [
+        "requested effort in published traces"
+      ],
+      "tracesChecked": [
+        {
+          "path": "traces/babble_anti_unification/carbon-g/evidence.tar.zst",
+          "sha256": "sha256:91277ab6d63d9bf08cd92ee0557737770ee3ade9d96cb02501d1c98c4b58d1fa"
+        },
+        {
+          "path": "traces/parallel_dbscan/carbon-g/evidence.tar.zst",
+          "sha256": "sha256:dd55f4080a7281d2672049b67d6594d0b0a2cea2ff9ccf7d84ac28c334102ad7"
+        }
+      ]
+    },
+    {
+      "siteModelId": "ds",
+      "datasetModelId": "ds",
+      "model": "DeepSeek V4.1 Flash",
+      "harness": "DeepSeek Harness",
+      "effort": "max",
+      "evidence": [
+        "paper Table 4",
+        "requested effort in published traces"
+      ],
+      "tracesChecked": [
+        {
+          "path": "traces/join_tree_rewriting/ds/evidence.tar.zst",
+          "sha256": "sha256:3030c230ed8755254599c6c56fec606182c1364b5353cacec1d05aea10028627"
+        },
+        {
+          "path": "traces/lejepa_world_model/ds/evidence.tar.zst",
+          "sha256": "sha256:7000a24fb92e7880ee373dcc3655feaf40e207c8657dd6c8dc538e9242565f77"
+        }
+      ]
+    },
+    {
+      "siteModelId": "ds1017",
+      "datasetModelId": "ds1017",
+      "model": "DeepSeek V4.1 Flash 1017",
+      "harness": "DeepSeek Harness",
+      "effort": "max",
+      "evidence": [
+        "requested effort in published traces"
+      ],
+      "tracesChecked": [
+        {
+          "path": "traces/babble_anti_unification/ds1017/evidence.tar.zst",
+          "sha256": "sha256:77bd7317bf255a65351447add92b2e2073f195196c4d8a060df1757fae7ff5e0"
+        },
+        {
+          "path": "traces/residual_state_advancement/ds1017/evidence.tar.zst",
+          "sha256": "sha256:ad7575642d8d4b625382bbfbe8f70ab0f2676f5da6edb7a45b26a592dd74477e"
+        }
+      ]
+    },
+    {
+      "siteModelId": "ds1214",
+      "datasetModelId": "ds1214",
+      "model": "DeepSeek V4.1 Flash 1214",
+      "harness": "DeepSeek Harness",
+      "effort": "max",
+      "evidence": [
+        "run dataset README",
+        "requested effort in published traces"
+      ],
+      "tracesChecked": [
+        {
+          "path": "traces/approximate_mips_global_probing/ds1214/evidence.tar.zst",
+          "sha256": "sha256:d64d2e232e7841234d75e53edc6788f91ab4d1cd05791e8cc33a85dbd7656141"
+        },
+        {
+          "path": "traces/ragen_multi_turn_rl/ds1214/evidence.tar.zst",
+          "sha256": "sha256:5c3b893dc495974fb7c752fbf4843c068a06950306e3199801b8a49c718ea132"
+        }
+      ]
+    },
+    {
+      "siteModelId": "fable",
+      "datasetModelId": "fable51",
+      "model": "Claude Fable 5.1",
+      "harness": "Claude Code",
+      "effort": "max",
+      "evidence": [
+        "run dataset candidate_name"
+      ],
+      "tracesChecked": []
+    },
+    {
+      "siteModelId": "fable52",
+      "datasetModelId": "fable52",
+      "model": "Claude Fable 5.2",
+      "harness": "Claude Code",
+      "effort": "max",
+      "evidence": [
+        "run dataset candidate_name",
+        "run dataset README",
+        "requested effort in published traces"
+      ],
+      "tracesChecked": [
+        {
+          "path": "traces/detok_latent_denoising/fable52/evidence.tar.zst",
+          "sha256": "sha256:9a5c724dfb1b68c2168bc35b955d9a2273f33c15f8510d993e337461bec85055"
+        },
+        {
+          "path": "traces/glenside/fable52/evidence.tar.zst",
+          "sha256": "sha256:bcea467c3bb38639c588d018502115ec2cb05119fd008873d2bd8473f67d4724"
+        }
+      ]
+    },
+    {
+      "siteModelId": "gemini-agy",
+      "datasetModelId": "gemini-agy",
+      "model": "Gemini 4 Argon",
+      "harness": "Antigravity",
+      "effort": "high",
+      "evidence": [
+        "requested effort in published traces"
+      ],
+      "tracesChecked": [
+        {
+          "path": "traces/approximate_mips_global_probing/gemini-agy/evidence.tar.zst",
+          "sha256": "sha256:ccb6608ccea0cd5afad4baf3ce470e2185d870304dc1d17d102c532f6f404b15"
+        },
+        {
+          "path": "traces/babble_anti_unification/gemini-agy/evidence.tar.zst",
+          "sha256": "sha256:3b4a3b7de57087e55515a2a45391307cadb1a4fa3ddc35d5ff7a543730003f25"
+        }
+      ]
+    },
+    {
+      "siteModelId": "glm",
+      "datasetModelId": "glm",
+      "model": "GLM 5.3",
+      "harness": "ZCode",
+      "effort": "max",
+      "evidence": [
+        "paper Table 4",
+        "requested effort in published traces"
+      ],
+      "tracesChecked": [
+        {
+          "path": "traces/lejepa_world_model/glm/evidence.tar.zst",
+          "sha256": "sha256:6f5249a4055a12adbd043a6081283f50e9c42f3c4a183ae5fd418be3b11c1f2d"
+        },
+        {
+          "path": "traces/parbutterfly/glm/evidence.tar.zst",
+          "sha256": "sha256:57993d3c4b8130b6ea7f6e1122763ca7c7c41af0581002b4ff257d4d802d25d2"
+        }
+      ]
+    },
+    {
+      "siteModelId": "glmf",
+      "datasetModelId": "glmf",
+      "model": "GLM 5.3 Flash",
+      "harness": "ZCode",
+      "effort": "max",
+      "evidence": [
+        "paper Table 4",
+        "requested effort in published traces"
+      ],
+      "tracesChecked": [
+        {
+          "path": "traces/bounded_evm_path_prediction/glmf/evidence.tar.zst",
+          "sha256": "sha256:984f24c9bd91f2ee6c58765f8e16d421acc2ec0a2730f4b3c1bbf16e1f354b1f"
+        },
+        {
+          "path": "traces/lejepa_world_model/glmf/evidence.tar.zst",
+          "sha256": "sha256:921677802c33e56fba58d29431489c85ea2b271b9efa95e548dda9b088739e42"
+        }
+      ]
+    },
+    {
+      "siteModelId": "happy-llama",
+      "datasetModelId": "happy-llama",
+      "model": "MiniMax M4",
+      "harness": "Claude Code",
+      "effort": "max",
+      "evidence": [
+        "run dataset README",
+        "requested effort in published traces"
+      ],
+      "tracesChecked": [
+        {
+          "path": "traces/progent_privilege_control/happy-llama/evidence.tar.zst",
+          "sha256": "sha256:ae5d873f683b707136113f26f0f3dc1a8fe1794aea380bb96d5ca5b8d3c6fce3"
+        },
+        {
+          "path": "traces/ragen_multi_turn_rl/happy-llama/evidence.tar.zst",
+          "sha256": "sha256:4d92eb797765c8f809bc7303e0fb1cd81cf6e8b5de938306cb6ced3999fef40a"
+        }
+      ]
+    },
+    {
+      "siteModelId": "helium-agy",
+      "datasetModelId": "helium-agy",
+      "model": "Gemini Helium",
+      "harness": "Antigravity",
+      "effort": "high",
+      "evidence": [
+        "requested effort in published traces"
+      ],
+      "tracesChecked": [
+        {
+          "path": "traces/hypergraph_core_numbers/helium-agy/evidence.tar.zst",
+          "sha256": "sha256:b0c42b2190ec92124e54e0f62de55535b6f52532feeb785e7a836ef4fb46d84e"
+        },
+        {
+          "path": "traces/persistent_treap_update_engine/helium-agy/evidence.tar.zst",
+          "sha256": "sha256:b4ed10c341f388f75355a2f9c561eea9723b949a8402027e66c8517a705f6d0f"
+        }
+      ]
+    },
+    {
+      "siteModelId": "hydrogen",
+      "datasetModelId": "hydrogen",
+      "model": "Gemini 4 Hydrogen",
+      "harness": "Antigravity",
+      "effort": "high",
+      "evidence": [
+        "requested effort in published traces"
+      ],
+      "tracesChecked": [
+        {
+          "path": "traces/babble_anti_unification/hydrogen/evidence.tar.zst",
+          "sha256": "sha256:4e4b52d464f3c7ccc5ed901c8b2fd0eed1e447753a8bf7026069535301ee82ac"
+        },
+        {
+          "path": "traces/graph_mining_method_selection/hydrogen/evidence.tar.zst",
+          "sha256": "sha256:946acda6b9f2cbc05f338e7a9dfa4c14f8286ce2652b663f45f35b413eee5950"
+        }
+      ]
+    },
+    {
+      "siteModelId": "inkling",
+      "datasetModelId": "inkling",
+      "model": "Inkling 2 Small",
+      "harness": "Pi",
+      "effort": "high",
+      "evidence": [
+        "requested effort in published traces"
+      ],
+      "tracesChecked": [
+        {
+          "path": "traces/diffusion_policy_cpu/inkling/evidence.tar.zst",
+          "sha256": "sha256:181b1569c2125bb607c80b017e8c12b31a0fe5ca8f6984d6aa56cab0c1dd19e2"
+        },
+        {
+          "path": "traces/lejepa_world_model/inkling/evidence.tar.zst",
+          "sha256": "sha256:486bc3ace58f3b236840ead56d83418012ea7b1d22ff7a5e17a8fabd92f52263"
+        }
+      ]
+    },
+    {
+      "siteModelId": "k3",
+      "datasetModelId": "k3",
+      "model": "Kimi K3",
+      "harness": "Kimi Code",
+      "effort": "high",
+      "evidence": [
+        "paper Table 4",
+        "requested effort in published traces"
+      ],
+      "tracesChecked": [
+        {
+          "path": "traces/lejepa_world_model/k3/evidence.tar.zst",
+          "sha256": "sha256:cb211507d80e139a45cffd7940b34dcf2c072f9183d088b2e70c7d6c1a145395"
+        },
+        {
+          "path": "traces/residual_state_advancement/k3/evidence.tar.zst",
+          "sha256": "sha256:5a33b03d665dcfa6854d4c50a95156d4a59fbdaea64a5354f9366de83b1ceb9f"
+        }
+      ]
+    },
+    {
+      "siteModelId": "k31",
+      "datasetModelId": "k31",
+      "model": "Kimi K3.1 Pro",
+      "harness": "Kimi Code",
+      "effort": "max",
+      "evidence": [
+        "requested effort in published traces"
+      ],
+      "tracesChecked": [
+        {
+          "path": "traces/approximate_mips_global_probing/k31/evidence.tar.zst",
+          "sha256": "sha256:f027a5cf2a565ae1eade93e11676db968ff57d4b8929961d6d09ef4a1a3668fa"
+        },
+        {
+          "path": "traces/polygon/k31/evidence.tar.zst",
+          "sha256": "sha256:9dd245706518dfd53522622d715a090ce9400b5ea86802faae37ebafc707ddb8"
+        }
+      ]
+    },
+    {
+      "siteModelId": "minimax",
+      "datasetModelId": "minimax",
+      "model": "MiniMax-M3.1-Flash",
+      "harness": "Claude Code",
+      "effort": "max",
+      "evidence": [
+        "requested effort in published traces"
+      ],
+      "tracesChecked": [
+        {
+          "path": "traces/edlib_exact_alignment/minimax/evidence.tar.zst",
+          "sha256": "sha256:9717a82e94caf4ff5cd26da9abd11deef995d6d036f39ee5336612207ae5bf0b"
+        },
+        {
+          "path": "traces/lejepa_world_model/minimax/evidence.tar.zst",
+          "sha256": "sha256:bcd9d07f16430a11218137754933230166ed114894efda587e799915effe3c4b"
+        }
+      ]
+    },
+    {
+      "siteModelId": "muse",
+      "datasetModelId": "muse",
+      "model": "Muse Spark 1.3",
+      "harness": "Muse Code",
+      "effort": "high",
+      "evidence": [
+        "paper Table 4",
+        "requested effort in published traces"
+      ],
+      "tracesChecked": [
+        {
+          "path": "traces/bounded_evm_path_prediction/muse/evidence.tar.zst",
+          "sha256": "sha256:6303b631040ce46eb03e429008904f4275d6dd854b905935c1b61e7dd818bc4e"
+        },
+        {
+          "path": "traces/graph_mining_method_selection/muse/evidence.tar.zst",
+          "sha256": "sha256:520219a46de3ee19c0fa1ac3b3df880deff31de4f349d825cfabbe72edf5d428"
+        }
+      ]
+    },
+    {
+      "siteModelId": "neon-agy",
+      "datasetModelId": "neon-agy",
+      "model": "Gemini 4 Neon",
+      "harness": "Antigravity",
+      "effort": "high",
+      "evidence": [
+        "requested effort in published traces"
+      ],
+      "tracesChecked": [
+        {
+          "path": "traces/hypergraph_core_numbers/neon-agy/evidence.tar.zst",
+          "sha256": "sha256:61337bb54a089ce4cc83db01c1f1a65f6d0a78881e377a8e1fba32e4f4979df4"
+        },
+        {
+          "path": "traces/persistent_treap_update_engine/neon-agy/evidence.tar.zst",
+          "sha256": "sha256:1c851fc04d93fbfabf1dc0b0436f89f8e1b92abc7e345544d3aca89ed65d42aa"
+        }
+      ]
+    },
+    {
+      "siteModelId": "opus",
+      "datasetModelId": "opus",
+      "model": "Claude Opus 5.5",
+      "harness": "Claude Code",
+      "effort": "max",
+      "evidence": [
+        "paper Table 4",
+        "run dataset candidate_name"
+      ],
+      "tracesChecked": []
+    },
+    {
+      "siteModelId": "qwen",
+      "datasetModelId": "qwen",
+      "model": "Qwen 3.8 Max",
+      "harness": "Qwen Code",
+      "effort": "high",
+      "evidence": [
+        "paper Table 4",
+        "requested effort in published traces"
+      ],
+      "tracesChecked": [
+        {
+          "path": "traces/ragen_multi_turn_rl/qwen/evidence.tar.zst",
+          "sha256": "sha256:69070b2361deff86ae9a6c7fd38c2fe46ec5911978d9e5c95315c2b021b53165"
+        },
+        {
+          "path": "traces/residual_state_advancement/qwen/evidence.tar.zst",
+          "sha256": "sha256:5434e144a63058269b40384374c7c716a3b547630ef00f9dc89309acbd33ba13"
+        }
+      ]
+    },
+    {
+      "siteModelId": "qwen4-max",
+      "datasetModelId": "qwen4-max",
+      "model": "Qwen4-max",
+      "harness": "Claude Code",
+      "effort": "xhigh",
+      "evidence": [
+        "run dataset candidate_name",
+        "run dataset README",
+        "requested effort in published traces"
+      ],
+      "tracesChecked": [
+        {
+          "path": "traces/approximate_mips_global_probing/qwen4-max/evidence.tar.zst",
+          "sha256": "sha256:fcaf7241053b0a59d96d5ae19a5a300b0137d1e63276fe2917d1d03ca56689e5"
+        },
+        {
+          "path": "traces/bounded_evm_path_prediction/qwen4-max/evidence.tar.zst",
+          "sha256": "sha256:ae05d4a65636549bd1e5e498899883e1a959a02bf434767cc1045735a5e5d692"
+        }
+      ]
+    },
+    {
+      "siteModelId": "sol",
+      "datasetModelId": "sol",
+      "model": "GPT-6.1 Sol",
+      "harness": "Codex CLI",
+      "effort": "xhigh",
+      "evidence": [
+        "paper Table 4",
+        "requested effort in published traces"
+      ],
+      "tracesChecked": [
+        {
+          "path": "traces/approximate_mips_global_probing/sol/evidence.tar.zst",
+          "sha256": "sha256:4875dc61525e3d79bfdbe86202d21c0c31767cfda2139293adc407bd69eac739"
+        },
+        {
+          "path": "traces/approximate_mips_query_stopping/sol/evidence.tar.zst",
+          "sha256": "sha256:4c681bfd0894b9cf76be06205b7f425b0220af1fb83cd4e3dac175ab91268bf7"
+        }
+      ]
+    },
+    {
+      "siteModelId": "sol62",
+      "datasetModelId": "sol62",
+      "model": "GPT-6.2 Sol",
+      "harness": "Codex CLI",
+      "effort": "xhigh",
+      "evidence": [
+        "requested effort in published traces"
+      ],
+      "tracesChecked": [
+        {
+          "path": "traces/graph_mining_method_selection/sol62/evidence.tar.zst",
+          "sha256": "sha256:049f74a3cd2ecf4f672890625cc2d8ca2214418935771a3a5b1cf67456d9c250"
+        },
+        {
+          "path": "traces/shockwave_dynamic_gpu_allocation/sol62/evidence.tar.zst",
+          "sha256": "sha256:9ef6d738acd67b395ed31fc26ac7ab3a732aaf62d20e338413b4301d0c0d4931"
+        }
+      ]
+    },
+    {
+      "siteModelId": "sonnet55",
+      "datasetModelId": "sonnet55",
+      "model": "Claude Sonnet 5.5",
+      "harness": "Claude Code",
+      "effort": "max",
+      "evidence": [
+        "run dataset candidate_name"
+      ],
+      "tracesChecked": []
+    },
+    {
+      "siteModelId": "step",
+      "datasetModelId": "step",
+      "model": "Step 5 Preview",
+      "harness": "Step Code",
+      "effort": "high",
+      "evidence": [
+        "paper Table 4",
+        "requested effort in published traces"
+      ],
+      "tracesChecked": [
+        {
+          "path": "traces/bounded_evm_path_prediction/step/evidence.tar.zst",
+          "sha256": "sha256:0718020493f96ab497bdc561900d4a88e26e61698cd090852110c63172c7d7d2"
+        },
+        {
+          "path": "traces/ragen_multi_turn_rl/step/evidence.tar.zst",
+          "sha256": "sha256:fb35ef7644b09eea4355531d3d9a25dc44ee3d806d9cb12f4f9ef31bc23ea48b"
+        }
+      ]
+    },
+    {
+      "siteModelId": "step5",
+      "datasetModelId": "step5",
+      "model": "Step 5",
+      "harness": "Codex CLI",
+      "effort": "max",
+      "evidence": [
+        "run dataset README",
+        "requested effort in published traces"
+      ],
+      "tracesChecked": [
+        {
+          "path": "traces/flow_opd/step5/evidence.tar.zst",
+          "sha256": "sha256:dbb929b3646bc8d1c38815473d78e9e6f94dfc2170c468b7248a76f735c9ea42"
+        },
+        {
+          "path": "traces/nano_world_model/step5/evidence.tar.zst",
+          "sha256": "sha256:0b9f44b61626b65f2d1b6a78e0fe8337ed4c355524f7ca7d3efd6d3d501f9bad"
+        }
+      ]
+    },
+    {
+      "siteModelId": "terra",
+      "datasetModelId": "terra",
+      "model": "GPT-6.1 Terra",
+      "harness": "Codex CLI",
+      "effort": "xhigh",
+      "evidence": [
+        "requested effort in published traces"
+      ],
+      "tracesChecked": [
+        {
+          "path": "traces/glenside/terra/evidence.tar.zst",
+          "sha256": "sha256:a2bef2ff8b6f527d68d86837e8f3097500e08b9bd784273990903396e18b7dbd"
+        },
+        {
+          "path": "traces/graph_mining_method_selection/terra/evidence.tar.zst",
+          "sha256": "sha256:dfa19bbd2202e4d2c03b1a8aef369de2196ee5ab8f629d04765939e95f7d97f3"
+        }
+      ]
+    },
+    {
+      "siteModelId": "wonder",
+      "datasetModelId": "wonder",
+      "model": "Muse Wonder 1.0",
+      "harness": "Muse Code",
+      "effort": "max",
+      "evidence": [
+        "paper Table 4",
+        "requested effort in published traces"
+      ],
+      "tracesChecked": [
+        {
+          "path": "traces/graph_mining_method_selection/wonder/evidence.tar.zst",
+          "sha256": "sha256:74813a710f949400e5a850363a19af61c85d631f43802c73df09865d8081f268"
+        },
+        {
+          "path": "traces/nano_world_model/wonder/evidence.tar.zst",
+          "sha256": "sha256:49274c381a7f32a3c96ccdd8be2ad8b347ecbf0b2bdf40b15a7d03386341c505"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "accessMethods": ["DOM", "EMBEDDED_JSON"],
+  "baseUrl": "https://frontier-cs.org/",
+  "benchmarkIds": ["frontiercs-2"],
+  "completeness": {
+    "expectedCountMethod": "Every listed model needs a published pass rate and 48 runs whose passes add up to it.",
+    "pagination": null,
+    "visibleComparisonRequired": true
+  },
+  "displayName": "FrontierCS",
+  "fallbackMethods": ["VISUAL"],
+  "fieldMapping": {
+    "MODELS[].h": "profile.harness",
+    "MODELS[].name": "model.rawName",
+    "PASS[id]": "rawScore = 100 * passed / total"
+  },
+  "lastVerifiedAt": "2026-12-23T08:07:26.422Z",
+  "notes": [
+    "Pass rate only (2026-12-23 user decision); FCI, mean score and estimated cost stay in raw evidence.",
+    "The page states no reasoning effort. Efforts come from a reviewed list; a model outside it stays EXCLUDED until reviewed."
+  ],
+  "role": "ORGANIZER",
+  "schemaVersion": "source-manifest-v1",
+  "sourceId": "frontiercs",
+  "targetUrls": ["https://frontier-cs.org/"]
+}

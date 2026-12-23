@@ -1,6 +1,6 @@
 # Artificial Analysis acquisition validation
 
-- Evaluation pages combined: `omniscience`, `gdpval-aa`, `gdp-pdf`, `apex-agents-aa`, `aa-briefcase`, `mka`, `critpt`, `tau3-banking`, `gpqa-diamond`, `humanitys-last-exam`, `ifbench`, `scicode`, `terminalbench-v2-1`, `artificial-analysis-long-context-reasoning`, `mmmu-pro`, `aa-analyst-agent`, `automationbench-aa`, `enterprise-ops-gym-aa`, `harvey-lab-aa`, `itbench-aa`, `hle-diamond`, `terminal-bench-science`, `critpt-v2`, `frontiercode-2-0`, `terminalbench-4-0`, `terminalbench-4-1`, `frontierphysics`, `aa-calendarbench`, `atlas-finance-aa`
+- Evaluation pages combined: `omniscience`, `gdpval-aa`, `gdp-pdf`, `apex-agents-aa`, `aa-briefcase`, `mka`, `critpt`, `tau3-banking`, `gpqa-diamond`, `humanitys-last-exam`, `ifbench`, `scicode`, `terminalbench-v2-1`, `artificial-analysis-long-context-reasoning`, `mmmu-pro`, `aa-analyst-agent`, `automationbench-aa`, `enterprise-ops-gym-aa`, `harvey-lab-aa`, `itbench-aa`, `hle-diamond`, `terminal-bench-science`, `critpt-v2`, `frontiercode-2-0`, `terminalbench-4-0`, `terminalbench-4-1`, `frontierphysics`, `aa-calendarbench`, `atlas-finance-aa`, `mlcr-aa`
 - Model-set composition: union every page row, keep non-deleted rows released on or after 2025-08-17 including deprecated models, then fetch `/models/<slug>` detail payloads for task cost and token-price fields.
 - `$undefined` is treated as missing data together with `null`; it never creates a CandidateResult or CostRecord.
 
@@ -13,10 +13,10 @@
 | Unique profile rows in model-detail payloads | 443 |
 | Profile rows in the /models payload | 30 |
 | Eligible profile rows (2025-08-17 cutoff, including deprecated) | 353 |
-| Generated CandidateResults | 4455 |
+| Generated CandidateResults | 4650 |
 | Intelligence Index candidates (EXCLUDED) | 110 |
 | GDPval-AA normalized candidates | 226 |
-| Canonically unresolved candidates | 525 |
+| Canonically unresolved candidates | 537 |
 | MEASURED_TASK cost rows | 109 |
 | API_STANDARDIZED token-price rows | 317 |
 
@@ -73,6 +73,12 @@ Integrated for scoring on 2026-10-28 (user decision: AA v5 additions are scored)
 - `/evaluations/atlas-finance-aa` rows with a Pass Rate `score`: 19; equal to the candidate value: 19; without a candidate or with a different value: none.
 - Standalone evaluation, not part of the Intelligence Index. Headline Pass Rate: share of the attempts (100 tasks, three each) that meet every critical check and trigger no penalty. Rubric Score (partial credit) and the check-category and task-family breakdowns are not materialized.
 
+## MLCR-AA
+
+- Integrated for scoring on 2026-12-23 (user decision). `mlcrOverall` field candidates: 195; canonically resolved: 183; EXCLUDED: 0.
+- `/evaluations/mlcr-aa` rows with a pass rate `score`: 30; equal to the candidate value: 30; without a candidate or with a different value: none.
+- Standalone evaluation, not part of the Intelligence Index. Headline pass rate: share of the responses (60 private questions, three each) that a majority of three judges find complete with no claim that contradicts the record. The separate accuracy and completeness rates are not materialized.
+
 ## Minimal and Low of the same model
 
 - SPEC §4.4 rule 2 exception (user decision 2026-08-22, same rule as ARC Prize): when AA publishes both `minimal` and `low` for one model (the same canonical model when both resolve; otherwise the identical display name without trailing parentheticals), every row of the `minimal` profile (scores, Index and costs) is kept as EXCLUDED evidence with no profile ID, so the product never attributes it to the `low` profile. A `minimal` profile without a `low` sibling is still read as `low`.
@@ -107,8 +113,6 @@ Displayed rows matching the two payload counts: 20.
 - Rubric rows read from the leaderboard because no captured row of the profile carries `briefcaseBreakdown.rubricPassRate`: 279 (agnes-2-5-pro-theta, amazon-ergo, apodex-1-1, claude-fable-5, claude-fable-5-1, claude-fable-5-1-high, claude-fable-5-1-low, claude-fable-5-1-medium, claude-fable-5-1-xhigh, claude-fable-5-2, claude-fable-5-2-high, claude-fable-5-2-low, claude-fable-5-2-medium, claude-fable-5-2-xhigh, claude-haiku-5-5, claude-haiku-5-5-high, claude-haiku-5-5-low, claude-haiku-5-5-medium, claude-haiku-5-5-xhigh, claude-opus-4-7, claude-opus-4-7-non-reasoning, claude-opus-4-8, claude-opus-5, claude-opus-5-5, claude-opus-5-5-high, claude-opus-5-5-low, claude-opus-5-5-medium, claude-opus-5-5-xhigh, claude-opus-5-6, claude-opus-5-6-high, claude-opus-5-6-low, claude-opus-5-6-medium, claude-opus-5-6-xhigh, claude-opus-5-high, claude-opus-5-low, claude-opus-5-medium, claude-opus-5-xhigh, claude-sonnet-4-6-adaptive, claude-sonnet-5, claude-sonnet-5-5, claude-sonnet-5-5-high, claude-sonnet-5-5-low, claude-sonnet-5-5-medium, claude-sonnet-5-5-xhigh, claude-sonnet-5-6, claude-sonnet-5-6-high, claude-sonnet-5-6-low, claude-sonnet-5-6-medium, claude-sonnet-5-6-xhigh, claude-sonnet-5-high, claude-sonnet-5-low, claude-sonnet-5-medium, claude-sonnet-5-xhigh, command-a-plus, deepseek-v4-1-flash, deepseek-v4-1-flash-0910, deepseek-v4-1-flash-1017, deepseek-v4-1-flash-1017-high, deepseek-v4-1-flash-1017-non-reasoning, deepseek-v4-1-flash-1214-high, deepseek-v4-1-flash-non-reasoning, deepseek-v4-flash, deepseek-v4-flash-0420, deepseek-v4-flash-0420-high, deepseek-v4-flash-vision, deepseek-v4-pro, deepseek-v4-pro-0424, deepseek-v4-pro-high, deepseek-v4-pro-non-reasoning, ernie-5-5-flash, gemini-3-1-flash-lite-preview, gemini-3-1-pro-preview, gemini-3-5-flash, gemini-3-5-flash-lite, gemini-3-5-flash-medium, gemini-3-6-flash, gemini-3-7-flash, gemini-3-8-flash, gemini-3-8-flash-low, gemini-3-8-flash-medium, gemini-4-argon, gemini-4-argon-medium, gemini-4-carbon, gemini-4-carbon-low, gemini-4-carbon-medium, gemini-4-hydrogen, gemini-4-hydrogen-high, gemini-4-hydrogen-low, gemini-4-hydrogen-medium, gemini-4-neon, gemini-4-neon-high, gemini-4-neon-low, gemini-4-neon-medium, gemini-helium, gemini-helium-high, gemini-helium-low, gemini-helium-medium, gemini-helium-minimal, gemma-4-12b, gemma-4-26b-a4b, gemma-4-31b, gemma-4-e4b, glm-5-1, glm-5-2, glm-5-3, glm-5-3-flash, glm-5-3-low, glm-5-4, glm-5-4-high, glm-5-4-low, gpt-5-3-codex, gpt-5-4-mini, gpt-5-4-nano, gpt-5-5, gpt-5-5-high, gpt-5-5-medium, gpt-5-6-luna, gpt-5-6-luna-high, gpt-5-6-luna-low, gpt-5-6-luna-medium, gpt-5-6-luna-non-reasoning, gpt-5-6-luna-xhigh, gpt-5-6-sol, gpt-5-6-sol-high, gpt-5-6-sol-low, gpt-5-6-sol-medium, gpt-5-6-sol-non-reasoning, gpt-5-6-sol-xhigh, gpt-5-6-terra, gpt-5-6-terra-high, gpt-5-6-terra-low, gpt-5-6-terra-medium, gpt-5-6-terra-non-reasoning, gpt-5-6-terra-xhigh, gpt-6-1-sol, gpt-6-1-sol-high, gpt-6-1-sol-low, gpt-6-1-sol-medium, gpt-6-1-sol-xhigh, gpt-6-1-terra, gpt-6-1-terra-high, gpt-6-1-terra-low, gpt-6-1-terra-medium, gpt-6-1-terra-non-reasoning, gpt-6-1-terra-xhigh, gpt-6-2-astra, gpt-6-2-astra-high, gpt-6-2-astra-low, gpt-6-2-astra-medium, gpt-6-2-astra-xhigh, gpt-6-2-sol, gpt-6-2-sol-high, gpt-6-2-sol-low, gpt-6-2-sol-medium, gpt-6-2-sol-xhigh, gpt-6-3-astra, gpt-6-3-astra-high, gpt-6-3-astra-low, gpt-6-3-astra-medium, gpt-6-3-astra-persistent, gpt-6-3-astra-xhigh, gpt-6-astra, gpt-6-astra-high, gpt-6-astra-low, gpt-6-astra-medium, gpt-6-astra-xhigh, gpt-6-luna, gpt-6-luna-high, gpt-6-luna-low, gpt-6-luna-medium, gpt-6-luna-non-reasoning, gpt-6-luna-xhigh, gpt-6-sol, gpt-6-sol-high, gpt-6-sol-low, gpt-6-sol-medium, gpt-6-sol-non-reasoning, gpt-6-sol-xhigh, granite-4-2-30b, granite-4-2-8b, grok-4-3, grok-4-3-non-reasoning, grok-4-5, grok-4-6, grok-4-6-low, grok-4-6-medium, grok-4-6-xhigh, grok-4-7, grok-4-7-high, grok-4-7-low, hypernova-60b, inkling, inkling-2-mini, inkling-2-small, inkling-high, inkling-small, inkling-small-high, k2-horizon-32b, k2-horizon-375b-a23b, k2-horizon-7b, k2-horizon-mova-36b-a4b, kimi-k2-6, kimi-k3, kimi-k3-1-pro, kimi-k3-2-flash, kimi-k3-low, ling-3-0-flash-fin, ling-3-0-flash-vl, ling-3-1-flash, ling-3-2-air, ling-3-2-flash, mimo-v2-5-pro, mimo-v2-6-flash, mimo-v2-6-pro, minimax-m2-7, minimax-m3, minimax-m3-1-flash, minimax-m4, minimax-m4-high, minimax-m4-low, minimax-m4-medium, minimax-m4-xhigh, mistral-5-0-flash, mistral-5-0-nano, mistral-large-4, mistral-large-4-medium, mistral-large-4-preview, mistral-medium-3-5, mistral-small-4, muse-ember, muse-ember-1-1, muse-ember-1-1-high, muse-ember-1-1-xhigh, muse-ember-xhigh, muse-glimmer, muse-glimmer-1-5, muse-spark, muse-spark-1-1, muse-spark-1-2, muse-spark-1-3, muse-spark-1-3-xhigh, muse-spark-open, muse-wonder, muse-wonder-full, muse-wonder-high, nanbeige4-3-33b, nemotron-3-5-bolt-74b-a9b, nemotron-3-5-lightning, nemotron-3-5-super-vl, north-mini-code, nvidia-nemotron-3-nano-30b-a3b-reasoning, nvidia-nemotron-3-ultra-550b-a55b, quasar-1-2-358b, qwen3-5-122b-a10b, qwen3-5-397b-a17b, qwen3-5-9b, qwen3-7-max, qwen3-7-plus, qwen3-8-2-4t-a95b, qwen3-8-27b, qwen3-8-27b-low, qwen3-8-27b-medium, qwen3-8-27b-non-reasoning, qwen3-8-flash-next, qwen3-8-max, qwen3-8-max-0803, qwen4-35b-a3b, qwen4-35b-a3b-high, qwen4-35b-a3b-low, qwen4-35b-a3b-non-reasoning, qwen4-max, reflection-beam, solar-mini-4-5, solar-pro4, step-5, step-5-preview, subq-savant-1-5, tencent-hy4, tencent-hy4-flash).
 - Profile-row rubric and leaderboard rubric disagree: 0. The profile-row value is kept.
 - Not joined: 69 names match no captured profile (no identity is inferred); 0 ambiguous; 0 release-day mismatches or missing release days.
-- Warning: Model detail claude-sonnet-5-non-reasoning failed: AbortError: The operation was aborted
-- Warning: Model detail gemma-4-26b-a4b-non-reasoning failed: AbortError: The operation was aborted
 
 ## AA-Briefcase rows retained from the previous snapshot
 
@@ -192,9 +196,9 @@ Displayed rows matching the two payload counts: 20.
 | Check | Previous | Refreshed | Delta |
 |---|---:|---:|---:|
 | Unique source profiles | 443 | 443 | +0 |
-| Active source profiles | 352 | 353 | +1 |
-| Candidate results | 4482 | 4512 | +30 |
-| Materialized costs | 422 | 426 | +4 |
+| Active source profiles | 353 | 353 | +0 |
+| Candidate results | 4512 | 4707 | +195 |
+| Materialized costs | 426 | 426 | +0 |
 
 Previous content-addressed artifacts remain preserved; this report compares the prior tracked snapshot with the refreshed snapshot.
 
@@ -217,6 +221,7 @@ This tagged section is generated deterministically for `artificial-analysis`. Ra
 | Amazon Ergo | `artificial-analysis:frontierphysics:amazon-ergo` | — | `max` | livebench | livebench-2026-12-16:livebench-browser:ergo-1-0 |
 | Amazon Ergo | `artificial-analysis:gdp-pdf:amazon-ergo` | — | `max` | livebench | livebench-2026-12-16:livebench-browser:ergo-1-0 |
 | Amazon Ergo | `artificial-analysis:hle-diamond:amazon-ergo` | — | `max` | livebench | livebench-2026-12-16:livebench-browser:ergo-1-0 |
+| Amazon Ergo | `artificial-analysis:mlcr-aa:amazon-ergo` | — | `max` | livebench | livebench-2026-12-16:livebench-browser:ergo-1-0 |
 | Amazon Ergo | `artificial-analysis:terminal-bench-4-1:amazon-ergo` | — | `max` | livebench | livebench-2026-12-16:livebench-browser:ergo-1-0 |
 | Amazon Ergo | `artificial-analysis:terminal-bench-science:amazon-ergo` | — | `max` | livebench | livebench-2026-12-16:livebench-browser:ergo-1-0 |
 | Beam 1.0 | `artificial-analysis:aa-briefcase:reflection-beam` | — | `max` | frontier-code | frontier-code:frontier-code-2-0:beam-1-0-max |
@@ -232,6 +237,7 @@ This tagged section is generated deterministically for `artificial-analysis`. Ra
 | Beam 1.0 | `artificial-analysis:gdpval-aa:reflection-beam` | — | `max` | frontier-code | frontier-code:frontier-code-2-0:beam-1-0-max |
 | Beam 1.0 | `artificial-analysis:hle-diamond:reflection-beam` | — | `max` | frontier-code | frontier-code:frontier-code-2-0:beam-1-0-max |
 | Beam 1.0 | `artificial-analysis:humanitys-last-exam:reflection-beam` | — | `max` | frontier-code | frontier-code:frontier-code-2-0:beam-1-0-max |
+| Beam 1.0 | `artificial-analysis:mlcr-aa:reflection-beam` | — | `max` | frontier-code | frontier-code:frontier-code-2-0:beam-1-0-max |
 | Beam 1.0 | `artificial-analysis:reflection-beam-1-0-aa-index:intelligence-index-v5-1` | — | `max` | frontier-code | frontier-code:frontier-code-2-0:beam-1-0-max |
 | Beam 1.0 | `artificial-analysis:scicode:reflection-beam` | — | `max` | frontier-code | frontier-code:frontier-code-2-0:beam-1-0-max |
 | Beam 1.0 | `artificial-analysis:terminal-bench-4-0:reflection-beam` | — | `max` | frontier-code | frontier-code:frontier-code-2-0:beam-1-0-max |
@@ -246,6 +252,7 @@ This tagged section is generated deterministically for `artificial-analysis`. Ra
 | Gemini 3.1 Pro Preview | `artificial-analysis:hle-diamond:gemini-3-1-pro-preview` | — | `high` | deepswe | deepswe-1-1:mini-swe-agent-gemini-3-1-pro-preview-high |
 | Gemini 3.1 Pro Preview | `artificial-analysis:humanitys-last-exam:gemini-3-1-pro-preview` | — | `high` | deepswe | deepswe-1-1:mini-swe-agent-gemini-3-1-pro-preview-high |
 | Gemini 3.1 Pro Preview | `artificial-analysis:ifbench:gemini-3-1-pro-preview` | — | `high` | deepswe | deepswe-1-1:mini-swe-agent-gemini-3-1-pro-preview-high |
+| Gemini 3.1 Pro Preview | `artificial-analysis:mlcr-aa:gemini-3-1-pro-preview` | — | `high` | deepswe | deepswe-1-1:mini-swe-agent-gemini-3-1-pro-preview-high |
 | Gemini 3.1 Pro Preview | `artificial-analysis:scicode:gemini-3-1-pro-preview` | — | `high` | deepswe | deepswe-1-1:mini-swe-agent-gemini-3-1-pro-preview-high |
 | Gemini 3.1 Pro Preview | `artificial-analysis:tau3-banking:gemini-3-1-pro-preview` | — | `high` | deepswe | deepswe-1-1:mini-swe-agent-gemini-3-1-pro-preview-high |
 | Gemini 3.1 Pro Preview | `artificial-analysis:terminal-bench-2-1:gemini-3-1-pro-preview` | — | `high` | deepswe | deepswe-1-1:mini-swe-agent-gemini-3-1-pro-preview-high |
@@ -322,6 +329,7 @@ This tagged section is generated deterministically for `artificial-analysis`. Ra
 | Inkling Small | `artificial-analysis:gpqa-diamond:inkling-small` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-small-xhigh:arc-agi-2-v2-semi-private |
 | Inkling Small | `artificial-analysis:hle-diamond:inkling-small` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-small-xhigh:arc-agi-2-v2-semi-private |
 | Inkling Small | `artificial-analysis:humanitys-last-exam:inkling-small` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-small-xhigh:arc-agi-2-v2-semi-private |
+| Inkling Small | `artificial-analysis:mlcr-aa:inkling-small` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-small-xhigh:arc-agi-2-v2-semi-private |
 | Inkling Small | `artificial-analysis:scicode:inkling-small` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-small-xhigh:arc-agi-2-v2-semi-private |
 | Inkling Small | `artificial-analysis:tau3-banking:inkling-small` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-small-xhigh:arc-agi-2-v2-semi-private |
 | Inkling Small | `artificial-analysis:terminal-bench-2-1:inkling-small` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-small-xhigh:arc-agi-2-v2-semi-private |
@@ -341,6 +349,7 @@ This tagged section is generated deterministically for `artificial-analysis`. Ra
 | MiniMax-M3 | `artificial-analysis:hle-diamond:minimax-m3` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:minimax-m3-mini-swe-agent-max |
 | MiniMax-M3 | `artificial-analysis:humanitys-last-exam:minimax-m3` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:minimax-m3-mini-swe-agent-max |
 | MiniMax-M3 | `artificial-analysis:ifbench:minimax-m3` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:minimax-m3-mini-swe-agent-max |
+| MiniMax-M3 | `artificial-analysis:mlcr-aa:minimax-m3` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:minimax-m3-mini-swe-agent-max |
 | MiniMax-M3 | `artificial-analysis:scicode:minimax-m3` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:minimax-m3-mini-swe-agent-max |
 | MiniMax-M3 | `artificial-analysis:tau3-banking:minimax-m3` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:minimax-m3-mini-swe-agent-max |
 | MiniMax-M3 | `artificial-analysis:terminal-bench-2-1:minimax-m3` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:minimax-m3-mini-swe-agent-max |
@@ -357,6 +366,7 @@ This tagged section is generated deterministically for `artificial-analysis`. Ra
 | Mistral Large 4 Preview | `artificial-analysis:gdpval-aa:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-42 |
 | Mistral Large 4 Preview | `artificial-analysis:hle-diamond:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-42 |
 | Mistral Large 4 Preview | `artificial-analysis:humanitys-last-exam:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-42 |
+| Mistral Large 4 Preview | `artificial-analysis:mlcr-aa:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-42 |
 | Mistral Large 4 Preview | `artificial-analysis:scicode:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-42 |
 | Mistral Large 4 Preview | `artificial-analysis:terminal-bench-4-0:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-42 |
 | Mistral Large 4 Preview | `artificial-analysis:terminal-bench-4-1:mistral-large-4-preview` | — | `high` | epoch-ai | epoch-ai:aime:mistral-mistral-large-4-preview-high-epoch-inspect-row-42 |
@@ -375,6 +385,7 @@ This tagged section is generated deterministically for `artificial-analysis`. Ra
 | Nemotron 3 Ultra 550B A55B (Reasoning) | `artificial-analysis:hle-diamond:nvidia-nemotron-3-ultra-550b-a55b` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:nemotron-3-ultra-mini-swe-agent-max |
 | Nemotron 3 Ultra 550B A55B (Reasoning) | `artificial-analysis:humanitys-last-exam:nvidia-nemotron-3-ultra-550b-a55b` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:nemotron-3-ultra-mini-swe-agent-max |
 | Nemotron 3 Ultra 550B A55B (Reasoning) | `artificial-analysis:ifbench:nvidia-nemotron-3-ultra-550b-a55b` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:nemotron-3-ultra-mini-swe-agent-max |
+| Nemotron 3 Ultra 550B A55B (Reasoning) | `artificial-analysis:mlcr-aa:nvidia-nemotron-3-ultra-550b-a55b` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:nemotron-3-ultra-mini-swe-agent-max |
 | Nemotron 3 Ultra 550B A55B (Reasoning) | `artificial-analysis:scicode:nvidia-nemotron-3-ultra-550b-a55b` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:nemotron-3-ultra-mini-swe-agent-max |
 | Nemotron 3 Ultra 550B A55B (Reasoning) | `artificial-analysis:tau3-banking:nvidia-nemotron-3-ultra-550b-a55b` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:nemotron-3-ultra-mini-swe-agent-max |
 | Nemotron 3 Ultra 550B A55B (Reasoning) | `artificial-analysis:terminal-bench-2-1:nvidia-nemotron-3-ultra-550b-a55b` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:nemotron-3-ultra-mini-swe-agent-max |
@@ -387,6 +398,7 @@ This tagged section is generated deterministically for `artificial-analysis`. Ra
 | Qwen3.8 Max | `artificial-analysis:gdpval-aa:qwen3-8-max-0803` | — | `xhigh` | deepswe | deepswe-1-1:mini-swe-agent-qwen3-8-max-xhigh |
 | Qwen3.8 Max | `artificial-analysis:gpqa-diamond:qwen3-8-max-0803` | — | `xhigh` | deepswe | deepswe-1-1:mini-swe-agent-qwen3-8-max-xhigh |
 | Qwen3.8 Max | `artificial-analysis:humanitys-last-exam:qwen3-8-max-0803` | — | `xhigh` | deepswe | deepswe-1-1:mini-swe-agent-qwen3-8-max-xhigh |
+| Qwen3.8 Max | `artificial-analysis:mlcr-aa:qwen3-8-max-0803` | — | `xhigh` | deepswe | deepswe-1-1:mini-swe-agent-qwen3-8-max-xhigh |
 | Qwen3.8 Max | `artificial-analysis:scicode:qwen3-8-max-0803` | — | `xhigh` | deepswe | deepswe-1-1:mini-swe-agent-qwen3-8-max-xhigh |
 | Qwen3.8 Max | `artificial-analysis:tau3-banking:qwen3-8-max-0803` | — | `xhigh` | deepswe | deepswe-1-1:mini-swe-agent-qwen3-8-max-xhigh |
 | Qwen3.8 Max | `artificial-analysis:terminal-bench-2-1:qwen3-8-max-0803` | — | `xhigh` | deepswe | deepswe-1-1:mini-swe-agent-qwen3-8-max-xhigh |
@@ -403,12 +415,26 @@ This tagged section is generated deterministically for `artificial-analysis`. Ra
 | Qwen3.8-Flash-Next | `artificial-analysis:gpqa-diamond:qwen3-8-flash-next` | — | `xhigh` | maxxbench | maxxbench:maxxbench:qwen-xhigh |
 | Qwen3.8-Flash-Next | `artificial-analysis:hle-diamond:qwen3-8-flash-next` | — | `xhigh` | maxxbench | maxxbench:maxxbench:qwen-xhigh |
 | Qwen3.8-Flash-Next | `artificial-analysis:humanitys-last-exam:qwen3-8-flash-next` | — | `xhigh` | maxxbench | maxxbench:maxxbench:qwen-xhigh |
+| Qwen3.8-Flash-Next | `artificial-analysis:mlcr-aa:qwen3-8-flash-next` | — | `xhigh` | maxxbench | maxxbench:maxxbench:qwen-xhigh |
 | Qwen3.8-Flash-Next | `artificial-analysis:scicode:qwen3-8-flash-next` | — | `xhigh` | maxxbench | maxxbench:maxxbench:qwen-xhigh |
 | Qwen3.8-Flash-Next | `artificial-analysis:tau3-banking:qwen3-8-flash-next` | — | `xhigh` | maxxbench | maxxbench:maxxbench:qwen-xhigh |
 | Qwen3.8-Flash-Next | `artificial-analysis:terminal-bench-2-1:qwen3-8-flash-next` | — | `xhigh` | maxxbench | maxxbench:maxxbench:qwen-xhigh |
 | Qwen3.8-Flash-Next | `artificial-analysis:terminal-bench-4-0:qwen3-8-flash-next` | — | `xhigh` | maxxbench | maxxbench:maxxbench:qwen-xhigh |
 | Qwen3.8-Flash-Next | `artificial-analysis:terminal-bench-4-1:qwen3-8-flash-next` | — | `xhigh` | maxxbench | maxxbench:maxxbench:qwen-xhigh |
 | Qwen3.8-Flash-Next | `artificial-analysis:terminal-bench-science:qwen3-8-flash-next` | — | `xhigh` | maxxbench | maxxbench:maxxbench:qwen-xhigh |
+| Step 5 | `artificial-analysis:aa-briefcase:step-5` | — | `max` | frontiercs | frontiercs:frontiercs-2:step5 |
+| Step 5 | `artificial-analysis:aa-calendarbench:step-5` | — | `max` | frontiercs | frontiercs:frontiercs-2:step5 |
+| Step 5 | `artificial-analysis:aa-omniscience:step-5` | — | `max` | frontiercs | frontiercs:frontiercs-2:step5 |
+| Step 5 | `artificial-analysis:aa-omniscience:step-5:index` | — | `max` | frontiercs | frontiercs:frontiercs-2:step5 |
+| Step 5 | `artificial-analysis:critpt-v2:step-5` | — | `max` | frontiercs | frontiercs:frontiercs-2:step5 |
+| Step 5 | `artificial-analysis:frontier-code-2-0:step-5` | — | `max` | frontiercs | frontiercs:frontiercs-2:step5 |
+| Step 5 | `artificial-analysis:frontierphysics:step-5` | — | `max` | frontiercs | frontiercs:frontiercs-2:step5 |
+| Step 5 | `artificial-analysis:gdp-pdf:step-5` | — | `max` | frontiercs | frontiercs:frontiercs-2:step5 |
+| Step 5 | `artificial-analysis:hle-diamond:step-5` | — | `max` | frontiercs | frontiercs:frontiercs-2:step5 |
+| Step 5 | `artificial-analysis:mlcr-aa:step-5` | — | `max` | frontiercs | frontiercs:frontiercs-2:step5 |
+| Step 5 | `artificial-analysis:stepfun-step-5-aa-index:intelligence-index-v5-1` | — | `max` | frontiercs | frontiercs:frontiercs-2:step5 |
+| Step 5 | `artificial-analysis:terminal-bench-4-1:step-5` | — | `max` | frontiercs | frontiercs:frontiercs-2:step5 |
+| Step 5 | `artificial-analysis:terminal-bench-science:step-5` | — | `max` | frontiercs | frontiercs:frontiercs-2:step5 |
 
 ### Unlabelled rows assigned the outside-the-ladder default
 
@@ -488,6 +514,7 @@ This tagged section is generated deterministically for `artificial-analysis`. Ra
 | Command A+ | `artificial-analysis:hle-diamond:command-a-plus` | — | `default` | — | — |
 | Command A+ | `artificial-analysis:humanitys-last-exam:command-a-plus` | — | `default` | — | — |
 | Command A+ | `artificial-analysis:ifbench:command-a-plus` | — | `default` | — | — |
+| Command A+ | `artificial-analysis:mlcr-aa:command-a-plus` | — | `default` | — | — |
 | Command A+ | `artificial-analysis:scicode:command-a-plus` | — | `default` | — | — |
 | Command A+ | `artificial-analysis:tau3-banking:command-a-plus` | — | `default` | — | — |
 | Command A+ | `artificial-analysis:terminal-bench-2-1:command-a-plus` | — | `default` | — | — |
@@ -757,6 +784,7 @@ This tagged section is generated deterministically for `artificial-analysis`. Ra
 | Kimi K2.6 (Reasoning) | `artificial-analysis:gpqa-diamond:kimi-k2-6` | — | `default` | — | — |
 | Kimi K2.6 (Reasoning) | `artificial-analysis:humanitys-last-exam:kimi-k2-6` | — | `default` | — | — |
 | Kimi K2.6 (Reasoning) | `artificial-analysis:ifbench:kimi-k2-6` | — | `default` | — | — |
+| Kimi K2.6 (Reasoning) | `artificial-analysis:mlcr-aa:kimi-k2-6` | — | `default` | — | — |
 | Kimi K2.6 (Reasoning) | `artificial-analysis:scicode:kimi-k2-6` | — | `default` | — | — |
 | Kimi K2.6 (Reasoning) | `artificial-analysis:tau3-banking:kimi-k2-6` | — | `default` | — | — |
 | Kimi K2.6 (Reasoning) | `artificial-analysis:terminal-bench-2-1:kimi-k2-6` | — | `default` | — | — |
@@ -779,6 +807,7 @@ This tagged section is generated deterministically for `artificial-analysis`. Ra
 | Ling 3.1 Flash 1019 | `artificial-analysis:gdpval-aa:ling-3-1-flash` | — | `default` | — | — |
 | Ling 3.1 Flash 1019 | `artificial-analysis:hle-diamond:ling-3-1-flash` | — | `default` | — | — |
 | Ling 3.1 Flash 1019 | `artificial-analysis:humanitys-last-exam:ling-3-1-flash` | — | `default` | — | — |
+| Ling 3.1 Flash 1019 | `artificial-analysis:mlcr-aa:ling-3-1-flash` | — | `default` | — | — |
 | Ling 3.1 Flash 1019 | `artificial-analysis:scicode:ling-3-1-flash` | — | `default` | — | — |
 | Ling 3.1 Flash 1019 | `artificial-analysis:terminal-bench-4-0:ling-3-1-flash` | — | `default` | — | — |
 | Ling 3.1 Flash 1019 | `artificial-analysis:terminal-bench-4-1:ling-3-1-flash` | — | `default` | — | — |
@@ -792,6 +821,7 @@ This tagged section is generated deterministically for `artificial-analysis`. Ra
 | Ling 3.2 Flash | `artificial-analysis:gdp-pdf:ling-3-2-flash` | — | `default` | — | — |
 | Ling 3.2 Flash | `artificial-analysis:hle-diamond:ling-3-2-flash` | — | `default` | — | — |
 | Ling 3.2 Flash | `artificial-analysis:inclusionai-ling-3-2-flash-aa-index:intelligence-index-v5-1` | — | `default` | — | — |
+| Ling 3.2 Flash | `artificial-analysis:mlcr-aa:ling-3-2-flash` | — | `default` | — | — |
 | Ling 3.2 Flash | `artificial-analysis:terminal-bench-4-1:ling-3-2-flash` | — | `default` | — | — |
 | Ling 3.2 Flash | `artificial-analysis:terminal-bench-science:ling-3-2-flash` | — | `default` | — | — |
 | Ling-3.2-air | `artificial-analysis:aa-briefcase:ling-3-2-air` | — | `default` | — | — |
@@ -839,6 +869,7 @@ This tagged section is generated deterministically for `artificial-analysis`. Ra
 | MiMo-V2.5-Pro (Reasoning) | `artificial-analysis:gpqa-diamond:mimo-v2-5-pro` | — | `default` | — | — |
 | MiMo-V2.5-Pro (Reasoning) | `artificial-analysis:humanitys-last-exam:mimo-v2-5-pro` | — | `default` | — | — |
 | MiMo-V2.5-Pro (Reasoning) | `artificial-analysis:ifbench:mimo-v2-5-pro` | — | `default` | — | — |
+| MiMo-V2.5-Pro (Reasoning) | `artificial-analysis:mlcr-aa:mimo-v2-5-pro` | — | `default` | — | — |
 | MiMo-V2.5-Pro (Reasoning) | `artificial-analysis:scicode:mimo-v2-5-pro` | — | `default` | — | — |
 | MiMo-V2.5-Pro (Reasoning) | `artificial-analysis:tau3-banking:mimo-v2-5-pro` | — | `default` | — | — |
 | MiMo-V2.5-Pro (Reasoning) | `artificial-analysis:terminal-bench-2-1:mimo-v2-5-pro` | — | `default` | — | — |
@@ -853,6 +884,7 @@ This tagged section is generated deterministically for `artificial-analysis`. Ra
 | MiMo-V2.6-Flash | `artificial-analysis:gdpval-aa:mimo-v2-6-flash` | — | `default` | — | — |
 | MiMo-V2.6-Flash | `artificial-analysis:hle-diamond:mimo-v2-6-flash` | — | `default` | — | — |
 | MiMo-V2.6-Flash | `artificial-analysis:humanitys-last-exam:mimo-v2-6-flash` | — | `default` | — | — |
+| MiMo-V2.6-Flash | `artificial-analysis:mlcr-aa:mimo-v2-6-flash` | — | `default` | — | — |
 | MiMo-V2.6-Flash | `artificial-analysis:scicode:mimo-v2-6-flash` | — | `default` | — | — |
 | MiMo-V2.6-Flash | `artificial-analysis:terminal-bench-4-0:mimo-v2-6-flash` | — | `default` | — | — |
 | MiMo-V2.6-Flash | `artificial-analysis:terminal-bench-4-1:mimo-v2-6-flash` | — | `default` | — | — |
@@ -868,6 +900,7 @@ This tagged section is generated deterministically for `artificial-analysis`. Ra
 | Mistral Small 4 (Reasoning) | `artificial-analysis:hle-diamond:mistral-small-4` | — | `default` | — | — |
 | Mistral Small 4 (Reasoning) | `artificial-analysis:humanitys-last-exam:mistral-small-4` | — | `default` | — | — |
 | Mistral Small 4 (Reasoning) | `artificial-analysis:ifbench:mistral-small-4` | — | `default` | — | — |
+| Mistral Small 4 (Reasoning) | `artificial-analysis:mlcr-aa:mistral-small-4` | — | `default` | — | — |
 | Mistral Small 4 (Reasoning) | `artificial-analysis:scicode:mistral-small-4` | — | `default` | — | — |
 | Mistral Small 4 (Reasoning) | `artificial-analysis:tau3-banking:mistral-small-4` | — | `default` | — | — |
 | Mistral Small 4 (Reasoning) | `artificial-analysis:terminal-bench-2-1:mistral-small-4` | — | `default` | — | — |
@@ -907,6 +940,7 @@ This tagged section is generated deterministically for `artificial-analysis`. Ra
 | Nemotron 3.5 Lightning | `artificial-analysis:gpqa-diamond:nemotron-3-5-lightning` | — | `default` | — | — |
 | Nemotron 3.5 Lightning | `artificial-analysis:hle-diamond:nemotron-3-5-lightning` | — | `default` | — | — |
 | Nemotron 3.5 Lightning | `artificial-analysis:humanitys-last-exam:nemotron-3-5-lightning` | — | `default` | — | — |
+| Nemotron 3.5 Lightning | `artificial-analysis:mlcr-aa:nemotron-3-5-lightning` | — | `default` | — | — |
 | Nemotron 3.5 Lightning | `artificial-analysis:scicode:nemotron-3-5-lightning` | — | `default` | — | — |
 | Nemotron 3.5 Lightning | `artificial-analysis:tau3-banking:nemotron-3-5-lightning` | — | `default` | — | — |
 | Nemotron 3.5 Lightning | `artificial-analysis:terminal-bench-2-1:nemotron-3-5-lightning` | — | `default` | — | — |
@@ -927,6 +961,7 @@ This tagged section is generated deterministically for `artificial-analysis`. Ra
 | North Mini Code | `artificial-analysis:hle-diamond:north-mini-code` | — | `default` | — | — |
 | North Mini Code | `artificial-analysis:humanitys-last-exam:north-mini-code` | — | `default` | — | — |
 | North Mini Code | `artificial-analysis:ifbench:north-mini-code` | — | `default` | — | — |
+| North Mini Code | `artificial-analysis:mlcr-aa:north-mini-code` | — | `default` | — | — |
 | North Mini Code | `artificial-analysis:scicode:north-mini-code` | — | `default` | — | — |
 | North Mini Code | `artificial-analysis:tau3-banking:north-mini-code` | — | `default` | — | — |
 | North Mini Code | `artificial-analysis:terminal-bench-2-1:north-mini-code` | — | `default` | — | — |
@@ -940,6 +975,7 @@ This tagged section is generated deterministically for `artificial-analysis`. Ra
 | Qwen3.7 Max | `artificial-analysis:gpqa-diamond:qwen3-7-max` | — | `default` | — | — |
 | Qwen3.7 Max | `artificial-analysis:humanitys-last-exam:qwen3-7-max` | — | `default` | — | — |
 | Qwen3.7 Max | `artificial-analysis:ifbench:qwen3-7-max` | — | `default` | — | — |
+| Qwen3.7 Max | `artificial-analysis:mlcr-aa:qwen3-7-max` | — | `default` | — | — |
 | Qwen3.7 Max | `artificial-analysis:scicode:qwen3-7-max` | — | `default` | — | — |
 | Qwen3.7 Max | `artificial-analysis:tau3-banking:qwen3-7-max` | — | `default` | — | — |
 | Qwen3.7 Max | `artificial-analysis:terminal-bench-2-1:qwen3-7-max` | — | `default` | — | — |
@@ -954,6 +990,7 @@ This tagged section is generated deterministically for `artificial-analysis`. Ra
 | Qwen3.7 Plus | `artificial-analysis:hle-diamond:qwen3-7-plus` | — | `default` | — | — |
 | Qwen3.7 Plus | `artificial-analysis:humanitys-last-exam:qwen3-7-plus` | — | `default` | — | — |
 | Qwen3.7 Plus | `artificial-analysis:ifbench:qwen3-7-plus` | — | `default` | — | — |
+| Qwen3.7 Plus | `artificial-analysis:mlcr-aa:qwen3-7-plus` | — | `default` | — | — |
 | Qwen3.7 Plus | `artificial-analysis:scicode:qwen3-7-plus` | — | `default` | — | — |
 | Qwen3.7 Plus | `artificial-analysis:tau3-banking:qwen3-7-plus` | — | `default` | — | — |
 | Qwen3.7 Plus | `artificial-analysis:terminal-bench-2-1:qwen3-7-plus` | — | `default` | — | — |
@@ -982,18 +1019,6 @@ This tagged section is generated deterministically for `artificial-analysis`. Ra
 | Solon 1.0 | `artificial-analysis:hle-multichoice:solon-1-0` | — | `default` | — | — |
 | Solon 1.0 | `artificial-analysis:solon-1-0:decision-index-v2-1` | — | `default` | — | — |
 | Solon 1.0 | `artificial-analysis:when2call:solon-1-0` | — | `default` | — | — |
-| Step 5 | `artificial-analysis:aa-briefcase:step-5` | — | `default` | — | — |
-| Step 5 | `artificial-analysis:aa-calendarbench:step-5` | — | `default` | — | — |
-| Step 5 | `artificial-analysis:aa-omniscience:step-5` | — | `default` | — | — |
-| Step 5 | `artificial-analysis:aa-omniscience:step-5:index` | — | `default` | — | — |
-| Step 5 | `artificial-analysis:critpt-v2:step-5` | — | `default` | — | — |
-| Step 5 | `artificial-analysis:frontier-code-2-0:step-5` | — | `default` | — | — |
-| Step 5 | `artificial-analysis:frontierphysics:step-5` | — | `default` | — | — |
-| Step 5 | `artificial-analysis:gdp-pdf:step-5` | — | `default` | — | — |
-| Step 5 | `artificial-analysis:hle-diamond:step-5` | — | `default` | — | — |
-| Step 5 | `artificial-analysis:stepfun-step-5-aa-index:intelligence-index-v5-1` | — | `default` | — | — |
-| Step 5 | `artificial-analysis:terminal-bench-4-1:step-5` | — | `default` | — | — |
-| Step 5 | `artificial-analysis:terminal-bench-science:step-5` | — | `default` | — | — |
 | SubQ Snap 1.1 | `artificial-analysis:aa-omniscience-decision:subq-snap-1-1` | — | `default` | — | — |
 | SubQ Snap 1.1 | `artificial-analysis:aa-paperclip:subq-snap-1-1` | — | `default` | — | — |
 | SubQ Snap 1.1 | `artificial-analysis:aa-symmetry:subq-snap-1-1` | — | `default` | — | — |

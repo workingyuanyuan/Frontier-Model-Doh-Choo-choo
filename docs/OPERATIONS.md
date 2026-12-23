@@ -140,6 +140,7 @@ pnpm --filter @llm-bench/acquisition materialize:scale-swe-atlas -- --visual-row
 pnpm --filter @llm-bench/acquisition materialize:scale-rsi-bench -- --visual-row-count=<count>
 pnpm --filter @llm-bench/acquisition materialize:scale-ai4sci-bench -- --visual-row-count=<count>
 pnpm --filter @llm-bench/acquisition materialize:gdpx -- --visual-model-count=<Models「N of M」的 M>
+pnpm --filter @llm-bench/acquisition materialize:frontiercs
 pnpm --filter @llm-bench/acquisition materialize:biobasicsbench
 pnpm --filter @llm-bench/acquisition materialize:frontier-code -- --v2-visual-row-count=<Best rows> --v2-visual-all-row-count=<All rows> --v2-visual-top-ten-matched [--v2-hidden-model=<name> ...] [--v1-1-accept-value-changes]
 pnpm --filter @llm-bench/acquisition materialize:frontier-swe
@@ -182,6 +183,8 @@ Vals 的 index 也列出 Community 頁（`/community/<slug>`），`materialize:v
 GBENCH 已於 2026-12-23 由使用者決定凍結，每日刷新**不執行** `materialize:gbench`：舊的 Agentic Coding 榜已下架，API 對 `mode=agentic_coding` 回 HTTP 400 `INVALID_MODE`。`data/sources/gbench/` 保留 2026-12-22 的快照並照常計分，不必再列為「已知未解」。每日查核只看 [GBench 2.0](https://gertlabs.com/rankings) 是否開始測 `max` 檔或公布方法文件；出現任一項才提請使用者評估。
 
 GDPx 刷新先以瀏覽器打開 [榜單](https://gdpx.semianalysis.com/)，把 Models 選單「N of M」的 M 傳入 `--visual-model-count`。擷取器自動核對總分；它因版本、權重、夥伴或 reasoning 標籤改變而停止時，先看 [changelog](https://gdpx.semianalysis.com/changelog)，審核後再改 `gdpx-materializer.ts` 的已審核常數。
+
+FrontierCS 刷新不需畫面列數：擷取器以逐題結果核對每個通過率。頁面不標檔位，validation report 的「Models kept EXCLUDED until their effort is reviewed」列出尚未查明檔位的新模型；依[檔位審核紀錄](analysis/2026-12-23-frontiercs-2-efforts.json)的方法，從[執行資料集](https://huggingface.co/datasets/FrontierCS2/FrontierCS-2-runs)的 README、`candidate_name` 或公開 trace 中主代理請求的 effort 查明後，補進 `frontiercs-materializer.ts` 的 `FRONTIERCS_EFFORTS` 與審核紀錄。
 
 ### 來源變更監測
 

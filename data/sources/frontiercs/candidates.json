@@ -1,0 +1,1769 @@
+[
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "frontiercs-2",
+    "benchmarkVersion": "2",
+    "evidenceIds": [
+      "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+    ],
+    "exclusionReason": null,
+    "id": "frontiercs:frontiercs-2:astra",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "pass-rate",
+      "name": "Pass rate (beat reference)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "openai-gpt-6-astra",
+      "profileId": "openai-gpt-6-astra-xhigh",
+      "rawName": "GPT-6 Astra"
+    },
+    "normalizedScore": 45.833333333333336,
+    "observedAt": "2026-12-23T08:07:26.422Z",
+    "profile": {
+      "attempts": 1,
+      "contextWindowTokens": null,
+      "effort": "xhigh",
+      "harness": "Codex CLI",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"astra\"].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"astra\"].h",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "PASS[\"astra\"] = passed / total",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 45.833333333333336,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "frontiercs",
+    "sourcePublishedAt": "2026-12-20T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://frontier-cs.org/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "frontiercs-2",
+    "benchmarkVersion": "2",
+    "evidenceIds": [
+      "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+    ],
+    "exclusionReason": null,
+    "id": "frontiercs:frontiercs-2:astra62",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "pass-rate",
+      "name": "Pass rate (beat reference)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "openai-gpt-6-2-astra",
+      "profileId": "openai-gpt-6-2-astra-xhigh",
+      "rawName": "GPT-6.2 Astra"
+    },
+    "normalizedScore": 66.66666666666667,
+    "observedAt": "2026-12-23T08:07:26.422Z",
+    "profile": {
+      "attempts": 1,
+      "contextWindowTokens": null,
+      "effort": "xhigh",
+      "harness": "Codex CLI",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"astra62\"].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"astra62\"].h",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "PASS[\"astra62\"] = passed / total",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 66.66666666666667,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "frontiercs",
+    "sourcePublishedAt": "2026-12-20T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://frontier-cs.org/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "frontiercs-2",
+    "benchmarkVersion": "2",
+    "evidenceIds": [
+      "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+    ],
+    "exclusionReason": null,
+    "id": "frontiercs:frontiercs-2:astra63",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "pass-rate",
+      "name": "Pass rate (beat reference)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "openai-gpt-6-3-astra",
+      "profileId": "openai-gpt-6-3-astra-xhigh",
+      "rawName": "GPT-6.3 Astra"
+    },
+    "normalizedScore": 70.83333333333333,
+    "observedAt": "2026-12-23T08:07:26.422Z",
+    "profile": {
+      "attempts": 1,
+      "contextWindowTokens": null,
+      "effort": "xhigh",
+      "harness": "Codex CLI",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"astra63\"].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"astra63\"].h",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "PASS[\"astra63\"] = passed / total",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 70.83333333333333,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "frontiercs",
+    "sourcePublishedAt": "2026-12-20T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://frontier-cs.org/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "frontiercs-2",
+    "benchmarkVersion": "2",
+    "evidenceIds": [
+      "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+    ],
+    "exclusionReason": null,
+    "id": "frontiercs:frontiercs-2:carbon",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "pass-rate",
+      "name": "Pass rate (beat reference)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "google-gemini-4-carbon",
+      "profileId": "google-gemini-4-carbon-high",
+      "rawName": "Gemini 4 Carbon"
+    },
+    "normalizedScore": 54.166666666666664,
+    "observedAt": "2026-12-23T08:07:26.422Z",
+    "profile": {
+      "attempts": 1,
+      "contextWindowTokens": null,
+      "effort": "high",
+      "harness": "Antigravity",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"carbon\"].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"carbon\"].h",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "PASS[\"carbon\"] = passed / total",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 54.166666666666664,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "frontiercs",
+    "sourcePublishedAt": "2026-12-20T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://frontier-cs.org/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "frontiercs-2",
+    "benchmarkVersion": "2",
+    "evidenceIds": [
+      "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+    ],
+    "exclusionReason": null,
+    "id": "frontiercs:frontiercs-2:ds",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "pass-rate",
+      "name": "Pass rate (beat reference)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": null,
+      "profileId": null,
+      "rawName": "DeepSeek V4.1 Flash"
+    },
+    "normalizedScore": 12.5,
+    "observedAt": "2026-12-23T08:07:26.422Z",
+    "profile": {
+      "attempts": 1,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "DeepSeek Harness",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"ds\"].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"ds\"].h",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "PASS[\"ds\"] = passed / total",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 12.5,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "frontiercs",
+    "sourcePublishedAt": "2026-12-20T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://frontier-cs.org/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "frontiercs-2",
+    "benchmarkVersion": "2",
+    "evidenceIds": [
+      "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+    ],
+    "exclusionReason": null,
+    "id": "frontiercs:frontiercs-2:ds1017",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "pass-rate",
+      "name": "Pass rate (beat reference)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "deepseek-deepseek-v4-1-flash-1017",
+      "profileId": "deepseek-deepseek-v4-1-flash-1017-max",
+      "rawName": "DeepSeek V4.1 Flash 1017"
+    },
+    "normalizedScore": 14.583333333333334,
+    "observedAt": "2026-12-23T08:07:26.422Z",
+    "profile": {
+      "attempts": 1,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "DeepSeek Harness",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"ds1017\"].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"ds1017\"].h",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "PASS[\"ds1017\"] = passed / total",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 14.583333333333334,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "frontiercs",
+    "sourcePublishedAt": "2026-12-20T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://frontier-cs.org/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "frontiercs-2",
+    "benchmarkVersion": "2",
+    "evidenceIds": [
+      "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+    ],
+    "exclusionReason": null,
+    "id": "frontiercs:frontiercs-2:ds1214",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "pass-rate",
+      "name": "Pass rate (beat reference)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "deepseek-deepseek-v4-1-flash-1214",
+      "profileId": "deepseek-deepseek-v4-1-flash-1214-max",
+      "rawName": "DeepSeek V4.1 Flash 1214"
+    },
+    "normalizedScore": 45.833333333333336,
+    "observedAt": "2026-12-23T08:07:26.422Z",
+    "profile": {
+      "attempts": 1,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "DeepSeek Harness",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"ds1214\"].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"ds1214\"].h",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "PASS[\"ds1214\"] = passed / total",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 45.833333333333336,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "frontiercs",
+    "sourcePublishedAt": "2026-12-20T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://frontier-cs.org/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "frontiercs-2",
+    "benchmarkVersion": "2",
+    "evidenceIds": [
+      "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+    ],
+    "exclusionReason": null,
+    "id": "frontiercs:frontiercs-2:fable",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "pass-rate",
+      "name": "Pass rate (beat reference)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "anthropic-claude-fable-5-1",
+      "profileId": "anthropic-claude-fable-5-1-max",
+      "rawName": "Claude Fable 5.1"
+    },
+    "normalizedScore": 35.416666666666664,
+    "observedAt": "2026-12-23T08:07:26.422Z",
+    "profile": {
+      "attempts": 1,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Claude Code",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"fable\"].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"fable\"].h",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "PASS[\"fable\"] = passed / total",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 35.416666666666664,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "frontiercs",
+    "sourcePublishedAt": "2026-12-20T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://frontier-cs.org/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "frontiercs-2",
+    "benchmarkVersion": "2",
+    "evidenceIds": [
+      "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+    ],
+    "exclusionReason": null,
+    "id": "frontiercs:frontiercs-2:fable52",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "pass-rate",
+      "name": "Pass rate (beat reference)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "anthropic-claude-fable-5-2",
+      "profileId": "anthropic-claude-fable-5-2-max",
+      "rawName": "Claude Fable 5.2"
+    },
+    "normalizedScore": 66.66666666666667,
+    "observedAt": "2026-12-23T08:07:26.422Z",
+    "profile": {
+      "attempts": 1,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Claude Code",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"fable52\"].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"fable52\"].h",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "PASS[\"fable52\"] = passed / total",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 66.66666666666667,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "frontiercs",
+    "sourcePublishedAt": "2026-12-20T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://frontier-cs.org/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "frontiercs-2",
+    "benchmarkVersion": "2",
+    "evidenceIds": [
+      "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+    ],
+    "exclusionReason": null,
+    "id": "frontiercs:frontiercs-2:gemini-agy",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "pass-rate",
+      "name": "Pass rate (beat reference)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "google-gemini-4-argon",
+      "profileId": "google-gemini-4-argon-high",
+      "rawName": "Gemini 4 Argon"
+    },
+    "normalizedScore": 54.166666666666664,
+    "observedAt": "2026-12-23T08:07:26.422Z",
+    "profile": {
+      "attempts": 1,
+      "contextWindowTokens": null,
+      "effort": "high",
+      "harness": "Antigravity",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"gemini-agy\"].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"gemini-agy\"].h",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "PASS[\"gemini-agy\"] = passed / total",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 54.166666666666664,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "frontiercs",
+    "sourcePublishedAt": "2026-12-20T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://frontier-cs.org/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "frontiercs-2",
+    "benchmarkVersion": "2",
+    "evidenceIds": [
+      "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+    ],
+    "exclusionReason": null,
+    "id": "frontiercs:frontiercs-2:glm",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "pass-rate",
+      "name": "Pass rate (beat reference)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": null,
+      "profileId": null,
+      "rawName": "GLM 5.3"
+    },
+    "normalizedScore": 22.916666666666668,
+    "observedAt": "2026-12-23T08:07:26.422Z",
+    "profile": {
+      "attempts": 1,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "ZCode",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"glm\"].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"glm\"].h",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "PASS[\"glm\"] = passed / total",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 22.916666666666668,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "frontiercs",
+    "sourcePublishedAt": "2026-12-20T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://frontier-cs.org/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "frontiercs-2",
+    "benchmarkVersion": "2",
+    "evidenceIds": [
+      "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+    ],
+    "exclusionReason": null,
+    "id": "frontiercs:frontiercs-2:glmf",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "pass-rate",
+      "name": "Pass rate (beat reference)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "zai-glm-5-3-flash",
+      "profileId": "zai-glm-5-3-flash-max",
+      "rawName": "GLM 5.3 Flash"
+    },
+    "normalizedScore": 12.5,
+    "observedAt": "2026-12-23T08:07:26.422Z",
+    "profile": {
+      "attempts": 1,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "ZCode",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"glmf\"].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"glmf\"].h",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "PASS[\"glmf\"] = passed / total",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 12.5,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "frontiercs",
+    "sourcePublishedAt": "2026-12-20T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://frontier-cs.org/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "frontiercs-2",
+    "benchmarkVersion": "2",
+    "evidenceIds": [
+      "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+    ],
+    "exclusionReason": null,
+    "id": "frontiercs:frontiercs-2:happy-llama",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "pass-rate",
+      "name": "Pass rate (beat reference)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "minimax-minimax-m4",
+      "profileId": "minimax-minimax-m4-max",
+      "rawName": "MiniMax M4"
+    },
+    "normalizedScore": 50,
+    "observedAt": "2026-12-23T08:07:26.422Z",
+    "profile": {
+      "attempts": 1,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Claude Code",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"happy-llama\"].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"happy-llama\"].h",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "PASS[\"happy-llama\"] = passed / total",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 50,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "frontiercs",
+    "sourcePublishedAt": "2026-12-20T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://frontier-cs.org/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "frontiercs-2",
+    "benchmarkVersion": "2",
+    "evidenceIds": [
+      "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+    ],
+    "exclusionReason": null,
+    "id": "frontiercs:frontiercs-2:helium-agy",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "pass-rate",
+      "name": "Pass rate (beat reference)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "google-gemini-helium",
+      "profileId": "google-gemini-helium-high",
+      "rawName": "Gemini Helium"
+    },
+    "normalizedScore": 47.916666666666664,
+    "observedAt": "2026-12-23T08:07:26.422Z",
+    "profile": {
+      "attempts": 1,
+      "contextWindowTokens": null,
+      "effort": "high",
+      "harness": "Antigravity",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"helium-agy\"].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"helium-agy\"].h",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "PASS[\"helium-agy\"] = passed / total",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 47.916666666666664,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "frontiercs",
+    "sourcePublishedAt": "2026-12-20T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://frontier-cs.org/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "frontiercs-2",
+    "benchmarkVersion": "2",
+    "evidenceIds": [
+      "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+    ],
+    "exclusionReason": null,
+    "id": "frontiercs:frontiercs-2:hydrogen",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "pass-rate",
+      "name": "Pass rate (beat reference)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "google-gemini-4-hydrogen",
+      "profileId": "google-gemini-4-hydrogen-high",
+      "rawName": "Gemini 4 Hydrogen"
+    },
+    "normalizedScore": 37.5,
+    "observedAt": "2026-12-23T08:07:26.422Z",
+    "profile": {
+      "attempts": 1,
+      "contextWindowTokens": null,
+      "effort": "high",
+      "harness": "Antigravity",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"hydrogen\"].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"hydrogen\"].h",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "PASS[\"hydrogen\"] = passed / total",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 37.5,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "frontiercs",
+    "sourcePublishedAt": "2026-12-20T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://frontier-cs.org/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "frontiercs-2",
+    "benchmarkVersion": "2",
+    "evidenceIds": [
+      "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+    ],
+    "exclusionReason": null,
+    "id": "frontiercs:frontiercs-2:inkling",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "pass-rate",
+      "name": "Pass rate (beat reference)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "thinking-machines-inkling-2-small",
+      "profileId": "thinking-machines-inkling-2-small-high",
+      "rawName": "Inkling 2 Small"
+    },
+    "normalizedScore": 8.333333333333334,
+    "observedAt": "2026-12-23T08:07:26.422Z",
+    "profile": {
+      "attempts": 1,
+      "contextWindowTokens": null,
+      "effort": "high",
+      "harness": "Pi",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"inkling\"].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"inkling\"].h",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "PASS[\"inkling\"] = passed / total",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 8.333333333333334,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "frontiercs",
+    "sourcePublishedAt": "2026-12-20T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://frontier-cs.org/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "frontiercs-2",
+    "benchmarkVersion": "2",
+    "evidenceIds": [
+      "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+    ],
+    "exclusionReason": null,
+    "id": "frontiercs:frontiercs-2:k3",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "pass-rate",
+      "name": "Pass rate (beat reference)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "moonshot-kimi-k3",
+      "profileId": "moonshot-kimi-k3-high",
+      "rawName": "Kimi K3"
+    },
+    "normalizedScore": 20.833333333333332,
+    "observedAt": "2026-12-23T08:07:26.422Z",
+    "profile": {
+      "attempts": 1,
+      "contextWindowTokens": null,
+      "effort": "high",
+      "harness": "Kimi Code",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"k3\"].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"k3\"].h",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "PASS[\"k3\"] = passed / total",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 20.833333333333332,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "frontiercs",
+    "sourcePublishedAt": "2026-12-20T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://frontier-cs.org/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "frontiercs-2",
+    "benchmarkVersion": "2",
+    "evidenceIds": [
+      "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+    ],
+    "exclusionReason": null,
+    "id": "frontiercs:frontiercs-2:k31",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "pass-rate",
+      "name": "Pass rate (beat reference)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "moonshot-kimi-k3-1-pro",
+      "profileId": "moonshot-kimi-k3-1-pro-max",
+      "rawName": "Kimi K3.1 Pro"
+    },
+    "normalizedScore": 20.833333333333332,
+    "observedAt": "2026-12-23T08:07:26.422Z",
+    "profile": {
+      "attempts": 1,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Kimi Code",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"k31\"].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"k31\"].h",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "PASS[\"k31\"] = passed / total",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 20.833333333333332,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "frontiercs",
+    "sourcePublishedAt": "2026-12-20T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://frontier-cs.org/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "frontiercs-2",
+    "benchmarkVersion": "2",
+    "evidenceIds": [
+      "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+    ],
+    "exclusionReason": null,
+    "id": "frontiercs:frontiercs-2:minimax",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "pass-rate",
+      "name": "Pass rate (beat reference)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "minimax-minimax-m3-1-flash",
+      "profileId": "minimax-minimax-m3-1-flash-max",
+      "rawName": "MiniMax-M3.1-Flash"
+    },
+    "normalizedScore": 8.333333333333334,
+    "observedAt": "2026-12-23T08:07:26.422Z",
+    "profile": {
+      "attempts": 1,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Claude Code",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"minimax\"].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"minimax\"].h",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "PASS[\"minimax\"] = passed / total",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 8.333333333333334,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "frontiercs",
+    "sourcePublishedAt": "2026-12-20T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://frontier-cs.org/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "frontiercs-2",
+    "benchmarkVersion": "2",
+    "evidenceIds": [
+      "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+    ],
+    "exclusionReason": null,
+    "id": "frontiercs:frontiercs-2:muse",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "pass-rate",
+      "name": "Pass rate (beat reference)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "meta-muse-spark-1-3",
+      "profileId": "meta-muse-spark-1-3-high",
+      "rawName": "Muse Spark 1.3"
+    },
+    "normalizedScore": 12.5,
+    "observedAt": "2026-12-23T08:07:26.422Z",
+    "profile": {
+      "attempts": 1,
+      "contextWindowTokens": null,
+      "effort": "high",
+      "harness": "Muse Code",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"muse\"].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"muse\"].h",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "PASS[\"muse\"] = passed / total",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 12.5,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "frontiercs",
+    "sourcePublishedAt": "2026-12-20T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://frontier-cs.org/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "frontiercs-2",
+    "benchmarkVersion": "2",
+    "evidenceIds": [
+      "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+    ],
+    "exclusionReason": null,
+    "id": "frontiercs:frontiercs-2:neon-agy",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "pass-rate",
+      "name": "Pass rate (beat reference)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "google-gemini-4-neon",
+      "profileId": "google-gemini-4-neon-high",
+      "rawName": "Gemini 4 Neon"
+    },
+    "normalizedScore": 56.25,
+    "observedAt": "2026-12-23T08:07:26.422Z",
+    "profile": {
+      "attempts": 1,
+      "contextWindowTokens": null,
+      "effort": "high",
+      "harness": "Antigravity",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"neon-agy\"].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"neon-agy\"].h",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "PASS[\"neon-agy\"] = passed / total",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 56.25,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "frontiercs",
+    "sourcePublishedAt": "2026-12-20T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://frontier-cs.org/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "frontiercs-2",
+    "benchmarkVersion": "2",
+    "evidenceIds": [
+      "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+    ],
+    "exclusionReason": null,
+    "id": "frontiercs:frontiercs-2:opus",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "pass-rate",
+      "name": "Pass rate (beat reference)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "anthropic-claude-opus-5-5",
+      "profileId": "anthropic-claude-opus-5-5-max",
+      "rawName": "Claude Opus 5.5"
+    },
+    "normalizedScore": 58.333333333333336,
+    "observedAt": "2026-12-23T08:07:26.422Z",
+    "profile": {
+      "attempts": 1,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Claude Code",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"opus\"].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"opus\"].h",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "PASS[\"opus\"] = passed / total",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 58.333333333333336,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "frontiercs",
+    "sourcePublishedAt": "2026-12-20T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://frontier-cs.org/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "frontiercs-2",
+    "benchmarkVersion": "2",
+    "evidenceIds": [
+      "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+    ],
+    "exclusionReason": null,
+    "id": "frontiercs:frontiercs-2:qwen",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "pass-rate",
+      "name": "Pass rate (beat reference)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "alibaba-qwen3-8-max",
+      "profileId": "alibaba-qwen3-8-max-high",
+      "rawName": "Qwen 3.8 Max"
+    },
+    "normalizedScore": 10.416666666666666,
+    "observedAt": "2026-12-23T08:07:26.422Z",
+    "profile": {
+      "attempts": 1,
+      "contextWindowTokens": null,
+      "effort": "high",
+      "harness": "Qwen Code",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"qwen\"].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"qwen\"].h",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "PASS[\"qwen\"] = passed / total",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 10.416666666666666,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "frontiercs",
+    "sourcePublishedAt": "2026-12-20T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://frontier-cs.org/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "frontiercs-2",
+    "benchmarkVersion": "2",
+    "evidenceIds": [
+      "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+    ],
+    "exclusionReason": null,
+    "id": "frontiercs:frontiercs-2:qwen4-max",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "pass-rate",
+      "name": "Pass rate (beat reference)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "alibaba-qwen4-max",
+      "profileId": "alibaba-qwen4-max-xhigh",
+      "rawName": "Qwen4-max"
+    },
+    "normalizedScore": 45.833333333333336,
+    "observedAt": "2026-12-23T08:07:26.422Z",
+    "profile": {
+      "attempts": 1,
+      "contextWindowTokens": null,
+      "effort": "xhigh",
+      "harness": "Claude Code",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"qwen4-max\"].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"qwen4-max\"].h",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "PASS[\"qwen4-max\"] = passed / total",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 45.833333333333336,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "frontiercs",
+    "sourcePublishedAt": "2026-12-20T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://frontier-cs.org/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "frontiercs-2",
+    "benchmarkVersion": "2",
+    "evidenceIds": [
+      "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+    ],
+    "exclusionReason": null,
+    "id": "frontiercs:frontiercs-2:sol",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "pass-rate",
+      "name": "Pass rate (beat reference)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "openai-gpt-6-1-sol",
+      "profileId": "openai-gpt-6-1-sol-xhigh",
+      "rawName": "GPT-6.1 Sol"
+    },
+    "normalizedScore": 37.5,
+    "observedAt": "2026-12-23T08:07:26.422Z",
+    "profile": {
+      "attempts": 1,
+      "contextWindowTokens": null,
+      "effort": "xhigh",
+      "harness": "Codex CLI",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"sol\"].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"sol\"].h",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "PASS[\"sol\"] = passed / total",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 37.5,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "frontiercs",
+    "sourcePublishedAt": "2026-12-20T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://frontier-cs.org/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "frontiercs-2",
+    "benchmarkVersion": "2",
+    "evidenceIds": [
+      "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+    ],
+    "exclusionReason": null,
+    "id": "frontiercs:frontiercs-2:sol62",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "pass-rate",
+      "name": "Pass rate (beat reference)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "openai-gpt-6-2-sol",
+      "profileId": "openai-gpt-6-2-sol-xhigh",
+      "rawName": "GPT-6.2 Sol"
+    },
+    "normalizedScore": 54.166666666666664,
+    "observedAt": "2026-12-23T08:07:26.422Z",
+    "profile": {
+      "attempts": 1,
+      "contextWindowTokens": null,
+      "effort": "xhigh",
+      "harness": "Codex CLI",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"sol62\"].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"sol62\"].h",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "PASS[\"sol62\"] = passed / total",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 54.166666666666664,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "frontiercs",
+    "sourcePublishedAt": "2026-12-20T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://frontier-cs.org/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "frontiercs-2",
+    "benchmarkVersion": "2",
+    "evidenceIds": [
+      "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+    ],
+    "exclusionReason": null,
+    "id": "frontiercs:frontiercs-2:sonnet55",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "pass-rate",
+      "name": "Pass rate (beat reference)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "anthropic-claude-sonnet-5-5",
+      "profileId": "anthropic-claude-sonnet-5-5-max",
+      "rawName": "Claude Sonnet 5.5"
+    },
+    "normalizedScore": 50,
+    "observedAt": "2026-12-23T08:07:26.422Z",
+    "profile": {
+      "attempts": 1,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Claude Code",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"sonnet55\"].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"sonnet55\"].h",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "PASS[\"sonnet55\"] = passed / total",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 50,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "frontiercs",
+    "sourcePublishedAt": "2026-12-20T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://frontier-cs.org/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "frontiercs-2",
+    "benchmarkVersion": "2",
+    "evidenceIds": [
+      "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+    ],
+    "exclusionReason": null,
+    "id": "frontiercs:frontiercs-2:step",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "pass-rate",
+      "name": "Pass rate (beat reference)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": null,
+      "profileId": null,
+      "rawName": "Step 5 Preview"
+    },
+    "normalizedScore": 10.416666666666666,
+    "observedAt": "2026-12-23T08:07:26.422Z",
+    "profile": {
+      "attempts": 1,
+      "contextWindowTokens": null,
+      "effort": "high",
+      "harness": "Step Code",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"step\"].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"step\"].h",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "PASS[\"step\"] = passed / total",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 10.416666666666666,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "frontiercs",
+    "sourcePublishedAt": "2026-12-20T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://frontier-cs.org/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "frontiercs-2",
+    "benchmarkVersion": "2",
+    "evidenceIds": [
+      "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+    ],
+    "exclusionReason": null,
+    "id": "frontiercs:frontiercs-2:step5",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "pass-rate",
+      "name": "Pass rate (beat reference)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "stepfun-step-5",
+      "profileId": "stepfun-step-5-max",
+      "rawName": "Step 5"
+    },
+    "normalizedScore": 25,
+    "observedAt": "2026-12-23T08:07:26.422Z",
+    "profile": {
+      "attempts": 1,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Codex CLI",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"step5\"].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"step5\"].h",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "PASS[\"step5\"] = passed / total",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 25,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "frontiercs",
+    "sourcePublishedAt": "2026-12-20T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://frontier-cs.org/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "frontiercs-2",
+    "benchmarkVersion": "2",
+    "evidenceIds": [
+      "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+    ],
+    "exclusionReason": null,
+    "id": "frontiercs:frontiercs-2:terra",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "pass-rate",
+      "name": "Pass rate (beat reference)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "openai-gpt-6-1-terra",
+      "profileId": "openai-gpt-6-1-terra-xhigh",
+      "rawName": "GPT-6.1 Terra"
+    },
+    "normalizedScore": 39.583333333333336,
+    "observedAt": "2026-12-23T08:07:26.422Z",
+    "profile": {
+      "attempts": 1,
+      "contextWindowTokens": null,
+      "effort": "xhigh",
+      "harness": "Codex CLI",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"terra\"].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"terra\"].h",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "PASS[\"terra\"] = passed / total",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 39.583333333333336,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "frontiercs",
+    "sourcePublishedAt": "2026-12-20T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://frontier-cs.org/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "frontiercs-2",
+    "benchmarkVersion": "2",
+    "evidenceIds": [
+      "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+    ],
+    "exclusionReason": null,
+    "id": "frontiercs:frontiercs-2:wonder",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "pass-rate",
+      "name": "Pass rate (beat reference)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "meta-muse-wonder",
+      "profileId": "meta-muse-wonder-max",
+      "rawName": "Muse Wonder 1.0"
+    },
+    "normalizedScore": 22.916666666666668,
+    "observedAt": "2026-12-23T08:07:26.422Z",
+    "profile": {
+      "attempts": 1,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Muse Code",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"wonder\"].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "MODELS[id=\"wonder\"].h",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
+        "locator": "PASS[\"wonder\"] = passed / total",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 22.916666666666668,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "frontiercs",
+    "sourcePublishedAt": "2026-12-20T00:00:00.000Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://frontier-cs.org/"
+  }
+]
