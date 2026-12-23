@@ -279,6 +279,17 @@ describe('Vals materialization policy', () => {
       metricId: 'resolution-rate',
     });
     expect(APPROVED_VALS_BENCHMARKS['terminal-bench-2']).toBeUndefined();
+    // A revision gets its own ID instead of joining the archived version.
+    for (const [archived, revision] of [
+      ['code-migration', 'code-migration-v1-1'],
+      ['fabv2', 'fabv2-1'],
+      ['emb', 'emb-v1-1'],
+    ] as const) {
+      expect(APPROVED_VALS_BENCHMARKS[revision]).toBeDefined();
+      expect(APPROVED_VALS_BENCHMARKS[revision]?.benchmarkId).not.toBe(
+        APPROVED_VALS_BENCHMARKS[archived]?.benchmarkId,
+      );
+    }
   });
 
   it('keeps the v1.1 ID when Vibe Code Bench v1.1 moves to its versioned slug', () => {

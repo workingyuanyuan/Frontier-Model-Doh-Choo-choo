@@ -1,6 +1,6 @@
 {
-  "reviewedAt": "2026-12-22",
-  "evidencePath": "docs/analysis/2026-12-22-aa-3d-v2-adoption.json",
+  "reviewedAt": "2026-12-23",
+  "evidencePath": "docs/analysis/2026-12-23-vals-revisions-supersession.json",
   "excludedBenchmarkIds": [
     "aime",
     "programbench",
@@ -12,7 +12,10 @@
     "terminal-bench-4-0",
     "frontiermath",
     "frontiermath-tier-4",
-    "vibe-code-bench"
+    "vibe-code-bench",
+    "code-migration",
+    "finance-agent-v2",
+    "emb"
   ],
   "limitedBenchmarkIds": [
     "aa-3d-v2",

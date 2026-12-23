@@ -28,6 +28,7 @@
     "ifbench",
     "livecodebench",
     "mka",
+    "mlcr-aa",
     "mmlu-pro",
     "scicode",
     "tau3-banking",
@@ -50,7 +51,7 @@
     "named model/profile": "model.rawName and profile.effort",
     "stated score": "rawScore"
   },
-  "lastVerifiedAt": "2026-12-23T07:02:23.979Z",
+  "lastVerifiedAt": "2026-12-23T08:09:20.195Z",
   "notes": [
     "Evaluation pages are unioned by profile slug; current active and previously discovered detail pages are re-fetched to obtain intelligenceIndexCostPerTask and token prices. Deleted and release-date filters still apply; deprecated models are included.",
     "The API response is used only for overlap validation. Credentials are never written to artifacts or ProductVersion.",
@@ -89,6 +90,7 @@
     "https://artificialanalysis.ai/evaluations/ifbench",
     "https://artificialanalysis.ai/evaluations/itbench-aa",
     "https://artificialanalysis.ai/evaluations/mka",
+    "https://artificialanalysis.ai/evaluations/mlcr-aa",
     "https://artificialanalysis.ai/evaluations/mmmu-pro",
     "https://artificialanalysis.ai/evaluations/omniscience",
     "https://artificialanalysis.ai/evaluations/scicode",

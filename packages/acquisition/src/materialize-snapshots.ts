@@ -68,6 +68,10 @@ import {
   SCALE_AI4SCI_BENCH_PAGE_URL,
   materializeScaleAi4sciBench,
 } from './scale-ai4sci-bench-materializer.js';
+import {
+  FRONTIERCS_PAGE_URL,
+  materializeFrontierCs,
+} from './frontiercs-materializer.js';
 import { GDPX_PAGE_URL, materializeGdpx } from './gdpx-materializer.js';
 import {
   GBENCH_AGENTIC_API_URL,
@@ -254,6 +258,7 @@ function rebuildSnapshots(
       { id: 'scale-ai4sci-bench', reportFn: null },
       { id: 'gbench', reportFn: null },
       { id: 'semianalysis-gdpx', reportFn: null },
+      { id: 'frontiercs', reportFn: null },
       { id: 'biobasicsbench', reportFn: null },
       { id: 'frontier-code', reportFn: null },
       { id: 'frontier-swe', reportFn: null },
@@ -707,6 +712,24 @@ function rebuildSnapshots(
             );
             candidates = result.candidates;
             materializedCosts = result.costs;
+            customReportText = result.validationReport;
+          } else if (src.id === 'frontiercs') {
+            const page = evidenceFor(FRONTIERCS_PAGE_URL);
+            const data = evidenceList.find(
+              (record) => record.mediaType === 'text/javascript',
+            );
+            if (!data) throw new Error('Missing FrontierCS results script');
+            const result = materializeFrontierCs(
+              evidenceText(page),
+              evidenceText(data),
+              {
+                pageEvidenceId: page.id,
+                dataEvidenceId: data.id,
+                observedAt: page.retrievedAt,
+              },
+            );
+            candidates = result.candidates;
+            materializedCosts = [];
             customReportText = result.validationReport;
           } else if (src.id === 'maxxbench') {
             const page = evidenceFor(MAXXBENCH_PAGE_URL);

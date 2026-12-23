@@ -66,6 +66,8 @@ export const ARTIFICIAL_ANALYSIS_EVALUATION_SLUGS = [
   'aa-calendarbench',
   // Adopted on 2026-12-15 (user decision): the standalone ATLAS-Finance-AA.
   'atlas-finance-aa',
+  // Adopted on 2026-12-23 (user decision): the standalone MLCR-AA.
+  'mlcr-aa',
 ] as const;
 
 export type ArtificialAnalysisRow = Record<string, unknown>;
@@ -202,6 +204,7 @@ const EVALUATION_PRIORITY = new Map<string, number>([
   ['frontierphysics', 200],
   ['aa-calendarbench', 200],
   ['atlas-finance-aa', 200],
+  ['mlcr-aa', 200],
 ]);
 
 /**
@@ -222,6 +225,9 @@ const OWN_FIELD_PAGES = new Map<string, readonly string[]>([
   // `score` beside `rubricScore`, costs, telemetry and breakdowns; the
   // `atlasFinance` value is read from the model pages that carry it.
   ['atlas-finance-aa', ['atlasFinance']],
+  // Likewise: its `initialModels` rows carry the pass rate as a generic
+  // `score` beside accuracy, completeness, cost and token breakdowns.
+  ['mlcr-aa', ['mlcrOverall']],
 ]);
 // Kept although numeric or object-valued: the context window, and the
 // `effort` object, which states the row's tier rather than a score.
@@ -308,6 +314,7 @@ const APPROVED_SCORE_FIELDS = [
   'frontierphysics',
   'calendarbench',
   'atlasFinance',
+  'mlcrOverall',
 ] as const;
 
 interface ScoreMapping {
@@ -673,6 +680,26 @@ export const SCORE_MAPPING: readonly ScoreMapping[] = [
     harness: 'Artificial Analysis Stirrup',
     attempts: 3,
     tools: true,
+  },
+  {
+    // MLCR-AA (adopted 2026-12-23, user decision): AA's run of Wisedocs'
+    // Medical Long Context Reasoning on a private held-out set of its two
+    // hardest tiers, 60 questions over synthetic medical records of 25,000 to
+    // 64,000 tokens, three attempts each. The headline pass rate is the share
+    // of responses that a majority of three LLM judges find complete and free
+    // of claims contradicting the record. The separate accuracy and
+    // completeness rates are not materialized. Standalone: not part of the
+    // Intelligence Index. The page states no version.
+    field: 'mlcrOverall',
+    aliases: ['mlcrOverall'],
+    benchmarkId: 'mlcr-aa',
+    metricId: 'pass-rate',
+    metricName: 'Pass rate',
+    unit: 'percent',
+    sourceRole: 'INDEPENDENT' as const,
+    normalize: true,
+    preferredPage: 'mlcr-aa',
+    attempts: 3,
   },
 ];
 
@@ -2163,35 +2190,33 @@ const BRIEFCASE_RUBRIC_MAPPING: ScoreMapping = {
 };
 
 /**
- * The ATLAS-Finance-AA page publishes its Pass Rate only as a generic `score`,
- * which is not read (own-field page); candidates come from the model pages'
- * `atlasFinance`. Report every listed row whose candidate is missing or holds
- * a different value, so a profile only the evaluation page shows is not lost
- * silently.
+ * The ATLAS-Finance-AA and MLCR-AA pages publish their pass rate only as a
+ * generic `score`, which is not read (own-field pages); candidates come from
+ * the model pages' own field. Report every listed row whose candidate is
+ * missing or holds a different value, so a profile only the evaluation page
+ * shows is not lost silently.
  */
-const atlasFinanceCrossCheck = (
+const genericScoreCrossCheck = (
   pages: readonly ArtificialAnalysisPage[],
   candidates: readonly CandidateResult[],
+  benchmarkId: 'atlas-finance-aa' | 'mlcr-aa',
 ) => {
   const rows = candidates.filter(
-    (candidate) => candidate.benchmarkId === 'atlas-finance-aa',
+    (candidate) => candidate.benchmarkId === benchmarkId,
   );
   const byId = new Map(rows.map((candidate) => [candidate.id, candidate]));
   let pageRows = 0;
   let matched = 0;
   const mismatched: string[] = [];
   for (const page of pages) {
-    if (page.kind !== 'evaluation' || page.slug !== 'atlas-finance-aa')
-      continue;
+    if (page.kind !== 'evaluation' || page.slug !== benchmarkId) continue;
     for (const row of page.rows ??
       extractArtificialAnalysisRscRows(page.html ?? '')) {
       const score = readNumber(row.score);
       const key = pageRowKey(row);
       if (score === null || !key) continue;
       pageRows += 1;
-      const candidate = byId.get(
-        `${SOURCE_ID}:atlas-finance-aa:${slugify(key)}`,
-      );
+      const candidate = byId.get(`${SOURCE_ID}:${benchmarkId}:${slugify(key)}`);
       if (
         candidate &&
         Math.abs(candidate.rawScore - score) <= API_COMPARISON_FLOAT_EPSILON
@@ -2512,7 +2537,12 @@ export const materializeArtificialAnalysisRsc = (
   const calendarBenchRows = candidates.filter(
     (candidate) => candidate.benchmarkId === 'aa-calendarbench',
   );
-  const atlasFinance = atlasFinanceCrossCheck(pages, candidates);
+  const atlasFinance = genericScoreCrossCheck(
+    pages,
+    candidates,
+    'atlas-finance-aa',
+  );
+  const mlcr = genericScoreCrossCheck(pages, candidates, 'mlcr-aa');
   const validationReport = [
     '# Artificial Analysis acquisition validation',
     '',
@@ -2607,6 +2637,12 @@ export const materializeArtificialAnalysisRsc = (
     `- Integrated for scoring on 2026-12-15 (user decision). \`atlasFinance\` field candidates: ${atlasFinance.rows.length}; canonically resolved: ${atlasFinance.rows.filter(({ model }) => model.canonicalModelId !== null).length}; EXCLUDED: ${atlasFinance.rows.filter(({ inclusion }) => inclusion === 'EXCLUDED').length}.`,
     `- \`/evaluations/atlas-finance-aa\` rows with a Pass Rate \`score\`: ${atlasFinance.pageRows}; equal to the candidate value: ${atlasFinance.matched}; without a candidate or with a different value: ${atlasFinance.mismatched.length ? atlasFinance.mismatched.join(', ') : 'none'}.`,
     '- Standalone evaluation, not part of the Intelligence Index. Headline Pass Rate: share of the attempts (100 tasks, three each) that meet every critical check and trigger no penalty. Rubric Score (partial credit) and the check-category and task-family breakdowns are not materialized.',
+    '',
+    '## MLCR-AA',
+    '',
+    `- Integrated for scoring on 2026-12-23 (user decision). \`mlcrOverall\` field candidates: ${mlcr.rows.length}; canonically resolved: ${mlcr.rows.filter(({ model }) => model.canonicalModelId !== null).length}; EXCLUDED: ${mlcr.rows.filter(({ inclusion }) => inclusion === 'EXCLUDED').length}.`,
+    `- \`/evaluations/mlcr-aa\` rows with a pass rate \`score\`: ${mlcr.pageRows}; equal to the candidate value: ${mlcr.matched}; without a candidate or with a different value: ${mlcr.mismatched.length ? mlcr.mismatched.join(', ') : 'none'}.`,
+    '- Standalone evaluation, not part of the Intelligence Index. Headline pass rate: share of the responses (60 private questions, three each) that a majority of three judges find complete with no claim that contradicts the record. The separate accuracy and completeness rates are not materialized.',
     '',
     '## Minimal and Low of the same model',
     '',

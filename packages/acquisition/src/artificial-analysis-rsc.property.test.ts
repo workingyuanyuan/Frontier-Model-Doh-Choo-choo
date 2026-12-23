@@ -108,6 +108,7 @@ const OWN_FIELD_SLUGS: readonly string[] = [
   'frontierphysics',
   'aa-calendarbench',
   'atlas-finance-aa',
+  'mlcr-aa',
 ];
 const SHARED_SLUGS = ARTIFICIAL_ANALYSIS_EVALUATION_SLUGS.filter(
   (slug) => !OWN_FIELD_SLUGS.includes(slug),

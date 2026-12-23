@@ -872,6 +872,45 @@ describe('Artificial Analysis RSC materializer', () => {
     );
   });
 
+  it('maps the MLCR-AA pass rate from model pages only', () => {
+    const base = {
+      slug: 'grok-4-7',
+      name: 'Grok 4.7 (Xhigh)',
+      releaseDate: '2026-09-21',
+      deprecated: false,
+    };
+    const page = (kind: 'model-detail' | 'evaluation', slug: string) => ({
+      kind,
+      slug,
+      sourceUrl: `https://artificialanalysis.ai/${kind}/${slug}`,
+      evidenceId,
+      retrievedAt: '2026-12-23T00:00:00.000Z',
+    });
+    const result = materializeArtificialAnalysisRsc([
+      {
+        ...page('model-detail', 'grok-4-7'),
+        rows: [{ ...base, mlcrOverall: 0.25 }],
+      },
+      {
+        // The evaluation page lists a generic score beside the components.
+        ...page('evaluation', 'mlcr-aa'),
+        rows: [{ ...base, score: 0.5, accuracy: 0.75, completeness: 0.625 }],
+      },
+    ]);
+    expect(result.candidates).toHaveLength(1);
+    expect(result.candidates[0]).toMatchObject({
+      benchmarkId: 'mlcr-aa',
+      normalizedScore: 25,
+      sourceRole: 'INDEPENDENT',
+      metric: { id: 'pass-rate', unit: 'percent' },
+      profile: { attempts: 3 },
+      inclusion: 'INCLUDED',
+    });
+    expect(result.validationReport).toContain(
+      'rows with a pass rate `score`: 1; equal to the candidate value: 0; without a candidate or with a different value: `grok-4-7`.',
+    );
+  });
+
   it('keeps missing sentinels out of candidates and emits separate cost semantics', () => {
     const html =
       '<script>self.__next_f.push([1,"21:[{\\"model_creator_id\\":\\"creator\\",\\"slug\\":\\"gpt-5-6-sol\\",\\"name\\":\\"GPT-5.6 Sol (max)\\",\\"release_date\\":\\"2026-08-01\\",\\"deprecated\\":false,\\"gpqa\\":0.9,\\"hle\\":\\"$undefined\\",\\"lcr\\":0.8,\\"omniscience\\":42,\\"omniscience_breakdown\\":{\\"total\\":{\\"accuracy\\":0.7}},\\"intelligenceIndexCostPerTask\\":{\\"cost\\":{\\"total\\":1.25}},\\"price1mInputTokens\\":5,\\"price1mOutputTokens\\":30}]")])</script>';

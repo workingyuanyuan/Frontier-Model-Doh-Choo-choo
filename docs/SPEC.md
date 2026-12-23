@@ -61,6 +61,7 @@
 | `cwe-bench`                 | https://cwe-bench.com/                                  | ORGANIZER         | 2026-11-21 |
 | `terminal-bench`            | https://www.tbench.ai/leaderboard                       | ORGANIZER         | 2026-11-21 |
 | `semianalysis-gdpx`         | https://gdpx.semianalysis.com/                          | ORGANIZER         | 2026-12-22 |
+| `frontiercs`                | https://frontier-cs.org/                                | ORGANIZER         | 2026-12-23 |
 | `openai-releases`           | https://openai.com/                                     | VENDOR            | 2026-10-02 |
 | `anthropic-releases`        | https://www.anthropic.com/                              | VENDOR            | 2026-10-02 |
 
@@ -124,6 +125,10 @@ benchmark index 動態枚舉每個榜單頁，再重新產生該目錄的五個�
 **`scale-ai4sci-bench` 於 2026-12-10 納入白名單**（使用者決定）。`refresh-scale-ai4sci-bench.ts` 取得 [Scale AI4Sci-Bench](https://labs.scale.com/leaderboard/ai4sci) 頁面的 Next.js 資料，核對渲染後列數，物化為 `ai4sci-bench`。指標是 Pass@1（單次嘗試通過的比例），100 題端到端科學分析任務、每題三次嘗試；七個模型在各自開發者的 harness 執行，其中三個另以較高 reasoning effort 執行，共十組。頁面列只寫模型名稱，同一模型會出現兩列，所以同次擷取主辦方 [GitHub repository](https://github.com/scaleapi/ai4sci-benchmark-public) 的 `assets/charts/leaderboard_light.svg`，每列的 effort 與 harness 以「模型名稱＋分數（取到 0.1）」對應圖中的組別。同模型同分的兩組依列出順序配對，兩種配對保留的分數相同，validation report 會列出。頁面與圖的列數不同、頁面列找不到對應組別、圖中組別沒有被配對、方法說明的題數不是 100、分數落在 0–100 以外，或頁面出現 variants 時，materializer 會停止。頁面沒有版本，版本保持 null；信賴區間只保存在 Evidence metadata 與 provenance。
 
 **`semianalysis-gdpx` 於 2026-12-22 納入白名單**（使用者決定）。`refresh-gdpx.ts` 取得 [GDPx](https://gdpx.semianalysis.com/) 頁面，依內容找出內嵌成績的 JS chunk，只解碼其中的 JSON、不執行程式，物化為 `gdpx` v1.0 與每題平均成本。來源只公布各夥伴題組的分數，總分依頁面說明的權重重算（11 個領域等權、領域內各夥伴等權），並與伺服器渲染的每一列核對。版本、權重說明、夥伴清單或 reasoning 標籤改變，模型缺任一題組，或畫面與資料的模型數不同時，擷取器停止等待審核。只測單一領域的 specialist 模型沒有總分，不物化。`Persistent` 依 §4.4 歸為 `persistent`；`Highest` 沒有指明檔位，effort 保持 null，依 §4.5 推測。
+
+**`frontiercs` 於 2026-12-23 納入白名單**（使用者決定）。`refresh-frontiercs.ts` 取得 [FrontierCS 2](https://frontier-cs.org/) 頁面與它載入的 `fcs2-data.js`，只解析其中的常數、不執行程式，將 Pass rate 物化為 `frontiercs-2`（主維度 Coding）。每個模型的通過率必須等於 48 題逐題結果的加總，方法說明、題數或資料格式改變時擷取器停止。頁面不標檔位，檔位取自[已審核清單](analysis/2026-12-23-frontiercs-2-efforts.json)（論文附錄、執行資料集與公開 trace）；不在清單的新模型以 `EXCLUDED` 保存，查明檔位後才計分，不用跨來源推測。FCI、Mean score 與估計成本保存為原始證據，不進入 ECO。
+
+2026-12-23 使用者同時核准 AA `mlcr-aa`（模型頁的 `mlcrOverall`，Pass rate，主維度 Comprehension，INDEPENDENT，版本 unknown），並決定 Vals 三項測試改用新版計分：`code-migration-v1-1`、`finance-agent-v2-1`（slug `fabv2-1`）與 `emb-v1-1` 取代 Vals 已封存的 `code-migration`、`finance-agent-v2`、`emb`，舊版只保留為證據，見[審核紀錄](analysis/2026-12-23-vals-revisions-supersession.json)。維度與限制見 [維度映射](BENCHMARK_DIMENSION_MAPPING.md#2026-12-23-frontiercs-2-mlcr-aa-and-vals-revisions)。
 
 2026-11-12 同時核准 AA `mka`（Climb WSR，百分比，版本 unknown）與 Vals `a2j`（accuracy）。現行 v2 主維度分別為 comprehension 與 knowledge，次要關聯見 [維度映射](BENCHMARK_DIMENSION_MAPPING.md#2026-11-12-approved-benchmark-additions)。
 

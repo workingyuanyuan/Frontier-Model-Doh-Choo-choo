@@ -11,8 +11,8 @@
 | Approved pages captured without an index link | 1 |
 | Benchmark pages with BenchmarkView data | 72 |
 | CandidateResults | 4191 |
-| Included CandidateResults | 2388 |
-| Excluded CandidateResults | 1803 |
+| Included CandidateResults | 2545 |
+| Excluded CandidateResults | 1646 |
 | Non-percent raw scores retained without normalization | 17 |
 | CostRecords retained | 4033 |
 | Included vals_index CostRecords | 40 |
@@ -30,7 +30,7 @@
 | `case_law_v2` | 54 | EXCLUDED |
 | `claimbench` | 41 | APPROVED |
 | `code-migration` | 79 | APPROVED |
-| `code-migration-v1-1` | 36 | EXCLUDED |
+| `code-migration-v1-1` | 36 | APPROVED |
 | `community/cyberdualeval` | 10 | EXCLUDED |
 | `community/enterprise_bench` | 10 | EXCLUDED |
 | `community/recruiterbench` | 2 | EXCLUDED |
@@ -41,9 +41,9 @@
 | `cyber` | 50 | APPROVED |
 | `cyber_offense` | 0 | EXCLUDED |
 | `emb` | 77 | APPROVED |
-| `emb-v1-1` | 61 | EXCLUDED |
+| `emb-v1-1` | 61 | APPROVED |
 | `fabv2` | 81 | APPROVED |
-| `fabv2-1` | 60 | EXCLUDED |
+| `fabv2-1` | 60 | APPROVED |
 | `finance_index` | 59 | EXCLUDED |
 | `financial-coaching-bench` | 28 | EXCLUDED |
 | `gpqa` | 138 | APPROVED |
@@ -112,12 +112,15 @@ Every parsed page passed the strict `metadata.total_models === Object.keys(tasks
 | `autoform_hard` | `autoform-hard` | ORGANIZER |
 | `claimbench` | `claimbench` | ORGANIZER |
 | `code-migration` | `code-migration` | ORGANIZER |
+| `code-migration-v1-1` | `code-migration-v1-1` | ORGANIZER |
 | `community/salesbench` | `salesbench` | ORGANIZER |
 | `corp_fin_v2` | `corpfin` | ORGANIZER |
 | `cua_work` | `cua-bench-work` | ORGANIZER |
 | `cyber` | `cyber` | INDEPENDENT |
 | `emb` | `emb` | ORGANIZER |
+| `emb-v1-1` | `emb-v1-1` | ORGANIZER |
 | `fabv2` | `finance-agent-v2` | ORGANIZER |
+| `fabv2-1` | `finance-agent-v2-1` | ORGANIZER |
 | `gpqa` | `gpqa-diamond` | INDEPENDENT |
 | `hlab` | `hlab` | INDEPENDENT |
 | `ioi` | `ioi` | INDEPENDENT |
@@ -150,14 +153,11 @@ Roles are decided benchmark by benchmark: Vals-owned benchmark programs are ORGA
 - `aime`
 - `biomysterybench`
 - `case_law_v2`
-- `code-migration-v1-1`
 - `community/cyberdualeval`
 - `community/enterprise_bench`
 - `community/recruiterbench`
 - `cua_bench`
 - `cyber_offense`
-- `emb-v1-1`
-- `fabv2-1`
 - `finance_index`
 - `financial-coaching-bench`
 - `harness-benchmark`
@@ -208,14 +208,11 @@ Unapproved pages whose `accuracy` field is not a 0–100 percentage (currently A
 ## Newly discovered since the reviewed table
 
 - `biomysterybench` (not auto-promoted)
-- `code-migration-v1-1` (not auto-promoted)
 - `community/cyberdualeval` (not auto-promoted)
 - `community/enterprise_bench` (not auto-promoted)
 - `community/recruiterbench` (not auto-promoted)
 - `cua_bench` (not auto-promoted)
 - `cyber_offense` (not auto-promoted)
-- `emb-v1-1` (not auto-promoted)
-- `fabv2-1` (not auto-promoted)
 - `financial-coaching-bench` (not auto-promoted)
 - `harness-benchmark` (not auto-promoted)
 - `hlab-v1` (not auto-promoted)
@@ -545,12 +542,15 @@ Effort uses the first source-declared value (`reasoning_effort`, otherwise `comp
 | `autoform_hard` | `autoform-hard` | reasoning | coding |
 | `claimbench` | `claimbench` | comprehension | knowledge |
 | `code-migration` | `code-migration` | coding | agentic, reasoning |
+| `code-migration-v1-1` | `code-migration-v1-1` | coding | agentic, reasoning |
 | `community/salesbench` | `salesbench` | agentic | language, reasoning |
 | `corp_fin_v2` | `corpfin` | comprehension | reasoning, knowledge |
 | `cua_work` | `cua-bench-work` | agentic | reasoning |
 | `cyber` | `cyber` | coding | agentic, reasoning |
 | `emb` | `emb` | agentic | reasoning, language |
+| `emb-v1-1` | `emb-v1-1` | agentic | reasoning, language |
 | `fabv2` | `finance-agent-v2` | agentic | knowledge, coding, reasoning |
+| `fabv2-1` | `finance-agent-v2-1` | agentic | knowledge, coding, reasoning |
 | `gpqa` | `gpqa-diamond` | reasoning | knowledge |
 | `hlab` | `hlab` | agentic | reasoning, knowledge, language |
 | `ioi` | `ioi` | coding | reasoning |
@@ -582,8 +582,8 @@ The N3a user ruling remains authoritative. The deferred multimodal watchlist inc
 | Check | Previous | Refreshed | Delta |
 |---|---:|---:|---:|
 | Benchmark slugs discovered from index | 77 | 77 | +0 |
-| CandidateResults | 4167 | 4191 | +24 |
-| CostRecords retained | 4009 | 4033 | +24 |
+| CandidateResults | 4191 | 4191 | +0 |
+| CostRecords retained | 4033 | 4033 | +0 |
 | Canonically unresolved rows | 1888 | 1888 | +0 |
 
 Previous content-addressed artifacts remain preserved; this report compares the prior tracked snapshot with the refreshed snapshot.
@@ -698,7 +698,7 @@ This tagged section is generated deterministically for `vals-ai`. Raw `profile.e
 | minimax/MiniMax-M3 | `vals-ai:cyber:minimax-minimax-m3` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:minimax-m3-mini-swe-agent-max |
 | minimax/MiniMax-M3 | `vals-ai:emb-v1-1:minimax-minimax-m3` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:minimax-m3-mini-swe-agent-max |
 | minimax/MiniMax-M3 | `vals-ai:emb:minimax-minimax-m3` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:minimax-m3-mini-swe-agent-max |
-| minimax/MiniMax-M3 | `vals-ai:fabv2-1:minimax-minimax-m3` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:minimax-m3-mini-swe-agent-max |
+| minimax/MiniMax-M3 | `vals-ai:finance-agent-v2-1:minimax-minimax-m3` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:minimax-m3-mini-swe-agent-max |
 | minimax/MiniMax-M3 | `vals-ai:finance-agent-v2:minimax-minimax-m3` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:minimax-m3-mini-swe-agent-max |
 | minimax/MiniMax-M3 | `vals-ai:finance-index:minimax-minimax-m3` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:minimax-m3-mini-swe-agent-max |
 | minimax/MiniMax-M3 | `vals-ai:financial-coaching-bench:minimax-minimax-m3` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:minimax-m3-mini-swe-agent-max |
@@ -756,7 +756,7 @@ This tagged section is generated deterministically for `vals-ai`. Raw `profile.e
 | reflection/Beam-1.0 | `vals-ai:biomysterybench:reflection-beam-1-0` | — | `max` | frontier-code | frontier-code:frontier-code-2-0:beam-1-0-max |
 | reflection/Beam-1.0 | `vals-ai:code-migration-v1-1:reflection-beam-1-0` | — | `max` | frontier-code | frontier-code:frontier-code-2-0:beam-1-0-max |
 | reflection/Beam-1.0 | `vals-ai:emb-v1-1:reflection-beam-1-0` | — | `max` | frontier-code | frontier-code:frontier-code-2-0:beam-1-0-max |
-| reflection/Beam-1.0 | `vals-ai:fabv2-1:reflection-beam-1-0` | — | `max` | frontier-code | frontier-code:frontier-code-2-0:beam-1-0-max |
+| reflection/Beam-1.0 | `vals-ai:finance-agent-v2-1:reflection-beam-1-0` | — | `max` | frontier-code | frontier-code:frontier-code-2-0:beam-1-0-max |
 | reflection/Beam-1.0 | `vals-ai:finance-index:reflection-beam-1-0` | — | `max` | frontier-code | frontier-code:frontier-code-2-0:beam-1-0-max |
 | reflection/Beam-1.0 | `vals-ai:hlab:reflection-beam-1-0` | — | `max` | frontier-code | frontier-code:frontier-code-2-0:beam-1-0-max |
 | reflection/Beam-1.0 | `vals-ai:ioi:reflection-beam-1-0` | — | `max` | frontier-code | frontier-code:frontier-code-2-0:beam-1-0-max |
@@ -774,7 +774,7 @@ This tagged section is generated deterministically for `vals-ai`. Raw `profile.e
 | reflection/Beam-1.0 | `vals-ai:vibe-code-bench-v1-1-1:reflection-beam-1-0` | — | `max` | frontier-code | frontier-code:frontier-code-2-0:beam-1-0-max |
 | reflection/Beam-1.0 | `vals-ai:vibe-code-bench:reflection-beam-1-0` | — | `max` | frontier-code | frontier-code:frontier-code-2-0:beam-1-0-max |
 | tencent/hy4 | `vals-ai:emb-v1-1:tencent-hy4` | — | `high` | agents-last-exam | agents-last-exam:agents-last-exam:claude-code-hy4-reasoning-high:1-1 |
-| tencent/hy4 | `vals-ai:fabv2-1:tencent-hy4` | — | `high` | agents-last-exam | agents-last-exam:agents-last-exam:claude-code-hy4-reasoning-high:1-1 |
+| tencent/hy4 | `vals-ai:finance-agent-v2-1:tencent-hy4` | — | `high` | agents-last-exam | agents-last-exam:agents-last-exam:claude-code-hy4-reasoning-high:1-1 |
 | tencent/hy4 | `vals-ai:finance-index:tencent-hy4` | — | `high` | agents-last-exam | agents-last-exam:agents-last-exam:claude-code-hy4-reasoning-high:1-1 |
 | tencent/hy4 | `vals-ai:hlab:tencent-hy4` | — | `high` | agents-last-exam | agents-last-exam:agents-last-exam:claude-code-hy4-reasoning-high:1-1 |
 | tencent/hy4 | `vals-ai:legal-research-v1:tencent-hy4` | — | `high` | agents-last-exam | agents-last-exam:agents-last-exam:claude-code-hy4-reasoning-high:1-1 |
@@ -784,7 +784,7 @@ This tagged section is generated deterministically for `vals-ai`. Raw `profile.e
 | tencent/hy4 | `vals-ai:vibe-code-bench-v1-1-1:tencent-hy4` | — | `high` | agents-last-exam | agents-last-exam:agents-last-exam:claude-code-hy4-reasoning-high:1-1 |
 | tencent/hy4 | `vals-ai:vibe-code-bench:tencent-hy4` | — | `high` | agents-last-exam | agents-last-exam:agents-last-exam:claude-code-hy4-reasoning-high:1-1 |
 | tencent/hy4-flash | `vals-ai:emb-v1-1:tencent-hy4-flash` | — | `high` | artificial-analysis | artificial-analysis:aa-briefcase:tencent-hy4-flash |
-| tencent/hy4-flash | `vals-ai:fabv2-1:tencent-hy4-flash` | — | `high` | artificial-analysis | artificial-analysis:aa-briefcase:tencent-hy4-flash |
+| tencent/hy4-flash | `vals-ai:finance-agent-v2-1:tencent-hy4-flash` | — | `high` | artificial-analysis | artificial-analysis:aa-briefcase:tencent-hy4-flash |
 | tencent/hy4-flash | `vals-ai:finance-index:tencent-hy4-flash` | — | `high` | artificial-analysis | artificial-analysis:aa-briefcase:tencent-hy4-flash |
 | tencent/hy4-flash | `vals-ai:hlab:tencent-hy4-flash` | — | `high` | artificial-analysis | artificial-analysis:aa-briefcase:tencent-hy4-flash |
 | tencent/hy4-flash | `vals-ai:legal-research-v1:tencent-hy4-flash` | — | `high` | artificial-analysis | artificial-analysis:aa-briefcase:tencent-hy4-flash |
@@ -799,7 +799,7 @@ This tagged section is generated deterministically for `vals-ai`. Raw `profile.e
 | thinkingmachines/inkling | `vals-ai:cyber:thinkingmachines-inkling` | — | `max` | surge-dayjob-finance | surge-dayjob-finance:dayjob-finance:inkling-max-reasoning |
 | thinkingmachines/inkling | `vals-ai:emb-v1-1:thinkingmachines-inkling` | — | `max` | surge-dayjob-finance | surge-dayjob-finance:dayjob-finance:inkling-max-reasoning |
 | thinkingmachines/inkling | `vals-ai:emb:thinkingmachines-inkling` | — | `max` | surge-dayjob-finance | surge-dayjob-finance:dayjob-finance:inkling-max-reasoning |
-| thinkingmachines/inkling | `vals-ai:fabv2-1:thinkingmachines-inkling` | — | `max` | surge-dayjob-finance | surge-dayjob-finance:dayjob-finance:inkling-max-reasoning |
+| thinkingmachines/inkling | `vals-ai:finance-agent-v2-1:thinkingmachines-inkling` | — | `max` | surge-dayjob-finance | surge-dayjob-finance:dayjob-finance:inkling-max-reasoning |
 | thinkingmachines/inkling | `vals-ai:finance-agent-v2:thinkingmachines-inkling` | — | `max` | surge-dayjob-finance | surge-dayjob-finance:dayjob-finance:inkling-max-reasoning |
 | thinkingmachines/inkling | `vals-ai:finance-index:thinkingmachines-inkling` | — | `max` | surge-dayjob-finance | surge-dayjob-finance:dayjob-finance:inkling-max-reasoning |
 | thinkingmachines/inkling | `vals-ai:gpqa-diamond:thinkingmachines-inkling` | — | `max` | surge-dayjob-finance | surge-dayjob-finance:dayjob-finance:inkling-max-reasoning |
@@ -836,7 +836,7 @@ This tagged section is generated deterministically for `vals-ai`. Raw `profile.e
 | thinkingmachines/inkling-2-mini | `vals-ai:code-migration-v1-1:thinkingmachines-inkling-2-mini` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
 | thinkingmachines/inkling-2-mini | `vals-ai:cyber:thinkingmachines-inkling-2-mini` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
 | thinkingmachines/inkling-2-mini | `vals-ai:emb-v1-1:thinkingmachines-inkling-2-mini` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
-| thinkingmachines/inkling-2-mini | `vals-ai:fabv2-1:thinkingmachines-inkling-2-mini` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
+| thinkingmachines/inkling-2-mini | `vals-ai:finance-agent-v2-1:thinkingmachines-inkling-2-mini` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
 | thinkingmachines/inkling-2-mini | `vals-ai:finance-index:thinkingmachines-inkling-2-mini` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
 | thinkingmachines/inkling-2-mini | `vals-ai:hlab:thinkingmachines-inkling-2-mini` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
 | thinkingmachines/inkling-2-mini | `vals-ai:ioi:thinkingmachines-inkling-2-mini` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-mini-xhigh:arc-agi-2-v2-semi-private |
@@ -863,7 +863,7 @@ This tagged section is generated deterministically for `vals-ai`. Raw `profile.e
 | thinkingmachines/inkling-2-small | `vals-ai:biomysterybench:thinkingmachines-inkling-2-small` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-small-xhigh:arc-agi-2-v2-semi-private |
 | thinkingmachines/inkling-2-small | `vals-ai:cyber:thinkingmachines-inkling-2-small` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-small-xhigh:arc-agi-2-v2-semi-private |
 | thinkingmachines/inkling-2-small | `vals-ai:emb-v1-1:thinkingmachines-inkling-2-small` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-small-xhigh:arc-agi-2-v2-semi-private |
-| thinkingmachines/inkling-2-small | `vals-ai:fabv2-1:thinkingmachines-inkling-2-small` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-small-xhigh:arc-agi-2-v2-semi-private |
+| thinkingmachines/inkling-2-small | `vals-ai:finance-agent-v2-1:thinkingmachines-inkling-2-small` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-small-xhigh:arc-agi-2-v2-semi-private |
 | thinkingmachines/inkling-2-small | `vals-ai:finance-index:thinkingmachines-inkling-2-small` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-small-xhigh:arc-agi-2-v2-semi-private |
 | thinkingmachines/inkling-2-small | `vals-ai:hlab:thinkingmachines-inkling-2-small` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-small-xhigh:arc-agi-2-v2-semi-private |
 | thinkingmachines/inkling-2-small | `vals-ai:legal-index:thinkingmachines-inkling-2-small` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-small-xhigh:arc-agi-2-v2-semi-private |
@@ -890,7 +890,7 @@ This tagged section is generated deterministically for `vals-ai`. Raw `profile.e
 | thinkingmachines/inkling-small | `vals-ai:cyber:thinkingmachines-inkling-small` | — | `high` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-small-high:arc-agi-2-v2-semi-private |
 | thinkingmachines/inkling-small | `vals-ai:emb-v1-1:thinkingmachines-inkling-small` | — | `high` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-small-high:arc-agi-2-v2-semi-private |
 | thinkingmachines/inkling-small | `vals-ai:emb:thinkingmachines-inkling-small` | — | `high` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-small-high:arc-agi-2-v2-semi-private |
-| thinkingmachines/inkling-small | `vals-ai:fabv2-1:thinkingmachines-inkling-small` | — | `high` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-small-high:arc-agi-2-v2-semi-private |
+| thinkingmachines/inkling-small | `vals-ai:finance-agent-v2-1:thinkingmachines-inkling-small` | — | `high` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-small-high:arc-agi-2-v2-semi-private |
 | thinkingmachines/inkling-small | `vals-ai:finance-agent-v2:thinkingmachines-inkling-small` | — | `high` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-small-high:arc-agi-2-v2-semi-private |
 | thinkingmachines/inkling-small | `vals-ai:finance-index:thinkingmachines-inkling-small` | — | `high` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-small-high:arc-agi-2-v2-semi-private |
 | thinkingmachines/inkling-small | `vals-ai:gpqa-diamond:thinkingmachines-inkling-small` | — | `high` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-small-high:arc-agi-2-v2-semi-private |
@@ -1129,7 +1129,7 @@ This tagged section is generated deterministically for `vals-ai`. Raw `profile.e
 | xiaomi/mimo-v2.6-flash | `vals-ai:cyber:xiaomi-mimo-v2-6-flash` | — | `default` | — | — |
 | xiaomi/mimo-v2.6-flash | `vals-ai:emb-v1-1:xiaomi-mimo-v2-6-flash` | — | `default` | — | — |
 | xiaomi/mimo-v2.6-flash | `vals-ai:emb:xiaomi-mimo-v2-6-flash` | — | `default` | — | — |
-| xiaomi/mimo-v2.6-flash | `vals-ai:fabv2-1:xiaomi-mimo-v2-6-flash` | — | `default` | — | — |
+| xiaomi/mimo-v2.6-flash | `vals-ai:finance-agent-v2-1:xiaomi-mimo-v2-6-flash` | — | `default` | — | — |
 | xiaomi/mimo-v2.6-flash | `vals-ai:finance-agent-v2:xiaomi-mimo-v2-6-flash` | — | `default` | — | — |
 | xiaomi/mimo-v2.6-flash | `vals-ai:finance-index:xiaomi-mimo-v2-6-flash` | — | `default` | — | — |
 | xiaomi/mimo-v2.6-flash | `vals-ai:hlab-v1:xiaomi-mimo-v2-6-flash` | — | `default` | — | — |

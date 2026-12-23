@@ -340,6 +340,11 @@
       "secondaryDimensions": ["agentic", "reasoning"]
     },
     {
+      "id": "frontiercs-2",
+      "primaryDimension": "coding",
+      "secondaryDimensions": ["agentic", "reasoning"]
+    },
+    {
       "id": "frontier-swe-v2",
       "primaryDimension": "coding",
       "secondaryDimensions": ["agentic", "reasoning"],
@@ -406,6 +411,11 @@
       "secondaryDimensions": ["agentic", "reasoning"]
     },
     {
+      "id": "code-migration-v1-1",
+      "primaryDimension": "coding",
+      "secondaryDimensions": ["agentic", "reasoning"]
+    },
+    {
       "id": "osworld",
       "primaryDimension": "agentic",
       "secondaryDimensions": ["reasoning"]
@@ -437,6 +447,11 @@
     },
     {
       "id": "finance-agent-v2",
+      "primaryDimension": "agentic",
+      "secondaryDimensions": ["knowledge", "coding", "reasoning"]
+    },
+    {
+      "id": "finance-agent-v2-1",
       "primaryDimension": "agentic",
       "secondaryDimensions": ["knowledge", "coding", "reasoning"]
     },
@@ -536,6 +551,11 @@
       "secondaryDimensions": ["reasoning", "language"]
     },
     {
+      "id": "emb-v1-1",
+      "primaryDimension": "agentic",
+      "secondaryDimensions": ["reasoning", "language"]
+    },
+    {
       "id": "legal-research",
       "primaryDimension": "agentic",
       "secondaryDimensions": ["knowledge", "reasoning"]
@@ -562,6 +582,11 @@
     },
     {
       "id": "aa-lcr",
+      "primaryDimension": "comprehension",
+      "secondaryDimensions": ["reasoning"]
+    },
+    {
+      "id": "mlcr-aa",
       "primaryDimension": "comprehension",
       "secondaryDimensions": ["reasoning"]
     },

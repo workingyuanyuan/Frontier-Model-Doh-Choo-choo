@@ -74,6 +74,11 @@ export const APPROVED_VALS_BENCHMARKS: Readonly<
   autoform_hard: { benchmarkId: 'autoform-hard', role: 'ORGANIZER' },
   corp_fin_v2: { benchmarkId: 'corpfin', role: 'ORGANIZER' },
   fabv2: { benchmarkId: 'finance-agent-v2', role: 'ORGANIZER' },
+  // Approved 2026-12-23 (user): Finance Agent v2.1, Code Migration v1.1 and EMB
+  // v1.1 replace v2, v1 and v1, which Vals archived. Scores are not comparable
+  // across versions, so each gets its own ID; the archived rows stay mapped as
+  // evidence and the quality policy excludes them from scoring.
+  'fabv2-1': { benchmarkId: 'finance-agent-v2-1', role: 'ORGANIZER' },
   // v1.1 (archived 2026-11-23) stays mapped so its rows remain evidence; the
   // quality policy excludes it from scoring in favour of v1.1.1.
   'vibe-code': { benchmarkId: 'vibe-code-bench', role: 'ORGANIZER' },
@@ -95,9 +100,14 @@ export const APPROVED_VALS_BENCHMARKS: Readonly<
   programbench: { benchmarkId: 'programbench', role: 'ORGANIZER' },
   ioi: { benchmarkId: 'ioi', role: 'INDEPENDENT' },
   'code-migration': { benchmarkId: 'code-migration', role: 'ORGANIZER' },
+  'code-migration-v1-1': {
+    benchmarkId: 'code-migration-v1-1',
+    role: 'ORGANIZER',
+  },
   skillsbench: { benchmarkId: 'skillsbench', role: 'INDEPENDENT' },
   hlab: { benchmarkId: 'hlab', role: 'INDEPENDENT' },
   emb: { benchmarkId: 'emb', role: 'ORGANIZER' },
+  'emb-v1-1': { benchmarkId: 'emb-v1-1', role: 'ORGANIZER' },
   legal_bench: { benchmarkId: 'legal-bench', role: 'INDEPENDENT' },
   legal_research: { benchmarkId: 'legal-research', role: 'ORGANIZER' },
   medcode: { benchmarkId: 'medcode', role: 'ORGANIZER' },

@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-23T07:07:51.630Z",
+  "checkedAt": "2026-12-23T08:18:39.491Z",
   "schemaVersion": "source-change-report-v1",
   "sources": [
     {
@@ -30,18 +30,13 @@
       "sourceId": "arc-prize"
     },
     {
-      "checkedAt": "2026-12-23T07:07:51.630Z",
+      "checkedAt": "2026-12-23T08:18:39.491Z",
       "error": null,
       "findings": [
         {
-          "benchmarkId": "aa-inboxbench",
-          "detail": "https://artificialanalysis.ai/evaluations/aa-inboxbench",
-          "kind": "catalog-added"
-        },
-        {
-          "benchmarkId": "vials-aa",
-          "detail": "VIALS-AA [unknown] -> VIALS-AA v2 [v2]",
-          "kind": "catalog-metadata-changed"
+          "benchmarkId": "mlcr-aa",
+          "detail": "195 rows; 195 included",
+          "kind": "benchmark-materialized"
         },
         {
           "benchmarkId": "aa-analyst-agent",
@@ -101,11 +96,6 @@
         {
           "benchmarkId": "math-500",
           "detail": "https://artificialanalysis.ai/evaluations/math-500",
-          "kind": "unintegrated"
-        },
-        {
-          "benchmarkId": "mlcr-aa",
-          "detail": "https://artificialanalysis.ai/evaluations/mlcr-aa",
           "kind": "unintegrated"
         },
         {
@@ -466,11 +456,11 @@
           "version": null
         },
         {
-          "benchmarkId": null,
-          "captureRegistered": false,
+          "benchmarkId": "mlcr-aa",
+          "captureRegistered": true,
           "id": "mlcr-aa",
-          "reason": null,
-          "status": "unintegrated",
+          "reason": "2026-12-23 user decision: score MLCR-AA Pass rate (field mlcrOverall on the model pages; 60 private questions on long medical records, three attempts each; the evaluation page's generic score is only cross-checked) as mlcr-aa; primary comprehension, secondary reasoning, like aa-lcr. Accuracy and completeness are not scored. No version is published.",
+          "status": "scored",
           "title": "MLCR-AA",
           "url": "https://artificialanalysis.ai/evaluations/mlcr-aa",
           "version": null
@@ -607,7 +597,7 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-23T07:02:23.979Z",
+      "snapshotObservedAt": "2026-12-23T08:09:20.195Z",
       "sourceId": "artificial-analysis"
     },
     {
@@ -663,6 +653,15 @@
       "scope": "snapshot-only",
       "snapshotObservedAt": "2026-12-23T06:54:57.499Z",
       "sourceId": "frontier-swe"
+    },
+    {
+      "checkedAt": "2026-12-23T08:18:39.491Z",
+      "error": null,
+      "findings": [],
+      "inventory": [],
+      "scope": "snapshot-only",
+      "snapshotObservedAt": "2026-12-23T08:07:26.422Z",
+      "sourceId": "frontiercs"
     },
     {
       "checkedAt": "2026-12-22T02:08:10.715Z",
@@ -2615,9 +2614,19 @@
       "sourceId": "terminal-bench"
     },
     {
-      "checkedAt": "2026-12-23T07:01:55.339Z",
+      "checkedAt": "2026-12-23T08:18:39.491Z",
       "error": null,
       "findings": [
+        {
+          "benchmarkId": "fabv2-1",
+          "detail": "Previously 60 rows; now absent from materialized snapshot.",
+          "kind": "benchmark-disappeared"
+        },
+        {
+          "benchmarkId": "finance-agent-v2-1",
+          "detail": "60 rows; 60 included",
+          "kind": "benchmark-materialized"
+        },
         {
           "benchmarkId": "aime",
           "detail": "https://www.vals.ai/benchmarks/aime",
@@ -2631,11 +2640,6 @@
         {
           "benchmarkId": "case_law_v2",
           "detail": "https://www.vals.ai/benchmarks/case_law_v2",
-          "kind": "captured-not-scored"
-        },
-        {
-          "benchmarkId": "code-migration-v1-1",
-          "detail": "https://www.vals.ai/benchmarks/code-migration-v1-1",
           "kind": "captured-not-scored"
         },
         {
@@ -2662,16 +2666,6 @@
           "benchmarkId": "cyber_offense",
           "detail": "https://www.vals.ai/benchmarks/cyber_offense",
           "kind": "unintegrated"
-        },
-        {
-          "benchmarkId": "emb-v1-1",
-          "detail": "https://www.vals.ai/benchmarks/emb-v1-1",
-          "kind": "captured-not-scored"
-        },
-        {
-          "benchmarkId": "fabv2-1",
-          "detail": "https://www.vals.ai/benchmarks/fabv2-1",
-          "kind": "captured-not-scored"
         },
         {
           "benchmarkId": "financial-coaching-bench",
@@ -2894,8 +2888,8 @@
           "benchmarkId": "code-migration-v1-1",
           "captureRegistered": true,
           "id": "code-migration-v1-1",
-          "reason": null,
-          "status": "captured-not-scored",
+          "reason": "2026-12-23 user decision: score this revision as code-migration-v1-1, with the same dimensions as code-migration. Vals archived code-migration; it is kept as evidence and excluded from scoring.",
+          "status": "scored",
           "title": "Code Migration v1.1",
           "url": "https://www.vals.ai/benchmarks/code-migration-v1-1",
           "version": "v1.1"
@@ -2994,8 +2988,8 @@
           "benchmarkId": "emb-v1-1",
           "captureRegistered": true,
           "id": "emb-v1-1",
-          "reason": null,
-          "status": "captured-not-scored",
+          "reason": "2026-12-23 user decision: score this revision as emb-v1-1, with the same dimensions as emb. Vals archived emb; it is kept as evidence and excluded from scoring.",
+          "status": "scored",
           "title": "Excel Modeling Benchmark v1.1",
           "url": "https://www.vals.ai/benchmarks/emb-v1-1",
           "version": "v1.1"
@@ -3011,11 +3005,11 @@
           "version": "v2"
         },
         {
-          "benchmarkId": "fabv2-1",
+          "benchmarkId": "finance-agent-v2-1",
           "captureRegistered": true,
           "id": "fabv2-1",
-          "reason": null,
-          "status": "captured-not-scored",
+          "reason": "2026-12-23 user decision: score this revision as finance-agent-v2-1, with the same dimensions as finance-agent-v2. Vals archived finance-agent-v2; it is kept as evidence and excluded from scoring.",
+          "status": "scored",
           "title": "Finance Agent v2.1",
           "url": "https://www.vals.ai/benchmarks/fabv2-1",
           "version": "v2.1"

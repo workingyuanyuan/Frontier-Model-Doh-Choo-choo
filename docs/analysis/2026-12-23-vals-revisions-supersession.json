@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "benchmark-quality-review-v1",
+  "reviewedAt": "2026-12-23",
+  "approvedBy": "user",
+  "approval": "2026-12-23 使用者同意代理建議：確認 Code Migration v1.1、Finance Agent v2.1、EMB v1.1 是同一測試的改版後，改用新版計分，舊版只保留為證據。",
+  "decision": "exclude-from-scoring",
+  "addedExcludedBenchmarkIds": [
+    "code-migration",
+    "finance-agent-v2",
+    "emb"
+  ],
+  "previousEvidencePath": "docs/analysis/2026-12-22-aa-3d-v2-adoption.json",
+  "reviews": [
+    {
+      "benchmarkId": "code-migration",
+      "decision": "exclude-from-scoring",
+      "supersededBy": "code-migration-v1-1",
+      "reason": "The v1 page is labelled 'Archived Benchmark' and states 'Code Migration v1.0 has been superseded by Code Migration v1.1, which runs on the Pi agent harness with revised test suites and replaces it in the Coding sector of Vals Index v2.2.' The v1.1 page states that the tasks are the same but scores are not directly comparable. The archived rows are kept as evidence only.",
+      "source": "https://www.vals.ai/benchmarks/code-migration-v1-1"
+    },
+    {
+      "benchmarkId": "finance-agent-v2",
+      "decision": "exclude-from-scoring",
+      "supersededBy": "finance-agent-v2-1",
+      "reason": "The v2 page is labelled 'Archived Benchmark' and states 'Finance Agent v2 has been superseded by Finance Agent v2.1' and that it is no longer run on new models. v2.1 replaces the judge jury, updates the grading prompt for hedged answers and fixes questions and rubrics; Vals states scores are not comparable with v2. The archived rows are kept as evidence only.",
+      "source": "https://www.vals.ai/benchmarks/fabv2-1"
+    },
+    {
+      "benchmarkId": "emb",
+      "decision": "exclude-from-scoring",
+      "supersededBy": "emb-v1-1",
+      "reason": "The v1 page is labelled 'Archived Benchmark' and states 'EMB v1.0 has been superseded by EMB v1.1, which updates the rubric judge to GPT-6 Luna and replaces it in the Finance sector of Vals Index v2.2.' A different judge grades v1.1, so the versions are not pooled. The archived rows are kept as evidence only.",
+      "source": "https://www.vals.ai/benchmarks/emb-v1-1"
+    }
+  ],
+  "qualityPolicy": {
+    "reviewedAt": "2026-12-23",
+    "evidencePath": "docs/analysis/2026-12-23-vals-revisions-supersession.json",
+    "excludedBenchmarkIds": [
+      "aime",
+      "programbench",
+      "proofbench",
+      "livebench-mathematics",
+      "ioi",
+      "humanitys-last-exam",
+      "critpt",
+      "terminal-bench-4-0",
+      "frontiermath",
+      "frontiermath-tier-4",
+      "vibe-code-bench",
+      "code-migration",
+      "finance-agent-v2",
+      "emb"
+    ],
+    "limitedBenchmarkIds": [
+      "aa-3d-v2",
+      "aa-lcr",
+      "gpqa-diamond",
+      "legal-bench",
+      "mmlu-pro",
+      "tax-eval-v2"
+    ],
+    "minOtherBenchmarksPerLimited": 2
+  }
+}

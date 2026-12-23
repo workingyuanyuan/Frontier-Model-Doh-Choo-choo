@@ -11,7 +11,7 @@
 
 本文件是「來源分類與時效登錄」，不是一般連結收藏，也**不是匯入授權**。來源分類採 **Benchmark 主辦方／獨立評測者／廠商自報**，且分類單位是「一筆結果」，不是整個網站。
 
-**允許進入 ProductVersion 的來源白名單是 `data/mappings/sources.json`**，目前有 Artificial Analysis、LiveBench、DeepSWE、Cognition Frontier Code、Proximal FrontierSWE、Surge AI Chartography、ComplexConstraints、EnterpriseBench: CoreCraft、Riemann-bench、DAYJOB: Finance、DAYJOB: Healthcare、GDP.xlsx、Epoch AI、ARC Prize、Zapier AutomationBench、Agents' Last Exam、Vals AI、GBENCH、SemiAnalysis GDPx、OpenAI releases 與 Anthropic releases 等來源（完整清單以該檔為準；見 [重構規格 §3](SPEC.md)）。本文件列出的其他站台是候選與時效追蹤對象；標為 ACTIVE 只表示該站仍在更新、值得續追，不表示它的成績可以匯入。要新增匯入來源必須改 `sources.json` 並更新規格，不是在本文件加一列。
+**允許進入 ProductVersion 的來源白名單是 `data/mappings/sources.json`**，目前有 Artificial Analysis、LiveBench、DeepSWE、Cognition Frontier Code、Proximal FrontierSWE、Surge AI Chartography、ComplexConstraints、EnterpriseBench: CoreCraft、Riemann-bench、DAYJOB: Finance、DAYJOB: Healthcare、GDP.xlsx、Epoch AI、ARC Prize、Zapier AutomationBench、Agents' Last Exam、Vals AI、GBENCH、SemiAnalysis GDPx、FrontierCS、OpenAI releases 與 Anthropic releases 等來源（完整清單以該檔為準；見 [重構規格 §3](SPEC.md)）。本文件列出的其他站台是候選與時效追蹤對象；標為 ACTIVE 只表示該站仍在更新、值得續追，不表示它的成績可以匯入。要新增匯入來源必須改 `sources.json` 並更新規格，不是在本文件加一列。
 
 ## 採用與覆蓋規則
 
@@ -26,6 +26,8 @@
 2026-11-21 使用者確認採用 [GBENCH（Gert Labs）](https://gertlabs.com/rankings?mode=agentic_coding)（來源 `gbench`，ORGANIZER）：只採 Agentic Coding 模式的 GScore，物化為 `gbench-agentic-coding`（×100，主維度 Coding）。綜合分數、One-shot Coding 與 Decision Making 保存為證據。GScore 是相對分數，會隨新模型與新遊戲重新平衡；來源沒有版本，也沒有逐列 effort，版本保持 null，effort 由跨來源投票推論。評估與採用理由見 [來源評估](research/2026-11-21-gbench-source-evaluation.md)。
 
 2026-12-23 使用者決定**凍結**這個來源：官網改為 GBench 2.0，舊的 Agentic Coding 榜已下架。沿用 2026-12-22 的快照（110 列）繼續計分，不再匯入；2.0 的內容與計分都不同，只列入觀察，不採用也不與舊成績合併。2.0 開始測 `max` 檔或公布方法文件時，再提請使用者評估。比較見 [刷新報告](refresh/2026-12-23.md#使用者決定gbench-20)。
+
+2026-12-23 使用者決定採用 [FrontierCS 2](https://frontier-cs.org/)（來源 `frontiercs`，ORGANIZER，`frontiercs-2`，主維度 Coding，只採 Pass rate）與 [MLCR-AA](https://artificialanalysis.ai/evaluations/mlcr-aa)（`mlcr-aa`，INDEPENDENT，主維度 Comprehension，採 Pass rate），並把 Vals 的 Code Migration、Finance Agent、Excel Modeling Benchmark 改用 v1.1、v2.1、v1.1 計分。FrontierCS 不在頁面標示檔位，檔位以論文與公開執行紀錄逐一核對。維度與限制見 [BENCHMARK_DIMENSION_MAPPING](BENCHMARK_DIMENSION_MAPPING.md#2026-12-23-frontiercs-2-mlcr-aa-and-vals-revisions)。
 
 2026-12-22 使用者決定採用 [SemiAnalysis GDPx](https://gdpx.semianalysis.com/)（來源 `semianalysis-gdpx`，ORGANIZER）：只採總分，物化為 `gdpx`（v1.0，主維度 Agentic）與每題平均成本。各領域、各夥伴題組與 Partial 分數保存為證據。harness 與 reasoning 由來源逐列標示：`Persistent` 是高於 `max` 的檔位（同日使用者裁決），`Highest` 不是具名檔位，effort 保持 null。維度見 [BENCHMARK_DIMENSION_MAPPING](BENCHMARK_DIMENSION_MAPPING.md#2026-12-22-gdpx)。
 

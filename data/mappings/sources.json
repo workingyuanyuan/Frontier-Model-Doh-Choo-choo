@@ -33,6 +33,7 @@
     "gbench",
     "cwe-bench",
     "terminal-bench",
-    "semianalysis-gdpx"
+    "semianalysis-gdpx",
+    "frontiercs"
   ]
 }
