@@ -25,6 +25,8 @@
 
 2026-11-21 使用者確認採用 [GBENCH（Gert Labs）](https://gertlabs.com/rankings?mode=agentic_coding)（來源 `gbench`，ORGANIZER）：只採 Agentic Coding 模式的 GScore，物化為 `gbench-agentic-coding`（×100，主維度 Coding）。綜合分數、One-shot Coding 與 Decision Making 保存為證據。GScore 是相對分數，會隨新模型與新遊戲重新平衡；來源沒有版本，也沒有逐列 effort，版本保持 null，effort 由跨來源投票推論。評估與採用理由見 [來源評估](research/2026-11-21-gbench-source-evaluation.md)。
 
+2026-12-23 使用者決定**凍結**這個來源：官網改為 GBench 2.0，舊的 Agentic Coding 榜已下架。沿用 2026-12-22 的快照（110 列）繼續計分，不再匯入；2.0 的內容與計分都不同，只列入觀察，不採用也不與舊成績合併。2.0 開始測 `max` 檔或公布方法文件時，再提請使用者評估。比較見 [刷新報告](refresh/2026-12-23.md#使用者決定gbench-20)。
+
 2026-12-22 使用者決定採用 [SemiAnalysis GDPx](https://gdpx.semianalysis.com/)（來源 `semianalysis-gdpx`，ORGANIZER）：只採總分，物化為 `gdpx`（v1.0，主維度 Agentic）與每題平均成本。各領域、各夥伴題組與 Partial 分數保存為證據。harness 與 reasoning 由來源逐列標示：`Persistent` 是高於 `max` 的檔位（同日使用者裁決），`Highest` 不是具名檔位，effort 保持 null。維度見 [BENCHMARK_DIMENSION_MAPPING](BENCHMARK_DIMENSION_MAPPING.md#2026-12-22-gdpx)。
 
 2026-11-12 使用者確認採用三項 benchmark：[Artificial Analysis MKA](https://artificialanalysis.ai/evaluations/mka)（`mka`，INDEPENDENT，Climb WSR 百分比，版本 unknown）、[Vals Access to Justice](https://www.vals.ai/benchmarks/a2j)（`a2j`，ORGANIZER，保留來源 accuracy），以及 [Scale SWE Atlas](https://scale.com/leaderboard/swe-atlas)（來源 `scale-swe-atlas`，ORGANIZER，`swe-atlas` v1.1）。SWE Atlas 只採 Overall 分數，QnA、Test Writing、Refactoring 是其組成，保留為證據；來源未提供成本。維度與納入規則見 [維度映射](BENCHMARK_DIMENSION_MAPPING.md#2026-11-12-approved-benchmark-additions)。

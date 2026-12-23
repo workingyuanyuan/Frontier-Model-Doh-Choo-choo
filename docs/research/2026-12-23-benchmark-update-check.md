@@ -4,7 +4,7 @@
 
 - **Claude Opus 5.6 與 Sonnet 5.6 新登上 LiveBench 與 Terminal-Bench 官方榜**；Opus 5.6 另有 Surge 九個榜。
 - **Kimi K3.2 Flash 進入 AA Intelligence Index**（42.86），已登記。
-- **GBench 改版為 2.0，舊榜已下架**，銜接方式待使用者決定。
+- **GBench 改版為 2.0，舊榜已下架**，使用者決定凍結舊成績、觀察 2.0。
 - **Gemini Helium 首次有 Epoch 成績**。
 
 ## 範圍與基準
@@ -39,13 +39,13 @@
 
 ## 新 benchmark 與改版
 
-| 項目                                                                          | 內容                                                                                             | 狀態                                                                       |
-| ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------- |
-| [GBench 2.0](https://gertlabs.com/rankings)                                   | 35 個模型，分 Coding、電機工程、化學，全部以 `high` 檔執行。沒有找到方法文件。                   | 待使用者決定，見[刷新報告](../refresh/2026-12-23.md#待使用者決定gbench-20) |
-| VIALS-AA v2                                                                   | 題數由 161 增為 211，新增 50 題不公開                                                            | 未採用的測試，記錄改版                                                     |
-| [AA-InboxBench](https://artificialanalysis.ai/evaluations/aa-inboxbench)      | 新測試，15 個不公開情境、27 個模型。GPT-6.3 Astra 60.0、Opus 5.6 53.3。每題佔 6.7 分，解析度低。 | 候選，採用需使用者決定                                                     |
-| [Enterprise Atlas: Agentic Co](https://labs.scale.com/leaderboard/agentic-co) | Scale 新榜，55 題、14 個模型。Gemini 4 Neon 23.6 居首，誤差 ±8.8。                               | 候選，採用需使用者決定                                                     |
-| [CWE-sweep v0](https://cwe-sweep.collinear.ai/)                               | 只有 7 個模型                                                                                    | 觀察                                                                       |
+| 項目                                                                          | 內容                                                                                             | 狀態                                                                           |
+| ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| [GBench 2.0](https://gertlabs.com/rankings)                                   | 35 個模型，分 Coding、電機工程、化學，全部以 `high` 檔執行。沒有找到方法文件。                   | 使用者決定列入觀察，見[刷新報告](../refresh/2026-12-23.md#使用者決定gbench-20) |
+| VIALS-AA v2                                                                   | 題數由 161 增為 211，新增 50 題不公開                                                            | 未採用的測試，記錄改版                                                         |
+| [AA-InboxBench](https://artificialanalysis.ai/evaluations/aa-inboxbench)      | 新測試，15 個不公開情境、27 個模型。GPT-6.3 Astra 60.0、Opus 5.6 53.3。每題佔 6.7 分，解析度低。 | 候選，採用需使用者決定                                                         |
+| [Enterprise Atlas: Agentic Co](https://labs.scale.com/leaderboard/agentic-co) | Scale 新榜，55 題、14 個模型。Gemini 4 Neon 23.6 居首，誤差 ±8.8。                               | 候選，採用需使用者決定                                                         |
+| [CWE-sweep v0](https://cwe-sweep.collinear.ai/)                               | 只有 7 個模型                                                                                    | 觀察                                                                           |
 
 ## 其他觀察
 

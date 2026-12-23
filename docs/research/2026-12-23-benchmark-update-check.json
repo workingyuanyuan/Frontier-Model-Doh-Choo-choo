@@ -202,7 +202,7 @@
       "sourceId": "gbench",
       "error": "HTTP 400 INVALID_MODE for mode=agentic_coding",
       "cause": "site replaced the board with GBench 2.0",
-      "action": "kept 2026-12-22 snapshot; user decision pending"
+      "action": "kept 2026-12-22 snapshot; frozen by user decision 2026-12-23"
     },
     {
       "sourceId": "scale-ai4sci-bench",
@@ -241,8 +241,8 @@
   "restoredFromHead": [],
   "codeChanges": [],
   "reviews": [],
-  "userDecisions": [],
-  "pendingUserDecisions": [
-    "GBench 2.0 integration"
-  ]
+  "userDecisions": [
+    "Freeze the old GBench scores and watch GBench 2.0 without scoring it"
+  ],
+  "pendingUserDecisions": []
 }
