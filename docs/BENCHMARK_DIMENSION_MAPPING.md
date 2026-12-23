@@ -259,6 +259,8 @@ The user approved GBENCH by Gert Labs on 2026-11-21, adopting only the Agentic C
 
 Source: [GBENCH rankings](https://gertlabs.com/rankings?mode=agentic_coding) and its [methodology](https://gertlabs.com/blog/gbench-1). The combined, one-shot coding and decision-making scores stay in raw evidence and are not scored: the combined score folds in the decision-making mode, whose frontier samples are a few matches, and scoring both coding modes would give one organisation two correlated items in Coding. GScore is relative to the ranked field, so earlier models move when models or games are added. No row names an effort, so product effort comes from the cross-source vote; GBENCH model IDs resolve through reviewed exact aliases.
 
+On 2026-12-23 the site replaced this board with GBench 2.0 and the user decided to freeze the source: the 2026-12-22 scores keep counting as `gbench-agentic-coding`, and GBench 2.0 is watched but not scored.
+
 ## 2026-11-22 approved Epoch benchmark additions
 
 The user approved two Epoch-run benchmarks on 2026-11-22, the two recommended in the [evaluation of unpromoted Epoch files](analysis/2026-11-22-epoch-unpromoted-benchmarks.md). The other six files stay in the raw artifact and keep appearing in the Epoch validation report.

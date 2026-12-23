@@ -139,7 +139,6 @@ pnpm --filter @llm-bench/acquisition materialize:maxxbench -- --visual-row-count
 pnpm --filter @llm-bench/acquisition materialize:scale-swe-atlas -- --visual-row-count=<Overall count>
 pnpm --filter @llm-bench/acquisition materialize:scale-rsi-bench -- --visual-row-count=<count>
 pnpm --filter @llm-bench/acquisition materialize:scale-ai4sci-bench -- --visual-row-count=<count>
-pnpm --filter @llm-bench/acquisition materialize:gbench -- --visual-row-count=<Agentic Coding rows>
 pnpm --filter @llm-bench/acquisition materialize:gdpx -- --visual-model-count=<Models「N of M」的 M>
 pnpm --filter @llm-bench/acquisition materialize:biobasicsbench
 pnpm --filter @llm-bench/acquisition materialize:frontier-code -- --v2-visual-row-count=<Best rows> --v2-visual-all-row-count=<All rows> --v2-visual-top-ten-matched [--v2-hidden-model=<name> ...] [--v1-1-accept-value-changes]
@@ -180,7 +179,7 @@ AI4Sci-Bench 刷新先以瀏覽器核對 [榜單](https://labs.scale.com/leaderb
 
 Vals 的 index 也列出 Community 頁（`/community/<slug>`），`materialize:vals` 會一併擷取，鍵為 `community/<slug>`。Vals 會輪換 index 上的連結：已核可、前一份快照有成績的頁面即使 index 不再連到它，仍以頁面網址照常擷取（2026-12-19 index 把 `community/salesbench` 換成 `community/recruiterbench`，SalesBench 頁面仍在），validation report 的「Approved pages no longer linked from the index」列出這些頁面；頁面真的下架時擷取失敗，不會讓成績無聲消失。另有已連結的頁面計分同一個 benchmark（改名或改版的 slug）時，不保留舊頁。核可的 SalesBench（`community/salesbench`）刷新後以瀏覽器核對 [頁面](https://www.vals.ai/community/salesbench) 表格標題「Systems (N)」等於 validation report 的列數；散點圖的「Showing all models (N)」可能較少，不作為核對依據。
 
-GBENCH 刷新先以瀏覽器打開 [Agentic Coding 榜](https://gertlabs.com/rankings?mode=agentic_coding)，核對可見列數（頁面只顯示前 100 列）後傳入 `--visual-row-count`。擷取器向 `/api/v1/global/rankings?mode=agentic_coding&limit=500` 取得完整名單：回傳列數必須少於 limit，前 100 列要與畫面列數一致，且每列頂層 GScore 必須等於 `agentic_coding.gscore`。API 對沒有 user agent 的請求回 403，所以擷取時送出通用的 `llm-bench-acquisition`。`custom/human` 與 `baseline/random` 不是模型，不物化。GScore 會隨新模型與新遊戲重新平衡，所以每次刷新舊模型的分數都可能變動，這是來源特性，刷新報告照常列出即可。
+GBENCH 已於 2026-12-23 由使用者決定凍結，每日刷新**不執行** `materialize:gbench`：舊的 Agentic Coding 榜已下架，API 對 `mode=agentic_coding` 回 HTTP 400 `INVALID_MODE`。`data/sources/gbench/` 保留 2026-12-22 的快照並照常計分，不必再列為「已知未解」。每日查核只看 [GBench 2.0](https://gertlabs.com/rankings) 是否開始測 `max` 檔或公布方法文件；出現任一項才提請使用者評估。
 
 GDPx 刷新先以瀏覽器打開 [榜單](https://gdpx.semianalysis.com/)，把 Models 選單「N of M」的 M 傳入 `--visual-model-count`。擷取器自動核對總分；它因版本、權重、夥伴或 reasoning 標籤改變而停止時，先看 [changelog](https://gdpx.semianalysis.com/changelog)，審核後再改 `gdpx-materializer.ts` 的已審核常數。
 
