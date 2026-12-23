@@ -1,6 +1,6 @@
 {
   "catalog": null,
-  "checkedAt": "2026-12-22T02:07:03.852Z",
+  "checkedAt": "2026-12-23T06:54:45.011Z",
   "evidence": null,
   "schemaVersion": "source-monitor-state-v1",
   "snapshot": {
@@ -119,7 +119,7 @@
         "versions": ["v1.1"]
       }
     ],
-    "observedAt": "2026-12-22T02:07:02.989Z",
+    "observedAt": "2026-12-23T06:54:43.928Z",
     "sourceId": "scale-swe-atlas"
   }
 }

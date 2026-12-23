@@ -97,21 +97,21 @@
       "version": null
     }
   ],
-  "checkedAt": "2026-12-22T02:07:17.725Z",
+  "checkedAt": "2026-12-23T06:55:18.845Z",
   "evidence": {
-    "artifactPath": "artifacts/sha256/17/1724352c95861e9202e469f19d787efef5b460b1c29e3c6d668b6cb65769aac2.html",
-    "byteLength": 1410164,
+    "artifactPath": "artifacts/sha256/21/21fbf12541f444882b5d34ed22d1746733ec69043dfa0a1b71458355dbb7b6cd.html",
+    "byteLength": 1431462,
     "finalUrl": "https://surgehq.ai/benchmarks",
-    "id": "sha256:1724352c95861e9202e469f19d787efef5b460b1c29e3c6d668b6cb65769aac2",
+    "id": "sha256:21fbf12541f444882b5d34ed22d1746733ec69043dfa0a1b71458355dbb7b6cd",
     "mediaType": "text/html",
     "metadata": {
       "captureScope": "benchmark directory change detection"
     },
     "method": "DOM",
     "requestUrl": "https://surgehq.ai/benchmarks",
-    "retrievedAt": "2026-12-22T02:07:17.725Z",
+    "retrievedAt": "2026-12-23T06:55:18.845Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:1724352c95861e9202e469f19d787efef5b460b1c29e3c6d668b6cb65769aac2",
+    "sha256": "sha256:21fbf12541f444882b5d34ed22d1746733ec69043dfa0a1b71458355dbb7b6cd",
     "sourceId": "surge-riemann"
   },
   "schemaVersion": "source-monitor-state-v1",
@@ -120,7 +120,7 @@
       {
         "id": "riemann-bench",
         "includedRetainedRows": 34,
-        "includedRows": 67,
+        "includedRows": 68,
         "metrics": ["pass-rate:percent:true"],
         "models": [
           "alibaba-qwen3-7-max",
@@ -135,6 +135,7 @@
           "anthropic-claude-opus-4-8",
           "anthropic-claude-opus-5",
           "anthropic-claude-opus-5-5",
+          "anthropic-claude-opus-5-6",
           "anthropic-claude-sonnet-5-5",
           "deepseek-deepseek-v4-1-flash-1017",
           "deepseek-deepseek-v4-flash",
@@ -192,6 +193,7 @@
           "[\"Claude Opus 4.8 (Adaptive/Max)\",\"max\",\"Adaptive/Max\",null,null,null,null,null]",
           "[\"Claude Opus 5 (Adaptive/Max)\",\"max\",\"Adaptive/Max\",null,null,null,null,null]",
           "[\"Claude Opus 5.5 (Adaptive/Max)\",\"max\",\"Adaptive/Max\",null,null,null,null,null]",
+          "[\"Claude Opus 5.6 (Adaptive/Max)\",\"max\",\"Adaptive/Max\",null,null,null,null,null]",
           "[\"Claude Sonnet 5.5 (Adaptive/Max)\",\"max\",\"Adaptive/Max\",null,null,null,null,null]",
           "[\"DeepSeek V3.2 (High reasoning)\",\"high\",\"High reasoning\",null,null,null,null,null]",
           "[\"DeepSeek V4 Flash (Max reasoning)\",\"max\",\"Max reasoning\",null,null,null,null,null]",
@@ -261,6 +263,7 @@
           "Claude Opus 4.8 (Adaptive/Max)",
           "Claude Opus 5 (Adaptive/Max)",
           "Claude Opus 5.5 (Adaptive/Max)",
+          "Claude Opus 5.6 (Adaptive/Max)",
           "Claude Sonnet 5.5 (Adaptive/Max)",
           "DeepSeek V3.2 (High reasoning)",
           "DeepSeek V4 Flash (Max reasoning)",
@@ -319,12 +322,12 @@
           "Qwen 3.7 Max (Thinking on)",
           "Qwen 3.8 Max (xHigh reasoning)"
         ],
-        "rows": 67,
+        "rows": 68,
         "sourceUrls": ["https://surgehq.ai/benchmarks/riemann-bench"],
         "versions": ["(unknown)", "v1.1"]
       }
     ],
-    "observedAt": "2026-12-22T02:07:17.500Z",
+    "observedAt": "2026-12-23T06:55:18.447Z",
     "sourceId": "surge-riemann"
   }
 }

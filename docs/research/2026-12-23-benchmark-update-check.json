@@ -1,0 +1,248 @@
+{
+  "date": "2026-12-23",
+  "previousRun": "docs/research/2026-12-22-benchmark-update-check.json",
+  "baselineCommit": "f05cec2",
+  "baselineVersion": "sha256:2d6cfe1a3ad481cfed2591eccf5eab4c98fb000f00350fa6e4835414b313f2d0",
+  "newVersionId": "sha256:1f2957cca5f3a4df9db8a0b8647f46992ff7f61ba0984e7e5d27abc12c0c3dcc",
+  "releaseRunId": "2026-12-23T07-09-17-715Z",
+  "failedReleaseRunIds": [],
+  "supersededReleaseRunIds": [],
+  "comparedWithCapture": "2026-12-22 (02:06 UTC)",
+  "manifestVerification": {
+    "vendorUrls": 68,
+    "leadUrls": 58,
+    "changedFiles": 92,
+    "fetchedAt": "2026-12-23T06:48:37Z",
+    "httpErrors": [
+      {
+        "url": "https://www.perplexity.ai/hub/blog/wandr-benchmark-evaluating-research-agents-that-must-search-wide-and-deep",
+        "httpStatus": 403
+      }
+    ],
+    "urlFixes": {
+      "https://livebench.ai/static/js/main.40fb2f5f.js": "https://livebench.ai/static/js/main.0fbe8384.js",
+      "https://gertlabs.com/api/v1/global/rankings?mode=agentic_coding&limit=500": "https://gertlabs.com/api/v1/global/rankings?mode=composite&limit=500"
+    }
+  },
+  "officialEvidence": [
+    {
+      "file": "artifacts/research/2026-12-23-benchmark-check/web/evidence/aa-article-inboxbench.html",
+      "sha256": "45408d38588bb4c9bb1f552019dc2ffa8d29be2f76ff5ae4eaa1353e70f20741"
+    },
+    {
+      "file": "artifacts/research/2026-12-23-benchmark-check/web/evidence/aa-article-kimi-k3-2-flash.html",
+      "sha256": "d03d0de1bcc04ee1a83fb6dcde52563acaa6313b8fc8ab15f04c39d1b99debab"
+    },
+    {
+      "file": "artifacts/research/2026-12-23-benchmark-check/web/evidence/aa-article-vials-aa-v2.html",
+      "sha256": "595f4e70721360787c1fb27c55da968bfc8c83639aa0a1f0c85aa4f514e1dc68"
+    },
+    {
+      "file": "artifacts/research/2026-12-23-benchmark-check/web/evidence/aa-eval-inboxbench.html",
+      "sha256": "fcfe58ac85b0baec634a3d1e4194c75658a931b865b99810a4e8592a880d7dca"
+    },
+    {
+      "file": "artifacts/research/2026-12-23-benchmark-check/web/evidence/aa-leaderboard-models.html",
+      "sha256": "acefee7215fcf7f82acfd5eaac6cf17d268c5c2e7a2c60684ada03ace78e595c"
+    },
+    {
+      "file": "artifacts/research/2026-12-23-benchmark-check/web/evidence/aa-models-kimi-k3-2-flash.html",
+      "sha256": "90c6d46d49f05a97b99453d54dc4d360a3bc0c38c2af806e7a4c4e712eb8bd0e"
+    },
+    {
+      "file": "artifacts/research/2026-12-23-benchmark-check/web/evidence/ai4sci-leaderboard_light.svg",
+      "sha256": "d21e5e133f6dbc8a451e371aaa17dfbd6b1373a3be68b791d24370a1718e9901"
+    },
+    {
+      "file": "artifacts/research/2026-12-23-benchmark-check/web/evidence/amazon-science-blog.html",
+      "sha256": "a3ff4714286efed5b7986a042e52b088093771775220eb7253aadeb1b34ba879"
+    },
+    {
+      "file": "artifacts/research/2026-12-23-benchmark-check/web/evidence/chipfirstexam.html",
+      "sha256": "659cf7ecdca25e6f6c682176a64f0685eac092914403241efdb80fb2e9d4232c"
+    },
+    {
+      "file": "artifacts/research/2026-12-23-benchmark-check/web/evidence/cohere-changelog.html",
+      "sha256": "980b643d08645390dae8f24c9219a0bdf7fab96c95e0431d62a521c47cbcf2ff"
+    },
+    {
+      "file": "artifacts/research/2026-12-23-benchmark-check/web/evidence/cwe-sweep.html",
+      "sha256": "e7b7d3651eac030de1fe580ce3930c51d1e92aac291ea14555216d5dca0ab6f0"
+    },
+    {
+      "file": "artifacts/research/2026-12-23-benchmark-check/web/evidence/deepseek-updates.html",
+      "sha256": "1b3bcc8cc8642688d9ee2ff61a7db1e0db072abd04ea4538bd8378e97982d386"
+    },
+    {
+      "file": "artifacts/research/2026-12-23-benchmark-check/web/evidence/dory-readme.md",
+      "sha256": "4ea414881133b638b64a690976320c070fd39eae96aa31fa939844f46661b778"
+    },
+    {
+      "file": "artifacts/research/2026-12-23-benchmark-check/web/evidence/epoch-precision-chess.html",
+      "sha256": "c5207469987080c8c93ec8e07cd07e0047133679198b835062945fb3d3d2eea6"
+    },
+    {
+      "file": "artifacts/research/2026-12-23-benchmark-check/web/evidence/fetch.log",
+      "sha256": "064cd4232f9d8eb2348e8d11dd046ca898e5205b4ccf3e899a663efe3a2a3196"
+    },
+    {
+      "file": "artifacts/research/2026-12-23-benchmark-check/web/evidence/financelastexam.html",
+      "sha256": "1bbf1b1f0de70b50b29ba470db205e845f6197fd89d5f26d7d0700a2c22010e5"
+    },
+    {
+      "file": "artifacts/research/2026-12-23-benchmark-check/web/evidence/gemini-api-changelog.html",
+      "sha256": "66fd3a716f93d1d408ef7207eb8cc60b9904aedc164897712ddd59c800641059"
+    },
+    {
+      "file": "artifacts/research/2026-12-23-benchmark-check/web/evidence/gertlabs-composite.json",
+      "sha256": "6a96424aac39dad453c996a2a575d9dc5cf735a6fe52a4a762a33989597b7aaa"
+    },
+    {
+      "file": "artifacts/research/2026-12-23-benchmark-check/web/evidence/kimi-k3-2-flash-quickstart.md",
+      "sha256": "8e08331b8766292da046f98fded322bbb95667a43297f977b4f9f632e9bef1ea"
+    },
+    {
+      "file": "artifacts/research/2026-12-23-benchmark-check/web/evidence/kimi-k3-2-flash.html",
+      "sha256": "5376ec833e3d8700054aab9d0ed49f162116024019dd96a061b82096e0a407a9"
+    },
+    {
+      "file": "artifacts/research/2026-12-23-benchmark-check/web/evidence/kimi-platform-llms.txt",
+      "sha256": "97d820af46a0645447cc78155e7661c2d76ad0f938501ac62a4b8bfe89a738da"
+    },
+    {
+      "file": "artifacts/research/2026-12-23-benchmark-check/web/evidence/kimi-platform-models.html",
+      "sha256": "c447ff0ccbe621ef7cb72c78aef9c9ef292a7b8a94b1531a2f8921185e390f0e"
+    },
+    {
+      "file": "artifacts/research/2026-12-23-benchmark-check/web/evidence/kimi-platform-models.md",
+      "sha256": "eae49f5ad27b4c791e67224aeae752541b655e534c7802064dcc5d098d4f7001"
+    },
+    {
+      "file": "artifacts/research/2026-12-23-benchmark-check/web/evidence/kimi-platform-pricing.html",
+      "sha256": "825c172d36b5ca001d738cc401c57fdfdd0ab159feb4ca2cee9ea6effc4090bf"
+    },
+    {
+      "file": "artifacts/research/2026-12-23-benchmark-check/web/evidence/kimi-platform-pricing.md",
+      "sha256": "e8b974967eb10e074a9cd1a7a863cef12b99685a90d5b12bbec765005a218f39"
+    },
+    {
+      "file": "artifacts/research/2026-12-23-benchmark-check/web/evidence/livebench-20261216-table.csv",
+      "sha256": "6fc9c1694b125e226d86ff091e5566a98d5db1a27958ab77c852741da5c25952"
+    },
+    {
+      "file": "artifacts/research/2026-12-23-benchmark-check/web/evidence/mistral-discovery.html",
+      "sha256": "648a73b9d92fe7d1547c377ff8f0bb3274e7202f548c52da80234c0b036b8f17"
+    },
+    {
+      "file": "artifacts/research/2026-12-23-benchmark-check/web/evidence/mistral-docs-changelog.html",
+      "sha256": "cf15908aef1263a097ac8124e73214d812d337812d1310ed5f07388678bbcfc2"
+    },
+    {
+      "file": "artifacts/research/2026-12-23-benchmark-check/web/evidence/nvidia-research-dory.html",
+      "sha256": "42bdf37dac2769b37357f31956db62c1b992ff0eda4b8c73ff2b4c1c99586341"
+    },
+    {
+      "file": "artifacts/research/2026-12-23-benchmark-check/web/evidence/openai-api-model-gpt-6.2-cyber.html",
+      "sha256": "5e241c7e9543c1b7168031924a7f6cfda070581aa94e6b817e38776cfef3f05f"
+    },
+    {
+      "file": "artifacts/research/2026-12-23-benchmark-check/web/evidence/openrouter-models.json",
+      "sha256": "de1e289cc851ddaa6861b332e516b84521fd23ac07fa273bfe8fcf993c21444e"
+    },
+    {
+      "file": "artifacts/research/2026-12-23-benchmark-check/web/evidence/scale-agentic-co.html",
+      "sha256": "2df78121bf28f5fd13cd6ece68795d85464cb65a003617d3ec1f5b6d18d40d7e"
+    },
+    {
+      "file": "artifacts/research/2026-12-23-benchmark-check/web/evidence/subq-savant-1-5.html",
+      "sha256": "983f20502adff1327f7cea05f9c98205f29aaef6d65cd59a6943514d34377182"
+    },
+    {
+      "file": "artifacts/research/2026-12-23-benchmark-check/web/evidence/vals-mistral-5-flash.html",
+      "sha256": "5bde319640aa3be1316a5a46507dcb6bb471e25117e8f1a33d98123dec5f27ef"
+    },
+    {
+      "file": "artifacts/research/2026-12-23-benchmark-check/web/evidence/vals-mistral-5-nano.html",
+      "sha256": "a3358068527a33f9876c472ca34c5974136a39abe814e76c0f466b55d115f4d8"
+    },
+    {
+      "file": "artifacts/research/2026-12-23-benchmark-check/web/evidence/xai-release-notes.html",
+      "sha256": "3acea36643f3fbff30d6cf0c967e179f680c229094f65bdf5a4e143b78dc01ae"
+    }
+  ],
+  "newModels": [
+    {
+      "modelId": "moonshot-kimi-k3-2-flash",
+      "displayName": "Kimi K3.2 Flash",
+      "releaseDate": "2026-12-22",
+      "evidence": [
+        "https://www.kimi.com/en/blog/kimi-k3-2-flash",
+        "https://platform.kimi.com/docs/guide/kimi-k3-2-flash-quickstart.md"
+      ]
+    }
+  ],
+  "aliasAdded": [
+    {
+      "modelId": "mistral-mistral-5-flash",
+      "alias": "mistralai/mistral-5-flash",
+      "evidence": "https://www.vals.ai/models/mistralai_mistral-5-flash"
+    },
+    {
+      "modelId": "mistral-mistral-5-nano",
+      "alias": "mistralai/mistral-5-nano",
+      "evidence": "https://www.vals.ai/models/mistralai_mistral-5-nano"
+    }
+  ],
+  "notRegistered": [
+    "GPT-6.2 Cyber (no active source lists it; restricted access)",
+    "NVIDIA-Nemotron-Labs-Dory2.0-4B (no active source lists it)"
+  ],
+  "failedSources": [
+    {
+      "sourceId": "gbench",
+      "error": "HTTP 400 INVALID_MODE for mode=agentic_coding",
+      "cause": "site replaced the board with GBench 2.0",
+      "action": "kept 2026-12-22 snapshot; user decision pending"
+    },
+    {
+      "sourceId": "scale-ai4sci-bench",
+      "error": "AI4Sci-Bench page rows (10) and chart arms (12) differ",
+      "cause": "organizer GitHub chart byte-identical to 12-22",
+      "action": "kept 2026-12-16 snapshot (equals live page)"
+    }
+  ],
+  "sourceVersionChanges": {
+    "artificial-analysis": {
+      "intelligenceIndex": "v5.1 109 -> 110 rows",
+      "decisionIndex": "unchanged"
+    },
+    "gbench": "1 -> 2.0 (not adopted)"
+  },
+  "defaultPreset": {
+    "before": "aa-top-8 (11 tests)",
+    "after": "aa-top-8 (14 tests)",
+    "reason": "Gemini Helium gained Epoch rows"
+  },
+  "effortInferences": {
+    "total": 1789,
+    "crossSource": 905,
+    "default": 884,
+    "inDefaultPreset": 0,
+    "file": "docs/refresh/2026-12-23-effort-inferences.json"
+  },
+  "spotCheck": {
+    "samples": 62,
+    "match": 62,
+    "savedArtifactOnly": 1,
+    "identities": 2,
+    "dir": "artifacts/research/2026-12-23-benchmark-check/spot-check/"
+  },
+  "evidenceSeed": "not exported: Google Drive not running on the host after a reboot",
+  "restoredFromHead": [],
+  "codeChanges": [],
+  "reviews": [],
+  "userDecisions": [],
+  "pendingUserDecisions": [
+    "GBench 2.0 integration"
+  ]
+}

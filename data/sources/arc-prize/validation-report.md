@@ -8,7 +8,7 @@
 - Models evidence: `sha256:7ec1928db9e57b0366b5042e75edab9d429a4c8da55154d7adf38bcb5c82f289`
 - Datasets evidence: `sha256:3f546dc48e753018129ec500496c275f480a100cc6c2eb72986e30b6dd872ad6`
 - Page evidence: `sha256:46f70d67ce2d69b01cb74bc21461fa0aa2f9dec6eb25db8a3c001988c289cab8`
-- Observed at: 2026-12-22T02:07:29.572Z
+- Observed at: 2026-12-23T06:55:45.481Z
 
 ## Exact counts
 
@@ -188,8 +188,8 @@ Effort tiers are derived from the model display name trailing parentheticals usi
 
 | Check | Previous | Refreshed | Delta |
 |---|---:|---:|---:|
-| Candidate rows | 333 | 343 | +10 |
-| Cost records | 333 | 343 | +10 |
+| Candidate rows | 343 | 343 | +0 |
+| Cost records | 343 | 343 | +0 |
 | Canonically unresolved models | 117 | 117 | +0 |
 
 Previous content-addressed artifacts remain preserved; this report compares the prior tracked snapshot with the refreshed snapshot.

@@ -6,8 +6,8 @@
     "cost": 4.77,
     "costType": "AGENT_TASK",
     "evidenceIds": [
-      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
+      "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
+      "sha256:1dd1c7bc1078963be91bde2f4316f7211fce9a2232bd09e1f714b966d1ac5ea4"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:amazon-ergo",
@@ -20,7 +20,7 @@
       "profileId": "amazon-ergo-1-0-max",
       "rawName": "Amazon Ergo"
     },
-    "observedAt": "2026-12-22T02:08:17.399Z",
+    "observedAt": "2026-12-23T06:57:17.063Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -33,29 +33,29 @@
     },
     "provenance": {
       "cost": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.overall[\"amazon-ergo\"].costPerTask",
         "method": "EMBEDDED_JSON"
       },
       "model.rawName": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-        "locator": "$.models[33].name",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
+        "locator": "$.models[34].name",
         "method": "EMBEDDED_JSON"
       },
       "profile.effort": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-        "locator": "$.models[33].reasoning = \"Max\"",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
+        "locator": "$.models[34].reasoning = \"Max\"",
         "method": "EMBEDDED_JSON"
       },
       "profile.harness": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-        "locator": "$.models[33].harness",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
+        "locator": "$.models[34].harness",
         "method": "EMBEDDED_JSON"
       }
     },
     "schemaVersion": "cost-record-v1",
     "sourceId": "semianalysis-gdpx",
-    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourcePublishedAt": "2026-12-22T00:00:00.000Z",
     "sourceUrl": "https://gdpx.semianalysis.com/",
     "unit": "USD_PER_TASK"
   },
@@ -66,8 +66,8 @@
     "cost": 67.16,
     "costType": "AGENT_TASK",
     "evidenceIds": [
-      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
+      "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
+      "sha256:1dd1c7bc1078963be91bde2f4316f7211fce9a2232bd09e1f714b966d1ac5ea4"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:claude-fable-5-1",
@@ -80,7 +80,7 @@
       "profileId": "anthropic-claude-fable-5-1-max",
       "rawName": "Claude Fable 5.1"
     },
-    "observedAt": "2026-12-22T02:08:17.399Z",
+    "observedAt": "2026-12-23T06:57:17.063Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -93,29 +93,29 @@
     },
     "provenance": {
       "cost": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.overall[\"claude-fable-5-1\"].costPerTask",
         "method": "EMBEDDED_JSON"
       },
       "model.rawName": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[12].name",
         "method": "EMBEDDED_JSON"
       },
       "profile.effort": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[12].reasoning = \"Max\"",
         "method": "EMBEDDED_JSON"
       },
       "profile.harness": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[12].harness",
         "method": "EMBEDDED_JSON"
       }
     },
     "schemaVersion": "cost-record-v1",
     "sourceId": "semianalysis-gdpx",
-    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourcePublishedAt": "2026-12-22T00:00:00.000Z",
     "sourceUrl": "https://gdpx.semianalysis.com/",
     "unit": "USD_PER_TASK"
   },
@@ -126,8 +126,8 @@
     "cost": 88.15,
     "costType": "AGENT_TASK",
     "evidenceIds": [
-      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
+      "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
+      "sha256:1dd1c7bc1078963be91bde2f4316f7211fce9a2232bd09e1f714b966d1ac5ea4"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:claude-fable-5-2",
@@ -140,7 +140,7 @@
       "profileId": "anthropic-claude-fable-5-2-max",
       "rawName": "Claude Fable 5.2"
     },
-    "observedAt": "2026-12-22T02:08:17.399Z",
+    "observedAt": "2026-12-23T06:57:17.063Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -153,29 +153,29 @@
     },
     "provenance": {
       "cost": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.overall[\"claude-fable-5-2\"].costPerTask",
         "method": "EMBEDDED_JSON"
       },
       "model.rawName": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[0].name",
         "method": "EMBEDDED_JSON"
       },
       "profile.effort": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[0].reasoning = \"Max\"",
         "method": "EMBEDDED_JSON"
       },
       "profile.harness": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[0].harness",
         "method": "EMBEDDED_JSON"
       }
     },
     "schemaVersion": "cost-record-v1",
     "sourceId": "semianalysis-gdpx",
-    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourcePublishedAt": "2026-12-22T00:00:00.000Z",
     "sourceUrl": "https://gdpx.semianalysis.com/",
     "unit": "USD_PER_TASK"
   },
@@ -186,8 +186,8 @@
     "cost": 3.98,
     "costType": "AGENT_TASK",
     "evidenceIds": [
-      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
+      "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
+      "sha256:1dd1c7bc1078963be91bde2f4316f7211fce9a2232bd09e1f714b966d1ac5ea4"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:claude-haiku-5-5",
@@ -200,7 +200,7 @@
       "profileId": "anthropic-claude-haiku-5-5-max",
       "rawName": "Claude Haiku 5.5"
     },
-    "observedAt": "2026-12-22T02:08:17.399Z",
+    "observedAt": "2026-12-23T06:57:17.063Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -213,29 +213,29 @@
     },
     "provenance": {
       "cost": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.overall[\"claude-haiku-5-5\"].costPerTask",
         "method": "EMBEDDED_JSON"
       },
       "model.rawName": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[10].name",
         "method": "EMBEDDED_JSON"
       },
       "profile.effort": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[10].reasoning = \"Max\"",
         "method": "EMBEDDED_JSON"
       },
       "profile.harness": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[10].harness",
         "method": "EMBEDDED_JSON"
       }
     },
     "schemaVersion": "cost-record-v1",
     "sourceId": "semianalysis-gdpx",
-    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourcePublishedAt": "2026-12-22T00:00:00.000Z",
     "sourceUrl": "https://gdpx.semianalysis.com/",
     "unit": "USD_PER_TASK"
   },
@@ -246,8 +246,8 @@
     "cost": 51.87,
     "costType": "AGENT_TASK",
     "evidenceIds": [
-      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
+      "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
+      "sha256:1dd1c7bc1078963be91bde2f4316f7211fce9a2232bd09e1f714b966d1ac5ea4"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:claude-opus-5-5",
@@ -260,7 +260,7 @@
       "profileId": "anthropic-claude-opus-5-5-max",
       "rawName": "Claude Opus 5.5"
     },
-    "observedAt": "2026-12-22T02:08:17.399Z",
+    "observedAt": "2026-12-23T06:57:17.063Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -273,29 +273,29 @@
     },
     "provenance": {
       "cost": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.overall[\"claude-opus-5-5\"].costPerTask",
         "method": "EMBEDDED_JSON"
       },
       "model.rawName": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[2].name",
         "method": "EMBEDDED_JSON"
       },
       "profile.effort": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[2].reasoning = \"Max\"",
         "method": "EMBEDDED_JSON"
       },
       "profile.harness": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[2].harness",
         "method": "EMBEDDED_JSON"
       }
     },
     "schemaVersion": "cost-record-v1",
     "sourceId": "semianalysis-gdpx",
-    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourcePublishedAt": "2026-12-22T00:00:00.000Z",
     "sourceUrl": "https://gdpx.semianalysis.com/",
     "unit": "USD_PER_TASK"
   },
@@ -306,8 +306,8 @@
     "cost": 48.36,
     "costType": "AGENT_TASK",
     "evidenceIds": [
-      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
+      "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
+      "sha256:1dd1c7bc1078963be91bde2f4316f7211fce9a2232bd09e1f714b966d1ac5ea4"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:claude-opus-5-6",
@@ -320,7 +320,7 @@
       "profileId": "anthropic-claude-opus-5-6-max",
       "rawName": "Claude Opus 5.6"
     },
-    "observedAt": "2026-12-22T02:08:17.399Z",
+    "observedAt": "2026-12-23T06:57:17.063Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -333,29 +333,29 @@
     },
     "provenance": {
       "cost": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.overall[\"claude-opus-5-6\"].costPerTask",
         "method": "EMBEDDED_JSON"
       },
       "model.rawName": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-        "locator": "$.models[36].name",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
+        "locator": "$.models[37].name",
         "method": "EMBEDDED_JSON"
       },
       "profile.effort": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-        "locator": "$.models[36].reasoning = \"Max\"",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
+        "locator": "$.models[37].reasoning = \"Max\"",
         "method": "EMBEDDED_JSON"
       },
       "profile.harness": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-        "locator": "$.models[36].harness",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
+        "locator": "$.models[37].harness",
         "method": "EMBEDDED_JSON"
       }
     },
     "schemaVersion": "cost-record-v1",
     "sourceId": "semianalysis-gdpx",
-    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourcePublishedAt": "2026-12-22T00:00:00.000Z",
     "sourceUrl": "https://gdpx.semianalysis.com/",
     "unit": "USD_PER_TASK"
   },
@@ -366,8 +366,8 @@
     "cost": 45.27,
     "costType": "AGENT_TASK",
     "evidenceIds": [
-      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
+      "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
+      "sha256:1dd1c7bc1078963be91bde2f4316f7211fce9a2232bd09e1f714b966d1ac5ea4"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:claude-sonnet-5-5",
@@ -380,7 +380,7 @@
       "profileId": "anthropic-claude-sonnet-5-5-max",
       "rawName": "Claude Sonnet 5.5"
     },
-    "observedAt": "2026-12-22T02:08:17.399Z",
+    "observedAt": "2026-12-23T06:57:17.063Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -393,29 +393,29 @@
     },
     "provenance": {
       "cost": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.overall[\"claude-sonnet-5-5\"].costPerTask",
         "method": "EMBEDDED_JSON"
       },
       "model.rawName": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[7].name",
         "method": "EMBEDDED_JSON"
       },
       "profile.effort": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[7].reasoning = \"Max\"",
         "method": "EMBEDDED_JSON"
       },
       "profile.harness": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[7].harness",
         "method": "EMBEDDED_JSON"
       }
     },
     "schemaVersion": "cost-record-v1",
     "sourceId": "semianalysis-gdpx",
-    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourcePublishedAt": "2026-12-22T00:00:00.000Z",
     "sourceUrl": "https://gdpx.semianalysis.com/",
     "unit": "USD_PER_TASK"
   },
@@ -426,8 +426,8 @@
     "cost": 28.27,
     "costType": "AGENT_TASK",
     "evidenceIds": [
-      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
+      "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
+      "sha256:1dd1c7bc1078963be91bde2f4316f7211fce9a2232bd09e1f714b966d1ac5ea4"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:claude-sonnet-5-6",
@@ -440,7 +440,7 @@
       "profileId": "anthropic-claude-sonnet-5-6-max",
       "rawName": "Claude Sonnet 5.6"
     },
-    "observedAt": "2026-12-22T02:08:17.399Z",
+    "observedAt": "2026-12-23T06:57:17.063Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -453,29 +453,29 @@
     },
     "provenance": {
       "cost": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.overall[\"claude-sonnet-5-6\"].costPerTask",
         "method": "EMBEDDED_JSON"
       },
       "model.rawName": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-        "locator": "$.models[37].name",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
+        "locator": "$.models[38].name",
         "method": "EMBEDDED_JSON"
       },
       "profile.effort": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-        "locator": "$.models[37].reasoning = \"Max\"",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
+        "locator": "$.models[38].reasoning = \"Max\"",
         "method": "EMBEDDED_JSON"
       },
       "profile.harness": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-        "locator": "$.models[37].harness",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
+        "locator": "$.models[38].harness",
         "method": "EMBEDDED_JSON"
       }
     },
     "schemaVersion": "cost-record-v1",
     "sourceId": "semianalysis-gdpx",
-    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourcePublishedAt": "2026-12-22T00:00:00.000Z",
     "sourceUrl": "https://gdpx.semianalysis.com/",
     "unit": "USD_PER_TASK"
   },
@@ -486,8 +486,8 @@
     "cost": 0.94,
     "costType": "AGENT_TASK",
     "evidenceIds": [
-      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
+      "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
+      "sha256:1dd1c7bc1078963be91bde2f4316f7211fce9a2232bd09e1f714b966d1ac5ea4"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:deepseek-4-1-flash",
@@ -500,7 +500,7 @@
       "profileId": "deepseek-deepseek-v4-1-flash-1017-default",
       "rawName": "DeepSeek 4.1 Flash 1017"
     },
-    "observedAt": "2026-12-22T02:08:17.399Z",
+    "observedAt": "2026-12-23T06:57:17.063Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -513,29 +513,29 @@
     },
     "provenance": {
       "cost": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.overall[\"deepseek-4-1-flash\"].costPerTask",
         "method": "EMBEDDED_JSON"
       },
       "model.rawName": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[16].name",
         "method": "EMBEDDED_JSON"
       },
       "profile.effort": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[16].reasoning = \"Highest\"",
         "method": "EMBEDDED_JSON"
       },
       "profile.harness": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[16].harness",
         "method": "EMBEDDED_JSON"
       }
     },
     "schemaVersion": "cost-record-v1",
     "sourceId": "semianalysis-gdpx",
-    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourcePublishedAt": "2026-12-22T00:00:00.000Z",
     "sourceUrl": "https://gdpx.semianalysis.com/",
     "unit": "USD_PER_TASK"
   },
@@ -546,8 +546,8 @@
     "cost": 1.32,
     "costType": "AGENT_TASK",
     "evidenceIds": [
-      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
+      "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
+      "sha256:1dd1c7bc1078963be91bde2f4316f7211fce9a2232bd09e1f714b966d1ac5ea4"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:deepseek-4-1-flash-1214",
@@ -560,7 +560,7 @@
       "profileId": "deepseek-deepseek-v4-1-flash-1214-max",
       "rawName": "DeepSeek 4.1 Flash 1214"
     },
-    "observedAt": "2026-12-22T02:08:17.399Z",
+    "observedAt": "2026-12-23T06:57:17.063Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -573,29 +573,29 @@
     },
     "provenance": {
       "cost": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.overall[\"deepseek-4-1-flash-1214\"].costPerTask",
         "method": "EMBEDDED_JSON"
       },
       "model.rawName": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-        "locator": "$.models[34].name",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
+        "locator": "$.models[35].name",
         "method": "EMBEDDED_JSON"
       },
       "profile.effort": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-        "locator": "$.models[34].reasoning = \"Max\"",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
+        "locator": "$.models[35].reasoning = \"Max\"",
         "method": "EMBEDDED_JSON"
       },
       "profile.harness": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-        "locator": "$.models[34].harness",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
+        "locator": "$.models[35].harness",
         "method": "EMBEDDED_JSON"
       }
     },
     "schemaVersion": "cost-record-v1",
     "sourceId": "semianalysis-gdpx",
-    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourcePublishedAt": "2026-12-22T00:00:00.000Z",
     "sourceUrl": "https://gdpx.semianalysis.com/",
     "unit": "USD_PER_TASK"
   },
@@ -606,8 +606,8 @@
     "cost": 12.79,
     "costType": "AGENT_TASK",
     "evidenceIds": [
-      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
+      "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
+      "sha256:1dd1c7bc1078963be91bde2f4316f7211fce9a2232bd09e1f714b966d1ac5ea4"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:gemini-4-argon",
@@ -620,7 +620,7 @@
       "profileId": "google-gemini-4-argon-high",
       "rawName": "Gemini 4 Argon"
     },
-    "observedAt": "2026-12-22T02:08:17.399Z",
+    "observedAt": "2026-12-23T06:57:17.063Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -633,29 +633,29 @@
     },
     "provenance": {
       "cost": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.overall[\"gemini-4-argon\"].costPerTask",
         "method": "EMBEDDED_JSON"
       },
       "model.rawName": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[5].name",
         "method": "EMBEDDED_JSON"
       },
       "profile.effort": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[5].reasoning = \"High\"",
         "method": "EMBEDDED_JSON"
       },
       "profile.harness": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[5].harness",
         "method": "EMBEDDED_JSON"
       }
     },
     "schemaVersion": "cost-record-v1",
     "sourceId": "semianalysis-gdpx",
-    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourcePublishedAt": "2026-12-22T00:00:00.000Z",
     "sourceUrl": "https://gdpx.semianalysis.com/",
     "unit": "USD_PER_TASK"
   },
@@ -666,8 +666,8 @@
     "cost": 16.29,
     "costType": "AGENT_TASK",
     "evidenceIds": [
-      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
+      "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
+      "sha256:1dd1c7bc1078963be91bde2f4316f7211fce9a2232bd09e1f714b966d1ac5ea4"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:gemini-4-carbon",
@@ -680,7 +680,7 @@
       "profileId": "google-gemini-4-carbon-high",
       "rawName": "Gemini 4 Carbon"
     },
-    "observedAt": "2026-12-22T02:08:17.399Z",
+    "observedAt": "2026-12-23T06:57:17.063Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -693,29 +693,29 @@
     },
     "provenance": {
       "cost": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.overall[\"gemini-4-carbon\"].costPerTask",
         "method": "EMBEDDED_JSON"
       },
       "model.rawName": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[9].name",
         "method": "EMBEDDED_JSON"
       },
       "profile.effort": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[9].reasoning = \"High\"",
         "method": "EMBEDDED_JSON"
       },
       "profile.harness": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[9].harness",
         "method": "EMBEDDED_JSON"
       }
     },
     "schemaVersion": "cost-record-v1",
     "sourceId": "semianalysis-gdpx",
-    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourcePublishedAt": "2026-12-22T00:00:00.000Z",
     "sourceUrl": "https://gdpx.semianalysis.com/",
     "unit": "USD_PER_TASK"
   },
@@ -726,8 +726,8 @@
     "cost": 29.04,
     "costType": "AGENT_TASK",
     "evidenceIds": [
-      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
+      "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
+      "sha256:1dd1c7bc1078963be91bde2f4316f7211fce9a2232bd09e1f714b966d1ac5ea4"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:gemini-4-neon",
@@ -740,7 +740,7 @@
       "profileId": "google-gemini-4-neon-xhigh",
       "rawName": "Gemini 4 Neon"
     },
-    "observedAt": "2026-12-22T02:08:17.399Z",
+    "observedAt": "2026-12-23T06:57:17.063Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -753,29 +753,29 @@
     },
     "provenance": {
       "cost": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.overall[\"gemini-4-neon\"].costPerTask",
         "method": "EMBEDDED_JSON"
       },
       "model.rawName": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[25].name",
         "method": "EMBEDDED_JSON"
       },
       "profile.effort": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[25].reasoning = \"XHigh\"",
         "method": "EMBEDDED_JSON"
       },
       "profile.harness": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[25].harness",
         "method": "EMBEDDED_JSON"
       }
     },
     "schemaVersion": "cost-record-v1",
     "sourceId": "semianalysis-gdpx",
-    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourcePublishedAt": "2026-12-22T00:00:00.000Z",
     "sourceUrl": "https://gdpx.semianalysis.com/",
     "unit": "USD_PER_TASK"
   },
@@ -786,8 +786,8 @@
     "cost": 11.85,
     "costType": "AGENT_TASK",
     "evidenceIds": [
-      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
+      "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
+      "sha256:1dd1c7bc1078963be91bde2f4316f7211fce9a2232bd09e1f714b966d1ac5ea4"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:glm-5-3",
@@ -800,7 +800,7 @@
       "profileId": null,
       "rawName": "GLM 5.3"
     },
-    "observedAt": "2026-12-22T02:08:17.399Z",
+    "observedAt": "2026-12-23T06:57:17.063Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -813,29 +813,29 @@
     },
     "provenance": {
       "cost": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.overall[\"glm-5-3\"].costPerTask",
         "method": "EMBEDDED_JSON"
       },
       "model.rawName": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[20].name",
         "method": "EMBEDDED_JSON"
       },
       "profile.effort": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[20].reasoning = \"Max\"",
         "method": "EMBEDDED_JSON"
       },
       "profile.harness": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[20].harness",
         "method": "EMBEDDED_JSON"
       }
     },
     "schemaVersion": "cost-record-v1",
     "sourceId": "semianalysis-gdpx",
-    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourcePublishedAt": "2026-12-22T00:00:00.000Z",
     "sourceUrl": "https://gdpx.semianalysis.com/",
     "unit": "USD_PER_TASK"
   },
@@ -846,8 +846,8 @@
     "cost": 9.8,
     "costType": "AGENT_TASK",
     "evidenceIds": [
-      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
+      "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
+      "sha256:1dd1c7bc1078963be91bde2f4316f7211fce9a2232bd09e1f714b966d1ac5ea4"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:gpt-6-1-sol",
@@ -860,7 +860,7 @@
       "profileId": "openai-gpt-6-1-sol-max",
       "rawName": "GPT 6.1 Sol"
     },
-    "observedAt": "2026-12-22T02:08:17.399Z",
+    "observedAt": "2026-12-23T06:57:17.063Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -873,29 +873,29 @@
     },
     "provenance": {
       "cost": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.overall[\"gpt-6-1-sol\"].costPerTask",
         "method": "EMBEDDED_JSON"
       },
       "model.rawName": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[6].name",
         "method": "EMBEDDED_JSON"
       },
       "profile.effort": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[6].reasoning = \"Max\"",
         "method": "EMBEDDED_JSON"
       },
       "profile.harness": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[6].harness",
         "method": "EMBEDDED_JSON"
       }
     },
     "schemaVersion": "cost-record-v1",
     "sourceId": "semianalysis-gdpx",
-    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourcePublishedAt": "2026-12-22T00:00:00.000Z",
     "sourceUrl": "https://gdpx.semianalysis.com/",
     "unit": "USD_PER_TASK"
   },
@@ -906,8 +906,8 @@
     "cost": 15.02,
     "costType": "AGENT_TASK",
     "evidenceIds": [
-      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
+      "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
+      "sha256:1dd1c7bc1078963be91bde2f4316f7211fce9a2232bd09e1f714b966d1ac5ea4"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:gpt-6-1-terra",
@@ -920,7 +920,7 @@
       "profileId": "openai-gpt-6-1-terra-max",
       "rawName": "GPT 6.1 Terra"
     },
-    "observedAt": "2026-12-22T02:08:17.399Z",
+    "observedAt": "2026-12-23T06:57:17.063Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -933,29 +933,29 @@
     },
     "provenance": {
       "cost": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.overall[\"gpt-6-1-terra\"].costPerTask",
         "method": "EMBEDDED_JSON"
       },
       "model.rawName": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[13].name",
         "method": "EMBEDDED_JSON"
       },
       "profile.effort": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[13].reasoning = \"Max\"",
         "method": "EMBEDDED_JSON"
       },
       "profile.harness": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[13].harness",
         "method": "EMBEDDED_JSON"
       }
     },
     "schemaVersion": "cost-record-v1",
     "sourceId": "semianalysis-gdpx",
-    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourcePublishedAt": "2026-12-22T00:00:00.000Z",
     "sourceUrl": "https://gdpx.semianalysis.com/",
     "unit": "USD_PER_TASK"
   },
@@ -966,8 +966,8 @@
     "cost": 46.76,
     "costType": "AGENT_TASK",
     "evidenceIds": [
-      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
+      "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
+      "sha256:1dd1c7bc1078963be91bde2f4316f7211fce9a2232bd09e1f714b966d1ac5ea4"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:gpt-6-2-astra",
@@ -980,7 +980,7 @@
       "profileId": "openai-gpt-6-2-astra-max",
       "rawName": "GPT 6.2 Astra"
     },
-    "observedAt": "2026-12-22T02:08:17.399Z",
+    "observedAt": "2026-12-23T06:57:17.063Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -993,29 +993,29 @@
     },
     "provenance": {
       "cost": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.overall[\"gpt-6-2-astra\"].costPerTask",
         "method": "EMBEDDED_JSON"
       },
       "model.rawName": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[21].name",
         "method": "EMBEDDED_JSON"
       },
       "profile.effort": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[21].reasoning = \"Max\"",
         "method": "EMBEDDED_JSON"
       },
       "profile.harness": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[21].harness",
         "method": "EMBEDDED_JSON"
       }
     },
     "schemaVersion": "cost-record-v1",
     "sourceId": "semianalysis-gdpx",
-    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourcePublishedAt": "2026-12-22T00:00:00.000Z",
     "sourceUrl": "https://gdpx.semianalysis.com/",
     "unit": "USD_PER_TASK"
   },
@@ -1026,8 +1026,8 @@
     "cost": 9.22,
     "costType": "AGENT_TASK",
     "evidenceIds": [
-      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
+      "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
+      "sha256:1dd1c7bc1078963be91bde2f4316f7211fce9a2232bd09e1f714b966d1ac5ea4"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:gpt-6-2-sol",
@@ -1040,7 +1040,7 @@
       "profileId": "openai-gpt-6-2-sol-max",
       "rawName": "GPT 6.2 Sol"
     },
-    "observedAt": "2026-12-22T02:08:17.399Z",
+    "observedAt": "2026-12-23T06:57:17.063Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -1053,29 +1053,29 @@
     },
     "provenance": {
       "cost": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.overall[\"gpt-6-2-sol\"].costPerTask",
         "method": "EMBEDDED_JSON"
       },
       "model.rawName": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[22].name",
         "method": "EMBEDDED_JSON"
       },
       "profile.effort": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[22].reasoning = \"Max\"",
         "method": "EMBEDDED_JSON"
       },
       "profile.harness": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[22].harness",
         "method": "EMBEDDED_JSON"
       }
     },
     "schemaVersion": "cost-record-v1",
     "sourceId": "semianalysis-gdpx",
-    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourcePublishedAt": "2026-12-22T00:00:00.000Z",
     "sourceUrl": "https://gdpx.semianalysis.com/",
     "unit": "USD_PER_TASK"
   },
@@ -1086,8 +1086,8 @@
     "cost": 117.89,
     "costType": "AGENT_TASK",
     "evidenceIds": [
-      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
+      "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
+      "sha256:1dd1c7bc1078963be91bde2f4316f7211fce9a2232bd09e1f714b966d1ac5ea4"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:gpt-6-3-astra",
@@ -1100,7 +1100,7 @@
       "profileId": "openai-gpt-6-3-astra-persistent",
       "rawName": "GPT 6.3 Astra"
     },
-    "observedAt": "2026-12-22T02:08:17.399Z",
+    "observedAt": "2026-12-23T06:57:17.063Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -1113,29 +1113,29 @@
     },
     "provenance": {
       "cost": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.overall[\"gpt-6-3-astra\"].costPerTask",
         "method": "EMBEDDED_JSON"
       },
       "model.rawName": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-        "locator": "$.models[32].name",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
+        "locator": "$.models[33].name",
         "method": "EMBEDDED_JSON"
       },
       "profile.effort": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-        "locator": "$.models[32].reasoning = \"Persistent\"",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
+        "locator": "$.models[33].reasoning = \"Persistent\"",
         "method": "EMBEDDED_JSON"
       },
       "profile.harness": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-        "locator": "$.models[32].harness",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
+        "locator": "$.models[33].harness",
         "method": "EMBEDDED_JSON"
       }
     },
     "schemaVersion": "cost-record-v1",
     "sourceId": "semianalysis-gdpx",
-    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourcePublishedAt": "2026-12-22T00:00:00.000Z",
     "sourceUrl": "https://gdpx.semianalysis.com/",
     "unit": "USD_PER_TASK"
   },
@@ -1146,8 +1146,8 @@
     "cost": 54.53,
     "costType": "AGENT_TASK",
     "evidenceIds": [
-      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
+      "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
+      "sha256:1dd1c7bc1078963be91bde2f4316f7211fce9a2232bd09e1f714b966d1ac5ea4"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:gpt-6-astra",
@@ -1160,7 +1160,7 @@
       "profileId": "openai-gpt-6-astra-max",
       "rawName": "GPT-6 Astra"
     },
-    "observedAt": "2026-12-22T02:08:17.399Z",
+    "observedAt": "2026-12-23T06:57:17.063Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -1173,29 +1173,29 @@
     },
     "provenance": {
       "cost": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.overall[\"gpt-6-astra\"].costPerTask",
         "method": "EMBEDDED_JSON"
       },
       "model.rawName": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[4].name",
         "method": "EMBEDDED_JSON"
       },
       "profile.effort": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[4].reasoning = \"Max\"",
         "method": "EMBEDDED_JSON"
       },
       "profile.harness": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[4].harness",
         "method": "EMBEDDED_JSON"
       }
     },
     "schemaVersion": "cost-record-v1",
     "sourceId": "semianalysis-gdpx",
-    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourcePublishedAt": "2026-12-22T00:00:00.000Z",
     "sourceUrl": "https://gdpx.semianalysis.com/",
     "unit": "USD_PER_TASK"
   },
@@ -1206,8 +1206,8 @@
     "cost": 0.92,
     "costType": "AGENT_TASK",
     "evidenceIds": [
-      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
+      "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
+      "sha256:1dd1c7bc1078963be91bde2f4316f7211fce9a2232bd09e1f714b966d1ac5ea4"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:gpt-6-luna",
@@ -1220,7 +1220,7 @@
       "profileId": "openai-gpt-6-luna-max",
       "rawName": "GPT-6 Luna"
     },
-    "observedAt": "2026-12-22T02:08:17.399Z",
+    "observedAt": "2026-12-23T06:57:17.063Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -1233,29 +1233,29 @@
     },
     "provenance": {
       "cost": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.overall[\"gpt-6-luna\"].costPerTask",
         "method": "EMBEDDED_JSON"
       },
       "model.rawName": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[3].name",
         "method": "EMBEDDED_JSON"
       },
       "profile.effort": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[3].reasoning = \"Max\"",
         "method": "EMBEDDED_JSON"
       },
       "profile.harness": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[3].harness",
         "method": "EMBEDDED_JSON"
       }
     },
     "schemaVersion": "cost-record-v1",
     "sourceId": "semianalysis-gdpx",
-    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourcePublishedAt": "2026-12-22T00:00:00.000Z",
     "sourceUrl": "https://gdpx.semianalysis.com/",
     "unit": "USD_PER_TASK"
   },
@@ -1266,8 +1266,8 @@
     "cost": 16.34,
     "costType": "AGENT_TASK",
     "evidenceIds": [
-      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
+      "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
+      "sha256:1dd1c7bc1078963be91bde2f4316f7211fce9a2232bd09e1f714b966d1ac5ea4"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:grok-4-7",
@@ -1280,7 +1280,7 @@
       "profileId": "xai-grok-4-7-xhigh",
       "rawName": "Grok 4.7"
     },
-    "observedAt": "2026-12-22T02:08:17.399Z",
+    "observedAt": "2026-12-23T06:57:17.063Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -1293,29 +1293,29 @@
     },
     "provenance": {
       "cost": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.overall[\"grok-4-7\"].costPerTask",
         "method": "EMBEDDED_JSON"
       },
       "model.rawName": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[14].name",
         "method": "EMBEDDED_JSON"
       },
       "profile.effort": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[14].reasoning = \"xHigh\"",
         "method": "EMBEDDED_JSON"
       },
       "profile.harness": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[14].harness",
         "method": "EMBEDDED_JSON"
       }
     },
     "schemaVersion": "cost-record-v1",
     "sourceId": "semianalysis-gdpx",
-    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourcePublishedAt": "2026-12-22T00:00:00.000Z",
     "sourceUrl": "https://gdpx.semianalysis.com/",
     "unit": "USD_PER_TASK"
   },
@@ -1326,8 +1326,8 @@
     "cost": 6.7,
     "costType": "AGENT_TASK",
     "evidenceIds": [
-      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
+      "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
+      "sha256:1dd1c7bc1078963be91bde2f4316f7211fce9a2232bd09e1f714b966d1ac5ea4"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:inkling",
@@ -1340,7 +1340,7 @@
       "profileId": "thinking-machines-inkling-default",
       "rawName": "Inkling"
     },
-    "observedAt": "2026-12-22T02:08:17.399Z",
+    "observedAt": "2026-12-23T06:57:17.063Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -1353,29 +1353,29 @@
     },
     "provenance": {
       "cost": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.overall[\"inkling\"].costPerTask",
         "method": "EMBEDDED_JSON"
       },
       "model.rawName": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[8].name",
         "method": "EMBEDDED_JSON"
       },
       "profile.effort": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[8].reasoning = \"Highest\"",
         "method": "EMBEDDED_JSON"
       },
       "profile.harness": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[8].harness",
         "method": "EMBEDDED_JSON"
       }
     },
     "schemaVersion": "cost-record-v1",
     "sourceId": "semianalysis-gdpx",
-    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourcePublishedAt": "2026-12-22T00:00:00.000Z",
     "sourceUrl": "https://gdpx.semianalysis.com/",
     "unit": "USD_PER_TASK"
   },
@@ -1386,8 +1386,8 @@
     "cost": 28.38,
     "costType": "AGENT_TASK",
     "evidenceIds": [
-      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
+      "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
+      "sha256:1dd1c7bc1078963be91bde2f4316f7211fce9a2232bd09e1f714b966d1ac5ea4"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:kimi-k3",
@@ -1400,7 +1400,7 @@
       "profileId": "moonshot-kimi-k3-default",
       "rawName": "Kimi K3"
     },
-    "observedAt": "2026-12-22T02:08:17.399Z",
+    "observedAt": "2026-12-23T06:57:17.063Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -1413,29 +1413,29 @@
     },
     "provenance": {
       "cost": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.overall[\"kimi-k3\"].costPerTask",
         "method": "EMBEDDED_JSON"
       },
       "model.rawName": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[17].name",
         "method": "EMBEDDED_JSON"
       },
       "profile.effort": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[17].reasoning = \"Highest\"",
         "method": "EMBEDDED_JSON"
       },
       "profile.harness": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[17].harness",
         "method": "EMBEDDED_JSON"
       }
     },
     "schemaVersion": "cost-record-v1",
     "sourceId": "semianalysis-gdpx",
-    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourcePublishedAt": "2026-12-22T00:00:00.000Z",
     "sourceUrl": "https://gdpx.semianalysis.com/",
     "unit": "USD_PER_TASK"
   },
@@ -1446,8 +1446,8 @@
     "cost": 19.83,
     "costType": "AGENT_TASK",
     "evidenceIds": [
-      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
+      "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
+      "sha256:1dd1c7bc1078963be91bde2f4316f7211fce9a2232bd09e1f714b966d1ac5ea4"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:kimi-k3-1-pro",
@@ -1460,7 +1460,7 @@
       "profileId": "moonshot-kimi-k3-1-pro-max",
       "rawName": "Kimi K3.1 Pro"
     },
-    "observedAt": "2026-12-22T02:08:17.399Z",
+    "observedAt": "2026-12-23T06:57:17.063Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -1473,29 +1473,29 @@
     },
     "provenance": {
       "cost": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.overall[\"kimi-k3-1-pro\"].costPerTask",
         "method": "EMBEDDED_JSON"
       },
       "model.rawName": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[24].name",
         "method": "EMBEDDED_JSON"
       },
       "profile.effort": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[24].reasoning = \"Max\"",
         "method": "EMBEDDED_JSON"
       },
       "profile.harness": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[24].harness",
         "method": "EMBEDDED_JSON"
       }
     },
     "schemaVersion": "cost-record-v1",
     "sourceId": "semianalysis-gdpx",
-    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourcePublishedAt": "2026-12-22T00:00:00.000Z",
     "sourceUrl": "https://gdpx.semianalysis.com/",
     "unit": "USD_PER_TASK"
   },
@@ -1506,8 +1506,8 @@
     "cost": 1.61,
     "costType": "AGENT_TASK",
     "evidenceIds": [
-      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
+      "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
+      "sha256:1dd1c7bc1078963be91bde2f4316f7211fce9a2232bd09e1f714b966d1ac5ea4"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:minimax-m3-1-flash",
@@ -1520,7 +1520,7 @@
       "profileId": "minimax-minimax-m3-1-flash-default",
       "rawName": "MiniMax M3.1 Flash"
     },
-    "observedAt": "2026-12-22T02:08:17.399Z",
+    "observedAt": "2026-12-23T06:57:17.063Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -1533,29 +1533,29 @@
     },
     "provenance": {
       "cost": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.overall[\"minimax-m3-1-flash\"].costPerTask",
         "method": "EMBEDDED_JSON"
       },
       "model.rawName": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[18].name",
         "method": "EMBEDDED_JSON"
       },
       "profile.effort": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[18].reasoning = \"Highest\"",
         "method": "EMBEDDED_JSON"
       },
       "profile.harness": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[18].harness",
         "method": "EMBEDDED_JSON"
       }
     },
     "schemaVersion": "cost-record-v1",
     "sourceId": "semianalysis-gdpx",
-    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourcePublishedAt": "2026-12-22T00:00:00.000Z",
     "sourceUrl": "https://gdpx.semianalysis.com/",
     "unit": "USD_PER_TASK"
   },
@@ -1566,8 +1566,8 @@
     "cost": 7.18,
     "costType": "AGENT_TASK",
     "evidenceIds": [
-      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
+      "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
+      "sha256:1dd1c7bc1078963be91bde2f4316f7211fce9a2232bd09e1f714b966d1ac5ea4"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:minimax-m4",
@@ -1580,7 +1580,7 @@
       "profileId": "minimax-minimax-m4-max",
       "rawName": "MiniMax M4"
     },
-    "observedAt": "2026-12-22T02:08:17.399Z",
+    "observedAt": "2026-12-23T06:57:17.063Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -1593,29 +1593,29 @@
     },
     "provenance": {
       "cost": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.overall[\"minimax-m4\"].costPerTask",
         "method": "EMBEDDED_JSON"
       },
       "model.rawName": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-        "locator": "$.models[31].name",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
+        "locator": "$.models[32].name",
         "method": "EMBEDDED_JSON"
       },
       "profile.effort": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-        "locator": "$.models[31].reasoning = \"Max\"",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
+        "locator": "$.models[32].reasoning = \"Max\"",
         "method": "EMBEDDED_JSON"
       },
       "profile.harness": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-        "locator": "$.models[31].harness",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
+        "locator": "$.models[32].harness",
         "method": "EMBEDDED_JSON"
       }
     },
     "schemaVersion": "cost-record-v1",
     "sourceId": "semianalysis-gdpx",
-    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourcePublishedAt": "2026-12-22T00:00:00.000Z",
     "sourceUrl": "https://gdpx.semianalysis.com/",
     "unit": "USD_PER_TASK"
   },
@@ -1626,8 +1626,8 @@
     "cost": 4.35,
     "costType": "AGENT_TASK",
     "evidenceIds": [
-      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
+      "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
+      "sha256:1dd1c7bc1078963be91bde2f4316f7211fce9a2232bd09e1f714b966d1ac5ea4"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:muse-spark-open",
@@ -1640,7 +1640,7 @@
       "profileId": "meta-muse-spark-open-default",
       "rawName": "Muse Spark Open"
     },
-    "observedAt": "2026-12-22T02:08:17.399Z",
+    "observedAt": "2026-12-23T06:57:17.063Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -1653,29 +1653,29 @@
     },
     "provenance": {
       "cost": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.overall[\"muse-spark-open\"].costPerTask",
         "method": "EMBEDDED_JSON"
       },
       "model.rawName": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[15].name",
         "method": "EMBEDDED_JSON"
       },
       "profile.effort": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[15].reasoning = \"Highest\"",
         "method": "EMBEDDED_JSON"
       },
       "profile.harness": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[15].harness",
         "method": "EMBEDDED_JSON"
       }
     },
     "schemaVersion": "cost-record-v1",
     "sourceId": "semianalysis-gdpx",
-    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourcePublishedAt": "2026-12-22T00:00:00.000Z",
     "sourceUrl": "https://gdpx.semianalysis.com/",
     "unit": "USD_PER_TASK"
   },
@@ -1686,8 +1686,8 @@
     "cost": 15.63,
     "costType": "AGENT_TASK",
     "evidenceIds": [
-      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
+      "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
+      "sha256:1dd1c7bc1078963be91bde2f4316f7211fce9a2232bd09e1f714b966d1ac5ea4"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:muse-wonder",
@@ -1700,7 +1700,7 @@
       "profileId": "meta-muse-wonder-default",
       "rawName": "Muse Wonder"
     },
-    "observedAt": "2026-12-22T02:08:17.399Z",
+    "observedAt": "2026-12-23T06:57:17.063Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -1713,29 +1713,29 @@
     },
     "provenance": {
       "cost": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.overall[\"muse-wonder\"].costPerTask",
         "method": "EMBEDDED_JSON"
       },
       "model.rawName": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[11].name",
         "method": "EMBEDDED_JSON"
       },
       "profile.effort": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[11].reasoning = \"Highest\"",
         "method": "EMBEDDED_JSON"
       },
       "profile.harness": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[11].harness",
         "method": "EMBEDDED_JSON"
       }
     },
     "schemaVersion": "cost-record-v1",
     "sourceId": "semianalysis-gdpx",
-    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourcePublishedAt": "2026-12-22T00:00:00.000Z",
     "sourceUrl": "https://gdpx.semianalysis.com/",
     "unit": "USD_PER_TASK"
   },
@@ -1746,8 +1746,8 @@
     "cost": 11.53,
     "costType": "AGENT_TASK",
     "evidenceIds": [
-      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
+      "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
+      "sha256:1dd1c7bc1078963be91bde2f4316f7211fce9a2232bd09e1f714b966d1ac5ea4"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:qwen-3-8-max",
@@ -1760,7 +1760,7 @@
       "profileId": "alibaba-qwen3-8-max-default",
       "rawName": "Qwen 3.8 Max"
     },
-    "observedAt": "2026-12-22T02:08:17.399Z",
+    "observedAt": "2026-12-23T06:57:17.063Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -1773,29 +1773,29 @@
     },
     "provenance": {
       "cost": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.overall[\"qwen-3-8-max\"].costPerTask",
         "method": "EMBEDDED_JSON"
       },
       "model.rawName": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[19].name",
         "method": "EMBEDDED_JSON"
       },
       "profile.effort": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[19].reasoning = \"Highest\"",
         "method": "EMBEDDED_JSON"
       },
       "profile.harness": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[19].harness",
         "method": "EMBEDDED_JSON"
       }
     },
     "schemaVersion": "cost-record-v1",
     "sourceId": "semianalysis-gdpx",
-    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourcePublishedAt": "2026-12-22T00:00:00.000Z",
     "sourceUrl": "https://gdpx.semianalysis.com/",
     "unit": "USD_PER_TASK"
   },
@@ -1806,8 +1806,8 @@
     "cost": 11.72,
     "costType": "AGENT_TASK",
     "evidenceIds": [
-      "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
-      "sha256:68c1460ee0d59b93e8be861f541ac3a4665ea27c7f4315b70080a1a2b94f4eef"
+      "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
+      "sha256:1dd1c7bc1078963be91bde2f4316f7211fce9a2232bd09e1f714b966d1ac5ea4"
     ],
     "exclusionReason": null,
     "id": "semianalysis-gdpx:mean-task-cost:qwen-4-max",
@@ -1820,7 +1820,7 @@
       "profileId": "alibaba-qwen4-max-xhigh",
       "rawName": "Qwen 4 Max"
     },
-    "observedAt": "2026-12-22T02:08:17.399Z",
+    "observedAt": "2026-12-23T06:57:17.063Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 3,
@@ -1833,29 +1833,29 @@
     },
     "provenance": {
       "cost": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.overall[\"qwen-4-max\"].costPerTask",
         "method": "EMBEDDED_JSON"
       },
       "model.rawName": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[23].name",
         "method": "EMBEDDED_JSON"
       },
       "profile.effort": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[23].reasoning = \"XHigh\"",
         "method": "EMBEDDED_JSON"
       },
       "profile.harness": {
-        "evidenceId": "sha256:0e361bcb0100b6fd1f468d332f027b6ba9bf3d59fc540753584a2d00c68dc4e4",
+        "evidenceId": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
         "locator": "$.models[23].harness",
         "method": "EMBEDDED_JSON"
       }
     },
     "schemaVersion": "cost-record-v1",
     "sourceId": "semianalysis-gdpx",
-    "sourcePublishedAt": "2026-12-21T00:00:00.000Z",
+    "sourcePublishedAt": "2026-12-22T00:00:00.000Z",
     "sourceUrl": "https://gdpx.semianalysis.com/",
     "unit": "USD_PER_TASK"
   }

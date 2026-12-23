@@ -1,19 +1,19 @@
 [
   {
-    "artifactPath": "artifacts/sha256/4a/4a5417af322a14ea9a75bc5166ea868199219e66c2ffc1689e9ad2916d458122.html",
-    "byteLength": 763552,
+    "artifactPath": "artifacts/sha256/1e/1e9e41e719c95488500f58bb8a24d3c3c180750efbace2a8ef6f048dc90897eb.html",
+    "byteLength": 779953,
     "finalUrl": "https://surgehq.ai/benchmarks/chartography",
-    "id": "sha256:4a5417af322a14ea9a75bc5166ea868199219e66c2ffc1689e9ad2916d458122",
+    "id": "sha256:1e9e41e719c95488500f58bb8a24d3c3c180750efbace2a8ef6f048dc90897eb",
     "mediaType": "text/html",
     "metadata": {
-      "renderedRows": 47,
+      "renderedRows": 48,
       "scope": "main leaderboard"
     },
     "method": "DOM",
     "requestUrl": "https://surgehq.ai/benchmarks/chartography",
-    "retrievedAt": "2026-12-22T02:07:12.671Z",
+    "retrievedAt": "2026-12-23T06:55:07.040Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:4a5417af322a14ea9a75bc5166ea868199219e66c2ffc1689e9ad2916d458122",
+    "sha256": "sha256:1e9e41e719c95488500f58bb8a24d3c3c180750efbace2a8ef6f048dc90897eb",
     "sourceId": "surge-chartography"
   }
 ]

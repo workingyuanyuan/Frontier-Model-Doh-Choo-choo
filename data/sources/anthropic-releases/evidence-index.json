@@ -1,66 +1,66 @@
 [
   {
-    "artifactPath": "artifacts/sha256/45/4550387d9dd21fae2bdd17c9d8b2d6eb2432eb3986fa7a6b76664d3b9a964076.html",
-    "byteLength": 502746,
+    "artifactPath": "artifacts/sha256/9f/9ffd675ec73e3f4f2589dfb2377331ed39dede695b0ee3473888d6624848e288.html",
+    "byteLength": 502805,
     "finalUrl": "https://www.anthropic.com/claude-opus-5-5",
-    "id": "sha256:4550387d9dd21fae2bdd17c9d8b2d6eb2432eb3986fa7a6b76664d3b9a964076",
+    "id": "sha256:9ffd675ec73e3f4f2589dfb2377331ed39dede695b0ee3473888d6624848e288",
     "mediaType": "text/html",
     "metadata": {
       "scope": "Full official model release HTML; individually reviewed benchmark charts"
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://www.anthropic.com/claude-opus-5-5",
-    "retrievedAt": "2026-12-22T02:07:55.223Z",
+    "retrievedAt": "2026-12-23T06:56:31.780Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:4550387d9dd21fae2bdd17c9d8b2d6eb2432eb3986fa7a6b76664d3b9a964076",
+    "sha256": "sha256:9ffd675ec73e3f4f2589dfb2377331ed39dede695b0ee3473888d6624848e288",
     "sourceId": "anthropic-releases"
   },
   {
-    "artifactPath": "artifacts/sha256/d3/d33c0844f372f049357b4c68eb510a1cced9cd550601bfa38c5a14639aec9b1c.html",
-    "byteLength": 340300,
+    "artifactPath": "artifacts/sha256/70/701e54277d04a19aed3bb0b08ad1e5740d6862730f09e1997b6d12032d121e92.html",
+    "byteLength": 340359,
     "finalUrl": "https://www.anthropic.com/claude-sonnet-5-5",
-    "id": "sha256:d33c0844f372f049357b4c68eb510a1cced9cd550601bfa38c5a14639aec9b1c",
+    "id": "sha256:701e54277d04a19aed3bb0b08ad1e5740d6862730f09e1997b6d12032d121e92",
     "mediaType": "text/html",
     "metadata": {
       "scope": "Full official model release HTML; individually reviewed benchmark charts"
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://www.anthropic.com/claude-sonnet-5-5",
-    "retrievedAt": "2026-12-22T02:07:55.223Z",
+    "retrievedAt": "2026-12-23T06:56:31.780Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:d33c0844f372f049357b4c68eb510a1cced9cd550601bfa38c5a14639aec9b1c",
+    "sha256": "sha256:701e54277d04a19aed3bb0b08ad1e5740d6862730f09e1997b6d12032d121e92",
     "sourceId": "anthropic-releases"
   },
   {
-    "artifactPath": "artifacts/sha256/48/48ba162c6c0659fdd0d5a521d8109f881d79098c882d1890407d97b092c488c4.html",
-    "byteLength": 402934,
+    "artifactPath": "artifacts/sha256/bd/bdf38a379112abc9ef31b41f127827d29f28ac942959daf6113c68f6e009c65a.html",
+    "byteLength": 402993,
     "finalUrl": "https://www.anthropic.com/claude-fable-and-mythos-5-1",
-    "id": "sha256:48ba162c6c0659fdd0d5a521d8109f881d79098c882d1890407d97b092c488c4",
+    "id": "sha256:bdf38a379112abc9ef31b41f127827d29f28ac942959daf6113c68f6e009c65a",
     "mediaType": "text/html",
     "metadata": {
       "scope": "Full official model release HTML; individually reviewed benchmark charts"
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://www.anthropic.com/claude-fable-and-mythos-5-1",
-    "retrievedAt": "2026-12-22T02:07:55.223Z",
+    "retrievedAt": "2026-12-23T06:56:31.780Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:48ba162c6c0659fdd0d5a521d8109f881d79098c882d1890407d97b092c488c4",
+    "sha256": "sha256:bdf38a379112abc9ef31b41f127827d29f28ac942959daf6113c68f6e009c65a",
     "sourceId": "anthropic-releases"
   },
   {
-    "artifactPath": "artifacts/sha256/32/3208460708fdf951fa29d71bd819ba928238b59b42fb2e830efad743a6f95838.html",
-    "byteLength": 250437,
+    "artifactPath": "artifacts/sha256/0f/0f25e94954dc0e809845d4d1276fd8f8ecc7ac619e6bf92aea37ba490e8c518e.html",
+    "byteLength": 250560,
     "finalUrl": "https://www.anthropic.com/news/claude-opus-5",
-    "id": "sha256:3208460708fdf951fa29d71bd819ba928238b59b42fb2e830efad743a6f95838",
+    "id": "sha256:0f25e94954dc0e809845d4d1276fd8f8ecc7ac619e6bf92aea37ba490e8c518e",
     "mediaType": "text/html",
     "metadata": {
       "scope": "Full official model release HTML; individually reviewed benchmark charts"
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://www.anthropic.com/news/claude-opus-5",
-    "retrievedAt": "2026-12-22T02:07:55.223Z",
+    "retrievedAt": "2026-12-23T06:56:31.780Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:3208460708fdf951fa29d71bd819ba928238b59b42fb2e830efad743a6f95838",
+    "sha256": "sha256:0f25e94954dc0e809845d4d1276fd8f8ecc7ac619e6bf92aea37ba490e8c518e",
     "sourceId": "anthropic-releases"
   },
   {

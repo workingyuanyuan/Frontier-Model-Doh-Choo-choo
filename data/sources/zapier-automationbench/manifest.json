@@ -16,7 +16,7 @@
     "route module leaderboard model": "model.rawName / profile.effort",
     "route module version": "benchmarkVersion"
   },
-  "lastVerifiedAt": "2026-12-22T02:07:33.513Z",
+  "lastVerifiedAt": "2026-12-23T06:55:53.723Z",
   "notes": [
     "AutomationBench version 1.0.6 (automationbench); 151 rows and maximum rank 151.",
     "AutomationBench version 1.5.3 (automationbench-1-5); 100 tasks x 5 trials; 135 rows and maximum rank 135.",

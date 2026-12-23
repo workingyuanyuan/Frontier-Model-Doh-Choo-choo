@@ -4,7 +4,7 @@
 - Discovered route module: <https://framerusercontent.com/sites/4WTSl4BNjd1q9QFEFibC6h/MNsf504AbrREP6SvJr34fgVxXDRwbazdBMGdg53E1is.CVE9NHts.mjs>
 - Module evidence: `sha256:4346c285d815c57bcc6af3211473d75160c166249d25322ce8b4359551009ef4`
 - Page evidence: `sha256:e162d28ba880c3f4327fc6515734a98c6e462fa61f6f91e791a8465ee41ef7f2`
-- Observed at: 2026-12-22T02:07:33.513Z
+- Observed at: 2026-12-23T06:55:53.723Z
 - Framer .mjs modules discovered from page HTML: 10
 
 ## Exact counts
@@ -112,10 +112,10 @@
 
 | Check | Previous | Refreshed | Delta |
 |---|---:|---:|---:|
-| Candidate rows | 276 | 286 | +10 |
+| Candidate rows | 286 | 286 | +0 |
 | Candidate rows (automationbench) | 151 | 151 | +0 |
-| Candidate rows (automationbench-1-5) | 125 | 135 | +10 |
-| Cost records | 275 | 285 | +10 |
+| Candidate rows (automationbench-1-5) | 135 | 135 | +0 |
+| Cost records | 285 | 285 | +0 |
 | Canonically unresolved rows | 11 | 11 | +0 |
 
 Previous content-addressed artifacts remain preserved; this report compares the prior tracked snapshot with the refreshed snapshot.

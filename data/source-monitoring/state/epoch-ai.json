@@ -1,6 +1,6 @@
 {
   "catalog": null,
-  "checkedAt": "2026-12-22T02:16:40.328Z",
+  "checkedAt": "2026-12-23T06:55:41.106Z",
   "evidence": null,
   "schemaVersion": "source-monitor-state-v1",
   "snapshot": {
@@ -8,7 +8,7 @@
       {
         "id": "aime",
         "includedRetainedRows": 0,
-        "includedRows": 342,
+        "includedRows": 343,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "alibaba-qwen3-6-27b",
@@ -49,6 +49,7 @@
           "google-gemini-4-carbon",
           "google-gemini-4-hydrogen",
           "google-gemini-4-neon",
+          "google-gemini-helium",
           "google-gemma-4-26b-a4b",
           "google-gemma-4-31b",
           "meta-muse-ember",
@@ -266,6 +267,7 @@
           "[\"Gemini 4 Carbon (high)\",\"high\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Gemini 4 Hydrogen (xhigh)\",\"xhigh\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Gemini 4 Neon (xhigh)\",\"xhigh\",null,\"Epoch AI Inspect\",null,null,1,null]",
+          "[\"Gemini Helium (xhigh)\",\"xhigh\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Gemma 4 26B A4B\",\"minimal\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Gemma 4 31B IT (thinking)\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Gemma 4 31B IT QAT (thinking)\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
@@ -594,6 +596,7 @@
           "Gemini 4 Carbon (high)",
           "Gemini 4 Hydrogen (xhigh)",
           "Gemini 4 Neon (xhigh)",
+          "Gemini Helium (xhigh)",
           "Gemma 4 26B A4B",
           "Gemma 4 31B IT",
           "Gemma 4 31B IT (thinking)",
@@ -762,14 +765,14 @@
           "qwen3.5-4b_none",
           "seed-oss-36b-instruct"
         ],
-        "rows": 342,
+        "rows": 343,
         "sourceUrls": ["https://epoch.ai/data/benchmark_data.zip"],
         "versions": ["(unknown)"]
       },
       {
         "id": "chess-puzzles",
         "includedRetainedRows": 0,
-        "includedRows": 187,
+        "includedRows": 188,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "alibaba-qwen3-7-max",
@@ -806,6 +809,7 @@
           "google-gemini-4-carbon",
           "google-gemini-4-hydrogen",
           "google-gemini-4-neon",
+          "google-gemini-helium",
           "google-gemma-4-31b",
           "meta-muse-ember",
           "meta-muse-ember-1-1",
@@ -986,6 +990,7 @@
           "[\"Gemini 4 Carbon (high)\",\"high\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Gemini 4 Hydrogen (xhigh)\",\"xhigh\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Gemini 4 Neon (xhigh)\",\"xhigh\",null,\"Epoch AI Inspect\",null,null,1,null]",
+          "[\"Gemini Helium (xhigh)\",\"xhigh\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Gemma 4 31B IT (thinking)\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Gemma 4 31B IT QAT (thinking)\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Grok 4.5 (high)\",\"high\",null,\"Epoch AI Inspect\",null,null,1,null]",
@@ -1167,6 +1172,7 @@
           "Gemini 4 Carbon (high)",
           "Gemini 4 Hydrogen (xhigh)",
           "Gemini 4 Neon (xhigh)",
+          "Gemini Helium (xhigh)",
           "Gemma 4 31B IT (thinking)",
           "Gemma 4 31B IT QAT (thinking)",
           "Grok 4.5 (high)",
@@ -1224,14 +1230,14 @@
           "o4-mini (low)",
           "o4-mini (medium)"
         ],
-        "rows": 189,
+        "rows": 190,
         "sourceUrls": ["https://epoch.ai/data/benchmark_data.zip"],
         "versions": ["(unknown)"]
       },
       {
         "id": "ebr-bench-before-practice",
         "includedRetainedRows": 0,
-        "includedRows": 29,
+        "includedRows": 30,
         "metrics": ["topline-score:percent:true"],
         "models": [
           "alibaba-qwen4-max",
@@ -1246,6 +1252,7 @@
           "google-gemini-4-carbon",
           "google-gemini-4-hydrogen",
           "google-gemini-4-neon",
+          "google-gemini-helium",
           "meta-muse-ember",
           "meta-muse-wonder",
           "mistral-mistral-5-flash",
@@ -1286,6 +1293,7 @@
           "[\"Gemini 4 Carbon (high)\",\"high\",null,null,null,null,null,null]",
           "[\"Gemini 4 Hydrogen (xhigh)\",\"xhigh\",null,null,null,null,null,null]",
           "[\"Gemini 4 Neon (xhigh)\",\"xhigh\",null,null,null,null,null,null]",
+          "[\"Gemini Helium (xhigh)\",\"xhigh\",null,null,null,null,null,null]",
           "[\"Grok 4.6 (xhigh)\",\"xhigh\",null,null,null,null,null,null]",
           "[\"Kimi K3.1 Pro (Together, max)\",\"max\",\"pro\",null,null,null,null,null]",
           "[\"Mistral 5 Flash Preview (max)\",\"max\",null,null,null,null,null,null]",
@@ -1317,6 +1325,7 @@
           "Gemini 4 Carbon (high)",
           "Gemini 4 Hydrogen (xhigh)",
           "Gemini 4 Neon (xhigh)",
+          "Gemini Helium (xhigh)",
           "Grok 4.6 (xhigh)",
           "Kimi K3.1 Pro (Together, max)",
           "Mistral 5 Flash Preview (max)",
@@ -1326,7 +1335,7 @@
           "Qwen4-Max (xhigh)",
           "Tencent Hy4 (FP8, high)"
         ],
-        "rows": 29,
+        "rows": 30,
         "sourceUrls": ["https://epoch.ai/data/benchmarks.csv"],
         "versions": ["(unknown)"]
       },
@@ -2423,7 +2432,7 @@
       {
         "id": "frontiermath-tier-4-v2",
         "includedRetainedRows": 0,
-        "includedRows": 99,
+        "includedRows": 101,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "alibaba-qwen3-7-max",
@@ -2456,6 +2465,7 @@
           "google-gemini-4-carbon",
           "google-gemini-4-hydrogen",
           "google-gemini-4-neon",
+          "google-gemini-helium",
           "google-gemma-4-31b",
           "meta-muse-ember",
           "meta-muse-ember-1-1",
@@ -2464,6 +2474,7 @@
           "meta-muse-spark-open",
           "meta-muse-wonder",
           "mistral-mistral-5-flash",
+          "mistral-mistral-5-nano",
           "mistral-mistral-large-4-preview",
           "moonshot-kimi-k2-6",
           "moonshot-kimi-k2-7-code",
@@ -2567,6 +2578,7 @@
           "[\"Gemini 4 Carbon (high)\",\"high\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Gemini 4 Hydrogen (xhigh)\",\"xhigh\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Gemini 4 Neon (xhigh)\",\"xhigh\",null,\"Epoch AI Inspect\",null,null,1,null]",
+          "[\"Gemini Helium (xhigh)\",\"xhigh\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Gemma 4 31B IT (thinking)\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Gemma 4 31B IT QAT (thinking)\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Grok 4.5 (high)\",\"high\",null,\"Epoch AI Inspect\",null,null,1,null]",
@@ -2580,6 +2592,7 @@
           "[\"Kimi K3 (max)\",\"max\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Kimi K3.1 Pro (Together, max)\",\"max\",\"pro\",\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Mistral 5 Flash Preview (max)\",\"max\",null,\"Epoch AI Inspect\",null,null,1,null]",
+          "[\"Mistral 5 Nano Preview (max)\",\"max\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Mistral Large 4 Preview (high)\",\"high\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Muse Ember (max)\",\"max\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Muse Ember 1.1 (max)\",\"max\",null,\"Epoch AI Inspect\",null,null,1,null]",
@@ -2669,6 +2682,7 @@
           "Gemini 4 Carbon (high)",
           "Gemini 4 Hydrogen (xhigh)",
           "Gemini 4 Neon (xhigh)",
+          "Gemini Helium (xhigh)",
           "Gemma 4 31B IT (thinking)",
           "Gemma 4 31B IT QAT (thinking)",
           "Grok 4.5 (high)",
@@ -2682,6 +2696,7 @@
           "Kimi K3 (max)",
           "Kimi K3.1 Pro (Together, max)",
           "Mistral 5 Flash Preview (max)",
+          "Mistral 5 Nano Preview (max)",
           "Mistral Large 4 Preview (high)",
           "Muse Ember (max)",
           "Muse Ember 1.1 (max)",
@@ -2704,14 +2719,14 @@
           "o3-mini (high)",
           "o4-mini (high)"
         ],
-        "rows": 100,
+        "rows": 102,
         "sourceUrls": ["https://epoch.ai/data/benchmark_data.zip"],
         "versions": ["Tier 4 v2"]
       },
       {
         "id": "frontiermath-v2",
         "includedRetainedRows": 0,
-        "includedRows": 145,
+        "includedRows": 146,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "alibaba-qwen3-6-27b",
@@ -2747,6 +2762,7 @@
           "google-gemini-4-carbon",
           "google-gemini-4-hydrogen",
           "google-gemini-4-neon",
+          "google-gemini-helium",
           "google-gemma-4-31b",
           "meta-muse-ember",
           "meta-muse-ember-1-1",
@@ -2875,6 +2891,7 @@
           "[\"Gemini 4 Carbon (high)\",\"high\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Gemini 4 Hydrogen (xhigh)\",\"xhigh\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Gemini 4 Neon (xhigh)\",\"xhigh\",null,\"Epoch AI Inspect\",null,null,1,null]",
+          "[\"Gemini Helium (xhigh)\",\"xhigh\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Gemma 4 31B IT (thinking)\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Gemma 4 31B IT QAT (thinking)\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Grok 4.5 (high)\",\"high\",null,\"Epoch AI Inspect\",null,null,1,null]",
@@ -3018,6 +3035,7 @@
           "Gemini 4 Carbon (high)",
           "Gemini 4 Hydrogen (xhigh)",
           "Gemini 4 Neon (xhigh)",
+          "Gemini Helium (xhigh)",
           "Gemma 4 31B IT (thinking)",
           "Gemma 4 31B IT QAT (thinking)",
           "Grok 4.5 (high)",
@@ -3076,14 +3094,14 @@
           "o4-mini (low)",
           "o4-mini (medium)"
         ],
-        "rows": 145,
+        "rows": 146,
         "sourceUrls": ["https://epoch.ai/data/benchmark_data.zip"],
         "versions": ["Tiers 1-3 v2"]
       },
       {
         "id": "furniture-assembly",
         "includedRetainedRows": 0,
-        "includedRows": 57,
+        "includedRows": 58,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "alibaba-qwen3-8-27b",
@@ -3112,6 +3130,7 @@
           "google-gemini-4-carbon",
           "google-gemini-4-hydrogen",
           "google-gemini-4-neon",
+          "google-gemini-helium",
           "meta-muse-ember",
           "meta-muse-ember-1-1",
           "meta-muse-wonder",
@@ -3182,6 +3201,7 @@
           "[\"Gemini 4 Carbon (high)\",\"high\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Gemini 4 Hydrogen (xhigh)\",\"xhigh\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Gemini 4 Neon (xhigh)\",\"xhigh\",null,\"Epoch AI Inspect\",null,null,1,null]",
+          "[\"Gemini Helium (xhigh)\",\"xhigh\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Grok 4.5 (high)\",\"high\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Grok 4.6 (xhigh)\",\"xhigh\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Grok 4.7 (xhigh)\",\"xhigh\",null,\"Epoch AI Inspect\",null,null,1,null]",
@@ -3241,6 +3261,7 @@
           "Gemini 4 Carbon (high)",
           "Gemini 4 Hydrogen (xhigh)",
           "Gemini 4 Neon (xhigh)",
+          "Gemini Helium (xhigh)",
           "Grok 4.5 (high)",
           "Grok 4.6 (xhigh)",
           "Grok 4.7 (xhigh)",
@@ -3260,14 +3281,14 @@
           "Qwen4-Max (xhigh)",
           "Tencent Hy4 (FP8, high)"
         ],
-        "rows": 57,
+        "rows": 58,
         "sourceUrls": ["https://epoch.ai/data/benchmark_data.zip"],
         "versions": ["(unknown)"]
       },
       {
         "id": "gpqa-diamond",
         "includedRetainedRows": 0,
-        "includedRows": 362,
+        "includedRows": 363,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "alibaba-qwen3-6-27b",
@@ -3305,6 +3326,7 @@
           "google-gemini-4-carbon",
           "google-gemini-4-hydrogen",
           "google-gemini-4-neon",
+          "google-gemini-helium",
           "google-gemma-4-26b-a4b",
           "google-gemma-4-31b",
           "meta-muse-ember-1-1",
@@ -3525,6 +3547,7 @@
           "[\"Gemini 4 Carbon (high)\",\"high\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Gemini 4 Hydrogen (xhigh)\",\"xhigh\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Gemini 4 Neon (xhigh)\",\"xhigh\",null,\"Epoch AI Inspect\",null,null,1,null]",
+          "[\"Gemini Helium (xhigh)\",\"xhigh\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Gemma 4 26B A4B\",\"minimal\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Gemma 4 31B IT (thinking)\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Gemma 4 31B IT QAT (thinking)\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
@@ -3873,6 +3896,7 @@
           "Gemini 4 Carbon (high)",
           "Gemini 4 Hydrogen (xhigh)",
           "Gemini 4 Neon (xhigh)",
+          "Gemini Helium (xhigh)",
           "Gemma 4 26B A4B",
           "Gemma 4 31B IT",
           "Gemma 4 31B IT (thinking)",
@@ -4056,7 +4080,7 @@
           "qwq-plus",
           "seed-oss-36b-instruct"
         ],
-        "rows": 362,
+        "rows": 363,
         "sourceUrls": ["https://epoch.ai/data/benchmark_data.zip"],
         "versions": ["(unknown)"]
       },
@@ -4709,7 +4733,7 @@
       {
         "id": "simpleqa-verified",
         "includedRetainedRows": 0,
-        "includedRows": 126,
+        "includedRows": 127,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "alibaba-qwen3-7-max",
@@ -4745,6 +4769,7 @@
           "google-gemini-4-carbon",
           "google-gemini-4-hydrogen",
           "google-gemini-4-neon",
+          "google-gemini-helium",
           "google-gemma-4-31b",
           "meta-muse-ember-1-1",
           "meta-muse-glimmer-1-5",
@@ -4867,6 +4892,7 @@
           "[\"Gemini 4 Carbon (high)\",\"high\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Gemini 4 Hydrogen (xhigh)\",\"xhigh\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Gemini 4 Neon (xhigh)\",\"xhigh\",null,\"Epoch AI Inspect\",null,null,1,null]",
+          "[\"Gemini Helium (xhigh)\",\"xhigh\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Gemma 4 31B IT (thinking)\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Gemma 4 31B IT QAT (thinking)\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Grok 4.5 (high)\",\"high\",null,\"Epoch AI Inspect\",null,null,1,null]",
@@ -4995,6 +5021,7 @@
           "Gemini 4 Carbon (high)",
           "Gemini 4 Hydrogen (xhigh)",
           "Gemini 4 Neon (xhigh)",
+          "Gemini Helium (xhigh)",
           "Gemma 4 31B IT (thinking)",
           "Gemma 4 31B IT QAT (thinking)",
           "Grok 4.5 (high)",
@@ -5044,7 +5071,7 @@
           "o4-mini (high)",
           "o4-mini (low)"
         ],
-        "rows": 126,
+        "rows": 127,
         "sourceUrls": ["https://epoch.ai/data/benchmark_data.zip"],
         "versions": ["(unknown)"]
       },
@@ -5146,7 +5173,7 @@
         "versions": ["(unknown)"]
       }
     ],
-    "observedAt": "2026-12-22T02:16:38.486Z",
+    "observedAt": "2026-12-23T06:55:38.080Z",
     "sourceId": "epoch-ai"
   }
 }

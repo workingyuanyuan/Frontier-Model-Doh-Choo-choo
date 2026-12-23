@@ -27,9 +27,9 @@
     "2.0 table CSV suite columns": "rawScore per suite benchmark",
     "cost CSV token price columns": "API_STANDARDIZED pricing"
   },
-  "lastVerifiedAt": "2026-12-22T02:06:55.971Z",
+  "lastVerifiedAt": "2026-12-23T06:54:28.972Z",
   "notes": [
-    "LiveBench 2.0 release 2026-12-16: 34 models across 7 suites.",
+    "LiveBench 2.0 release 2026-12-16: 37 models across 7 suites.",
     "Frozen 1.0 release 2026-06-25: Language, IF and Mathematics retained because 2.0 dropped them; 1.0 Reasoning is superseded by 2.0.",
     "Exact identities only; 11 raw names remain unresolved without fuzzy matching."
   ],
@@ -38,12 +38,12 @@
   "sourceId": "livebench",
   "targetUrls": [
     "https://livebench.ai/",
-    "https://livebench.ai/static/js/main.40fb2f5f.js",
-    "https://livebench.ai/data/20261216/table.csv?v=1797619168",
-    "https://livebench.ai/data/20261216/categories.json?v=1797619168",
-    "https://livebench.ai/data/20261216/cost.csv?v=1797619168",
-    "https://livebench.ai/v1/table_2026_06_25.csv?v=1797619168",
-    "https://livebench.ai/v1/categories_2026_06_25.json?v=1797619168",
-    "https://livebench.ai/v1/cost_2026_06_25.csv?v=1797619168"
+    "https://livebench.ai/static/js/main.0fbe8384.js",
+    "https://livebench.ai/data/20261216/table.csv?v=1797972770",
+    "https://livebench.ai/data/20261216/categories.json?v=1797972770",
+    "https://livebench.ai/data/20261216/cost.csv?v=1797972770",
+    "https://livebench.ai/v1/table_2026_06_25.csv?v=1797972770",
+    "https://livebench.ai/v1/categories_2026_06_25.json?v=1797972770",
+    "https://livebench.ai/v1/cost_2026_06_25.csv?v=1797972770"
   ]
 }

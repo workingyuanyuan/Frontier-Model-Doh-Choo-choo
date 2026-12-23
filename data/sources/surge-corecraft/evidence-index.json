@@ -1,9 +1,9 @@
 [
   {
-    "artifactPath": "artifacts/sha256/c4/c4a1cb0bfebc8ff1833dfa714625f3aa8526afa14242f143f90e58bf18cbfa24.html",
-    "byteLength": 786832,
+    "artifactPath": "artifacts/sha256/f2/f281342940e6db5569cc06bea58ebbb6fd1cf219a980702fe23f90b2e1047241.html",
+    "byteLength": 801634,
     "finalUrl": "https://surgehq.ai/benchmarks/enterprisebench-corecraft",
-    "id": "sha256:c4a1cb0bfebc8ff1833dfa714625f3aa8526afa14242f143f90e58bf18cbfa24",
+    "id": "sha256:f281342940e6db5569cc06bea58ebbb6fd1cf219a980702fe23f90b2e1047241",
     "mediaType": "text/html",
     "metadata": {
       "renderedRows": 64,
@@ -11,9 +11,9 @@
     },
     "method": "DOM",
     "requestUrl": "https://surgehq.ai/benchmarks/enterprisebench-corecraft",
-    "retrievedAt": "2026-12-22T02:07:15.925Z",
+    "retrievedAt": "2026-12-23T06:55:14.933Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:c4a1cb0bfebc8ff1833dfa714625f3aa8526afa14242f143f90e58bf18cbfa24",
+    "sha256": "sha256:f281342940e6db5569cc06bea58ebbb6fd1cf219a980702fe23f90b2e1047241",
     "sourceId": "surge-corecraft"
   }
 ]

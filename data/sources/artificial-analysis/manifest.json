@@ -50,14 +50,14 @@
     "named model/profile": "model.rawName and profile.effort",
     "stated score": "rawScore"
   },
-  "lastVerifiedAt": "2026-12-22T02:14:39.894Z",
+  "lastVerifiedAt": "2026-12-23T07:02:23.979Z",
   "notes": [
     "Evaluation pages are unioned by profile slug; current active and previously discovered detail pages are re-fetched to obtain intelligenceIndexCostPerTask and token prices. Deleted and release-date filters still apply; deprecated models are included.",
     "The API response is used only for overlap validation. Credentials are never written to artifacts or ProductVersion.",
     "`$undefined` and null are both treated as missing values.",
-    "Capture observed 443 unique profiles, 352 active profiles, 107 task-cost rows, and 315 token-price rows.",
-    "Materialized 109 Intelligence Index candidates (all EXCLUDED) and 226 GDPval-AA normalized candidates.",
-    "AA-Briefcase rubric rows: 278 observed in this capture; 0 retained unchanged from the previous snapshot because the profile is still listed but neither its profile row nor the AA-Briefcase leaderboard (joined by exact name) exposes rubricPassRate (original score, observedAt and Evidence kept; not re-observed).",
+    "Capture observed 443 unique profiles, 353 active profiles, 109 task-cost rows, and 317 token-price rows.",
+    "Materialized 110 Intelligence Index candidates (all EXCLUDED) and 226 GDPval-AA normalized candidates.",
+    "AA-Briefcase rubric rows: 279 observed in this capture; 0 retained unchanged from the previous snapshot because the profile is still listed but neither its profile row nor the AA-Briefcase leaderboard (joined by exact name) exposes rubricPassRate (original score, observedAt and Evidence kept; not re-observed).",
     "CritPt v2 Full Set rows: 30 observed in this capture; 57 retained unchanged from the previous snapshot because the profile is still listed but, since 2026-12-10, only the CritPt evaluation page's own list (slug=critpt-v2) carries the Full Set score and it does not list this profile (original score, observedAt and Evidence kept; not re-observed).",
     "AA-3D v2 · 本站估算對 GPT-6 Luna (Max) 的預期勝率，100 / (1 + 10 ** ((1000 - Elo) / 400))。400 為本站假設，非 AA 公布的尺度。"
   ],

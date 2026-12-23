@@ -25,6 +25,12 @@
       "version": null
     },
     {
+      "id": "aa-inboxbench",
+      "title": "AA-InboxBench",
+      "url": "https://artificialanalysis.ai/evaluations/aa-inboxbench",
+      "version": null
+    },
+    {
       "id": "aa-personalitybench",
       "title": "AA-PersonalityBench",
       "url": "https://artificialanalysis.ai/evaluations/aa-personalitybench",
@@ -266,26 +272,26 @@
     },
     {
       "id": "vials-aa",
-      "title": "VIALS-AA",
+      "title": "VIALS-AA v2",
       "url": "https://artificialanalysis.ai/evaluations/vials-aa",
-      "version": null
+      "version": "v2"
     }
   ],
-  "checkedAt": "2026-12-22T06:57:47.831Z",
+  "checkedAt": "2026-12-23T07:07:51.630Z",
   "evidence": {
-    "artifactPath": "artifacts/sha256/09/09108d50f354b9b556bfbf6c960b0a657c34d07b16ac22a6e701407b42218c71.html",
-    "byteLength": 278598,
+    "artifactPath": "artifacts/sha256/93/932e9c4d984d6c53ed8cd47653d95b1d38a721bc902059b190c9f13298b9b4a8.html",
+    "byteLength": 283433,
     "finalUrl": "https://artificialanalysis.ai/evaluations",
-    "id": "sha256:09108d50f354b9b556bfbf6c960b0a657c34d07b16ac22a6e701407b42218c71",
+    "id": "sha256:932e9c4d984d6c53ed8cd47653d95b1d38a721bc902059b190c9f13298b9b4a8",
     "mediaType": "text/html",
     "metadata": {
       "captureScope": "benchmark directory change detection"
     },
     "method": "DOM",
     "requestUrl": "https://artificialanalysis.ai/evaluations",
-    "retrievedAt": "2026-12-22T06:57:47.831Z",
+    "retrievedAt": "2026-12-23T07:07:51.630Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:09108d50f354b9b556bfbf6c960b0a657c34d07b16ac22a6e701407b42218c71",
+    "sha256": "sha256:932e9c4d984d6c53ed8cd47653d95b1d38a721bc902059b190c9f13298b9b4a8",
     "sourceId": "artificial-analysis"
   },
   "schemaVersion": "source-monitor-state-v1",
@@ -369,7 +375,7 @@
       {
         "id": "aa-briefcase",
         "includedRetainedRows": 0,
-        "includedRows": 277,
+        "includedRows": 278,
         "metrics": ["rubric-score:percent:true"],
         "models": [
           "agnes-agnes-2-5-pro-theta",
@@ -450,6 +456,7 @@
           "moonshot-kimi-k2-6",
           "moonshot-kimi-k3",
           "moonshot-kimi-k3-1-pro",
+          "moonshot-kimi-k3-2-flash",
           "multiverse-quasar-1-2-358b",
           "nanbeige-nanbeige4-3-33b",
           "nvidia-nemotron-3-5-lightning",
@@ -699,6 +706,7 @@
           "[\"Kimi K3 (Low)\",\"low\",\"reasoning\",null,null,null,null,1048576]",
           "[\"Kimi K3 (Max)\",\"max\",\"reasoning\",null,null,null,null,null]",
           "[\"Kimi K3.1 Pro (Max)\",\"max\",\"reasoning\",null,null,null,null,1000000]",
+          "[\"Kimi K3.2 Flash (Max)\",\"max\",\"reasoning\",null,null,null,null,null]",
           "[\"Ling 3.1 Flash 1019\",null,\"reasoning\",null,null,null,null,null]",
           "[\"Ling 3.2 Flash\",null,\"reasoning\",null,null,null,null,1048576]",
           "[\"Ling-3.0-flash-Fin\",null,\"reasoning\",null,null,null,null,null]",
@@ -979,6 +987,7 @@
           "Kimi K3 (Low)",
           "Kimi K3 (Max)",
           "Kimi K3.1 Pro (Max)",
+          "Kimi K3.2 Flash (Max)",
           "Ling 3.1 Flash 1019",
           "Ling 3.2 Flash",
           "Ling-3.0-flash-Fin",
@@ -1052,7 +1061,7 @@
           "Tencent Hy4",
           "Tencent Hy4 Flash"
         ],
-        "rows": 278,
+        "rows": 279,
         "sourceUrls": [
           "https://artificialanalysis.ai/evaluations/aa-briefcase"
         ],
@@ -2137,7 +2146,7 @@
       {
         "id": "aa-omniscience",
         "includedRetainedRows": 0,
-        "includedRows": 204,
+        "includedRows": 205,
         "metrics": [
           "accuracy:percent:true",
           "omniscience-index:index-points:true"
@@ -2205,6 +2214,7 @@
           "mistral-mistral-small-4",
           "moonshot-kimi-k3",
           "moonshot-kimi-k3-1-pro",
+          "moonshot-kimi-k3-2-flash",
           "multiverse-quasar-1-2-358b",
           "nanbeige-nanbeige4-3-33b",
           "nvidia-nemotron-3-5-lightning",
@@ -2535,6 +2545,8 @@
           "[\"Kimi K3 (Low)\",\"low\",null,null,null,null,null,null]",
           "[\"Kimi K3.1 Pro (Max)\",\"max\",\"reasoning\",null,null,null,null,1000000]",
           "[\"Kimi K3.1 Pro (Max)\",\"max\",null,null,null,null,null,null]",
+          "[\"Kimi K3.2 Flash (Max)\",\"max\",\"reasoning\",null,null,null,null,1048576]",
+          "[\"Kimi K3.2 Flash (Max)\",\"max\",null,null,null,null,null,null]",
           "[\"Ling 3.1 Flash 1019\",null,\"reasoning\",null,null,null,null,1048576]",
           "[\"Ling 3.1 Flash 1019\",null,null,null,null,null,null,null]",
           "[\"Ling 3.2 Flash\",null,\"reasoning\",null,null,null,null,1048576]",
@@ -2799,6 +2811,7 @@
           "K2 Horizon MoVA 36B A4B",
           "Kimi K3 (Low)",
           "Kimi K3.1 Pro (Max)",
+          "Kimi K3.2 Flash (Max)",
           "Ling 3.1 Flash 1019",
           "Ling 3.2 Flash",
           "Ling-3.2-air",
@@ -2857,7 +2870,7 @@
           "Tencent Hy4",
           "Tencent Hy4 Flash"
         ],
-        "rows": 410,
+        "rows": 412,
         "sourceUrls": [
           "https://artificialanalysis.ai/models/agnes-2-5-pro-theta",
           "https://artificialanalysis.ai/models/amazon-ergo",
@@ -3005,6 +3018,7 @@
           "https://artificialanalysis.ai/models/k2-horizon-7b",
           "https://artificialanalysis.ai/models/k2-horizon-mova-36b-a4b",
           "https://artificialanalysis.ai/models/kimi-k3-1-pro",
+          "https://artificialanalysis.ai/models/kimi-k3-2-flash",
           "https://artificialanalysis.ai/models/kimi-k3-low",
           "https://artificialanalysis.ai/models/ling-3-1-flash",
           "https://artificialanalysis.ai/models/ling-3-2-air",
@@ -3774,6 +3788,7 @@
           "mistral-mistral-5-nano",
           "mistral-mistral-large-4",
           "moonshot-kimi-k3-1-pro",
+          "moonshot-kimi-k3-2-flash",
           "nvidia-nemotron-3-5-super-vl",
           "openai-gpt-6-1-terra",
           "openai-gpt-6-2-sol",
@@ -3876,6 +3891,7 @@
           "[\"Inkling 2 Mini\",null,\"reasoning\",null,null,null,null,null]",
           "[\"Inkling 2 Small\",\"xhigh\",\"reasoning\",null,null,null,null,null]",
           "[\"Kimi K3.1 Pro (Max)\",\"max\",\"reasoning\",null,null,null,null,null]",
+          "[\"Kimi K3.2 Flash (Max)\",\"max\",\"reasoning\",null,null,null,null,null]",
           "[\"Ling 3.2 Flash\",null,\"reasoning\",null,null,null,null,null]",
           "[\"MiMo-V2.6-Pro\",null,\"reasoning\",null,null,null,null,null]",
           "[\"MiniMax-M4 (Low)\",\"low\",\"reasoning\",null,null,null,null,null]",
@@ -3987,6 +4003,7 @@
           "Inkling 2 Mini",
           "Inkling 2 Small",
           "Kimi K3.1 Pro (Max)",
+          "Kimi K3.2 Flash (Max)",
           "Ling 3.2 Flash",
           "MiMo-V2.6-Pro",
           "MiniMax-M4 (Low)",
@@ -4013,7 +4030,7 @@
           "Tencent Hy4",
           "Tencent Hy4 Flash"
         ],
-        "rows": 109,
+        "rows": 110,
         "sourceUrls": [
           "https://artificialanalysis.ai/models/amazon-ergo",
           "https://artificialanalysis.ai/models/claude-fable-5-2",
@@ -4032,12 +4049,20 @@
           "https://artificialanalysis.ai/models/claude-opus-5-5-medium",
           "https://artificialanalysis.ai/models/claude-opus-5-5-xhigh",
           "https://artificialanalysis.ai/models/claude-opus-5-6",
+          "https://artificialanalysis.ai/models/claude-opus-5-6-high",
+          "https://artificialanalysis.ai/models/claude-opus-5-6-low",
+          "https://artificialanalysis.ai/models/claude-opus-5-6-medium",
+          "https://artificialanalysis.ai/models/claude-opus-5-6-xhigh",
           "https://artificialanalysis.ai/models/claude-sonnet-5-5",
           "https://artificialanalysis.ai/models/claude-sonnet-5-5-high",
           "https://artificialanalysis.ai/models/claude-sonnet-5-5-low",
           "https://artificialanalysis.ai/models/claude-sonnet-5-5-medium",
           "https://artificialanalysis.ai/models/claude-sonnet-5-5-xhigh",
           "https://artificialanalysis.ai/models/claude-sonnet-5-6",
+          "https://artificialanalysis.ai/models/claude-sonnet-5-6-high",
+          "https://artificialanalysis.ai/models/claude-sonnet-5-6-low",
+          "https://artificialanalysis.ai/models/claude-sonnet-5-6-medium",
+          "https://artificialanalysis.ai/models/claude-sonnet-5-6-xhigh",
           "https://artificialanalysis.ai/models/command-a-plus",
           "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
           "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017",
@@ -4090,6 +4115,7 @@
           "https://artificialanalysis.ai/models/inkling-2-mini",
           "https://artificialanalysis.ai/models/inkling-2-small",
           "https://artificialanalysis.ai/models/kimi-k3-1-pro",
+          "https://artificialanalysis.ai/models/kimi-k3-2-flash",
           "https://artificialanalysis.ai/models/ling-3-2-flash",
           "https://artificialanalysis.ai/models/mimo-v2-6-pro",
           "https://artificialanalysis.ai/models/minimax-m4",
@@ -4098,6 +4124,8 @@
           "https://artificialanalysis.ai/models/mistral-5-0-nano",
           "https://artificialanalysis.ai/models/mistral-large-4",
           "https://artificialanalysis.ai/models/muse-ember-1-1",
+          "https://artificialanalysis.ai/models/muse-ember-1-1-high",
+          "https://artificialanalysis.ai/models/muse-ember-1-1-xhigh",
           "https://artificialanalysis.ai/models/muse-glimmer",
           "https://artificialanalysis.ai/models/muse-glimmer-1-5",
           "https://artificialanalysis.ai/models/muse-wonder",
@@ -5632,7 +5660,7 @@
       {
         "id": "frontier-code-2-0",
         "includedRetainedRows": 0,
-        "includedRows": 195,
+        "includedRows": 196,
         "metrics": ["weighted-rubric-score:percent:true"],
         "models": [
           "agnes-agnes-2-5-pro-theta",
@@ -5696,6 +5724,7 @@
           "mistral-mistral-small-4",
           "moonshot-kimi-k3",
           "moonshot-kimi-k3-1-pro",
+          "moonshot-kimi-k3-2-flash",
           "multiverse-quasar-1-2-358b",
           "nanbeige-nanbeige4-3-33b",
           "nvidia-nemotron-3-5-lightning",
@@ -5870,6 +5899,7 @@
           "[\"K2 Horizon MoVA 36B A4B\",null,\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,524288]",
           "[\"Kimi K3 (Low)\",\"low\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1048576]",
           "[\"Kimi K3.1 Pro (Max)\",\"max\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1000000]",
+          "[\"Kimi K3.2 Flash (Max)\",\"max\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1048576]",
           "[\"Ling 3.1 Flash 1019\",null,\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1048576]",
           "[\"Ling 3.2 Flash\",null,\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1048576]",
           "[\"Ling-3.2-air\",null,\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1048576]",
@@ -6068,6 +6098,7 @@
           "K2 Horizon MoVA 36B A4B",
           "Kimi K3 (Low)",
           "Kimi K3.1 Pro (Max)",
+          "Kimi K3.2 Flash (Max)",
           "Ling 3.1 Flash 1019",
           "Ling 3.2 Flash",
           "Ling-3.2-air",
@@ -6124,7 +6155,7 @@
           "Tencent Hy4",
           "Tencent Hy4 Flash"
         ],
-        "rows": 196,
+        "rows": 197,
         "sourceUrls": [
           "https://artificialanalysis.ai/models/agnes-2-5-pro-theta",
           "https://artificialanalysis.ai/models/amazon-ergo",
@@ -6265,6 +6296,7 @@
           "https://artificialanalysis.ai/models/k2-horizon-7b",
           "https://artificialanalysis.ai/models/k2-horizon-mova-36b-a4b",
           "https://artificialanalysis.ai/models/kimi-k3-1-pro",
+          "https://artificialanalysis.ai/models/kimi-k3-2-flash",
           "https://artificialanalysis.ai/models/kimi-k3-low",
           "https://artificialanalysis.ai/models/ling-3-1-flash",
           "https://artificialanalysis.ai/models/ling-3-2-air",
@@ -6328,7 +6360,7 @@
       {
         "id": "frontierphysics",
         "includedRetainedRows": 0,
-        "includedRows": 117,
+        "includedRows": 118,
         "metrics": ["score:percent:true"],
         "models": [
           "alibaba-qwen4-35b-a3b",
@@ -6361,6 +6393,7 @@
           "mistral-mistral-5-nano",
           "mistral-mistral-large-4",
           "moonshot-kimi-k3-1-pro",
+          "moonshot-kimi-k3-2-flash",
           "nvidia-nemotron-3-5-super-vl",
           "openai-gpt-6-1-sol",
           "openai-gpt-6-1-terra",
@@ -6472,6 +6505,7 @@
           "[\"Inkling 2 Mini\",null,\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1024000]",
           "[\"Inkling 2 Small\",\"xhigh\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1024000]",
           "[\"Kimi K3.1 Pro (Max)\",\"max\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1000000]",
+          "[\"Kimi K3.2 Flash (Max)\",\"max\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1048576]",
           "[\"Ling 3.2 Flash\",null,\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1048576]",
           "[\"MiMo-V2.6-Pro\",null,\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1000000]",
           "[\"MiniMax-M4 (Low)\",\"low\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1000000]",
@@ -6592,6 +6626,7 @@
           "Inkling 2 Mini",
           "Inkling 2 Small",
           "Kimi K3.1 Pro (Max)",
+          "Kimi K3.2 Flash (Max)",
           "Ling 3.2 Flash",
           "MiMo-V2.6-Pro",
           "MiniMax-M4 (Low)",
@@ -6620,7 +6655,7 @@
           "Tencent Hy4",
           "Tencent Hy4 Flash"
         ],
-        "rows": 118,
+        "rows": 119,
         "sourceUrls": [
           "https://artificialanalysis.ai/models/amazon-ergo",
           "https://artificialanalysis.ai/models/claude-fable-5-2",
@@ -6712,6 +6747,7 @@
           "https://artificialanalysis.ai/models/inkling-2-mini",
           "https://artificialanalysis.ai/models/inkling-2-small",
           "https://artificialanalysis.ai/models/kimi-k3-1-pro",
+          "https://artificialanalysis.ai/models/kimi-k3-2-flash",
           "https://artificialanalysis.ai/models/ling-3-2-flash",
           "https://artificialanalysis.ai/models/mimo-v2-6-pro",
           "https://artificialanalysis.ai/models/minimax-m4",
@@ -6746,7 +6782,7 @@
       {
         "id": "gdp-pdf",
         "includedRetainedRows": 0,
-        "includedRows": 114,
+        "includedRows": 115,
         "metrics": ["all-pass:percent:true"],
         "models": [
           "alibaba-qwen4-35b-a3b",
@@ -6780,6 +6816,7 @@
           "mistral-mistral-5-nano",
           "mistral-mistral-large-4",
           "moonshot-kimi-k3-1-pro",
+          "moonshot-kimi-k3-2-flash",
           "nvidia-nemotron-3-5-super-vl",
           "nvidia-nemotron-3-ultra",
           "openai-gpt-6-1-terra",
@@ -6886,6 +6923,7 @@
           "[\"Inkling 2 Small\",\"xhigh\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1024000]",
           "[\"K2 Horizon 375B A23B\",\"high\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,524288]",
           "[\"Kimi K3.1 Pro (Max)\",\"max\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000]",
+          "[\"Kimi K3.2 Flash (Max)\",\"max\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1048576]",
           "[\"Ling 3.2 Flash\",null,\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1048576]",
           "[\"MiMo-V2.6-Pro\",null,\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000]",
           "[\"MiniMax-M4 (Low)\",\"low\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000]",
@@ -7003,6 +7041,7 @@
           "Inkling 2 Small",
           "K2 Horizon 375B A23B",
           "Kimi K3.1 Pro (Max)",
+          "Kimi K3.2 Flash (Max)",
           "Ling 3.2 Flash",
           "MiMo-V2.6-Pro",
           "MiniMax-M4 (Low)",
@@ -7032,7 +7071,7 @@
           "Tencent Hy4",
           "Tencent Hy4 Flash"
         ],
-        "rows": 115,
+        "rows": 116,
         "sourceUrls": [
           "https://artificialanalysis.ai/models/amazon-ergo",
           "https://artificialanalysis.ai/models/claude-fable-5-2",
@@ -7120,6 +7159,7 @@
           "https://artificialanalysis.ai/models/inkling-2-small",
           "https://artificialanalysis.ai/models/k2-horizon-375b-a23b",
           "https://artificialanalysis.ai/models/kimi-k3-1-pro",
+          "https://artificialanalysis.ai/models/kimi-k3-2-flash",
           "https://artificialanalysis.ai/models/ling-3-2-flash",
           "https://artificialanalysis.ai/models/mimo-v2-6-pro",
           "https://artificialanalysis.ai/models/minimax-m4",
@@ -7738,6 +7778,10 @@
           "https://artificialanalysis.ai/models/claude-opus-5-5-medium",
           "https://artificialanalysis.ai/models/claude-opus-5-5-xhigh",
           "https://artificialanalysis.ai/models/claude-opus-5-6",
+          "https://artificialanalysis.ai/models/claude-opus-5-6-high",
+          "https://artificialanalysis.ai/models/claude-opus-5-6-low",
+          "https://artificialanalysis.ai/models/claude-opus-5-6-medium",
+          "https://artificialanalysis.ai/models/claude-opus-5-6-xhigh",
           "https://artificialanalysis.ai/models/claude-opus-5-high",
           "https://artificialanalysis.ai/models/claude-opus-5-low",
           "https://artificialanalysis.ai/models/claude-opus-5-medium",
@@ -7750,10 +7794,13 @@
           "https://artificialanalysis.ai/models/claude-sonnet-5-5-medium",
           "https://artificialanalysis.ai/models/claude-sonnet-5-5-xhigh",
           "https://artificialanalysis.ai/models/claude-sonnet-5-6",
+          "https://artificialanalysis.ai/models/claude-sonnet-5-6-high",
+          "https://artificialanalysis.ai/models/claude-sonnet-5-6-low",
+          "https://artificialanalysis.ai/models/claude-sonnet-5-6-medium",
+          "https://artificialanalysis.ai/models/claude-sonnet-5-6-xhigh",
           "https://artificialanalysis.ai/models/claude-sonnet-5-high",
           "https://artificialanalysis.ai/models/claude-sonnet-5-low",
           "https://artificialanalysis.ai/models/claude-sonnet-5-medium",
-          "https://artificialanalysis.ai/models/claude-sonnet-5-non-reasoning",
           "https://artificialanalysis.ai/models/claude-sonnet-5-xhigh",
           "https://artificialanalysis.ai/models/command-a-plus",
           "https://artificialanalysis.ai/models/deepseek-v3-2-reasoning",
@@ -8594,7 +8641,7 @@
       {
         "id": "hle-diamond",
         "includedRetainedRows": 0,
-        "includedRows": 217,
+        "includedRows": 218,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "agnes-agnes-2-5-pro-theta",
@@ -8661,6 +8708,7 @@
           "mistral-mistral-small-4",
           "moonshot-kimi-k3",
           "moonshot-kimi-k3-1-pro",
+          "moonshot-kimi-k3-2-flash",
           "multiverse-quasar-1-2-358b",
           "nanbeige-nanbeige4-3-33b",
           "nvidia-nemotron-3-5-lightning",
@@ -8849,6 +8897,7 @@
           "[\"Kimi K3 (Low)\",\"low\",\"reasoning\",null,false,null,1,1048576]",
           "[\"Kimi K3 (Max)\",\"max\",\"reasoning\",null,false,null,1,1048576]",
           "[\"Kimi K3.1 Pro (Max)\",\"max\",\"reasoning\",null,false,null,1,1000000]",
+          "[\"Kimi K3.2 Flash (Max)\",\"max\",\"reasoning\",null,false,null,1,1048576]",
           "[\"Ling 3.1 Flash 1019\",null,\"reasoning\",null,false,null,1,1048576]",
           "[\"Ling 3.2 Flash\",null,\"reasoning\",null,false,null,1,1048576]",
           "[\"Ling-3.0-flash-Fin\",null,\"reasoning\",null,false,null,1,262144]",
@@ -9069,6 +9118,7 @@
           "Kimi K3 (Low)",
           "Kimi K3 (Max)",
           "Kimi K3.1 Pro (Max)",
+          "Kimi K3.2 Flash (Max)",
           "Ling 3.1 Flash 1019",
           "Ling 3.2 Flash",
           "Ling-3.0-flash-Fin",
@@ -9134,7 +9184,7 @@
           "Tencent Hy4",
           "Tencent Hy4 Flash"
         ],
-        "rows": 218,
+        "rows": 219,
         "sourceUrls": [
           "https://artificialanalysis.ai/models/agnes-2-5-pro-theta",
           "https://artificialanalysis.ai/models/amazon-ergo",
@@ -9288,6 +9338,7 @@
           "https://artificialanalysis.ai/models/k2-horizon-mova-36b-a4b",
           "https://artificialanalysis.ai/models/kimi-k3",
           "https://artificialanalysis.ai/models/kimi-k3-1-pro",
+          "https://artificialanalysis.ai/models/kimi-k3-2-flash",
           "https://artificialanalysis.ai/models/kimi-k3-low",
           "https://artificialanalysis.ai/models/ling-3-0-flash-fin",
           "https://artificialanalysis.ai/models/ling-3-0-flash-vl",
@@ -13472,7 +13523,7 @@
       {
         "id": "terminal-bench-4-1",
         "includedRetainedRows": 0,
-        "includedRows": 270,
+        "includedRows": 271,
         "metrics": ["resolution-rate:percent:true"],
         "models": [
           "agnes-agnes-2-5-pro-theta",
@@ -13551,6 +13602,7 @@
           "moonshot-kimi-k2-6",
           "moonshot-kimi-k3",
           "moonshot-kimi-k3-1-pro",
+          "moonshot-kimi-k3-2-flash",
           "multiverse-quasar-1-2-358b",
           "nanbeige-nanbeige4-3-33b",
           "nvidia-nemotron-3-5-lightning",
@@ -13794,6 +13846,7 @@
           "[\"Kimi K3 (Low)\",\"low\",\"reasoning\",\"mini-swe-agent\",true,null,3,1048576]",
           "[\"Kimi K3 (Max)\",\"max\",\"reasoning\",\"mini-swe-agent\",true,null,3,1048576]",
           "[\"Kimi K3.1 Pro (Max)\",\"max\",\"reasoning\",\"mini-swe-agent\",true,null,3,1000000]",
+          "[\"Kimi K3.2 Flash (Max)\",\"max\",\"reasoning\",\"mini-swe-agent\",true,null,3,1048576]",
           "[\"Ling 3.1 Flash 1019\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,1048576]",
           "[\"Ling 3.2 Flash\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,1048576]",
           "[\"Ling-3.0-flash-Fin\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,262144]",
@@ -14067,6 +14120,7 @@
           "Kimi K3 (Low)",
           "Kimi K3 (Max)",
           "Kimi K3.1 Pro (Max)",
+          "Kimi K3.2 Flash (Max)",
           "Ling 3.1 Flash 1019",
           "Ling 3.2 Flash",
           "Ling-3.0-flash-Fin",
@@ -14138,7 +14192,7 @@
           "Tencent Hy4",
           "Tencent Hy4 Flash"
         ],
-        "rows": 271,
+        "rows": 272,
         "sourceUrls": [
           "https://artificialanalysis.ai/models/agnes-2-5-pro-theta",
           "https://artificialanalysis.ai/models/amazon-ergo",
@@ -14339,6 +14393,7 @@
           "https://artificialanalysis.ai/models/kimi-k2-6",
           "https://artificialanalysis.ai/models/kimi-k3",
           "https://artificialanalysis.ai/models/kimi-k3-1-pro",
+          "https://artificialanalysis.ai/models/kimi-k3-2-flash",
           "https://artificialanalysis.ai/models/kimi-k3-low",
           "https://artificialanalysis.ai/models/ling-3-0-flash-fin",
           "https://artificialanalysis.ai/models/ling-3-1-flash",
@@ -14417,7 +14472,7 @@
       {
         "id": "terminal-bench-science",
         "includedRetainedRows": 0,
-        "includedRows": 207,
+        "includedRows": 208,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "agnes-agnes-2-5-pro-theta",
@@ -14482,6 +14537,7 @@
           "mistral-mistral-small-4",
           "moonshot-kimi-k3",
           "moonshot-kimi-k3-1-pro",
+          "moonshot-kimi-k3-2-flash",
           "multiverse-quasar-1-2-358b",
           "nanbeige-nanbeige4-3-33b",
           "nvidia-nemotron-3-5-lightning",
@@ -14668,6 +14724,7 @@
           "[\"Kimi K3 (Low)\",\"low\",\"reasoning\",\"mini-swe-agent\",true,null,3,1048576]",
           "[\"Kimi K3 (Max)\",\"max\",\"reasoning\",\"mini-swe-agent\",true,null,3,1048576]",
           "[\"Kimi K3.1 Pro (Max)\",\"max\",\"reasoning\",\"mini-swe-agent\",true,null,3,1000000]",
+          "[\"Kimi K3.2 Flash (Max)\",\"max\",\"reasoning\",\"mini-swe-agent\",true,null,3,1048576]",
           "[\"Ling 3.1 Flash 1019\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,1048576]",
           "[\"Ling 3.2 Flash\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,1048576]",
           "[\"Ling-3.2-air\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,1048576]",
@@ -14878,6 +14935,7 @@
           "Kimi K3 (Low)",
           "Kimi K3 (Max)",
           "Kimi K3.1 Pro (Max)",
+          "Kimi K3.2 Flash (Max)",
           "Ling 3.1 Flash 1019",
           "Ling 3.2 Flash",
           "Ling-3.2-air",
@@ -14935,7 +14993,7 @@
           "Tencent Hy4",
           "Tencent Hy4 Flash"
         ],
-        "rows": 208,
+        "rows": 209,
         "sourceUrls": [
           "https://artificialanalysis.ai/models/agnes-2-5-pro-theta",
           "https://artificialanalysis.ai/models/amazon-ergo",
@@ -15087,6 +15145,7 @@
           "https://artificialanalysis.ai/models/k2-horizon-mova-36b-a4b",
           "https://artificialanalysis.ai/models/kimi-k3",
           "https://artificialanalysis.ai/models/kimi-k3-1-pro",
+          "https://artificialanalysis.ai/models/kimi-k3-2-flash",
           "https://artificialanalysis.ai/models/kimi-k3-low",
           "https://artificialanalysis.ai/models/ling-3-1-flash",
           "https://artificialanalysis.ai/models/ling-3-2-air",
@@ -15284,7 +15343,7 @@
         "versions": ["(unknown)"]
       }
     ],
-    "observedAt": "2026-12-22T02:14:39.894Z",
+    "observedAt": "2026-12-23T07:02:23.979Z",
     "sourceId": "artificial-analysis"
   }
 }

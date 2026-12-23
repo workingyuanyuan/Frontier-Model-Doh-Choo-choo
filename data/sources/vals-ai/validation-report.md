@@ -1,7 +1,7 @@
 # Vals AI acquisition validation
 
-- Index evidence: `sha256:27e64bced81a359f826ace39380bc5cc5f1571aac1e48c7370a3df0c0ff1a5f3`
-- Observed at: 2026-12-22T02:07:39.343Z
+- Index evidence: `sha256:b77ce7de5958a95bf344471c3f40093d2827309f29d0c8439be065e70633fcc9`
+- Observed at: 2026-12-23T07:01:41.808Z
 
 ## Exact counts
 
@@ -10,12 +10,12 @@
 | Benchmark slugs discovered from index | 77 |
 | Approved pages captured without an index link | 1 |
 | Benchmark pages with BenchmarkView data | 72 |
-| CandidateResults | 4167 |
-| Included CandidateResults | 2378 |
-| Excluded CandidateResults | 1789 |
+| CandidateResults | 4191 |
+| Included CandidateResults | 2388 |
+| Excluded CandidateResults | 1803 |
 | Non-percent raw scores retained without normalization | 17 |
-| CostRecords retained | 4009 |
-| Included vals_index CostRecords | 38 |
+| CostRecords retained | 4033 |
+| Included vals_index CostRecords | 40 |
 | Canonically unresolved rows | 1888 |
 | Distinct canonically unresolved models | 283 |
 
@@ -30,7 +30,7 @@
 | `case_law_v2` | 54 | EXCLUDED |
 | `claimbench` | 41 | APPROVED |
 | `code-migration` | 79 | APPROVED |
-| `code-migration-v1-1` | 34 | EXCLUDED |
+| `code-migration-v1-1` | 36 | EXCLUDED |
 | `community/cyberdualeval` | 10 | EXCLUDED |
 | `community/enterprise_bench` | 10 | EXCLUDED |
 | `community/recruiterbench` | 2 | EXCLUDED |
@@ -41,22 +41,22 @@
 | `cyber` | 50 | APPROVED |
 | `cyber_offense` | 0 | EXCLUDED |
 | `emb` | 77 | APPROVED |
-| `emb-v1-1` | 59 | EXCLUDED |
+| `emb-v1-1` | 61 | EXCLUDED |
 | `fabv2` | 81 | APPROVED |
-| `fabv2-1` | 58 | EXCLUDED |
-| `finance_index` | 57 | EXCLUDED |
+| `fabv2-1` | 60 | EXCLUDED |
+| `finance_index` | 59 | EXCLUDED |
 | `financial-coaching-bench` | 28 | EXCLUDED |
 | `gpqa` | 138 | APPROVED |
 | `harness-benchmark` | 9 | EXCLUDED |
-| `hlab` | 56 | APPROVED |
+| `hlab` | 58 | APPROVED |
 | `hlab-v1` | 81 | EXCLUDED |
 | `immigration` | 29 | EXCLUDED |
 | `inference_provider` | 0 | EXCLUDED |
 | `ioi` | 52 | APPROVED |
 | `lcb` | 143 | APPROVED |
 | `legal_bench` | 154 | APPROVED |
-| `legal_index` | 49 | EXCLUDED |
-| `legal_research` | 52 | APPROVED |
+| `legal_index` | 51 | EXCLUDED |
+| `legal_research` | 54 | APPROVED |
 | `legal_research_v1` | 108 | EXCLUDED |
 | `math500` | 60 | EXCLUDED |
 | `medcode` | 110 | APPROVED |
@@ -84,21 +84,21 @@
 | `swarm_speed` | 0 | EXCLUDED |
 | `swebench` | 88 | APPROVED |
 | `swebench-multimodal` | 27 | EXCLUDED |
-| `tax_agent_bench` | 103 | EXCLUDED |
+| `tax_agent_bench` | 105 | EXCLUDED |
 | `tax_eval_v2` | 145 | APPROVED |
 | `terminal-bench-2` | 67 | EXCLUDED |
 | `terminal-bench-2-1` | 76 | APPROVED |
 | `terminal-bench-4` | 75 | APPROVED |
-| `terminal-bench-4-1` | 48 | APPROVED |
+| `terminal-bench-4-1` | 50 | APPROVED |
 | `terminal-bench-science` | 54 | EXCLUDED |
 | `time_horizon_index` | 13 | EXCLUDED |
-| `vals_index` | 39 | EXCLUDED |
+| `vals_index` | 41 | EXCLUDED |
 | `vals_multimodal_index` | 33 | EXCLUDED |
 | `vals_router_index` | 0 | EXCLUDED |
 | `vcb-1-100` | 26 | EXCLUDED |
-| `vcb-1-100-v1-1` | 15 | APPROVED |
+| `vcb-1-100-v1-1` | 17 | APPROVED |
 | `vibe-code-v1-1` | 134 | APPROVED |
-| `vibe-code-v1-1-1` | 62 | APPROVED |
+| `vibe-code-v1-1-1` | 64 | APPROVED |
 | `voice-code-bench` | 20 | EXCLUDED |
 | `web_search` | 19 | EXCLUDED |
 
@@ -582,9 +582,9 @@ The N3a user ruling remains authoritative. The deferred multimodal watchlist inc
 | Check | Previous | Refreshed | Delta |
 |---|---:|---:|---:|
 | Benchmark slugs discovered from index | 77 | 77 | +0 |
-| CandidateResults | 4112 | 4167 | +55 |
-| CostRecords retained | 3954 | 4009 | +55 |
-| Canonically unresolved rows | 1882 | 1888 | +6 |
+| CandidateResults | 4167 | 4191 | +24 |
+| CostRecords retained | 4009 | 4033 | +24 |
+| Canonically unresolved rows | 1888 | 1888 | +0 |
 
 Previous content-addressed artifacts remain preserved; this report compares the prior tracked snapshot with the refreshed snapshot.
 

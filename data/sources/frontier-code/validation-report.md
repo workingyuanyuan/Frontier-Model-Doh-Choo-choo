@@ -3,7 +3,7 @@
 - Page (renders FrontierCode 2.0 only since 2026-10-27): <https://cognition.com/frontiercode>
 - FrontierCode 2.0 export: <https://cognition.com/data/frontier-code-2.0/data.json>
 - FrontierCode 1.1 export (no longer rendered): <https://cognition.com/data/frontiercode-leaderboard/data.json>
-- Page/JSON-LD evidence: `sha256:6732952e4b7dc0c1978dd838c454e72497f49e885c83c66bab7ad61d6f727fd0`
+- Page/JSON-LD evidence: `sha256:d90fd9406be5183735edb7a169cc40e712a6f841b8f227450bb2ef95d4e0c4f1`
 - 1.1 export evidence: `sha256:9306c93c1029981c8e5bd3e1cf6d18d4d669690622e92b88f23d939e9abb8070`
 
 FrontierCode 1.1 (`frontier-code-1-1`) and FrontierCode 2.0 (`frontier-code-2-0`) are different benchmarks. Neither replaces the other; their scores are never merged.
@@ -63,10 +63,10 @@ Cognition FrontierCode percentages use the dedicated `frontier-code-1-1` and `fr
 |---|---:|---:|---:|
 | Distinct models | 47 | 47 | +0 |
 | Main configurations | 141 | 141 | +0 |
-| Materialized costs | 294 | 304 | +10 |
-| 2.0 costs | 153 | 163 | +10 |
-| 2.0 models | 38 | 40 | +2 |
-| 2.0 configurations | 153 | 163 | +10 |
+| Materialized costs | 304 | 304 | +0 |
+| 2.0 costs | 163 | 163 | +0 |
+| 2.0 models | 40 | 40 | +0 |
+| 2.0 configurations | 163 | 163 | +0 |
 
 Previous content-addressed artifacts remain preserved; this report compares the prior tracked snapshot with the refreshed snapshot.
 
