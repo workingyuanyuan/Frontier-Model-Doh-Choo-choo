@@ -205,7 +205,7 @@ pnpm report:source-changes -- --check
 
 輸出為 `data/source-monitoring/REPORT.md`、`current.json` 及 `state/<source-id>.json`；原始目錄回應保存到內容定址 artifact，每次完整報告另留存於 `artifacts/source-monitoring/`。初次執行建立基準，既有未整合項目列入清單，但不冒稱是本次才新增。子集檢查保留其他來源報告及各自檢查時間。
 
-目錄清單區分是否登記擷取，以及 `scored`、`captured-not-scored`、`supported-no-scores`、`unintegrated`、`reviewed-deferred`。`scored` 指來源已有 INCLUDED 候選列，不保證其模型已通過產品的 identity、前沿資格與共同集合條件。版本只採官方目錄明示值；缺失保持 unknown。模型覆蓋使用 canonical ID；設定覆蓋保留來源名稱、effort、thinking、harness、tools、quantization、attempts 與 context window，總數不變的成員流失也會回報。快照摘要另記 `includedRetainedRows`（`observedAt` 早於來源 `lastVerifiedAt` 的 INCLUDED 列，即刷新沿用而非本次重新觀測的列，例如 Surge、FrontierCode 1.1、AA-Briefcase 與 AA CritPt v2 的保留列；離線來源保留原擷取時間的列也計入）；此數增加時回報 `retained-rows-increased`，因此保留讓 `includedRows` 不變時，來源停止公布數值仍會被看見。舊狀態檔沒有此欄位時不比較。
+目錄清單區分是否登記擷取，以及 `scored`、`captured-not-scored`、`supported-no-scores`、`unintegrated`、`reviewed-deferred`。`scored` 指來源已有 INCLUDED 候選列，不保證其模型已通過產品的 identity、前沿資格與共同集合條件。版本只採官方目錄明示值；缺失保持 unknown。模型覆蓋使用 canonical ID；設定覆蓋保留來源名稱、effort、thinking、harness、tools、quantization、attempts 與 context window，總數不變的成員流失也會回報。快照摘要另記 `includedRetainedRows`（`observedAt` 早於來源 `lastVerifiedAt` 的 INCLUDED 列，即刷新沿用而非本次重新觀測的列，例如 Surge、FrontierCode 1.1、AA-Briefcase 與 AA CritPt v2 的保留列；離線來源保留原擷取時間的列也計入）；此數增加時回報 `retained-rows-increased`，因此保留讓 `includedRows` 不變時，來源停止公布數值仍會被看見。
 
 `data/mappings/source-monitoring.json` 的 `deferred` 保存明確的暫緩決定與原因；`integrated` 記錄依使用者決定整合的目錄項目（例如 2026-10-28 的 AA Intelligence Index v5 評測），只作為報告的審閱註記，不改變狀態判定，刷新產生成績前仍列為待處理。新 benchmark 的發現不會自動改變維度、來源優先序或計分政策；依使用者決定完成整合及驗證後再採用。暫緩項目若發生目錄版本變動仍會出現在差異報告中。
 

@@ -41,9 +41,9 @@ export interface BenchmarkSnapshot {
    * INCLUDED rows observed before the snapshot's verification time: rows a
    * refresh carried forward instead of re-observing (Surge, FrontierCode 1.1,
    * AA-Briefcase). Offline sources whose rows keep their capture time count
-   * here too. Absent in states written before this field existed.
+   * here too.
    */
-  includedRetainedRows?: number;
+  includedRetainedRows: number;
   rows: number;
 }
 export interface SourceSnapshot {
@@ -300,11 +300,7 @@ export function compareSnapshots(
       });
     // Retention keeps includedRows steady while the source stops publishing
     // values, so report rows that were carried forward rather than re-observed.
-    if (
-      old.includedRetainedRows !== undefined &&
-      current.includedRetainedRows !== undefined &&
-      current.includedRetainedRows > old.includedRetainedRows
-    )
+    if (current.includedRetainedRows > old.includedRetainedRows)
       findings.push({
         kind: 'retained-rows-increased',
         benchmarkId: old.id,
