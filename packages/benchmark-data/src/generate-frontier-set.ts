@@ -399,16 +399,6 @@ export const DECISION_GROUP_POLICY = {
   minModels: 2,
 } as const;
 
-export interface DecisionLeader {
-  /** 1-based position among resolved models by best Decision Index score. */
-  rank: number;
-  modelId: string;
-  profileId: string | null;
-  score: number;
-  resultId: string;
-  evidenceIds: string[];
-}
-
 /**
  * Ranks every resolved model by its best Decision Index row and keeps the
  * first DECISION_GROUP_POLICY.windowModels eligible ones. Throws when the
@@ -457,11 +447,11 @@ export function selectDecisionWindow(
       right.rawScore - left.rawScore ||
       left.model.canonicalModelId!.localeCompare(right.model.canonicalModelId!),
   );
-  const leaders: (DecisionLeader & { componentBenchmarkIds: string[] })[] = [];
-  const skipped: (DecisionLeader & { reason: string })[] = [];
+  const leaders: (AaLeader & { componentBenchmarkIds: string[] })[] = [];
+  const skipped: (AaLeader & { reason: string })[] = [];
   for (const [index, row] of ranked.entries()) {
     if (leaders.length === DECISION_GROUP_POLICY.windowModels) break;
-    const leader: DecisionLeader = {
+    const leader: AaLeader = {
       rank: index + 1,
       modelId: row.model.canonicalModelId!,
       profileId: row.model.profileId,
@@ -514,7 +504,7 @@ export function selectDecisionWindow(
  */
 export function createDecisionCohorts(
   candidates: CandidateResult[],
-  window: readonly Pick<DecisionLeader, 'modelId' | 'profileId'>[],
+  window: readonly Pick<AaLeader, 'modelId' | 'profileId'>[],
   mapping: BenchmarkDimensionMapping,
   quality: BenchmarkQualityPolicy,
 ) {
