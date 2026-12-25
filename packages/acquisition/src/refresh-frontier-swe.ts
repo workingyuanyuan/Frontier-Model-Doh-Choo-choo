@@ -1,5 +1,6 @@
 import { mkdir, writeFile } from 'node:fs/promises';
-import { join, resolve } from 'node:path';
+import { join } from 'node:path';
+import { rootArgument } from './cli-options.js';
 import {
   SourceManifestSchema,
   deterministicJson,
@@ -8,17 +9,10 @@ import {
   FRONTIER_SWE_PAGE_URL,
   materializeFrontierSwe,
 } from './frontier-swe-materializer.js';
-import {
-  captureArtifact,
-  getWorkspaceRoot,
-  writeMetadataJson,
-} from './refresh-utils.js';
+import { captureArtifact, writeMetadataJson } from './refresh-utils.js';
 
 async function main() {
-  const rootArgument = process.argv
-    .slice(2)
-    .find((argument) => !argument.startsWith('--'));
-  const root = resolve(rootArgument ?? getWorkspaceRoot());
+  const root = rootArgument();
   const observedAt = new Date().toISOString();
   const page = await captureArtifact({
     root,
