@@ -392,11 +392,6 @@ const main = async () => {
     join(sourceDirectory, 'validation-report.md'),
     'utf8',
   );
-  const priorScope = (previousManifest.notes ?? [])
-    .join(' ')
-    .match(
-      /Capture observed (\d+) unique profiles, (\d+) active profiles, (\d+) task-cost rows, and (\d+) token-price rows/u,
-    );
   const existingEvidence = await readJson<EvidenceRecord[]>(
     join(sourceDirectory, 'evidence-index.json'),
   );
@@ -605,7 +600,7 @@ const main = async () => {
         previous: previousSnapshotValue(
           previousReport,
           'Unique source profiles',
-          Number(priorScope?.[1] ?? result.pageRows),
+          result.pageRows,
         ),
         refreshed: result.pageRows,
       },
@@ -614,7 +609,7 @@ const main = async () => {
         previous: previousSnapshotValue(
           previousReport,
           'Active source profiles',
-          Number(priorScope?.[2] ?? result.activeRows),
+          result.activeRows,
         ),
         refreshed: result.activeRows,
       },
