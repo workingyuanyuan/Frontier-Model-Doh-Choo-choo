@@ -60,9 +60,8 @@ export const checkIdentityReview = (
   candidates: readonly CandidateResult[],
   review: IdentityReview,
 ): IdentityReviewIssue[] => {
-  const config = IdentityReviewSchema.parse(review);
   const entries = new Map(
-    config.entries.map((entry) => [entry.rawName, entry] as const),
+    review.entries.map((entry) => [entry.rawName, entry] as const),
   );
   const unresolved = new Map<string, CandidateResult[]>();
   const resolved = new Map<string, CandidateResult[]>();
