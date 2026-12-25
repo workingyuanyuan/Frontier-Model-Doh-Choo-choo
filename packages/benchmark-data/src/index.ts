@@ -10,15 +10,6 @@ import { join } from 'node:path';
 
 import * as z from 'zod';
 
-/** Legacy product scoring order; replaced by selection-scoped axes in Phase 2. */
-export const DIMENSION_IDS = [
-  'reasoning',
-  'knowledge',
-  'coding',
-  'agentic',
-  'language',
-] as const;
-
 export const CATALOG_DIMENSION_IDS = [
   'reasoning',
   'knowledge',
@@ -33,10 +24,7 @@ export type DimensionId = z.infer<typeof DimensionIdSchema>;
 
 export const BenchmarkDimensionMappingSchema = z
   .object({
-    schemaVersion: z.enum([
-      'benchmark-dimensions-v1',
-      'benchmark-dimensions-v2',
-    ]),
+    schemaVersion: z.literal('benchmark-dimensions-v2'),
     dimensions: z.array(DimensionIdSchema),
     benchmarks: z.array(
       z.object({
@@ -52,30 +40,13 @@ export const BenchmarkDimensionMappingSchema = z
     ),
   })
   .superRefine((mapping, context) => {
-    const expected =
-      mapping.schemaVersion === 'benchmark-dimensions-v2'
-        ? CATALOG_DIMENSION_IDS
-        : DIMENSION_IDS;
-    if (mapping.dimensions.join(',') !== expected.join(',')) {
+    if (mapping.dimensions.join(',') !== CATALOG_DIMENSION_IDS.join(',')) {
       context.addIssue({
         code: 'custom',
         message: 'Dimensions must match taxonomy version',
         path: ['dimensions'],
       });
     }
-    mapping.benchmarks.forEach((benchmark, index) => {
-      if (
-        ![benchmark.primaryDimension, ...benchmark.secondaryDimensions].every(
-          (id) => (expected as readonly DimensionId[]).includes(id),
-        )
-      ) {
-        context.addIssue({
-          code: 'custom',
-          message: 'Benchmark dimension is outside taxonomy version',
-          path: ['benchmarks', index],
-        });
-      }
-    });
   });
 export type BenchmarkDimensionMapping = z.infer<
   typeof BenchmarkDimensionMappingSchema
@@ -579,23 +550,6 @@ export const validateDisplaySet = (
       );
     }
 
-    // D-N10-3: a preset is now the scoring basis, so one that cannot fill
-    // every dimension would publish an Overall Score nobody can reach.
-    const covered = new Set(
-      preset.benchmarkIds.map(
-        (id) => knownBenchmarks.get(id)!.primaryDimension,
-      ),
-    );
-    const uncovered = (
-      benchmarkMapping.schemaVersion === 'benchmark-dimensions-v2'
-        ? []
-        : DIMENSION_IDS
-    ).filter((dimension) => !covered.has(dimension));
-    if (uncovered.length > 0) {
-      throw new Error(
-        `Display set preset ${preset.id} leaves dimensions with no benchmark: ${uncovered.join(', ')}`,
-      );
-    }
     if (quality) {
       if (
         preset.benchmarkIds.some((id) =>

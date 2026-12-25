@@ -4,8 +4,8 @@ import sourcesConfig from '../../../data/mappings/sources.json';
 
 import {
   BenchmarkDimensionMappingSchema,
+  CATALOG_DIMENSION_IDS,
   CandidateResultSchema,
-  DIMENSION_IDS,
   DisplaySetSchema,
   OrderedDimensionScoresSchema,
   ProductEvidenceSchema,
@@ -18,10 +18,10 @@ import {
   validateDisplaySet,
 } from './index.js';
 
-// One benchmark per five-dimension category plus a comparison-only entry.
+// Benchmarks of five dimensions plus a comparison-only entry.
 const benchmarkMappings = {
-  schemaVersion: 'benchmark-dimensions-v1',
-  dimensions: [...DIMENSION_IDS],
+  schemaVersion: 'benchmark-dimensions-v2',
+  dimensions: [...CATALOG_DIMENSION_IDS],
   benchmarks: [
     ...(
       [
@@ -228,8 +228,6 @@ describe('SourcesConfigSchema', () => {
 describe('DisplaySetSchema and validateDisplaySet', () => {
   const mapping = () =>
     BenchmarkDimensionMappingSchema.parse(benchmarkMappings);
-  // One benchmark per primary dimension, so the full-coverage rule passes and
-  // each test below fails for the single reason it is about.
   const allDimensionIds = [
     'livebench-reasoning',
     'mmlu-pro',
@@ -304,29 +302,6 @@ describe('DisplaySetSchema and validateDisplaySet', () => {
       ),
     ).toThrowError(
       'Display set preset sample-preset contains unknown benchmark IDs: non-existent-bench-foo, another-missing-bench-bar',
-    );
-  });
-
-  it('rejects a preset that leaves a dimension with no primary benchmark', () => {
-    // Ruling D-N10-3: a preset is the scoring basis, so one that cannot fill
-    // every dimension would publish an Overall Score nobody can reach.
-    expect(() =>
-      validateDisplaySet(
-        DisplaySetSchema.parse(
-          displaySet({
-            presets: [
-              preset({
-                benchmarkIds: allDimensionIds.filter(
-                  (id) => id !== 'livebench-language',
-                ),
-              }),
-            ],
-          }),
-        ),
-        mapping(),
-      ),
-    ).toThrowError(
-      'Display set preset sample-preset leaves dimensions with no benchmark: language',
     );
   });
 

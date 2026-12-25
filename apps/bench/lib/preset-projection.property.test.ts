@@ -1,11 +1,11 @@
 // Regression properties for the preset projection behind the published
 // Markdown, JSON and HTML pages. Each property names the fix commit it guards;
 // docs/REGRESSION_PROPERTIES.md maps every fix.
-import { DIMENSION_IDS, type ProductVersion } from '@llm-bench/benchmark-data';
+import { type ProductVersion } from '@llm-bench/benchmark-data';
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 
-import { productFixture } from '../test/fixture';
+import { DIMENSION_IDS, productFixture } from '../test/fixture';
 import { projectPreset } from './preset-projection';
 
 const MODELS = ['m1', 'm2', 'm3', 'm4', 'm5'] as const;

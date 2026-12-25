@@ -1,5 +1,4 @@
 import {
-  DIMENSION_IDS,
   buildProductVersion,
   toProductEvidence,
   type CandidateResult,
@@ -8,6 +7,14 @@ import {
 } from '@llm-bench/benchmark-data';
 
 import { withActivePreset } from '../lib/view-model';
+
+export const DIMENSION_IDS = [
+  'reasoning',
+  'knowledge',
+  'coding',
+  'agentic',
+  'language',
+] as const;
 
 const dimensions = (
   values: Array<number | null>,
