@@ -8,6 +8,7 @@ import {
 } from '@llm-bench/benchmark-data';
 
 import {
+  asRecord,
   normalizeSourceEffort,
   resolveCatalogModel,
   slugify,
@@ -136,11 +137,6 @@ export interface MaterializeFrontierCode20Result {
   topTenMatches: number;
   topTenMismatches: string[];
 }
-
-const asRecord = (value: unknown): Record<string, unknown> | null =>
-  typeof value === 'object' && value !== null
-    ? (value as Record<string, unknown>)
-    : null;
 
 const findItemList = (
   value: unknown,
