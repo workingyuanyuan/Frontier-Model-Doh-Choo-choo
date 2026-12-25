@@ -1,3 +1,7 @@
+import { resolve } from 'node:path';
+
+import { getWorkspaceRoot } from './workspace-root.js';
+
 /** The value of `--name value` or `--name=value` in `argv`, or null when absent. */
 export const option = (
   argv: readonly string[],
@@ -22,3 +26,22 @@ export const repeatedOption = (
     }
     return [];
   });
+
+/** The first argument that is not an option, or the current workspace root. */
+export const rootArgument = (): string =>
+  resolve(
+    process.argv.slice(2).find((argument) => !argument.startsWith('--')) ??
+      getWorkspaceRoot(),
+  );
+
+/** A required count, passed as `--name=<integer>` after a rendered-page check. */
+export const integerOption = (name: string, purpose: string): number => {
+  const argument = process.argv.find((value) => value.startsWith(`${name}=`));
+  const value = argument ? Number(argument.split('=', 2)[1]) : NaN;
+  if (!Number.isInteger(value) || value <= 0) {
+    throw new Error(
+      `A verified ${name}=<positive integer> is required: ${purpose}`,
+    );
+  }
+  return value;
+};

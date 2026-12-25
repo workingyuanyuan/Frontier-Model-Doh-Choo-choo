@@ -1,6 +1,7 @@
 import { writeFile } from 'node:fs/promises';
-import { join, resolve } from 'node:path';
+import { join } from 'node:path';
 
+import { integerOption, rootArgument } from './cli-options.js';
 import {
   SourceManifestSchema,
   deterministicJson,
@@ -22,7 +23,6 @@ import {
 } from './livebench-snapshot.js';
 import {
   captureArtifact,
-  getWorkspaceRoot,
   prettyDeterministicJson,
   writeMetadataJson,
   previousSnapshotValue,
@@ -37,15 +37,6 @@ const PAGE_URL = 'https://livebench.ai/';
 const csvRows = (text: string): number =>
   Math.max(0, text.trim().split(/\r?\n/u).length - 1);
 
-const integerOption = (name: string, purpose: string): number => {
-  const argument = process.argv.find((value) => value.startsWith(`${name}=`));
-  const value = argument ? Number(argument.split('=', 2)[1]) : NaN;
-  if (!Number.isInteger(value)) {
-    throw new Error(`A verified ${name}=<integer> is required: ${purpose}`);
-  }
-  return value;
-};
-
 const asFile = (artifact: CapturedArtifact): LiveBenchFile => ({
   text: artifact.text,
   evidenceId: artifact.record.id,
@@ -55,10 +46,7 @@ const asFile = (artifact: CapturedArtifact): LiveBenchFile => ({
 });
 
 async function main() {
-  const rootArgument = process.argv
-    .slice(2)
-    .find((argument) => !argument.startsWith('--'));
-  const root = resolve(rootArgument ?? getWorkspaceRoot());
+  const root = rootArgument();
   const visibleV2 = integerOption(
     '--visual-profile-count',
     'rendered LiveBench 2.0 leaderboard rows',
