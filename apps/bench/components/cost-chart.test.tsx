@@ -503,16 +503,19 @@ describe('CostChart Dynamic Scaling and Hover Cards (Tasks J3 & K1)', () => {
           ],
         },
       ];
-      const plot = (initialHiddenSeriesIds: string[]) =>
+      const plot = (hidden: string[]) =>
         renderToStaticMarkup(
-          createElement(AdvancedCostPlot, { series, initialHiddenSeriesIds }),
+          createElement(AdvancedCostPlot, {
+            series,
+            hiddenProfileIds: new Set(hidden),
+          }),
         );
 
       const all = plot([]);
       expect(all).toContain('openai-gpt-5-6-sol-high');
       expect(axisDomains(all)).toEqual({ cost: [40, 90], score: [85, 95] });
 
-      const filtered = plot(['openai-gpt-5-6-sol']);
+      const filtered = plot(['openai-gpt-5-6-sol-high']);
       expect(filtered).not.toContain('openai-gpt-5-6-sol-high');
       expect(axisDomains(filtered)).toEqual({
         cost: [40, 60],
@@ -524,7 +527,9 @@ describe('CostChart Dynamic Scaling and Hover Cards (Tasks J3 & K1)', () => {
       const html = renderToStaticMarkup(
         createElement(AdvancedCostPlot, {
           series: sampleAdvancedSeries,
-          initialHiddenSeriesIds: ['anthropic-claude-fable-5'],
+          hiddenProfileIds: new Set(
+            sampleAdvancedSeries[0]!.points.map(({ profileId }) => profileId),
+          ),
         }),
       );
 

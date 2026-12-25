@@ -976,6 +976,8 @@ export const DefaultCostPlot = memo(function DefaultCostPlot({
   );
 });
 
+const NO_HIDDEN_PROFILES = new Set<string>();
+
 export const AdvancedCostPlot = memo(function AdvancedCostPlot({
   series,
   modelOptions,
@@ -983,9 +985,7 @@ export const AdvancedCostPlot = memo(function AdvancedCostPlot({
   selectedProfileId = null,
   onToggleSelect,
   initialActivePoint = null,
-  initialHiddenSeriesIds,
-  initialHiddenProfileIds,
-  hiddenProfileIds: controlledHiddenProfileIds,
+  hiddenProfileIds = NO_HIDDEN_PROFILES,
 }: {
   series: AdvancedCostSeries[];
   modelOptions?: AdvancedCostModelOption[];
@@ -996,27 +996,12 @@ export const AdvancedCostPlot = memo(function AdvancedCostPlot({
     series: AdvancedCostSeries;
     point: AdvancedCostSeries['points'][number];
   } | null;
-  initialHiddenSeriesIds?: Set<string> | readonly string[];
-  initialHiddenProfileIds?: Set<string> | readonly string[];
   hiddenProfileIds?: Set<string>;
 }) {
-  const [internalHiddenProfileIds] = useState<Set<string>>(
-    () =>
-      new Set([
-        ...(initialHiddenProfileIds ?? []),
-        ...series
-          .filter(({ seriesId }) =>
-            new Set(initialHiddenSeriesIds ?? []).has(seriesId),
-          )
-          .flatMap(({ points }) => points.map(({ profileId }) => profileId)),
-      ]),
-  );
   const [activePoint, setActivePoint] = useState<{
     series: AdvancedCostSeries;
     point: AdvancedCostSeries['points'][number];
   } | null>(initialActivePoint);
-  const hiddenProfileIds =
-    controlledHiddenProfileIds ?? internalHiddenProfileIds;
   const left = 62;
   const right = 610;
   const top = 28;
