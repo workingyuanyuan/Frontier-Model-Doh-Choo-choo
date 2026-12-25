@@ -7,6 +7,9 @@ const basePath = (process.env.NEXT_PUBLIC_BASE_PATH ?? '').replace(/\/+$/, '');
 
 // Per-preset checks are one test per preset, listed from the export being
 // served, so they run in parallel instead of loading every page in turn.
+// They compare published files, which no viewport or device changes, so the
+// tag keeps them to one browser project (playwright.config.ts).
+const PUBLISHED_FILES = { tag: '@published-files' };
 const exportedIndex = JSON.parse(
   readFileSync(resolve('apps/bench/out/data/index.json'), 'utf8'),
 ) as {
@@ -225,118 +228,122 @@ test('the served index lists the presets tested one by one', async ({
 });
 
 for (const { id } of exportedIndex.presets) {
-  test(`preset ${id} reads the same in JSON, Markdown and static HTML`, async ({
-    browser,
-    request,
-  }) => {
-    const indexUrl = `${basePath}/data/index.json`;
-    const index = await (await request.get(indexUrl)).json();
-    const entry = index.presets.find((item: { id: string }) => item.id === id);
-    expect(entry, id).toBeDefined();
-    const at = (href: string): string =>
-      new URL(href, `http://x${indexUrl}`).pathname;
-    // The static pages are for readers that do not run scripts.
-    const context = await browser.newContext({ javaScriptEnabled: false });
-    const page = await context.newPage();
-    const tableCells = (name: string): Promise<string[][]> =>
-      page
-        .locator(`[data-static-table="${name}"] tbody tr`)
-        .evaluateAll((rows) =>
-          rows.map((row) =>
-            [...row.children].map((cell) => cell.textContent!.trim()),
-          ),
+  test(
+    `preset ${id} reads the same in JSON, Markdown and static HTML`,
+    PUBLISHED_FILES,
+    async ({ browser, request }) => {
+      const indexUrl = `${basePath}/data/index.json`;
+      const index = await (await request.get(indexUrl)).json();
+      const entry = index.presets.find(
+        (item: { id: string }) => item.id === id,
+      );
+      expect(entry, id).toBeDefined();
+      const at = (href: string): string =>
+        new URL(href, `http://x${indexUrl}`).pathname;
+      // The static pages are for readers that do not run scripts.
+      const context = await browser.newContext({ javaScriptEnabled: false });
+      const page = await context.newPage();
+      const tableCells = (name: string): Promise<string[][]> =>
+        page
+          .locator(`[data-static-table="${name}"] tbody tr`)
+          .evaluateAll((rows) =>
+            rows.map((row) =>
+              [...row.children].map((cell) => cell.textContent!.trim()),
+            ),
+          );
+
+      const preset: PublishedPreset = await (
+        await request.get(at(entry.json))
+      ).json();
+      const markdown = await (await request.get(at(entry.markdown))).text();
+      await page.goto(at(entry.html));
+      const width = 6 + preset.dimensionIds.length;
+      // The column after the scores is Economy: the cost index turned around.
+      const economy = preset.leaderboard.map((row) => shown(row.economyScore));
+      for (const row of preset.leaderboard)
+        expect(row.economyScore, `${entry.id} ${row.modelName}`).toBe(
+          row.costIndex === null ? null : 100 - row.costIndex,
         );
 
-    const preset: PublishedPreset = await (
-      await request.get(at(entry.json))
-    ).json();
-    const markdown = await (await request.get(at(entry.markdown))).text();
-    await page.goto(at(entry.html));
-    const width = 6 + preset.dimensionIds.length;
-    // The column after the scores is Economy: the cost index turned around.
-    const economy = preset.leaderboard.map((row) => shown(row.economyScore));
-    for (const row of preset.leaderboard)
-      expect(row.economyScore, `${entry.id} ${row.modelName}`).toBe(
-        row.costIndex === null ? null : 100 - row.costIndex,
-      );
+      expect(preset.versionId, entry.id).toBe(index.versionId);
+      expect(markdown, entry.id).toContain(index.versionId);
+      await expect(page.locator('footer')).toContainText(index.versionId);
+      await expect(page.locator(blocksInCells)).toHaveCount(0);
+      expect(preset.leaderboard.length, entry.id).toBe(entry.modelCount);
 
-    expect(preset.versionId, entry.id).toBe(index.versionId);
-    expect(markdown, entry.id).toContain(index.versionId);
-    await expect(page.locator('footer')).toContainText(index.versionId);
-    await expect(page.locator(blocksInCells)).toHaveCount(0);
-    expect(preset.leaderboard.length, entry.id).toBe(entry.modelCount);
+      const expected = leaderboardCells(preset);
+      expect(
+        markdownTable(markdown, '## Leaderboard').map((row) =>
+          row.slice(0, width),
+        ),
+        `${entry.id} Markdown`,
+      ).toEqual(expected);
+      expect(
+        (await tableCells('leaderboard')).map((row) => row.slice(0, width)),
+        `${entry.id} HTML`,
+      ).toEqual(expected);
+      expect(
+        markdownTable(markdown, '## Leaderboard').map((row) => row[width]),
+        `${entry.id} Markdown Economy`,
+      ).toEqual(economy);
+      expect(
+        (await tableCells('leaderboard')).map((row) => row[width]),
+        `${entry.id} HTML Economy`,
+      ).toEqual(economy);
 
-    const expected = leaderboardCells(preset);
-    expect(
-      markdownTable(markdown, '## Leaderboard').map((row) =>
-        row.slice(0, width),
-      ),
-      `${entry.id} Markdown`,
-    ).toEqual(expected);
-    expect(
-      (await tableCells('leaderboard')).map((row) => row.slice(0, width)),
-      `${entry.id} HTML`,
-    ).toEqual(expected);
-    expect(
-      markdownTable(markdown, '## Leaderboard').map((row) => row[width]),
-      `${entry.id} Markdown Economy`,
-    ).toEqual(economy);
-    expect(
-      (await tableCells('leaderboard')).map((row) => row[width]),
-      `${entry.id} HTML Economy`,
-    ).toEqual(economy);
+      const costs = costCells(preset);
+      expect(
+        markdownTable(markdown, '## Quality vs. cost').map((row) => [
+          row[0],
+          row[2],
+          row[5],
+        ]),
+        `${entry.id} Markdown costs`,
+      ).toEqual(costs);
+      expect(
+        (await tableCells('costs')).map((row) => [row[0], row[2], row[5]]),
+        `${entry.id} HTML costs`,
+      ).toEqual(costs);
 
-    const costs = costCells(preset);
-    expect(
-      markdownTable(markdown, '## Quality vs. cost').map((row) => [
-        row[0],
-        row[2],
-        row[5],
-      ]),
-      `${entry.id} Markdown costs`,
-    ).toEqual(costs);
-    expect(
-      (await tableCells('costs')).map((row) => [row[0], row[2], row[5]]),
-      `${entry.id} HTML costs`,
-    ).toEqual(costs);
-
-    const sources = costSourceCells(preset);
-    expect(
-      markdownTable(markdown, '## Task costs by source').map((row) => [
-        row[0],
-        row[2],
-      ]),
-      `${entry.id} Markdown cost sources`,
-    ).toEqual(sources);
-    expect(
-      (await tableCells('cost-sources')).map((row) => [row[0], row[2]]),
-      `${entry.id} HTML cost sources`,
-    ).toEqual(sources);
-    await context.close();
-  });
+      const sources = costSourceCells(preset);
+      expect(
+        markdownTable(markdown, '## Task costs by source').map((row) => [
+          row[0],
+          row[2],
+        ]),
+        `${entry.id} Markdown cost sources`,
+      ).toEqual(sources);
+      expect(
+        (await tableCells('cost-sources')).map((row) => [row[0], row[2]]),
+        `${entry.id} HTML cost sources`,
+      ).toEqual(sources);
+      await context.close();
+    },
+  );
 }
 
 // GitHub Pages answers a trailing slash only from a directory index, and
 // the local server follows the same rule, so this fails without the copies.
 for (const entry of exportedIndex.presets) {
-  test(`preset page ${entry.id} also opens with a trailing slash`, async ({
-    page,
-    request,
-  }) => {
-    const indexUrl = `${basePath}/data/index.json`;
-    const index = await (await request.get(indexUrl)).json();
-    expect(index.versionId).toBe(exportedIndex.versionId);
-    const htmlPath = new URL(entry.html, `http://x${indexUrl}`).pathname;
-    const url = `${htmlPath.replace(/\.html$/u, '')}/`;
-    const response = await page.goto(url);
-    expect(response?.status(), url).toBe(200);
-    await page.waitForLoadState('networkidle');
-    await expect(page.locator('footer'), url).toContainText(index.versionId);
-    await expect(
-      page.locator('[data-static-table="leaderboard"] tbody tr'),
-      url,
-    ).toHaveCount(entry.modelCount);
-  });
+  test(
+    `preset page ${entry.id} also opens with a trailing slash`,
+    PUBLISHED_FILES,
+    async ({ page, request }) => {
+      const indexUrl = `${basePath}/data/index.json`;
+      const index = await (await request.get(indexUrl)).json();
+      expect(index.versionId).toBe(exportedIndex.versionId);
+      const htmlPath = new URL(entry.html, `http://x${indexUrl}`).pathname;
+      const url = `${htmlPath.replace(/\.html$/u, '')}/`;
+      const response = await page.goto(url);
+      expect(response?.status(), url).toBe(200);
+      await page.waitForLoadState('networkidle');
+      await expect(page.locator('footer'), url).toContainText(index.versionId);
+      await expect(
+        page.locator('[data-static-table="leaderboard"] tbody tr'),
+        url,
+      ).toHaveCount(entry.modelCount);
+    },
+  );
 }
 
 test('the dashboard shows what the published files state', async ({

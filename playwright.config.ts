@@ -37,7 +37,13 @@ export default defineConfig({
   },
   projects: [
     { name: 'desktop-chromium', use: { ...devices['Desktop Chrome'] } },
-    { name: 'mobile-chromium', use: { ...devices['Pixel 7'] } },
+    {
+      name: 'mobile-chromium',
+      use: { ...devices['Pixel 7'] },
+      // Checks of the published files, the same on every device: two per
+      // preset, so a second project would repeat them and grow with the presets.
+      grepInvert: /@published-files/u,
+    },
   ],
   webServer: {
     command: `node scripts/serve-static.mjs apps/bench/out ${E2E_PORT}`,
