@@ -915,10 +915,7 @@ function rebuildSnapshots(
                 'leaderboard-live.json evidence not found for deepswe',
               );
             }
-            const jsonText = readFileSync(
-              join(repoRoot, jsonRecord.artifactPath),
-              'utf8',
-            );
+            const jsonText = evidenceText(jsonRecord);
             const result = materializeDeepSwe(
               jsonText,
               jsonRecord.retrievedAt,
