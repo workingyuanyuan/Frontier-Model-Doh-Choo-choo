@@ -38,6 +38,17 @@ const close = (database: EvidenceStore): void => {
   stores.splice(stores.indexOf(database), 1);
   database.close();
 };
+/** Leaves the update as a killed process would. */
+const killOwner = (database: EvidenceStore, update: string): void => {
+  close(database);
+  const sqlite = new DatabaseSync(database.dbPath);
+  sqlite
+    .prepare(
+      'UPDATE source_updates SET owner_pid=?,owner_identity=? WHERE id=?',
+    )
+    .run(2147483647, 'dead', update);
+  sqlite.close();
+};
 const record = (
   directory: string,
   text = 'captured bytes',
@@ -87,6 +98,7 @@ const processInput = (inputs: EvidenceRecord[]): ProcessInput => ({
 });
 
 afterEach(() => {
+  vi.restoreAllMocks();
   for (const database of stores.splice(0)) database.close();
   for (const directory of roots.splice(0))
     rmSync(directory, { recursive: true, force: true });
@@ -422,17 +434,14 @@ describe('EvidenceStore', () => {
       join(database.root, 'data/sources/new-source/candidates.json'),
       '[]',
     );
+    database.recordSourceUpdateOutput(update);
     const directory = database.root;
-    const dbPath = database.dbPath;
-    close(database);
-    const sqlite = new DatabaseSync(dbPath);
-    sqlite
-      .prepare(
-        'UPDATE source_updates SET owner_pid=?,owner_identity=? WHERE id=?',
-      )
-      .run(2147483647, 'dead', update);
-    sqlite.close();
+    killOwner(database, update);
+    const notices = vi.spyOn(console, 'error').mockImplementation(() => {});
     const reopened = store(directory);
+    expect(notices).toHaveBeenCalledWith(
+      expect.stringContaining('data/sources/example, data/sources/new-source'),
+    );
     expect(reopened.currentSnapshot('example')?.id).toBe(original);
     expect(
       readFileSync(
@@ -443,6 +452,142 @@ describe('EvidenceStore', () => {
     expect(existsSync(join(directory, 'data/sources/new-source'))).toBe(false);
     expect(reopened.recoverSourceUpdates()).toBe(0);
   });
+
+  describe('files changed after an update was interrupted', () => {
+    const interrupted = () => {
+      const database = store();
+      const directory = join(database.root, 'data/sources/example');
+      const write = (file: string, text: string) =>
+        writeFileSync(join(directory, file), text);
+      const read = (file: string) =>
+        readFileSync(join(directory, file), 'utf8');
+      mkdirSync(directory, { recursive: true });
+      write('candidates.json', '[1]');
+      write('reviewed.json', '{"v":"old"}');
+      const update = database.beginSourceUpdate(['example']);
+      write('candidates.json', '[2]');
+      database.recordSourceUpdateOutput(update);
+      killOwner(database, update);
+      write('reviewed.json', '{"v":"edited by hand"}');
+      write('added.json', '{}');
+      return { root: database.root, read };
+    };
+
+    it('stops, names them and changes nothing until told what to do', () => {
+      const { root: directory, read } = interrupted();
+      for (let attempt = 0; attempt < 2; attempt++) {
+        let message = '';
+        try {
+          new EvidenceStore(directory);
+        } catch (error) {
+          message = String(error);
+        }
+        expect(message).toContain('data/sources/example/reviewed.json');
+        expect(message).toContain('data/sources/example/added.json');
+        // The update itself wrote this one.
+        expect(message).not.toContain('candidates.json');
+        expect(message).toContain('pnpm evidence recover --keep-files');
+        expect(message).toContain('pnpm evidence recover --restore-baseline');
+      }
+      expect(read('reviewed.json')).toBe('{"v":"edited by hand"}');
+      expect(read('added.json')).toBe('{}');
+      expect(read('candidates.json')).toBe('[2]');
+    });
+
+    it('keeps the current files on request', () => {
+      const { root: directory, read } = interrupted();
+      const database = new EvidenceStore(directory, undefined, {
+        recover: false,
+      });
+      stores.push(database);
+      expect(database.verify().issues).toMatchObject([{ kind: 'interrupted' }]);
+      expect(database.recoverSourceUpdates('keep')).toBe(1);
+      expect(database.verify().ok).toBe(true);
+      expect(read('reviewed.json')).toBe('{"v":"edited by hand"}');
+      expect(read('candidates.json')).toBe('[2]');
+      close(store(directory));
+    });
+
+    it('puts the baseline back on request and saves what it replaces', () => {
+      const { root: directory, read } = interrupted();
+      const notices = vi.spyOn(console, 'error').mockImplementation(() => {});
+      const database = new EvidenceStore(directory, undefined, {
+        recover: false,
+      });
+      stores.push(database);
+      expect(database.recoverSourceUpdates('restore')).toBe(1);
+      expect(read('reviewed.json')).toBe('{"v":"old"}');
+      expect(read('candidates.json')).toBe('[1]');
+      expect(
+        existsSync(join(directory, 'data/sources/example/added.json')),
+      ).toBe(false);
+      const copies = /artifacts\/evidence\/replaced\/\S+/u.exec(
+        notices.mock.calls.flat().join('\n'),
+      )![0];
+      const saved = (file: string) =>
+        readFileSync(join(directory, copies, 'example', file), 'utf8');
+      expect(saved('reviewed.json')).toBe('{"v":"edited by hand"}');
+      expect(saved('added.json')).toBe('{}');
+    });
+
+    it('restores a backup without the update that ran in the other checkout', () => {
+      const { root: directory } = interrupted();
+      const database = new EvidenceStore(directory, undefined, {
+        recover: false,
+      });
+      stores.push(database);
+      const backup = root();
+      database.backup(backup);
+      const destination = root();
+      const file = join(destination, 'data/sources/example/candidates.json');
+      mkdirSync(dirname(file), { recursive: true });
+      writeFileSync(file, '[3]');
+      const restored = EvidenceStore.restore(backup, destination);
+      stores.push(restored);
+      expect(restored.interruptions()).toEqual([]);
+      expect(readFileSync(file, 'utf8')).toBe('[3]');
+    });
+  });
+
+  it('does not call the export of a running update interrupted', () => {
+    const database = store();
+    const id = database.importSnapshot(
+      'example',
+      { 'a.json': '[]' },
+      { kind: 'test' },
+    );
+    const update = database.beginSourceUpdate(['example']);
+    const sqlite = new DatabaseSync(database.dbPath);
+    sqlite
+      .prepare('INSERT INTO export_journal VALUES(?,?,?,?)')
+      .run('plan', id, 'data/sources/example', 'pending');
+    sqlite.close();
+    expect(database.interruptions()).toEqual([]);
+    expect(database.verify().ok).toBe(true);
+    database.completeSourceUpdate(update);
+    expect(database.interruptions()).toEqual([
+      expect.stringContaining('An export to data/sources/example'),
+    ]);
+  });
+
+  it.runIf(existsSync('/proc/self/stat'))(
+    'compares start times when another user owns the PID now',
+    () => {
+      const database = store();
+      vi.spyOn(process, 'kill').mockImplementation(() => {
+        throw Object.assign(new Error('kill EPERM'), { code: 'EPERM' });
+      });
+      const update = database.beginSourceUpdate(['example']);
+      expect(database.recoverSourceUpdates()).toBe(0);
+      const sqlite = new DatabaseSync(database.dbPath);
+      sqlite
+        .prepare('UPDATE source_updates SET owner_identity=? WHERE id=?')
+        .run('0', update);
+      sqlite.close();
+      expect(database.recoverSourceUpdates()).toBe(1);
+      database.beginSourceUpdate(['example']);
+    },
+  );
 
   it('backs up consistent SQLite and restores portable blobs/history/projections under another root', () => {
     const database = store();

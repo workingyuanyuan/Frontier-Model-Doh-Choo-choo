@@ -444,7 +444,7 @@ Agent 必須先完成所有可由 repository、artifact 或公開來源裁決的
 
 任何修正都要重新生成新的 ProductVersion，不能直接改寫內容 hash。
 
-任務中斷後接續（模型連線中斷、逾時或換代理接手）時，先確認現況再往下做：`git status --short` 看來源快照是否已匯入一半，`artifacts/releases/latest.json` 看上一次 release 的狀態，並以 `pnpm data:refresh-diff` 重新取得來源差異，不沿用中斷前記得的結論。
+任務中斷後接續（模型連線中斷、逾時或換代理接手）時，先確認現況再往下做：`git status --short` 看來源快照是否已匯入一半，`artifacts/releases/latest.json` 看上一次 release 的狀態，並以 `pnpm data:refresh-diff` 重新取得來源差異，不沿用中斷前記得的結論。刷新是被強制結束時，在修改 `data/sources`、`git pull` 或切換分支之前先執行 `pnpm evidence recover`，它會恢復刷新前的檔案；檔案已經改過，或擷取腳本寫到一半時，它會停下並列出檔案，依 [證據儲存](EVIDENCE_STORE.md#備份還原與中斷恢復) 選擇保留或恢復。
 
 ## 6. 提交與部署
 

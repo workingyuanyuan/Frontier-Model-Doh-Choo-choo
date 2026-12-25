@@ -1,4 +1,4 @@
-import { runSourceScript } from './source-script.js';
+import { finishCancelled, runSourceScript } from './source-script.js';
 import { readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -12,16 +12,23 @@ export async function runSourceCommand<
 >(
   root: string,
   sourceIds: readonly string[],
-  run: () => Promise<T>,
+  /** Call `recordOutput` once the files are written, before slower checks. */
+  run: (recordOutput: () => void) => Promise<T>,
 ): Promise<T> {
   const store = new EvidenceStore(root);
   const token = store.beginSourceUpdate([...sourceIds]);
   try {
-    const result = await run();
-    if (result.code !== 0 || result.signal) {
+    const recordOutput = () => store.recordSourceUpdateOutput(token);
+    const result = await run(recordOutput);
+    if (result.signal) {
+      await finishCancelled(() => store.abortSourceUpdate(token));
+      return result;
+    }
+    if (result.code !== 0) {
       store.abortSourceUpdate(token);
       return result;
     }
+    recordOutput();
     const revision = parserRevision();
     const ids = sourceIds.map((sourceId) =>
       store.importSnapshot(sourceId, readSourceFiles(root, sourceId), {
