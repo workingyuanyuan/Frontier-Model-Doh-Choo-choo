@@ -19,6 +19,7 @@ import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import {
   EvidenceRecordSchema,
+  deterministicJson,
   type EvidenceRecord,
 } from '@llm-bench/benchmark-data';
 
@@ -241,19 +242,9 @@ const durableCopy = (source: string, target: string): void => {
   copyFileSync(source, target);
   syncPath(target);
 };
-const canonical = (value: unknown): string => {
-  const normalize = (item: unknown): unknown => {
-    if (Array.isArray(item)) return item.map(normalize);
-    if (item !== null && typeof item === 'object')
-      return Object.fromEntries(
-        Object.entries(item)
-          .sort(([a], [b]) => a.localeCompare(b))
-          .map(([key, val]) => [key, normalize(val)]),
-      );
-    return item;
-  };
-  return JSON.stringify(normalize(value)) ?? 'null';
-};
+/** Stored snapshot and capture IDs hash this text, so it must not change. */
+const canonical = (value: unknown): string =>
+  value === undefined ? 'null' : deterministicJson(value).slice(0, -1);
 const parse = <T>(value: string): T => JSON.parse(value) as T;
 const portable = (path: string): string => path.split(sep).join('/');
 const safeRelative = (path: string): string => {
