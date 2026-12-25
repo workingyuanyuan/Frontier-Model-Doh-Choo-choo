@@ -253,42 +253,19 @@ function rebuildSnapshots(
 
     // Audit both vendor snapshots against captured references before any files
     // are replaced, including when only one vendor contains a discrepancy.
-    const vendorResults = new Map(
-      ['openai-releases', 'anthropic-releases'].map((sourceId) => {
-        const evidence = JSON.parse(
-          readFileSync(
-            join(repoRoot, 'data', 'sources', sourceId, 'evidence-index.json'),
-            'utf8',
-          ),
-        ) as EvidenceRecord[];
-        return [
-          sourceId,
-          {
-            evidence,
-            result: null as Pick<
-              ReturnType<typeof materializeOpenAIReleaseCaptures>,
-              'candidates' | 'costs' | 'validationReport'
-            > | null,
-          },
-        ] satisfies [
-          string,
-          {
-            evidence: EvidenceRecord[];
-            result: Pick<
-              ReturnType<typeof materializeOpenAIReleaseCaptures>,
-              'candidates' | 'costs' | 'validationReport'
-            > | null;
-          },
-        ];
-      }),
+    const vendorIds = new Set(['openai-releases', 'anthropic-releases']);
+    const cursorEvidence = (
+      JSON.parse(
+        readFileSync(
+          join(repoRoot, 'data/sources/anthropic-releases/evidence-index.json'),
+          'utf8',
+        ),
+      ) as EvidenceRecord[]
+    ).find(
+      ({ requestUrl, mediaType }) =>
+        requestUrl === 'https://prod.cursor.com/evals' &&
+        mediaType === 'text/html',
     );
-    const cursorEvidence = vendorResults
-      .get('anthropic-releases')!
-      .evidence.find(
-        ({ requestUrl, mediaType }) =>
-          requestUrl === 'https://prod.cursor.com/evals' &&
-          mediaType === 'text/html',
-      );
     if (!cursorEvidence)
       throw new Error('Missing stored Cursor organizer evidence');
     // When the refresh fell back to the reviewed CursorBench 4.0 capture, the
@@ -459,8 +436,7 @@ function rebuildSnapshots(
           const evidenceText = (record: EvidenceRecord) =>
             readFileSync(join(repoRoot, record.artifactPath), 'utf8');
 
-          const vendor = vendorResults.get(src.id);
-          if (vendor) {
+          if (vendorIds.has(src.id)) {
             const releases = evidenceList.filter(
               (r) =>
                 r.sourceId === src.id &&
@@ -925,15 +901,6 @@ function rebuildSnapshots(
           return { candidates, customReportText, materializedCosts };
         },
       });
-      const vendor = vendorResults.get(src.id);
-      if (vendor)
-        vendor.result = {
-          candidates: extraction.candidates,
-          costs: extraction.materializedCosts as ReturnType<
-            typeof materializeOpenAIReleaseCaptures
-          >['costs'],
-          validationReport: extraction.customReportText ?? '',
-        };
       stagedSources.push({ src, ...extraction });
     }
 
@@ -944,7 +911,9 @@ function rebuildSnapshots(
       return staged.candidates;
     });
     const vendorChecks = auditVendorReleases(
-      [...vendorResults.values()].flatMap(({ result }) => result!.candidates),
+      stagedSources
+        .filter(({ src }) => vendorIds.has(src.id))
+        .flatMap(({ candidates }) => candidates),
       organizerCandidates,
       readFileSync(join(repoRoot, cursorEvidence.artifactPath), 'utf8'),
     );
@@ -959,7 +928,7 @@ function rebuildSnapshots(
       customReportText,
       materializedCosts,
     } of stagedSources) {
-      const vendor = vendorResults.get(src.id);
+      const vendor = vendorIds.has(src.id);
       const candidateIds = new Set(candidates.map(({ id }) => id));
       const checks = vendorChecks.filter(({ candidateId }) =>
         candidateIds.has(candidateId),
