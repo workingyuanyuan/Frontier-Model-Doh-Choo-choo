@@ -172,42 +172,6 @@ const INTELLIGENCE_INDEX_ALIASES = ['intelligenceIndex'] as const;
 const INTELLIGENCE_INDEX_EXCLUSION_REASON =
   'External composite is used for frontier selection and display only; including it would double-count constituent benchmarks.';
 
-const EVALUATION_PRIORITY = new Map<string, number>([
-  ['omniscience', 0],
-  ['gdpval-aa', 0],
-  ['gdp-pdf', 0],
-  ['apex-agents-aa', 0],
-  ['aa-briefcase', 0],
-  ['mka', 0],
-  ['critpt', 0],
-  ['tau3-banking', 0],
-  ['gpqa-diamond', 0],
-  ['humanitys-last-exam', 0],
-  ['ifbench', 0],
-  ['scicode', 0],
-  ['terminalbench-v2-1', 0],
-  ['artificial-analysis-long-context-reasoning', 0],
-  ['mmmu-pro', 0],
-  ['aa-analyst-agent', 0],
-  ['automationbench-aa', 0],
-  ['enterprise-ops-gym-aa', 0],
-  ['harvey-lab-aa', 0],
-  ['itbench-aa', 0],
-  ['hle-diamond', 0],
-  ['terminal-bench-science', 0],
-  ['critpt-v2', 0],
-  ['frontiercode-2-0', 0],
-  ['terminalbench-4-0', 0],
-  // Own-field pages (below) rank after every other page, including unlisted
-  // evaluation pages (100), so they never become a profile's base observation
-  // while another page has the row.
-  ['terminalbench-4-1', 200],
-  ['frontierphysics', 200],
-  ['aa-calendarbench', 200],
-  ['atlas-finance-aa', 200],
-  ['mlcr-aa', 200],
-]);
-
 /**
  * Evaluation pages adopted for one field only (user decision, 2026-11-26).
  * Their payloads also carry other benchmarks' values for effort variants that
@@ -1189,7 +1153,9 @@ const rowPriority = (
     return pageRowKey(row) === page.slug ? 1 : 3;
   }
   if (page.kind === 'models') return 2;
-  return 4 + (EVALUATION_PRIORITY.get(page.slug) ?? 100);
+  // Own-field pages rank after every other page, so they never become a
+  // profile's base observation while another page has the row.
+  return OWN_FIELD_PAGES.has(page.slug) ? 204 : 4;
 };
 
 /**
