@@ -1,6 +1,7 @@
 import { writeFile } from 'node:fs/promises';
-import { join, resolve } from 'node:path';
+import { join } from 'node:path';
 
+import { rootArgument } from './cli-options.js';
 import { SourceManifestSchema } from '@llm-bench/benchmark-data';
 
 import {
@@ -13,7 +14,6 @@ import {
 } from './arc-prize-materializer.js';
 import {
   captureArtifact,
-  getWorkspaceRoot,
   prettyDeterministicJson,
   writeMetadataJson,
   previousSnapshotValue,
@@ -24,10 +24,7 @@ import {
 const SOURCE_ID = 'arc-prize';
 
 async function main() {
-  const rootArgument = process.argv
-    .slice(2)
-    .find((argument) => !argument.startsWith('--'));
-  const root = resolve(rootArgument ?? getWorkspaceRoot());
+  const root = rootArgument();
   const retrievedAt = new Date().toISOString();
   const sourceDirectory = join(root, 'data', 'sources', SOURCE_ID);
 
