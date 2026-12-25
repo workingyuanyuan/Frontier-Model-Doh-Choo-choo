@@ -2,6 +2,7 @@ import { prettyDeterministicJson } from './refresh-utils.js';
 import { getWorkspaceRoot } from './workspace-root.js';
 import { latestSurgeEvidence, retainSurgeSnapshot } from './surge-version.js';
 import { createHash } from 'node:crypto';
+import { verifyArtifactRecord } from './index.js';
 import {
   GDP_XLSX_PAGE_URL,
   materializeGdpXlsx,
@@ -342,12 +343,8 @@ function rebuildSnapshots(
         storedCrossChecks.liveCursorEvidence,
       );
       const liveBytes = readFileSync(join(repoRoot, live.artifactPath));
-      const liveDigest = `sha256:${createHash('sha256').update(liveBytes).digest('hex')}`;
-      if (
-        liveDigest !== live.sha256 ||
-        live.id !== live.sha256 ||
-        liveBytes.byteLength !== live.byteLength
-      )
+      verifyArtifactRecord(live, liveBytes);
+      if (live.id !== live.sha256)
         throw new Error(
           `Live Cursor capture ${live.id} fails its integrity check`,
         );
