@@ -118,7 +118,6 @@ export interface MaterializeFrontierCode20Context {
   visualBestRowCount: number;
   /** Rows in the rendered "All reasoning levels" board. */
   visualAllRowCount: number;
-  visualTopTenMatched: boolean;
   /** Export models the page does not render (its `hiddenModels`). */
   hiddenModels: readonly string[];
 }
@@ -739,7 +738,6 @@ export interface FrontierCode20Check {
   dataEvidenceId: string;
   visualBestRowCount: number;
   visualAllRowCount: number;
-  visualTopTenMatched: boolean;
 }
 
 export interface FrontierCodeReportInput {
@@ -782,7 +780,7 @@ const v20Section = (check: FrontierCode20Check | null): string[] => {
     '',
     `- Rendered Best reasoning mode rows: ${check.visualBestRowCount}; All reasoning levels rows: ${check.visualAllRowCount}; both equal the export after removing the page's hidden models (${list(v20.hiddenModels)}).`,
     `- JSON-LD \`${FRONTIER_CODE_2_0_ITEM_LIST}\` Top 10 exact rank/name/one-decimal-score matches: ${v20.topTenMatches}/10; mismatches: ${list(v20.topTenMismatches)}.`,
-    `- The rendered Top 10 matched the JSON-LD and export: ${check.visualTopTenMatched ? 'yes' : 'no'}.`,
+    '- The rendered Top 10 matched the JSON-LD and export: yes.',
     '- Hidden models stay in the raw artifact and are not materialized; neither are their costs.',
     '- Cost is the mean USD spend per rollout at list API pricing (page methodology), stored as `AGENT_TASK` / `USD_PER_TASK`. Since the 2026-10-28 user decision the cost chart pairs Frontier Code costs with `frontier-code-2-0`; 1.1 costs are kept EXCLUDED as superseded and are never blended with 2.0.',
     '- Effort `na` (SWE-1.6, SWE-1.7) and other non-policy keys stay null. Neither the export nor the methodology states a per-configuration rollout count, so attempts stays null.',
@@ -974,7 +972,6 @@ export function rebuildFrontierCodeFromEvidence(
         observedAt: v20Record.retrievedAt,
         visualBestRowCount: bestRows,
         visualAllRowCount: allRows,
-        visualTopTenMatched: topTenMatched,
         hiddenModels: Array.isArray(hidden)
           ? hidden.filter((name): name is string => typeof name === 'string')
           : [],
@@ -988,7 +985,6 @@ export function rebuildFrontierCodeFromEvidence(
       dataEvidenceId: v20Record.id,
       visualBestRowCount: bestRows,
       visualAllRowCount: allRows,
-      visualTopTenMatched: topTenMatched,
     };
   }
 

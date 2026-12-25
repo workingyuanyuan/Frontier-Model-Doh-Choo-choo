@@ -199,7 +199,6 @@ async function main() {
       observedAt,
       visualBestRowCount,
       visualAllRowCount,
-      visualTopTenMatched,
       hiddenModels,
     },
   );
@@ -356,7 +355,6 @@ async function main() {
           dataEvidenceId: v20Data.evidence.id,
           visualBestRowCount,
           visualAllRowCount,
-          visualTopTenMatched,
         },
       }).trimEnd()}\n\n${snapshotDeltaMarkdown([
         {

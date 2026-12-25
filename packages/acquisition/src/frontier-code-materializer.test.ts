@@ -89,7 +89,6 @@ const v20Context = (
   observedAt,
   visualBestRowCount: 10,
   visualAllRowCount: 10,
-  visualTopTenMatched: true,
   hiddenModels: [],
   ...overrides,
 });
@@ -522,7 +521,7 @@ describe('Frontier Code materializer', () => {
     const result = materializeFrontierCode20(
       v20Payload,
       htmlFor(mismatched),
-      v20Context({ visualTopTenMatched: false }),
+      v20Context(),
     );
     expect(result.topTenMatches).toBe(9);
     expect(result.topTenMismatches[0]).toContain('rank 1');
