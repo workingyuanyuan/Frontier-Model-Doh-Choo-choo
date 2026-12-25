@@ -1,8 +1,6 @@
 import { waitForPaint } from './wait-for-paint';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, openAdvancedCostChartWithEveryModel, test } from './test';
-import { readFileSync } from 'node:fs';
-import type { ProductVersion } from '@llm-bench/benchmark-data';
 import {
   ADVANCED_COST_SOURCE_IDS,
   AVAILABLE_ADVANCED_COST_SOURCE_IDS,
@@ -14,14 +12,10 @@ import {
   isMainEligibleRow,
 } from '../lib/view-model';
 import { presetForFamily } from '../lib/preset-family';
+import { product as currentProduct } from './product-data';
 
-const currentProduct = JSON.parse(
-  readFileSync('data/product/current.json', 'utf8'),
-) as ProductVersion;
 // The default cohort size follows the data (FRONTIER_POLICY), not a constant.
-const defaultModelCount = currentProduct.presets.find(
-  ({ id }) => id === currentProduct.defaultPresetId,
-)!.targetModelCount;
+const defaultModelCount = currentProduct.activePreset.targetModelCount;
 
 test(
   'switches and persists the icon-only color theme',
