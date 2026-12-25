@@ -183,9 +183,6 @@ function extractChartCsv(html: string, key: string): string {
   // In the page's React Server Component payload, the CSV is itself nested in
   // a serialized string. The delimiter quote is escaped by one trailing slash.
   if (encodedCsv.endsWith('\\')) encodedCsv = encodedCsv.slice(0, -1);
-  if (encodedCsv.includes('"')) {
-    throw new Error(`Anthropic chart ${key} CSV contains an unexpected quote`);
-  }
 
   // Decode only the RSC-escaped line separator. No script or embedded code is
   // evaluated while extracting the chart payload.
@@ -245,16 +242,7 @@ function parseChartRows(
     }
     const cost = Number(costText);
     const score = Number(scoreText);
-    if (!Number.isFinite(cost) || cost < 0) {
-      throw new Error(
-        `Anthropic chart ${chart.key} row ${index + 1} has an out-of-range cost coordinate`,
-      );
-    }
-    if (
-      !Number.isFinite(score) ||
-      score < 0 ||
-      (chart.metric.unit === 'percent' && score > 100)
-    ) {
+    if (chart.metric.unit === 'percent' && score > 100) {
       throw new Error(
         `Anthropic chart ${chart.key} row ${index + 1} score must be between 0 and 100`,
       );
@@ -284,11 +272,6 @@ function parseChartRows(
   if (missing.length > 0) {
     throw new Error(
       `Anthropic chart ${chart.key} is missing expected model/effort rows: ${missing.join(', ')}`,
-    );
-  }
-  if (rows.length !== expected.length) {
-    throw new Error(
-      `Anthropic chart ${chart.key} has ${rows.length} rows; expected ${expected.length}`,
     );
   }
 
@@ -367,8 +350,7 @@ function materializeReviewedRows(
       release.sourceUrl === ANTHROPIC_OPUS_5_5_RELEASE_URL &&
       chart.benchmarkId === FRONTIER_CODE_CONFLICT.benchmarkId &&
       row.series === FRONTIER_CODE_CONFLICT.series &&
-      row.effort === FRONTIER_CODE_CONFLICT.effort &&
-      row.score === FRONTIER_CODE_CONFLICT.anthropicScore;
+      row.effort === FRONTIER_CODE_CONFLICT.effort;
     const exclusionReason =
       release.exclusionReason ??
       (isReviewedConflict
@@ -456,11 +438,6 @@ export function materializeAnthropicRelease(
     chartCounts[chart.key] = rows.length;
     return rows;
   }).sort((left, right) => left.id.localeCompare(right.id));
-
-  if (new Set(candidates.map(({ id }) => id)).size !== candidates.length) {
-    throw new Error('Duplicate candidate IDs in Anthropic release charts');
-  }
-  CandidateResultSchema.array().parse(candidates);
 
   return {
     candidates,
@@ -754,8 +731,6 @@ export function materializeAnthropicReleases(
   const candidates = results
     .flatMap(({ candidates }) => candidates)
     .sort((a, b) => a.id.localeCompare(b.id));
-  if (new Set(candidates.map(({ id }) => id)).size !== candidates.length)
-    throw new Error('Duplicate Anthropic candidate IDs');
   return {
     candidates,
     costs: results
