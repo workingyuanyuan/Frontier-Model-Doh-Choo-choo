@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import profilePolicy from '../../../data/mappings/profile-policy.json';
+import { EFFORT_TIERS } from '@llm-bench/benchmark-data';
 
 import {
   LEGAL_SOURCE_EFFORTS,
@@ -64,9 +64,9 @@ describe('materializer utilities', () => {
       ).toBeNull();
     },
   );
-  it('keeps the legal effort tiers identical to profile-policy.json', () => {
+  it('keeps the legal effort tiers identical to EFFORT_TIERS', () => {
     expect([...LEGAL_SOURCE_EFFORTS].toSorted()).toEqual(
-      [...profilePolicy.effortOrder].toSorted(),
+      [...EFFORT_TIERS].toSorted(),
     );
   });
 

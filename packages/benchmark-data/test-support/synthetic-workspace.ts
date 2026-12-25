@@ -126,8 +126,6 @@ export const writeSyntheticWorkspace = async (
     },
     'profile-policy.json': {
       schemaVersion: 'profile-policy-v2',
-      effortOrder: ['non-reasoning', 'low', 'medium', 'high', 'xhigh', 'max'],
-      defaultEffort: 'default',
     },
     'frontier-identities.json': {
       schemaVersion: 'frontier-identities-v1',

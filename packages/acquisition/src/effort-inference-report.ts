@@ -93,7 +93,7 @@ export const renderEffortInferenceSection = (
     EFFORT_INFERENCE_START,
     '## C6 effort inference — PENDING USER REVIEW',
     '',
-    `This tagged section is generated deterministically for \`${sourceId}\`. Raw \`profile.effort\` remains unchanged; \`productProfile.effort\` is the transient product decision. Policy default: \`${policy.defaultEffort}\`.`,
+    `This tagged section is generated deterministically for \`${sourceId}\`. Raw \`profile.effort\` remains unchanged; \`productProfile.effort\` is the transient product decision. Policy default: \`default\`.`,
     '',
     ...(highestRows.length === 0
       ? []

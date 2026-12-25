@@ -15,8 +15,6 @@ import {
 const catalog: ModelCatalog = { schemaVersion: 'model-catalog-v1', models: [] };
 const policy: ProfilePolicy = {
   schemaVersion: 'profile-policy-v2',
-  effortOrder: ['non-reasoning', 'low', 'medium', 'high', 'xhigh', 'max'],
-  defaultEffort: 'default',
 };
 const comparisonOnly = new Set(['comparison']);
 const evidenceId = `sha256:${'a'.repeat(64)}`;

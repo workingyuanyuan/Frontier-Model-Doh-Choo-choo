@@ -12,8 +12,6 @@ import {
 const evidenceId = `sha256:${'a'.repeat(64)}`;
 const policy: ProfilePolicy = {
   schemaVersion: 'profile-policy-v2',
-  effortOrder: ['non-reasoning', 'low', 'medium', 'high', 'xhigh', 'max'],
-  defaultEffort: 'default',
 };
 
 const candidate = (

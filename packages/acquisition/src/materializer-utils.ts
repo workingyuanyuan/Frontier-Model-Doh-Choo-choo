@@ -90,9 +90,9 @@ export function stripTrailingConfiguration(rawName: string): string {
 
 /**
  * The only reasoning-effort values that may become a product profile. Kept in
- * sync with `effortOrder` in data/mappings/profile-policy.json; the test
- * suite asserts the two stay identical. Source values outside this set are
- * treated as unlabelled rather than inventing a new effort tier.
+ * sync with EFFORT_TIERS in benchmark-data; the test suite asserts the two stay
+ * identical. Source values outside this set are treated as unlabelled rather
+ * than inventing a new effort tier.
  */
 export const LEGAL_SOURCE_EFFORTS: ReadonlySet<string> = new Set([
   'non-reasoning',

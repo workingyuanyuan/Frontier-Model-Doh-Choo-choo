@@ -896,8 +896,6 @@ const EMPTY_CATALOG: ModelCatalog = {
 };
 const PROFILE_POLICY: ProfilePolicy = {
   schemaVersion: 'profile-policy-v2',
-  effortOrder: TIER_RANK,
-  defaultEffort: 'default',
 };
 
 /**

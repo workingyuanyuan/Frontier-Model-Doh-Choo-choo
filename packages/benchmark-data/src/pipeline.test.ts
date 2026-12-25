@@ -17,8 +17,6 @@ const evidenceId =
 
 const profilePolicy: ProfilePolicy = {
   schemaVersion: 'profile-policy-v2',
-  effortOrder: ['non-reasoning', 'low', 'medium', 'high', 'xhigh', 'max'],
-  defaultEffort: 'default',
 };
 
 const makeCandidate = (

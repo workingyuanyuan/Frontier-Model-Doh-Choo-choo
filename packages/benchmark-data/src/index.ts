@@ -334,51 +334,24 @@ export const ModelCatalogSchema = z.object({
 });
 export type ModelCatalog = z.infer<typeof ModelCatalogSchema>;
 
-export const ProfilePolicySchema = z
-  .object({
-    schemaVersion: z.literal('profile-policy-v2'),
-    effortOrder: z.array(z.string().min(1)).min(1),
-    defaultEffort: z.string().min(1),
-    /**
-     * Source labels that stand for "each model's highest tier" rather than a
-     * literal tier (SPEC §4.4 rule 1a). User decisions only.
-     */
-    modelHighestTierLabels: z
-      .array(
-        z.strictObject({
-          sourceId: SlugSchema,
-          benchmarkId: SlugSchema,
-          label: z.string().min(1),
-          decidedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/u),
-          reason: z.string().min(1),
-        }),
-      )
-      .optional(),
-  })
-  .superRefine((policy, context) => {
-    const normalizedOrder = policy.effortOrder.map(normalizedLabelKey);
-    if (new Set(normalizedOrder).size !== normalizedOrder.length) {
-      context.addIssue({
-        code: 'custom',
-        message: 'effortOrder cannot contain duplicate labels',
-        path: ['effortOrder'],
-      });
-    }
-    if (normalizedLabelKey(policy.defaultEffort) !== 'default') {
-      context.addIssue({
-        code: 'custom',
-        message: 'defaultEffort must be the outside-the-ladder "default" tier',
-        path: ['defaultEffort'],
-      });
-    }
-    if (normalizedOrder.includes('default')) {
-      context.addIssue({
-        code: 'custom',
-        message: 'default must not be included in effortOrder',
-        path: ['effortOrder'],
-      });
-    }
-  });
+export const ProfilePolicySchema = z.object({
+  schemaVersion: z.literal('profile-policy-v2'),
+  /**
+   * Source labels that stand for "each model's highest tier" rather than a
+   * literal tier (SPEC §4.4 rule 1a). User decisions only.
+   */
+  modelHighestTierLabels: z
+    .array(
+      z.strictObject({
+        sourceId: SlugSchema,
+        benchmarkId: SlugSchema,
+        label: z.string().min(1),
+        decidedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/u),
+        reason: z.string().min(1),
+      }),
+    )
+    .optional(),
+});
 export type ProfilePolicy = z.infer<typeof ProfilePolicySchema>;
 
 export const EFFORT_TIERS = [
@@ -871,10 +844,6 @@ export const applyProductProfilePolicy = (
 ): CandidateResult[] => {
   ModelCatalogSchema.parse(catalogInput);
   const policy = ProfilePolicySchema.parse(policyInput);
-  // Parsing the policy here documents that the configured ladder is part of
-  // the input contract. The canonical ladder/ranks are fixed by §4.4 so a
-  // highest-tier decision remains correct if the JSON is presented in the
-  // older highest-first order.
   const evidence = indexEffortEvidence(candidates, comparisonOnlyBenchmarkIds);
 
   return candidates.map((candidate) => {
