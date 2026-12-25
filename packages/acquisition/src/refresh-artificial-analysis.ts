@@ -84,9 +84,6 @@ const capture = async (
       headers: { Accept: 'text/html,application/json;q=0.9,*/*;q=0.8' },
     },
   );
-  if (!response.ok) {
-    throw new Error(`${url} returned HTTP ${response.status}`);
-  }
   const bytes = response.bytes;
   const mediaType = responseMediaType(
     response.headers.get('content-type'),
@@ -235,13 +232,6 @@ const fetchApi = async (
         headers: { Accept: 'application/json', 'x-api-key': key },
       },
     );
-    if (!response.ok) {
-      return {
-        page: null,
-        record: null,
-        warning: `API cross-validation returned HTTP ${response.status}; page pipeline continued.`,
-      };
-    }
     const bytes = response.bytes;
     const stored = await writeContentAddressedArtifact(
       join(root, 'artifacts', 'sha256'),
