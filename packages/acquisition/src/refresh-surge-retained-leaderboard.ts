@@ -14,12 +14,47 @@ import {
   getWorkspaceRoot,
   writeSourceSnapshot,
 } from './refresh-utils.js';
+import {
+  RIEMANN_PAGE_URL,
+  materializeRiemann,
+  riemannIdentity,
+} from './surge-riemann-materializer.js';
 import { retainSurgeRows, surgeRetentionReport } from './surge-version.js';
 
+const LEADERBOARDS = {
+  'surge-complex-constraints': {
+    benchmarkId: 'complex-constraints',
+    label: 'ComplexConstraints',
+    pageUrl: COMPLEX_CONSTRAINTS_PAGE_URL,
+    materialize: materializeComplexConstraints,
+    identity: complexConstraintsIdentity,
+    notes: [
+      'Main leaderboard all-criteria task pass@1 percentages; professional instruction following.',
+      'The official harness defines all_pass/mean as the leaderboard task pass rate; mean_criteria/mean is separate.',
+    ],
+  },
+  'surge-riemann': {
+    benchmarkId: 'riemann-bench',
+    label: 'Riemann-bench',
+    pageUrl: RIEMANN_PAGE_URL,
+    materialize: materializeRiemann,
+    identity: riemannIdentity,
+    notes: [
+      'Main leaderboard pass rate percentages; private research mathematics problems with programmatically verified answers.',
+      'Official methodology: https://surgehq.ai/blog/riemann-bench-a-benchmark-for-moonshot-mathematics and https://arxiv.org/html/2604.06802v3. Historical paper pass@1 uses 100 runs per problem; the blog records removal of an initial one-hour timeout. Current per-row estimator, run count, harness and tools are unconfirmed and remain null.',
+    ],
+  },
+};
+
+/** Usage: refresh-surge-retained-leaderboard <source-id> --visual-row-count=<count> */
 async function main() {
-  const visualRowCount = surgeVisualRowCount('ComplexConstraints');
+  const sourceId = process.argv.slice(2).find((arg) => !arg.startsWith('--'));
+  if (sourceId !== 'surge-complex-constraints' && sourceId !== 'surge-riemann')
+    throw new Error(`Pass one of: ${Object.keys(LEADERBOARDS).join(', ')}`);
+  const board = LEADERBOARDS[sourceId];
+  const visualRowCount = surgeVisualRowCount(board.label);
   const root = getWorkspaceRoot();
-  const directory = join(root, 'data', 'sources', 'surge-complex-constraints');
+  const directory = join(root, 'data', 'sources', sourceId);
   const { previousCandidates, previousEvidence } = await readSurgeBaseline(
     root,
     directory,
@@ -27,14 +62,14 @@ async function main() {
   const observedAt = new Date().toISOString();
   const page = await captureArtifact({
     root,
-    sourceId: 'surge-complex-constraints',
-    url: COMPLEX_CONSTRAINTS_PAGE_URL,
+    sourceId,
+    url: board.pageUrl,
     retrievedAt: observedAt,
     mediaType: 'text/html',
     method: 'DOM',
     metadata: { renderedRows: visualRowCount, scope: 'main leaderboard' },
   });
-  const result = materializeComplexConstraints(page.text, {
+  const result = board.materialize(page.text, {
     evidenceId: page.record.id,
     observedAt,
     visualRowCount,
@@ -43,16 +78,16 @@ async function main() {
     result.candidates,
     previousCandidates,
     [...previousEvidence, page.record],
-    complexConstraintsIdentity,
+    board.identity,
   );
   const manifest = SourceManifestSchema.parse({
     schemaVersion: 'source-manifest-v1',
-    sourceId: 'surge-complex-constraints',
-    displayName: 'Surge AI ComplexConstraints',
+    sourceId,
+    displayName: `Surge AI ${board.label}`,
     role: 'ORGANIZER',
-    baseUrl: COMPLEX_CONSTRAINTS_PAGE_URL,
-    targetUrls: [COMPLEX_CONSTRAINTS_PAGE_URL],
-    benchmarkIds: ['complex-constraints'],
+    baseUrl: board.pageUrl,
+    targetUrls: [board.pageUrl],
+    benchmarkIds: [board.benchmarkId],
     accessMethods: ['DOM'],
     completeness: {
       expectedCountMethod:
@@ -69,8 +104,7 @@ async function main() {
     fallbackMethods: ['VISUAL'],
     lastVerifiedAt: observedAt,
     notes: [
-      'Main leaderboard all-criteria task pass@1 percentages; professional instruction following.',
-      'The official harness defines all_pass/mean as the leaderboard task pass rate; mean_criteria/mean is separate.',
+      ...board.notes,
       `Current benchmark version: ${result.benchmarkVersion ?? 'unpublished'}. Per-row trial count and publication date remain unpublished.`,
       `Current rendered rows: ${result.visibleRows}; preserved rows omitted from the current leaderboard: ${merged.retained.length}. Preserved rows keep their original version, observedAt, scores and Evidence; they are not current-version reruns.`,
     ],
