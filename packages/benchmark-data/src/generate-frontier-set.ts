@@ -596,7 +596,8 @@ async function loadWorkspaceSources(repositoryRoot: string): Promise<{
   };
 }
 
-async function loadFrontierSetInput(root: string): Promise<FrontierSetInput> {
+/** The saved inputs, plus what the product build needs before profiles are applied. */
+export async function loadFrontierSetInput(root: string) {
   const { sourceCandidates, catalog, profilePolicy } =
     await loadWorkspaceSources(root);
   const quality = BenchmarkQualityPolicySchema.parse(
@@ -605,13 +606,14 @@ async function loadFrontierSetInput(root: string): Promise<FrontierSetInput> {
   const mapping = BenchmarkDimensionMappingSchema.parse(
     await readMapping(root, 'benchmarks-v2.json'),
   );
-  const candidates = applyProductProfilePolicy(
-    resolveFrontierIdentities(
-      sourceCandidates,
-      FrontierIdentitiesSchema.parse(
-        await readMapping(root, 'frontier-identities.json'),
-      ),
+  const resolvedCandidates = resolveFrontierIdentities(
+    sourceCandidates,
+    FrontierIdentitiesSchema.parse(
+      await readMapping(root, 'frontier-identities.json'),
     ),
+  );
+  const candidates = applyProductProfilePolicy(
+    resolvedCandidates,
     catalog,
     profilePolicy,
     getComparisonOnlyBenchmarkIds(mapping),
@@ -619,7 +621,15 @@ async function loadFrontierSetInput(root: string): Promise<FrontierSetInput> {
   const identityReview = IdentityReviewSchema.parse(
     await readMapping(root, 'identity-review.json'),
   );
-  return { candidates, catalog, mapping, quality, identityReview };
+  return {
+    candidates,
+    catalog,
+    mapping,
+    quality,
+    identityReview,
+    resolvedCandidates,
+    profilePolicy,
+  };
 }
 
 /** Computes the frontier artifact and audit without writing or reloading prepared inputs. */
