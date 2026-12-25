@@ -2076,8 +2076,7 @@ export const materializeArtificialAnalysisRsc = (
   const candidates: CandidateResult[] = [];
   const candidateIds = new Set<string>();
   for (const [key, observations] of activeEntries) {
-    const base = chooseObservation(observations);
-    if (!base) continue;
+    const base = chooseObservation(observations)!;
     const firstCandidate = candidates.length;
     for (const mapping of SCORE_MAPPING) {
       const observation =
@@ -2137,18 +2136,15 @@ export const materializeArtificialAnalysisRsc = (
     // page exposes `omniscienceBreakdown.accuracy`; preferring the evaluations
     // page here produced a locator naming a path that does not exist on the
     // page the reviewer is sent to.
-    const omniscienceObservation = chooseObservation(observations) ?? base;
-    const omniscienceIndex = makeOmniscienceIndexCandidate(
-      omniscienceObservation,
-    );
+    const omniscienceIndex = makeOmniscienceIndexCandidate(base);
     if (omniscienceIndex && !candidateIds.has(omniscienceIndex.id)) {
       candidateIds.add(omniscienceIndex.id);
       candidates.push(omniscienceIndex);
     }
-    const accuracy = readOmniscienceAccuracy(omniscienceObservation.row);
+    const accuracy = readOmniscienceAccuracy(base.row);
     if (accuracy !== null) {
       const candidate = makeScoreCandidate(
-        omniscienceObservation,
+        base,
         {
           aliases: [],
           benchmarkId: 'aa-omniscience',
@@ -2158,7 +2154,7 @@ export const materializeArtificialAnalysisRsc = (
           preferredPage: 'omniscience',
         },
         accuracy.value,
-        `model slug=${pageRowKey(omniscienceObservation.row) ?? 'unknown'}; field=${accuracy.path}`,
+        `model slug=${pageRowKey(base.row) ?? 'unknown'}; field=${accuracy.path}`,
       );
       if (candidate && !candidateIds.has(candidate.id)) {
         candidateIds.add(candidate.id);
@@ -2227,10 +2223,7 @@ export const materializeArtificialAnalysisRsc = (
   let taskCostRows = 0;
   let tokenPriceRows = 0;
   for (const [key, observations] of activeEntries) {
-    const observation =
-      chooseObservation(observations, 'model-detail') ??
-      chooseObservation(observations, 'models');
-    if (!observation) continue;
+    const observation = chooseObservation(observations)!;
     const row = observation.row;
     const cost = readNumber(
       readPath(readRowField(row, ['intelligenceIndexCostPerTask']), [
