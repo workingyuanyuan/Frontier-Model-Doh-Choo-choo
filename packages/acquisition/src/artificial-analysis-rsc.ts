@@ -1595,28 +1595,12 @@ const readBriefcaseRubric = (
 };
 
 const extractApiRows = (payload: unknown): ArtificialAnalysisRow[] => {
-  if (Array.isArray(payload)) {
-    return payload
-      .map(asRecord)
-      .filter((row): row is ArtificialAnalysisRow => row !== null);
-  }
-  const root = asRecord(payload);
-  if (!root) return [];
-  for (const key of ['data', 'models', 'results']) {
-    const nested = root[key];
-    if (Array.isArray(nested)) {
-      return nested
+  const data = asRecord(payload)?.data;
+  return Array.isArray(data)
+    ? data
         .map(asRecord)
-        .filter((row): row is ArtificialAnalysisRow => row !== null);
-    }
-    const nestedRecord = asRecord(nested);
-    if (nestedRecord && Array.isArray(nestedRecord.models)) {
-      return nestedRecord.models
-        .map(asRecord)
-        .filter((row): row is ArtificialAnalysisRow => row !== null);
-    }
-  }
-  return [];
+        .filter((row): row is ArtificialAnalysisRow => row !== null)
+    : [];
 };
 
 const apiRowKey = (row: ArtificialAnalysisRow): string | null => {
