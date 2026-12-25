@@ -614,7 +614,6 @@ export async function loadFrontierSetInput(root: string) {
   );
   const candidates = applyProductProfilePolicy(
     resolvedCandidates,
-    catalog,
     profilePolicy,
     getComparisonOnlyBenchmarkIds(mapping),
   );

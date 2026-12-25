@@ -249,12 +249,10 @@ describe('buildProduct', () => {
     const comparisonOnly = new Set(['frontier-swe-v2']);
     const baselineCandidates = applyProductProfilePolicy(
       [unlabelled, high],
-      catalog,
       profilePolicy,
     );
     const candidates = applyProductProfilePolicy(
       [unlabelled, high, comparison],
-      catalog,
       profilePolicy,
       comparisonOnly,
     );
@@ -264,7 +262,6 @@ describe('buildProduct', () => {
     expect(
       applyProductProfilePolicy(
         [unlabelled, high, comparison],
-        catalog,
         profilePolicy,
       )[0]!.model.profileId,
     ).toBe('openai-gpt-5-6-sol-max');
@@ -272,7 +269,6 @@ describe('buildProduct', () => {
     const costs = applyProductProfilePolicyToCosts(
       [cost],
       [unlabelled, high, comparison],
-      catalog,
       profilePolicy,
       comparisonOnly,
     );
@@ -280,7 +276,6 @@ describe('buildProduct', () => {
       applyProductProfilePolicyToCosts(
         [cost],
         [unlabelled, high],
-        catalog,
         profilePolicy,
       ),
     );
@@ -494,11 +489,7 @@ describe('deriveModelProfiles', () => {
         },
       ],
     };
-    const resolved = applyProductProfilePolicy(
-      [first, second],
-      catalog,
-      profilePolicy,
-    );
+    const resolved = applyProductProfilePolicy([first, second], profilePolicy);
     // The raw harness and attempts stay with the measurement.
     expect(resolved[1]).toMatchObject({
       productProfile: { effort: 'max', harness: null },
@@ -561,7 +552,6 @@ describe('deriveModelProfiles', () => {
     };
     const candidates = applyProductProfilePolicy(
       [independentHarness, organizer],
-      catalog,
       profilePolicy,
     );
     const product = buildProduct({

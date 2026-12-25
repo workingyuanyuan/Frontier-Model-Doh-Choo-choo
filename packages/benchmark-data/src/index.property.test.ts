@@ -778,7 +778,6 @@ describe('applyProductProfilePolicyToCosts properties', () => {
     const profileOf = new Map(
       applyProductProfilePolicy(
         [...candidates],
-        EMPTY_CATALOG,
         PROFILE_POLICY,
         COMPARISON_ONLY,
       ).map((row) => [row.id, row.model.profileId]),
@@ -884,7 +883,6 @@ describe('applyProductProfilePolicyToCosts properties', () => {
             applyProductProfilePolicyToCosts(
               costRows,
               candidateRows,
-              EMPTY_CATALOG,
               PROFILE_POLICY,
               COMPARISON_ONLY,
             );

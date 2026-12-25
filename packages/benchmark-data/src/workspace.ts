@@ -97,7 +97,6 @@ const computeWorkspace = async (
   const costRecords = applyProductProfilePolicyToCosts(
     sourceCosts,
     resolvedCandidates,
-    catalog,
     profilePolicy,
     comparisonOnlyBenchmarkIds,
   );

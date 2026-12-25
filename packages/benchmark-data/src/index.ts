@@ -838,11 +838,9 @@ const indexEffortEvidence = (
 
 export const applyProductProfilePolicy = (
   candidates: CandidateResult[],
-  catalogInput: ModelCatalog,
   policyInput: ProfilePolicy,
   comparisonOnlyBenchmarkIds: ReadonlySet<string> = new Set(),
 ): CandidateResult[] => {
-  ModelCatalogSchema.parse(catalogInput);
   const policy = ProfilePolicySchema.parse(policyInput);
   const evidence = indexEffortEvidence(candidates, comparisonOnlyBenchmarkIds);
 
@@ -882,11 +880,9 @@ export const applyProductProfilePolicy = (
 export const applyProductProfilePolicyToCosts = (
   costs: CostRecord[],
   candidates: readonly CandidateResult[],
-  catalogInput: ModelCatalog,
   policyInput: ProfilePolicy,
   comparisonOnlyBenchmarkIds: ReadonlySet<string> = new Set(),
 ): CostRecord[] => {
-  ModelCatalogSchema.parse(catalogInput);
   const policy = ProfilePolicySchema.parse(policyInput);
   const evidence = indexEffortEvidence(candidates, comparisonOnlyBenchmarkIds);
   const decisionByCandidate = new Map(

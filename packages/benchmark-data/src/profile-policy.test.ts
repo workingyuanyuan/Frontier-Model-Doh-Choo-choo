@@ -8,11 +8,9 @@ import {
   isMinimalBesideLowExclusion,
   type CandidateResult,
   type CostRecord,
-  type ModelCatalog,
   type ProfilePolicy,
 } from './index.js';
 
-const catalog: ModelCatalog = { schemaVersion: 'model-catalog-v1', models: [] };
 const policy: ProfilePolicy = {
   schemaVersion: 'profile-policy-v2',
 };
@@ -131,12 +129,7 @@ describe('product profile evidence indexing', () => {
       };
     });
 
-    const actual = applyProductProfilePolicy(
-      rows,
-      catalog,
-      policy,
-      comparisonOnly,
-    );
+    const actual = applyProductProfilePolicy(rows, policy, comparisonOnly);
     expect(actual).toEqual(expected);
     expect(
       [actual[0], actual[8], actual[9], actual[11]].map(
@@ -198,7 +191,7 @@ describe('product profile evidence indexing', () => {
       basis: 'DEFAULT',
     });
 
-    const projected = applyProductProfilePolicy(rows, catalog, policy);
+    const projected = applyProductProfilePolicy(rows, policy);
     expect(projected[0]?.productProfile?.effort).toBe('max');
     expect(projected[1]).toMatchObject({
       model: { profileId: 'alpha-non-reasoning' },
@@ -213,7 +206,6 @@ describe('product profile evidence indexing', () => {
     const projectedCosts = applyProductProfilePolicyToCosts(
       costs,
       rows,
-      catalog,
       policy,
     );
     expect(projectedCosts.map((row) => row.model.profileId)).toEqual([
@@ -238,8 +230,7 @@ describe('product profile evidence indexing', () => {
     const evidence = candidate('evidence', 'other-source', 'alpha', 'low');
     const rows = [target, evidence];
     const projectedEffort = () =>
-      applyProductProfilePolicy(rows, catalog, policy)[0]?.productProfile
-        ?.effort;
+      applyProductProfilePolicy(rows, policy)[0]?.productProfile?.effort;
 
     expect(projectedEffort()).toBe('low');
     evidence.profile.effort = 'max';
@@ -250,7 +241,6 @@ describe('product profile evidence indexing', () => {
       applyProductProfilePolicyToCosts(
         [unmatched],
         [target, evidence],
-        catalog,
         policy,
       )[0]?.model.profileId,
     ).toBe('alpha-max');
@@ -259,7 +249,6 @@ describe('product profile evidence indexing', () => {
       applyProductProfilePolicyToCosts(
         [unmatched],
         [target, evidence],
-        catalog,
         policy,
       )[0]?.model.profileId,
     ).toBe('alpha-medium');
@@ -277,7 +266,6 @@ describe('product profile evidence indexing', () => {
     const result = applyProductProfilePolicyToCosts(
       [unresolved],
       [resolved],
-      catalog,
       policy,
     )[0]!;
     expect(result).toEqual({
@@ -295,7 +283,7 @@ describe('product profile evidence indexing', () => {
       { ...unresolved, profile: { ...unresolved.profile, effort: 'high' } },
     ];
     expect(
-      applyProductProfilePolicyToCosts(mismatches, [resolved], catalog, policy),
+      applyProductProfilePolicyToCosts(mismatches, [resolved], policy),
     ).toEqual(mismatches);
     const conflict = candidate('conflict', 'maxxbench', 'beta', 'max', {
       model: { rawName: 'Alpha', canonicalModelId: 'beta', profileId: null },
@@ -304,7 +292,6 @@ describe('product profile evidence indexing', () => {
       applyProductProfilePolicyToCosts(
         [unresolved],
         [resolved, conflict],
-        catalog,
         policy,
       ),
     ).toThrow('Conflicting candidate identities');
@@ -364,7 +351,7 @@ describe('product profile evidence indexing', () => {
         labelled('target', 'alpha'),
         candidate('other', 'aa', 'alpha', 'xhigh'),
       ];
-      const [target] = applyProductProfilePolicy(rows, catalog, {
+      const [target] = applyProductProfilePolicy(rows, {
         ...policy,
         modelHighestTierLabels: labels,
       });
@@ -393,7 +380,6 @@ describe('a minimal kept beside its low sibling (SPEC §4.4 rule 2)', () => {
     );
     const [projectedLow, projectedMinimal] = applyProductProfilePolicy(
       [low, minimal],
-      catalog,
       policy,
     );
     expect(projectedLow?.model.profileId).toBe('model-q-low');
@@ -408,7 +394,6 @@ describe('a minimal kept beside its low sibling (SPEC §4.4 rule 2)', () => {
         },
       ],
       [low, minimal],
-      catalog,
       policy,
     );
     expect(lowCost?.model.profileId).toBe('model-q-low');
