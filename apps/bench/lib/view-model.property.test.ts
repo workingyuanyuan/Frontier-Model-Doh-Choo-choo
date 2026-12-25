@@ -8,7 +8,6 @@ import { productFixture } from '../test/fixture';
 import {
   buildWeightedCostCurve,
   getDeveloperModelRows,
-  resolveSelectedProfileId,
   type LeaderboardRow,
   type PresetProductVersion,
 } from './view-model';
@@ -109,49 +108,6 @@ const shuffled = <T>(items: readonly T[], seed: readonly number[]): T[] =>
     }))
     .sort((a, b) => a.key - b.key || a.index - b.index)
     .map(({ item }) => item);
-
-describe('selected profile fallback', () => {
-  it('keeps a requested effort only while the product still has it for that model, and otherwise falls back to the representative (fix 81ea945-a)', () => {
-    fc.assert(
-      fc.property(
-        profilesArb,
-        fc.constantFrom(...MODELS),
-        fc.oneof(
-          fc.constant(undefined),
-          fc
-            .constantFrom(...MODELS)
-            .chain((modelId) =>
-              fc
-                .constantFrom(...EFFORTS)
-                .map((effort) => `${modelId}-${effort}`),
-            ),
-          fc.string({ maxLength: 6 }),
-        ),
-        fc.constantFrom(...EFFORTS),
-        (profiles, modelId, requested, representativeEffort) => {
-          const representative = `${modelId}-${representativeEffort}`;
-          const resolved = resolveSelectedProfileId(
-            product({ profiles }),
-            modelId,
-            requested,
-            representative,
-          );
-          const offered = profiles.some(
-            (profile) =>
-              profile.id === requested && profile.modelId === modelId,
-          );
-          expect(resolved).toBe(offered ? requested : representative);
-        },
-      ),
-      {
-        examples: [
-          // A preset dropped m1-high while the user had it selected.
-          [[makeProfile('m1', 'max')], 'm1', 'm1-high', 'max'],
-        ],
-      },
-    );
-  });
-});
 
 interface DeveloperCase {
   profiles: Profile[];
