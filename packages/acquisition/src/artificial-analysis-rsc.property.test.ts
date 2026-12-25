@@ -12,6 +12,7 @@ import {
 
 import {
   ARTIFICIAL_ANALYSIS_EVALUATION_SLUGS,
+  RETAINED_BENCHMARKS,
   SCORE_MAPPING,
   artificialAnalysisIdentity,
   capturedPageReferences,
@@ -24,7 +25,7 @@ import {
   previousArtificialAnalysisProfileSlugs,
   readCapturedPageReferences,
   rebuildArtificialAnalysisSnapshot,
-  retainArtificialAnalysisBriefcaseRows,
+  retainArtificialAnalysisRows,
   type ArtificialAnalysisPage,
   type ArtificialAnalysisRow,
 } from './artificial-analysis-rsc.js';
@@ -921,7 +922,8 @@ describe('AA-Briefcase carry-forward properties', () => {
     fc.assert(
       fc.property(retentionCase, (input) => {
         const { current, previous } = retentionRows(input);
-        const result = retainArtificialAnalysisBriefcaseRows(
+        const result = retainArtificialAnalysisRows(
+          RETAINED_BENCHMARKS.briefcase,
           current,
           previous,
           input.active,

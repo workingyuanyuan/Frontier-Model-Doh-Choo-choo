@@ -2719,8 +2719,18 @@ export const previousArtificialAnalysisProfileSlugs = (
 /**
  * Benchmarks whose rows are carried forward when AA stops exposing them for a
  * profile it still lists. Row IDs are `artificial-analysis:<benchmark>:<slug>`.
+ *
+ * AA-Briefcase: since 2026-11-14 the model-detail payloads give only the Elo.
+ * The evaluation page still lists rubric pass rates, in profile rows for a
+ * subset and in a leaderboard table joined by exact name for the rest.
+ *
+ * CritPt v2 Full Set: until 2026-12-08 several evaluation pages embedded the
+ * named `critptAgentic` field for extra profiles. Since 2026-12-10 each page
+ * carries only a generic `score` for its own benchmark, so only the profiles
+ * the CritPt page lists (`initialModels` list `slug=critpt-v2`) are
+ * re-observed.
  */
-const RETAINED_BENCHMARKS = {
+export const RETAINED_BENCHMARKS = {
   briefcase: { benchmarkId: 'aa-briefcase', metricId: 'rubric-score' },
   critpt: { benchmarkId: 'critpt-v2', metricId: 'accuracy' },
 } as const;
@@ -2791,7 +2801,7 @@ interface ArtificialAnalysisRetention {
  * model and effort. A retained row's identity is re-resolved from its raw
  * name against the current catalog before that comparison.
  */
-const retainArtificialAnalysisRows = (
+export const retainArtificialAnalysisRows = (
   benchmark: RetainedBenchmark,
   current: readonly CandidateResult[],
   previous: readonly CandidateResult[],
@@ -2858,58 +2868,6 @@ const retainArtificialAnalysisRows = (
 };
 
 /**
- * Carry forward AA-Briefcase rubric rows the source stopped exposing.
- *
- * Since 2026-11-14 the model-detail payloads give only the Briefcase Elo. The
- * evaluation page still lists rubric pass rates, in profile rows for a subset
- * and in a leaderboard table joined by exact name for the rest. A previous
- * rubric row is kept unchanged (score, observedAt, Evidence) only when
- * today's capture has no row with the same ID, the same profile slug is still
- * an eligible (non-deleted, in-window, newest-build) profile today, and no
- * current rubric row already covers the same canonical model and effort.
- * Profiles AA no longer lists, or now filters out, are not retained. A
- * retained row's identity is re-resolved from its raw name against the
- * current catalog before that comparison; score and Evidence stay as captured.
- */
-export const retainArtificialAnalysisBriefcaseRows = (
-  current: readonly CandidateResult[],
-  previous: readonly CandidateResult[],
-  activeProfileKeys: readonly string[],
-  resolveIdentity: (row: CandidateResult) => CurrentIdentity,
-): ArtificialAnalysisRetention =>
-  retainArtificialAnalysisRows(
-    RETAINED_BENCHMARKS.briefcase,
-    current,
-    previous,
-    activeProfileKeys,
-    resolveIdentity,
-  );
-
-/**
- * Carry forward CritPt v2 Full Set rows the source stopped exposing.
- *
- * Until 2026-12-08 several evaluation pages embedded the named `critptAgentic`
- * field for extra profiles. Since 2026-12-10 each evaluation page carries only
- * a generic `score` for its own benchmark, so only the profiles listed on the
- * CritPt page itself (`initialModels` list `slug=critpt-v2`) are re-observed.
- * Rows of other still-eligible profiles are kept under the same rule as
- * AA-Briefcase (`retainArtificialAnalysisRows`).
- */
-export const retainArtificialAnalysisCritptRows = (
-  current: readonly CandidateResult[],
-  previous: readonly CandidateResult[],
-  activeProfileKeys: readonly string[],
-  resolveIdentity: (row: CandidateResult) => CurrentIdentity,
-): ArtificialAnalysisRetention =>
-  retainArtificialAnalysisRows(
-    RETAINED_BENCHMARKS.critpt,
-    current,
-    previous,
-    activeProfileKeys,
-    resolveIdentity,
-  );
-
-/**
  * Every AA carry-forward, as the online refresh and the offline rebuild apply
  * it. The benchmarks never share rows, so the order does not matter.
  */
@@ -2923,13 +2881,15 @@ export const retainArtificialAnalysisSnapshotRows = (
   briefcase: ArtificialAnalysisRetention;
   critpt: ArtificialAnalysisRetention;
 } => {
-  const briefcase = retainArtificialAnalysisBriefcaseRows(
+  const briefcase = retainArtificialAnalysisRows(
+    RETAINED_BENCHMARKS.briefcase,
     current,
     previous,
     activeProfileKeys,
     resolveIdentity,
   );
-  const critpt = retainArtificialAnalysisCritptRows(
+  const critpt = retainArtificialAnalysisRows(
+    RETAINED_BENCHMARKS.critpt,
     briefcase.candidates,
     previous,
     activeProfileKeys,
