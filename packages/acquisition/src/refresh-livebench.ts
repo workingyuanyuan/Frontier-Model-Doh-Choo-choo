@@ -128,7 +128,6 @@ async function main() {
   const snapshot = buildLiveBenchSnapshot({
     mainJs: script.text,
     jsEvidenceId: script.record.id,
-    jsUrl: scriptUrl,
     v1: {
       table: asFile(v1Table),
       categories: asFile(v1Categories),

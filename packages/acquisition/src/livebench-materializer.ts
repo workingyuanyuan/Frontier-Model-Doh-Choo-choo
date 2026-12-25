@@ -74,12 +74,6 @@ const APPROVED_LIVEBENCH_CATEGORIES: Record<
   },
 };
 
-const UNAPPROVED_LIVEBENCH_CATEGORIES = [
-  'Coding',
-  'Agentic Coding',
-  'Data Analysis',
-] as const;
-
 export type LiveBenchResolutionRule =
   | 'exact-catalog'
   | 'effort-suffix'
@@ -286,20 +280,14 @@ export function extractLiveBenchMetadata(mainJs: string): LiveBenchMetadata {
 export interface MaterializeLiveBenchContext {
   tableEvidenceId: string;
   categoriesEvidenceId: string;
-  jsEvidenceId: string;
   tableUrl: string;
-  categoriesUrl: string;
-  jsUrl: string;
 }
 
 export interface MaterializeLiveBenchResult {
   candidates: CandidateResult[];
-  validationReport: string;
   release: string;
-  cacheVersion: string;
   populationRows: number;
-  extractedCandidates: number;
-  unresolvedCount: number;
+  /** Missing tasks or categories, for the snapshot's validation report. */
   discrepancies: string[];
   unresolvedModels: Array<{ rawName: string; reason: string }>;
 }
@@ -311,7 +299,7 @@ export function materializeLiveBench(
   observedAt: string,
   context: MaterializeLiveBenchContext,
 ): MaterializeLiveBenchResult {
-  const { latestRelease, cacheVersion } = extractLiveBenchMetadata(mainJs);
+  const { latestRelease } = extractLiveBenchMetadata(mainJs);
 
   const categories = JSON.parse(categoriesJsonStr) as Record<string, string[]>;
   const tableRows = parseCsv(tableCsv.trim());
@@ -456,9 +444,6 @@ export function materializeLiveBench(
 
   candidates.sort((a, b) => a.id.localeCompare(b.id));
 
-  const unresolvedCount = candidates.filter(
-    (c) => c.model.canonicalModelId === null,
-  ).length;
   const unresolvedModels = [...resolutions.entries()]
     .filter(([, resolution]) => resolution.canonicalModelId === null)
     .map(([rawName, resolution]) => ({
@@ -467,57 +452,10 @@ export function materializeLiveBench(
     }))
     .sort((a, b) => a.rawName.localeCompare(b.rawName));
 
-  const approvedCatNames = Object.keys(APPROVED_LIVEBENCH_CATEGORIES);
-  const unapprovedCatNames = UNAPPROVED_LIVEBENCH_CATEGORIES;
-
-  const validationReport = [
-    `# LiveBench acquisition validation`,
-    ``,
-    `- Release: \`${latestRelease}\` (cacheVersion \`${cacheVersion}\`) dynamically extracted from \`${context.jsUrl}\``,
-    `- Evidence: \`${context.tableUrl}\` and \`${context.categoriesUrl}\``,
-    ``,
-    `## Exact counts`,
-    ``,
-    `| Check | Count |`,
-    `|---|---:|`,
-    `| Raw model rows in table CSV | ${populationRows} |`,
-    `| Approved scoring categories | ${approvedCatNames.length} (${approvedCatNames.join(', ')}) |`,
-    `| Excluded/Unapproved categories | ${unapprovedCatNames.length} (${unapprovedCatNames.join(', ')}) |`,
-    `| Generated CandidateResults | ${candidates.length} |`,
-    `| Canonically resolved candidates | ${candidates.length - unresolvedCount} |`,
-    `| Canonically unresolved candidates | ${unresolvedCount} |`,
-    `| Distinct unresolved raw model names | ${unresolvedModels.length} |`,
-    ``,
-    `## Model identity resolution`,
-    ``,
-    `Full raw-name catalog matches are attempted first. Remaining names use only exact effort-suffix, Claude thinking/date, dated-effort, thinking-marker, or dated-model-alias transforms; no fuzzy matching is performed.`,
-    ``,
-    unresolvedModels.length === 0
-      ? `- All distinct raw model names resolved through the catalog or a documented exact transform.`
-      : unresolvedModels
-          .map(({ rawName, reason }) => `- \`${rawName}\`: ${reason}`)
-          .join('\n'),
-    ``,
-    `## Category scope boundary`,
-    ``,
-    `Per SPEC.md §9.1 and §5.2, only the 4 approved categories (Reasoning, Mathematics, Language, Instruction Following) enter scoring. Coding, Agentic Coding, and Data Analysis categories are unapproved and excluded.`,
-    ``,
-    `## Discrepancies and notes`,
-    ``,
-    discrepancies.length === 0
-      ? `- None. All ${populationRows} model rows have complete task coverage across the 4 approved categories.`
-      : discrepancies.map((d) => `- ${d}`).join('\n'),
-    ``,
-  ].join('\n');
-
   return {
     candidates,
-    validationReport,
     release: latestRelease,
-    cacheVersion,
     populationRows,
-    extractedCandidates: candidates.length,
-    unresolvedCount,
     discrepancies,
     unresolvedModels,
   };
