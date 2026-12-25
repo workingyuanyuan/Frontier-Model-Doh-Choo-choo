@@ -227,7 +227,6 @@ function CostPlotAxes({
   x,
   y,
   scoreLabel,
-  keyPrefix,
 }: {
   xDomain: CostDomain;
   yDomain: CostDomain;
@@ -238,14 +237,13 @@ function CostPlotAxes({
   x: (value: number) => number;
   y: (value: number) => number;
   scoreLabel: string;
-  keyPrefix: string;
 }) {
   return (
     <>
       {/* Not drawn; tells a reader of the text which axis the numbers are on. */}
       <desc>{`${scoreLabel} axis: `}</desc>
       {yDomain.ticks.map((tick) => (
-        <g key={`${keyPrefix}y-${tick}`}>
+        <g key={`y-${tick}`}>
           <line
             className="cost-grid-line"
             x1={left}
@@ -265,7 +263,7 @@ function CostPlotAxes({
       ))}
       <desc>Cost axis: </desc>
       {xDomain.ticks.map((tick) => (
-        <g key={`${keyPrefix}x-${tick}`}>
+        <g key={`x-${tick}`}>
           <line
             className="cost-grid-line"
             x1={x(tick)}
@@ -742,7 +740,6 @@ export const DefaultCostPlot = memo(function DefaultCostPlot({
                   x={x}
                   y={y}
                   scoreLabel="Overall Score"
-                  keyPrefix=""
                 />
                 {frontierPath ? (
                   <path
@@ -1076,7 +1073,6 @@ export const AdvancedCostPlot = memo(function AdvancedCostPlot({
               x={x}
               y={y}
               scoreLabel={scoreAxisLabel}
-              keyPrefix="advanced-"
             />
             {visibleSeries.map((line) => {
               const effortLadderPoints = line.points.filter(
