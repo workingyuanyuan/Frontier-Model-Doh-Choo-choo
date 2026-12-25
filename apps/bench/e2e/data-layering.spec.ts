@@ -1,17 +1,11 @@
 import { waitForPaint } from './wait-for-paint';
 import { expect, test, type Page } from './test';
-import { readFileSync } from 'node:fs';
-import type { ProductVersion } from '@llm-bench/benchmark-data';
 import { evidenceVersionPath } from '../lib/site-paths';
 import { getProfileDisplayName } from '../lib/view-model';
+import { product } from './product-data';
 
-const product = JSON.parse(
-  readFileSync('data/product/current.json', 'utf8'),
-) as ProductVersion;
 // The default cohort size follows the data (FRONTIER_POLICY), not a constant.
-const defaultModelCount = product.presets.find(
-  ({ id }) => id === product.defaultPresetId,
-)!.targetModelCount;
+const defaultModelCount = product.activePreset.targetModelCount;
 
 const basePath = (process.env.NEXT_PUBLIC_BASE_PATH ?? '').replace(/\/+$/, '');
 const home = `${basePath}/`;
