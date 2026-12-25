@@ -39,24 +39,13 @@ export interface DeepSweRow {
   harness: string;
   reasoning_effort: string | null;
   config: string;
-  source?: string;
   pass_rate?: number;
   pass_at_1?: number;
-  pass_at_4?: number;
-  n_passed?: number;
-  n_attempted?: number;
-  n_tasks_attempted?: number;
-  n_tasks_passed_any?: number;
   n_runs?: number;
-  mean_cost_usd?: number | null;
-  [key: string]: unknown;
 }
 
 export interface DeepSweLeaderboardPayload {
-  scope?: string;
-  unit?: string;
   generated_at?: string;
-  n_tasks_in_set?: number;
   rows: DeepSweRow[];
 }
 
