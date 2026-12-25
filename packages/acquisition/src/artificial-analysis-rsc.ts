@@ -283,7 +283,6 @@ const APPROVED_SCORE_FIELDS = [
 ] as const;
 
 interface ScoreMapping {
-  field: string;
   aliases: readonly string[];
   benchmarkId: string;
   metricId: string;
@@ -304,7 +303,6 @@ interface ScoreMapping {
 
 export const SCORE_MAPPING: readonly ScoreMapping[] = [
   {
-    field: 'lcr',
     aliases: ['lcr'],
     benchmarkId: 'aa-lcr',
     metricId: 'accuracy',
@@ -313,7 +311,6 @@ export const SCORE_MAPPING: readonly ScoreMapping[] = [
     preferredPage: 'artificial-analysis-long-context-reasoning',
   },
   {
-    field: 'hle',
     aliases: ['hle'],
     benchmarkId: 'humanitys-last-exam',
     metricId: 'accuracy',
@@ -322,7 +319,6 @@ export const SCORE_MAPPING: readonly ScoreMapping[] = [
     preferredPage: 'humanitys-last-exam',
   },
   {
-    field: 'gpqa',
     aliases: ['gpqa'],
     benchmarkId: 'gpqa-diamond',
     metricId: 'accuracy',
@@ -331,7 +327,6 @@ export const SCORE_MAPPING: readonly ScoreMapping[] = [
     preferredPage: 'gpqa-diamond',
   },
   {
-    field: 'scicode',
     aliases: ['scicode'],
     benchmarkId: 'scicode',
     metricId: 'accuracy',
@@ -340,7 +335,6 @@ export const SCORE_MAPPING: readonly ScoreMapping[] = [
     preferredPage: 'scicode',
   },
   {
-    field: 'critpt',
     aliases: ['critpt'],
     benchmarkId: 'critpt',
     metricId: 'accuracy',
@@ -349,7 +343,6 @@ export const SCORE_MAPPING: readonly ScoreMapping[] = [
     preferredPage: 'critpt',
   },
   {
-    field: 'apex_agents',
     aliases: ['apex_agents', 'apexAgents'],
     benchmarkId: 'apex-agents',
     metricId: 'accuracy',
@@ -358,7 +351,6 @@ export const SCORE_MAPPING: readonly ScoreMapping[] = [
     preferredPage: 'apex-agents-aa',
   },
   {
-    field: 'terminalbench_v2_1',
     aliases: ['terminalbench_v2_1', 'terminalbenchV21', 'terminalBench21'],
     benchmarkId: 'terminal-bench-2-1',
     metricId: 'accuracy',
@@ -369,7 +361,6 @@ export const SCORE_MAPPING: readonly ScoreMapping[] = [
   {
     // All 66 Terminal-Bench 4.0 tasks, pass@1 averaged over three repeats with
     // the mini-swe-agent harness. A separate generation from 2.1, never merged.
-    field: 'terminalBench40',
     aliases: ['terminalBench40'],
     benchmarkId: 'terminal-bench-4-0',
     metricId: 'accuracy',
@@ -386,7 +377,6 @@ export const SCORE_MAPPING: readonly ScoreMapping[] = [
     // shares the organizer's benchmark ID and metric so duplicate-measurement
     // selection applies: the ORGANIZER row (`terminal-bench`) wins every
     // overlapping profile, and AA only fills profiles the organizer did not run.
-    field: 'terminalBench41',
     aliases: ['terminalBench41'],
     benchmarkId: 'terminal-bench-4-1',
     metricId: 'resolution-rate',
@@ -398,7 +388,6 @@ export const SCORE_MAPPING: readonly ScoreMapping[] = [
     tools: true,
   },
   {
-    field: 'tau_banking',
     aliases: ['tau_banking', 'tauBanking'],
     benchmarkId: 'tau3-banking',
     metricId: 'accuracy',
@@ -407,7 +396,6 @@ export const SCORE_MAPPING: readonly ScoreMapping[] = [
     preferredPage: 'tau3-banking',
   },
   {
-    field: 'livecodebench',
     aliases: ['livecodebench'],
     benchmarkId: 'livecodebench',
     metricId: 'accuracy',
@@ -416,7 +404,6 @@ export const SCORE_MAPPING: readonly ScoreMapping[] = [
     preferredPage: 'models',
   },
   {
-    field: 'gdpPdfAllPass',
     aliases: ['gdpPdfAllPass'],
     benchmarkId: 'gdp-pdf',
     metricId: 'all-pass',
@@ -429,7 +416,6 @@ export const SCORE_MAPPING: readonly ScoreMapping[] = [
   {
     // AA publishes the mean weighted share of Climb criteria as a fraction;
     // the leaderboard displays that same Climb WSR as a percentage.
-    field: 'mkaClimbWsr',
     aliases: ['mkaClimbWsr'],
     benchmarkId: 'mka',
     metricId: 'climb-wsr',
@@ -441,7 +427,6 @@ export const SCORE_MAPPING: readonly ScoreMapping[] = [
     tools: true,
   },
   {
-    field: 'gdpval_normalized',
     aliases: ['gdpval_normalized', 'gdpvalNormalized'],
     benchmarkId: 'gdpval-aa',
     metricId: 'normalized-score',
@@ -459,7 +444,6 @@ export const SCORE_MAPPING: readonly ScoreMapping[] = [
     },
   },
   {
-    field: 'ifbench',
     aliases: ['ifbench'],
     benchmarkId: 'ifbench',
     metricId: 'accuracy',
@@ -468,7 +452,6 @@ export const SCORE_MAPPING: readonly ScoreMapping[] = [
     preferredPage: 'ifbench',
   },
   {
-    field: 'mmlu_pro',
     aliases: ['mmlu_pro', 'mmluPro'],
     benchmarkId: 'mmlu-pro',
     metricId: 'accuracy',
@@ -481,7 +464,6 @@ export const SCORE_MAPPING: readonly ScoreMapping[] = [
   {
     // HLE-Diamond: 1,000 refined HLE questions, answered once without tools.
     // `hle` (the 2,500-question set) stays on `humanitys-last-exam`.
-    field: 'hleDiamond',
     aliases: ['hleDiamond'],
     benchmarkId: 'hle-diamond',
     metricId: 'accuracy',
@@ -493,7 +475,6 @@ export const SCORE_MAPPING: readonly ScoreMapping[] = [
   },
   {
     // Pass@1 averaged over three repeats with the mini-swe-agent harness.
-    field: 'terminalBenchScience',
     aliases: ['terminalBenchScience'],
     benchmarkId: 'terminal-bench-science',
     metricId: 'accuracy',
@@ -509,7 +490,6 @@ export const SCORE_MAPPING: readonly ScoreMapping[] = [
     // default leaderboard tab. `critptAgenticHard` is the 40-question Hard
     // Subset weighted in the v5 Index; it is not materialized. `critpt` (v1,
     // no harness) stays on `critpt`.
-    field: 'critptAgentic',
     aliases: ['critptAgentic', 'initialModels[slug=critpt-v2].score'],
     benchmarkId: 'critpt-v2',
     metricId: 'accuracy',
@@ -527,7 +507,6 @@ export const SCORE_MAPPING: readonly ScoreMapping[] = [
     // `frontierCode` is AA's FrontierCode 1.1 run and is not materialized.
     // AA renamed the field to `frontiercode20` on 2026-12-17; both spellings
     // carry the same value.
-    field: 'frontierCode20',
     aliases: ['frontierCode20', 'frontiercode20'],
     benchmarkId: 'frontier-code-2-0',
     metricId: 'weighted-rubric-score',
@@ -545,7 +524,6 @@ export const SCORE_MAPPING: readonly ScoreMapping[] = [
     // or a blocking criterion. Standalone: not part of the Intelligence Index.
     // `frontierphysicsBreakdown` (Pass@1, verifier pass rate, domains) is not
     // materialized.
-    field: 'frontierphysics',
     aliases: ['frontierphysics'],
     benchmarkId: 'frontierphysics',
     metricId: 'score',
@@ -566,7 +544,6 @@ export const SCORE_MAPPING: readonly ScoreMapping[] = [
     // (`meanScore`, `hardFailRate`, `std` on the evaluation page) are not
     // materialized. Standalone: not part of the Intelligence Index. The page
     // states no version outside a navigation article title, so it stays null.
-    field: 'calendarbench',
     aliases: ['calendarbench'],
     benchmarkId: 'aa-calendarbench',
     metricId: 'pass-hat-5',
@@ -587,7 +564,6 @@ export const SCORE_MAPPING: readonly ScoreMapping[] = [
     // (`rubricScore` on the evaluation page, partial credit) and the check
     // category and task family breakdowns are not materialized. Standalone:
     // not part of the Intelligence Index. The page states no version.
-    field: 'atlasFinance',
     aliases: ['atlasFinance'],
     benchmarkId: 'atlas-finance-aa',
     metricId: 'pass-rate',
@@ -607,7 +583,6 @@ export const SCORE_MAPPING: readonly ScoreMapping[] = [
     // of claims contradicting the record. The separate accuracy and
     // completeness rates are not materialized. Standalone: not part of the
     // Intelligence Index. The page states no version.
-    field: 'mlcrOverall',
     aliases: ['mlcrOverall'],
     benchmarkId: 'mlcr-aa',
     metricId: 'pass-rate',
@@ -619,7 +594,7 @@ export const SCORE_MAPPING: readonly ScoreMapping[] = [
 ];
 
 /** v5 additions reported separately in the validation report. */
-const V5_EVALUATIONS = SCORE_MAPPING.filter(({ field }) =>
+const V5_EVALUATIONS = SCORE_MAPPING.filter(({ aliases }) =>
   [
     'hleDiamond',
     'terminalBenchScience',
@@ -627,10 +602,9 @@ const V5_EVALUATIONS = SCORE_MAPPING.filter(({ field }) =>
     'frontierCode20',
     'terminalBench40',
     'terminalBench41',
-  ].includes(field),
-).map(({ preferredPage, field, aliases, benchmarkId }) => ({
+  ].includes(aliases[0]!),
+).map(({ preferredPage, aliases, benchmarkId }) => ({
   page: preferredPage,
-  field,
   aliases,
   benchmarkId,
 }));
@@ -1734,7 +1708,7 @@ export const compareArtificialAnalysisApi = (
       }
       mismatches.push({
         key,
-        field: field.field,
+        field: field.aliases[0]!,
         pageValue,
         apiValue,
       });
@@ -2055,7 +2029,6 @@ const joinLeaderboardRows = (
 };
 
 const BRIEFCASE_RUBRIC_MAPPING: ScoreMapping = {
-  field: 'briefcase_rubric',
   aliases: [],
   benchmarkId: 'aa-briefcase',
   metricId: 'rubric-score',
@@ -2190,7 +2163,7 @@ export const materializeArtificialAnalysisRsc = (
         value ?? mapping.derived!.convert(derivedSource!),
         value === null
           ? `model slug=${pageRowKey(used.row) ?? 'unknown'}; field=${mapping.derived!.aliases.find((alias) => isArtificialAnalysisValuePresent(used.row[alias]))}; ${mapping.derived!.description}`
-          : `model slug=${pageRowKey(observation.row) ?? 'unknown'}; field=${mapping.aliases.find((alias) => isArtificialAnalysisValuePresent(observation.row[alias])) ?? mapping.field}`,
+          : `model slug=${pageRowKey(observation.row) ?? 'unknown'}; field=${mapping.aliases.find((alias) => isArtificialAnalysisValuePresent(observation.row[alias])) ?? mapping.aliases[0]}`,
       );
       if (candidate && !candidateIds.has(candidate.id)) {
         candidateIds.add(candidate.id);
@@ -2233,7 +2206,6 @@ export const materializeArtificialAnalysisRsc = (
         omniscienceObservation,
         omniscienceObservation.row,
         {
-          field: 'omniscience_accuracy',
           aliases: [],
           benchmarkId: 'aa-omniscience',
           metricId: 'accuracy',
@@ -2479,7 +2451,7 @@ export const materializeArtificialAnalysisRsc = (
     '',
     '| Evaluation page | Field | Benchmark ID | Candidates | Canonically resolved |',
     '|---|---|---|---:|---:|',
-    ...V5_EVALUATIONS.map(({ page, field, aliases, benchmarkId }) => {
+    ...V5_EVALUATIONS.map(({ page, aliases, benchmarkId }) => {
       const rows = candidates.filter(
         (candidate) =>
           candidate.benchmarkId === benchmarkId &&
@@ -2487,7 +2459,7 @@ export const materializeArtificialAnalysisRsc = (
             candidate.provenance.rawScore?.locator.endsWith(`field=${alias}`),
           ),
       );
-      return `| \`${page}\` | \`${field}\` | \`${benchmarkId}\` | ${rows.length} | ${rows.filter(({ model }) => model.canonicalModelId !== null).length} |`;
+      return `| \`${page}\` | \`${aliases[0]}\` | \`${benchmarkId}\` | ${rows.length} | ${rows.filter(({ model }) => model.canonicalModelId !== null).length} |`;
     }),
     '',
     '- `frontier-code-2-0` is read from `frontierCode20` or, since AA renamed it on 2026-12-17, `frontiercode20`. It is shared with the organizer source `frontier-code` (Cognition). AA rows are INDEPENDENT/PARTIAL_SOURCE, so the ORGANIZER row wins every overlapping profile; AA rows only fill profiles Cognition did not run.',
