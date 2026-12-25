@@ -1912,9 +1912,7 @@ export const readCurrentProductVersion = async (
 ): Promise<ProductVersion> => {
   const path = currentProductPath(root);
   try {
-    return verifyProductVersion(
-      ProductVersionSchema.parse(JSON.parse(await readFile(path, 'utf8'))),
-    );
+    return verifyProductVersion(JSON.parse(await readFile(path, 'utf8')));
   } catch (error) {
     if (error instanceof Error && 'code' in error && error.code === 'ENOENT') {
       throw new Error('current product version does not exist', {
