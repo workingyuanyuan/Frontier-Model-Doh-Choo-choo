@@ -9,6 +9,7 @@ import {
   CostRecordSchema,
   MINIMAL_BESIDE_LOW_EXCLUSION_REASON,
   UNKNOWN_PROFILE,
+  groupBy,
   type CandidateResult,
   type CostRecord,
 } from '@llm-bench/benchmark-data';
@@ -762,12 +763,7 @@ function materializeBoard(
     });
   }
 
-  const entriesByModel = new Map<string, ParsedEntry[]>();
-  for (const entry of entries) {
-    const group = entriesByModel.get(entry.cleanName) ?? [];
-    group.push(entry);
-    entriesByModel.set(entry.cleanName, group);
-  }
+  const entriesByModel = groupBy(entries, ({ cleanName }) => cleanName);
   for (const group of entriesByModel.values()) {
     if (group.some(({ minimal }) => minimal) && group.some(({ low }) => low)) {
       for (const entry of group.filter(({ minimal }) => minimal)) {

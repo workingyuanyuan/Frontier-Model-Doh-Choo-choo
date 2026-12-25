@@ -1363,7 +1363,7 @@ export interface FrontierModel {
   externalCompositeScores: Record<string, number>;
 }
 
-const groupBy = <Item, Key>(
+export const groupBy = <Item, Key>(
   items: Iterable<Item>,
   getKey: (item: Item) => Key,
 ): Map<Key, Item[]> => {
