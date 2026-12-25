@@ -1244,17 +1244,11 @@ export const getCostParetoFrontier = (
   points: WeightedCostPoint[],
 ): WeightedCostPoint[] => {
   let bestPerformance = Number.NEGATIVE_INFINITY;
-  return points
-    .toSorted(
-      (left, right) =>
-        left.normalizedCost - right.normalizedCost ||
-        right.performance - left.performance,
-    )
-    .filter((point) => {
-      if (point.performance <= bestPerformance) return false;
-      bestPerformance = point.performance;
-      return true;
-    });
+  return points.toSorted(compareCostPoints).filter((point) => {
+    if (point.performance <= bestPerformance) return false;
+    bestPerformance = point.performance;
+    return true;
+  });
 };
 
 const compareNamedModels = (
