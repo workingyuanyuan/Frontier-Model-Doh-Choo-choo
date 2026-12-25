@@ -173,7 +173,7 @@ export function runEvidenceCommand(args: string[]): {
     }
   }
   if (command === 'upgrade')
-    return { value: upgradeEvidenceStore(root, db), code: 0 };
+    return { value: upgradeEvidenceStore(root), code: 0 };
   const store = new EvidenceStore(root, db);
   try {
     const page = <T>(rows: T[]) => ({

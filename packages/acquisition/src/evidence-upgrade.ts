@@ -3,15 +3,14 @@
  * file and reference in every snapshot, to schema 4 (evidence-contents.ts).
  * Delete this file once no schema 3 store is left.
  *
- * The new store is built and proved in a file beside the old one, which stays
- * complete until the swap and is kept as `<store>.v3-retired` afterwards.
+ * The new store gets its own file name and appears there only when it is
+ * complete and proved equal. The old file stays where it is, marked retired.
  */
 import {
+  closeSync,
   existsSync,
   fsyncSync,
-  linkSync,
   openSync,
-  closeSync,
   renameSync,
   rmSync,
   statSync,
@@ -19,13 +18,18 @@ import {
 import { dirname, join, resolve } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 
-import { writeSnapshotFile } from './evidence-contents.js';
-import { EvidenceStore } from './evidence-store.js';
+import {
+  contentText,
+  digest,
+  hashReferences,
+  writeSnapshotFile,
+  type ContentRow,
+} from './evidence-contents.js';
+import { EvidenceStore, OLD_STORE_PATH, STORE_PATH } from './evidence-store.js';
 
 /**
- * Marks the replaced store. Every version of the code refuses it as newer
- * than supported, so a session that waited for the lock cannot write to it.
- * To go back: `PRAGMA user_version=3`, and rename the file.
+ * Marks the replaced store: schema 3 code refuses it as newer than supported,
+ * so an old checkout cannot add records that the new store would lack.
  */
 const RETIRED_SCHEMA = 3000;
 const SNAPSHOT_COLUMNS =
@@ -51,177 +55,206 @@ const sync = (path: string): void => {
 const value = (db: DatabaseSync, sql: string): unknown =>
   Object.values(db.prepare(sql).get() ?? {})[0];
 
-/** Fills an empty schema 4 store from the schema 3 one, in one transaction. */
-const convert = (from: string, to: string): void => {
-  const db = new DatabaseSync(to);
+/**
+ * Locks everyone else out of the old store until `db` closes. Leaving WAL mode
+ * fails while any other session has the file open, and in the exclusive
+ * locking mode the write lock outlives its transaction.
+ */
+const claim = (db: DatabaseSync): void => {
   try {
-    // The file is discarded unless it is complete, so it needs no journal.
-    db.exec('PRAGMA synchronous=OFF; PRAGMA journal_mode=OFF');
-    db.prepare('ATTACH ? AS old').run(from);
-    db.exec('BEGIN');
-    const addSnapshot = db.prepare(
-      `INSERT INTO main.snapshots(${SNAPSHOT_COLUMNS}) SELECT ${SNAPSHOT_COLUMNS} FROM old.snapshots WHERE seq=?`,
+    db.exec('PRAGMA journal_mode=DELETE; PRAGMA locking_mode=EXCLUSIVE');
+    db.exec('BEGIN EXCLUSIVE; COMMIT');
+  } catch (error) {
+    throw new Error(
+      'Another process has the evidence store open; close it and rerun',
+      { cause: error },
     );
-    const texts = db.prepare('SELECT files FROM old.snapshots WHERE seq=?');
-    // Only the numbers are read ahead: the rows hold gigabytes of text.
-    for (const { seq, id } of db
-      .prepare('SELECT seq,id FROM old.snapshots ORDER BY seq')
-      .all() as Array<{ seq: number; id: string }>) {
-      addSnapshot.run(seq);
-      const { files } = texts.get(seq) as { files: string };
-      for (const [file, text] of Object.entries(
-        JSON.parse(files) as Record<string, string>,
-      ))
-        writeSnapshotFile(db, id, file, text);
-    }
-    for (const table of COPIED_TABLES)
-      db.exec(
-        `INSERT INTO main.${table} SELECT * FROM old.${table} ORDER BY rowid`,
-      );
-    // AUTOINCREMENT numbers of deleted rows are not handed out again.
-    db.exec(
-      `UPDATE main.sqlite_sequence SET seq=(SELECT o.seq FROM old.sqlite_sequence o WHERE o.name=sqlite_sequence.name)
-       WHERE name IN (SELECT name FROM old.sqlite_sequence)`,
-    );
-    db.exec('COMMIT');
-  } finally {
-    db.close();
   }
-  sync(to);
+  // A session that came in between the two steps has turned WAL back on.
+  if (value(db, 'PRAGMA journal_mode') !== 'delete')
+    throw new Error('Another process opened the evidence store; rerun');
+};
+
+/** Copies the old store into the attached, empty `new` one. */
+const convert = (db: DatabaseSync): void => {
+  db.exec('BEGIN');
+  const addSnapshot = db.prepare(
+    `INSERT INTO new.snapshots(${SNAPSHOT_COLUMNS}) SELECT ${SNAPSHOT_COLUMNS} FROM main.snapshots WHERE seq=?`,
+  );
+  const texts = db.prepare('SELECT files FROM main.snapshots WHERE seq=?');
+  // Only the numbers are read ahead: the rows hold gigabytes of text.
+  for (const { seq, id } of db
+    .prepare('SELECT seq,id FROM main.snapshots ORDER BY seq')
+    .all() as Array<{ seq: number; id: string }>) {
+    addSnapshot.run(seq);
+    const { files } = texts.get(seq) as { files: string };
+    for (const [file, text] of Object.entries(
+      JSON.parse(files) as Record<string, string>,
+    ))
+      writeSnapshotFile(db, id, file, text);
+  }
+  for (const table of COPIED_TABLES)
+    db.exec(
+      `INSERT INTO new.${table} SELECT * FROM main.${table} ORDER BY rowid`,
+    );
+  // AUTOINCREMENT numbers of deleted rows must not be handed out again.
+  db.exec(`DELETE FROM new.sqlite_sequence WHERE name IN (SELECT name FROM main.sqlite_sequence);
+    INSERT INTO new.sqlite_sequence(name,seq) SELECT name,seq FROM main.sqlite_sequence`);
+  db.exec('COMMIT');
+};
+
+/**
+ * Schema 4 finds JSON pointers again on demand, so what it finds must be what
+ * schema 3 stored for each file of each snapshot, and nothing may be left over.
+ */
+const provePointers = (db: DatabaseSync): void => {
+  const fingerprint = (
+    refs: Array<{ pointer?: unknown; hash?: unknown }>,
+  ): string =>
+    digest(
+      refs
+        .map(({ pointer, hash }) => JSON.stringify([pointer, hash]))
+        .sort()
+        .join('\n'),
+    );
+  const content = db.prepare('SELECT * FROM new.contents WHERE id=?');
+  const stored = db.prepare(
+    'SELECT pointer,hash FROM main.snapshot_refs WHERE snapshot_id=? AND file=?',
+  );
+  const derived = new Map<number, string>();
+  let rows = 0;
+  for (const { snapshot_id, file, content_id } of db
+    .prepare(
+      "SELECT snapshot_id,file,content_id FROM new.snapshot_files WHERE file GLOB '*.json'",
+    )
+    .all() as Array<{
+    snapshot_id: string;
+    file: string;
+    content_id: number;
+  }>) {
+    let expected = derived.get(content_id);
+    if (!expected) {
+      const row = content.get(content_id) as unknown as ContentRow;
+      expected = fingerprint(hashReferences(contentText(row)));
+      derived.set(content_id, expected);
+    }
+    const refs = stored.all(snapshot_id, file);
+    rows += refs.length;
+    if (fingerprint(refs) !== expected)
+      throw new Error(
+        `The old store's references of ${snapshot_id} ${file} differ from its text`,
+      );
+  }
+  if (rows !== value(db, 'SELECT COUNT(*) FROM main.snapshot_refs'))
+    throw new Error('The old store has references outside its JSON files');
 };
 
 /** Throws unless both stores hold the same records, references and models. */
-const proveEqual = (from: string, to: string): void => {
-  const db = new DatabaseSync(to);
-  try {
-    db.exec('PRAGMA temp_store=MEMORY');
-    db.prepare('ATTACH ? AS old').run(from);
-    const pairs: Array<[string, string, string]> = [
-      ...COPIED_TABLES.map((table): [string, string, string] => [
+const proveEqual = (db: DatabaseSync): void => {
+  const pairs: Array<[string, string, string]> = [
+    ...[...COPIED_TABLES, 'sqlite_sequence'].map(
+      (table): [string, string, string] => [
         table,
-        `SELECT * FROM old.${table}`,
         `SELECT * FROM main.${table}`,
-      ]),
-      [
-        'snapshots',
-        `SELECT ${SNAPSHOT_COLUMNS} FROM old.snapshots`,
-        `SELECT ${SNAPSHOT_COLUMNS} FROM main.snapshots`,
+        // `contents` is numbered only in the new store.
+        `SELECT * FROM new.${table}${table === 'sqlite_sequence' ? " WHERE name<>'contents'" : ''}`,
       ],
-      [
-        'references',
-        'SELECT snapshot_id,file,hash FROM old.snapshot_refs',
-        "SELECT f.snapshot_id,f.file,h.hash FROM main.snapshot_files f JOIN main.content_hashes h ON h.content_id=f.content_id WHERE f.file GLOB '*.json'",
-      ],
-      [
-        'models',
-        'SELECT snapshot_id,model FROM old.snapshot_models',
-        "SELECT f.snapshot_id,m.model FROM main.snapshot_files f JOIN main.content_models m ON m.content_id=f.content_id WHERE f.file GLOB '*.json'",
-      ],
-    ];
-    for (const [name, before, after] of pairs)
-      for (const [left, right] of [
-        [before, after],
-        [after, before],
-      ])
-        if (value(db, `SELECT COUNT(*) FROM (${left} EXCEPT ${right})`) !== 0)
-          throw new Error(`The converted store differs in: ${name}`);
-  } finally {
-    db.close();
-  }
+    ),
+    [
+      'snapshots',
+      `SELECT ${SNAPSHOT_COLUMNS} FROM main.snapshots`,
+      `SELECT ${SNAPSHOT_COLUMNS} FROM new.snapshots`,
+    ],
+    [
+      'models',
+      'SELECT snapshot_id,model FROM main.snapshot_models',
+      "SELECT f.snapshot_id,m.model FROM new.snapshot_files f JOIN new.content_models m ON m.content_id=f.content_id WHERE f.file GLOB '*.json'",
+    ],
+  ];
+  for (const [name, before, after] of pairs)
+    for (const [left, right] of [
+      [before, after],
+      [after, before],
+    ])
+      if (value(db, `SELECT COUNT(*) FROM (${left} EXCEPT ${right})`) !== 0)
+        throw new Error(`The converted store differs in: ${name}`);
+  provePointers(db);
 };
 
-export function upgradeEvidenceStore(root: string, dbPath?: string) {
+export function upgradeEvidenceStore(root: string) {
   const started = performance.now();
-  const path = dbPath
-    ? resolve(root, dbPath)
-    : join(resolve(root), 'artifacts/evidence/store.sqlite');
-  const retired = `${path}.v3-retired`;
-  const staged = `${path}.upgrade.tmp`;
+  const from = join(resolve(root), OLD_STORE_PATH);
+  const to = join(resolve(root), STORE_PATH);
+  const staged = `${to}.tmp`;
   const discardStaged = (): void => {
     for (const suffix of ['', '-wal', '-shm', '-journal'])
       rmSync(`${staged}${suffix}`, { force: true });
   };
-  if (!existsSync(path)) throw new Error(`No evidence store at ${path}`);
-  if (existsSync(retired))
-    throw new Error(`${retired} already exists; move it away first`);
+  if (existsSync(to))
+    throw new Error(`${to} already exists: this store is upgraded`);
+  if (!existsSync(from)) throw new Error(`No evidence store at ${from}`);
 
-  const old = new DatabaseSync(path);
+  const db = new DatabaseSync(from);
   try {
-    const schema = value(old, 'PRAGMA user_version');
+    const schema = value(db, 'PRAGMA user_version');
+    // A run that stopped after retiring the old store starts over.
     if (schema !== 3 && schema !== RETIRED_SCHEMA)
       throw new Error(
         `Only schema 3 stores can be upgraded; this one has schema ${String(schema)}`,
       );
-    // Leaving WAL mode needs the file to itself, so this finds any session
-    // that has the store open. Taking the write lock then keeps others out.
-    const claim = (): void => {
-      let mode: unknown;
-      try {
-        mode = value(old, 'PRAGMA journal_mode=DELETE');
-      } catch (error) {
-        throw new Error(
-          'Another process has the evidence store open; close it and rerun',
-          { cause: error },
-        );
-      }
-      if (mode !== 'delete')
-        throw new Error(`Cannot leave WAL mode (${String(mode)})`);
-    };
-    claim();
-    old.exec('PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL');
-    old.exec('BEGIN IMMEDIATE');
+    claim(db);
+    // Only the run that holds the old store may touch the staged file.
+    if (existsSync(to))
+      throw new Error(`${to} already exists: this store is upgraded`);
     for (const table of ['source_updates', 'export_journal'])
       if (
-        value(old, `SELECT COUNT(*) FROM ${table} WHERE state='pending'`) !== 0
+        value(db, `SELECT COUNT(*) FROM ${table} WHERE state='pending'`) !== 0
       )
         throw new Error(
           `${table} has an interrupted operation. Run \`pnpm evidence recover\` with the code from before schema 4, then rerun`,
         );
-
-    discardStaged();
-    new EvidenceStore(root, staged).close();
-    convert(path, staged);
-    proveEqual(path, staged);
-    // Each snapshot ID is a hash of its source, files and provenance, so with
-    // equal IDs this proves that every file came through unchanged.
-    const store = new EvidenceStore(root, staged);
-    let report;
     try {
-      report = store.verify({ databaseOnly: true });
-    } finally {
-      store.close();
+      discardStaged();
+      new EvidenceStore(root, staged).close();
+      db.exec('PRAGMA temp_store=MEMORY; PRAGMA foreign_keys=ON');
+      db.prepare('ATTACH ? AS new').run(staged);
+      // An incomplete staged file is discarded, so it needs no journal.
+      db.exec('PRAGMA new.journal_mode=OFF; PRAGMA new.synchronous=OFF');
+      convert(db);
+      proveEqual(db);
+      db.exec('DETACH new');
+      // A snapshot ID is a hash of the source, files and provenance. The IDs
+      // are equal, so this proves that every file came through unchanged.
+      const store = new EvidenceStore(root, staged);
+      let report;
+      try {
+        report = store.verify({ databaseOnly: true });
+      } finally {
+        store.close();
+      }
+      if (!report.ok)
+        throw new Error(
+          `The converted store fails verification: ${JSON.stringify(report.issues.slice(0, 5))}`,
+        );
+      sync(staged);
+      db.exec(`PRAGMA synchronous=FULL; PRAGMA user_version=${RETIRED_SCHEMA}`);
+      renameSync(staged, to);
+      sync(dirname(to));
+      return {
+        schema: 4,
+        store: to,
+        snapshots: report.snapshots,
+        captures: report.captures,
+        bytes: { before: statSync(from).size, after: statSync(to).size },
+        retired: from,
+        elapsedMs: Math.round(performance.now() - started),
+      };
+    } catch (error) {
+      if (db.isTransaction) db.exec('ROLLBACK');
+      discardStaged();
+      throw error;
     }
-    if (!report.ok)
-      throw new Error(
-        `The converted store fails verification: ${JSON.stringify(report.issues.slice(0, 5))}`,
-      );
-
-    old.exec(`PRAGMA user_version=${RETIRED_SCHEMA}`);
-    old.exec('COMMIT');
-    claim();
-    old.close();
-    sync(staged);
-    const bytes = { before: statSync(path).size, after: statSync(staged).size };
-    // A link and a rename: there is no moment without a store, which the next
-    // command would answer by creating an empty one.
-    linkSync(path, retired);
-    renameSync(staged, path);
-    rmSync(`${path}.verify-cache.json`, { force: true });
-    sync(dirname(path));
-    return {
-      schema: 4,
-      snapshots: report.snapshots,
-      captures: report.captures,
-      bytes,
-      retired,
-      elapsedMs: Math.round(performance.now() - started),
-    };
-  } catch (error) {
-    if (old.isOpen) {
-      if (old.isTransaction) old.exec('ROLLBACK');
-      old.close();
-    }
-    discardStaged();
-    throw error;
+  } finally {
+    db.close();
   }
 }

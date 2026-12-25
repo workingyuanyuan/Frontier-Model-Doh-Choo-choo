@@ -14,8 +14,8 @@
  * - `--with-history` copies that store too, for `pnpm evidence` queries on
  *   earlier captures and snapshots. It uses SQLite's online backup, never a
  *   hard link: two checkouts writing one database file through their own WAL
- *   files corrupt it. The store schema only moves forward, so the worktree's
- *   code must support the main store's: create the worktree from current main.
+ *   files corrupt it. The worktree's code must use the main store's schema:
+ *   create the worktree from current main.
  *
  * Usage: pnpm worktree:setup [worktree-path] [--with-history]
  *        (default path: the current worktree)
@@ -36,7 +36,6 @@ import { backup, DatabaseSync } from 'node:sqlite';
 import { pathToFileURL } from 'node:url';
 
 const LINKED = ['sha256', 'research'];
-const STORE = join('artifacts', 'evidence', 'store.sqlite');
 const STAGING = join('artifacts', '.worktree-setup');
 
 const fail = (message) => {
@@ -67,23 +66,27 @@ export const resolveWorktrees = (target) => {
   return { main, worktree: top };
 };
 
-/** The highest evidence store schema the worktree's code can open. */
-export const supportedSchema = (worktree) => {
+/**
+ * The evidence store that the worktree's code opens. Each schema has its own
+ * file; see STORE_PATH in evidence-store.ts.
+ */
+const storePath = (worktree) => {
   const path = join(worktree, 'packages/acquisition/src/evidence-store.ts');
   const match = existsSync(path)
     ? /const SCHEMA_VERSION = (\d+);/u.exec(readFileSync(path, 'utf8'))
     : null;
   if (!match)
     fail(`Cannot find SCHEMA_VERSION in ${path}; is this worktree current?`);
-  return Number(match[1]);
+  return join('artifacts', 'evidence', `store-v${match[1]}.sqlite`);
 };
 
 /** Refuses a worktree whose artifacts would be overwritten or redirected. */
 const checkTarget = (worktree) => {
+  const stores = [storePath(worktree), 'artifacts/evidence/store.sqlite'];
   for (const part of [
     'artifacts',
     'artifacts/evidence',
-    STORE,
+    ...stores,
     ...LINKED.map((name) => `artifacts/${name}`),
   ]) {
     const path = join(worktree, part);
@@ -92,9 +95,10 @@ const checkTarget = (worktree) => {
         `${path} is a symlink. The evidence store refuses paths that leave the worktree through a symlink; remove it and rerun.`,
       );
   }
-  if (existsSync(join(worktree, STORE)))
+  const present = stores.find((path) => existsSync(join(worktree, path)));
+  if (present)
     fail(
-      `${join(worktree, STORE)} already exists: this worktree is set up. Run \`pnpm evidence init\` there to register its checkout.`,
+      `${join(worktree, present)} already exists: this worktree is set up. Run \`pnpm evidence init\` there to register its checkout.`,
     );
   for (const name of LINKED) {
     if (existsSync(join(worktree, 'artifacts', name)))
@@ -124,25 +128,19 @@ export const prepareWorktreeArtifacts = async ({
   history = false,
   log = console.log,
 }) => {
-  const store = join(main, STORE);
-  if (history && !existsSync(store)) fail(`The main checkout has no ${STORE}.`);
+  const store = storePath(worktree);
+  if (history && !existsSync(join(main, store)))
+    fail(
+      `The main checkout has no ${store}. Upgrade its store (\`pnpm evidence upgrade\`), or create the worktree from current main.`,
+    );
   if (!existsSync(join(main, 'artifacts', 'sha256')))
     fail(`The main checkout has no artifacts/sha256.`);
   checkTarget(worktree);
 
-  const source = history ? new DatabaseSync(store, { readOnly: true }) : null;
+  const source = history
+    ? new DatabaseSync(join(main, store), { readOnly: true })
+    : null;
   try {
-    if (source) {
-      const { user_version: schema } = source
-        .prepare('PRAGMA user_version')
-        .get();
-      const supported = supportedSchema(worktree);
-      if (schema > supported)
-        fail(
-          `The main store has schema ${schema}, but this worktree's code supports schema ${supported}. The store cannot go back: create the worktree from current main.`,
-        );
-    }
-
     mkdirSync(join(worktree, 'artifacts'), { recursive: true });
     if (
       statSync(join(main, 'artifacts')).dev !==
@@ -168,7 +166,7 @@ export const prepareWorktreeArtifacts = async ({
     }
 
     if (source) {
-      log(`${STORE}: copying with SQLite backup (not a hard link)`);
+      log(`${store}: copying with SQLite backup (not a hard link)`);
       let reported = -1;
       await backup(source, join(staging, 'store.sqlite'), {
         rate: 4096,
@@ -194,7 +192,7 @@ export const prepareWorktreeArtifacts = async ({
   }
   if (history) {
     mkdirSync(join(worktree, 'artifacts', 'evidence'), { recursive: true });
-    renameSync(join(staging, 'store.sqlite'), join(worktree, STORE));
+    renameSync(join(staging, 'store.sqlite'), join(worktree, store));
   }
   rmSync(staging, { recursive: true, force: true });
 };

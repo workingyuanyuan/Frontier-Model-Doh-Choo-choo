@@ -18,6 +18,7 @@ import type { EvidenceRecord } from '@llm-bench/benchmark-data';
 import {
   EvidenceStore,
   FULL_VERIFY_INTERVAL_MS,
+  STORE_PATH,
   type ProcessInput,
 } from './evidence-store.js';
 
@@ -488,9 +489,7 @@ describe('EvidenceStore', () => {
     expect(() => EvidenceStore.restore(backup, destination)).toThrow(
       'Backup blob checksum mismatch',
     );
-    expect(
-      existsSync(join(destination, 'artifacts/evidence/store.sqlite')),
-    ).toBe(false);
+    expect(existsSync(join(destination, STORE_PATH))).toBe(false);
     expect(existsSync(join(destination, captured.artifactPath))).toBe(false);
   });
 
@@ -592,6 +591,19 @@ describe('EvidenceStore', () => {
     sqlite.exec(
       `INSERT INTO content_models SELECT DISTINCT content_id,'model-a' FROM snapshot_files WHERE file='candidates.json'`,
     );
+    expect(database.verify(cached).ok).toBe(true);
+
+    // SQL gives a content that was never indexed its first JSON name.
+    sqlite.exec(
+      `INSERT INTO snapshot_files SELECT snapshot_id,'extra.json',content_id FROM snapshot_files WHERE file='validation-report.md'`,
+    );
+    expect(database.verify(cached)).toMatchObject({
+      mode: 'incremental',
+      issues: expect.arrayContaining([
+        expect.objectContaining({ kind: 'content-index' }),
+      ]) as unknown,
+    });
+    sqlite.exec("DELETE FROM snapshot_files WHERE file='extra.json'");
     expect(database.verify(cached).ok).toBe(true);
 
     // Another text stored with its own correct hash and index passes the
@@ -713,6 +725,9 @@ describe('EvidenceStore', () => {
       expect(() => sqlite.exec(`UPDATE ${counters} SET n=0`)).toThrow(
         'only grow',
       );
+      expect(() =>
+        sqlite.exec(`REPLACE INTO ${counters} SELECT * FROM ${counters}`),
+      ).toThrow('only grow');
     }
     sqlite.close();
   });

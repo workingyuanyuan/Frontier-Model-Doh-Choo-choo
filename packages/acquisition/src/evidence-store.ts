@@ -139,6 +139,13 @@ interface BackupManifest {
 }
 
 const SCHEMA_VERSION = 4;
+/**
+ * Each schema has its own file. Replacing a database file that another session
+ * may have open can corrupt it, so an upgrade writes a new one instead.
+ */
+export const STORE_PATH = `artifacts/evidence/store-v${SCHEMA_VERSION}.sqlite`;
+/** Schemas 1 to 3; `pnpm evidence upgrade` converts it. */
+export const OLD_STORE_PATH = 'artifacts/evidence/store.sqlite';
 const VERIFY_CACHE_VERSION = 4;
 /**
  * Every SQL write to the rows a snapshot or content check reads bumps that
@@ -157,8 +164,9 @@ const CHANGE_TRIGGERS: Record<string, string> = Object.fromEntries(
       ['content_changes', 'content_id', 'content_models', 'content_id'],
     ] as const
   ).flatMap(([counters, key, table, column]) => {
+    // Not an upsert: that would also fire the `_no_replace` guard.
     const bump = (row: 'OLD' | 'NEW') =>
-      `INSERT INTO ${counters}(${key},n) VALUES(${row}.${column},1) ON CONFLICT(${key}) DO UPDATE SET n=n+1;`;
+      `INSERT INTO ${counters}(${key},n) SELECT ${row}.${column},0 WHERE NOT EXISTS(SELECT 1 FROM ${counters} WHERE ${key}=${row}.${column}); UPDATE ${counters} SET n=n+1 WHERE ${key}=${row}.${column};`;
     return [
       [
         `${table}_count_insert`,
@@ -175,6 +183,11 @@ const CHANGE_TRIGGERS: Record<string, string> = Object.fromEntries(
       [
         `${counters}_no_delete`,
         `CREATE TRIGGER ${counters}_no_delete BEFORE DELETE ON ${counters} BEGIN SELECT RAISE(ABORT,'change counters only grow'); END`,
+      ],
+      // REPLACE deletes a row without firing its delete trigger.
+      [
+        `${counters}_no_replace`,
+        `CREATE TRIGGER ${counters}_no_replace BEFORE INSERT ON ${counters} WHEN EXISTS(SELECT 1 FROM ${counters} WHERE ${key}=NEW.${key}) BEGIN SELECT RAISE(ABORT,'change counters only grow'); END`,
       ],
       [
         `${counters}_only_grow`,
@@ -300,9 +313,11 @@ const normalizeFiles = (
       throw new Error(`Snapshot file must contain text: ${name}`);
     if (name.endsWith('.json')) JSON.parse(contents);
   }
-  return Object.fromEntries(
-    Object.entries(files).sort(([a], [b]) => a.localeCompare(b)),
-  );
+  const sorted = Object.entries(files).sort(([a], [b]) => a.localeCompare(b));
+  // The order is part of the snapshot's hash, so it must not be ambiguous.
+  if (sorted.some(([name], i) => i && !sorted[i - 1]![0].localeCompare(name)))
+    throw new Error('Snapshot file names differ only in Unicode form');
+  return Object.fromEntries(sorted);
 };
 const sourceName = (sourceId: string): string => {
   if (!/^[a-z0-9][a-z0-9-]*$/.test(sourceId))
@@ -351,6 +366,8 @@ const snapshotHashes = (
   return { id: `sha256:${id}`, digest: digest(body) };
 };
 
+const UPGRADE_HINT = `this evidence store must be converted to schema ${SCHEMA_VERSION} first: run \`pnpm evidence upgrade\` (docs/EVIDENCE_STORE.md)`;
+
 /** References and models count only in files named `.json`. */
 const JSON_FILE = "f.file GLOB '*.json'";
 const SNAPSHOTS_WITH_MODEL = `SELECT f.snapshot_id FROM content_models m JOIN snapshot_files f ON f.content_id=m.content_id WHERE m.model=? AND ${JSON_FILE}`;
@@ -370,7 +387,14 @@ export class EvidenceStore {
     mkdirSync(this.root, { recursive: true });
     this.dbPath = dbPath
       ? resolve(this.root, dbPath)
-      : join(this.root, 'artifacts/evidence/store.sqlite');
+      : join(this.root, STORE_PATH);
+    // An empty store beside the old one would look like lost history.
+    if (
+      !dbPath &&
+      !existsSync(this.dbPath) &&
+      existsSync(join(this.root, OLD_STORE_PATH))
+    )
+      throw new Error(`${OLD_STORE_PATH}: ${UPGRADE_HINT}`);
     mkdirSync(dirname(this.dbPath), { recursive: true });
     this.db = new DatabaseSync(this.dbPath);
     try {
@@ -416,10 +440,7 @@ export class EvidenceStore {
           `Evidence store schema ${version} is newer than supported schema ${SCHEMA_VERSION}`,
         );
       if (version === SCHEMA_VERSION) return;
-      if (version > 0)
-        throw new Error(
-          `Evidence store schema ${version} must be converted to schema ${SCHEMA_VERSION} first: run \`pnpm evidence upgrade\` (docs/EVIDENCE_STORE.md)`,
-        );
+      if (version > 0) throw new Error(`Schema ${version}: ${UPGRADE_HINT}`);
       this.db.exec(`
         CREATE TABLE blobs (hash TEXT NOT NULL, path TEXT NOT NULL, size INTEGER, PRIMARY KEY(hash,path));
         CREATE TABLE captures (seq INTEGER PRIMARY KEY AUTOINCREMENT, id TEXT NOT NULL UNIQUE, hash TEXT NOT NULL,
@@ -1099,11 +1120,12 @@ export class EvidenceStore {
     const changedSnapshots = new Set<string>();
     const rows = this.db
       .prepare(
-        `SELECT c.id,c.hash,COALESCE(n.n,0) AS n,(SELECT COUNT(*) FROM snapshot_files f WHERE f.content_id=c.id) AS uses,EXISTS(SELECT 1 FROM snapshot_files f WHERE f.content_id=c.id AND ${JSON_FILE}) AS json FROM contents c LEFT JOIN content_changes n ON n.content_id=c.id ORDER BY c.id`,
+        `SELECT c.id,c.hash,c.indexed,COALESCE(n.n,0) AS n,(SELECT COUNT(*) FROM snapshot_files f WHERE f.content_id=c.id) AS uses,EXISTS(SELECT 1 FROM snapshot_files f WHERE f.content_id=c.id AND ${JSON_FILE}) AS json FROM contents c LEFT JOIN content_changes n ON n.content_id=c.id ORDER BY c.id`,
       )
       .all() as unknown as Array<{
       id: number;
       hash: string;
+      indexed: number;
       n: number;
       uses: number;
       json: number;
@@ -1119,7 +1141,7 @@ export class EvidenceStore {
     const users = this.db.prepare(
       'SELECT snapshot_id FROM snapshot_files WHERE content_id=?',
     );
-    for (const { id, hash, n, uses, json } of rows) {
+    for (const { id, hash, indexed, n, uses, json } of rows) {
       const issuesBefore = issues.length;
       if (!uses)
         issues.push({
@@ -1127,8 +1149,15 @@ export class EvidenceStore {
           hash,
           message: 'No snapshot uses this stored content',
         });
+      // Another snapshot can give an unchanged content its first JSON name.
+      if (json && !indexed)
+        issues.push({
+          kind: 'content-index',
+          hash,
+          message: 'A JSON file uses this content but it was never indexed',
+        });
       if (cache?.contents[id] === n) {
-        if (uses) verified[id] = n;
+        if (issues.length === issuesBefore) verified[id] = n;
         continue;
       }
       if (cache)
@@ -1141,7 +1170,6 @@ export class EvidenceStore {
           ? contentIndex(text)
           : { hashes: [], models: [] };
         if (
-          (json && !row.indexed) ||
           column('SELECT hash FROM content_hashes WHERE content_id=?', id) !==
             JSON.stringify([...expected.hashes].sort()) ||
           column('SELECT model FROM content_models WHERE content_id=?', id) !==
@@ -1660,7 +1688,7 @@ export class EvidenceStore {
     mkdirSync(targetRoot, { recursive: true });
     const targetDb = dbPath
       ? resolve(targetRoot, dbPath)
-      : join(targetRoot, 'artifacts/evidence/store.sqlite');
+      : join(targetRoot, STORE_PATH);
     if (
       existsSync(targetDb) ||
       existsSync(`${targetDb}-wal`) ||
@@ -1679,6 +1707,13 @@ export class EvidenceStore {
       { readOnly: true },
     );
     try {
+      const { user_version: schema } = validation
+        .prepare('PRAGMA user_version')
+        .get() as { user_version: number };
+      if (schema !== SCHEMA_VERSION)
+        throw new Error(
+          `The backup has schema ${schema}, not ${SCHEMA_VERSION}. Restore it with the code that made it, then run \`pnpm evidence upgrade\``,
+        );
       const check = validation.prepare('PRAGMA integrity_check').get() as {
         integrity_check: string;
       };

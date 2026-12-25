@@ -1,6 +1,6 @@
 # 證據儲存與操作
 
-採集與處理紀錄保存於 `artifacts/evidence/store.sqlite`，原始 bytes 保存於內容定址 artifact store。資料庫使用 Node.js 24 內建 SQLite，沒有常駐服務。每次成功取得有獨立 capture ID，相同內容共用 blob；失敗取得也留下狀態。Source snapshot 保存一組完整檔案與引用，供明確選取、查詢與匯出。
+採集與處理紀錄保存於 `artifacts/evidence/store-v4.sqlite`（檔名含 schema 版本），原始 bytes 保存於內容定址 artifact store。資料庫使用 Node.js 24 內建 SQLite，沒有常駐服務。每次成功取得有獨立 capture ID，相同內容共用 blob；失敗取得也留下狀態。Source snapshot 保存一組完整檔案與引用，供明確選取、查詢與匯出。
 
 各 snapshot 的檔案大多相同，所以每份不同的內容只在 `contents` 存一次（以 zstd 壓縮），`snapshot_files` 記錄各 snapshot 的檔名對應哪份內容。JSON 檔引用的雜湊與模型名稱也以內容為單位建索引；引用在檔案中的位置（JSON pointer）不保存，`references` 查詢時從內容重新算出。
 
@@ -22,7 +22,7 @@ pnpm evidence verify
 
 新 checkout 可僅靠 Git 資料建立查詢環境，原始 bytes 的可用性由 `verify` 明確回報。
 
-`verify` 預設為增量檢查：資料庫旁的 `store.sqlite.verify-cache.json` 記錄上次通過時每個 blob 的檔案簽章（inode、大小、mtime、ctime）、每個 snapshot 與每份內容的變更計數，以及 SQLite 的 `schema_version`。變更計數由 snapshot 與內容相關資料表上的 trigger 維護：任何 SQL 寫入（包括 sqlite3 CLI 或 Python）都會讓對應的計數加一，計數只能增加、不能刪除或調低，因此增量檢查只解碼有變動的 snapshot 與內容，以及使用了變動內容的 snapshot。快取也記錄資料庫檔案的裝置與 inode，store 被換成另一個檔案（重新 `init`、還原、複製）時一律完整檢查。增量檢查只重算簽章有變的 blob，SQLite 部分跑 `quick_check` 與外鍵檢查。trigger 遺失或被改動時驗證失敗；trigger 被刪後重建、VACUUM 或還原都會改變 `schema_version`，下一次自動改跑完整檢查。繞過 SQL 的位元損壞，以及關閉 trigger（例如 sqlite3 的 `.dbconfig enable_trigger off`）後的寫入，要等完整檢查才會發現。trigger 的 SQL 文字一字不差地受檢查，改動它必須搭配重建 trigger 的 schema 遷移。沒有快取、快取格式或 schema 不符、或上次完整檢查已超過 7 天時，自動改跑完整檢查（`integrity_check`、全部內容與全部 blob）。`pnpm evidence verify --full` 強制完整檢查；`restore` 與 `recover` 一律完整檢查。只有通過的檢查會更新快取。完整採集歷史需要完整備份。靜態網站仍可直接從 Git 資料建置。
+`verify` 預設為增量檢查：資料庫旁的 `store-v4.sqlite.verify-cache.json` 記錄上次通過時每個 blob 的檔案簽章（inode、大小、mtime、ctime）、每個 snapshot 與每份內容的變更計數，以及 SQLite 的 `schema_version`。變更計數由 snapshot 與內容相關資料表上的 trigger 維護：任何 SQL 寫入（包括 sqlite3 CLI 或 Python）都會讓對應的計數加一，計數只能增加、不能刪除或調低，因此增量檢查只解碼有變動的 snapshot 與內容，以及使用了變動內容的 snapshot。快取也記錄資料庫檔案的裝置與 inode，store 被換成另一個檔案（重新 `init`、還原、複製）時一律完整檢查。增量檢查只重算簽章有變的 blob，SQLite 部分跑 `quick_check` 與外鍵檢查。trigger 遺失或被改動時驗證失敗；trigger 被刪後重建、VACUUM 或還原都會改變 `schema_version`，下一次自動改跑完整檢查。繞過 SQL 的位元損壞，以及關閉 trigger（例如 sqlite3 的 `.dbconfig enable_trigger off`）後的寫入，要等完整檢查才會發現。trigger 的 SQL 文字一字不差地受檢查，改動它必須搭配重建 trigger 的 schema 遷移。沒有快取、快取格式或 schema 不符、或上次完整檢查已超過 7 天時，自動改跑完整檢查（`integrity_check`、全部內容與全部 blob）。`pnpm evidence verify --full` 強制完整檢查；`restore` 與 `recover` 一律完整檢查。只有通過的檢查會更新快取。完整採集歷史需要完整備份。靜態網站仍可直接從 Git 資料建置。
 
 ## 查詢
 
@@ -110,18 +110,18 @@ SQLite 交易保護紀錄；匯出使用可恢復的寫入紀錄。下次開啟 
 
 ### 從 schema 3 升級
 
-schema 3 在每個 snapshot 重複保存整份檔案與引用。現在的程式不會自動升級，開啟時會要求執行：
+schema 3 的證據庫是 `artifacts/evidence/store.sqlite`，在每個 snapshot 重複保存整份檔案與引用。現在的程式不會自動升級，只有舊檔時會要求執行：
 
 ```bash
 pnpm evidence upgrade
 ```
 
 - **執行前**：關閉所有使用這個證據庫的工作。有其他行程開著證據庫，或有中斷的來源操作未復原時，命令會拒絕執行。
-- **過程**：在旁邊建立新檔，核對每個 snapshot 的 ID、所有紀錄、引用與模型都和舊庫一致後才切換。11.6 GB 的證據庫約需 4 分鐘，另需不到 1 GB 空間。中斷或核對失敗時舊庫不受影響，修正後重跑即可。
-- **執行後**：舊庫保留為 `store.sqlite.v3-retired`，任何版本的程式都會拒絕開啟它。執行 `pnpm evidence verify --full`，之後的完整檢查也都通過、不再需要回復時，手動刪除舊庫。
-- **回復**：把新庫移開，將舊庫改名回 `store.sqlite`，用 SQLite 執行 `PRAGMA user_version=3`，並改用升級前的程式。升級後新增的紀錄不在舊庫中。
-- **其他 checkout**：舊分支的程式無法開啟升級後的證據庫，先併入 `main`。各 worktree 有自己的證據庫，併入後在該處執行同一個命令。
-- **舊備份**：還原 schema 3 的備份時，檔案會就位，但命令會以上述訊息停止；接著執行 `pnpm evidence upgrade` 與 `pnpm evidence init`。
+- **過程**：全程鎖住舊檔，在旁邊建立新檔，核對每個 snapshot 的 ID、所有紀錄、引用位置與模型都和舊檔一致，才命名為 `store-v4.sqlite`。11.6 GB 的證據庫約需 4 分鐘，另需不到 1 GB 空間。中斷或核對失敗時舊檔的紀錄不受影響，修正原因後重跑即可。
+- **執行後**：執行 `pnpm evidence verify --full`。舊檔留在原處並標記為停用，新舊程式都會拒絕開啟它。至少保留 14 天，期間的完整檢查都通過後再手動刪除。
+- **回復**：移開 `store-v4.sqlite`，用 SQLite 對舊檔執行 `PRAGMA user_version=3`，並改用升級前的程式。升級後新增的紀錄不在舊檔中。
+- **其他 checkout**：舊分支的程式無法使用升級後的證據庫，先併入 `main`；刪除舊檔後，舊程式會另建一個空的 `store.sqlite`，不要在舊分支做來源作業。各 worktree 有自己的證據庫，併入後在該處執行同一個命令。
+- **舊備份**：schema 3 的備份要用當時的程式還原，再執行 `pnpm evidence upgrade`；現在的 `restore` 會拒絕它。
 
 Linux／WSL 在 Linux 檔案系統執行上述命令。Windows 使用同版本 Node.js 與 pnpm，在 PowerShell 執行相同命令並替換路徑；在目標平台重新安裝依賴。備份與還原透過 CLI 搬移，避免複製使用中的 SQLite WAL 檔案。
 
@@ -137,6 +137,6 @@ Linux／WSL 在 Linux 檔案系統執行上述命令。Windows 使用同版本 N
 | `data/product/current.json`                                             | 產品建置結果，Git                                  | `pnpm data:build-current`                        |
 | `data/source-monitoring/`                                               | 來源監測結果，Git                                  | `report:source-changes`／刷新監測                |
 | `artifacts/sha256/`                                                     | 不可變原始 bytes                                   | 共用取得介面                                     |
-| `artifacts/evidence/store.sqlite`                                       | 取得、快照、依賴與快取權威紀錄                     | EvidenceStore 與統一 CLI                         |
+| `artifacts/evidence/store-v4.sqlite`                                    | 取得、快照、依賴與快取權威紀錄                     | EvidenceStore 與統一 CLI                         |
 
 人工設定修訂仍由 Git 管理。來源 JSON 的直接修訂需明確 `init` 匯入才成為資料庫快照，匯出不會反向猜測工作區的意圖。
