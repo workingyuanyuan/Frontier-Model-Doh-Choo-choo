@@ -40,7 +40,7 @@ export type LeaderboardProps = {
   pickerProduct?: PresetProductVersion;
   /** Economy of each profile shown. */
   economyByProfile: ReadonlyMap<string, number>;
-  onResetModels?: () => void;
+  onResetModels: () => void;
   onSelectedProfileChange: (modelId: string, profileId: string) => void;
   commonMode?: boolean;
   controlPreset?: ProductPreset;
