@@ -365,8 +365,6 @@ function integratedIds(sourceId: string): Record<string, string> {
       ['aa-3d', 'aa-3d-v2'],
       ['aa-briefcase', 'aa-briefcase'],
       ['omniscience', 'aa-omniscience'],
-      ['aa-omniscience', 'aa-omniscience'],
-      ['terminal-bench-2-1', 'terminal-bench-2-1'],
       ['terminalbench-2-1', 'terminal-bench-2-1'],
       [
         'artificial-analysis-intelligence-index',
