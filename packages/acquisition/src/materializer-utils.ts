@@ -413,9 +413,6 @@ export function resolveModel(
   fieldEffort: string | null = null,
 ) {
   loadModelsCatalog();
-  if (!modelsCatalog) {
-    throw new Error('Models catalog not loaded');
-  }
 
   // 1. Check exact mappings from existing candidates
   const mappings = exactModelMappings[sourceId] as Record<
