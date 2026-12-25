@@ -29,6 +29,7 @@ import {
   SourcesConfigSchema,
   applyProductProfilePolicy,
   getComparisonOnlyBenchmarkIds,
+  groupBy,
   selectCurrentResults,
   type BenchmarkDimensionMapping,
   type BenchmarkQualityPolicy,
@@ -245,12 +246,7 @@ export function selectEligibleFrontier(
   const known = new Set(mapping.benchmarks.map(({ id }) => id));
   // Pick current rows within each source: selecting across sources keeps one
   // winner per benchmark and would drop the other organization's measurement.
-  const bySource = new Map<string, CandidateResult[]>();
-  for (const row of candidates) {
-    const rows = bySource.get(row.sourceId) ?? [];
-    rows.push(row);
-    bySource.set(row.sourceId, rows);
-  }
+  const bySource = groupBy(candidates, ({ sourceId }) => sourceId);
   const current = [...bySource.values()].flatMap((rows) =>
     selectCurrentResults(rows),
   );
