@@ -474,7 +474,6 @@ export function runEvidenceCommand(args: string[]): {
     }
     if (command === 'read') {
       const snapshot = store.getSnapshot(required('snapshot'));
-      if (!snapshot) throw new Error('Snapshot not found');
       const file = required('file');
       const content = snapshot.files[file];
       if (content === undefined) throw new Error('Snapshot file not found');
