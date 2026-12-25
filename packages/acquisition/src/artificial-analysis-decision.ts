@@ -26,7 +26,6 @@ const SOURCE_ID = 'artificial-analysis';
 const EVALUATION_URL = 'https://artificialanalysis.ai/evaluations';
 
 export const DECISION_INDEX_SLUG = 'artificial-analysis-decision-index';
-export const DECISION_INDEX_BENCHMARK_ID = 'artificial-analysis-decision-index';
 const DECISION_INDEX_NAME = 'Artificial Analysis Decision Index';
 const DECISION_INDEX_EXCLUSION_REASON =
   'External composite is used only to rank the Decision preset group; including it would double-count its six constituent evaluations.';
@@ -173,9 +172,7 @@ export const extractDecisionContestants = (
     throw new Error('More than one contestants array in the page');
   const slice = balancedArray(text, first + marker.length - 1);
   if (!slice) throw new Error('Unterminated contestants array');
-  const parsed: unknown = JSON.parse(slice);
-  if (!Array.isArray(parsed)) throw new Error('contestants is not an array');
-  return parsed.map((entry, index) => {
+  return (JSON.parse(slice) as unknown[]).map((entry, index) => {
     const record = asRecord(entry);
     if (!record) throw new Error(`Contestant ${index} is not an object`);
     return record;
@@ -355,7 +352,7 @@ export const materializeArtificialAnalysisDecision = (
         ...baseCandidate(indexPage, identity, locator),
         id: `${SOURCE_ID}:${slugify(identity.modelSlug)}:decision-index-${slugify(indexVersion)}`,
         sourceRole: 'ORGANIZER',
-        benchmarkId: DECISION_INDEX_BENCHMARK_ID,
+        benchmarkId: DECISION_INDEX_SLUG,
         benchmarkVersion: indexVersion,
         metric: {
           id: 'index-score',
