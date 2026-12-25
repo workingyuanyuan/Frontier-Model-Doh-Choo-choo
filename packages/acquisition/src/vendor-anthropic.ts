@@ -676,7 +676,7 @@ function materializeExpandedRelease(
       : definition.metric.unit === 'elo'
         ? 'AA-Briefcase v1.1 Elo is not the rubric pass-rate metric used by this project; no approved Elo normalization.'
         : undefined;
-    const materialized = materializeReviewedRows(reviewed, rows, page, costs, {
+    return materializeReviewedRows(reviewed, rows, page, costs, {
       sourceUrl: page.sourceUrl,
       publishedAt: isSonnet ? '2026-09-28T00:00:00.000Z' : null,
       idScope: isSonnet ? 'sonnet-5-5:' : 'fable-mythos-5-1:',
@@ -694,7 +694,6 @@ function materializeExpandedRelease(
           }
         : {}),
     });
-    return materialized;
   });
   return {
     candidates,
