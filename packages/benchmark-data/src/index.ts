@@ -1212,9 +1212,19 @@ const comparableScore = (result: CandidateResult): number =>
  */
 const statesItsTier = (row: EffortResolutionInput): boolean =>
   directEffort(row) !== null &&
-  (row.profile.effort === null
-    ? !/\(\s*minimal\s*\)/iu.test(row.model.rawName)
-    : normalizedEffortKey(row.profile.effort) !== 'minimal');
+  // Some materializers already store `low` for a row named "(Minimal)".
+  !/\(\s*minimal\s*\)/iu.test(row.model.rawName) &&
+  (row.profile.effort === null ||
+    normalizedEffortKey(row.profile.effort) !== 'minimal');
+
+/** The cost a record is published with, or null when it states none. */
+const publishedCost = (record: CostRecord): number | null =>
+  record.cost ??
+  (record.inputPerMillionTokens !== null &&
+  record.outputPerMillionTokens !== null &&
+  record.assumptionId !== null
+    ? (record.inputPerMillionTokens * 3 + record.outputPerMillionTokens) / 4
+    : null);
 
 /**
  * Drop a row whose tier is only read into it when the same source also
@@ -1246,8 +1256,6 @@ export const selectCurrentResults = (
   const candidates = preferStatedTiers(eligible, (result) =>
     JSON.stringify([
       result.sourceId,
-      result.sourceRole,
-      result.acquisitionStatus,
       sourceHarnessKey(result),
       resultIdentityKey(result),
     ]),
@@ -1834,10 +1842,11 @@ export const buildProduct = (input: ProductInput): ProductVersion => {
   // that. Only materialized CostRecords - each one carrying evidenceIds -
   // reach the product. See SPEC.md section 6.3.
   const includedCosts = (input.costRecords ?? []).filter(
-    ({ inclusion, model }) =>
-      inclusion === 'INCLUDED' &&
-      model.canonicalModelId !== null &&
-      model.profileId !== null,
+    (record) =>
+      record.inclusion === 'INCLUDED' &&
+      record.model.canonicalModelId !== null &&
+      record.model.profileId !== null &&
+      publishedCost(record) !== null,
   );
   // The cost chart takes the median of a profile's rows, so a row without its
   // own tier would blend two runs into a cost neither of them had.
@@ -1858,13 +1867,7 @@ export const buildProduct = (input: ProductInput): ProductVersion => {
     if (canonicalModelId === null || profileId === null) return [];
     const performance =
       leaderboardByProfile.get(profileId)?.overallScore ?? null;
-    const cost =
-      record.cost ??
-      (record.inputPerMillionTokens !== null &&
-      record.outputPerMillionTokens !== null &&
-      record.assumptionId !== null
-        ? (record.inputPerMillionTokens * 3 + record.outputPerMillionTokens) / 4
-        : null);
+    const cost = publishedCost(record);
     if (cost === null) return [];
     return [
       {

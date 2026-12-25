@@ -35,6 +35,18 @@ Claude Opus 5 的 GPQA 原本由 Vals 的 93.43 代表：Epoch 自己的 max 列
 
 下列三筆原本列為 max，其實是關閉推理的執行，改列到 `non-reasoning`；來源沒有它們的 max 成績，所以 max 欄現在是空的：Claude Opus 4.6 的 SWE-bench 78.72、Claude Opus 4.5 的 SWE-bench 76.65、Claude Sonnet 4.6 的 Mystery Game Puzzles 14.00。
 
+`non-reasoning` 欄因此共多出 10 筆：上面 3 筆，以及原本被當成別檔的 7 筆。
+
+| Benchmark            | 模型（non-reasoning） |  成績 | 來源      |
+| -------------------- | --------------------- | ----: | --------- |
+| ARC-AGI-2            | GPT-5.2               |  0.83 | ARC Prize |
+| Chess Puzzles        | Claude Opus 4.5       |  5.00 | Epoch     |
+| GPQA Diamond         | Claude Opus 4.5       | 80.68 | Epoch     |
+| Mystery Game Puzzles | Claude Opus 4.6       | 15.00 | Epoch     |
+| Mystery Game Puzzles | Claude Opus 4.7       | 13.00 | Epoch     |
+| Mystery Game Puzzles | Claude Sonnet 5       | 16.00 | Epoch     |
+| SWE-bench            | Claude Sonnet 4.6     | 75.21 | Epoch     |
+
 ## 成本
 
 | 來源             | 模型與檔位    |                 修正前（中位數） | 修正後 |
@@ -42,7 +54,7 @@ Claude Opus 5 的 GPQA 原本由 Vals 的 93.43 代表：Epoch 自己的 max 列
 | ARC Prize        | GPT-5.2 xhigh | $0.96（$0.08 與 $1.83 的中位數） |  $1.83 |
 | FrontierCode 2.0 | Beam 1.0 low  | $0.10（$0.06 與 $0.14 的中位數） |  $0.14 |
 
-AutomationBench 1.0 另有五筆未標檔位的成本不再發布；成本圖用的是 1.5，不受影響。
+AutomationBench 1.0 另有五筆未標檔位的成本不再發布（GPT-5.6 Sol／Terra／Luna 的 max、GPT-5.5 與 GPT-5.4 的 xhigh 各一筆，都另有標明檔位的成本）；成本圖用的是 1.5，不受影響。ARC Prize 的 GPT-5.2 $0.08 改列在 `non-reasoning`。
 
 ## 驗證
 
@@ -50,4 +62,5 @@ AutomationBench 1.0 另有五筆未標檔位的成本不再發布；成本圖用
 - 上表 13 個修正後的數值都對回來源原始檔（SHA-256 與 Evidence 紀錄相符）：ARC 的 `evaluations.json`／`models.json`、Epoch 的 `benchmark_data.zip`、Zapier 的路由模組、Vals 的頁面資料。Epoch 匯出中轉載的 ARC 成績也記 GPT-5.2 xhigh 為 0.5291、未標檔位的那筆為 0.0083。
 - `pnpm data:verify-fresh`、單元測試、型別、lint、格式與靜態網站建置通過。
 
-**沒有執行 `pnpm data:release`。** 這次在雲端環境作業，沒有其他來源引用的 440 多個原始檔，第一步 `sources` 無法通過，因此沒有 receipt；瀏覽器測試由 PR 的 CI 執行。要補 receipt，請在有原始檔的機器上執行一次。
+- 合併前在有原始檔的機器上執行 `pnpm data:release`：全部步驟通過，receipt 為 `complete`（run `2026-12-25T04-39-43-046Z`，產品 `33e9d2a56af1`），包括瀏覽器與無障礙測試。
+- 兩個沒有參與撰寫的模型各自逐筆核對：13 個更正值都對得上來源快照的列，37 組預設集合完全相同。

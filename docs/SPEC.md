@@ -386,7 +386,7 @@ D2 將 `overallScore` 改為「八維不齊即為 null」後，`buildProduct` �
 
 規則：
 
-- **ProductVersion 必須保存所有 `INCLUDED` 且能解析出 profile 的成本列**，不論該 profile 是否通過顯示門檻。
+- **ProductVersion 必須保存所有 `INCLUDED` 且能解析出 profile 的成本列**，不論該 profile 是否通過顯示門檻。唯一例外是 §4.3.1：同一來源已有標明檔位的成本時，推測成同一檔的那一列不發布，因為發布的成本只帶檔位、不帶原始名稱，保留下來就會把另一種設定的成本寫成這一檔的。
 - `ProductCost.performance` 為 **nullable**。它是給預設圖用的便利欄位，不是保存成本的前提。
 - `performance` 只記錄預設集合的 Overall，所以圖表不靠它判斷要不要畫點。預設圖以 Overall 為 Y 軸，取**目前顯示集合的排行列**的 Overall：該集合有排名且 Overall 不為 null 的 profile 才成為點，其他集合（例如模型數較多的集合）新增的模型因此也有成本指數。進階圖以來源自己的分數為 Y 軸，不看 Overall。
 - 排行表與雷達圖的 **Economy（ECO）** 是 `100 − weighted cost index`，讓它和能力維度一樣分數越高越好（越高越便宜）。它不是能力維度，沒有 benchmark 對應，也不計入 Overall。

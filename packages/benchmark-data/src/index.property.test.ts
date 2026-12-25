@@ -759,6 +759,7 @@ const TIER_LABELS = {
   inferred: { effort: null, rawName: 'Model' },
   minimal: { effort: 'minimal', rawName: 'Model' },
   'named minimal': { effort: null, rawName: 'Model (Minimal)' },
+  'minimal stored as low': { effort: 'low', rawName: 'Model (Minimal)' },
 };
 type TierLabel = keyof typeof TIER_LABELS;
 const isStated = (label: TierLabel) => label === 'stated' || label === 'named';
@@ -773,6 +774,7 @@ describe('stated tier properties', () => {
             label: tierLabel,
             sourceId: fc.constantFrom('aa', 'epoch'),
             harness: fc.constantFrom(null, 'terminus'),
+            status: fc.constantFrom('FULL' as const, 'PARTIAL_SOURCE' as const),
             rawScore: fc.integer({ min: 0, max: 100 }),
             published: fc.constantFrom(
               null,
@@ -800,6 +802,7 @@ describe('stated tier properties', () => {
               },
               rawScore: spec.rawScore,
               normalizedScore: spec.rawScore,
+              acquisitionStatus: spec.status,
               sourcePublishedAt: spec.published,
             }),
           );
@@ -832,6 +835,7 @@ describe('stated tier properties', () => {
                 label: 'inferred',
                 sourceId: 'aa',
                 harness: null,
+                status: 'FULL',
                 rawScore: 1,
                 published: null,
               },
@@ -839,6 +843,7 @@ describe('stated tier properties', () => {
                 label: 'stated',
                 sourceId: 'aa',
                 harness: null,
+                status: 'FULL',
                 rawScore: 17,
                 published: null,
               },
