@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { encodeAstro as encode } from '../test-support/astro.js';
 import { materializeMaxxBench } from './maxxbench-materializer.js';
 
 const context = {
@@ -33,18 +34,6 @@ const trials = [
     cost: 3,
   },
 ];
-function encode(value: unknown): unknown {
-  if (Array.isArray(value)) return [1, value.map(encode)];
-  if (value !== null && typeof value === 'object') {
-    return [
-      0,
-      Object.fromEntries(
-        Object.entries(value).map(([key, item]) => [key, encode(item)]),
-      ),
-    ];
-  }
-  return [0, value];
-}
 function page(
   options: {
     model?: object;
