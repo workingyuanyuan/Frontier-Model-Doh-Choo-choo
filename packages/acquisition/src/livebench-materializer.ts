@@ -454,7 +454,6 @@ export function materializeLiveBench(
     }
   }
 
-  // Deterministic sort by id
   candidates.sort((a, b) => a.id.localeCompare(b.id));
 
   const unresolvedCount = candidates.filter(
