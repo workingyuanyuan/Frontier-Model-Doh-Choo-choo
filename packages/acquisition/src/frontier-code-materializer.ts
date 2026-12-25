@@ -129,8 +129,6 @@ export interface MaterializeFrontierCode20Result {
   costs: CostRecord[];
   modelCount: number;
   configurationCount: number;
-  /** Visible configurations that carry a cost; equals costs.length. */
-  configurationsWithCost: number;
   modelsWithMultipleEfforts: number;
   unresolvedModels: string[];
   hiddenModels: string[];
@@ -326,7 +324,6 @@ interface BuiltRows {
   costs: CostRecord[];
   unresolvedModels: string[];
   effortsByModel: Map<string, string[]>;
-  configurationsWithCost: number;
 }
 
 const buildRows = (
@@ -343,7 +340,6 @@ const buildRows = (
   const costs: CostRecord[] = [];
   const unresolvedModels = new Set<string>();
   const effortsByModel = new Map<string, string[]>();
-  let configurationsWithCost = 0;
 
   for (const model of models) {
     const configurations = version.data[model];
@@ -429,7 +425,6 @@ const buildRows = (
           `${spec.label} Main cost is invalid for ${model} / ${rawEffort}`,
         );
       }
-      configurationsWithCost += 1;
       // Cognition: "Cost is the mean USD spend per rollout at list API
       // pricing, including public discounts" -- a per-attempt agent cost.
       costs.push(
@@ -472,7 +467,6 @@ const buildRows = (
     costs,
     unresolvedModels: [...unresolvedModels].toSorted(),
     effortsByModel,
-    configurationsWithCost,
   };
 };
 
@@ -730,7 +724,6 @@ export function materializeFrontierCode20(
     costs: built.costs.toSorted(byId),
     modelCount: visibleModels.length,
     configurationCount: built.candidates.length,
-    configurationsWithCost: built.configurationsWithCost,
     modelsWithMultipleEfforts: [...built.effortsByModel.values()].filter(
       (efforts) => efforts.length > 1,
     ).length,
@@ -783,7 +776,7 @@ const v20Section = (check: FrontierCode20Check | null): string[] => {
     '|---|---:|',
     `| 2.0 visible models | ${v20.modelCount} |`,
     `| 2.0 Main configurations | ${v20.configurationCount} |`,
-    `| 2.0 configurations with costs (materialized, INCLUDED) | ${v20.configurationsWithCost} |`,
+    `| 2.0 configurations with costs (materialized, INCLUDED) | ${v20.costs.length} |`,
     `| 2.0 models with multiple efforts | ${v20.modelsWithMultipleEfforts} |`,
     `| 2.0 hidden export models | ${v20.hiddenModels.length} |`,
     `| 2.0 canonically unresolved models | ${v20.unresolvedModels.length} |`,
