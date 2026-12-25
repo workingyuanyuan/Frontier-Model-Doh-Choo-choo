@@ -376,7 +376,6 @@ export function Dashboard({
           checkedModelIds={checkedModelIds}
           setCheckedModelIds={updateCheckedModels}
           onResetModels={() => selectPreset(rawProduct.defaultPresetId)}
-          selectedProfiles={selectedProfiles}
           onSelectedProfileChange={(modelId, profileId) =>
             dispatch({
               type: 'setEffort',
