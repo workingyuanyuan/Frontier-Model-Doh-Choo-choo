@@ -1,11 +1,9 @@
-import { writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 import { rootArgument } from './cli-options.js';
 import { AcquisitionArchive } from './safe-archive.js';
 import {
   SourceManifestSchema,
-  deterministicJson,
   type CandidateResult,
   type EvidenceRecord,
 } from '@llm-bench/benchmark-data';
@@ -23,11 +21,11 @@ import {
 import { parseCsv } from './materializer-utils.js';
 import {
   captureArtifact,
-  writeMetadataJson,
   readJson,
   readText,
   previousSnapshotValue,
   snapshotDeltaMarkdown,
+  writeSourceSnapshot,
 } from './refresh-utils.js';
 
 const SOURCE_ID = 'epoch-ai';
@@ -424,22 +422,17 @@ async function main() {
     ],
   });
 
-  await Promise.all([
-    writeMetadataJson(
-      join(sourceDirectory, 'evidence-index.json'),
-      [archive.record, live.record, page.record, ...retainedEvidence].toSorted(
-        (left, right) =>
-          left.requestUrl.localeCompare(right.requestUrl) ||
-          left.id.localeCompare(right.id),
-      ),
+  await writeSourceSnapshot(
+    sourceDirectory,
+    manifest,
+    [archive.record, live.record, page.record, ...retainedEvidence].toSorted(
+      (left, right) =>
+        left.requestUrl.localeCompare(right.requestUrl) ||
+        left.id.localeCompare(right.id),
     ),
-    writeFile(
-      join(sourceDirectory, 'candidates.json'),
-      deterministicJson(candidates),
-    ),
-    writeFile(join(sourceDirectory, 'validation-report.md'), report),
-    writeMetadataJson(join(sourceDirectory, 'manifest.json'), manifest),
-  ]);
+    candidates,
+    () => report,
+  );
 
   console.log(
     JSON.stringify({
