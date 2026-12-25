@@ -1,5 +1,6 @@
 import {
   CandidateResultSchema,
+  UNKNOWN_PROFILE,
   type CandidateResult,
   type CostRecord,
 } from '@llm-bench/benchmark-data';
@@ -395,13 +396,9 @@ function materializeReviewedRows(
         profileId: `${modelId}-${row.effort}`,
       },
       profile: {
+        ...UNKNOWN_PROFILE,
         effort: row.effort,
-        thinking: null,
         tools: release.tools?.[row.series] ?? null,
-        harness: null,
-        contextWindowTokens: null,
-        quantization: null,
-        attempts: null,
       },
       metric: chart.metric,
       rawScore: row.score,
