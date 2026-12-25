@@ -641,13 +641,10 @@ function materializeBoard(
 
     // Zapier was adopted on 2026-08-23. A row is now excluded only when that
     // row itself is unusable, never because of the source it came from.
-    let exclusionReason: string | null = null;
-    if (canonicalModelId !== null && !effort.recognized) {
-      exclusionReason = appendExclusionReason(
-        exclusionReason,
-        `${ZAPIER_UNRESOLVED_EFFORT_REASON_PREFIX} ${JSON.stringify(trailingSegment(displayName))} has not been reviewed as an effort tier.`,
-      );
-    }
+    const exclusionReason =
+      canonicalModelId !== null && !effort.recognized
+        ? `${ZAPIER_UNRESOLVED_EFFORT_REASON_PREFIX} ${JSON.stringify(trailingSegment(displayName))} has not been reviewed as an effort tier.`
+        : null;
     const inclusion = exclusionReason === null ? 'INCLUDED' : 'EXCLUDED';
 
     const model = { rawName: row.model, canonicalModelId, profileId };
