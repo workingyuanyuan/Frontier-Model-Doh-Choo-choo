@@ -70,6 +70,9 @@ function parseEciLine(line: string): string[] {
  *
  * Token-budget suffixes such as `_32K`, and the literal `_unknown`, are not
  * effort tiers and stay null deliberately.
+ *
+ * Claude versions carry no suffix when reasoning is off (`claude-sonnet-5`);
+ * only the display name says so, see `resolveEpochProfile`.
  */
 export interface EpochVersionConfiguration {
   effort: string | null;
@@ -722,13 +725,16 @@ const resolveEpochProfile = (displayName: string, version: string) => {
   );
 
   const { effort, thinking, proConfiguration } = decodeVersionSuffix(version);
+  // Section 4.4 rule 2: a name that declares reasoning off is never inferred.
+  // Claude Sonnet 5 (no thinking) took the place of its own max run.
+  const reasoningOff = /\(no thinking\)\s*$/iu.test(displayName);
 
   const modelPart = profileId || slugify(rawName);
   return {
     canonicalModelId,
     profileId,
     rawName,
-    effort,
+    effort: reasoningOff ? 'non-reasoning' : effort,
     thinking,
     proConfiguration,
     modelPart,

@@ -9066,7 +9066,7 @@
     },
     "model": {
       "canonicalModelId": "openai-gpt-5-2",
-      "profileId": null,
+      "profileId": "openai-gpt-5-2-non-reasoning",
       "rawName": "GPT-5.2"
     },
     "normalizedScore": 0.8333333333333334,
@@ -9074,7 +9074,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "non-reasoning",
       "harness": null,
       "quantization": null,
       "thinking": null,
@@ -9083,7 +9083,7 @@
     "provenance": {
       "profile": {
         "evidenceId": "sha256:7ec1928db9e57b0366b5042e75edab9d429a4c8da55154d7adf38bcb5c82f289",
-        "locator": "models.json[id=\"gpt-5-2-2025-12-11-thinking-none\"].displayName",
+        "locator": "models.json[id=\"gpt-5-2-2025-12-11-thinking-none\"].id",
         "method": "API_RESPONSE"
       },
       "rawScore": {

@@ -234,7 +234,13 @@ export function materializeArcPrize(
     const resolved = resolveCatalogModel(cleanName);
     const canonicalModelId = resolved.canonicalModelId;
     const segments = extractTrailingParentheticalSegments(rawDisplayName);
-    const { effort, hasMinimal, hasLow } = parseArcPrizeEffort(segments);
+    const named = parseArcPrizeEffort(segments);
+    const { hasMinimal, hasLow } = named;
+    // ARC names one reasoning-off run just "GPT-5.2"; only its model ID ends in
+    // `-none`. Other tier words are not read from the ID, where `max` or
+    // `medium` can be part of the model's own name.
+    const idSaysNone = named.effort === null && /-none$/iu.test(row.modelId);
+    const effort = idSaysNone ? 'non-reasoning' : named.effort;
     const profileId = profileIdFor(canonicalModelId, effort);
 
     if (!canonicalModelId) {
@@ -310,7 +316,7 @@ export function materializeArcPrize(
       provenance: {
         profile: {
           evidenceId: context.modelsEvidenceId,
-          locator: `models.json[id="${model.id}"].displayName`,
+          locator: `models.json[id="${model.id}"].${idSaysNone ? 'id' : 'displayName'}`,
           method: 'API_RESPONSE',
         },
         rawScore: {
