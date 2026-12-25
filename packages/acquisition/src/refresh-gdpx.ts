@@ -1,4 +1,3 @@
-import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { integerOption, rootArgument } from './cli-options.js';
 import { SourceManifestSchema } from '@llm-bench/benchmark-data';
@@ -8,7 +7,7 @@ import {
   findGdpxDataChunk,
   materializeGdpx,
 } from './gdpx-materializer.js';
-import { captureArtifact, writeMetadataJson } from './refresh-utils.js';
+import { captureArtifact, writeSourceSnapshot } from './refresh-utils.js';
 import { acquisitionClient } from './safe-network.js';
 
 async function main() {
@@ -90,20 +89,13 @@ async function main() {
     ],
   });
   const directory = join(root, 'data/sources', GDPX_SOURCE_ID);
-  await mkdir(directory, { recursive: true });
-  await writeMetadataJson(join(directory, 'manifest.json'), manifest);
-  await writeMetadataJson(join(directory, 'evidence-index.json'), [
-    page.record,
-    chunk.record,
-  ]);
-  await writeMetadataJson(
-    join(directory, 'candidates.json'),
+  await writeSourceSnapshot(
+    directory,
+    manifest,
+    [page.record, chunk.record],
     result.candidates,
-  );
-  await writeMetadataJson(join(directory, 'costs.json'), result.costs);
-  await writeFile(
-    join(directory, 'validation-report.md'),
-    result.validationReport,
+    () => result.validationReport,
+    { costs: result.costs, prettyCandidates: true },
   );
   console.log(
     JSON.stringify({
