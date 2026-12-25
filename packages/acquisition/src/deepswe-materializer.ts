@@ -57,10 +57,6 @@ export interface DeepSweLeaderboardPayload {
   unit?: string;
   generated_at?: string;
   n_tasks_in_set?: number;
-  latest_job?: {
-    name?: string;
-    finished_at?: string;
-  };
   rows: DeepSweRow[];
 }
 
@@ -88,12 +84,8 @@ export function materializeDeepSwe(
     throw new Error('DeepSWE leaderboard JSON contains no rows');
   }
 
-  const rawGeneratedAt =
-    payload.generated_at ??
-    (payload.latest_job?.finished_at
-      ? `${payload.latest_job.finished_at}Z`
-      : '2026-08-07T19:41:58.007Z');
-  const sourcePublishedAt = new Date(rawGeneratedAt).toISOString();
+  // Throws when the export carries no generation time.
+  const sourcePublishedAt = new Date(payload.generated_at ?? NaN).toISOString();
 
   const distinctModelsSet = new Set<string>();
   const effortsByModel = new Map<string, Set<string>>();
