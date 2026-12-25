@@ -206,10 +206,8 @@ export type ValsPageInput = {
   sourceUrl: string;
   /** External loader JSON places tasks at the document root. */
   dataRoot?: 'document';
-} & (
-  | { html: string; parsed?: never }
-  | { parsed: ParsedValsPage | null; html?: never }
-);
+  parsed: ParsedValsPage | null;
+};
 
 export interface MaterializeValsContext {
   observedAt: string;
@@ -504,18 +502,7 @@ export function materializeVals(
   for (const page of pages.toSorted((left, right) =>
     left.slug.localeCompare(right.slug),
   )) {
-    let parsed: ParsedValsPage | null;
-    try {
-      parsed =
-        page.html !== undefined
-          ? parseValsBenchmarkPage(page.html)
-          : page.parsed;
-    } catch (error) {
-      throw new Error(
-        `Failed to parse Vals page ${page.slug}: ${error instanceof Error ? error.message : String(error)}`,
-        { cause: error },
-      );
-    }
+    const { parsed } = page;
     if (!parsed) {
       unavailablePages.push(page.slug);
       pageCounts.push({ slug: page.slug, rows: 0, approved: false });
