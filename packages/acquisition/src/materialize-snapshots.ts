@@ -391,6 +391,16 @@ function rebuildSnapshots(
       materializedCosts: unknown[] | null;
     }[] = [];
 
+    const catalog = JSON.parse(
+      readFileSync(join(repoRoot, 'data/mappings/models.json'), 'utf8'),
+    ) as {
+      models: {
+        modelId: string;
+        displayName: string;
+        aliases?: string[];
+      }[];
+    };
+
     for (const src of sources) {
       const sourceDir = join(repoRoot, 'data', 'sources', src.id);
       const indexFile = join(sourceDir, 'evidence-index.json');
@@ -610,15 +620,6 @@ function rebuildSnapshots(
             customReportText = result.validationReport;
           } else if (src.id === 'scale-swe-atlas') {
             const page = evidenceFor(SCALE_SWE_ATLAS_PAGE_URL);
-            const catalog = JSON.parse(
-              readFileSync(join(repoRoot, 'data/mappings/models.json'), 'utf8'),
-            ) as {
-              models: {
-                modelId: string;
-                displayName: string;
-                aliases?: string[];
-              }[];
-            };
             const result = materializeScaleSweAtlas(evidenceText(page), {
               evidenceId: page.id,
               observedAt: page.retrievedAt,
@@ -630,15 +631,6 @@ function rebuildSnapshots(
             customReportText = result.validationReport;
           } else if (src.id === 'scale-rsi-bench') {
             const page = evidenceFor(SCALE_RSI_BENCH_PAGE_URL);
-            const catalog = JSON.parse(
-              readFileSync(join(repoRoot, 'data/mappings/models.json'), 'utf8'),
-            ) as {
-              models: {
-                modelId: string;
-                displayName: string;
-                aliases?: string[];
-              }[];
-            };
             const result = materializeScaleRsiBench(evidenceText(page), {
               evidenceId: page.id,
               observedAt: page.retrievedAt,
@@ -651,15 +643,6 @@ function rebuildSnapshots(
           } else if (src.id === 'scale-ai4sci-bench') {
             const page = evidenceFor(SCALE_AI4SCI_BENCH_PAGE_URL);
             const chart = evidenceFor(SCALE_AI4SCI_BENCH_CHART_URL);
-            const catalog = JSON.parse(
-              readFileSync(join(repoRoot, 'data/mappings/models.json'), 'utf8'),
-            ) as {
-              models: {
-                modelId: string;
-                displayName: string;
-                aliases?: string[];
-              }[];
-            };
             const result = materializeScaleAi4sciBench(
               evidenceText(page),
               evidenceText(chart),
@@ -676,15 +659,6 @@ function rebuildSnapshots(
             customReportText = result.validationReport;
           } else if (src.id === 'gbench') {
             const response = evidenceFor(GBENCH_AGENTIC_API_URL);
-            const catalog = JSON.parse(
-              readFileSync(join(repoRoot, 'data/mappings/models.json'), 'utf8'),
-            ) as {
-              models: {
-                modelId: string;
-                displayName: string;
-                aliases?: string[];
-              }[];
-            };
             const result = materializeGbench(evidenceText(response), {
               evidenceId: response.id,
               observedAt: response.retrievedAt,
