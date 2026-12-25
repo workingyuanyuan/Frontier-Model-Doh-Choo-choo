@@ -263,7 +263,6 @@ export function Leaderboard({
           onSort={onSort}
           heatMap={heatMap}
           economyByProfile={economyByProfile}
-          modelProfiles={modelProfiles}
           onProfileChange={handleProfileChange}
           benchmarkDimensions={benchmarkDimensions}
           preset={preset}

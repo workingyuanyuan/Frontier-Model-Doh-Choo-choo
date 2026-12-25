@@ -31,7 +31,6 @@ const renderViews = (rows: LeaderboardRow[], expanded = false) => {
       sort: { key: 'overall', direction: 'descending' },
       onSort: () => {},
       heatMap: {},
-      modelProfiles: {},
       onProfileChange: () => {},
       benchmarkDimensions: {},
       preset: { ...product.activePreset, benchmarkIds: [] },
