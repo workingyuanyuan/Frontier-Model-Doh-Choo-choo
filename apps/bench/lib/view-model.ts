@@ -1328,41 +1328,24 @@ const advancedCostSeries = (
     const modelId = profile.modelId;
 
     const sourceDetails: AdvancedCostSourceDetail[] = [];
-    let hasAllSources = true;
 
     for (const sourceId of activeSourceIds) {
       const key = `${modelId}\u0000${profileId}\u0000${sourceId}`;
       const rows = grouped.get(key);
-      if (!rows || rows.length === 0) {
-        hasAllSources = false;
-        break;
-      }
-      const exemplar = rows.toSorted(compareCostRows)[0];
-      if (!exemplar) {
-        hasAllSources = false;
-        break;
-      }
+      if (!rows) break;
+      const exemplar = rows.toSorted(compareCostRows)[0]!;
       const sourceScore = getAdvancedSourceScore(
         context,
         sourceId,
         profileId,
         exemplar,
       );
-      if (sourceScore === null) {
-        hasAllSources = false;
-        break;
-      }
-      const range = sourceRanges.get(sourceId);
-      if (!range) {
-        hasAllSources = false;
-        break;
-      }
+      if (sourceScore === null) break;
       const sourceCost = median(rows.map((row) => row.cost));
-      if (sourceCost <= 0) {
-        hasAllSources = false;
-        break;
-      }
-      const normalizedCost = normalizeCost(sourceCost, range);
+      const normalizedCost = normalizeCost(
+        sourceCost,
+        sourceRanges.get(sourceId)!,
+      );
       sourceDetails.push({
         sourceId,
         ...(exemplar.reportedSourceId
@@ -1381,9 +1364,7 @@ const advancedCostSeries = (
       });
     }
 
-    if (!hasAllSources || sourceDetails.length !== activeSourceIds.length) {
-      return;
-    }
+    if (sourceDetails.length !== activeSourceIds.length) return;
 
     const effort = normalizeSourceEffort(profile.attributes.effort ?? null);
     const sourceWeight = 1 / activeSourceIds.length;
