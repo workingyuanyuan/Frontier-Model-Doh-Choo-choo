@@ -337,11 +337,8 @@ export interface MaterializeAleResult {
   candidates: CandidateResult[];
   costs: CostRecord[];
   validationReport: string;
-  version: string;
   rowCount: number;
-  resolvedRowsCount: number;
   unresolvedRowsCount: number;
-  unresolvedModels: string[];
   excludedCandidatesCount: number;
   partialCoverageRows: string[];
   resultsUpdatedAt: string;
@@ -627,11 +624,8 @@ export function materializeAle(
     candidates,
     costs,
     validationReport,
-    version: context.version,
     rowCount: candidates.length,
-    resolvedRowsCount,
     unresolvedRowsCount: candidates.length - resolvedRowsCount,
-    unresolvedModels,
     excludedCandidatesCount: excluded.length,
     partialCoverageRows,
     resultsUpdatedAt: payload.resultsUpdatedAt,
