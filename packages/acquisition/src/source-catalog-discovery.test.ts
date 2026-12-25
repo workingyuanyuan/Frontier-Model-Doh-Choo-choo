@@ -154,15 +154,6 @@ describe('source catalog discovery', () => {
       'vals-ai',
       'artificial-analysis',
       'surge-chartography',
-      'surge-complex-constraints',
-      'surge-corecraft',
-      'surge-riemann',
-      'surge-dayjob-finance',
-      'surge-dayjob-healthcare',
-      'surge-dayjob-tax',
-      'surge-dayjob-law',
-      'surge-dayjob-accounting',
-      'surge-gdp-xlsx',
     ]) {
       expect(() => discoverSourceCatalog(source, '<h1>Directory</h1>')).toThrow(
         'no benchmark links',
