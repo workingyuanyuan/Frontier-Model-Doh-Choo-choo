@@ -146,7 +146,7 @@ export function ModelPicker({
       {isOpen ? (
         <div
           ref={popoverRef}
-          className="picker-popover is-open"
+          className="picker-popover"
           role="dialog"
           aria-label="Model visibility options"
           id="picker-popover"
