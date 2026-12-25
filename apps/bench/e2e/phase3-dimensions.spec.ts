@@ -1,36 +1,18 @@
 import { expect, test, type Page } from './test';
 import { readFileSync } from 'node:fs';
-import type { DimensionId, ProductVersion } from '@llm-bench/benchmark-data';
 import { buildCommonComparison } from '../lib/common-benchmarks';
 import {
   getActiveDimensionIds,
   UI_DIMENSION_ABBREVIATIONS,
 } from '../lib/ui-contract';
-import {
-  withActivePreset,
-  type LeaderboardRow as Row,
-} from '../lib/view-model';
+import type { LeaderboardRow as Row } from '../lib/view-model';
+import { benchmarkDimensions as dimensions, product } from './product-data';
 
-const raw = JSON.parse(
-  readFileSync('data/product/current.json', 'utf8'),
-) as ProductVersion;
-const product = withActivePreset(raw);
 // The default cohort size follows the data (FRONTIER_POLICY), not a constant.
-const defaultModelCount = raw.presets.find(
-  ({ id }) => id === raw.defaultPresetId,
-)!.targetModelCount;
+const defaultModelCount = product.activePreset.targetModelCount;
 
-const mapping = JSON.parse(
-  readFileSync('data/mappings/benchmarks-v2.json', 'utf8'),
-);
-const dimensions: Record<string, DimensionId> = Object.fromEntries(
-  mapping.benchmarks.map((b: { id: string; primaryDimension: DimensionId }) => [
-    b.id,
-    b.primaryDimension,
-  ]),
-);
 const compare = (ids: string[]) => {
-  const profiles = ids.map((id) => raw.profiles.find((p) => p.id === id)!);
+  const profiles = ids.map((id) => product.profiles.find((p) => p.id === id)!);
   return buildCommonComparison(
     product,
     profiles.map((p) => p.modelId),
@@ -44,7 +26,7 @@ const defaultLabels = labels(product.leaderboard);
 // A profile whose comparison with a default-cohort peer drops one of its
 // dimensions, chosen from the current data.
 const scenario = (() => {
-  const singles = raw.profiles
+  const singles = product.profiles
     .map((p) => ({ p, dims: labels(compare([p.id]).product.leaderboard) }))
     .filter(({ dims }) => dims.length)
     .sort((x, y) => y.dims.length - x.dims.length);
@@ -165,7 +147,7 @@ test('phase3: clear, reselect, intersect, sort, export and reset dynamic dimensi
     )
     .toContain(droppedName(dropped));
 
-  const peer = raw.profiles.find((p) => p.id === peerProfileId)!;
+  const peer = product.profiles.find((p) => p.id === peerProfileId)!;
   await picker(page, async () => {
     await page
       .getByRole('checkbox', { name: peer.baseModelName, exact: true })
@@ -220,7 +202,7 @@ test(
       JSON.parse(readFileSync('data/derived/frontier-set.json', 'utf8'))
         .eligibility.leaders as { profileId: string }[]
     ).slice(0, 10);
-    const ninth = raw.profiles.find((p) => p.id === ranking[8]!.profileId)!;
+    const ninth = product.profiles.find((p) => p.id === ranking[8]!.profileId)!;
     await page.goto('/?preset=aa-top-10');
     await expect(page.locator('[data-ranked-row]')).toHaveCount(10);
     await picker(page, async () => {
