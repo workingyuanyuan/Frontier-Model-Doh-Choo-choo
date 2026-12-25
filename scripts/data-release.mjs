@@ -2,8 +2,7 @@
  * `pnpm data:release`: the one command that turns imported source snapshots
  * into a verified static dashboard (OPERATIONS §3–7). It stops at the first
  * failure and always leaves a receipt under artifacts/releases/<run-id>/.
- * A complete receipt means mechanically verified, not accepted: committing
- * current.json still waits for the user's review (OPERATIONS §6).
+ * A complete receipt means mechanically verified, not accepted (OPERATIONS §6).
  *
  * Usage: node scripts/data-release.mjs
  */
