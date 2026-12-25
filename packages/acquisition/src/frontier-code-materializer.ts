@@ -42,19 +42,12 @@ export const FRONTIER_CODE_1_1_COST_SUPERSEDED_REASON =
   'Superseded by the FrontierCode 2.0 mean rollout cost (user decision 2026-10-28); the 1.1 cost remains as evidence only.';
 
 interface FrontierCodeMetrics {
-  correct?: number | null;
   new_score?: number | null;
-  tokens?: number | null;
   cost?: number | null;
-  tool_calls?: number | null;
-  steps?: number | null;
-  ote?: number | null;
-  flagged_rate?: number | null;
 }
 
 interface FrontierCodeConfiguration {
   main?: FrontierCodeMetrics;
-  extended?: FrontierCodeMetrics;
 }
 
 interface FrontierCodeVersion {
