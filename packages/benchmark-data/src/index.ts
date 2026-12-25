@@ -197,6 +197,18 @@ export const CandidateProfileAttributesSchema = z.object({
   attempts: z.int().positive().nullable(),
 });
 
+/** Every profile field unknown; spread it and set what the source states. */
+export const UNKNOWN_PROFILE: z.infer<typeof CandidateProfileAttributesSchema> =
+  {
+    effort: null,
+    thinking: null,
+    tools: null,
+    harness: null,
+    contextWindowTokens: null,
+    quantization: null,
+    attempts: null,
+  };
+
 export const ModelProfileAttributesSchema = z.object({
   effort: z.string().nullable(),
   harness: z.string().nullable(),
