@@ -11,9 +11,7 @@ export const EFFORT_INFERENCE_END = '<!-- C6-EFFORT-INFERENCE:END -->';
 
 export interface EffortInferenceReportRow {
   model: string;
-  canonicalModelId: string;
   candidateId: string;
-  sourceId: string;
   rawEffort: string | null;
   effort: string;
   basis: EffortDecision['basis'];
@@ -30,9 +28,7 @@ const rowFor = (
     return null;
   return {
     model: candidate.model.rawName,
-    canonicalModelId: candidate.model.canonicalModelId,
     candidateId: candidate.id,
-    sourceId: candidate.sourceId,
     rawEffort: candidate.profile.effort,
     effort: decision.effort,
     basis: decision.basis,
