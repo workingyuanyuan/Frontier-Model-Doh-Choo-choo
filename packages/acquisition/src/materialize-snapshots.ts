@@ -818,10 +818,6 @@ function rebuildSnapshots(
                 observedAt: evaluations.retrievedAt,
               },
             );
-            if (result.missingModelIds.length)
-              throw new Error(
-                `Missing ARC models: ${result.missingModelIds.join(', ')}`,
-              );
             candidates = result.candidates;
             materializedCosts = result.costs;
             customReportText = result.validationReport;
