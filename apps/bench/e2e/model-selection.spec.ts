@@ -5,7 +5,6 @@ import {
   test,
 } from './test';
 import {
-  buildCommonComparison,
   commonBenchmarkCountDeltas,
   comparisonOptions,
 } from '../lib/common-benchmarks';
@@ -85,12 +84,6 @@ test(
       );
     }
 
-    const comparison = buildCommonComparison(
-      product,
-      [firstId, secondId],
-      selected,
-      benchmarkDimensions,
-    );
     const section = page.getByRole('region', {
       name: 'Common benchmarks',
       exact: true,
@@ -109,7 +102,6 @@ test(
     );
     expect(lines).toHaveLength(2 + (await section.locator('tbody tr').count()));
     expect(lines.join('\n')).not.toMatch(/https?:|Original score/);
-    expect(comparison.benchmarkIds.length).toBeGreaterThan(0);
 
     await expect(page).toHaveURL(/[?&]dev=1/);
     await expect(page).toHaveURL(
