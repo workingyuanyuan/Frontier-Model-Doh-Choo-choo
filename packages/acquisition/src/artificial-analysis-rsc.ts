@@ -221,10 +221,6 @@ const projectOwnFieldRow = (
   const scoreFields = new Set<string>([
     ...APPROVED_SCORE_FIELDS,
     ...INTELLIGENCE_INDEX_ALIASES,
-    ...SCORE_MAPPING.flatMap(({ aliases, derived }) => [
-      ...aliases,
-      ...(derived?.aliases ?? []),
-    ]),
   ]);
   const projected: ArtificialAnalysisRow = {};
   for (const [key, value] of Object.entries(row)) {
@@ -242,45 +238,6 @@ const projectOwnFieldRow = (
   if (metadata) ROW_VERSION_METADATA.set(projected, metadata);
   return projected;
 };
-
-const APPROVED_SCORE_FIELDS = [
-  'lcr',
-  'hle',
-  'gpqa',
-  'scicode',
-  'critpt',
-  'apex_agents',
-  'apexAgents',
-  'terminalbench_v2_1',
-  'terminalbenchV21',
-  'terminalBench21',
-  'tau_banking',
-  'tauBanking',
-  'livecodebench',
-  'gdpval_normalized',
-  'gdpvalNormalized',
-  'gdpval',
-  'gdpPdfAllPass',
-  'ifbench',
-  'mmlu_pro',
-  'mmluPro',
-  'omniscience',
-  'briefcase_breakdown',
-  'briefcaseBreakdown',
-  'mkaClimbWsr',
-  'hleDiamond',
-  'terminalBenchScience',
-  'critptAgentic',
-  'initialModels[slug=critpt-v2].score',
-  'frontierCode20',
-  'frontiercode20',
-  'terminalBench40',
-  'terminalBench41',
-  'frontierphysics',
-  'calendarbench',
-  'atlasFinance',
-  'mlcrOverall',
-] as const;
 
 interface ScoreMapping {
   aliases: readonly string[];
@@ -591,6 +548,17 @@ export const SCORE_MAPPING: readonly ScoreMapping[] = [
     preferredPage: 'mlcr-aa',
     attempts: 3,
   },
+];
+
+/** Every field that marks a row as scored: the mapped ones and two breakdowns. */
+const APPROVED_SCORE_FIELDS: readonly string[] = [
+  ...SCORE_MAPPING.flatMap(({ aliases, derived }) => [
+    ...aliases,
+    ...(derived?.aliases ?? []),
+  ]),
+  'omniscience',
+  'briefcase_breakdown',
+  'briefcaseBreakdown',
 ];
 
 /** v5 additions reported separately in the validation report. */
