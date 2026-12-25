@@ -497,17 +497,10 @@ export const DisplaySetSchema = z
 export type DisplaySet = z.infer<typeof DisplaySetSchema>;
 
 export const validateDisplaySet = (
-  displaySetInput: DisplaySet,
-  benchmarkMappingInput: BenchmarkDimensionMapping,
-  qualityInput?: BenchmarkQualityPolicy,
+  displaySet: DisplaySet,
+  benchmarkMapping: BenchmarkDimensionMapping,
+  quality?: BenchmarkQualityPolicy,
 ): void => {
-  const quality = qualityInput
-    ? BenchmarkQualityPolicySchema.parse(qualityInput)
-    : undefined;
-  const displaySet = DisplaySetSchema.parse(displaySetInput);
-  const benchmarkMapping = BenchmarkDimensionMappingSchema.parse(
-    benchmarkMappingInput,
-  );
   const knownBenchmarks = new Map(
     benchmarkMapping.benchmarks.map((benchmark) => [benchmark.id, benchmark]),
   );
