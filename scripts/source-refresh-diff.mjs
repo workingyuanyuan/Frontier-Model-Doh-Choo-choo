@@ -322,8 +322,17 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
         });
       } catch (error) {
         // The command reports its error on stdout, such as an interrupted
-        // refresh that needs `pnpm evidence recover` first.
-        console.error(String(error.stdout ?? error));
+        // refresh that needs `pnpm evidence recover` first. A failed check has
+        // no error there, only a long report that `evidence verify` repeats.
+        let message = `${String(error)}\nRun \`pnpm evidence verify\` for the reason.`;
+        try {
+          // pnpm adds lines of its own below the command's one.
+          const [report] = String(error.stdout).split('\n', 1);
+          message = JSON.parse(report).error.message;
+        } catch {
+          // Not an error report.
+        }
+        console.error(message);
         process.exit(1);
       }
       // Opening the store finishes any interrupted export, which rewrites files.

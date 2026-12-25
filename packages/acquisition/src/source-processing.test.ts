@@ -8,7 +8,7 @@ import { captureArtifact } from './refresh-utils.js';
 import { acquisitionClient } from './safe-network.js';
 import { processSource, type ProcessingStats } from './source-processing.js';
 import { runSourceCommand } from './process-source-command.js';
-import { runSourceScript } from './source-script.js';
+import { finishCancelled, runSourceScript } from './source-script.js';
 
 const roots: string[] = [];
 const temporaryRoot = async () => {
@@ -191,6 +191,8 @@ describe('durable source processing', () => {
     await writeFile(
       script,
       `import { writeFileSync } from 'node:fs';
+// Finishing by itself does not undo the cancellation.
+process.on('SIGTERM', () => process.exit(0));
 writeFileSync(${JSON.stringify(path)}, '[2]');
 setInterval(() => {}, 1000);`,
     );
@@ -209,5 +211,17 @@ setInterval(() => {}, 1000);`,
     expect((await running).signal).toBe('SIGTERM');
     expect(await readFile(path, 'utf8')).toBe('[1]');
     expect(process.listeners('SIGTERM')).toHaveLength(before.size);
+  });
+
+  it('lets the signals that follow a cancellation pass before it cleans up', async () => {
+    const before = process.listenerCount('SIGTERM');
+    const cleanup = vi.fn();
+    const finished = finishCancelled(cleanup);
+    // pnpm and tsx send these; nothing may be killed or blocked by them.
+    expect(process.listenerCount('SIGTERM')).toBe(before + 1);
+    expect(cleanup).not.toHaveBeenCalled();
+    await finished;
+    expect(cleanup).toHaveBeenCalledOnce();
+    expect(process.listenerCount('SIGTERM')).toBe(before);
   });
 });

@@ -1690,7 +1690,8 @@ export class EvidenceStore {
   interruptions(): string[] {
     const exports = this.db
       .prepare(
-        "SELECT destination FROM export_journal WHERE state='pending' ORDER BY rowid",
+        // An update's exports are settled with it, and a live one is still writing.
+        "SELECT destination FROM export_journal e JOIN snapshots s ON s.id=e.snapshot_id WHERE e.state='pending' AND s.source_id NOT IN (SELECT b.key FROM source_updates u,json_each(u.baselines) b WHERE u.state='pending') ORDER BY e.rowid",
       )
       .all() as unknown as Array<{ destination: string }>;
     return [

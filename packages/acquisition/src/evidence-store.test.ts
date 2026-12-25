@@ -549,6 +549,27 @@ describe('EvidenceStore', () => {
     });
   });
 
+  it('does not call the export of a running update interrupted', () => {
+    const database = store();
+    const id = database.importSnapshot(
+      'example',
+      { 'a.json': '[]' },
+      { kind: 'test' },
+    );
+    const update = database.beginSourceUpdate(['example']);
+    const sqlite = new DatabaseSync(database.dbPath);
+    sqlite
+      .prepare('INSERT INTO export_journal VALUES(?,?,?,?)')
+      .run('plan', id, 'data/sources/example', 'pending');
+    sqlite.close();
+    expect(database.interruptions()).toEqual([]);
+    expect(database.verify().ok).toBe(true);
+    database.completeSourceUpdate(update);
+    expect(database.interruptions()).toEqual([
+      expect.stringContaining('An export to data/sources/example'),
+    ]);
+  });
+
   it.runIf(existsSync('/proc/self/stat'))(
     'compares start times when another user owns the PID now',
     () => {

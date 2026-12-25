@@ -53,7 +53,7 @@ pnpm evidence raw --hash <sha256:digest> --start 0 --length 4096
 
 ## 取得、物化與快取
 
-沿用 [操作手冊](OPERATIONS.md#2-刷新來源) 的來源命令。共同取得介面立即寫入每次取得；來源命令執行前保存基準，成功後將完整輸出保存為 SQLite snapshot，再匯出為 JSON。失敗，或在擷取中按 Ctrl+C 取消時，停止擷取並還原基準；原始取得歷史仍保留。
+沿用 [操作手冊](OPERATIONS.md#2-刷新來源) 的來源命令。共同取得介面立即寫入每次取得；來源命令執行前保存基準，成功後將完整輸出保存為 SQLite snapshot，再匯出為 JSON。失敗，或在擷取中按 Ctrl+C 取消時，停止擷取並還原基準；原始取得歷史仍保留。透過 pnpm 執行時，取消後提示字元會先回來，還原在背景約一秒內完成，這段時間不要改 `data/sources`。
 
 ```bash
 pnpm data:materialize-snapshots

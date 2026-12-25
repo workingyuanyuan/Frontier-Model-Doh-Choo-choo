@@ -1,4 +1,4 @@
-import { runSourceScript } from './source-script.js';
+import { finishCancelled, runSourceScript } from './source-script.js';
 import { readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -20,7 +20,11 @@ export async function runSourceCommand<
   try {
     const recordOutput = () => store.recordSourceUpdateOutput(token);
     const result = await run(recordOutput);
-    if (result.code !== 0 || result.signal) {
+    if (result.signal) {
+      await finishCancelled(() => store.abortSourceUpdate(token));
+      return result;
+    }
+    if (result.code !== 0) {
       store.abortSourceUpdate(token);
       return result;
     }
