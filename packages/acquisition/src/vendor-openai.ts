@@ -174,10 +174,7 @@ export function materializeOpenAIRelease(
   const seenCharts = new Set<ChartId>();
   for (const [chartIndex, chartValue] of capture.charts.entries()) {
     const chart = object(chartValue, `charts[${chartIndex}]`);
-    if (
-      typeof chart.id !== 'string' ||
-      !expectedChartIds.includes(chart.id as ChartId)
-    ) {
+    if (!expectedChartIds.includes(chart.id as ChartId)) {
       throw new Error('Unexpected OpenAI chart');
     }
     const chartId = chart.id as ChartId;
@@ -215,11 +212,7 @@ export function materializeOpenAIRelease(
         /fallback|備援/iu.test(`${model} ${modelLabel}`)
       )
         expectedOrder = 0;
-      if (
-        typeof row.order !== 'number' ||
-        !Number.isInteger(row.order) ||
-        row.order !== expectedOrder
-      ) {
+      if (row.order !== expectedOrder) {
         throw new Error(`OpenAI effort/order conflict at ${locator}`);
       }
       const score = number(row.score, `${locator}.score`, 1);
