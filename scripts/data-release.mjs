@@ -20,7 +20,9 @@ import {
   rmSync,
   writeFileSync,
 } from 'node:fs';
+import { availableParallelism, loadavg } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
+import { setTimeout as delay } from 'node:timers/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseEnv } from 'node:util';
 
@@ -113,6 +115,7 @@ const STEPS = [
     id: 'tests',
     title: 'Run unit tests against the rebuilt data',
     command: ['pnpm', 'test'],
+    timeLimited: true,
   },
   {
     id: 'site',
@@ -125,8 +128,39 @@ const STEPS = [
     title: 'Run browser and accessibility tests on this export',
     // playwright.config.ts starts its own server and never reuses one.
     command: ['pnpm', 'e2e'],
+    timeLimited: true,
   },
 ];
+
+/**
+ * The hosts also run other projects' jobs. From about two runnable tasks
+ * per core the tests can exceed their time limits (5 s, 15 s, 30 s) and the whole
+ * release has to run again, so wait for the load to drop before the steps
+ * that have such limits. After `limitMs` the step runs anyway. Windows
+ * reports a load of 0 and never waits. Returns the milliseconds waited.
+ */
+export const waitForCpu = async ({
+  load = () => loadavg()[0],
+  cores = availableParallelism(),
+  limitMs = 15 * 60_000,
+  pollMs = 15_000,
+  sleep = delay,
+  log = console.log,
+} = {}) => {
+  const maximum = cores * 1.5;
+  let waited = 0;
+  while (load() > maximum && waited < limitMs) {
+    if (waited === 0)
+      log(
+        `  load ${load().toFixed(0)} is above ${maximum} on ${cores} cores; waiting up to ${limitMs / 60_000} min`,
+      );
+    await sleep(pollMs);
+    waited += pollMs;
+  }
+  if (waited > 0)
+    log(`  waited ${waited / 1000} s, load is now ${load().toFixed(0)}`);
+  return waited;
+};
 
 /**
  * Per-machine destination of the off-site evidence seed (OPERATIONS §8):
@@ -344,6 +378,7 @@ export const runRelease = async () => {
   try {
     for (const step of STEPS) {
       console.log(`▶ ${step.id}: ${step.title}`);
+      const waitedMs = step.timeLimited ? await waitForCpu() : 0;
       const started = Date.now();
       const log = step.command ? `${runDir}/logs/${step.id}.log` : null;
       let exitCode = 0;
@@ -371,6 +406,7 @@ export const runRelease = async () => {
         command: step.command?.join(' ') ?? null,
         exitCode,
         ms: Date.now() - started,
+        waitedMs,
         log,
       });
       if (error !== null) {
