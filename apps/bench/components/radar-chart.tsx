@@ -198,11 +198,7 @@ export const RadarChart = memo(function RadarChart({
   return (
     <div className="dashboard-section">
       <p className="eyebrow section-eyebrow">Capability profile</p>
-      <section
-        className="panel chart-panel"
-        data-max-series="3"
-        aria-labelledby="profile-title"
-      >
+      <section className="panel chart-panel" aria-labelledby="profile-title">
         <div className="section-heading compact">
           <div>
             <h2 id="profile-title">{dimensionTitle}</h2>
@@ -217,18 +213,11 @@ export const RadarChart = memo(function RadarChart({
                     <select
                       id="add-model-select"
                       data-add-model
-                      data-max-series="3"
                       className="add-model-select"
                       value=""
                       onChange={(e) => {
                         const val = e.target.value;
-                        if (
-                          val &&
-                          !seriesProfileIds.includes(val) &&
-                          seriesProfileIds.length < 3
-                        ) {
-                          setSeriesProfileIds((prev) => [...prev, val]);
-                        }
+                        setSeriesProfileIds((prev) => [...prev, val]);
                       }}
                     >
                       <option value="" disabled>
