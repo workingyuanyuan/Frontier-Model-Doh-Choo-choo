@@ -179,12 +179,6 @@ const REVIEWED_UNAPPROVED_IDS: Readonly<Record<string, string>> = {
   'terminal-bench-2': 'terminal-bench-2',
   // VCB 1-100 v1, archived and superseded by the scored v1.1 (2026-11-26).
   'vcb-1-100': 'vcb-1-100',
-  vals_index: 'vals-index',
-  vals_multimodal_index: 'vals-multimodal-index',
-  time_horizon_index: 'time-horizon-index',
-  web_search: 'web-search',
-  finance_index: 'finance-index',
-  legal_index: 'legal-index',
 };
 
 export interface ValsOverallRow {
@@ -453,7 +447,6 @@ export function decodeValsEffort(row: ValsOverallRow): string | null {
 
 const benchmarkIdFor = (slug: string): string =>
   APPROVED_VALS_BENCHMARKS[slug]?.benchmarkId ??
-  REVIEWED_UNAPPROVED_IDS[slug] ??
   slugify(slug.replaceAll('_', '-'));
 
 const sourceRoleFor = (slug: string): ValsSourceRole =>
@@ -674,6 +667,7 @@ export function materializeVals(
   const knownAtReview = new Set([
     ...Object.keys(APPROVED_VALS_BENCHMARKS),
     ...Object.keys(REVIEWED_UNAPPROVED_IDS),
+    ...COMPOSITE_VALS_SLUGS,
   ]);
   const newlyDiscoveredSlugs = discovered.filter(
     (slug) => !knownAtReview.has(slug),
