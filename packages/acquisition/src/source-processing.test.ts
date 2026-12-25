@@ -172,7 +172,7 @@ describe('durable source processing', () => {
     });
     const store = new EvidenceStore(root);
     try {
-      const current = store.history({ sourceId: 'example' }).at(-1);
+      const current = store.snapshots({ sourceId: 'example' }).at(-1);
       expect(current?.files['candidates.json']).toBe('[4]');
     } finally {
       store.close();

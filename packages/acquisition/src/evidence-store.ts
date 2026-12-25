@@ -751,9 +751,6 @@ export class EvidenceStore {
         .all(...args) as unknown as SnapshotRow[]
     ).map((row) => this.getSnapshot(row.id));
   }
-  history(query: EvidenceQuery = {}): StoredSnapshot[] {
-    return this.snapshots(query);
-  }
   captures(query: EvidenceQuery = {}): StoredCapture[] {
     const { where, args } = this.queryParts(query, 'captures');
     const rows = this.db
