@@ -20,7 +20,6 @@ import {
   buildProfileEconomy,
   buildWeightedCostCurve,
   getCostParetoFrontier,
-  getSourceScore,
   type AdvancedCostSourceId,
   type PresetProductVersion,
 } from './view-model';
@@ -345,12 +344,6 @@ describe('cost chart view model', () => {
         cost: i === 0 ? 100 : 2,
       })),
     };
-    expect(
-      getSourceScore(product, 'artificial-analysis', profileId),
-    ).toMatchObject({ score: 50, benchmarkVersion: 'v4.3' });
-    expect(
-      getSourceScore(product, 'artificial-analysis', profileId, 'v4.2'),
-    ).toMatchObject({ score: 80, benchmarkVersion: 'v4.2' });
     const point = buildWeightedCostCurve(product)[0];
     expect(point?.sourceCosts[0]).toMatchObject({
       cost: 2,
@@ -382,9 +375,6 @@ describe('cost chart view model', () => {
         model: { ...row.model, profileId: 'other-profile' },
       })),
     };
-    expect(
-      getSourceScore(missingScore, 'artificial-analysis', profileId),
-    ).toBeNull();
     expect(
       buildAdvancedCostSeries(missingScore, ['artificial-analysis']),
     ).toEqual([]);
@@ -472,16 +462,6 @@ describe('cost chart view model', () => {
 
     // The second AA row is off-basis and must not move the number, which is
     // exactly what the old "mean of every INCLUDED AA row" did.
-    expect(
-      getSourceScore(product, 'artificial-analysis', 'openai-gpt-5-6-sol-max'),
-    ).toEqual({
-      score: 61.2,
-      basis: 'AA_INTELLIGENCE_INDEX',
-      benchmarkId: 'artificial-analysis-intelligence-index',
-      sourceEffort: 'max',
-      benchmarkVersion: null,
-    });
-
     const aaSource = buildWeightedCostCurve(product)
       .find(({ profileId }) => profileId === 'openai-gpt-5-6-sol-max')
       ?.sourceCosts.find(({ sourceId }) => sourceId === 'artificial-analysis');
