@@ -7,9 +7,9 @@ import {
   LEADERBOARD_NOTE,
   costSourceCells,
   dimensionHeading,
-  projectPresets,
 } from '../../../lib/agent-surfaces';
 import { COST_NOTE, COST_TABLE_INDEX_HEADING } from '../../../lib/cost-labels';
+import { loadPresetProjections } from '../../../lib/load-preset-projections';
 import { loadProductVersion } from '../../../lib/load-product-version';
 import { formatScore } from '../../../lib/score-format';
 import {
@@ -50,8 +50,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  */
 export default async function PresetPage({ params }: Props) {
   const { preset: presetId } = await params;
-  const { benchmarkDimensions, product } = loadProductVersion();
-  const presets = projectPresets(product, benchmarkDimensions);
+  const presets = loadPresetProjections();
   const projection = presets.find(({ preset }) => preset.id === presetId)!;
   const isDecision = projection.preset.family === 'decision';
   const { preset, dimensionIds } = projection;
