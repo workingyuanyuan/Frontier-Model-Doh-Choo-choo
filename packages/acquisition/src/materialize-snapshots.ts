@@ -958,7 +958,6 @@ function rebuildSnapshots(
             customReportText = result.validationReport;
           }
 
-          // Unique-ID check
           const ids = new Set<string>();
           for (const c of candidates) {
             if (ids.has(c.id)) {
@@ -988,7 +987,6 @@ function rebuildSnapshots(
             );
           }
 
-          // Deterministic sort by id
           candidates.sort((a, b) => a.id.localeCompare(b.id));
           return { candidates, customReportText, materializedCosts };
         },
@@ -1071,12 +1069,10 @@ function rebuildSnapshots(
           cursorEvidence,
           ...cursorFallback,
         });
-      // Counts
       const unresolvedCount = candidates.filter(
         (c) => c.model.canonicalModelId === null,
       ).length;
 
-      // Write validation-report.md
       let reportText =
         customReportText ??
         (src.reportFn
