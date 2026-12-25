@@ -820,7 +820,6 @@ test(
       .locator('[data-ranked-row]')
       .filter({ hasText: profile.baseModelName });
     await expect(row).toHaveCount(1);
-    expect(expected.overallScore).not.toBeNull();
     await expect(row).toContainText(expected.overallScore!.toFixed(1));
     await expect(row).not.toContainText('N/A');
     await expect(page.locator('footer')).toContainText(
