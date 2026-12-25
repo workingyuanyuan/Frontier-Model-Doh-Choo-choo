@@ -653,7 +653,6 @@ interface SourceScore {
   score: number;
   basis: CostSourceScoreBasisId;
   benchmarkId: string | null;
-  sourceEffort: string | null;
   benchmarkVersion: string | null;
 }
 
@@ -720,62 +719,6 @@ const normalizeSourceEffort = (effort: string | null): string =>
  * with this source's cost. It is never ProductCost.performance, which is the
  * cross-source Overall Score and would make the column circular.
  */
-export const getSourceScore = (
-  product: ProductVersion,
-  sourceId: string,
-  profileId: string,
-  benchmarkVersion: string | null = sourceId === 'artificial-analysis'
-    ? latestAaIndexVersion(product)
-    : null,
-  reportedSourceId: string = sourceId,
-  reportedSourceUrl?: string,
-): SourceScore | null =>
-  sourceScoreFromEvidence(
-    product.evidence,
-    sourceId,
-    profileId,
-    benchmarkVersion,
-    reportedSourceId,
-    reportedSourceUrl,
-  );
-
-const sourceScoreFromEvidence = (
-  rows: ProductEvidence[],
-  sourceId: string,
-  profileId: string,
-  benchmarkVersion: string | null,
-  reportedSourceId: string,
-  reportedSourceUrl?: string,
-): SourceScore | null => {
-  const basis = COST_SOURCE_SCORE_BASES[sourceId];
-  if (!basis) return null;
-  const evidence = rows
-    .filter(
-      (result) =>
-        result.inclusion === basis.inclusion &&
-        result.sourceId === reportedSourceId &&
-        (reportedSourceUrl === undefined ||
-          result.provenance.sourceUrl === reportedSourceUrl) &&
-        result.model.profileId === profileId &&
-        result.benchmarkId === basis.benchmarkId &&
-        ((sourceId !== 'artificial-analysis' && benchmarkVersion === null) ||
-          result.benchmarkVersion === benchmarkVersion),
-    )
-    .toSorted((left, right) => left.id.localeCompare(right.id))[0];
-  if (!evidence) return null;
-  const score =
-    basis.field === 'raw' ? evidence.rawScore : evidence.normalizedScore;
-  return score === null
-    ? null
-    : {
-        score,
-        basis: basis.basis,
-        benchmarkId: basis.benchmarkId,
-        sourceEffort: evidence.profile.effort,
-        benchmarkVersion: evidence.benchmarkVersion,
-      };
-};
-
 const indexedSourceScore = (
   context: CostScoreContext,
   sourceId: string,
@@ -792,14 +735,27 @@ const indexedSourceScore = (
     context.byProfileSourceBenchmark.get(
       sourceEvidenceKey(profileId, reportedSourceId, basis.benchmarkId),
     ) ?? [];
-  return sourceScoreFromEvidence(
-    rows,
-    sourceId,
-    profileId,
-    benchmarkVersion,
-    reportedSourceId,
-    reportedSourceUrl,
-  );
+  const evidence = rows
+    .filter(
+      (result) =>
+        result.inclusion === basis.inclusion &&
+        (reportedSourceUrl === undefined ||
+          result.provenance.sourceUrl === reportedSourceUrl) &&
+        ((sourceId !== 'artificial-analysis' && benchmarkVersion === null) ||
+          result.benchmarkVersion === benchmarkVersion),
+    )
+    .toSorted((left, right) => left.id.localeCompare(right.id))[0];
+  if (!evidence) return null;
+  const score =
+    basis.field === 'raw' ? evidence.rawScore : evidence.normalizedScore;
+  return score === null
+    ? null
+    : {
+        score,
+        basis: basis.basis,
+        benchmarkId: basis.benchmarkId,
+        benchmarkVersion: evidence.benchmarkVersion,
+      };
 };
 
 /** Every source eligible for the advanced chart declares a score basis. */
