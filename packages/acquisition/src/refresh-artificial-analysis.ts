@@ -49,6 +49,7 @@ import {
   previousSnapshotValue,
   snapshotDeltaMarkdown,
   writeMetadataJson,
+  writeSourceSnapshot,
 } from './refresh-utils.js';
 
 const MODELS_URL = 'https://artificialanalysis.ai/models';
@@ -669,20 +670,6 @@ const main = async () => {
       left.id.localeCompare(right.id),
   );
 
-  await writeMetadataJson(
-    join(sourceDirectory, 'evidence-index.json'),
-    mergedEvidence,
-  );
-  await writeFile(
-    join(sourceDirectory, 'candidates.json'),
-    prettyDeterministicJson(result.candidates),
-  );
-  await writeFile(
-    join(sourceDirectory, 'costs.json'),
-    prettyDeterministicJson(result.costs),
-  );
-  await writeFile(join(sourceDirectory, 'validation-report.md'), report);
-
   const manifest = previousManifest as Record<string, unknown>;
   const benchmarkIds = Array.isArray(manifest.benchmarkIds)
     ? manifest.benchmarkIds
@@ -723,9 +710,13 @@ const main = async () => {
       AA_3D_NOTE,
     ],
   };
-  await writeMetadataJson(
-    join(sourceDirectory, 'manifest.json'),
+  await writeSourceSnapshot(
+    sourceDirectory,
     updatedManifest,
+    mergedEvidence,
+    result.candidates,
+    () => report,
+    { costs: result.costs, prettyCandidates: true },
   );
 
   console.log(
