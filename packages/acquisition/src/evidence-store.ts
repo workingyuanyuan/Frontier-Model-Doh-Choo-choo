@@ -309,8 +309,6 @@ const normalizeFiles = (
 ): Record<string, string> => {
   for (const [name, contents] of Object.entries(files)) {
     safeRelative(name);
-    if (typeof contents !== 'string')
-      throw new Error(`Snapshot file must contain text: ${name}`);
     if (name.endsWith('.json')) JSON.parse(contents);
   }
   const sorted = Object.entries(files).sort(([a], [b]) => a.localeCompare(b));
