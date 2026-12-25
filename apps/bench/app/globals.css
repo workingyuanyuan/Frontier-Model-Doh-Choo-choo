@@ -1176,12 +1176,6 @@ tbody tr {
   overflow-wrap: anywhere;
 }
 
-@media (max-width: 68rem) {
-  .radar-layout {
-    grid-template-columns: 1fr 1.5fr;
-  }
-}
-
 @media (max-width: 48rem) {
   [data-theme='dark'] {
     --kage-leak-a: 9%;
