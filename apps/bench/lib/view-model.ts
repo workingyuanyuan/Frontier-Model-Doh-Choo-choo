@@ -961,11 +961,7 @@ const weightedTaskCosts = (
   weights: Readonly<Record<string, number>>,
 ): CostPoint[] =>
   chartCostRows(product, context).filter(
-    (point) =>
-      isTaskCost(point) &&
-      currentAaCost(context, point) &&
-      point.cost > 0 &&
-      (weights[point.sourceId] ?? 0) > 0,
+    (point) => (weights[point.sourceId] ?? 0) > 0,
   );
 
 type ProfileCostBlend = Pick<
@@ -1312,12 +1308,8 @@ const advancedCostSeries = (
   );
   if (activeSourceIds.length === 0) return [];
 
-  const taskCosts = chartCostRows(product, context).filter(
-    (point) =>
-      isTaskCost(point) &&
-      currentAaCost(context, point) &&
-      point.cost > 0 &&
-      (activeSourceIds as readonly string[]).includes(point.sourceId),
+  const taskCosts = chartCostRows(product, context).filter((point) =>
+    (activeSourceIds as readonly string[]).includes(point.sourceId),
   );
   const sourceRanges = costSourceLogRanges(taskCosts, activeSourceIds);
 
