@@ -1902,23 +1902,8 @@ export const writeCurrentProductVersion = async (
 ): Promise<string> => {
   const parsed = verifyProductVersion(version);
   const path = currentProductPath(root);
-  const bytes = deterministicJson(parsed);
   await mkdir(root, { recursive: true });
-
-  try {
-    const existing = await readFile(path, 'utf8');
-    if (existing === bytes) return path;
-  } catch (error) {
-    if (!(
-      error instanceof Error &&
-      'code' in error &&
-      error.code === 'ENOENT'
-    )) {
-      throw error;
-    }
-  }
-
-  await writeFile(path, bytes);
+  await writeFile(path, deterministicJson(parsed));
   return path;
 };
 
