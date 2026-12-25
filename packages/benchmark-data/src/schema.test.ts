@@ -11,9 +11,7 @@ import {
   ProductEvidenceSchema,
   ProductVersionSchema,
   SourcesConfigSchema,
-  buildFrontierSet,
   deterministicJson,
-  isReleaseDateQualified,
   toProductEvidence,
   validateDisplaySet,
 } from './index.js';
@@ -330,52 +328,5 @@ describe('DisplaySetSchema and validateDisplaySet', () => {
     ).toThrowError(
       'Display set defaultPresetId not-a-preset is not one of its presets',
     );
-  });
-});
-
-describe('model qualification', () => {
-  it.each([
-    ['2025-07-16', 12, true],
-    ['2025-07-15', 12, false],
-    ['2026-01-01', 6, false],
-    ['2026-02-01', 6, true],
-  ])(
-    'qualifies a %s release within %i months of 2026-07-16: %s',
-    (releaseDate, windowMonths, expected) => {
-      expect(
-        isReleaseDateQualified(
-          releaseDate,
-          '2026-07-16T14:00:00.000Z',
-          windowMonths,
-        ),
-      ).toBe(expected);
-    },
-  );
-
-  it('records why each model is in the frontier', () => {
-    const model = {
-      providerId: 'provider',
-      displayName: 'Model',
-      pricing: [],
-      profilePricing: {},
-    };
-    const frontier = buildFrontierSet({
-      catalog: {
-        schemaVersion: 'model-catalog-v1',
-        models: [
-          { ...model, modelId: 'dated', releaseDate: '2026-01-01' },
-          { ...model, modelId: 'undated', releaseDate: null },
-        ],
-      },
-      manualModels: [{ modelId: 'manual', reason: 'Early preview' }],
-      referenceDate: '2026-07-16T14:00:00.000Z',
-    });
-    expect(
-      frontier.map(({ modelId, reasons }) => [modelId, reasons.join()]),
-    ).toEqual([
-      ['dated', expect.stringContaining('12 month')],
-      ['manual', 'Early preview'],
-      ['undated', expect.stringContaining('no known release date')],
-    ]);
   });
 });

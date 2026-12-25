@@ -146,7 +146,6 @@ const computeWorkspace = async (
     profiles: deriveModelProfiles(candidates, catalog),
     benchmarkDimensions,
     comparisonOnlyBenchmarkIds,
-    catalog,
     displaySet,
     frontier: artifact.eligibility.leaders.map((row) => ({
       modelId: row.modelId,

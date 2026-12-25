@@ -1266,11 +1266,6 @@ export interface CompositeRankingRow {
   score: number;
 }
 
-export interface ManualFrontierModel {
-  modelId: string;
-  reason: string;
-}
-
 export interface FrontierModel {
   modelId: string;
   representativeProfileId?: string;
@@ -1290,98 +1285,6 @@ export const groupBy = <Item, Key>(
     groups.set(key, group);
   }
   return groups;
-};
-
-export const isReleaseDateQualified = (
-  releaseDateStr: string,
-  referenceDateStr: string,
-  windowMonths: number,
-): boolean => {
-  const ref = new Date(referenceDateStr);
-  const cutoffYear = ref.getUTCFullYear();
-  const cutoffMonth = ref.getUTCMonth() - windowMonths;
-  const cutoffDay = ref.getUTCDate();
-  const cutoffDate = new Date(
-    Date.UTC(cutoffYear, cutoffMonth, cutoffDay, 0, 0, 0, 0),
-  );
-
-  const releaseDate = new Date(
-    releaseDateStr.includes('T')
-      ? releaseDateStr
-      : `${releaseDateStr}T00:00:00.000Z`,
-  );
-
-  return releaseDate.getTime() >= cutoffDate.getTime();
-};
-
-/**
- * The release-date window is a negative filter only: it removes models that are
- * known to be old. A missing release date never disqualifies a model, because
- * frontier eligibility is decided by measured benchmark availability (the
- * display-set complete-matrix gate), not by whether a catalog row happens to
- * carry a date.
- * See SPEC.md section 5.1.
- */
-export const isModelQualified = (
-  model: {
-    modelId: string;
-    releaseDate: string | null;
-    deprecated?: boolean | undefined;
-  },
-  referenceDate: string,
-  windowMonths = 12,
-): boolean => {
-  if (model.deprecated) return false;
-  if (!model.releaseDate) return true;
-  return isReleaseDateQualified(model.releaseDate, referenceDate, windowMonths);
-};
-
-export const buildFrontierSet = ({
-  catalog,
-  manualModels,
-  referenceDate,
-  qualificationWindowMonths,
-}: {
-  catalog?: ModelCatalog | undefined;
-  manualModels?: ManualFrontierModel[] | undefined;
-  referenceDate: string;
-  qualificationWindowMonths?: number | undefined;
-}): FrontierModel[] => {
-  const frontier = new Map<string, FrontierModel>();
-  const windowMonths = qualificationWindowMonths ?? 12;
-
-  if (catalog) {
-    catalog.models.forEach((model) => {
-      if (isModelQualified(model, referenceDate, windowMonths)) {
-        frontier.set(model.modelId, {
-          modelId: model.modelId,
-          reasons: [
-            model.releaseDate
-              ? `Active model within ${windowMonths} month qualification window`
-              : 'Active model with no known release date; not excluded by the release-date window',
-          ],
-          externalCompositeScores: {},
-        });
-      }
-    });
-  }
-
-  (manualModels ?? []).forEach((manual) => {
-    const current = frontier.get(manual.modelId);
-    if (current) {
-      current.reasons.push(manual.reason);
-      return;
-    }
-    frontier.set(manual.modelId, {
-      modelId: manual.modelId,
-      reasons: [manual.reason],
-      externalCompositeScores: {},
-    });
-  });
-
-  return [...frontier.values()].toSorted((left, right) =>
-    left.modelId.localeCompare(right.modelId),
-  );
 };
 
 type LeaderboardEntry = z.infer<
@@ -1593,13 +1496,10 @@ export interface ProductInput {
    * applied after the fact.
    */
   displaySet: DisplaySet;
-  catalog?: ModelCatalog | undefined;
-  manualModels?: ManualFrontierModel[] | undefined;
-  qualificationWindowMonths?: number | undefined;
   costRecords?: CostRecord[] | undefined;
   comparisonOnlyBenchmarkIds?: ReadonlySet<string> | undefined;
   /** AA-selected models for the live product. */
-  frontier?: FrontierModel[] | undefined;
+  frontier: FrontierModel[];
   /** The Decision group's window, best first; omitted when it has no presets. */
   decisionWindow?: ProductVersion['decisionWindow'];
   /** Exact approved profile IDs for each preset; comparison evidence is broader. */
@@ -1651,23 +1551,9 @@ export const buildProduct = (input: ProductInput): ProductVersion => {
       );
     }
   }
-  const frontier =
-    input.frontier ??
-    buildFrontierSet({
-      catalog: input.catalog,
-      manualModels: input.manualModels ?? [],
-      referenceDate: input.generatedAt,
-      qualificationWindowMonths: input.qualificationWindowMonths ?? 12,
-    });
-  const frontierModelIds = new Set(frontier.map(({ modelId }) => modelId));
-  const scoringEvidence = input.candidates
-    .filter(
-      ({ model }) =>
-        input.frontier !== undefined ||
-        (model.canonicalModelId !== null &&
-          frontierModelIds.has(model.canonicalModelId)),
-    )
-    .toSorted((left, right) => left.id.localeCompare(right.id));
+  const scoringEvidence = input.candidates.toSorted((left, right) =>
+    left.id.localeCompare(right.id),
+  );
   const presets = input.displaySet.presets.map((preset) => ({
     id: preset.id,
     targetModelCount: preset.targetModelCount,
@@ -1801,7 +1687,7 @@ export const buildProduct = (input: ProductInput): ProductVersion => {
   return buildProductVersion({
     generatedAt: input.generatedAt,
     sourceSnapshotIds: input.sourceSnapshotIds.toSorted(),
-    frontier,
+    frontier: input.frontier,
     profiles,
     defaultPresetId: defaultPreset.id,
     presets,
