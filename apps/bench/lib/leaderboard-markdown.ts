@@ -1,6 +1,7 @@
 export const markdownLine = (cells: string[]): string =>
   `| ${cells.join(' | ')} |`;
 
+import { formatScore } from './score-format';
 import { ECONOMY_NAME, getActiveDimensionIds } from './ui-contract';
 import {
   getProfileIdentity,
@@ -16,9 +17,6 @@ export const escapeCell = (value: string): string =>
     .replace(/\\/g, '\\\\')
     .replace(/\|/g, '\\|')
     .replace(/\r\n|\r|\n/g, '<br>');
-
-const score = (value: number | null | undefined): string =>
-  value == null ? 'N/A' : value.toFixed(1);
 
 /**
  * `economyByProfile` holds the Economy score of each profile shown. A profile
@@ -47,14 +45,14 @@ export function leaderboardMarkdown(
       return markdownLine([
         escapeCell(profile?.baseModelName ?? row.modelId),
         escapeCell(profile ? getProfileIdentity(profile) : row.profileId),
-        score(row.overallScore),
+        formatScore(row.overallScore),
         ...dimensionIds.map((dimension) =>
-          score(
+          formatScore(
             row.dimensions.find((entry) => entry.dimension === dimension)
               ?.score,
           ),
         ),
-        score(economyByProfile.get(row.profileId)),
+        formatScore(economyByProfile.get(row.profileId)),
       ]);
     }),
   ].join('\n');
@@ -76,7 +74,7 @@ export function commonBenchmarksMarkdown(
     ...rows.map((row) =>
       markdownLine([
         escapeCell(row.label),
-        ...row.scores.map(score),
+        ...row.scores.map(formatScore),
         ...(withDifference && row.difference !== null
           ? [`${row.difference > 0 ? '+' : ''}${row.difference.toFixed(1)}`]
           : []),
@@ -105,8 +103,8 @@ export function costChartMarkdown(
       markdownLine([
         escapeCell(row.model),
         escapeCell(row.effort),
-        score(row.score),
-        score(row.costIndex),
+        formatScore(row.score),
+        formatScore(row.costIndex),
       ]),
     ),
   ].join('\n');
