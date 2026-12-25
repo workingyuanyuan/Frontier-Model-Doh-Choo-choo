@@ -206,6 +206,9 @@ const builtFixture = buildProductVersion({
       leaderboard: fixtureLeaderboard,
     },
   ],
+  comparisonEvidenceIds: fixtureLeaderboard.flatMap(
+    ({ evidenceResultIds }) => evidenceResultIds,
+  ),
   costs: [
     {
       modelId: 'openai-gpt-5-6-sol',

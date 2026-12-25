@@ -10,13 +10,7 @@ export function comparisonEvidence(
   product: ProductVersion,
   dimensions: Record<string, DimensionId>,
 ) {
-  // Legacy snapshots can safely compare only measurements already selected by a preset.
-  const ids = new Set(
-    product.comparisonEvidenceIds ??
-      product.presets.flatMap((preset) =>
-        preset.leaderboard.flatMap((row) => row.evidenceResultIds),
-      ),
-  );
+  const ids = new Set(product.comparisonEvidenceIds);
   return product.evidence.filter(
     (e) =>
       ids.has(e.id) &&
