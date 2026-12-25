@@ -580,12 +580,6 @@ function materializeExpandedRelease(
     );
   }
   const embedded = extractAnthropicReleaseCharts(page.text);
-  const percentMetric = {
-    id: 'accuracy',
-    name: 'Accuracy',
-    unit: 'percent',
-    higherIsBetter: true,
-  } as const;
   const definitions: Omit<AnthropicChartDefinition, 'key'>[] = isSonnet
     ? [
         {
@@ -615,7 +609,7 @@ function materializeExpandedRelease(
           benchmarkId: 'humanitys-last-exam',
           benchmarkVersion: null,
           benchmarkMarker: "Humanity's Last Exam",
-          metric: percentMetric,
+          metric: CHARTS[1]!.metric,
           series: {
             f51tools: SERIES_MODELS.fable51!,
             f51notools: SERIES_MODELS.fable51!,
