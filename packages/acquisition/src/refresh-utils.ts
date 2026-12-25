@@ -141,14 +141,19 @@ export const writeSourceSnapshot = async (
   evidence: EvidenceRecord[],
   candidates: CandidateResult[],
   validationReport: () => string,
-  { costs }: { costs?: CostRecord[] } = {},
+  {
+    costs,
+    prettyCandidates = false,
+  }: { costs?: CostRecord[]; prettyCandidates?: boolean } = {},
 ): Promise<void> => {
   await mkdir(directory, { recursive: true });
   await writeMetadataJson(join(directory, 'manifest.json'), manifest);
   await writeMetadataJson(join(directory, 'evidence-index.json'), evidence);
   await writeFile(
     join(directory, 'candidates.json'),
-    deterministicJson(candidates),
+    (prettyCandidates ? prettyDeterministicJson : deterministicJson)(
+      candidates,
+    ),
   );
   if (costs)
     await writeFile(

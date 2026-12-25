@@ -1,4 +1,3 @@
-import { writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 import { rootArgument } from './cli-options.js';
@@ -14,11 +13,10 @@ import {
 } from './arc-prize-materializer.js';
 import {
   captureArtifact,
-  prettyDeterministicJson,
-  writeMetadataJson,
   previousSnapshotValue,
   readOptionalSnapshotComparison,
   snapshotDeltaMarkdown,
+  writeSourceSnapshot,
 } from './refresh-utils.js';
 
 const SOURCE_ID = 'arc-prize';
@@ -197,25 +195,14 @@ async function main() {
     page.record,
   ].toSorted((left, right) => left.requestUrl.localeCompare(right.requestUrl));
 
-  await Promise.all([
-    writeMetadataJson(
-      join(sourceDirectory, 'evidence-index.json'),
-      evidenceRecords,
-    ),
-    writeFile(
-      join(sourceDirectory, 'candidates.json'),
-      prettyDeterministicJson(result.candidates),
-    ),
-    writeFile(
-      join(sourceDirectory, 'costs.json'),
-      prettyDeterministicJson(result.costs),
-    ),
-    writeFile(
-      join(sourceDirectory, 'validation-report.md'),
-      `${result.validationReport.trimEnd()}\n\n${delta}`,
-    ),
-    writeMetadataJson(join(sourceDirectory, 'manifest.json'), manifest),
-  ]);
+  await writeSourceSnapshot(
+    sourceDirectory,
+    manifest,
+    evidenceRecords,
+    result.candidates,
+    () => `${result.validationReport.trimEnd()}\n\n${delta}`,
+    { costs: result.costs, prettyCandidates: true },
+  );
 
   console.log(
     JSON.stringify({
