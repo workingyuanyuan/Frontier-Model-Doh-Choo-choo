@@ -299,30 +299,22 @@ export function resolveModel(
   // display name still belongs to the superseded build.
   const dated =
     currentBuildCanonicalId(rawName) ?? currentBuildCanonicalId(clean);
-  if (dated !== null) {
-    const datedEffort = parseEffort(rawName) ?? fieldEffort;
-    const datedSuffix = sourceId === 'epoch-ai' ? 'epoch-inspect' : 'aa-index';
-    return {
-      canonicalModelId: dated,
-      profileId: `${dated}${datedEffort ? `-${datedEffort}` : ''}-${datedSuffix}`,
-      rawName,
-    };
-  }
-  const model =
-    modelAliasIndex.get(slugify(rawName)) ??
-    modelAliasIndex.get(slugify(clean));
-  if (model) {
+  const modelId =
+    dated ??
+    modelAliasIndex.get(slugify(rawName))?.modelId ??
+    modelAliasIndex.get(slugify(clean))?.modelId;
+  if (modelId) {
     const effort = parseEffort(rawName) ?? fieldEffort;
     const suffix = sourceId === 'epoch-ai' ? 'epoch-inspect' : 'aa-index';
     const effortPart = effort
       ? `-${effort}`
-      : sourceId === 'epoch-ai'
+      : sourceId === 'epoch-ai' && dated === null
         ? '-default'
         : '';
-    const profileId = `${model.modelId}${effortPart}-${suffix}`;
+    const profileId = `${modelId}${effortPart}-${suffix}`;
 
     return {
-      canonicalModelId: model.modelId,
+      canonicalModelId: modelId,
       profileId,
       rawName,
     };
