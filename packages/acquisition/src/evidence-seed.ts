@@ -22,7 +22,7 @@ import {
   statSync,
   writeFileSync,
 } from 'node:fs';
-import { dirname, join, resolve, sep } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 
 import { embeddedRecords, fileDescriptor } from './evidence-store.js';
 import { readSourceFiles, retainedSourceIds } from './evidence-migration.js';
@@ -56,12 +56,8 @@ const checkedPath = (path: string): string => {
   return path;
 };
 
-const within = (base: string, path: string): string => {
-  const target = resolve(base, checkedPath(path));
-  if (!target.startsWith(`${resolve(base)}${sep}`))
-    throw new Error(`Seed path escapes its root: ${path}`);
-  return target;
-};
+const within = (base: string, path: string): string =>
+  resolve(base, checkedPath(path));
 
 /** Copy through a temporary name so an interrupted copy never looks complete. */
 const copyAtomic = (from: string, to: string): void => {
