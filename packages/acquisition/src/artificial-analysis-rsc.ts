@@ -1193,11 +1193,6 @@ const rowPriority = (
 };
 
 /**
- * Where a human can verify this row. A detail page only shows its own model, so
- * a row observed on a foreign detail payload points at that row's own model
- * page instead of the page it happened to be parsed from.
- */
-/**
  * Where a human can verify this row.
  *
  * An evaluation page renders only the default variant of each model, so a
