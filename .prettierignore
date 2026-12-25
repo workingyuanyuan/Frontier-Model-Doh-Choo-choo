@@ -18,12 +18,6 @@ data/sources/*/validation-report.md
 # them dominated `pnpm format` in CI.
 docs/**/*.json
 
-# Generated row-by-row listings of one refresh, as Markdown tables of up to
-# 0.9 MB. The same reason applies: aligning these tables was over 90% of the
-# time `pnpm format` took.
-docs/refresh/*effort-inferences.md
-docs/refresh/2026-09-06-deltas.md
-
 # Byte-for-byte copies of artifacts entries used by the materializer tests.
 # Reformatting them would change the bytes the tests parse and break the link
 # back to the SHA-256 each filename records.
