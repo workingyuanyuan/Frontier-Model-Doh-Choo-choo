@@ -1,15 +1,11 @@
-import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { rootArgument } from './cli-options.js';
-import {
-  SourceManifestSchema,
-  deterministicJson,
-} from '@llm-bench/benchmark-data';
+import { SourceManifestSchema } from '@llm-bench/benchmark-data';
 import {
   FRONTIER_SWE_PAGE_URL,
   materializeFrontierSwe,
 } from './frontier-swe-materializer.js';
-import { captureArtifact, writeMetadataJson } from './refresh-utils.js';
+import { captureArtifact, writeSourceSnapshot } from './refresh-utils.js';
 
 async function main() {
   const root = rootArgument();
@@ -60,18 +56,12 @@ async function main() {
     ],
   });
   const directory = join(root, 'data', 'sources', 'frontier-swe');
-  await mkdir(directory, { recursive: true });
-  await writeMetadataJson(join(directory, 'manifest.json'), manifest);
-  await writeMetadataJson(join(directory, 'evidence-index.json'), [
-    page.record,
-  ]);
-  await writeFile(
-    join(directory, 'candidates.json'),
-    deterministicJson(result.candidates),
-  );
-  await writeFile(
-    join(directory, 'validation-report.md'),
-    result.validationReport,
+  await writeSourceSnapshot(
+    directory,
+    manifest,
+    [page.record],
+    result.candidates,
+    () => result.validationReport,
   );
   console.log(
     JSON.stringify({
