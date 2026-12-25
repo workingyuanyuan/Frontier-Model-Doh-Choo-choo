@@ -10,6 +10,7 @@ import {
 import {
   asRecord,
   normalizeSourceEffort,
+  profileIdFor,
   resolveCatalogModel,
   slugify,
   withCurrentIdentity,
@@ -213,12 +214,6 @@ export function extractFrontierCodeTopTen(
 // when this model has multiple distinct options in this benchmark version.
 // Singleton "none", "na", and other non-policy keys stay unlabelled. The raw
 // key stays in IDs and provenance locators for scores and costs.
-const profileIdFor = (
-  canonicalModelId: string | null,
-  effort: string | null,
-): string | null =>
-  canonicalModelId && effort ? `${canonicalModelId}-${slugify(effort)}` : null;
-
 /** Product effort of a raw FrontierCode effort key among a model's keys. */
 const sourceEffort = (
   rawEffort: string,

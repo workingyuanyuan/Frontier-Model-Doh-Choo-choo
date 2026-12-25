@@ -634,6 +634,13 @@ export function parseCsv(text: string): string[][] {
   return rows;
 }
 
+/** `<model>-<effort>`, or null while either part is unknown. */
+export const profileIdFor = (
+  canonicalModelId: string | null,
+  effort: string | null,
+): string | null =>
+  canonicalModelId && effort ? `${canonicalModelId}-${slugify(effort)}` : null;
+
 export const asRecord = (value: unknown): Record<string, unknown> | null =>
   typeof value === 'object' && value !== null && !Array.isArray(value)
     ? (value as Record<string, unknown>)

@@ -14,6 +14,7 @@ import {
 
 import {
   normalizeSourceEffort,
+  profileIdFor,
   resolveCatalogModel,
   slugify,
   stripTrailingConfiguration,
@@ -576,12 +577,6 @@ const parseEffort = (
     recognized: true,
   };
 };
-
-const profileIdFor = (
-  canonicalModelId: string | null,
-  effort: string | null,
-): string | null =>
-  canonicalModelId && effort ? `${canonicalModelId}-${slugify(effort)}` : null;
 
 interface ParsedEntry {
   candidate: CandidateResult;

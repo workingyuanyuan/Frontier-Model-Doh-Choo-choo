@@ -7,6 +7,7 @@ import {
 } from '@llm-bench/benchmark-data';
 
 import {
+  profileIdFor,
   resolveCatalogModel,
   slugify,
   stripTrailingConfiguration,
@@ -65,12 +66,6 @@ export interface MaterializeArcPrizeResult {
   unresolvedRowsCount: number;
   unresolvedModels: string[];
 }
-
-const profileIdFor = (
-  canonicalModelId: string | null,
-  effort: string | null,
-): string | null =>
-  canonicalModelId && effort ? `${canonicalModelId}-${slugify(effort)}` : null;
 
 const LEGAL_EFFORT_TIERS = new Set([
   'max',
