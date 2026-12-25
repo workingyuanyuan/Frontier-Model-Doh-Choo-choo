@@ -15,6 +15,7 @@ import {
   APPROVED_VALS_BENCHMARKS,
   COMPOSITE_VALS_SLUGS,
 } from './vals-materializer.js';
+import { SURGE_PERCENT_LEADERBOARDS } from './surge-percent-leaderboard-specs.js';
 import { acquisitionClient } from './safe-network.js';
 import {
   readJson as json,
@@ -113,39 +114,21 @@ const SURGE_ADAPTERS = {
     sourceId: 'surge-complex-constraints',
     benchmarkId: 'complex-constraints',
   },
-  'enterprisebench-corecraft': {
-    sourceId: 'surge-corecraft',
-    benchmarkId: 'enterprisebench-corecraft',
-  },
   'riemann-bench': {
     sourceId: 'surge-riemann',
     benchmarkId: 'riemann-bench',
-  },
-  'dayjob-finance': {
-    sourceId: 'surge-dayjob-finance',
-    benchmarkId: 'dayjob-finance',
-  },
-  'dayjob-healthcare': {
-    sourceId: 'surge-dayjob-healthcare',
-    benchmarkId: 'dayjob-healthcare',
-  },
-  'dayjob-tax': {
-    sourceId: 'surge-dayjob-tax',
-    benchmarkId: 'dayjob-tax',
-  },
-  'dayjob-law': {
-    sourceId: 'surge-dayjob-law',
-    benchmarkId: 'dayjob-law',
-  },
-  'dayjob-accounting': {
-    sourceId: 'surge-dayjob-accounting',
-    benchmarkId: 'dayjob-accounting',
   },
   'gdp-xlsx': {
     sourceId: 'surge-gdp-xlsx',
     benchmarkId: 'gdp-xlsx',
   },
-} as const;
+  ...Object.fromEntries(
+    Object.values(SURGE_PERCENT_LEADERBOARDS).map((spec) => [
+      spec.benchmarkId,
+      spec,
+    ]),
+  ),
+};
 const isSurgeSource = (sourceId: string): boolean =>
   Object.values(SURGE_ADAPTERS).some(
     (adapter) => adapter.sourceId === sourceId,
