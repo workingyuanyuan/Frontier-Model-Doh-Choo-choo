@@ -6,13 +6,6 @@
       "env": ["NEXT_PUBLIC_BASE_PATH"],
       "outputs": [".next/**", "out/**", "dist/**"]
     },
-    "dev": {
-      "cache": false,
-      "persistent": true
-    },
-    "lint": {
-      "dependsOn": ["^lint"]
-    },
     "test": {
       "dependsOn": ["^build"],
       "passThroughEnv": ["FC_SEED", "FC_NUM_RUNS"],
