@@ -10,8 +10,7 @@
  *   refuses paths that leave the root through one.
  * - The evidence store starts empty and `evidence init` registers the
  *   worktree's own source snapshots, which is all that the source commands and
- *   `data:release` read. The main store's history is over 10 GB; copying and
- *   checking it took about ten minutes per worktree.
+ *   `data:release` read. Checking the main store's history takes minutes.
  * - `--with-history` copies that store too, for `pnpm evidence` queries on
  *   earlier captures and snapshots. It uses SQLite's online backup, never a
  *   hard link: two checkouts writing one database file through their own WAL

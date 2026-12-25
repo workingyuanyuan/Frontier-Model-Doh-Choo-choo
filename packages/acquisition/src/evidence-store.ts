@@ -22,6 +22,17 @@ import {
   type EvidenceRecord,
 } from '@llm-bench/benchmark-data';
 
+import {
+  CONTENT_TABLES,
+  contentIndex,
+  contentText,
+  digest,
+  hashReferences,
+  readSnapshotFiles,
+  writeSnapshotFile,
+  type ContentRow,
+} from './evidence-contents.js';
+
 export interface EvidenceProvenance {
   kind: string;
   revision?: string;
@@ -83,17 +94,19 @@ export interface VerificationIssue {
 export interface VerifyOptions {
   /**
    * Read and refresh the verification cache beside the database. With a
-   * usable cache the check is incremental: SQLite runs `quick_check` on every
-   * table except the two large snapshot tables, blobs whose file signature is
-   * unchanged are not hashed again, and only snapshots that SQL wrote since
-   * the last passing check (counted by triggers) are decoded. Byte-level damage that bypasses SQL, and structural damage in
-   * the snapshot tables, wait for the full check, which runs when there is
-   * no usable cache, the schema changed, or the last full check is older
-   * than FULL_VERIFY_INTERVAL_MS.
+   * usable cache the check is incremental: SQLite runs `quick_check`, blobs
+   * whose file signature is unchanged are not hashed again, and only the
+   * snapshots and file contents that SQL wrote since the last passing check
+   * (counted by triggers) are decoded. Byte-level damage that bypasses SQL
+   * waits for the full check, which runs when there is no usable cache, the
+   * schema changed, or the last full check is older than
+   * FULL_VERIFY_INTERVAL_MS.
    */
   cache?: boolean;
   /** Run the full check even when the cache is usable. */
   full?: boolean;
+  /** Skip the raw files: the upgrade changes only the database. */
+  databaseOnly?: boolean;
   /** Clock override for tests. */
   now?: number;
 }
@@ -109,7 +122,6 @@ export interface VerificationReport {
 interface SnapshotRow {
   id: string;
   source_id: string;
-  files: string;
   provenance: string;
   created_at: string | null;
   digest: string;
@@ -126,44 +138,51 @@ interface BackupManifest {
   unknown: Array<{ hash: string; path: string }>;
 }
 
-const SCHEMA_VERSION = 3;
-const VERIFY_CACHE_VERSION = 3;
+const SCHEMA_VERSION = 4;
+const VERIFY_CACHE_VERSION = 4;
 /**
- * Every SQL write to the rows a snapshot check reads bumps that snapshot's
- * counter, so an incremental verify finds changed snapshots without reading
- * the gigabytes of unchanged ones. The counters can only grow, so an edit
- * cannot be hidden by resetting one. Verify requires these exact texts:
- * changing any of them needs a schema migration that recreates the triggers.
+ * Every SQL write to the rows a snapshot or content check reads bumps that
+ * snapshot's or content's counter, so an incremental verify finds what changed
+ * without reading the rest. The counters can only grow, so an edit cannot be
+ * hidden by resetting one. Verify requires these exact texts: changing any of
+ * them needs a schema migration that recreates the triggers.
  */
-const bumpSnapshot = (id: string) =>
-  `INSERT INTO snapshot_changes(snapshot_id,n) VALUES(${id},1) ON CONFLICT(snapshot_id) DO UPDATE SET n=n+1;`;
-const SNAPSHOT_CHANGE_TRIGGERS: Record<string, string> = Object.fromEntries(
+const CHANGE_TRIGGERS: Record<string, string> = Object.fromEntries(
   (
     [
-      ['snapshots', 'id'],
-      ['snapshot_refs', 'snapshot_id'],
+      ['snapshot_changes', 'snapshot_id', 'snapshots', 'id'],
+      ['snapshot_changes', 'snapshot_id', 'snapshot_files', 'snapshot_id'],
+      ['content_changes', 'content_id', 'contents', 'id'],
+      ['content_changes', 'content_id', 'content_hashes', 'content_id'],
+      ['content_changes', 'content_id', 'content_models', 'content_id'],
     ] as const
-  ).flatMap(([table, column]) => [
-    [
-      `${table}_count_insert`,
-      `CREATE TRIGGER ${table}_count_insert AFTER INSERT ON ${table} BEGIN ${bumpSnapshot(`NEW.${column}`)} END`,
-    ],
-    [
-      `${table}_count_update`,
-      `CREATE TRIGGER ${table}_count_update AFTER UPDATE ON ${table} BEGIN ${bumpSnapshot(`OLD.${column}`)} ${bumpSnapshot(`NEW.${column}`)} END`,
-    ],
-    [
-      `${table}_count_delete`,
-      `CREATE TRIGGER ${table}_count_delete AFTER DELETE ON ${table} BEGIN ${bumpSnapshot(`OLD.${column}`)} END`,
-    ],
-  ]),
+  ).flatMap(([counters, key, table, column]) => {
+    const bump = (row: 'OLD' | 'NEW') =>
+      `INSERT INTO ${counters}(${key},n) VALUES(${row}.${column},1) ON CONFLICT(${key}) DO UPDATE SET n=n+1;`;
+    return [
+      [
+        `${table}_count_insert`,
+        `CREATE TRIGGER ${table}_count_insert AFTER INSERT ON ${table} BEGIN ${bump('NEW')} END`,
+      ],
+      [
+        `${table}_count_update`,
+        `CREATE TRIGGER ${table}_count_update AFTER UPDATE ON ${table} BEGIN ${bump('OLD')} ${bump('NEW')} END`,
+      ],
+      [
+        `${table}_count_delete`,
+        `CREATE TRIGGER ${table}_count_delete AFTER DELETE ON ${table} BEGIN ${bump('OLD')} END`,
+      ],
+      [
+        `${counters}_no_delete`,
+        `CREATE TRIGGER ${counters}_no_delete BEFORE DELETE ON ${counters} BEGIN SELECT RAISE(ABORT,'change counters only grow'); END`,
+      ],
+      [
+        `${counters}_only_grow`,
+        `CREATE TRIGGER ${counters}_only_grow BEFORE UPDATE ON ${counters} WHEN NEW.n <= OLD.n OR NEW.${key} IS NOT OLD.${key} BEGIN SELECT RAISE(ABORT,'change counters only grow'); END`,
+      ],
+    ];
+  }),
 );
-SNAPSHOT_CHANGE_TRIGGERS.snapshot_changes_no_delete =
-  "CREATE TRIGGER snapshot_changes_no_delete BEFORE DELETE ON snapshot_changes BEGIN SELECT RAISE(ABORT,'snapshot change counters only grow'); END";
-SNAPSHOT_CHANGE_TRIGGERS.snapshot_changes_only_grow =
-  "CREATE TRIGGER snapshot_changes_only_grow BEFORE UPDATE ON snapshot_changes WHEN NEW.n <= OLD.n OR NEW.snapshot_id IS NOT OLD.snapshot_id BEGIN SELECT RAISE(ABORT,'snapshot change counters only grow'); END";
-/** Too large to walk on every run; the full check covers them. */
-const FULL_CHECK_ONLY_TABLES = new Set(['snapshots', 'snapshot_refs']);
 /** Silent disk corruption only shows up in a full check; bound its age. */
 export const FULL_VERIFY_INTERVAL_MS = 7 * 24 * 60 * 60 * 1000;
 interface VerifyCache {
@@ -175,8 +194,9 @@ interface VerifyCache {
   database: string;
   fullAt: string;
   blobs: Record<string, { hash: string; signature: string }>;
-  /** Each snapshot's change counter when it last passed. */
+  /** Each snapshot's and content's change counter when it last passed. */
   snapshots: Record<string, number>;
+  contents: Record<string, number>;
 }
 /** Changes whenever the file is rewritten, replaced, resized or touched. */
 const fileSignature = (path: string): { signature: string; size: bigint } => {
@@ -186,8 +206,6 @@ const fileSignature = (path: string): { signature: string; size: bigint } => {
     size: info.size,
   };
 };
-const digest = (bytes: string | Uint8Array): string =>
-  `sha256:${createHash('sha256').update(bytes).digest('hex')}`;
 const fileDescriptor = (path: string): { sha256: string; bytes: number } => {
   const fd = openSync(path, 'r');
   const hash = createHash('sha256');
@@ -229,8 +247,6 @@ const canonical = (value: unknown): string => {
   return JSON.stringify(normalize(value)) ?? 'null';
 };
 const parse = <T>(value: string): T => JSON.parse(value) as T;
-const validHash = (value: unknown): value is string =>
-  typeof value === 'string' && /^sha256:[a-f0-9]{64}$/.test(value);
 const portable = (path: string): string => path.split(sep).join('/');
 const safeRelative = (path: string): string => {
   if (
@@ -293,30 +309,6 @@ const sourceName = (sourceId: string): string => {
     throw new Error(`Invalid source ID: ${sourceId}`);
   return sourceId;
 };
-const referenceValues = (
-  files: Record<string, string>,
-): Array<{ file: string; pointer: string; hash: string }> => {
-  const refs: Array<{ file: string; pointer: string; hash: string }> = [];
-  const walk = (file: string, value: unknown, pointer: string): void => {
-    if (validHash(value)) {
-      refs.push({ file, pointer, hash: value });
-      return;
-    }
-    if (Array.isArray(value))
-      value.forEach((item, index) => walk(file, item, `${pointer}/${index}`));
-    else if (value && typeof value === 'object')
-      for (const [key, item] of Object.entries(value)) {
-        walk(
-          file,
-          item,
-          `${pointer}/${key.replaceAll('~', '~0').replaceAll('/', '~1')}`,
-        );
-      }
-  };
-  for (const [file, contents] of Object.entries(files))
-    if (file.endsWith('.json')) walk(file, JSON.parse(contents), '');
-  return refs;
-};
 export const embeddedRecords = (
   files: Record<string, string>,
 ): EvidenceRecord[] => {
@@ -338,31 +330,30 @@ export const embeddedRecords = (
     if (file.endsWith('.json')) walk(JSON.parse(contents));
   return [...records.values()];
 };
-const modelsIn = (files: Record<string, string>): string[] => {
-  const models = new Set<string>();
-  const walk = (value: unknown): void => {
-    if (Array.isArray(value)) value.forEach(walk);
-    else if (value && typeof value === 'object')
-      for (const [key, item] of Object.entries(value)) {
-        if (
-          (key === 'canonicalModelId' ||
-            key === 'modelId' ||
-            key === 'rawName') &&
-          typeof item === 'string'
-        )
-          models.add(item);
-        walk(item);
-      }
-  };
-  for (const [file, contents] of Object.entries(files))
-    if (file.endsWith('.json')) walk(JSON.parse(contents));
-  return [...models].sort();
-};
-const snapshotIdentity = (
+/**
+ * A snapshot's ID, the hash of `canonical({ files, provenance, sourceId })`,
+ * and the hash of `canonical(files)`. The files run to megabytes, so they are
+ * serialized once for both.
+ */
+const snapshotHashes = (
   sourceId: string,
   files: Record<string, string>,
   provenance: EvidenceProvenance,
-): string => digest(canonical({ sourceId, files, provenance }));
+): { id: string; digest: string } => {
+  const body = Buffer.from(canonical(files));
+  const id = createHash('sha256')
+    .update('{"files":')
+    .update(body)
+    .update(
+      `,"provenance":${canonical(provenance)},"sourceId":${canonical(sourceId)}}`,
+    )
+    .digest('hex');
+  return { id: `sha256:${id}`, digest: digest(body) };
+};
+
+/** References and models count only in files named `.json`. */
+const JSON_FILE = "f.file GLOB '*.json'";
+const SNAPSHOTS_WITH_MODEL = `SELECT f.snapshot_id FROM content_models m JOIN snapshot_files f ON f.content_id=m.content_id WHERE m.model=? AND ${JSON_FILE}`;
 
 /** SQLite owns acquisition history; source JSON files remain portable projections. */
 export class EvidenceStore {
@@ -424,42 +415,34 @@ export class EvidenceStore {
         throw new Error(
           `Evidence store schema ${version} is newer than supported schema ${SCHEMA_VERSION}`,
         );
-      if (version < 1)
-        this.db.exec(`
+      if (version === SCHEMA_VERSION) return;
+      if (version > 0)
+        throw new Error(
+          `Evidence store schema ${version} must be converted to schema ${SCHEMA_VERSION} first: run \`pnpm evidence upgrade\` (docs/EVIDENCE_STORE.md)`,
+        );
+      this.db.exec(`
         CREATE TABLE blobs (hash TEXT NOT NULL, path TEXT NOT NULL, size INTEGER, PRIMARY KEY(hash,path));
         CREATE TABLE captures (seq INTEGER PRIMARY KEY AUTOINCREMENT, id TEXT NOT NULL UNIQUE, hash TEXT NOT NULL,
           source_id TEXT NOT NULL, retrieved_at TEXT NOT NULL, record TEXT NOT NULL, http TEXT NOT NULL, provenance TEXT NOT NULL);
         CREATE INDEX captures_source_time ON captures(source_id,retrieved_at,seq);
         CREATE INDEX captures_hash ON captures(hash);
         CREATE TABLE snapshots (seq INTEGER PRIMARY KEY AUTOINCREMENT, id TEXT NOT NULL UNIQUE, source_id TEXT NOT NULL,
-          created_at TEXT, imported_at TEXT NOT NULL, files TEXT NOT NULL, provenance TEXT NOT NULL, digest TEXT NOT NULL);
+          created_at TEXT, imported_at TEXT NOT NULL, provenance TEXT NOT NULL, digest TEXT NOT NULL);
         CREATE INDEX snapshots_source_time ON snapshots(source_id,created_at,seq);
-        CREATE TABLE snapshot_refs (snapshot_id TEXT NOT NULL REFERENCES snapshots(id), hash TEXT NOT NULL, file TEXT NOT NULL,
-          pointer TEXT NOT NULL, PRIMARY KEY(snapshot_id,file,pointer));
-        CREATE INDEX snapshot_refs_hash ON snapshot_refs(hash);
-        CREATE TABLE snapshot_models (snapshot_id TEXT NOT NULL REFERENCES snapshots(id), model TEXT NOT NULL, PRIMARY KEY(snapshot_id,model));
+        ${CONTENT_TABLES}
         CREATE TABLE current_snapshots (source_id TEXT PRIMARY KEY, snapshot_id TEXT NOT NULL REFERENCES snapshots(id));
         CREATE TABLE processes (key TEXT PRIMARY KEY, source_id TEXT NOT NULL, inputs TEXT NOT NULL, parser_version TEXT NOT NULL,
           config TEXT NOT NULL, snapshot_id TEXT NOT NULL REFERENCES snapshots(id));
         CREATE TABLE export_journal (id TEXT PRIMARY KEY, snapshot_id TEXT NOT NULL REFERENCES snapshots(id), destination TEXT NOT NULL,
           state TEXT NOT NULL CHECK(state IN ('pending','complete')));
-        PRAGMA user_version=1;
-      `);
-      if (version < 2)
-        this.db.exec(`
         CREATE TABLE attempts (seq INTEGER PRIMARY KEY AUTOINCREMENT, id TEXT NOT NULL UNIQUE, source_id TEXT NOT NULL, retrieved_at TEXT NOT NULL, request_url TEXT NOT NULL, error TEXT NOT NULL, status INTEGER);
         CREATE INDEX attempts_source_time ON attempts(source_id,retrieved_at,seq);
         CREATE TABLE source_updates (id TEXT PRIMARY KEY, owner_pid INTEGER NOT NULL, owner_identity TEXT NOT NULL, baselines TEXT NOT NULL, state TEXT NOT NULL CHECK(state IN ('pending','complete','aborted')));
-        PRAGMA user_version=2;
+        CREATE TABLE snapshot_changes (snapshot_id TEXT PRIMARY KEY, n INTEGER NOT NULL) WITHOUT ROWID;
+        CREATE TABLE content_changes (content_id INTEGER PRIMARY KEY, n INTEGER NOT NULL);
       `);
-      if (version < 3) {
-        this.db.exec(
-          'CREATE TABLE snapshot_changes (snapshot_id TEXT PRIMARY KEY, n INTEGER NOT NULL) WITHOUT ROWID',
-        );
-        for (const sql of Object.values(SNAPSHOT_CHANGE_TRIGGERS))
-          this.db.exec(sql);
-        this.db.exec('PRAGMA user_version=3');
-      }
+      for (const sql of Object.values(CHANGE_TRIGGERS)) this.db.exec(sql);
+      this.db.exec(`PRAGMA user_version=${SCHEMA_VERSION}`);
     });
   }
 
@@ -600,7 +583,11 @@ export class EvidenceStore {
     const normalized = normalizeFiles(files);
     if (!provenance.kind)
       throw new Error('Snapshot provenance kind is required');
-    const id = snapshotIdentity(sourceId, normalized, provenance);
+    const { id, digest: filesDigest } = snapshotHashes(
+      sourceId,
+      normalized,
+      provenance,
+    );
     const evidence = embeddedRecords(normalized);
     const createdAt =
       provenance.createdAt ??
@@ -641,40 +628,21 @@ export class EvidenceStore {
       }
       const inserted = this.db
         .prepare(
-          'INSERT OR IGNORE INTO snapshots(id,source_id,created_at,imported_at,files,provenance,digest) VALUES(?,?,?,?,?,?,?)',
+          'INSERT OR IGNORE INTO snapshots(id,source_id,created_at,imported_at,provenance,digest) VALUES(?,?,?,?,?,?)',
         )
         .run(
           id,
           sourceId,
           createdAt,
           new Date().toISOString(),
-          canonical(normalized),
           canonical(provenance),
-          digest(canonical(normalized)),
+          filesDigest,
         );
       if (!Number(inserted.changes)) return;
-      for (const ref of referenceValues(normalized))
-        this.db
-          .prepare(
-            'INSERT INTO snapshot_refs(snapshot_id,hash,file,pointer) VALUES(?,?,?,?)',
-          )
-          .run(id, ref.hash, ref.file, ref.pointer);
-      for (const model of modelsIn(normalized))
-        this.db
-          .prepare('INSERT INTO snapshot_models(snapshot_id,model) VALUES(?,?)')
-          .run(id, model);
+      for (const [file, text] of Object.entries(normalized))
+        writeSnapshotFile(this.db, id, file, text);
     });
     return id;
-  }
-
-  private decodeSnapshot(row: SnapshotRow): StoredSnapshot {
-    return {
-      id: row.id,
-      sourceId: row.source_id,
-      files: parse(row.files),
-      provenance: parse(row.provenance),
-      createdAt: row.created_at,
-    };
   }
 
   getSnapshot(id: string): StoredSnapshot {
@@ -682,15 +650,20 @@ export class EvidenceStore {
       .prepare('SELECT * FROM snapshots WHERE id=?')
       .get(id) as SnapshotRow | undefined;
     if (!row) throw new Error(`Unknown snapshot: ${id}`);
-    // Parse once: a snapshot's files run to megabytes.
-    const snapshot = this.decodeSnapshot(row);
-    if (
-      digest(canonical(snapshot.files)) !== row.digest ||
-      snapshotIdentity(row.source_id, snapshot.files, snapshot.provenance) !==
-        row.id
-    ) {
+    const snapshot: StoredSnapshot = {
+      id: row.id,
+      sourceId: row.source_id,
+      files: readSnapshotFiles(this.db, id),
+      provenance: parse(row.provenance),
+      createdAt: row.created_at,
+    };
+    const expected = snapshotHashes(
+      row.source_id,
+      snapshot.files,
+      snapshot.provenance,
+    );
+    if (expected.digest !== row.digest || expected.id !== row.id)
       throw new Error(`Corrupt stored snapshot: ${id}`);
-    }
     return snapshot;
   }
 
@@ -717,15 +690,15 @@ export class EvidenceStore {
       clauses.push(
         kind === 'captures'
           ? 's.hash=?'
-          : 'EXISTS(SELECT 1 FROM snapshot_refs r WHERE r.snapshot_id=s.id AND r.hash=?)',
+          : `EXISTS(SELECT 1 FROM snapshot_files f JOIN content_hashes h ON h.content_id=f.content_id WHERE f.snapshot_id=s.id AND ${JSON_FILE} AND h.hash=?)`,
       );
       args.push(query.hash);
     }
     if (query.model) {
       clauses.push(
         kind === 'snapshots'
-          ? 'EXISTS(SELECT 1 FROM snapshot_models m WHERE m.snapshot_id=s.id AND m.model=?)'
-          : 'EXISTS(SELECT 1 FROM snapshot_refs r JOIN snapshot_models m ON m.snapshot_id=r.snapshot_id WHERE r.hash=s.hash AND m.model=?)',
+          ? `s.id IN (${SNAPSHOTS_WITH_MODEL})`
+          : `s.hash IN (SELECT h.hash FROM snapshot_files f JOIN content_hashes h ON h.content_id=f.content_id WHERE ${JSON_FILE} AND f.snapshot_id IN (${SNAPSHOTS_WITH_MODEL}))`,
       );
       args.push(query.model);
     }
@@ -810,10 +783,32 @@ export class EvidenceStore {
         : '';
     const rows = this.db
       .prepare(
-        `SELECT s.id AS snapshotId,s.source_id AS sourceId,r.file,r.pointer,r.hash FROM snapshot_refs r JOIN snapshots s ON s.id=r.snapshot_id ${current} WHERE r.hash=? ORDER BY s.seq,r.file,r.pointer`,
+        `SELECT s.id AS snapshotId,s.source_id AS sourceId,f.file,f.content_id AS contentId FROM content_hashes h JOIN snapshot_files f ON f.content_id=h.content_id JOIN snapshots s ON s.id=f.snapshot_id ${current} WHERE h.hash=? AND ${JSON_FILE} ORDER BY s.seq,f.file`,
       )
-      .all(hash);
-    return rows as unknown as EvidenceReference[];
+      .all(hash) as unknown as Array<
+      Omit<EvidenceReference, 'pointer' | 'hash'> & { contentId: number }
+    >;
+    const pointers = new Map<number, string[]>();
+    const pointersIn = (contentId: number): string[] => {
+      let found = pointers.get(contentId);
+      if (!found) {
+        found = hashReferences(contentText(this.content(contentId)))
+          .filter((ref) => ref.hash === hash)
+          .map((ref) => ref.pointer)
+          .sort((a, b) => Buffer.compare(Buffer.from(a), Buffer.from(b)));
+        pointers.set(contentId, found);
+      }
+      return found;
+    };
+    return rows.flatMap(({ contentId, ...row }) =>
+      pointersIn(contentId).map((pointer) => ({ ...row, pointer, hash })),
+    );
+  }
+
+  private content(id: number): ContentRow {
+    return this.db
+      .prepare('SELECT * FROM contents WHERE id=?')
+      .get(id) as unknown as ContentRow;
   }
 
   diffSnapshots(
@@ -1077,7 +1072,9 @@ export class EvidenceStore {
         typeof cache.blobs !== 'object' ||
         cache.blobs === null ||
         typeof cache.snapshots !== 'object' ||
-        cache.snapshots === null
+        cache.snapshots === null ||
+        typeof cache.contents !== 'object' ||
+        cache.contents === null
       )
         return null;
       return cache as VerifyCache;
@@ -1086,10 +1083,88 @@ export class EvidenceStore {
     }
   }
 
+  /**
+   * Checks stored file contents against their hash and their index rows: all
+   * of them, or with a cache those written since. `changedSnapshots` use a
+   * content the cache does not vouch for, so they must be checked again: a
+   * content rewritten together with its hash passes here and fails there.
+   */
+  private verifyContents(cache: VerifyCache | null): {
+    issues: VerificationIssue[];
+    verified: VerifyCache['contents'];
+    changedSnapshots: Set<string>;
+  } {
+    const issues: VerificationIssue[] = [];
+    const verified: VerifyCache['contents'] = {};
+    const changedSnapshots = new Set<string>();
+    const rows = this.db
+      .prepare(
+        `SELECT c.id,c.hash,COALESCE(n.n,0) AS n,(SELECT COUNT(*) FROM snapshot_files f WHERE f.content_id=c.id) AS uses,EXISTS(SELECT 1 FROM snapshot_files f WHERE f.content_id=c.id AND ${JSON_FILE}) AS json FROM contents c LEFT JOIN content_changes n ON n.content_id=c.id ORDER BY c.id`,
+      )
+      .all() as unknown as Array<{
+      id: number;
+      hash: string;
+      n: number;
+      uses: number;
+      json: number;
+    }>;
+    const column = (sql: string, id: number): string =>
+      JSON.stringify(
+        this.db
+          .prepare(sql)
+          .all(id)
+          .map((row) => Object.values(row)[0])
+          .sort(),
+      );
+    const users = this.db.prepare(
+      'SELECT snapshot_id FROM snapshot_files WHERE content_id=?',
+    );
+    for (const { id, hash, n, uses, json } of rows) {
+      const issuesBefore = issues.length;
+      if (!uses)
+        issues.push({
+          kind: 'orphan-content',
+          hash,
+          message: 'No snapshot uses this stored content',
+        });
+      if (cache?.contents[id] === n) {
+        if (uses) verified[id] = n;
+        continue;
+      }
+      if (cache)
+        for (const row of users.all(id) as Array<{ snapshot_id: string }>)
+          changedSnapshots.add(row.snapshot_id);
+      try {
+        const row = this.content(id);
+        const text = contentText(row);
+        const expected = row.indexed
+          ? contentIndex(text)
+          : { hashes: [], models: [] };
+        if (
+          (json && !row.indexed) ||
+          column('SELECT hash FROM content_hashes WHERE content_id=?', id) !==
+            JSON.stringify([...expected.hashes].sort()) ||
+          column('SELECT model FROM content_models WHERE content_id=?', id) !==
+            JSON.stringify([...expected.models].sort())
+        )
+          issues.push({
+            kind: 'content-index',
+            hash,
+            message: 'Reference or model index differs from the stored content',
+          });
+      } catch (error) {
+        issues.push({ kind: 'corrupt-content', hash, message: String(error) });
+      }
+      if (issues.length === issuesBefore) verified[id] = n;
+    }
+    return { issues, verified, changedSnapshots };
+  }
+
   verify(options: VerifyOptions = {}): VerificationReport {
     const now = options.now ?? Date.now();
     const verifiedBlobs: VerifyCache['blobs'] = {};
     const verifiedSnapshots: VerifyCache['snapshots'] = {};
+    const verifiedContents: VerifyCache['contents'] = {};
     const issues: VerificationIssue[] = [];
     // One read transaction, so the counters cached below describe the same
     // database state the checks read.
@@ -1118,49 +1193,29 @@ export class EvidenceStore {
             .all() as Array<{ name: string; sql: string }>
         ).map(({ name, sql }) => [name, sql]),
       );
-      for (const [name, sql] of Object.entries(SNAPSHOT_CHANGE_TRIGGERS))
+      for (const [name, sql] of Object.entries(CHANGE_TRIGGERS))
         if (triggers.get(name) !== sql)
           issues.push({
             kind: 'sqlite',
-            message: `Snapshot change trigger ${name} is missing or altered`,
+            message: `Change trigger ${name} is missing or altered`,
           });
-      // The full check runs integrity_check over everything. A cached run
-      // runs quick_check, which skips matching index entries against their
-      // tables, on every table but the two large snapshot tables.
-      const tables = (
-        this.db
-          .prepare(
-            "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name",
-          )
-          .all() as Array<{ name: string }>
-      )
-        .map(({ name }) => name)
-        .filter((name) => !cache || !FULL_CHECK_ONLY_TABLES.has(name));
-      const integrity = cache
-        ? tables.flatMap(
-            (name) =>
-              this.db
-                .prepare(`PRAGMA quick_check("${name}")`)
-                .all() as unknown as Array<Record<string, unknown>>,
-          )
-        : (this.db.prepare('PRAGMA integrity_check').all() as unknown as Array<
-            Record<string, unknown>
-          >);
+      // A cached run's quick_check skips matching index entries against their
+      // tables.
+      const integrity = this.db
+        .prepare(`PRAGMA ${cache ? 'quick_check' : 'integrity_check'}`)
+        .all() as unknown as Array<Record<string, unknown>>;
       for (const row of integrity) {
         const [result] = Object.values(row);
         if (result !== 'ok')
           issues.push({ kind: 'sqlite', message: String(result) });
       }
-      const foreignKeys = cache
-        ? tables.flatMap((name) =>
-            this.db.prepare(`PRAGMA foreign_key_check("${name}")`).all(),
-          )
-        : this.db.prepare('PRAGMA foreign_key_check').all();
-      for (const row of foreignKeys)
+      for (const row of this.db.prepare('PRAGMA foreign_key_check').all())
         issues.push({ kind: 'foreign-key', message: canonical(row) });
-      const blobs = this.db
-        .prepare('SELECT * FROM blobs ORDER BY hash,path')
-        .all() as unknown as BlobRow[];
+      const blobs = (options.databaseOnly
+        ? []
+        : this.db
+            .prepare('SELECT * FROM blobs ORDER BY hash,path')
+            .all()) as unknown as BlobRow[];
       let unknown = 0;
       for (const blob of blobs) {
         try {
@@ -1211,6 +1266,9 @@ export class EvidenceStore {
           });
         }
       }
+      const contents = this.verifyContents(cache);
+      issues.push(...contents.issues);
+      Object.assign(verifiedContents, contents.verified);
       const counters = new Map(
         (
           this.db
@@ -1221,78 +1279,38 @@ export class EvidenceStore {
       const snapshots = this.db
         .prepare('SELECT id FROM snapshots ORDER BY seq')
         .all() as unknown as Array<{ id: string }>;
-      if (cache) {
-        // A snapshot deleted since the last check must not leave references.
-        const existing = new Set(snapshots.map(({ id }) => id));
-        const orphan = this.db.prepare(
-          'SELECT 1 FROM snapshot_refs WHERE snapshot_id=? LIMIT 1',
-        );
-        for (const [id, counter] of counters)
-          if (
-            !existing.has(id) &&
-            cache.snapshots[id] !== counter &&
-            orphan.get(id)
-          )
-            issues.push({
-              kind: 'foreign-key',
-              snapshotId: id,
-              message: 'References remain for a deleted snapshot',
-            });
-      }
+      const cited = this.db.prepare(
+        "SELECT f.file,h.hash FROM snapshot_files f JOIN content_hashes h ON h.content_id=f.content_id WHERE f.snapshot_id=? AND f.file IN ('candidates.json','costs.json')",
+      );
       for (const { id } of snapshots) {
         const counter = counters.get(id) ?? 0;
-        if (cache?.snapshots[id] === counter) {
+        if (
+          cache?.snapshots[id] === counter &&
+          !contents.changedSnapshots.has(id)
+        ) {
           verifiedSnapshots[id] = counter;
           continue;
         }
         const issuesBefore = issues.length;
         try {
-          const snapshot = this.getSnapshot(id);
-          const expected = referenceValues(snapshot.files);
-          // Compare as sorted keys: a snapshot holds thousands of references.
-          const key = (ref: Record<string, unknown>) =>
-            JSON.stringify([
-              String(ref.file),
-              String(ref.pointer),
-              String(ref.hash),
-            ]);
-          const actual = this.db
-            .prepare(
-              'SELECT file,pointer,hash FROM snapshot_refs WHERE snapshot_id=?',
-            )
-            .all(id)
-            .map(key)
-            .sort();
-          const wanted = expected.map(key).sort();
-          if (
-            wanted.length !== actual.length ||
-            wanted.some((item, index) => item !== actual[index])
-          )
-            issues.push({
-              kind: 'snapshot-references',
-              snapshotId: id,
-              message:
-                'Reference index differs from immutable snapshot contents',
-            });
-          const index = snapshot.files['evidence-index.json']
-            ? EvidenceRecordSchema.array().parse(
-                JSON.parse(snapshot.files['evidence-index.json']),
-              )
-            : [];
-          const indexed = new Set(index.map((record) => record.id));
-          for (const ref of expected)
-            if (
-              ['candidates.json', 'costs.json'].includes(ref.file) &&
-              !indexed.has(ref.hash)
-            ) {
+          const { files } = this.getSnapshot(id);
+          const indexed = new Set(
+            EvidenceRecordSchema.array()
+              .parse(JSON.parse(files['evidence-index.json'] ?? '[]'))
+              .map((record) => record.id),
+          );
+          for (const { file, hash } of cited.all(id) as Array<{
+            file: string;
+            hash: string;
+          }>)
+            if (!indexed.has(hash))
               issues.push({
                 kind: 'unindexed-reference',
                 snapshotId: id,
-                hash: ref.hash,
-                path: ref.file,
-                message: `Reference ${ref.pointer} has no evidence-index record`,
+                hash,
+                path: file,
+                message: 'Cited hash has no evidence-index record',
               });
-            }
         } catch (error) {
           issues.push({
             kind: 'corrupt-snapshot',
@@ -1343,6 +1361,7 @@ export class EvidenceStore {
         fullAt: cache ? cache.fullAt : new Date(now).toISOString(),
         blobs: verifiedBlobs,
         snapshots: verifiedSnapshots,
+        contents: verifiedContents,
       };
       const temporary = `${this.verifyCachePath}.${randomUUID()}.tmp`;
       durableWrite(temporary, JSON.stringify(next));

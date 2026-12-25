@@ -6,6 +6,7 @@ import { pathToFileURL } from 'node:url';
 import { EvidenceStore, type EvidenceQuery } from './evidence-store.js';
 import { migrateEvidence } from './evidence-migration.js';
 import { exportSeed, importSeed } from './evidence-seed.js';
+import { upgradeEvidenceStore } from './evidence-upgrade.js';
 import { getWorkspaceRoot } from './refresh-utils.js';
 
 const COMMANDS = [
@@ -23,6 +24,7 @@ const COMMANDS = [
   'backup',
   'restore',
   'recover',
+  'upgrade',
   'seed-export',
   'seed-import',
 ] as const;
@@ -170,6 +172,8 @@ export function runEvidenceCommand(args: string[]): {
       store.close();
     }
   }
+  if (command === 'upgrade')
+    return { value: upgradeEvidenceStore(root, db), code: 0 };
   const store = new EvidenceStore(root, db);
   try {
     const page = <T>(rows: T[]) => ({
