@@ -122,14 +122,14 @@ const mockEvaluations = JSON.stringify([
 ]);
 
 describe('ARC Prize materializer', () => {
-  it('filters by split (v2_Semi_Private only) and display: true', () => {
-    const result = materializeArcPrize(
-      mockEvaluations,
-      mockModels,
-      mockDatasets,
-      mockContext,
-    );
+  const result = materializeArcPrize(
+    mockEvaluations,
+    mockModels,
+    mockDatasets,
+    mockContext,
+  );
 
+  it('filters by split (v2_Semi_Private only) and display: true', () => {
     expect(result.candidates).toHaveLength(5);
     expect(result.costs).toHaveLength(4); // human-panel has costPerTask: null
     expect(
@@ -149,13 +149,6 @@ describe('ARC Prize materializer', () => {
   });
 
   it('normalizes scores from 0-1 fraction to 0-100 percentage', () => {
-    const result = materializeArcPrize(
-      mockEvaluations,
-      mockModels,
-      mockDatasets,
-      mockContext,
-    );
-
     const sol = result.candidates.find((c) => c.model.rawName.includes('Sol'));
     expect(sol).toBeDefined();
     expect(sol?.rawScore).toBe(0.255);
@@ -169,13 +162,6 @@ describe('ARC Prize materializer', () => {
   });
 
   it('parses named effort tiers and resolves canonical model identity', () => {
-    const result = materializeArcPrize(
-      mockEvaluations,
-      mockModels,
-      mockDatasets,
-      mockContext,
-    );
-
     const sol = result.candidates.find((c) => c.model.rawName.includes('Sol'))!;
     expect(sol.model.canonicalModelId).toBe('openai-gpt-5-6-sol');
     expect(sol.model.profileId).toBe('openai-gpt-5-6-sol-max');
@@ -190,13 +176,6 @@ describe('ARC Prize materializer', () => {
   });
 
   it('treats token-budget parentheticals as null effort (not illegal effort profile IDs)', () => {
-    const result = materializeArcPrize(
-      mockEvaluations,
-      mockModels,
-      mockDatasets,
-      mockContext,
-    );
-
     const gemini = result.candidates.find((c) =>
       c.model.rawName.includes('Gemini 2.5 Pro'),
     )!;
@@ -213,13 +192,6 @@ describe('ARC Prize materializer', () => {
   });
 
   it('preserves unresolved models with canonicalModelId: null and profileId: null', () => {
-    const result = materializeArcPrize(
-      mockEvaluations,
-      mockModels,
-      mockDatasets,
-      mockContext,
-    );
-
     const human = result.candidates.find(
       (c) => c.model.rawName === 'Human Panel',
     )!;
@@ -230,13 +202,6 @@ describe('ARC Prize materializer', () => {
   });
 
   it('emits cost records only when costPerTask is present and numeric', () => {
-    const result = materializeArcPrize(
-      mockEvaluations,
-      mockModels,
-      mockDatasets,
-      mockContext,
-    );
-
     expect(result.costs).toHaveLength(4);
     const humanCost = result.costs.find(
       (c) => c.model.rawName === 'Human Panel',
