@@ -315,10 +315,17 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
       git(root, 'checkout', 'HEAD', '--', ...RESTORED_PATHS);
       // Only the restored snapshots need registering. Without `--no-scan`, init
       // would also hash every raw file, and none of them changed.
-      execFileSync('pnpm', ['-s', 'evidence', 'init', '--no-scan'], {
-        cwd: root,
-        stdio: ['ignore', 'ignore', 'inherit'],
-      });
+      try {
+        execFileSync('pnpm', ['-s', 'evidence', 'init', '--no-scan'], {
+          cwd: root,
+          stdio: ['ignore', 'pipe', 'inherit'],
+        });
+      } catch (error) {
+        // The command reports its error on stdout, such as an interrupted
+        // refresh that needs `pnpm evidence recover` first.
+        console.error(String(error.stdout ?? error));
+        process.exit(1);
+      }
       // Opening the store finishes any interrupted export, which rewrites files.
       const left = git(root, 'status', '--porcelain', '--', ...RESTORED_PATHS);
       if (left.trim() !== '') {

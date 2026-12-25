@@ -12,16 +12,19 @@ export async function runSourceCommand<
 >(
   root: string,
   sourceIds: readonly string[],
-  run: () => Promise<T>,
+  /** Call `recordOutput` once the files are written, before slower checks. */
+  run: (recordOutput: () => void) => Promise<T>,
 ): Promise<T> {
   const store = new EvidenceStore(root);
   const token = store.beginSourceUpdate([...sourceIds]);
   try {
-    const result = await run();
+    const recordOutput = () => store.recordSourceUpdateOutput(token);
+    const result = await run(recordOutput);
     if (result.code !== 0 || result.signal) {
       store.abortSourceUpdate(token);
       return result;
     }
+    recordOutput();
     const revision = parserRevision();
     const ids = sourceIds.map((sourceId) =>
       store.importSnapshot(sourceId, readSourceFiles(root, sourceId), {

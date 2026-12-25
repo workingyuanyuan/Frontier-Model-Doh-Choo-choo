@@ -1,10 +1,17 @@
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  mkdtempSync,
+  mkdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { DatabaseSync } from 'node:sqlite';
 import { fileURLToPath } from 'node:url';
 
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { buildArtifactRecord } from './index.js';
 import { parseEvidenceArguments, runEvidenceCommand } from './evidence-cli.js';
@@ -12,6 +19,7 @@ import { EvidenceStore } from './evidence-store.js';
 
 const roots: string[] = [];
 afterEach(() => {
+  vi.restoreAllMocks();
   for (const root of roots.splice(0))
     rmSync(root, { recursive: true, force: true });
 });
@@ -241,6 +249,46 @@ describe('evidence CLI', () => {
     expect((read.value as { content: string }).content).toContain(
       'FULL_CONTENT_SENTINEL',
     );
+  });
+
+  it('leaves an interrupted update to `recover`, never to a query', () => {
+    const { root } = fixture();
+    const file = join(root, 'data/sources/test-source/candidates.json');
+    mkdirSync(join(root, 'data/sources/test-source'), { recursive: true });
+    writeFileSync(file, '["baseline"]');
+    const store = new EvidenceStore(root);
+    const update = store.beginSourceUpdate(['test-source']);
+    writeFileSync(file, '["written"]');
+    store.recordSourceUpdateOutput(update);
+    store.close();
+    const sqlite = new DatabaseSync(store.dbPath);
+    sqlite.exec("UPDATE source_updates SET owner_identity='dead'");
+    sqlite.close();
+
+    const notices = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const run = (...args: string[]) =>
+      runEvidenceCommand([...args, '--root', root]);
+    expect(run('captures').code).toBe(0);
+    expect(notices).toHaveBeenCalledWith(
+      expect.stringContaining('pnpm evidence recover'),
+    );
+    expect(run('verify')).toMatchObject({
+      code: 2,
+      value: { issues: [{ kind: 'interrupted' }] },
+    });
+    expect(readFileSync(file, 'utf8')).toBe('["written"]');
+
+    writeFileSync(file, '["pulled"]');
+    expect(() => run('init', '--no-scan')).toThrow('--keep-files');
+    expect(() => run('recover')).toThrow('--keep-files');
+    expect(() => run('recover', '--keep-files', '--restore-baseline')).toThrow(
+      'Choose one',
+    );
+    expect(() => run('init', '--keep-files')).toThrow('belong to recover');
+    expect(readFileSync(file, 'utf8')).toBe('["pulled"]');
+    expect(run('recover', '--keep-files').code).toBe(0);
+    expect(readFileSync(file, 'utf8')).toBe('["pulled"]');
+    expect(run('verify').code).toBe(0);
   });
 
   it('keeps process cache snapshots available for reading', () => {

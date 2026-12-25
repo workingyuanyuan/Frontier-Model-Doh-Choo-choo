@@ -53,7 +53,7 @@ pnpm evidence raw --hash <sha256:digest> --start 0 --length 4096
 
 ## 取得、物化與快取
 
-沿用 [操作手冊](OPERATIONS.md#2-刷新來源) 的來源命令。共同取得介面立即寫入每次取得；來源命令執行前保存基準，成功後將完整輸出保存為 SQLite snapshot，再匯出為 JSON。失敗時還原基準；原始取得歷史仍保留。
+沿用 [操作手冊](OPERATIONS.md#2-刷新來源) 的來源命令。共同取得介面立即寫入每次取得；來源命令執行前保存基準，成功後將完整輸出保存為 SQLite snapshot，再匯出為 JSON。失敗，或在擷取中按 Ctrl+C 取消時，停止擷取並還原基準；原始取得歷史仍保留。
 
 ```bash
 pnpm data:materialize-snapshots
@@ -106,7 +106,21 @@ pnpm evidence seed-import --directory /path/to/seed
 
 `seed-export` 只複製工作樹來源快照引用的原始檔，`seed-import` 核對後寫入並執行 `init`。目錄結構、自動匯出與接手步驟見 [OPERATIONS §8](OPERATIONS.md#異機種子包) 與 [§1](OPERATIONS.md#在另一台裝置接手)。
 
-SQLite 交易保護紀錄；匯出使用可恢復的寫入紀錄。下次開啟 store 時自動完成待處理匯出，來源命令中斷則恢復基準。`recover` 執行恢復後再核對內容與引用。資料庫 `user_version` 管理 schema 版本，較新且不支援的版本會拒絕開啟。
+SQLite 交易保護紀錄；匯出使用可恢復的寫入紀錄。資料庫 `user_version` 管理 schema 版本，較新且不支援的版本會拒絕開啟。
+
+來源命令的行程若直接消失（強制結束、關機），紀錄會停在「更新中」，由下一個會寫入來源的命令（來源命令、`init`、`export`、`recover` 等）處理：
+
+- `data/sources` 的檔案都是更新前的基準，或是那次更新記錄過的輸出：自動恢復基準、完成待處理的匯出，並在 stderr 列出恢復了哪些來源。
+- 有其他內容（中斷後 `git pull`、切換分支、手改，或擷取腳本寫到一半）：命令報錯並列出檔案，不改動任何檔案，等你選擇：
+
+```bash
+pnpm evidence recover --keep-files        # 保留現在的檔案，放棄基準
+pnpm evidence recover --restore-baseline  # 恢復更新前的檔案；現在的檔案先另存到 artifacts/evidence/replaced/
+```
+
+選擇適用於那次更新涵蓋的所有來源。保留檔案後，執行 `pnpm evidence init` 將它們登記為目前的快照，再重跑刷新。`recover` 處理完會完整核對內容與引用。
+
+查詢與備份命令（`find`、`captures`、`read`、`backup` 等）不改動 `data/sources`，只在 stderr 提醒有中斷的更新；`verify` 則以 `interrupted` 問題回報失敗，release 因此停在 `evidence` 步驟。
 
 ### 從 schema 3 升級
 
