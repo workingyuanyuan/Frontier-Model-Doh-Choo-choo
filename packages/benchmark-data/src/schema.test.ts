@@ -9,6 +9,7 @@ import {
   DisplaySetSchema,
   OrderedDimensionScoresSchema,
   ProductEvidenceSchema,
+  ProductVersionSchema,
   SourcesConfigSchema,
   buildFrontierSet,
   deterministicJson,
@@ -162,6 +163,21 @@ describe('ProductVersionSchema', () => {
         row('comprehension'),
       ]),
     ).toThrow();
+  });
+
+  it('rejects a leaderboard row with a field the product does not have', () => {
+    const entry =
+      ProductVersionSchema.shape.presets.element.shape.leaderboard.element;
+    const row = {
+      modelId: 'openai-gpt-5-6-sol',
+      profileId: 'openai-gpt-5-6-sol-max',
+      rank: 1,
+      overallScore: 85.8,
+      dimensions: [],
+      evidenceResultIds: [],
+    };
+    expect(entry.parse(row)).toEqual(row);
+    expect(() => entry.parse({ ...row, status: 'ESTIMATED' })).toThrow();
   });
 });
 

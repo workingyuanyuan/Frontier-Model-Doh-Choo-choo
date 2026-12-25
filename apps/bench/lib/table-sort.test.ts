@@ -54,6 +54,12 @@ describe('sortable product tables', () => {
       'openai-gpt-5-6-sol',
       'openai-gpt-5-6-sol',
     ]);
+    const byReasoning = sortLeaderboardRows(
+      productFixture,
+      productFixture.leaderboard,
+      { key: 'reasoning', direction: 'descending' },
+    );
+    expect(byReasoning[0]?.profileId).toBe('openai-gpt-5-6-sol-max');
     expect(languageAscending.at(-1)?.modelId).toBe('anthropic-claude-fable-5');
     expect(languageDescending.at(-1)?.modelId).toBe('anthropic-claude-fable-5');
   });

@@ -422,6 +422,18 @@ describe('Artificial Analysis RSC materializer', () => {
         },
       },
     });
+    // Almost every published GDP.pdf score comes from the model page.
+    const fallback = materializeArtificialAnalysisRsc([
+      { ...evaluationPage, rows: [{ ...row, gdpPdfAllPass: null }] },
+      detailPage,
+    ]).candidates[0];
+    expect(fallback).toMatchObject({
+      rawScore: 0.25,
+      sourceUrl: detailPage.sourceUrl,
+      observedAt: detailPage.retrievedAt,
+      evidenceIds: [evidenceId],
+      provenance: { rawScore: { evidenceId, method: 'NEXT_RSC' } },
+    });
   });
 
   it('reads the current Terminal-Bench aliases with exact provenance', () => {

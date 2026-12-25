@@ -63,6 +63,10 @@ test(
     await lightTheme.click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
     await expect(lightTheme).toHaveAttribute('aria-pressed', 'true');
+
+    // Going back to light must replace the stored dark choice.
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   },
 );
 
@@ -395,96 +399,93 @@ test(
   },
 );
 
-test(
-  'recomputes source eligibility and supports model and effort controls',
-  { tag: '@desktop' },
-  async ({ page }) => {
-    const before = buildAdvancedCostSeries(currentProduct);
-    const scenario = ADVANCED_COST_SOURCE_IDS.flatMap((sourceId) =>
-      buildAdvancedCostSeries(
-        currentProduct,
-        ADVANCED_COST_SOURCE_IDS.filter((id) => id !== sourceId),
-      ).flatMap((model) => {
-        const oldPoints =
-          before.find((line) => line.seriesId === model.seriesId)?.points ?? [];
-        const gained = model.points.find(
-          (point) =>
-            !oldPoints.some((old) => old.profileId === point.profileId),
-        );
-        return model.points.length >= 2 && gained
-          ? [{ sourceId, model, oldPoints, gained }]
-          : [];
-      }),
-    )[0];
-    expect(scenario).toBeDefined();
-    const { sourceId, model, oldPoints, gained } = scenario!;
-    await page.goto('/');
-
-    // The mode toggle works from the keyboard, both ways.
-    const toggle = page.locator('.cost-mode-toggle');
-    await expect(toggle).toHaveText('Advanced');
-    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
-    await toggle.press('Enter');
-    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
-    await expect(toggle).toHaveText('Default');
-    await expect(page.locator('.advanced-cost-chart')).toBeVisible();
-    const pressed = await page
-      .locator('.advanced-source-toggle')
-      .evaluateAll((buttons) =>
-        buttons.map((button) => [
-          button.getAttribute('data-source-id'),
-          button.getAttribute('aria-pressed'),
-        ]),
+test('recomputes source eligibility and supports model and effort controls', async ({
+  page,
+}) => {
+  const before = buildAdvancedCostSeries(currentProduct);
+  const scenario = ADVANCED_COST_SOURCE_IDS.flatMap((sourceId) =>
+    buildAdvancedCostSeries(
+      currentProduct,
+      ADVANCED_COST_SOURCE_IDS.filter((id) => id !== sourceId),
+    ).flatMap((model) => {
+      const oldPoints =
+        before.find((line) => line.seriesId === model.seriesId)?.points ?? [];
+      const gained = model.points.find(
+        (point) => !oldPoints.some((old) => old.profileId === point.profileId),
       );
-    expect(pressed).toHaveLength(AVAILABLE_ADVANCED_COST_SOURCE_IDS.length);
-    for (const [id, state] of pressed)
-      expect(state, id!).toBe(
-        String((ADVANCED_COST_SOURCE_IDS as readonly string[]).includes(id!)),
-      );
-    await toggle.press('Enter');
-    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
-    await expect(page.locator('.cost-curve-chart')).toBeVisible();
+      return model.points.length >= 2 && gained
+        ? [{ sourceId, model, oldPoints, gained }]
+        : [];
+    }),
+  )[0];
+  expect(scenario).toBeDefined();
+  const { sourceId, model, oldPoints, gained } = scenario!;
+  await page.goto('/');
 
-    await openAdvancedCostChartWithEveryModel(page);
-    const row = page.locator(
-      `.cost-model-menu-list li[data-series-id="${model.seriesId}"]`,
+  // The mode toggle works from the keyboard, both ways.
+  const toggle = page.locator('.cost-mode-toggle');
+  await expect(toggle).toHaveText('Advanced');
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await toggle.press('Enter');
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  await expect(toggle).toHaveText('Default');
+  await expect(page.locator('.advanced-cost-chart')).toBeVisible();
+  const pressed = await page
+    .locator('.advanced-source-toggle')
+    .evaluateAll((buttons) =>
+      buttons.map((button) => [
+        button.getAttribute('data-source-id'),
+        button.getAttribute('aria-pressed'),
+      ]),
     );
-    const total = await row.locator('.cost-effort-toggle').count();
-    await expect(row).toContainText(`${oldPoints.length}/${total}`);
-    const effort = row.locator(
-      `.cost-effort-toggle[data-profile-id="${gained.profileId}"]`,
+  expect(pressed).toHaveLength(AVAILABLE_ADVANCED_COST_SOURCE_IDS.length);
+  for (const [id, state] of pressed)
+    expect(state, id!).toBe(
+      String((ADVANCED_COST_SOURCE_IDS as readonly string[]).includes(id!)),
     );
-    await expect(effort).toBeDisabled();
-    const source = page.locator(
-      `.advanced-source-toggle[data-source-id="${sourceId}"]`,
-    );
-    await source.focus();
-    await page.keyboard.press('Enter');
-    await expect(source).toHaveAttribute('aria-pressed', 'false');
-    await expect(effort).toBeEnabled();
-    await expect(effort).toHaveAttribute('aria-pressed', 'true');
-    const points = page.locator(
-      `.advanced-cost-point[data-series-id="${model.seriesId}"]`,
-    );
-    await expect(points).toHaveCount(model.points.length);
-    await expect(
-      page.locator('.advanced-cost-chart .cost-axis-title').last(),
-    ).toContainText(`${ADVANCED_COST_SOURCE_IDS.length - 1}-source mean score`);
-    const checkbox = row.locator('input[type="checkbox"]');
-    await checkbox.focus();
-    await page.keyboard.press('Space');
-    await expect(points).toHaveCount(0);
-    await expect(row).toContainText(`0/${total}`);
-    await checkbox.focus();
-    await page.keyboard.press('Space');
-    await expect(points).toHaveCount(model.points.length);
-    await effort.focus();
-    await page.keyboard.press('Space');
-    await expect(effort).toHaveAttribute('aria-pressed', 'false');
-    await expect(points).toHaveCount(model.points.length - 1);
-    await expect(checkbox).toHaveJSProperty('indeterminate', true);
-  },
-);
+  await toggle.press('Enter');
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.locator('.cost-curve-chart')).toBeVisible();
+
+  await openAdvancedCostChartWithEveryModel(page);
+  const row = page.locator(
+    `.cost-model-menu-list li[data-series-id="${model.seriesId}"]`,
+  );
+  const total = await row.locator('.cost-effort-toggle').count();
+  await expect(row).toContainText(`${oldPoints.length}/${total}`);
+  const effort = row.locator(
+    `.cost-effort-toggle[data-profile-id="${gained.profileId}"]`,
+  );
+  await expect(effort).toBeDisabled();
+  const source = page.locator(
+    `.advanced-source-toggle[data-source-id="${sourceId}"]`,
+  );
+  await source.focus();
+  await page.keyboard.press('Enter');
+  await expect(source).toHaveAttribute('aria-pressed', 'false');
+  await expect(effort).toBeEnabled();
+  await expect(effort).toHaveAttribute('aria-pressed', 'true');
+  const points = page.locator(
+    `.advanced-cost-point[data-series-id="${model.seriesId}"]`,
+  );
+  await expect(points).toHaveCount(model.points.length);
+  await expect(
+    page.locator('.advanced-cost-chart .cost-axis-title').last(),
+  ).toContainText(`${ADVANCED_COST_SOURCE_IDS.length - 1}-source mean score`);
+  const checkbox = row.locator('input[type="checkbox"]');
+  await checkbox.focus();
+  await page.keyboard.press('Space');
+  await expect(points).toHaveCount(0);
+  await expect(row).toContainText(`0/${total}`);
+  await checkbox.focus();
+  await page.keyboard.press('Space');
+  await expect(points).toHaveCount(model.points.length);
+  await effort.focus();
+  await page.keyboard.press('Space');
+  await expect(effort).toHaveAttribute('aria-pressed', 'false');
+  await expect(points).toHaveCount(model.points.length - 1);
+  await expect(checkbox).toHaveJSProperty('indeterminate', true);
+});
 
 test('has no serious accessibility violations or page-level mobile overflow', async ({
   page,

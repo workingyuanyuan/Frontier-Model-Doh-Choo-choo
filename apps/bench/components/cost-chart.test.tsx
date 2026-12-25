@@ -257,6 +257,7 @@ describe('CostChart Dynamic Scaling and Hover Cards (Tasks J3 & K1)', () => {
       const html = renderToStaticMarkup(element);
       expect(html).toContain(`aria-label="${label}`);
       expect(axisDomains(html)).toEqual({ cost, score });
+      expect(html).toContain('← lower is better');
     },
   );
 
