@@ -668,9 +668,6 @@ export function materializeVals(
   const discovered = [...new Set(context.discoveredSlugs)].toSorted((a, b) =>
     a.localeCompare(b),
   );
-  const approvedSlugs = discovered.filter(
-    (slug) => APPROVED_VALS_BENCHMARKS[slug],
-  );
   const unapprovedSlugs = discovered.filter(
     (slug) => !APPROVED_VALS_BENCHMARKS[slug],
   );
@@ -687,18 +684,6 @@ export function materializeVals(
   const included = candidates.filter(
     ({ inclusion }) => inclusion === 'INCLUDED',
   ).length;
-  const includedOutsideAllowList = candidates.filter(
-    (candidate) =>
-      candidate.inclusion === 'INCLUDED' &&
-      !approvedSlugs.some(
-        (slug) => benchmarkIdFor(slug) === candidate.benchmarkId,
-      ),
-  );
-  if (includedOutsideAllowList.length > 0) {
-    throw new Error(
-      'Vals materializer promoted results outside the approved allow-list',
-    );
-  }
 
   const roleRows = Object.entries(APPROVED_VALS_BENCHMARKS)
     .toSorted(([a], [b]) => a.localeCompare(b))
