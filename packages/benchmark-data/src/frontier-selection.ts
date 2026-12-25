@@ -91,10 +91,10 @@ export const isAaIndexRow = (row: FrontierSelectionEvidence): boolean =>
   !isMinimalBesideLowExclusion(row);
 
 /** Each resolved model's best AA index row, highest score first. */
-const bestAaRowsByModel = (
-  rows: readonly FrontierSelectionEvidence[],
-): FrontierSelectionEvidence[] => {
-  const bestByModel = new Map<string, FrontierSelectionEvidence>();
+export const bestAaRowsByModel = <Row extends FrontierSelectionEvidence>(
+  rows: readonly Row[],
+): Row[] => {
+  const bestByModel = new Map<string, Row>();
   for (const row of rows) {
     const modelId = row.model.canonicalModelId;
     if (modelId === null) continue;

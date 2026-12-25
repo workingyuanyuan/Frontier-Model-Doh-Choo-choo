@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { format } from 'prettier';
 import {
   AA_FRONTIER_POLICY,
+  bestAaRowsByModel,
   isAaIndexRow,
   rankAaModels,
   selectAaTopTen,
@@ -430,23 +431,7 @@ export function selectDecisionWindow(
     DECISION_GROUP_POLICY.componentBenchmarkIds.filter((id) =>
       held.get(profileId ?? '')?.has(id),
     );
-  const best = new Map<string, CandidateResult>();
-  for (const row of rows) {
-    const modelId = row.model.canonicalModelId;
-    if (modelId === null) continue;
-    const prior = best.get(modelId);
-    if (
-      !prior ||
-      row.rawScore > prior.rawScore ||
-      (row.rawScore === prior.rawScore && row.id.localeCompare(prior.id) < 0)
-    )
-      best.set(modelId, row);
-  }
-  const ranked = [...best.values()].toSorted(
-    (left, right) =>
-      right.rawScore - left.rawScore ||
-      left.model.canonicalModelId!.localeCompare(right.model.canonicalModelId!),
-  );
+  const ranked = bestAaRowsByModel(rows);
   const leaders: (AaLeader & { componentBenchmarkIds: string[] })[] = [];
   const skipped: (AaLeader & { reason: string })[] = [];
   for (const [index, row] of ranked.entries()) {
