@@ -10,21 +10,18 @@ const SOURCE_URL = 'https://openai.com/zh-Hant/index/introducing-gpt-6-1-sol/';
 const CHARTS = {
   deepswe: {
     version: '1.1',
-    count: 15,
     benchmarkId: 'deepswe-1-1',
     metricId: 'pass-at-1',
     metricName: 'Pass@1',
   },
   automationbench: {
     version: '1.0.6',
-    count: 21,
     benchmarkId: 'automationbench',
     metricId: 'task-completed-correctly',
     metricName: 'Task completed correctly',
   },
   'frontiercode-extended': {
     version: '1.1',
-    count: 35,
     benchmarkId: 'frontier-code-1-1',
     metricId: 'weighted-rubric-score',
     metricName: 'Weighted rubric score',
