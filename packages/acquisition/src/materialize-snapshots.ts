@@ -142,40 +142,6 @@ import {
   upsertEffortInferenceSection,
 } from './effort-inference-report.js';
 
-function getAAReport(
-  extractedCount: number,
-  candidateCount: number,
-  unresolvedCount: number,
-): string {
-  return `# Artificial Analysis acquisition validation
-
-- Evidence: captured Artificial Analysis models payload and GPT-5.6 release article.
-
-## Exact counts
-
-| Check | Count |
-|---|---:|
-| Source model objects parsed | 29 |
-| Models with Intelligence/Coding indices | 28 |
-| Structured CandidateResults | 372 |
-| Article CandidateResults | 4 |
-| Extracted rows | ${extractedCount} |
-| Generated candidates | ${candidateCount} |
-| Canonically unresolved candidates | ${unresolvedCount} |
-
-The payload enumerates Intelligence Index, Coding Agent Index, AA-Omniscience index and accuracy, AA-LCR, HLE, GPQA, SciCode, CritPt, APEX-Agents, Terminal-Bench 2.1, τ³ Banking, LiveCodeBench, GDPval-AA, and IFBench wherever non-null. Intelligence/Coding composites and the raw Omniscience index are Excluded; Omniscience accuracy and the mapped direct constituents are Included. The article adds Fable/Sol AA-Briefcase rubric and Elo rows; rubric is Included and Elo remains Excluded.
-
-## Role boundary
-
-Artificial Analysis-owned indices, AA-Omniscience, AA-LCR, and AA-Briefcase use \`ORGANIZER\`. Reruns of external Benchmarks use \`INDEPENDENT\`.
-
-## Risks and limitations
-
-- The artifact exposes only part of the wider model catalog, so all rows remain \`PARTIAL_SOURCE\` and ${unresolvedCount} rows keep null identity.
-- Null fields are not converted to zero. Chart-only values without structured or explicit textual evidence are not transcribed.
-`;
-}
-
 const appendEffortInferenceReports = (
   repoRoot: string,
   sourceIds: readonly string[],
@@ -250,38 +216,38 @@ function rebuildSnapshots(
     );
 
     const sources = [
-      { id: 'artificial-analysis', reportFn: getAAReport },
-      { id: 'livebench', reportFn: null },
-      { id: 'deepswe', reportFn: null },
-      { id: 'maxxbench', reportFn: null },
-      { id: 'scale-swe-atlas', reportFn: null },
-      { id: 'scale-rsi-bench', reportFn: null },
-      { id: 'scale-ai4sci-bench', reportFn: null },
-      { id: 'gbench', reportFn: null },
-      { id: 'semianalysis-gdpx', reportFn: null },
-      { id: 'frontiercs', reportFn: null },
-      { id: 'biobasicsbench', reportFn: null },
-      { id: 'frontier-code', reportFn: null },
-      { id: 'frontier-swe', reportFn: null },
-      { id: 'surge-chartography', reportFn: null },
-      { id: 'surge-complex-constraints', reportFn: null },
-      { id: 'surge-corecraft', reportFn: null },
-      { id: 'surge-riemann', reportFn: null },
-      { id: 'surge-dayjob-finance', reportFn: null },
-      { id: 'surge-dayjob-healthcare', reportFn: null },
-      { id: 'surge-dayjob-tax', reportFn: null },
-      { id: 'surge-dayjob-law', reportFn: null },
-      { id: 'surge-dayjob-accounting', reportFn: null },
-      { id: 'cwe-bench', reportFn: null },
-      { id: 'terminal-bench', reportFn: null },
-      { id: 'surge-gdp-xlsx', reportFn: null },
-      { id: 'epoch-ai', reportFn: null },
-      { id: 'arc-prize', reportFn: null },
-      { id: 'zapier-automationbench', reportFn: null },
-      { id: 'agents-last-exam', reportFn: null },
-      { id: 'openai-releases', reportFn: null },
-      { id: 'anthropic-releases', reportFn: null },
-    ];
+      'artificial-analysis',
+      'livebench',
+      'deepswe',
+      'maxxbench',
+      'scale-swe-atlas',
+      'scale-rsi-bench',
+      'scale-ai4sci-bench',
+      'gbench',
+      'semianalysis-gdpx',
+      'frontiercs',
+      'biobasicsbench',
+      'frontier-code',
+      'frontier-swe',
+      'surge-chartography',
+      'surge-complex-constraints',
+      'surge-corecraft',
+      'surge-riemann',
+      'surge-dayjob-finance',
+      'surge-dayjob-healthcare',
+      'surge-dayjob-tax',
+      'surge-dayjob-law',
+      'surge-dayjob-accounting',
+      'cwe-bench',
+      'terminal-bench',
+      'surge-gdp-xlsx',
+      'epoch-ai',
+      'arc-prize',
+      'zapier-automationbench',
+      'agents-last-exam',
+      'openai-releases',
+      'anthropic-releases',
+    ].map((id) => ({ id }));
 
     updateToken = store?.beginSourceUpdate(sources.map(({ id }) => id));
 
@@ -1041,11 +1007,7 @@ function rebuildSnapshots(
         (c) => c.model.canonicalModelId === null,
       ).length;
 
-      let reportText =
-        customReportText ??
-        (src.reportFn
-          ? src.reportFn(candidates.length, candidates.length, unresolvedCount)
-          : '');
+      let reportText = customReportText ?? '';
       if (vendor) {
         reportText += `\n## Organizer cross-check\n\n- Matched: ${checks.filter(({ status }) => status === 'MATCH').length}\n- Vendor preview rows absent from reference: ${checks.filter(({ status }) => status === 'SUPPLEMENT').length}\n- Excluded: ${checks.filter(({ status }) => status === 'EXCLUDED').length}\n${cursorFallback ? `- ${cursorFallback.cursorFallbackNote}\n` : ''}- Per-row references and rounding decisions: [cross-checks.json](cross-checks.json).\n`;
       }
