@@ -156,7 +156,6 @@ export const ScoreProvenanceSchema = z.strictObject({
   retrievedAt: z.iso.datetime(),
   evidenceId: Sha256Schema,
 });
-export type ScoreProvenance = z.infer<typeof ScoreProvenanceSchema>;
 
 export const CandidateProfileAttributesSchema = z.object({
   effort: z.string().nullable(),
@@ -410,7 +409,6 @@ export const SourcesConfigSchema = z.object({
   schemaVersion: z.literal('sources-config-v1'),
   whitelist: z.array(SlugSchema).min(1),
 });
-export type SourcesConfig = z.infer<typeof SourcesConfigSchema>;
 
 /**
  * Committed inputs to the display-set generator, so regenerating is
@@ -458,7 +456,6 @@ export const DisplaySetPresetSchema = z
     benchmarkIds: z.array(SlugSchema).min(1),
   })
   .strict();
-export type DisplaySetPreset = z.infer<typeof DisplaySetPresetSchema>;
 
 export const DisplaySetSchema = z
   .object({
@@ -1253,14 +1250,6 @@ export const selectCurrentResults = (
     .sort(([left], [right]) => left.localeCompare(right))
     .map(([, result]) => result);
 };
-
-export interface CompositeRankingRow {
-  sourceId: string;
-  rank: number;
-  modelId: string;
-  profileId: string;
-  score: number;
-}
 
 export interface FrontierModel {
   modelId: string;
