@@ -1,7 +1,4 @@
-import {
-  readSurgeBaseline,
-  surgeVisualRowCount,
-} from './surge-refresh-utils.js';
+import { surgeVisualRowCount } from './surge-refresh-utils.js';
 import { join } from 'node:path';
 import { SourceManifestSchema } from '@llm-bench/benchmark-data';
 import {
@@ -12,6 +9,7 @@ import {
 import {
   captureArtifact,
   getWorkspaceRoot,
+  readBaselineSnapshot,
   writeSourceSnapshot,
 } from './refresh-utils.js';
 import {
@@ -55,7 +53,7 @@ async function main() {
   const visualRowCount = surgeVisualRowCount(board.label);
   const root = getWorkspaceRoot();
   const directory = join(root, 'data', 'sources', sourceId);
-  const { previousCandidates, previousEvidence } = await readSurgeBaseline(
+  const { previousCandidates, previousEvidence } = await readBaselineSnapshot(
     root,
     directory,
   );
