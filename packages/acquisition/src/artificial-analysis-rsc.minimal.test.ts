@@ -47,10 +47,10 @@ const {
 
 const evidenceId = `sha256:${'a'.repeat(64)}`;
 const retrievedAt = '2026-12-19T00:00:00.000Z';
-const mkaPage = (rows: Record<string, unknown>[]) => ({
+const mkaPage = (rows: Record<string, unknown>[], slug = 'mka') => ({
   kind: 'evaluation' as const,
-  slug: 'mka',
-  sourceUrl: 'https://artificialanalysis.ai/evaluations/mka',
+  slug,
+  sourceUrl: `https://artificialanalysis.ai/evaluations/${slug}`,
   evidenceId,
   retrievedAt,
   rows,
@@ -144,15 +144,8 @@ describe('Artificial Analysis Minimal beside Low of a resolved model', () => {
 });
 
 describe('Artificial Analysis Minimal beside Low across carry-forward', () => {
-  const retrievedAt = '2026-12-19T00:00:00.000Z';
-  const page = (rows: Record<string, unknown>[]) => ({
-    kind: 'evaluation' as const,
-    slug: 'aa-briefcase',
-    sourceUrl: 'https://artificialanalysis.ai/evaluations/aa-briefcase',
-    evidenceId,
-    retrievedAt,
-    rows,
-  });
+  const page = (rows: Record<string, unknown>[]) =>
+    mkaPage(rows, 'aa-briefcase');
   const row = (slug: string, name: string, rubric?: number) => ({
     slug,
     name,
