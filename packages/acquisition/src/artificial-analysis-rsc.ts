@@ -689,7 +689,6 @@ const PAGE_VERSION_METADATA = new WeakMap<
 
 const versionMetadataFor = (
   observation: RowObservation,
-  row: ArtificialAnalysisRow,
 ): ArtificialAnalysisVersionMetadata | null => {
   if (observation.page.versionMetadata) return observation.page.versionMetadata;
   if (observation.page.html !== undefined) {
@@ -701,7 +700,7 @@ const versionMetadataFor = (
     PAGE_VERSION_METADATA.set(observation.page, parsed);
     return parsed;
   }
-  return ROW_VERSION_METADATA.get(row) ?? null;
+  return ROW_VERSION_METADATA.get(observation.row) ?? null;
 };
 
 const parseObjectAtMarker = (
@@ -1003,7 +1002,6 @@ interface RowObservation {
 
 const benchmarkVersionFor = (
   observation: RowObservation,
-  row: ArtificialAnalysisRow,
   benchmarkId: string,
 ): string | null => {
   // This benchmark is read exclusively from terminalbenchV21 / terminalbench_v2_1.
@@ -1013,15 +1011,14 @@ const benchmarkVersionFor = (
   if (benchmarkId === 'terminal-bench-4-1') return 'v4.1';
   // Likewise read only from `frontierCode20` / `frontiercode20`; `frontierCode` is the 1.1 run.
   if (benchmarkId === 'frontier-code-2-0') return 'v2.0';
-  const metadata = versionMetadataFor(observation, row);
+  const metadata = versionMetadataFor(observation);
   return metadata?.benchmarkVersions[benchmarkId] ?? null;
 };
 
 const intelligenceIndexVersionFor = (
   observation: RowObservation,
-  row: ArtificialAnalysisRow,
 ): string | null => {
-  const metadata = versionMetadataFor(observation, row);
+  const metadata = versionMetadataFor(observation);
   if (metadata) return metadata.intelligenceIndexVersion;
   return null;
 };
@@ -1338,11 +1335,11 @@ const modelIdentity = (row: ArtificialAnalysisRow) => {
 
 const makeScoreCandidate = (
   observation: RowObservation,
-  row: ArtificialAnalysisRow,
   mapping: ScoreMapping,
   rawScore: number,
   locator: string,
 ): CandidateResult | null => {
+  const { row } = observation;
   const identity = modelIdentity(row);
   const key = pageRowKey(row);
   if (!identity || !key) return null;
@@ -1351,7 +1348,6 @@ const makeScoreCandidate = (
   const effort = identity.effort;
   const benchmarkVersion = benchmarkVersionFor(
     observation,
-    row,
     mapping.benchmarkId,
   );
   const candidate = {
@@ -1418,13 +1414,13 @@ const makeScoreCandidate = (
 
 const makeIntelligenceIndexCandidate = (
   observation: RowObservation,
-  row: ArtificialAnalysisRow,
   /** Set for a `minimal` profile beside a `low` one: both resolve to the
    * same `low` profile ID, so the ID is built from the AA profile slug in its
    * own `aa-slug--` namespace instead, and the excluded row is not dropped as
    * a duplicate of the `low` row (or of another slug with the same name). */
   besideLow = false,
 ): CandidateResult | null => {
+  const { row } = observation;
   const identity = modelIdentity(row);
   const key = pageRowKey(row);
   const value = readNumberField(row, INTELLIGENCE_INDEX_ALIASES);
@@ -1438,7 +1434,7 @@ const makeIntelligenceIndexCandidate = (
       (parseEffort(identity.rawName) === null && identity.effort !== null
         ? `${slugify(identity.rawName)}--${slugify(identity.effort)}`
         : slugify(identity.rawName)));
-  const benchmarkVersion = intelligenceIndexVersionFor(observation, row);
+  const benchmarkVersion = intelligenceIndexVersionFor(observation);
   return CandidateResultSchema.parse({
     schemaVersion: 'candidate-result-v1',
     id: `${SOURCE_ID}:${modelPart}:intelligence-index-${intelligenceIndexIdVersion(benchmarkVersion)}`,
@@ -1496,8 +1492,8 @@ const makeIntelligenceIndexCandidate = (
 
 const makeOmniscienceIndexCandidate = (
   observation: RowObservation,
-  row: ArtificialAnalysisRow,
 ): CandidateResult | null => {
+  const { row } = observation;
   const identity = modelIdentity(row);
   const key = pageRowKey(row);
   const rawScore = readNumber(readRowField(row, ['omniscience']));
@@ -1683,12 +1679,12 @@ export const compareArtificialAnalysisApi = (
 
 const makeCostRecord = (
   observation: RowObservation,
-  row: ArtificialAnalysisRow,
   cost: number | null,
   input: number | null,
   output: number | null,
   intelligenceIndexVersion: string | null,
 ): CostRecord[] => {
+  const { row } = observation;
   const identity = modelIdentity(row);
   const key = pageRowKey(row);
   if (!identity || !key) return [];
@@ -2110,7 +2106,6 @@ export const materializeArtificialAnalysisRsc = (
       const used = value === null ? derivedObservation! : observation;
       const candidate = makeScoreCandidate(
         used,
-        used.row,
         mapping,
         value ?? mapping.derived!.convert(derivedSource!),
         value === null
@@ -2131,7 +2126,6 @@ export const materializeArtificialAnalysisRsc = (
       ) ?? base;
     const intelligenceIndex = makeIntelligenceIndexCandidate(
       intelligenceIndexObservation,
-      intelligenceIndexObservation.row,
       minimalWithLow.has(key),
     );
     if (intelligenceIndex && !candidateIds.has(intelligenceIndex.id)) {
@@ -2146,7 +2140,6 @@ export const materializeArtificialAnalysisRsc = (
     const omniscienceObservation = chooseObservation(observations) ?? base;
     const omniscienceIndex = makeOmniscienceIndexCandidate(
       omniscienceObservation,
-      omniscienceObservation.row,
     );
     if (omniscienceIndex && !candidateIds.has(omniscienceIndex.id)) {
       candidateIds.add(omniscienceIndex.id);
@@ -2156,7 +2149,6 @@ export const materializeArtificialAnalysisRsc = (
     if (accuracy !== null) {
       const candidate = makeScoreCandidate(
         omniscienceObservation,
-        omniscienceObservation.row,
         {
           aliases: [],
           benchmarkId: 'aa-omniscience',
@@ -2191,7 +2183,6 @@ export const materializeArtificialAnalysisRsc = (
     if (rubricObservation && rubric !== null) {
       const candidate = makeScoreCandidate(
         rubricObservation,
-        rubricObservation.row,
         BRIEFCASE_RUBRIC_MAPPING,
         rubric.value,
         `model slug=${pageRowKey(rubricObservation.row) ?? 'unknown'}; field=${rubric.path}`,
@@ -2211,7 +2202,6 @@ export const materializeArtificialAnalysisRsc = (
       const { listed, profileRow } = match;
       const candidate = makeScoreCandidate(
         { page: listed.page, row: profileRow },
-        profileRow,
         BRIEFCASE_RUBRIC_MAPPING,
         listedRubric,
         `leaderboard row id=${String(listed.row.id)}; name=${JSON.stringify(listed.row.name)} matched exactly to model slug=${key}; field=rubricPassRate`,
@@ -2257,11 +2247,10 @@ export const materializeArtificialAnalysisRsc = (
     if (cost === null && (input === null || output === null)) continue;
     const records = makeCostRecord(
       observation,
-      row,
       cost,
       input,
       output,
-      intelligenceIndexVersionFor(observation, row),
+      intelligenceIndexVersionFor(observation),
     );
     for (const made of records) {
       const record = minimalWithLow.has(key)
