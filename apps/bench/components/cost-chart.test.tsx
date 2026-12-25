@@ -384,6 +384,8 @@ describe('CostChart Dynamic Scaling and Hover Cards (Tasks J3 & K1)', () => {
       expect(card).toContain('<span>score 82.0</span><span>$1.250</span>');
       expect(card).toContain('Frontier Code</a>:');
       expect(card).toContain('<span>score 89.2</span><span>$3.100</span>');
+      expect(card).toContain('ARC Prize</a>:');
+      expect(card).toContain('<span>score 85.6</span><span>$2.800</span>');
     });
 
     it('rebinds an active tooltip to the latest source aggregation', () => {

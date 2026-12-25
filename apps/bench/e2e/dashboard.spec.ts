@@ -627,6 +627,8 @@ test('restores the AA model-count slider and persists each cohort in the URL', a
     String(smallest.targetModelCount),
   );
   await expect(slider).toHaveAttribute('max', String(largest.targetModelCount));
+  // Every size between them can be picked, not only the three tried below.
+  await expect(slider).toHaveAttribute('step', '1');
   await expect(slider).toHaveValue(String(defaultModelCount));
   for (const preset of [smallest, middle, largest]) {
     const count = preset.targetModelCount;

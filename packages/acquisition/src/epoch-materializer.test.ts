@@ -253,6 +253,28 @@ describe('Epoch AI materializer', () => {
       (c) => c.benchmarkId === 'epoch-capabilities-index',
     );
     expect(eci).toHaveLength(460);
+    // Rows filed under another benchmark's ID would change its scores.
+    const count = (benchmarkId: string) =>
+      candidates.filter((c) => c.benchmarkId === benchmarkId).length;
+    expect({
+      'gpqa-diamond': count('gpqa-diamond'),
+      'math-level-5': count('math-level-5'),
+      'swe-bench': count('swe-bench'),
+      aime: count('aime'),
+      frontiermath: count('frontiermath'),
+      'frontiermath-tier-4': count('frontiermath-tier-4'),
+      'simpleqa-verified': count('simpleqa-verified'),
+      'chess-puzzles': count('chess-puzzles'),
+    }).toEqual({
+      'gpqa-diamond': 181,
+      'math-level-5': 108,
+      'swe-bench': 35,
+      aime: 154,
+      frontiermath: 101,
+      'frontiermath-tier-4': 72,
+      'simpleqa-verified': 64,
+      'chess-puzzles': 56,
+    });
 
     const top20 = topDistinctRows(candidates, 'epoch-capabilities-index', 20);
     expect(top20).toHaveLength(20);
