@@ -187,6 +187,41 @@ describe('materializeEpoch file properties', () => {
   });
 });
 
+describe('materializeEpoch display name properties', () => {
+  it('files a run named "(no thinking)" as non-reasoning whatever its version suffix, and leaves every other name to the suffix (fix be8d992)', () => {
+    fc.assert(
+      fc.property(
+        fc.constantFrom('claude-sonnet-5', 'gpt-5.5', 'zzq-model-9'),
+        fc.constantFrom('', '_none', '_32K', '_max'),
+        fc.oneof(
+          fc.mixedCase(fc.constant(' (no thinking)')),
+          fc.constantFrom('', ' (thinking)', ' (32k thinking)', ' (max)'),
+        ),
+        (model, suffix, qualifier) => {
+          const version = `${model}${suffix}`;
+          const rows = materializeEpoch(
+            archive({ 'chess_puzzles.csv': directFile([[version, 0.5]]) }, [
+              [version, `Some Model${qualifier}`],
+            ]),
+            '2026-12-23T00:00:00.000Z',
+          ).filter((row) => row.benchmarkId === 'chess-puzzles');
+          expect(rows).toHaveLength(1);
+          expect(rows[0]!.profile.effort).toBe(
+            qualifier.toLowerCase() === ' (no thinking)'
+              ? 'non-reasoning'
+              : decodeVersionSuffix(version).effort,
+          );
+        },
+      ),
+      {
+        // Left null, it was inferred as max: 16 stood for Sonnet 5's max run
+        // (35) on Mystery Game Puzzles.
+        examples: [['claude-sonnet-5', '', ' (no thinking)']],
+      },
+    );
+  });
+});
+
 describe('materializeEpoch pro configuration properties', () => {
   const TIERS = ['max', 'xhigh', 'high', 'medium', 'low', 'none'];
   /**

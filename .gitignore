@@ -17,6 +17,9 @@ test-results/
 
 artifacts/
 tmp/
+# Agent worktrees: whole checkouts of other branches. Prettier reads this file
+# too; ESLint has its own entry in eslint.config.mjs.
+.claude/worktrees/
 *.log
 *.tsbuildinfo
 

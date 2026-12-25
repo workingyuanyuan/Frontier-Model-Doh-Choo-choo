@@ -230,6 +230,63 @@ describe('ARC Prize effort properties', () => {
   });
 });
 
+describe('ARC Prize model ID properties', () => {
+  it('files a row whose name states no tier as non-reasoning when its model ID ends in none, and reads no other tier from the ID (fix be8d992)', () => {
+    const idTier = fc.constantFrom(
+      'none',
+      'max',
+      'xhigh',
+      'high',
+      'medium',
+      'low',
+    );
+    fc.assert(
+      fc.property(
+        fc.constantFrom(...RESOLVED, ...UNRESOLVED),
+        fc.constantFrom(null, 'Max', 'High', 'Low'),
+        idTier,
+        (model, named, suffix) => {
+          const modelId = `run-thinking-${suffix}`;
+          const result = materializeArcPrize(
+            JSON.stringify([
+              {
+                datasetId: PROMOTED_DATASET_ID,
+                modelId,
+                score: 0.25,
+                costPerTask: 1.5,
+                display: true,
+              },
+            ]),
+            JSON.stringify([
+              {
+                id: modelId,
+                displayName: withSegments(model, named ? [named] : []),
+              },
+            ]),
+            '[]',
+            context,
+          );
+          const expected =
+            named?.toLowerCase() ??
+            (suffix === 'none' ? 'non-reasoning' : null);
+          const canonical = resolveCatalogModel(model).canonicalModelId;
+          for (const row of [result.candidates[0]!, result.costs[0]!]) {
+            expect(row.profile.effort).toBe(expected);
+            expect(row.model.profileId).toBe(
+              canonical && expected ? `${canonical}-${expected}` : null,
+            );
+          }
+        },
+      ),
+      {
+        // gpt-5-2-…-thinking-none is named just "GPT-5.2"; its 0.83 was
+        // inferred as xhigh and replaced 52.92.
+        examples: [['GPT-5.2', null, 'none']],
+      },
+    );
+  });
+});
+
 describe('ARC Prize report properties', () => {
   it('reports resolved plus unresolved rows as the promoted rows, and distinct unresolved names, in counts and prose alike (fix 4e98032-d)', () => {
     fc.assert(
