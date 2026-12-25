@@ -1,23 +1,17 @@
-import { join, resolve } from 'node:path';
+import { join } from 'node:path';
+import { rootArgument } from './cli-options.js';
 import {
   CWE_BENCH_PAGE_URL,
   CWE_BENCH_SOURCE_ID,
   cweBenchManifest,
   materializeCweBench,
 } from './cwe-bench-materializer.js';
-import {
-  captureArtifact,
-  getWorkspaceRoot,
-  writeSourceSnapshot,
-} from './refresh-utils.js';
+import { captureArtifact, writeSourceSnapshot } from './refresh-utils.js';
 import { surgeVisualRowCount as visualRowCountArgument } from './surge-refresh-utils.js';
 
 /** Usage: refresh-cwe-bench [root] --visual-row-count=<rendered rows> */
 async function main() {
-  const root = resolve(
-    process.argv.slice(2).find((arg) => !arg.startsWith('--')) ??
-      getWorkspaceRoot(),
-  );
+  const root = rootArgument();
   const visualRowCount = visualRowCountArgument('CWE-bench');
   const observedAt = new Date().toISOString();
   const page = await captureArtifact({
