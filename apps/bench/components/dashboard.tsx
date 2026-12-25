@@ -69,13 +69,11 @@ export function Dashboard({
   benchmarkDimensions,
   product: inputProduct,
   initialExpandedModelIds,
-  initialPresetId,
   initialDeveloperMode,
 }: {
   benchmarkDimensions: Record<string, DimensionId>;
   product: ProductVersion | DashboardPayload;
   initialExpandedModelIds?: string[] | undefined;
-  initialPresetId?: string | undefined;
   initialDeveloperMode?: boolean | undefined;
 }) {
   const rawProduct = useMemo(
@@ -90,7 +88,7 @@ export function Dashboard({
   );
   const [{ presetId, comparison: selected, hydration }, dispatch] = useReducer(
     selectionReducer,
-    initialPresetId ?? rawProduct.defaultPresetId,
+    rawProduct.defaultPresetId,
     initialSelection,
   );
   const commonMode = selected.mode === 'custom';
@@ -337,12 +335,6 @@ export function Dashboard({
     selectedProfiles,
   ]);
 
-  const rows = useMemo(() => {
-    return representatives.filter((row) =>
-      checkedModelIds.includes(row.modelId),
-    );
-  }, [representatives, checkedModelIds]);
-
   const generated = formatGeneratedAt(product.generatedAt);
 
   const fixedProfileIds = useMemo(
@@ -371,7 +363,7 @@ export function Dashboard({
           }
           pickerProduct={product}
           economyByProfile={economyByProfile}
-          rows={comparison ? comparison.product.leaderboard : rows}
+          rows={comparison ? comparison.product.leaderboard : representatives}
           representatives={options}
           checkedModelIds={checkedModelIds}
           setCheckedModelIds={updateCheckedModels}
