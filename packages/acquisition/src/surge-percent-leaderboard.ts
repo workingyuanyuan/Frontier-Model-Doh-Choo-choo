@@ -46,35 +46,29 @@ export interface SurgePercentLeaderboardContext {
   visualRowCount: number;
 }
 
-/** Parse only the main leaderboard's HTML. Related benchmark cards and the
- * independently maintained cost/token charts are outside this snapshot. */
-export function materializeSurgePercentLeaderboard(
-  spec: Omit<SurgePercentLeaderboardSpec, 'displayName' | 'manifestNotes'>,
-  html: string,
+/** Build the sorted candidates of one board and reject duplicate rows. */
+export function surgeCandidates(
+  spec: Pick<
+    SurgePercentLeaderboardSpec,
+    | 'sourceId'
+    | 'benchmarkId'
+    | 'pageUrl'
+    | 'label'
+    | 'attempts'
+    | 'metric'
+    | 'labels'
+  >,
+  rows: readonly string[],
+  readRow: (
+    row: string,
+    index: number,
+  ) => { brand: string; name: string; score: number },
   context: SurgePercentLeaderboardContext,
-): {
-  candidates: CandidateResult[];
-  visibleRows: number;
-  benchmarkVersion: string | null;
-  validationReport: string;
-} {
-  const title = text(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/u)?.[1] ?? '');
-  if (
-    (spec.versioned ? title.replace(/\s*v\d+(?:\.\d+)+$/u, '') : title) !==
-    spec.pageTitle
-  ) {
-    throw new Error(`${spec.label} page marker missing`);
-  }
-  const benchmarkVersion = spec.versioned ? surgeBenchmarkVersion(html) : null;
-  const rows = surgeLeaderboardRows(html, context.visualRowCount, spec.label);
+  benchmarkVersion: string | null = null,
+): CandidateResult[] {
   const candidates = rows
     .map((row, index) => {
-      const { brand, name, score } = surgePercentRow(
-        row,
-        index,
-        spec.label,
-        spec.bareUnit,
-      );
+      const { brand, name, score } = readRow(row, index);
       // Inkling's CMS row repeats its brand as the entire model name.
       const rawName =
         name === brand || name.startsWith(`${brand} `)
@@ -149,6 +143,37 @@ export function materializeSurgePercentLeaderboard(
     .sort((a, b) => a.id.localeCompare(b.id));
   if (new Set(candidates.map(({ id }) => id)).size !== candidates.length)
     throw new Error(`Duplicate ${spec.label} model/configuration`);
+  return candidates;
+}
+
+/** Parse only the main leaderboard's HTML. Related benchmark cards and the
+ * independently maintained cost/token charts are outside this snapshot. */
+export function materializeSurgePercentLeaderboard(
+  spec: Omit<SurgePercentLeaderboardSpec, 'displayName' | 'manifestNotes'>,
+  html: string,
+  context: SurgePercentLeaderboardContext,
+): {
+  candidates: CandidateResult[];
+  visibleRows: number;
+  benchmarkVersion: string | null;
+  validationReport: string;
+} {
+  const title = text(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/u)?.[1] ?? '');
+  if (
+    (spec.versioned ? title.replace(/\s*v\d+(?:\.\d+)+$/u, '') : title) !==
+    spec.pageTitle
+  ) {
+    throw new Error(`${spec.label} page marker missing`);
+  }
+  const benchmarkVersion = spec.versioned ? surgeBenchmarkVersion(html) : null;
+  const rows = surgeLeaderboardRows(html, context.visualRowCount, spec.label);
+  const candidates = surgeCandidates(
+    spec,
+    rows,
+    (row, index) => surgePercentRow(row, index, spec.label, spec.bareUnit),
+    context,
+    benchmarkVersion,
+  );
   const unresolved = candidates
     .filter((c) => c.model.canonicalModelId === null)
     .map((c) => c.model.rawName);
