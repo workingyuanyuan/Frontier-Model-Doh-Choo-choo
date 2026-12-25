@@ -220,7 +220,9 @@ const fileSignature = (path: string): { signature: string; size: bigint } => {
     size: info.size,
   };
 };
-const fileDescriptor = (path: string): { sha256: string; bytes: number } => {
+export const fileDescriptor = (
+  path: string,
+): { sha256: string; bytes: number } => {
   const fd = openSync(path, 'r');
   const hash = createHash('sha256');
   const buffer = Buffer.allocUnsafe(1024 * 1024);

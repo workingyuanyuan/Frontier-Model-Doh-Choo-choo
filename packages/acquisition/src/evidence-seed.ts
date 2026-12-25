@@ -11,7 +11,6 @@
  *   latest.json                   copy of the newest manifest, written last
  */
 import { execFileSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
 import {
   copyFileSync,
   existsSync,
@@ -25,7 +24,7 @@ import {
 } from 'node:fs';
 import { dirname, join, resolve, sep } from 'node:path';
 
-import { embeddedRecords } from './evidence-store.js';
+import { embeddedRecords, fileDescriptor } from './evidence-store.js';
 import { readSourceFiles, retainedSourceIds } from './evidence-migration.js';
 
 export const SEED_SCHEMA = 'evidence-seed-v1';
@@ -62,14 +61,6 @@ const within = (base: string, path: string): string => {
   if (!target.startsWith(`${resolve(base)}${sep}`))
     throw new Error(`Seed path escapes its root: ${path}`);
   return target;
-};
-
-const describe = (path: string): { sha256: string; bytes: number } => {
-  const bytes = readFileSync(path);
-  return {
-    sha256: `sha256:${createHash('sha256').update(bytes).digest('hex')}`,
-    bytes: bytes.length,
-  };
 };
 
 /** Copy through a temporary name so an interrupted copy never looks complete. */
@@ -150,7 +141,7 @@ export function exportSeed(
       problems.push(`missing ${blob.path}`);
       continue;
     }
-    const actual = describe(local);
+    const actual = fileDescriptor(local);
     if (actual.sha256 !== blob.sha256 || actual.bytes !== blob.bytes)
       problems.push(`differs ${blob.path}`);
   }
@@ -236,7 +227,7 @@ export function importSeed(root: string, directory: string) {
   for (const blob of manifest.blobs) {
     const local = within(root, blob.path);
     if (existsSync(local)) {
-      const actual = describe(local);
+      const actual = fileDescriptor(local);
       if (actual.sha256 === blob.sha256 && actual.bytes === blob.bytes) {
         present++;
         continue;
@@ -249,7 +240,7 @@ export function importSeed(root: string, directory: string) {
       problems.push(`seed lacks ${blob.path}`);
       continue;
     }
-    const actual = describe(source);
+    const actual = fileDescriptor(source);
     if (actual.sha256 !== blob.sha256 || actual.bytes !== blob.bytes)
       problems.push(`seed bytes differ ${blob.path}`);
     else pending.push(blob);
