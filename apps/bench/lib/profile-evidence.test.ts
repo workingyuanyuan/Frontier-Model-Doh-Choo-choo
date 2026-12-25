@@ -74,40 +74,34 @@ describe('profile evidence loading', () => {
     ).rejects.toThrow('Evidence details do not match');
   });
 
-  it('retries a failed request rather than caching the rejection', async () => {
-    const fetch = vi
-      .fn()
-      .mockResolvedValueOnce({ ok: false })
-      .mockResolvedValueOnce(response(payload()));
-    vi.stubGlobal('fetch', fetch);
-    const { loadProfileEvidence } = await import('./profile-evidence');
-    await expect(
-      loadProfileEvidence(productFixture.versionId, profileId),
-    ).rejects.toThrow('Could not load');
-    await expect(
-      loadProfileEvidence(productFixture.versionId, profileId),
-    ).resolves.toEqual(payload());
-    expect(fetch).toHaveBeenCalledTimes(2);
-  });
-
-  it('rejects a truncated payload and retries to recover the expected records', async () => {
-    const fetch = vi
-      .fn()
-      .mockResolvedValueOnce(response({ ...payload(), evidence: [] }))
-      .mockResolvedValueOnce(response(payload()));
-    vi.stubGlobal('fetch', fetch);
-    const { loadProfileEvidence } = await import('./profile-evidence');
-    const expectedIds = payload()
-      .evidence.filter((row) => row.inclusion === 'INCLUDED')
-      .map((row) => row.id);
-    await expect(
-      loadProfileEvidence(productFixture.versionId, profileId, expectedIds),
-    ).rejects.toThrow('missing model records');
-    await expect(
-      loadProfileEvidence(productFixture.versionId, profileId, expectedIds),
-    ).resolves.toEqual(payload());
-    expect(fetch).toHaveBeenCalledTimes(2);
-  });
+  it.each([
+    ['failed request', { ok: false }, 'Could not load'],
+    [
+      'truncated payload',
+      response({ ...payload(), evidence: [] }),
+      'missing model records',
+    ],
+  ])(
+    'rejects a %s and retries it instead of caching the rejection',
+    async (_, first, error) => {
+      const fetch = vi
+        .fn()
+        .mockResolvedValueOnce(first)
+        .mockResolvedValueOnce(response(payload()));
+      vi.stubGlobal('fetch', fetch);
+      const { loadProfileEvidence } = await import('./profile-evidence');
+      const expectedIds = payload()
+        .evidence.filter((row) => row.inclusion === 'INCLUDED')
+        .map((row) => row.id);
+      await expect(
+        loadProfileEvidence(productFixture.versionId, profileId, expectedIds),
+      ).rejects.toThrow(error);
+      await expect(
+        loadProfileEvidence(productFixture.versionId, profileId, expectedIds),
+      ).resolves.toEqual(payload());
+      expect(fetch).toHaveBeenCalledTimes(2);
+    },
+  );
 
   it('isolates profile and version keys when requests finish out of order', async () => {
     let finishOld!: (value: ReturnType<typeof response>) => void;

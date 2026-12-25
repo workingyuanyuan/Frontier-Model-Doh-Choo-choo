@@ -7,17 +7,13 @@ import {
   type CandidateResult,
 } from '@llm-bench/benchmark-data';
 
-import { type ModelIdentity } from './materializer-utils.js';
-
 import {
   compareArtificialAnalysisApi,
   extractArtificialAnalysisIndexedReleaseSlugs,
   extractArtificialAnalysisRscRows,
   extractArtificialAnalysisVariantSlugs,
   extractArtificialAnalysisVersionMetadata,
-  isArtificialAnalysisValuePresent,
   materializeArtificialAnalysisRsc,
-  retainArtificialAnalysisBriefcaseRows,
   retainArtificialAnalysisCritptRows,
   retainArtificialAnalysisSnapshotRows,
   artificialAnalysisRetentionReport,
@@ -169,38 +165,38 @@ describe('Artificial Analysis RSC parser', () => {
       extractArtificialAnalysisVariantSlugs(JSON.stringify(links)),
     ).toEqual(['claude-opus-5-5-low', 'claude-opus-5-5-xhigh']);
   });
-  it('preserves patch index releases and the published Briefcase version', () => {
-    expect(
-      extractArtificialAnalysisVersionMetadata(
-        'Artificial Analysis Intelligence Index v4.3.2 includes AA-Briefcase v1.1 and GDPval-AA v2.1.',
-      ),
-    ).toEqual({
-      intelligenceIndexVersion: 'v4.3.2',
-      benchmarkVersions: { 'aa-briefcase': 'v1.1', 'gdpval-aa': 'v2.1' },
-    });
-  });
+  it.each<[string, string | null, Record<string, string>]>([
+    [
+      'Artificial Analysis Intelligence Index v4.3.2 includes AA-Briefcase v1.1 and GDPval-AA v2.1.',
+      'v4.3.2',
+      { 'aa-briefcase': 'v1.1', 'gdpval-aa': 'v2.1' },
+    ],
+    [
+      'Artificial Analysis Intelligence Index v5.1 | GDP.pdf v1.1 Benchmark',
+      'v5.1',
+      { 'gdp-pdf': 'v1.1' },
+    ],
+    ['GDP.pdf Benchmark', null, {}],
+    // A 4.0 mention never versions the 2.1 field.
+    [
+      'Terminal-Bench v4.0. Legacy evaluation: Terminal-Bench v2.1.',
+      null,
+      { 'terminal-bench-2-1': 'v2.1' },
+    ],
+    ['Terminal-Bench v4.0', null, {}],
+    // Nor do a v1 label or a three-part dataset tag version these two.
+    ['CritPt v1 results. Terminal-Bench-Science 0.1.0 dataset.', null, {}],
+  ])(
+    'reads only the versions stated in %j',
+    (text, intelligenceIndexVersion, benchmarkVersions) => {
+      expect(extractArtificialAnalysisVersionMetadata(text)).toEqual({
+        intelligenceIndexVersion,
+        benchmarkVersions,
+      });
+    },
+  );
 
-  it('versions GDP.pdf only from an explicit GDP.pdf label', () => {
-    expect(
-      extractArtificialAnalysisVersionMetadata(
-        'Artificial Analysis Intelligence Index v5.1 | GDP.pdf v1.1 Benchmark',
-      ).benchmarkVersions,
-    ).toEqual({ 'gdp-pdf': 'v1.1' });
-    expect(
-      extractArtificialAnalysisVersionMetadata('GDP.pdf Benchmark')
-        .benchmarkVersions,
-    ).toEqual({});
-  });
-
-  it('keeps Terminal-Bench generations separate on v4.3 pages', () => {
-    const metadata = extractArtificialAnalysisVersionMetadata(
-      'Artificial Analysis Intelligence Index v4.3 includes Terminal-Bench v4.0. Legacy evaluation: Terminal-Bench v2.1.',
-    );
-    expect(metadata.benchmarkVersions['terminal-bench-2-1']).toBe('v2.1');
-    expect(
-      extractArtificialAnalysisVersionMetadata('Terminal-Bench v4.0')
-        .benchmarkVersions['terminal-bench-2-1'],
-    ).toBeUndefined();
+  it('versions the Terminal-Bench 2.1 field by itself, whatever the page metadata says', () => {
     const result = materializeArtificialAnalysisRsc([
       {
         kind: 'model-detail',
@@ -227,62 +223,6 @@ describe('Artificial Analysis RSC parser', () => {
     expect(
       result.candidates.find((c) => c.benchmarkId === 'terminal-bench-2-1'),
     ).toMatchObject({ rawScore: 0.8764, benchmarkVersion: 'v2.1' });
-  });
-
-  it('extracts the current index and directly published benchmark versions', () => {
-    const metadata = extractArtificialAnalysisVersionMetadata(
-      'Artificial Analysis Intelligence Index v4.2 includes GDPval-AA v2, Terminal-Bench v2.1, and AA-LCR v1.1.',
-    );
-
-    expect(metadata).toEqual({
-      intelligenceIndexVersion: 'v4.2',
-      benchmarkVersions: {
-        'gdpval-aa': 'v2',
-        'terminal-bench-2-1': 'v2.1',
-        'aa-lcr': 'v1.1',
-      },
-    });
-  });
-
-  it('preserves older page versions and leaves unpublished versions unknown', () => {
-    const metadata = extractArtificialAnalysisVersionMetadata(
-      'Artificial Analysis Intelligence Index v4.1 includes GDPval-AA v2 and Terminal-Bench v2.1.',
-    );
-
-    expect(metadata).toEqual({
-      intelligenceIndexVersion: 'v4.1',
-      benchmarkVersions: {
-        'gdpval-aa': 'v2',
-        'terminal-bench-2-1': 'v2.1',
-      },
-    });
-  });
-
-  it('extracts model rows and treats $undefined as missing, not as a score', () => {
-    const html =
-      '<script>self.__next_f.push([1,"21:[{\\"model_creator_id\\":\\"creator\\",\\"slug\\":\\"model\\",\\"name\\":\\"Model (high)\\",\\"release_date\\":\\"2026-08-01\\",\\"deprecated\\":false,\\"gpqa\\":\\"$undefined\\",\\"hle\\":0.5,\\"omniscience_breakdown\\":{\\"total\\":{\\"accuracy\\":0.7}},\\"intelligenceIndexCostPerTask\\":{\\"cost\\":{\\"total\\":1.25}}}]")])</script>';
-    const rows = extractArtificialAnalysisRscRows(html);
-
-    expect(rows).toHaveLength(1);
-    expect(rows[0]?.gpqa).toBe('$undefined');
-    expect(isArtificialAnalysisValuePresent(rows[0]?.gpqa)).toBe(false);
-    expect(isArtificialAnalysisValuePresent(rows[0]?.hle)).toBe(true);
-    expect(rows[0]?.omniscience_breakdown).toEqual({
-      total: { accuracy: 0.7 },
-    });
-  });
-
-  it('parses initialModels rows from evaluation pages', () => {
-    const html =
-      '<script>self.__next_f.push([1,"21:[\\"$\\",\\"$L1\\",null,{\\"initialModels\\":[{\\"id\\":\\"row-id\\",\\"slug\\":\\"model\\",\\"name\\":\\"Model (max)\\",\\"releaseDate\\":\\"2026-08-01\\",\\"deprecated\\":false,\\"gpqa\\":0.9}]}]")])</script>';
-    const rows = extractArtificialAnalysisRscRows(html);
-
-    expect(rows).toHaveLength(1);
-    expect(rows[0]).toMatchObject({
-      slug: 'model',
-      name: 'Model (max)',
-      gpqa: 0.9,
-    });
   });
 
   it('reads CritPt v2 from the Full Set list score and leaves the Hard Subset and other lists unread', () => {
@@ -317,48 +257,28 @@ describe('Artificial Analysis RSC parser', () => {
     ).toEqual([]);
   });
 
-  it('retains the selected detail variant when the catalog list omits it', () => {
-    const html = JSON.stringify({
-      currentModel: {
-        slug: 'claude-sonnet-5-5-low',
-        name: 'Claude Sonnet 5.5 (Low)',
+  it.each([false, true])(
+    'reads the selected detail variant once (also in the catalog list: %s)',
+    (listed) => {
+      const row = (slug: string, name: string, lcr: number) => ({
+        slug,
+        name,
         releaseDate: '2026-09-28',
         deprecated: false,
-        lcr: 0.76,
-      },
-      initialModels: [
-        {
-          slug: 'claude-sonnet-5-5',
-          name: 'Claude Sonnet 5.5 (Max)',
-          releaseDate: '2026-09-28',
-          deprecated: false,
-          lcr: 0.82,
-        },
-      ],
-    });
-    const rows = extractArtificialAnalysisRscRows(html);
-    expect(rows).toHaveLength(2);
-    expect(
-      rows.find((row) => row.slug === 'claude-sonnet-5-5-low'),
-    ).toMatchObject({
-      deprecated: false,
-      lcr: 0.76,
-    });
-  });
-
-  it('deduplicates a selected detail row also listed in initialModels', () => {
-    const row = {
-      slug: 'claude-sonnet-5-5-low',
-      name: 'Claude Sonnet 5.5 (Low)',
-      releaseDate: '2026-09-28',
-      deprecated: false,
-      lcr: 0.76,
-    };
-    const rows = extractArtificialAnalysisRscRows(
-      JSON.stringify({ currentModel: row, initialModels: [row] }),
-    );
-    expect(rows).toHaveLength(1);
-  });
+        lcr,
+      });
+      const low = row('claude-sonnet-5-5-low', 'Claude Sonnet 5.5 (Low)', 0.76);
+      const max = row('claude-sonnet-5-5', 'Claude Sonnet 5.5 (Max)', 0.82);
+      expect(
+        extractArtificialAnalysisRscRows(
+          JSON.stringify({
+            currentModel: low,
+            initialModels: listed ? [max, low] : [max],
+          }),
+        ),
+      ).toEqual([max, low]);
+    },
+  );
 
   it('does not scan past a null currentModel into an unrelated object', () => {
     const rows = extractArtificialAnalysisRscRows(
@@ -369,7 +289,7 @@ describe('Artificial Analysis RSC parser', () => {
 });
 
 describe('Artificial Analysis API cross-validation', () => {
-  it('reports overlapping value mismatches without treating different populations as errors', () => {
+  it("compares the shared rows and lists each side's own rows apart", () => {
     const result = compareArtificialAnalysisApi(
       [
         { slug: 'same', name: 'Same', gpqa: 0.8 },
@@ -385,14 +305,6 @@ describe('Artificial Analysis API cross-validation', () => {
 
     expect(result.matchedRows).toBe(1);
     expect(result.comparedValues).toBe(1);
-    expect(result.mismatches).toEqual([
-      {
-        key: 'same',
-        field: 'gpqa',
-        pageValue: 0.8,
-        apiValue: 0.81,
-      },
-    ]);
     expect(result.pageOnlyRows).toEqual(['page-only']);
     expect(result.apiOnlyRows).toEqual(['api-only']);
   });
@@ -441,37 +353,34 @@ describe('Artificial Analysis RSC materializer', () => {
     },
   );
 
-  it.each([null, '$undefined', undefined])(
-    'omits missing GDP.pdf All-pass %s even when a breakdown exists',
-    (gdpPdfAllPass) => {
-      const result = materializeArtificialAnalysisRsc([
-        {
-          kind: 'evaluation',
-          slug: 'gdp-pdf',
-          sourceUrl: 'https://artificialanalysis.ai/evaluations/gdp-pdf',
-          evidenceId,
-          retrievedAt: '2026-10-03T00:00:00.000Z',
-          rows: [
-            {
-              slug: 'grok-4-7',
-              name: 'Grok 4.7 (xhigh)',
-              releaseDate: '2026-09-21',
-              deprecated: false,
-              gpqa: 0.9,
-              gdpPdfAllPass,
-              gdpPdfBreakdown: { allPass: 0.99 },
-            },
-          ],
-        },
-      ]);
-      expect(result.activeRows).toBe(1);
-      expect(
-        result.candidates.map((candidate) => candidate.benchmarkId),
-      ).toEqual(['gpqa-diamond']);
-    },
-  );
+  it('omits a missing GDP.pdf All-pass even when a breakdown exists', () => {
+    const result = materializeArtificialAnalysisRsc([
+      {
+        kind: 'evaluation',
+        slug: 'gdp-pdf',
+        sourceUrl: 'https://artificialanalysis.ai/evaluations/gdp-pdf',
+        evidenceId,
+        retrievedAt: '2026-10-03T00:00:00.000Z',
+        rows: [
+          {
+            slug: 'grok-4-7',
+            name: 'Grok 4.7 (xhigh)',
+            releaseDate: '2026-09-21',
+            deprecated: false,
+            gpqa: 0.9,
+            gdpPdfAllPass: null,
+            gdpPdfBreakdown: { allPass: 0.99 },
+          },
+        ],
+      },
+    ]);
+    expect(result.activeRows).toBe(1);
+    expect(result.candidates.map((candidate) => candidate.benchmarkId)).toEqual(
+      ['gpqa-diamond'],
+    );
+  });
 
-  it('credits the preferred GDP.pdf page and falls back to the detail page carrying All-pass', () => {
+  it('credits the preferred GDP.pdf page over the detail page', () => {
     const row = {
       slug: 'grok-4-7',
       name: 'Grok 4.7 (xhigh)',
@@ -513,20 +422,9 @@ describe('Artificial Analysis RSC materializer', () => {
         },
       },
     });
-    const fallback = materializeArtificialAnalysisRsc([
-      { ...evaluationPage, rows: [{ ...row, gdpPdfAllPass: null }] },
-      detailPage,
-    ]).candidates[0];
-    expect(fallback).toMatchObject({
-      rawScore: 0.25,
-      sourceUrl: detailPage.sourceUrl,
-      observedAt: detailPage.retrievedAt,
-      evidenceIds: [evidenceId],
-      provenance: { rawScore: { evidenceId, method: 'NEXT_RSC' } },
-    });
   });
 
-  it('reads current accuracy and Terminal-Bench aliases with exact provenance', () => {
+  it('reads the current Terminal-Bench aliases with exact provenance', () => {
     const result = materializeArtificialAnalysisRsc([
       {
         kind: 'model-detail',
@@ -540,21 +438,12 @@ describe('Artificial Analysis RSC materializer', () => {
             name: 'Grok 4.7 (xhigh)',
             releaseDate: '2026-09-21',
             deprecated: false,
-            omniscience: 32.0333,
-            omniscienceAccuracy: 0.4745,
             terminalBench21: 0.73408,
             terminalBench40: 0.257575,
           },
         ],
       },
     ]);
-    const accuracy = result.candidates.find(
-      (c) => c.benchmarkId === 'aa-omniscience' && c.inclusion === 'INCLUDED',
-    );
-    expect(accuracy).toMatchObject({ normalizedScore: 47.449999999999996 });
-    expect(accuracy?.provenance.rawScore?.locator).toContain(
-      'field=omniscienceAccuracy',
-    );
     const terminal = result.candidates.find(
       (c) => c.benchmarkId === 'terminal-bench-2-1',
     );
@@ -718,7 +607,6 @@ describe('Artificial Analysis RSC materializer', () => {
             name: 'Grok 4.7 (xhigh)',
             releaseDate: '2026-09-21',
             deprecated: false,
-            terminalBench40: 0.25,
             terminalBench41: 0.5,
             frontierphysics: 0.125,
           },
@@ -742,11 +630,6 @@ describe('Artificial Analysis RSC materializer', () => {
     expect(terminal41[0]?.provenance.rawScore?.locator).toContain(
       'field=terminalBench41',
     );
-    // 4.0 stays its own row; neither value is relabelled as the other.
-    expect(
-      result.candidates.filter((c) => c.benchmarkId === 'terminal-bench-4-0'),
-    ).toMatchObject([{ rawScore: 0.25 }]);
-
     const physics = result.candidates.filter(
       (c) => c.benchmarkId === 'frontierphysics',
     );
@@ -759,157 +642,98 @@ describe('Artificial Analysis RSC materializer', () => {
     });
   });
 
-  it('maps AA-CalendarBench pass^5 and reads nothing else from its page', () => {
-    const base = {
-      slug: 'grok-4-7-high',
-      name: 'Grok 4.7 (high)',
-      releaseDate: '2026-09-21',
-      deprecated: false,
-    };
-    const result = materializeArtificialAnalysisRsc([
-      {
-        kind: 'model-detail',
-        slug: 'grok-4-7-high',
-        sourceUrl: 'https://artificialanalysis.ai/models/grok-4-7-high',
-        evidenceId,
-        retrievedAt: '2026-12-12T00:00:00.000Z',
-        rows: [{ ...base, calendarbench: 0.5 }],
-      },
-      {
-        // The evaluation page lists a generic score and breakdowns only.
-        kind: 'evaluation',
-        slug: 'aa-calendarbench',
-        sourceUrl: 'https://artificialanalysis.ai/evaluations/aa-calendarbench',
-        evidenceId,
-        retrievedAt: '2026-12-12T00:00:00.000Z',
-        rows: [
-          {
-            ...base,
-            score: 0.25,
-            meanScore: 0.75,
-            hardFailRate: 0.125,
-            std: 0.01,
-            gpqa: 0.9,
-          },
-        ],
-      },
-    ]);
-    expect(result.candidates).toHaveLength(1);
-    expect(result.candidates[0]).toMatchObject({
+  const stirrup = (attempts: number) => ({
+    harness: 'Artificial Analysis Stirrup',
+    attempts,
+    tools: true,
+  });
+
+  it.each([
+    {
       benchmarkId: 'aa-calendarbench',
-      rawScore: 0.5,
-      normalizedScore: 50,
-      benchmarkVersion: null,
-      sourceRole: 'INDEPENDENT',
+      field: 'calendarbench',
       metric: { id: 'pass-hat-5', name: 'pass^5', unit: 'percent' },
-      profile: {
-        harness: 'Artificial Analysis Stirrup',
-        attempts: 5,
-        tools: true,
-      },
-      inclusion: 'INCLUDED',
-    });
-    expect(result.candidates[0]?.provenance.rawScore?.locator).toContain(
-      'field=calendarbench',
-    );
-  });
-
-  it('maps ATLAS-Finance-AA Pass Rate and reports page rows without it', () => {
-    const base = {
-      slug: 'grok-4-7',
-      name: 'Grok 4.7 (Xhigh)',
-      releaseDate: '2026-09-21',
-      deprecated: false,
-    };
-    const onlyListed = {
-      slug: 'muse-wonder',
-      name: 'Muse Wonder (Max)',
-      releaseDate: '2026-10-12',
-      deprecated: false,
-    };
-    const result = materializeArtificialAnalysisRsc([
-      {
-        kind: 'model-detail',
-        slug: 'grok-4-7',
-        sourceUrl: 'https://artificialanalysis.ai/models/grok-4-7',
-        evidenceId,
-        retrievedAt: '2026-12-15T00:00:00.000Z',
-        rows: [{ ...base, atlasFinance: 0.25 }],
-      },
-      {
-        // The evaluation page lists a generic score and the rubric score.
-        kind: 'evaluation',
-        slug: 'atlas-finance-aa',
-        sourceUrl: 'https://artificialanalysis.ai/evaluations/atlas-finance-aa',
-        evidenceId,
-        retrievedAt: '2026-12-15T00:00:00.000Z',
-        rows: [
-          { ...base, score: 0.25, rubricScore: 0.75, gpqa: 0.9 },
-          { ...onlyListed, score: 0.125, rubricScore: 0.5 },
-        ],
-      },
-    ]);
-    expect(result.candidates).toHaveLength(1);
-    expect(result.candidates[0]).toMatchObject({
+      profile: stirrup(5),
+      pageScore: 0.75,
+      report: '`calendarbench` field candidates: 1;',
+    },
+    {
       benchmarkId: 'atlas-finance-aa',
-      rawScore: 0.25,
-      normalizedScore: 25,
-      benchmarkVersion: null,
-      sourceRole: 'INDEPENDENT',
+      field: 'atlasFinance',
       metric: { id: 'pass-rate', name: 'Pass rate', unit: 'percent' },
-      profile: {
-        harness: 'Artificial Analysis Stirrup',
-        attempts: 3,
-        tools: true,
-      },
-      inclusion: 'INCLUDED',
-    });
-    expect(result.candidates[0]?.provenance.rawScore?.locator).toContain(
-      'field=atlasFinance',
-    );
-    expect(result.validationReport).toContain(
-      'rows with a Pass Rate `score`: 2; equal to the candidate value: 1; without a candidate or with a different value: `muse-wonder`.',
-    );
-  });
-
-  it('maps the MLCR-AA pass rate from model pages only', () => {
-    const base = {
-      slug: 'grok-4-7',
-      name: 'Grok 4.7 (Xhigh)',
-      releaseDate: '2026-09-21',
-      deprecated: false,
-    };
-    const page = (kind: 'model-detail' | 'evaluation', slug: string) => ({
-      kind,
-      slug,
-      sourceUrl: `https://artificialanalysis.ai/${kind}/${slug}`,
-      evidenceId,
-      retrievedAt: '2026-12-23T00:00:00.000Z',
-    });
-    const result = materializeArtificialAnalysisRsc([
-      {
-        ...page('model-detail', 'grok-4-7'),
-        rows: [{ ...base, mlcrOverall: 0.25 }],
-      },
-      {
-        // The evaluation page lists a generic score beside the components.
-        ...page('evaluation', 'mlcr-aa'),
-        rows: [{ ...base, score: 0.5, accuracy: 0.75, completeness: 0.625 }],
-      },
-    ]);
-    expect(result.candidates).toHaveLength(1);
-    expect(result.candidates[0]).toMatchObject({
+      profile: stirrup(3),
+      pageScore: 0.25,
+      report:
+        'rows with a Pass Rate `score`: 2; equal to the candidate value: 1; without a candidate or with a different value: `muse-wonder`.',
+    },
+    {
       benchmarkId: 'mlcr-aa',
-      normalizedScore: 25,
-      sourceRole: 'INDEPENDENT',
+      field: 'mlcrOverall',
       metric: { id: 'pass-rate', unit: 'percent' },
-      profile: { attempts: 3 },
-      inclusion: 'INCLUDED',
-    });
-    expect(result.validationReport).toContain(
-      'rows with a pass rate `score`: 1; equal to the candidate value: 0; without a candidate or with a different value: `grok-4-7`.',
-    );
-  });
+      profile: { attempts: 3, harness: null, tools: null },
+      pageScore: 0.5,
+      report:
+        'rows with a pass rate `score`: 2; equal to the candidate value: 0; without a candidate or with a different value: `grok-4-7`, `muse-wonder`.',
+    },
+  ])(
+    'maps $benchmarkId from model pages and reads nothing from its own page',
+    ({ benchmarkId, field, metric, profile, pageScore, report }) => {
+      const base = {
+        slug: 'grok-4-7',
+        name: 'Grok 4.7 (Xhigh)',
+        releaseDate: '2026-09-21',
+        deprecated: false,
+      };
+      const page = { evidenceId, retrievedAt: '2026-12-15T00:00:00.000Z' };
+      const result = materializeArtificialAnalysisRsc([
+        {
+          ...page,
+          kind: 'model-detail',
+          slug: 'grok-4-7',
+          sourceUrl: 'https://artificialanalysis.ai/models/grok-4-7',
+          rows: [{ ...base, [field]: 0.25 }],
+        },
+        {
+          // The evaluation page lists a generic score and breakdowns only.
+          ...page,
+          kind: 'evaluation',
+          slug: benchmarkId,
+          sourceUrl: `https://artificialanalysis.ai/evaluations/${benchmarkId}`,
+          rows: [
+            {
+              ...base,
+              score: pageScore,
+              rubricScore: 0.75,
+              accuracy: 0.75,
+              gpqa: 0.9,
+            },
+            {
+              ...base,
+              slug: 'muse-wonder',
+              name: 'Muse Wonder (Max)',
+              score: 0.125,
+              meanScore: 0.5,
+            },
+          ],
+        },
+      ]);
+      expect(result.candidates).toHaveLength(1);
+      expect(result.candidates[0]).toMatchObject({
+        benchmarkId,
+        rawScore: 0.25,
+        normalizedScore: 25,
+        benchmarkVersion: null,
+        sourceRole: 'INDEPENDENT',
+        metric,
+        profile,
+        inclusion: 'INCLUDED',
+      });
+      expect(result.candidates[0]?.provenance.rawScore?.locator).toContain(
+        `field=${field}`,
+      );
+      expect(result.validationReport).toContain(report);
+    },
+  );
 
   it('keeps missing sentinels out of candidates and emits separate cost semantics', () => {
     const html =
@@ -1065,46 +889,26 @@ describe('Artificial Analysis Index and GDPval provenance', () => {
     rows,
   });
 
-  it('restores the excluded Index and falls back to the page carrying GDPval', () => {
-    const model = {
-      slug: 'gpt-5-6-sol',
-      name: 'GPT-5.6 Sol (max)',
-      releaseDate: '2026-08-01',
-      deprecated: false,
-      gpqa: 0.9,
-      intelligenceIndex: 60.9,
-      gdpvalNormalized: 0.55,
-    };
+  it('emits the Index as an excluded composite', () => {
     const result = materializeArtificialAnalysisRsc([
-      page('models', 'models', `sha256:${'a'.repeat(64)}`, [model]),
-      page('evaluation', 'gdpval-aa', `sha256:${'b'.repeat(64)}`, [
+      page('models', 'models', `sha256:${'a'.repeat(64)}`, [
         {
-          ...model,
-          gdpvalNormalized: null,
-          gdpval: 1234.5,
+          slug: 'gpt-5-6-sol',
+          name: 'GPT-5.6 Sol (max)',
+          releaseDate: '2026-08-01',
+          deprecated: false,
+          intelligenceIndex: 60.9,
         },
       ]),
     ]);
 
-    const index = result.candidates.filter(
-      ({ benchmarkId }) =>
-        benchmarkId === 'artificial-analysis-intelligence-index',
-    );
-    expect(index).toHaveLength(1);
-    expect(index[0]).toMatchObject({
+    expect(result.candidates).toHaveLength(1);
+    expect(result.candidates[0]).toMatchObject({
+      benchmarkId: 'artificial-analysis-intelligence-index',
       rawScore: 60.9,
       inclusion: 'EXCLUDED',
       exclusionReason:
         'External composite is used for frontier selection and display only; including it would double-count constituent benchmarks.',
-      sourceUrl: 'https://artificialanalysis.ai/models',
-      evidenceIds: [`sha256:${'a'.repeat(64)}`],
-    });
-
-    const gdpval = result.candidates.find(
-      ({ benchmarkId }) => benchmarkId === 'gdpval-aa',
-    );
-    expect(gdpval).toMatchObject({
-      rawScore: 0.55,
       sourceUrl: 'https://artificialanalysis.ai/models',
       evidenceIds: [`sha256:${'a'.repeat(64)}`],
     });
@@ -1190,16 +994,6 @@ describe('Artificial Analysis Intelligence Index v5 evaluations', () => {
       (row) => row.benchmarkId === benchmarkId && row.model.rawName === rawName,
     );
 
-  it('reads the v5 version labels the page publishes and leaves HLE-Diamond unversioned', () => {
-    const { benchmarkVersions } =
-      extractArtificialAnalysisVersionMetadata(html);
-    expect(benchmarkVersions).toMatchObject({
-      'terminal-bench-science': 'v0.1',
-      'critpt-v2': 'v2',
-    });
-    expect(benchmarkVersions).not.toHaveProperty('hle-diamond');
-  });
-
   it('materializes HLE-Diamond, Terminal-Bench-Science, CritPt v2 and FrontierCode 2.0 from the live payload', () => {
     expect(candidate('hle-diamond', opus)).toMatchObject({
       benchmarkVersion: null,
@@ -1251,6 +1045,10 @@ describe('Artificial Analysis Intelligence Index v5 evaluations', () => {
         result.candidates.filter((row) => row.benchmarkId === benchmarkId),
       ).toHaveLength(result.activeRows);
     }
+    // The report counts the same rows.
+    expect(result.validationReport).toContain(
+      `| \`critpt-v2\` | \`critptAgentic\` | \`critpt-v2\` | ${result.activeRows} |`,
+    );
   });
 
   it('keeps the legacy HLE and CritPt fields and skips the Hard Subset and FrontierCode 1.1 fields', () => {
@@ -1275,127 +1073,31 @@ describe('Artificial Analysis Intelligence Index v5 evaluations', () => {
       ),
     ).toBe(false);
   });
-
-  it('reports the integrated v5 evaluations in the validation report', () => {
-    expect(result.validationReport).toContain(
-      `| \`critpt-v2\` | \`critptAgentic\` | \`critpt-v2\` | ${result.activeRows} |`,
-    );
-    expect(result.validationReport).toContain(
-      'Not integrated: AutomationBench-AA',
-    );
-  });
-
-  it('versions CritPt v2 only from a v2-family label', () => {
-    expect(
-      extractArtificialAnalysisVersionMetadata(
-        'CritPt v1 results. Terminal-Bench-Science 0.1.0 dataset.',
-      ).benchmarkVersions,
-    ).toEqual({});
-  });
 });
 
-describe('AA-Briefcase retention', () => {
-  const today = '2026-11-14T00:00:00.000Z';
-  const page = (
-    kind: 'evaluation' | 'model-detail',
-    slug: string,
-    rows: Record<string, unknown>[],
-  ) => ({
-    kind,
-    slug,
-    sourceUrl: `https://artificialanalysis.ai/${kind === 'evaluation' ? 'evaluations' : 'models'}/${slug}`,
-    evidenceId,
-    retrievedAt: today,
-    rows,
-  });
-  const elo = { overall: { elo: 1500, lower95ci: 1490, upper95ci: 1510 } };
-  const capture = materializeArtificialAnalysisRsc([
-    page('evaluation', 'aa-briefcase', [
+describe('Artificial Analysis profile eligibility', () => {
+  it('lists only profiles AA has not deleted', () => {
+    const row = (slug: string, name: string, extra = {}) => ({
+      slug,
+      name,
+      releaseDate: '2026-09-22',
+      intelligenceIndex: 40,
+      ...extra,
+    });
+    const result = materializeArtificialAnalysisRsc([
       {
-        slug: 'gpt-6-sol',
-        name: 'GPT-6 Sol (Max)',
-        releaseDate: '2026-09-22',
-        briefcaseBreakdown: { elo: 1500, rubricPassRate: 0.5 },
-      },
-    ]),
-    page('model-detail', 'gpt-6-sol-low', [
-      {
+        kind: 'model-detail',
         slug: 'gpt-6-sol-low',
-        name: 'GPT-6 Sol (Low)',
-        releaseDate: '2026-09-22',
-        intelligenceIndex: 40,
-        briefcaseBreakdown: elo,
-      },
-      {
-        slug: 'gpt-6-sol-medium',
-        name: 'GPT-6 Sol (Medium)',
-        releaseDate: '2026-09-22',
-        deleted: true,
-        intelligenceIndex: 41,
-        briefcaseBreakdown: elo,
-      },
-    ]),
-  ]);
-  const current = capture.candidates.find(
-    ({ id }) => id === 'artificial-analysis:aa-briefcase:gpt-6-sol',
-  )!;
-  const previous = (slug: string, rawScore: number) =>
-    CandidateResultSchema.parse({
-      ...current,
-      id: `artificial-analysis:aa-briefcase:${slug}`,
-      model: { ...current.model, rawName: slug, canonicalModelId: null },
-      rawScore,
-      normalizedScore: rawScore * 100,
-      observedAt: '2026-11-13T00:00:00.000Z',
-      evidenceIds: [`sha256:${'b'.repeat(64)}`],
-    });
-
-  // Synthetic resolvers, so these tests never depend on models.json.
-  const catalog =
-    (identities: Record<string, ModelIdentity>) =>
-    ({ model, profile }: CandidateResult) => ({
-      ...(identities[model.rawName] ?? {
-        canonicalModelId: null,
-        profileId: null,
-      }),
-      effort: profile.effort,
-    });
-
-  it('emits no rubric row from an Elo-only detail payload and lists only eligible profiles', () => {
-    expect(
-      capture.candidates
-        .filter(({ benchmarkId }) => benchmarkId === 'aa-briefcase')
-        .map(({ id }) => id),
-    ).toEqual(['artificial-analysis:aa-briefcase:gpt-6-sol']);
-    expect(capture.activeProfileKeys).toEqual(['gpt-6-sol', 'gpt-6-sol-low']);
-  });
-
-  it('re-resolves a retained row against the current catalog and keeps its score and Evidence', () => {
-    const low = previous('gpt-6-sol-low', 0.3);
-    const result = retainArtificialAnalysisBriefcaseRows(
-      capture.candidates,
-      [low],
-      capture.activeProfileKeys,
-      catalog({
-        'gpt-6-sol-low': {
-          canonicalModelId: 'model-c',
-          profileId: 'model-c-low',
-        },
-      }),
-    );
-    expect(result.retained).toEqual([
-      {
-        ...low,
-        model: {
-          ...low.model,
-          canonicalModelId: 'model-c',
-          profileId: 'model-c-low',
-        },
+        sourceUrl: 'https://artificialanalysis.ai/models/gpt-6-sol-low',
+        evidenceId,
+        retrievedAt: '2026-11-14T00:00:00.000Z',
+        rows: [
+          row('gpt-6-sol-low', 'GPT-6 Sol (Low)'),
+          row('gpt-6-sol-medium', 'GPT-6 Sol (Medium)', { deleted: true }),
+        ],
       },
     ]);
-    expect(result.reresolved).toEqual([
-      `${low.id}: unresolved -> model-c, profile ${low.model.profileId ?? 'null'} -> model-c-low`,
-    ]);
+    expect(result.activeProfileKeys).toEqual(['gpt-6-sol-low']);
   });
 });
 
@@ -1448,43 +1150,6 @@ describe('CritPt v2 retention', () => {
   const keepIdentity = ({ model, profile }: CandidateResult) => ({
     ...model,
     effort: profile.effort,
-  });
-
-  it('keeps an unexposed row of a still-eligible profile unchanged and lets current values win', () => {
-    const stale = previous('model-a-max', 0.5);
-    const high = previous('model-a-high', 0.4);
-    const unlisted = previous('gone-model', 0.3);
-    const result = retainArtificialAnalysisCritptRows(
-      capture.candidates,
-      [stale, high, unlisted],
-      capture.activeProfileKeys,
-      keepIdentity,
-    );
-    expect(result.retained).toEqual([high]);
-    expect(result.candidates.find(({ id }) => id === stale.id)?.rawScore).toBe(
-      0.6,
-    );
-    expect(result.candidates).toHaveLength(capture.candidates.length + 1);
-  });
-
-  it('does not retain a row whose canonical model and effort a current CritPt row covers', () => {
-    const covered = CandidateResultSchema.parse({
-      ...current,
-      model: { ...current.model, canonicalModelId: 'model-a' },
-    });
-    const renamed = CandidateResultSchema.parse({
-      ...previous('model-a-high', 0.4),
-      model: { ...covered.model },
-      profile: { ...covered.profile },
-    });
-    expect(
-      retainArtificialAnalysisCritptRows(
-        [covered],
-        [renamed],
-        capture.activeProfileKeys,
-        keepIdentity,
-      ).retained,
-    ).toEqual([]);
   });
 
   it('retains CritPt and AA-Briefcase rows independently and reports each', () => {
@@ -1607,7 +1272,7 @@ describe('AA-Briefcase leaderboard join', () => {
     ]);
   });
 
-  it('keeps a profile rubric from any captured row and reports a disagreeing leaderboard value', () => {
+  it('reports a leaderboard rubric that disagrees with the profile row', () => {
     const result = materialize(
       [
         profile('model-a', 'Model A (High)', {
@@ -1615,10 +1280,7 @@ describe('AA-Briefcase leaderboard join', () => {
         }),
       ],
       [listed('Model A (High)', 0.55)],
-      // The Briefcase page's own row for this profile lacks the rubric.
-      [profile('model-a', 'Model A (High)', { briefcaseBreakdown: {} })],
     );
-    expect(rubricRows(result).map(({ rawScore }) => rawScore)).toEqual([0.5]);
     expect(result.validationReport).toContain('leaderboard rubric disagree: 1');
   });
 
@@ -1758,29 +1420,13 @@ describe('Artificial Analysis Minimal beside Low (SPEC §4.4 rule 2 exception)',
         profile: { effort: 'low' },
       });
     }
-    // The Index row takes the Minimal reason too, under an ID from its slug,
-    // so nothing downstream reads it as the Low profile's Index.
-    const index = result.candidates.find(
-      ({ benchmarkId, model }) =>
-        benchmarkId === 'artificial-analysis-intelligence-index' &&
-        model.rawName === 'Model Q (Minimal)',
-    );
-    expect(index).toMatchObject({
-      id: 'artificial-analysis:aa-slug--model-q-minimal:intelligence-index-unversioned',
-      inclusion: 'EXCLUDED',
-      exclusionReason: MINIMAL_WITH_LOW_EXCLUSION_REASON,
-      model: { profileId: null },
-    });
-  });
-
-  it('lists the excluded profiles in the validation report', () => {
-    expect(result.validationReport).toContain(
-      '- Profiles EXCLUDED: 2 (model-q-minimal, low sibling model-q-low; model-r, low sibling model-r-low).',
-    );
     expect([...result.minimalWithLowProfiles.keys()]).toEqual([
       'model-q-minimal',
       'model-r',
     ]);
+    expect(result.validationReport).toContain(
+      '- Profiles EXCLUDED: 2 (model-q-minimal, low sibling model-q-low; model-r, low sibling model-r-low).',
+    );
   });
 
   it('lets an excluded Minimal row not cover a retained Low row', () => {

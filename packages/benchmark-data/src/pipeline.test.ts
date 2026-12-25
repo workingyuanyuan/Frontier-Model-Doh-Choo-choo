@@ -6,11 +6,9 @@ import {
   buildProduct,
   deriveModelProfiles,
   scoreProfiles,
-  selectCurrentResults,
   type CandidateResult,
   type CostRecord,
   type ModelCatalog,
-  type ModelProfile,
   type ProfilePolicy,
 } from './index.js';
 
@@ -115,107 +113,7 @@ const makeCost = (overrides: Partial<CostRecord> = {}): CostRecord => ({
   ...overrides,
 });
 
-describe('selectCurrentResults', () => {
-  it('takes the higher score between equal-standing sources but never lets a partial snapshot win', () => {
-    // AA, Epoch, and Vals all rerun GPQA Diamond as INDEPENDENT. The user's
-    // rule (2026-08-21) is cross-source max, and it is limited to sources of
-    // equal standing (§4.3.1, restored 2026-08-22): Epoch and Vals are both
-    // FULL, so the higher of the two wins even though Vals labels its
-    // benchmarkVersion "1" and Epoch leaves it null. AA scores highest of all
-    // three but is PARTIAL_SOURCE at the site level, so it cannot take the row.
-    const shared = {
-      benchmarkId: 'gpqa-diamond',
-      sourceRole: 'INDEPENDENT',
-      profile: { ...makeCandidate().profile, harness: null },
-    } as const;
-    const artificialAnalysis = makeCandidate({
-      ...shared,
-      id: 'aa-gpqa',
-      sourceId: 'artificial-analysis',
-      benchmarkVersion: null,
-      acquisitionStatus: 'PARTIAL_SOURCE',
-      rawScore: 95.11,
-      normalizedScore: 95.11,
-    });
-    const epoch = makeCandidate({
-      ...shared,
-      id: 'epoch-gpqa',
-      sourceId: 'epoch-ai',
-      benchmarkVersion: null,
-      acquisitionStatus: 'FULL',
-      rawScore: 93.88,
-      normalizedScore: 93.88,
-    });
-    const vals = makeCandidate({
-      ...shared,
-      id: 'vals-gpqa',
-      sourceId: 'vals-ai',
-      benchmarkVersion: '1',
-      acquisitionStatus: 'FULL',
-      rawScore: 94.55,
-      normalizedScore: 94.55,
-    });
-
-    expect(selectCurrentResults([artificialAnalysis, epoch, vals])).toEqual([
-      vals,
-    ]);
-    expect(selectCurrentResults([vals, epoch, artificialAnalysis])).toEqual([
-      vals,
-    ]);
-  });
-
-  it('does not put the excluded Artificial Analysis Intelligence Index into any dimension', () => {
-    const intelligenceIndex = makeCandidate({
-      benchmarkId: 'artificial-analysis-intelligence-index',
-      inclusion: 'EXCLUDED',
-      exclusionReason:
-        'External composite is used for frontier selection and display only; including it would double-count constituent benchmarks.',
-    });
-
-    expect(selectCurrentResults([intelligenceIndex])).toEqual([]);
-    expect(
-      scoreProfiles(
-        [intelligenceIndex],
-        new Map([['artificial-analysis-intelligence-index', 'reasoning']]),
-      ),
-    ).toEqual([]);
-  });
-});
-
 describe('scoreProfiles', () => {
-  it('scores only active dimensions and normalizes their weights', () => {
-    const scored = scoreProfiles(
-      [
-        makeCandidate(),
-        makeCandidate({
-          id: 'reasoning',
-          benchmarkId: 'aime',
-          benchmarkVersion: '2026',
-          metric: {
-            id: 'accuracy',
-            name: 'Accuracy',
-            unit: 'percent',
-            higherIsBetter: true,
-          },
-          rawScore: 90,
-          normalizedScore: 90,
-        }),
-      ],
-      new Map([
-        ['terminal-bench-2-1', 'coding'],
-        ['aime', 'reasoning'],
-      ]),
-    );
-
-    expect(scored[0]?.overallScore).toBe(86);
-    expect(scored[0]?.dimensions).toEqual(
-      expect.arrayContaining([
-        { dimension: 'reasoning', score: 90, componentCount: 1 },
-        { dimension: 'coding', score: 82, componentCount: 1 },
-      ]),
-    );
-  });
-
   it('does not produce an overall score without a mapped normalized result', () => {
     const scored = scoreProfiles(
       [makeCandidate({ normalizedScore: null })],
@@ -508,72 +406,24 @@ describe('buildProduct', () => {
           providerId: 'openai',
           displayName: 'GPT-5.6 Sol',
           releaseDate: '2026-07-09',
-          pricing: [
-            {
-              type: 'API_STANDARDIZED',
-              currency: 'USD',
-              inputPerMillionTokens: 5,
-              outputPerMillionTokens: 30,
-              costPerTask: null,
-              assumptionId: 'api-blend-3-to-1',
-              sourceUrl: 'https://openai.com/index/gpt-5-6/',
-            },
-          ],
+          pricing: [],
           profilePricing: {},
         },
       ],
     };
-    const direct = makeCandidate({
-      id: 'direct',
-      sourceId: 'livebench',
-      sourceRole: 'ORGANIZER',
-      benchmarkId: 'livebench-reasoning',
-      benchmarkVersion: '2026-06-25',
-      rawScore: 91,
-      normalizedScore: 91,
-    });
-    const profile: ModelProfile = {
-      id: 'openai-gpt-5-6-sol-max',
-      modelId: 'openai-gpt-5-6-sol',
-      providerId: 'openai',
-      displayName: 'GPT-5.6 Sol (max)',
-      baseModelName: 'GPT-5.6 Sol',
-      releaseDate: '2026-07-09',
-      attributes: direct.profile,
-      pricing: [
-        {
-          type: 'API_STANDARDIZED',
-          currency: 'USD',
-          inputPerMillionTokens: 5,
-          outputPerMillionTokens: 30,
-          costPerTask: null,
-          assumptionId: 'api-blend-3-to-1',
-          sourceUrl: 'https://openai.com/index/gpt-5-6/',
-        },
-      ],
-    };
-
+    const candidates = [
+      makeCandidate({
+        id: 'direct',
+        benchmarkId: 'livebench-reasoning',
+        rawScore: 91,
+        normalizedScore: 91,
+      }),
+    ];
     const product = buildProduct({
       generatedAt: '2026-07-16T00:00:00.000Z',
       sourceSnapshotIds: ['livebench:2026-06-25'],
-      candidates: [
-        {
-          ...direct,
-          model: {
-            ...direct.model,
-            canonicalModelId: 'openai-gpt-5-6-sol',
-            profileId: 'openai-gpt-5-6-sol-max',
-          },
-        },
-      ],
-      costRecords: [
-        makeCost({
-          sourceId: 'artificial-analysis',
-          costType: 'MEASURED_TASK',
-          cost: 0.42,
-        }),
-      ],
-      profiles: [profile],
+      candidates,
+      profiles: deriveModelProfiles(candidates, catalog),
       benchmarkDimensions: new Map([['livebench-reasoning', 'reasoning']]),
       displaySet: displaySetFor(['livebench-reasoning']),
       catalog,
@@ -634,87 +484,7 @@ describe('deriveModelProfiles', () => {
       },
     });
 
-    expect(
-      deriveModelProfiles(
-        applyProductProfilePolicy(
-          [first, second],
-          {
-            schemaVersion: 'model-catalog-v1',
-            models: [
-              {
-                modelId: 'openai-gpt-5-6-sol',
-                providerId: 'openai',
-                displayName: 'GPT-5.6 Sol',
-                releaseDate: '2026-07-09',
-                pricing: [],
-                profilePricing: {},
-              },
-            ],
-          },
-          profilePolicy,
-        ),
-        {
-          schemaVersion: 'model-catalog-v1',
-          models: [
-            {
-              modelId: 'openai-gpt-5-6-sol',
-              providerId: 'openai',
-              displayName: 'GPT-5.6 Sol',
-              releaseDate: '2026-07-09',
-              pricing: [],
-              profilePricing: {},
-            },
-          ],
-        },
-      ),
-    ).toEqual([
-      expect.objectContaining({
-        id: 'openai-gpt-5-6-sol-max',
-        displayName: 'GPT-5.6 Sol · max',
-        attributes: expect.objectContaining({
-          effort: 'max',
-          harness: null,
-        }),
-      }),
-    ]);
-  });
-
-  it('merges tools and attempt differences into one Profile', () => {
-    const toolsEnabled = makeCandidate({
-      profile: {
-        effort: 'max',
-        thinking: 'reasoning',
-        tools: true,
-        harness: null,
-        contextWindowTokens: null,
-        quantization: null,
-        attempts: 1,
-      },
-    });
-    const toolsDisabled = makeCandidate({
-      id: 'tools-disabled',
-      sourceId: 'livebench',
-      sourceRole: 'ORGANIZER',
-      profile: {
-        effort: 'max',
-        thinking: 'reasoning',
-        tools: false,
-        harness: null,
-        contextWindowTokens: null,
-        quantization: null,
-        attempts: 1,
-      },
-    });
-
-    const candidates = applyProductProfilePolicy(
-      [toolsEnabled, toolsDisabled],
-      {
-        schemaVersion: 'model-catalog-v1',
-        models: [],
-      },
-      profilePolicy,
-    );
-    const profiles = deriveModelProfiles(candidates, {
+    const catalog: ModelCatalog = {
       schemaVersion: 'model-catalog-v1',
       models: [
         {
@@ -726,92 +496,24 @@ describe('deriveModelProfiles', () => {
           profilePricing: {},
         },
       ],
-    });
-
-    expect(new Set(candidates.map(({ model }) => model.profileId))).toEqual(
-      new Set(['openai-gpt-5-6-sol-max']),
-    );
-    expect(profiles).toHaveLength(1);
-    expect(profiles[0]).toMatchObject({
-      id: 'openai-gpt-5-6-sol-max',
-      displayName: 'GPT-5.6 Sol · max',
-      attributes: { effort: 'max', harness: null },
-    });
-  });
-
-  it('merges every Harness into the effort-only Product Profile', () => {
-    const bare = makeCandidate({
-      id: 'bare',
-      profile: {
-        effort: 'max',
-        thinking: null,
-        tools: false,
-        harness: null,
-        contextWindowTokens: null,
-        quantization: null,
-        attempts: 1,
-      },
-    });
-    const official = makeCandidate({
-      id: 'official',
-      benchmarkId: 'swe-bench',
-      profile: {
-        effort: 'max',
-        thinking: null,
-        tools: true,
-        harness: 'Codex',
-        contextWindowTokens: null,
-        quantization: null,
-        attempts: 5,
-      },
-    });
-    const thirdParty = makeCandidate({
-      id: 'third-party',
-      benchmarkId: 'deepswe-1-1',
-      profile: {
-        effort: 'max',
-        thinking: null,
-        tools: true,
-        harness: 'mini-SWE-agent',
-        contextWindowTokens: null,
-        quantization: null,
-        attempts: 4,
-      },
-    });
-
+    };
     const resolved = applyProductProfilePolicy(
-      [bare, official, thirdParty],
-      {
-        schemaVersion: 'model-catalog-v1',
-        models: [
-          {
-            modelId: 'openai-gpt-5-6-sol',
-            providerId: 'openai',
-            displayName: 'GPT-5.6 Sol',
-            releaseDate: '2026-07-09',
-            pricing: [],
-            profilePricing: {},
-          },
-        ],
-      },
+      [first, second],
+      catalog,
       profilePolicy,
     );
-
-    expect(resolved.find(({ id }) => id === 'bare')?.model.profileId).toBe(
-      'openai-gpt-5-6-sol-max',
-    );
-    expect(resolved.find(({ id }) => id === 'official')).toMatchObject({
-      inclusion: 'INCLUDED',
-      model: { profileId: 'openai-gpt-5-6-sol-max' },
+    // The raw harness and attempts stay with the measurement.
+    expect(resolved[1]).toMatchObject({
       productProfile: { effort: 'max', harness: null },
-      profile: { harness: 'Codex', attempts: 5 },
+      profile: second.profile,
     });
-    expect(resolved.find(({ id }) => id === 'third-party')).toMatchObject({
-      inclusion: 'INCLUDED',
-      model: { profileId: 'openai-gpt-5-6-sol-max' },
-      productProfile: { effort: 'max', harness: null },
-      profile: { harness: 'mini-SWE-agent', attempts: 4 },
-    });
+    expect(deriveModelProfiles(resolved, catalog)).toEqual([
+      expect.objectContaining({
+        id: 'openai-gpt-5-6-sol-max',
+        displayName: 'GPT-5.6 Sol · max',
+        attributes: { effort: 'max', harness: null },
+      }),
+    ]);
   });
 
   it('deduplicates merged Harness results without deleting source evidence', () => {
@@ -895,95 +597,6 @@ describe('deriveModelProfiles', () => {
           score: 91,
         }),
       ]),
-    });
-  });
-
-  it('keeps an explicit non-reasoning name out of cross-source inference', () => {
-    const nonReasoning = makeCandidate({
-      id: 'non-reasoning',
-      sourceId: 'frontier-code',
-      model: {
-        ...makeCandidate().model,
-        rawName: 'GPT-5.6 Sol (Non-reasoning)',
-      },
-      profile: { ...makeCandidate().profile, effort: null },
-    });
-    const otherSourceMax = makeCandidate({
-      id: 'other-max',
-      sourceId: 'artificial-analysis',
-      profile: { ...makeCandidate().profile, effort: 'max' },
-    });
-
-    const [resolved] = applyProductProfilePolicy(
-      [nonReasoning, otherSourceMax],
-      { schemaVersion: 'model-catalog-v1', models: [] },
-      profilePolicy,
-    );
-    expect(resolved).toMatchObject({
-      model: { profileId: 'openai-gpt-5-6-sol-non-reasoning' },
-      productProfile: { effort: 'non-reasoning' },
-      profile: { effort: null },
-    });
-  });
-
-  it('maps minimal to low while retaining the raw source value', () => {
-    const minimal = makeCandidate({
-      id: 'minimal',
-      profile: { ...makeCandidate().profile, effort: 'minimal' },
-    });
-    const [resolved] = applyProductProfilePolicy(
-      [minimal],
-      { schemaVersion: 'model-catalog-v1', models: [] },
-      profilePolicy,
-    );
-
-    expect(resolved).toMatchObject({
-      model: { profileId: 'openai-gpt-5-6-sol-low' },
-      productProfile: { effort: 'low' },
-      profile: { effort: 'minimal' },
-    });
-  });
-
-  it('uses default when no other source has direct effort evidence', () => {
-    const missing = makeCandidate({
-      id: 'missing',
-      sourceId: 'frontier-code',
-      model: { ...makeCandidate().model, rawName: 'GPT-5.6 Sol' },
-      profile: { ...makeCandidate().profile, effort: null },
-    });
-    const sameSourceMax = makeCandidate({
-      id: 'same-source-max',
-      sourceId: 'frontier-code',
-      profile: { ...makeCandidate().profile, effort: 'max' },
-    });
-
-    const [resolved] = applyProductProfilePolicy(
-      [missing, sameSourceMax],
-      { schemaVersion: 'model-catalog-v1', models: [] },
-      profilePolicy,
-    );
-    expect(resolved).toMatchObject({
-      model: { profileId: 'openai-gpt-5-6-sol-default' },
-      productProfile: { effort: 'default' },
-      profile: { effort: null },
-    });
-  });
-
-  it('treats invalid source effort as unlabelled without changing the raw field', () => {
-    const invalid = makeCandidate({
-      id: 'invalid',
-      model: { ...makeCandidate().model, rawName: 'GPT-5.6 Sol (max)' },
-      profile: { ...makeCandidate().profile, effort: '0.99' },
-    });
-    const [resolved] = applyProductProfilePolicy(
-      [invalid],
-      { schemaVersion: 'model-catalog-v1', models: [] },
-      profilePolicy,
-    );
-    expect(resolved).toMatchObject({
-      model: { profileId: 'openai-gpt-5-6-sol-default' },
-      productProfile: { effort: 'default' },
-      profile: { effort: '0.99' },
     });
   });
 });

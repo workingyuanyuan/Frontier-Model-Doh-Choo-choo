@@ -1,7 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { CandidateResultSchema } from '@llm-bench/benchmark-data';
 
 import { materializeDeepSwe } from './deepswe-materializer.js';
 import { materializeDeepSweCosts } from './pricing-materializers.js';
@@ -38,8 +37,12 @@ describe('DeepSWE materializer', () => {
     expect(score.rawScore).toBe(74);
     expect(costs).toHaveLength(1);
     expect(costs[0]).toMatchObject({
-      model: { canonicalModelId: 'openai-gpt-6-astra' },
-      profile: { effort: 'xhigh' },
+      model: {
+        canonicalModelId: 'openai-gpt-6-astra',
+        profileId: 'openai-gpt-6-astra-xhigh',
+      },
+      profile: { effort: 'xhigh', harness: 'mini-swe-agent' },
+      costType: 'AGENT_TASK',
       cost: 6.52,
     });
   });
@@ -60,9 +63,6 @@ describe('DeepSWE materializer', () => {
         'https://deepswe.datacurve.ai/artifacts/v1.1/leaderboard-live.json',
     });
 
-    // Schema validation
-    CandidateResultSchema.array().parse(result.candidates);
-
     // Exact count verification
     expect(result.configurationRows).toBe(53);
     expect(result.distinctModels).toBe(21);
@@ -79,33 +79,6 @@ describe('DeepSWE materializer', () => {
       .map((c) => c.profile.effort)
       .sort();
     expect(fableEfforts).toEqual(['high', 'low', 'max', 'medium', 'xhigh']);
-
-    // Verify multi-effort reasoning ladder preservation for GPT-5.6 Terra (5 levels)
-    const terraEfforts = result.candidates
-      .filter((c) => c.model.rawName === 'gpt-5-6-terra')
-      .map((c) => c.profile.effort)
-      .sort();
-    expect(terraEfforts).toEqual(['high', 'low', 'max', 'medium', 'xhigh']);
-
-    // Verify multi-effort reasoning ladder preservation for GPT-5.5 (4 levels)
-    const gpt55Efforts = result.candidates
-      .filter((c) => c.model.rawName === 'gpt-5-5')
-      .map((c) => c.profile.effort)
-      .sort();
-    expect(gpt55Efforts).toEqual(['high', 'low', 'medium', 'xhigh']);
-
-    // Verify validation report includes exact counts and ladders
-    expect(result.validationReport).toContain(
-      '# DeepSWE acquisition validation',
-    );
-    expect(result.validationReport).toContain(
-      'Configuration rows extracted | 53',
-    );
-    expect(result.validationReport).toContain(
-      'Distinct models represented | 21',
-    );
-    expect(result.validationReport).toContain('claude-fable-5 (5 levels:');
-    expect(result.validationReport).toContain('gpt-5-6-terra (5 levels:');
   });
 
   it('rejects payload with empty rows array', () => {

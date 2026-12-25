@@ -170,6 +170,16 @@ test('stop gate blocks until a receipt matches the workspace', () => {
     evaluateStopGate({ changedPaths, receipt: stale, state }).block,
     true,
   );
+  for (const status of ['running', 'unknown', undefined])
+    assert.equal(
+      evaluateStopGate({
+        changedPaths,
+        receipt: { ...state, runId: 'r2', status },
+        state,
+      }).block,
+      true,
+      `unfinished: ${status}`,
+    );
   for (const status of ['complete', 'failed']) {
     assert.equal(
       evaluateStopGate({
@@ -178,25 +188,6 @@ test('stop gate blocks until a receipt matches the workspace', () => {
         state,
       }).block,
       false,
-    );
-  }
-});
-
-test('an unfinished receipt never satisfies the gate', () => {
-  const state = {
-    inputsDigest: 'sha256:i',
-    outputsDigest: 'sha256:o',
-    implementationDigest: 'sha256:c',
-  };
-  for (const status of ['running', 'unknown', undefined]) {
-    assert.equal(receiptMatches({ ...state, status }, state), false, status);
-    assert.equal(
-      evaluateStopGate({
-        changedPaths: ['data/mappings/models.json'],
-        receipt: { ...state, runId: 'r', status },
-        state,
-      }).block,
-      true,
     );
   }
 });

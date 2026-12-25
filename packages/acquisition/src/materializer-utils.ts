@@ -223,38 +223,6 @@ function isModelCatalog(obj: unknown): obj is ModelCatalog {
   return true;
 }
 
-export interface AAModelItem {
-  name: string;
-  intelligenceIndex?: number | null;
-  codingIndex?: number | null;
-  omniscience?: number | null;
-  omniscienceBreakdown?: {
-    accuracy?: number | null;
-    hallucinationRate?: number | null;
-  } | null;
-  lcr?: number | null;
-  hle?: number | null;
-  gpqa?: number | null;
-  scicode?: number | null;
-  critpt?: number | null;
-  apexAgents?: number | null;
-  terminalbenchV21?: number | null;
-  tauBanking?: number | null;
-  livecodebench?: number | null;
-  gdpvalNormalized?: number | null;
-  ifbench?: number | null;
-}
-
-export function isAAModels(obj: unknown): obj is AAModelItem[] {
-  if (!Array.isArray(obj)) return false;
-  for (const item of obj) {
-    if (typeof item !== 'object' || item === null) return false;
-    const m = item as Record<string, unknown>;
-    if (typeof m.name !== 'string') return false;
-  }
-  return true;
-}
-
 // Lazy load models catalog
 let modelsCatalog: ModelCatalog | null = null;
 const modelAliasIndex = new Map<string, ModelCatalogItem>();

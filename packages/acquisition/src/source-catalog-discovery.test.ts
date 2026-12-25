@@ -50,6 +50,7 @@ describe('source catalog discovery', () => {
         <p>Top Models: Claude Opus 5.5, GPT v5.6</p><span>View Details</span></div></a>
       <div><h5>CaseLaw v2</h5><p>Canadian court cases</p><a href="/benchmarks/case_law">View Details</a></div>
       <a href='/benchmarks/proofbench'><h3>ProofBench v1.1</h3></a>
+      <a href='/benchmarks/proofbench_pro'><h3>ProofBench Pro version 2.1.3</h3></a>
       <a href='/benchmarks/legalbench'><h3>LegalBench</h3><span>Updated: 1/2/2026</span><p>Claude Opus v5.5</p></a>
     </main>`;
     const entries = discoverSourceCatalog('vals-ai', html);
@@ -60,6 +61,11 @@ describe('source catalog discovery', () => {
       { id: 'finance_agent', title: 'Finance Agent v2', version: 'v2' },
       { id: 'legalbench', title: 'LegalBench', version: null },
       { id: 'proofbench', title: 'ProofBench v1.1', version: 'v1.1' },
+      {
+        id: 'proofbench_pro',
+        title: 'ProofBench Pro version 2.1.3',
+        version: 'v2.1.3',
+      },
     ]);
   });
 
@@ -83,96 +89,31 @@ describe('source catalog discovery', () => {
     ]);
   });
 
-  it.each([
-    'surge-chartography',
-    'surge-complex-constraints',
-    'surge-corecraft',
-    'surge-riemann',
-    'surge-dayjob-finance',
-    'surge-dayjob-healthcare',
-    'surge-dayjob-tax',
-    'surge-dayjob-law',
-    'surge-dayjob-accounting',
-    'surge-gdp-xlsx',
-  ])(
-    'enumerates every Surge benchmark and strips display metrics for %s',
-    (sourceId) => {
-      const html = `<nav>
+  it('reads Surge benchmark links without display metrics or badges', () => {
+    const html = `<nav>
       <a href="/benchmarks/chartography"><span>Chartography</span><small>%</small></a>
-      <a href="/benchmarks/gdp-pdf"><span>GDP.pdf</span><small>%</small></a>
       <a href="/benchmarks/enterprisebench-corecraft">EnterpriseBench: CoreCraft</a>
       <a href="/benchmarks/hemingway"><span>Hemingway-bench</span><small>ELO</small></a>
       <a href="/benchmarks/dayjob-tax"><span>DAYJOB: Tax</span><span>NEW</span></a>
       <a href="/benchmarks/dayjob-healthcare">DAYJOB: Healthcare NEW</a>
       <a href="/benchmarks/gdp-xlsx">GDP.xlsx</a>
-      <a href="/benchmarks/complexconstraints">ComplexConstraints</a>
-      <a href="/benchmarks/handbook">HANDBOOK.md</a>
-      <a href="/benchmarks/riemann-bench">Riemann-bench</a>
-      <a href="/benchmarks/dayjob-finance">DAYJOB: Finance</a>
-      <a href="/benchmarks/antidote">Antidote</a>
       <a href="/benchmarks/enterprisebench-corecraft">EnterpriseBench</a>
     </nav><section><h4>Chartography</h4><a href="/benchmarks/chartography">Leaderboard</a></section>`;
-      const entries = discoverSourceCatalog(sourceId, html);
-      expect(entries).toHaveLength(12);
-      expect(entries.find(({ id }) => id === 'chartography')?.title).toBe(
-        'Chartography',
-      );
-      expect(entries.find(({ id }) => id === 'hemingway')?.title).toBe(
-        'Hemingway-bench',
-      );
-      expect(entries.find(({ id }) => id === 'dayjob-healthcare')?.title).toBe(
-        'DAYJOB: Healthcare',
-      );
-      expect(
-        entries.find(({ id }) => id === 'enterprisebench-corecraft')?.title,
-      ).toBe('EnterpriseBench: CoreCraft');
-      expect(
-        entries.find(({ id }) => id === 'enterprisebench-corecraft'),
-      ).toEqual(
-        expect.objectContaining({
-          id: 'enterprisebench-corecraft',
-          url: 'https://surgehq.ai/benchmarks/enterprisebench-corecraft',
-        }),
-      );
-      expect(entries.every(({ version }) => version === null)).toBe(true);
-      expect(entries.find(({ id }) => id === 'complexconstraints')).toEqual({
-        id: 'complexconstraints',
-        title: 'ComplexConstraints',
-        url: 'https://surgehq.ai/benchmarks/complexconstraints',
-        version: null,
-      });
-      expect(entries.find(({ id }) => id === 'riemann-bench')).toEqual({
-        id: 'riemann-bench',
-        title: 'Riemann-bench',
-        url: 'https://surgehq.ai/benchmarks/riemann-bench',
-        version: null,
-      });
-      expect(entries.find(({ id }) => id === 'dayjob-finance')).toEqual({
-        id: 'dayjob-finance',
-        title: 'DAYJOB: Finance',
-        url: 'https://surgehq.ai/benchmarks/dayjob-finance',
-        version: null,
-      });
-      expect(entries.find(({ id }) => id === 'dayjob-healthcare')).toEqual({
-        id: 'dayjob-healthcare',
-        title: 'DAYJOB: Healthcare',
-        url: 'https://surgehq.ai/benchmarks/dayjob-healthcare',
-        version: null,
-      });
-      expect(entries.find(({ id }) => id === 'dayjob-tax')).toEqual({
-        id: 'dayjob-tax',
-        title: 'DAYJOB: Tax',
-        url: 'https://surgehq.ai/benchmarks/dayjob-tax',
-        version: null,
-      });
-      expect(entries.find(({ id }) => id === 'gdp-xlsx')).toEqual({
-        id: 'gdp-xlsx',
-        title: 'GDP.xlsx',
-        url: 'https://surgehq.ai/benchmarks/gdp-xlsx',
-        version: null,
-      });
-    },
-  );
+    const entry = (id: string, title: string) => ({
+      id,
+      url: `https://surgehq.ai/benchmarks/${id}`,
+      title,
+      version: null,
+    });
+    expect(discoverSourceCatalog('surge-chartography', html)).toEqual([
+      entry('chartography', 'Chartography'),
+      entry('dayjob-healthcare', 'DAYJOB: Healthcare'),
+      entry('dayjob-tax', 'DAYJOB: Tax'),
+      entry('enterprisebench-corecraft', 'EnterpriseBench: CoreCraft'),
+      entry('gdp-xlsx', 'GDP.xlsx'),
+      entry('hemingway', 'Hemingway-bench'),
+    ]);
+  });
 
   it('deduplicates canonical links and favors benchmark headings over navigation labels', () => {
     const html = `<a href="/benchmarks/proofbench/">ProofBench</a>
@@ -206,36 +147,6 @@ describe('source catalog discovery', () => {
     expect(discoverSourceCatalog('vals-ai', html).map(({ id }) => id)).toEqual([
       'valid',
     ]);
-  });
-
-  it('changes metadata when a benchmark is renamed or versioned while retaining its identity', () => {
-    const before = discoverSourceCatalog(
-      'vals-ai',
-      '<a href="/benchmarks/proofbench"><h3>ProofBench v1.1</h3></a>',
-    )[0]!;
-    const after = discoverSourceCatalog(
-      'vals-ai',
-      '<a href="/benchmarks/proofbench"><h3>ProofBench Pro version 2.1.3</h3></a>',
-    )[0]!;
-    expect(after.id).toBe(before.id);
-    expect(after.title).toBe('ProofBench Pro version 2.1.3');
-    expect(after.version).toBe('v2.1.3');
-  });
-
-  it('keeps a version stable when rankings, descriptions, dates or status badges change', () => {
-    const card = (metadata: string) =>
-      `<a href="/evaluations/briefcase"><span>${metadata}</span><h3>AA-Briefcase v1.1</h3><p>${metadata}</p></a>`;
-    expect(
-      discoverSourceCatalog(
-        'artificial-analysis',
-        card('New: GPT v5.6 94.1% 10/1/2026'),
-      ),
-    ).toEqual(
-      discoverSourceCatalog(
-        'artificial-analysis',
-        card('Updated: Claude v6.1 96.2% 10/3/2026'),
-      ),
-    );
   });
 
   it('fails explicitly for empty directories and unsupported sources', () => {

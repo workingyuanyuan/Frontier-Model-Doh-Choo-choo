@@ -487,30 +487,6 @@ export const getPartialCoverageRows = (
         a.profileId.localeCompare(b.profileId),
     );
 
-export const filterLeaderboard = (
-  product: PresetProductVersion,
-  query: string,
-): LeaderboardRow[] => {
-  const representatives = getRepresentativeRows(product);
-  const normalizedQuery = query.trim().toLocaleLowerCase();
-  if (!normalizedQuery) return representatives;
-
-  return representatives.filter((row) =>
-    product.profiles
-      .filter((profile) => profile.modelId === row.modelId)
-      .some((profile) =>
-        [
-          profile.displayName,
-          profile.baseModelName,
-          profile.providerId,
-          profile.attributes.effort,
-        ]
-          .filter((value): value is string => Boolean(value))
-          .some((value) => value.toLocaleLowerCase().includes(normalizedQuery)),
-      ),
-  );
-};
-
 export const getProfilesForModel = (
   product: ProductVersion,
   modelId: string,
@@ -563,15 +539,6 @@ export const getEvidenceForProfile = <T extends ProductEvidence>(
       );
     });
 };
-
-export const splitCostSeries = (
-  product: ProductVersion,
-): { api: CostPoint[]; task: CostPoint[] } => ({
-  api: product.costs.filter((point) => point.costType === 'API_STANDARDIZED'),
-  task: product.costs.filter((point) =>
-    ['MEASURED_TASK', 'AGENT_TASK'].includes(point.costType),
-  ),
-});
 
 /**
  * The one score each cost source contributes, declared per source.
@@ -1614,34 +1581,3 @@ export const missingAdvancedCostSources = (
         closest === null || missing.length < closest.length ? missing : closest,
       null,
     ) ?? [];
-
-export interface DataScopeSummary {
-  frontierModels: number;
-  rankedModels: number;
-  scoredProfiles: number;
-  awaitingDirectEvidence: number;
-}
-
-export const getDataScopeSummary = (
-  product: PresetProductVersion,
-): DataScopeSummary => {
-  const frontierModelIds = new Set(
-    product.frontier.map(({ modelId }) => modelId),
-  );
-  const scoredRows = product.leaderboard.filter(
-    ({ overallScore }) => overallScore !== null,
-  );
-  const rankedModelIds = new Set(scoredRows.map(({ modelId }) => modelId));
-  const scoredProfileIds = new Set(
-    scoredRows.map(({ profileId }) => profileId),
-  );
-
-  return {
-    frontierModels: frontierModelIds.size,
-    rankedModels: rankedModelIds.size,
-    scoredProfiles: scoredProfileIds.size,
-    awaitingDirectEvidence: [...frontierModelIds].filter(
-      (modelId) => !rankedModelIds.has(modelId),
-    ).length,
-  };
-};

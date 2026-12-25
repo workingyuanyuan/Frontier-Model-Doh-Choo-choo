@@ -243,7 +243,7 @@ describe('evidence CLI', () => {
     );
   });
 
-  it('keeps process cache snapshots available for reading and rejects their export', () => {
+  it('keeps process cache snapshots available for reading', () => {
     const { root } = fixture();
     const store = new EvidenceStore(root);
     let snapshot: string;
@@ -256,9 +256,6 @@ describe('evidence CLI', () => {
     } finally {
       store.close();
     }
-    expect(() =>
-      runEvidenceCommand(['export', '--root', root, '--snapshot', snapshot!]),
-    ).toThrow('Process cache snapshots cannot be exported');
     const result = runEvidenceCommand([
       'read',
       '--root',

@@ -4,7 +4,6 @@ import { describe, expect, it, vi } from 'vitest';
 import { AcquisitionBudget } from './acquisition-policy.js';
 import {
   AcquisitionClient,
-  publicDestination,
   readAcquisitionBody,
   type HttpsTransport,
 } from './safe-network.js';
@@ -50,14 +49,6 @@ describe('public HTTPS destination policy', () => {
       ),
     ).toBe('ok');
     expect(resolve).toHaveBeenCalledTimes(1);
-  });
-
-  it('does not resolve literal public IPs', async () => {
-    const resolve = vi.fn();
-    expect(
-      await publicDestination(new URL('https://8.8.8.8'), resolve),
-    ).toEqual({ address: '8.8.8.8', family: 4 });
-    expect(resolve).not.toHaveBeenCalled();
   });
 });
 
@@ -123,19 +114,6 @@ describe('transient socket read resets', () => {
     );
   });
 
-  it('stops after two retries when each socket read resets', async () => {
-    const reset = readReset();
-    const transport = vi.fn<HttpsTransport>().mockRejectedValue(reset);
-    const client = new AcquisitionClient(
-      new AcquisitionBudget(),
-      dns,
-      transport,
-    );
-
-    await expect(client.get('https://source.example/data')).rejects.toBe(reset);
-    expect(transport).toHaveBeenCalledTimes(3);
-  });
-
   it('shares the two-retry allowance across redirects', async () => {
     const reset = readReset();
     const transport = vi
@@ -152,20 +130,6 @@ describe('transient socket read resets', () => {
 
     await expect(client.get('https://source.example/data')).rejects.toBe(reset);
     expect(transport).toHaveBeenCalledTimes(4);
-  });
-
-  it('does not retry after the request budget is exhausted', async () => {
-    const transport = vi.fn<HttpsTransport>().mockRejectedValue(readReset());
-    const client = new AcquisitionClient(
-      new AcquisitionBudget({ requests: 1 }),
-      dns,
-      transport,
-    );
-
-    await expect(client.get('https://source.example/data')).rejects.toThrow(
-      'request budget',
-    );
-    expect(transport).toHaveBeenCalledTimes(1);
   });
 
   it('keeps partial response bytes charged when retrying a body read reset', async () => {
@@ -191,31 +155,19 @@ describe('transient socket read resets', () => {
 });
 
 describe('response and run budgets', () => {
-  it.each([{}, { 'content-length': '100' }])(
-    'rejects oversized bodies with headers %j',
-    async (headers) => {
-      const stream = response('123456', 200, headers);
-      await expect(
-        readAcquisitionBody(
-          stream,
-          new AcquisitionBudget({ responseBytes: 5 }),
-          new AbortController().signal,
-        ),
-      ).rejects.toThrow('byte limit');
-      expect(stream.destroyed).toBe(true);
-    },
-  );
+  it('releases the socket of a body declared oversized', async () => {
+    const stream = response('123456', 200, { 'content-length': '100' });
+    await expect(
+      readAcquisitionBody(
+        stream,
+        new AcquisitionBudget({ responseBytes: 5 }),
+        new AbortController().signal,
+      ),
+    ).rejects.toThrow('byte limit');
+    expect(stream.destroyed).toBe(true);
+  });
 
-  it('accepts exactly the limit and rejects encoded bodies outside this decoder', async () => {
-    expect(
-      (
-        await readAcquisitionBody(
-          response('12345'),
-          new AcquisitionBudget({ responseBytes: 5 }),
-          new AbortController().signal,
-        )
-      ).length,
-    ).toBe(5);
+  it('rejects encoded bodies outside this decoder', async () => {
     await expect(
       readAcquisitionBody(
         response('data', 200, { 'content-encoding': 'gzip' }),

@@ -25,6 +25,7 @@ describe('diffSourceFiles', () => {
             { id: 'changed', score: 9 },
             { id: 'added', score: 4 },
           ),
+          'costs.json': rows({ id: 'one-sided', score: 1 }),
         },
       ),
     ).toEqual([
@@ -35,21 +36,10 @@ describe('diffSourceFiles', () => {
         removed: ['removed'],
         changed: ['changed'],
       },
-    ]);
-  });
-
-  it('reports a file that only one side has', () => {
-    expect(
-      diffSourceFiles(
-        'demo',
-        {},
-        { 'costs.json': rows({ id: 'a', score: 1 }) },
-      ),
-    ).toEqual([
       {
         sourceId: 'demo',
         file: 'costs.json',
-        added: ['a'],
+        added: ['one-sided'],
         removed: [],
         changed: [],
       },

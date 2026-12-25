@@ -87,66 +87,6 @@ describe('refresh with source audit', () => {
     expect(result).toEqual({ code: 0, signal: null });
   });
 
-  it('captures the healthcare baseline before refreshing its Surge companion', async () => {
-    const args = ['--observed-at', '2026-10-03'];
-    const result = await refreshWithAudit(
-      'surge-dayjob-healthcare',
-      'src/refresh-surge-leaderboard.ts',
-      args,
-    );
-    expect(mocks.readSourceSnapshots).toHaveBeenCalledWith(
-      resolve('workspace'),
-      ['surge-dayjob-healthcare'],
-      true,
-    );
-    expect(mocks.spawn).toHaveBeenCalledWith(
-      process.execPath,
-      ['--import', 'tsx', 'src/refresh-surge-leaderboard.ts', ...args],
-      {
-        cwd: process.cwd(),
-        env: process.env,
-        stdio: 'inherit',
-        shell: false,
-      },
-    );
-    expect(mocks.monitorSources).toHaveBeenCalledWith({
-      root: resolve('workspace'),
-      sourceIds: ['surge-dayjob-healthcare'],
-      previousSnapshots: [],
-    });
-    expect(result).toEqual({ code: 0, signal: null });
-  });
-
-  it('captures the GDP.xlsx baseline before refreshing its Surge companion', async () => {
-    const args = ['--observed-at', '2026-10-03'];
-    const result = await refreshWithAudit(
-      'surge-gdp-xlsx',
-      'src/refresh-surge-gdp-xlsx.ts',
-      args,
-    );
-    expect(mocks.readSourceSnapshots).toHaveBeenCalledWith(
-      resolve('workspace'),
-      ['surge-gdp-xlsx'],
-      true,
-    );
-    expect(mocks.spawn).toHaveBeenCalledWith(
-      process.execPath,
-      ['--import', 'tsx', 'src/refresh-surge-gdp-xlsx.ts', ...args],
-      {
-        cwd: process.cwd(),
-        env: process.env,
-        stdio: 'inherit',
-        shell: false,
-      },
-    );
-    expect(mocks.monitorSources).toHaveBeenCalledWith({
-      root: resolve('workspace'),
-      sourceIds: ['surge-gdp-xlsx'],
-      previousSnapshots: [],
-    });
-    expect(result).toEqual({ code: 0, signal: null });
-  });
-
   it('preserves refresh failure and skips auditing', async () => {
     childExit(7);
     expect(
@@ -174,42 +114,25 @@ describe('refresh with source audit', () => {
     ).toEqual({ code: 1, signal: null });
   });
 
-  it('honors each refresh script root convention', () => {
-    expect(
-      refreshRoot('src/refresh-livebench.ts', [
-        '--visual-profile-count=4',
-        'other-root',
-      ]),
-    ).toBe(resolve('other-root'));
-    expect(
-      refreshRoot('src/refresh-frontier-code.ts', [
-        '--root',
-        'other-root',
-        '--visual-top-ten-matched',
-      ]),
-    ).toBe(resolve('other-root'));
-    expect(
-      refreshRoot('src/refresh-surge-chartography.ts', [
-        '--visual-row-count=8',
-      ]),
-    ).toBe(resolve('workspace'));
-    expect(
-      refreshRoot('src/refresh-surge-leaderboard.ts', [
-        'surge-dayjob-healthcare',
-        '--visual-row-count=38',
-      ]),
-    ).toBe(resolve('workspace'));
-    expect(
-      refreshRoot('src/refresh-surge-leaderboard.ts', [
-        'surge-dayjob-tax',
-        '--visual-row-count=16',
-      ]),
-    ).toBe(resolve('workspace'));
-    expect(
-      refreshRoot('src/refresh-surge-gdp-xlsx.ts', [
-        '--observed-at',
-        '2026-10-03',
-      ]),
-    ).toBe(resolve('workspace'));
+  it.each([
+    [
+      'refresh-livebench.ts',
+      ['--visual-profile-count=4', 'other-root'],
+      'other-root',
+    ],
+    [
+      'refresh-frontier-code.ts',
+      ['--root', 'other-root', '--visual-top-ten-matched'],
+      'other-root',
+    ],
+    ['refresh-surge-chartography.ts', ['--visual-row-count=8'], 'workspace'],
+    [
+      'refresh-surge-leaderboard.ts',
+      ['surge-dayjob-healthcare', '--visual-row-count=38'],
+      'workspace',
+    ],
+    ['refresh-surge-gdp-xlsx.ts', ['--observed-at', '2026-10-03'], 'workspace'],
+  ])('honors the root convention of %s', (script, args, root) => {
+    expect(refreshRoot(`src/${script}`, args)).toBe(resolve(root));
   });
 });

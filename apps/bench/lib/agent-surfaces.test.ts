@@ -60,48 +60,30 @@ describe('published agent files', () => {
     );
   });
 
-  it('writes the same rows to Markdown and JSON', () => {
+  it('links each Markdown and JSON row to the evidence file of its profile', () => {
     const markdown = presetMarkdown(projection, presets);
-    const document = JSON.parse(presetJson(projection));
-    const leaderboard = markdown.slice(
-      0,
-      markdown.indexOf('## Quality vs. cost'),
+    const { leaderboard } = JSON.parse(presetJson(projection));
+    const expected = projection.leaderboard.map(({ profileId }) =>
+      profileEvidencePath(productFixture.versionId, profileId),
     );
 
+    expect(expected.length).toBeGreaterThan(0);
     expect(
-      tableRows(leaderboard, '## Leaderboard').map((cells) => [
-        cells[0],
-        cells[5],
+      tableRows(
+        markdown.slice(0, markdown.indexOf('## Quality vs. cost')),
+        '## Leaderboard',
+      ).map((cells) =>
         resolveFrom(
           presetMarkdownPath(presetId),
           cells.at(-1)!.match(/\]\(([^)]+)\)/)![1]!,
         ),
-      ]),
-    ).toEqual(
-      document.leaderboard.map(
-        (row: { rank: number; overallScore: number; evidence: string }) => [
-          String(row.rank),
-          row.overallScore.toFixed(1),
-          resolveFrom(presetJsonPath(presetId), row.evidence),
-        ],
       ),
-    );
-    expect(document.versionId).toBe(productFixture.versionId);
-    expect(markdown).toContain(productFixture.versionId);
-  });
-
-  it('links each JSON row to the evidence file of its profile', () => {
-    const document = JSON.parse(presetJson(projection));
-
+    ).toEqual(expected);
     expect(
-      document.leaderboard.map((row: { evidence: string }) =>
+      leaderboard.map((row: { evidence: string }) =>
         resolveFrom(presetJsonPath(presetId), row.evidence),
       ),
-    ).toEqual(
-      projection.leaderboard.map(({ profileId }) =>
-        profileEvidencePath(productFixture.versionId, profileId),
-      ),
-    );
+    ).toEqual(expected);
   });
 
   it('has no projection for a preset the product does not carry', () => {

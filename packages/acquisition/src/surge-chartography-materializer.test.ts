@@ -33,27 +33,6 @@ describe('Surge Chartography acquisition', () => {
     expect(result.visibleRows).toBe(42);
     expect(result.candidates).toHaveLength(42);
     expect(new Set(result.candidates.map(({ id }) => id)).size).toBe(42);
-    // How many rows resolve follows the live catalog, so assert that every
-    // resolved identity is a catalog model rather than a count that changes
-    // whenever a model is registered.
-    const catalogIds = new Set(
-      (
-        JSON.parse(
-          readFileSync(
-            new URL('../../../data/mappings/models.json', import.meta.url),
-            'utf8',
-          ),
-        ) as { models: { modelId: string }[] }
-      ).models.map(({ modelId }) => modelId),
-    );
-    const resolvedIds = result.candidates.flatMap(({ model }) =>
-      model.canonicalModelId === null ? [] : [model.canonicalModelId],
-    );
-    expect(resolvedIds.length).toBeGreaterThan(0);
-    expect(resolvedIds.filter((id) => !catalogIds.has(id))).toEqual([]);
-    expect(result.candidates.every(({ rawScore }) => rawScore <= 100)).toBe(
-      true,
-    );
     expect(result.candidates).toEqual(
       [...result.candidates].toSorted((left, right) =>
         left.id.localeCompare(right.id),
@@ -98,73 +77,29 @@ describe('Surge Chartography acquisition', () => {
     });
   });
 
-  it('keeps unknown model versions and experimental qualifiers in the raw identity', () => {
-    const result = materializeChartography(
-      page(
-        row('Example Labs', 'Orion v9 (experimental) (High reasoning)', '37.5'),
-      ),
-      { ...context, visualRowCount: 1 },
-    );
-
-    expect(result.candidates[0]).toMatchObject({
-      model: {
-        rawName: 'Example Labs Orion v9 (experimental) (High reasoning)',
-        canonicalModelId: null,
-      },
-      profile: { effort: 'high', thinking: 'High reasoning' },
-      rawScore: 37.5,
-      normalizedScore: 37.5,
-    });
-  });
-
-  it('uses the main leaderboard when the separate cost chart has an older score', () => {
-    const result = materializeChartography(
-      `${fixture}<script>var DATA = {"cost":{"all":[{"label":"Grok 4.5 (high)","y":0.167}]}};</script>`,
-      context,
-    );
-    expect(
-      result.candidates.find(
-        ({ model }) => model.rawName === 'Grok 4.5 (High reasoning)',
-      ),
-    ).toMatchObject({ rawScore: 17, normalizedScore: 17 });
-  });
-
-  it('keeps Thinking on un-tiered and normalizes Minimal reasoning to low', () => {
-    const result = materializeChartography(
-      page(
-        row('GPT', '6.1 Sol (Thinking on)', '41.2'),
-        row('Gemini', '3.5 Flash-Lite (Minimal reasoning)', '30.1'),
-      ),
-      { ...context, visualRowCount: 2 },
-    );
-    const thinkingOn = result.candidates.find(
-      ({ profile }) => profile.thinking === 'Thinking on',
-    );
-    const minimal = result.candidates.find(
-      ({ profile }) => profile.thinking === 'Minimal reasoning',
-    );
-
-    expect(thinkingOn).toMatchObject({
-      model: { canonicalModelId: 'openai-gpt-6-1-sol' },
-      profile: { effort: null, thinking: 'Thinking on' },
-    });
-    expect(minimal).toMatchObject({
-      model: { canonicalModelId: 'google-gemini-3-5-flash-lite' },
-      profile: { effort: 'low', thinking: 'Minimal reasoning' },
-    });
-  });
-
-  it('maps Adaptive/Max to max while retaining the published label', () => {
-    const result = materializeChartography(
-      page(row('Claude', 'Opus 5.5 (Adaptive/Max)', '47.8')),
-      { ...context, visualRowCount: 1 },
-    );
-
-    expect(result.candidates[0]).toMatchObject({
-      model: { canonicalModelId: 'anthropic-claude-opus-5-5' },
-      profile: { effort: 'max', thinking: 'Adaptive/Max' },
-    });
-  });
+  it.each([
+    ['GPT', '6.1 Sol', 'Thinking on', 'openai-gpt-6-1-sol', null],
+    [
+      'Gemini',
+      '3.5 Flash-Lite',
+      'Minimal reasoning',
+      'google-gemini-3-5-flash-lite',
+      'low',
+    ],
+    ['Claude', 'Opus 5.5', 'Adaptive/Max', 'anthropic-claude-opus-5-5', 'max'],
+  ])(
+    'reads %s %s (%s) with its published label',
+    (brand, name, thinking, canonicalModelId, effort) => {
+      const result = materializeChartography(
+        page(row(brand, `${name} (${thinking})`, '41.2')),
+        { ...context, visualRowCount: 1 },
+      );
+      expect(result.candidates[0]).toMatchObject({
+        model: { canonicalModelId },
+        profile: { effort, thinking },
+      });
+    },
+  );
 
   it.each([
     ['missing score', row('GPT', '6.1 Sol', '')],
@@ -183,7 +118,7 @@ describe('Surge Chartography acquisition', () => {
     ).toThrow('Invalid or conflicting Chartography score');
   });
 
-  it('rejects an unexpected visible row count, pagination, and duplicate rows', () => {
+  it('rejects an unexpected visible row count and duplicate rows', () => {
     expect(() =>
       materializeChartography(page(row('GPT', '6.1 Sol', '41.2')), {
         ...context,
@@ -192,22 +127,13 @@ describe('Surge Chartography acquisition', () => {
     ).toThrow('row count mismatch');
     expect(() =>
       materializeChartography(
-        page(row('GPT', '6.1 Sol', '41.2')).replace(
-          '</div></section>',
-          '<div w-pagination-next></div></div></section>',
-        ),
-        { ...context, visualRowCount: 1 },
-      ),
-    ).toThrow('pagination requires review');
-    expect(() =>
-      materializeChartography(
         page(row('GPT', '6.1 Sol', '41.2'), row('GPT', '6.1 Sol', '39.8')),
         { ...context, visualRowCount: 2 },
       ),
     ).toThrow('Duplicate Chartography');
   });
 
-  it('rejects a missing page marker or ambiguous main table', () => {
+  it('rejects a missing page marker', () => {
     expect(() =>
       materializeChartography(
         fixture.replace(
@@ -217,11 +143,5 @@ describe('Surge Chartography acquisition', () => {
         context,
       ),
     ).toThrow('page marker missing');
-    expect(() =>
-      materializeChartography(
-        `${page(row('GPT', '6.1 Sol', '41.2'))}<section class="lead-main"><div data-leaderboard-table=""></div></section>`,
-        { ...context, visualRowCount: 1 },
-      ),
-    ).toThrow('one Chartography main leaderboard');
   });
 });

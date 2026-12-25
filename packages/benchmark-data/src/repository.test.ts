@@ -32,7 +32,7 @@ const makeVersion = (generatedAt: string) =>
   });
 
 describe('product version repository', () => {
-  it('writes deterministic JSON to the single current product path', async () => {
+  it('writes deterministic JSON to the single current product path and replaces it', async () => {
     const root = await mkdtemp(join(tmpdir(), 'llm-bench-product-'));
     const version = makeVersion('2026-07-16T00:00:00.000Z');
 
@@ -41,17 +41,10 @@ describe('product version repository', () => {
     expect(path).toBe(join(root, 'current.json'));
     expect(await readFile(path, 'utf8')).toBe(deterministicJson(version));
     expect(await readCurrentProductVersion(root)).toEqual(version);
-  });
 
-  it('replaces the current product with a new verified version', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'llm-bench-product-'));
-    const versionA = makeVersion('2026-07-16T00:00:00.000Z');
-    const versionB = makeVersion('2026-07-16T01:00:00.000Z');
-
-    await writeCurrentProductVersion(root, versionA);
-    await writeCurrentProductVersion(root, versionB);
-
-    expect(await readCurrentProductVersion(root)).toEqual(versionB);
+    const next = makeVersion('2026-07-16T01:00:00.000Z');
+    await writeCurrentProductVersion(root, next);
+    expect(await readCurrentProductVersion(root)).toEqual(next);
   });
 
   it('rejects current bytes whose content hash no longer matches', async () => {

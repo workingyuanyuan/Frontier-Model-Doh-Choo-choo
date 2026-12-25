@@ -67,57 +67,36 @@ const candidate = (
 });
 
 describe('effort inference report', () => {
-  it('renders cross-source and default rows with review markers', () => {
+  it('lists the product effort of cross-source and default rows', () => {
     const missing = candidate('frontier-missing', 'frontier-code', null);
     const explicit = candidate('aa-max', 'artificial-analysis', 'max');
-    const section = renderEffortInferenceSection(
-      'frontier-code',
-      [missing],
-      [missing, explicit],
-      policy,
-    );
+    const row = (all: CandidateResult[]) =>
+      renderEffortInferenceSection('frontier-code', [missing], all, policy)
+        .split('\n')
+        .find((line) => line.includes('`frontier-missing`'));
 
-    expect(section).toContain(EFFORT_INFERENCE_START);
-    expect(section).toContain('PENDING USER REVIEW');
-    expect(section).toContain('frontier-missing');
-    expect(section).toContain('aa-max');
-    expect(section).toContain('`max`');
-
-    const defaultSection = renderEffortInferenceSection(
-      'frontier-code',
-      [missing],
-      [missing],
-      policy,
+    expect(row([missing, explicit])).toContain(
+      '| `max` | artificial-analysis | aa-max |',
     );
-    expect(defaultSection).toContain('Unlabelled rows assigned');
-    expect(defaultSection).toContain('`default`');
+    expect(row([missing])).toContain('| `default` |');
   });
 
   it('replaces a tagged section idempotently without duplicating it', () => {
-    const base = '# source validation\n\nOriginal content.\n';
-    const first = upsertEffortInferenceSection(
-      base,
-      renderEffortInferenceSection(
-        'frontier-code',
-        [candidate('missing', 'frontier-code', null)],
-        [candidate('missing', 'frontier-code', null)],
-        policy,
-      ),
+    const missing = candidate('missing', 'frontier-code', null);
+    const section = renderEffortInferenceSection(
+      'frontier-code',
+      [missing],
+      [missing],
+      policy,
     );
-    const second = upsertEffortInferenceSection(
-      first,
-      renderEffortInferenceSection(
-        'frontier-code',
-        [candidate('missing', 'frontier-code', null)],
-        [candidate('missing', 'frontier-code', null)],
-        policy,
-      ),
+    const first = upsertEffortInferenceSection(
+      '# source validation\n\nOriginal content.\n',
+      section,
     );
 
-    expect(second).toBe(first);
-    expect(second.match(new RegExp(EFFORT_INFERENCE_START, 'g'))).toHaveLength(
-      1,
-    );
-    expect(second.match(new RegExp(EFFORT_INFERENCE_END, 'g'))).toHaveLength(1);
+    expect(first).toContain('Original content.');
+    expect(first.split(EFFORT_INFERENCE_START)).toHaveLength(2);
+    expect(first.split(EFFORT_INFERENCE_END)).toHaveLength(2);
+    expect(upsertEffortInferenceSection(first, section)).toBe(first);
   });
 });

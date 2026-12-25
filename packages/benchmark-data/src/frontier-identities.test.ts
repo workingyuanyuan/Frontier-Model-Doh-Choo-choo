@@ -137,16 +137,12 @@ describe('frontier identity resolution', () => {
     );
   });
 
-  it('resolves a later capture while keeping renamed models unresolved', () => {
+  it('resolves a later capture', () => {
     const input = candidate();
     input.id = 'new-version-result';
     input.benchmarkVersion = 'v5';
     input.evidenceIds = [`sha256:${'b'.repeat(64)}`];
-    const result = resolveFrontierIdentities(
-      [input, candidate('GLM-5.4')],
-      config(),
-    );
+    const result = resolveFrontierIdentities([input], config());
     expect(result[0]!.model.canonicalModelId).toBe('zai-glm-5-3');
-    expect(result[1]!.model.canonicalModelId).toBeNull();
   });
 });

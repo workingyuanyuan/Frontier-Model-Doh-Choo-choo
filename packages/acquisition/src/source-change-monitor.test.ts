@@ -82,22 +82,18 @@ const catalog = (
 });
 
 describe('source change comparisons', () => {
-  it('detects changes to execution limits and quantization as profile changes', () => {
-    const before = candidate();
-    const after = candidate({
-      profile: {
-        ...before.profile,
-        attempts: 5,
-        contextWindowTokens: 32000,
-        quantization: 'int8',
-      },
-    });
-    expect(
-      compareSnapshots(snapshot([before]), snapshot([after])).map(
-        ({ kind }) => kind,
-      ),
-    ).toEqual(['profiles-lost']);
-  });
+  it.each([{ attempts: 5 }, { quantization: 'int8' }])(
+    'detects a changed run setting as a profile change: %o',
+    (changed) => {
+      const before = candidate();
+      const after = candidate({ profile: { ...before.profile, ...changed } });
+      expect(
+        compareSnapshots(snapshot([before]), snapshot([after])).map(
+          ({ kind }) => kind,
+        ),
+      ).toEqual(['profiles-lost']);
+    },
+  );
 
   it('detects version changes and lost models and profiles despite equal row counts', () => {
     const before = candidate();
@@ -111,9 +107,6 @@ describe('source change comparisons', () => {
       profile: { ...before.profile, effort: 'low' },
     });
     const findings = compareSnapshots(snapshot([before]), snapshot([after]));
-    expect(snapshot([before]).benchmarks[0]?.rows).toBe(
-      snapshot([after]).benchmarks[0]?.rows,
-    );
     expect(findings.map(({ kind }) => kind)).toEqual([
       'versions-changed',
       'models-lost',
@@ -184,11 +177,6 @@ describe('source change comparisons', () => {
       );
     },
   );
-
-  it('establishes initial snapshot and catalog baselines without claiming additions', () => {
-    expect(compareSnapshots(null, snapshot([candidate()]))).toEqual([]);
-    expect(compareCatalogs(null, [catalog()])).toEqual([]);
-  });
 });
 
 const roots: string[] = [];
@@ -220,6 +208,36 @@ const writeCandidates = async (rows: CandidateResult[], sourceId = SOURCE) =>
   writeFile(
     join(root, 'data', 'sources', sourceId, 'candidates.json'),
     JSON.stringify(rows),
+  );
+/** Directory slug, source and benchmark of each Surge adapter. */
+const SURGE = {
+  chartography: { sourceId: SOURCE, benchmarkId: 'chartography' },
+  complexconstraints: {
+    sourceId: 'surge-complex-constraints',
+    benchmarkId: 'complex-constraints',
+  },
+  'enterprisebench-corecraft': {
+    sourceId: 'surge-corecraft',
+    benchmarkId: 'enterprisebench-corecraft',
+  },
+  'riemann-bench': { sourceId: 'surge-riemann', benchmarkId: 'riemann-bench' },
+  'dayjob-finance': {
+    sourceId: 'surge-dayjob-finance',
+    benchmarkId: 'dayjob-finance',
+  },
+  'dayjob-healthcare': {
+    sourceId: 'surge-dayjob-healthcare',
+    benchmarkId: 'dayjob-healthcare',
+  },
+  'dayjob-tax': { sourceId: 'surge-dayjob-tax', benchmarkId: 'dayjob-tax' },
+  'gdp-xlsx': { sourceId: 'surge-gdp-xlsx', benchmarkId: 'gdp-xlsx' },
+};
+const surgeLinks = (slugs: string[]) =>
+  slugs.map((slug) => `<a href="/benchmarks/${slug}">${slug}</a>`).join('');
+const whitelist = (sourceIds: string[]) =>
+  writeFile(
+    join(root, 'data', 'mappings', 'sources.json'),
+    JSON.stringify({ whitelist: sourceIds }),
   );
 const capture = (
   html = '<a href="/benchmarks/chartography">Chartography</a>',
@@ -267,78 +285,28 @@ afterEach(async () => {
 });
 
 describe('source monitor in a temporary workspace', () => {
-  it('shares the seven-adapter Surge inventory while keeping score baselines separate', async () => {
-    const complexSource = 'surge-complex-constraints';
-    const corecraftSource = 'surge-corecraft';
-    const riemannSource = 'surge-riemann';
-    const financeSource = 'surge-dayjob-finance';
-    const healthcareSource = 'surge-dayjob-healthcare';
-    const gdpXlsxSource = 'surge-gdp-xlsx';
-    const sources = [
-      SOURCE,
-      complexSource,
-      corecraftSource,
-      riemannSource,
-      financeSource,
-      healthcareSource,
-      gdpXlsxSource,
-    ];
-    await writeFile(
-      join(root, 'data', 'mappings', 'sources.json'),
-      JSON.stringify({ whitelist: sources }),
-    );
-    const complexCandidate = candidate({
-      sourceId: complexSource,
-      benchmarkId: 'complex-constraints',
-      sourceUrl: 'https://surgehq.ai/benchmarks/complexconstraints',
-    });
-    const corecraftCandidate = candidate({
-      sourceId: corecraftSource,
-      benchmarkId: 'enterprisebench-corecraft',
-      sourceUrl: 'https://surgehq.ai/benchmarks/enterprisebench-corecraft',
-    });
-    const riemannCandidate = candidate({
-      sourceId: riemannSource,
-      benchmarkId: 'riemann-bench',
-      sourceUrl: 'https://surgehq.ai/benchmarks/riemann-bench',
-    });
-    const financeCandidate = candidate({
-      sourceId: financeSource,
-      benchmarkId: 'dayjob-finance',
-      sourceUrl: 'https://surgehq.ai/benchmarks/dayjob-finance',
-    });
-    const healthcareCandidate = candidate({
-      sourceId: healthcareSource,
-      benchmarkId: 'dayjob-healthcare',
-      sourceUrl: 'https://surgehq.ai/benchmarks/dayjob-healthcare',
-    });
-    const gdpXlsxCandidate = candidate({
-      sourceId: gdpXlsxSource,
-      benchmarkId: 'gdp-xlsx',
-      sourceUrl: 'https://surgehq.ai/benchmarks/gdp-xlsx',
-    });
-    for (const sourceId of [
-      complexSource,
-      corecraftSource,
-      riemannSource,
-      financeSource,
-      healthcareSource,
-      gdpXlsxSource,
-    ]) {
-      await mkdir(join(root, 'data', 'sources', sourceId), {
-        recursive: true,
+  it('shares the Surge inventory while keeping score baselines separate', async () => {
+    const adapters = Object.entries(SURGE);
+    await whitelist(Object.values(SURGE).map(({ sourceId }) => sourceId));
+    const row = ([
+      slug,
+      { sourceId, benchmarkId },
+    ]: (typeof adapters)[number]) =>
+      candidate({
+        sourceId,
+        benchmarkId,
+        sourceUrl: `https://surgehq.ai/benchmarks/${slug}`,
       });
+    for (const adapter of adapters) {
+      const { sourceId } = adapter[1];
+      const directory = join(root, 'data', 'sources', sourceId);
+      await mkdir(directory, { recursive: true });
       await writeFile(
-        join(root, 'data', 'sources', sourceId, 'manifest.json'),
+        join(directory, 'manifest.json'),
         JSON.stringify({ lastVerifiedAt: DATE }),
       );
+      await writeCandidates([row(adapter)], sourceId);
     }
-    await writeCandidates([complexCandidate], complexSource);
-    await writeCandidates([corecraftCandidate], corecraftSource);
-    await writeCandidates([riemannCandidate], riemannSource);
-    await writeCandidates([financeCandidate], financeSource);
-    await writeCandidates([healthcareCandidate], healthcareSource);
-    await writeCandidates([gdpXlsxCandidate], gdpXlsxSource);
     await writeFile(
       join(root, 'data', 'mappings', 'source-monitoring.json'),
       JSON.stringify({
@@ -346,62 +314,26 @@ describe('source monitor in a temporary workspace', () => {
         integrated: { [SOURCE]: { 'gdp-xlsx': 'Integrated by decision.' } },
       }),
     );
-    capture(
-      '<a href="/benchmarks/chartography">Chartography</a><a href="/benchmarks/complexconstraints">ComplexConstraints</a><a href="/benchmarks/enterprisebench-corecraft">EnterpriseBench: CoreCraft</a><a href="/benchmarks/riemann-bench">Riemann-bench</a><a href="/benchmarks/dayjob-finance">DAYJOB: Finance</a><a href="/benchmarks/dayjob-healthcare">DAYJOB: Healthcare</a><a href="/benchmarks/gdp-xlsx">GDP.xlsx</a><a href="/benchmarks/handbook">HANDBOOK.md</a>',
-    );
+    capture(surgeLinks([...Object.keys(SURGE), 'handbook']));
     expect(await monitorSources({ root })).toMatchObject({
       errorCount: 0,
       attentionCount: 0,
     });
     const initialReports = (await readReport()).sources;
-    expect(initialReports).toHaveLength(7);
+    expect(initialReports).toHaveLength(adapters.length);
     for (const report of initialReports) {
       expect(report.scope).toBe('live-catalog-and-snapshot');
       expect(report.inventory).toEqual(
         expect.arrayContaining([
-          expect.objectContaining({
-            id: 'chartography',
-            status: 'scored',
-            captureRegistered: true,
-            benchmarkId: 'chartography',
-          }),
-          expect.objectContaining({
-            id: 'complexconstraints',
-            status: 'scored',
-            captureRegistered: true,
-            benchmarkId: 'complex-constraints',
-          }),
-          expect.objectContaining({
-            id: 'enterprisebench-corecraft',
-            status: 'scored',
-            captureRegistered: true,
-            benchmarkId: 'enterprisebench-corecraft',
-          }),
-          expect.objectContaining({
-            id: 'riemann-bench',
-            status: 'scored',
-            captureRegistered: true,
-            benchmarkId: 'riemann-bench',
-          }),
-          expect.objectContaining({
-            id: 'dayjob-finance',
-            status: 'scored',
-            captureRegistered: true,
-            benchmarkId: 'dayjob-finance',
-          }),
-          expect.objectContaining({
-            id: 'dayjob-healthcare',
-            status: 'scored',
-            captureRegistered: true,
-            benchmarkId: 'dayjob-healthcare',
-          }),
-          expect.objectContaining({
-            id: 'gdp-xlsx',
-            status: 'scored',
-            captureRegistered: true,
-            benchmarkId: 'gdp-xlsx',
-            reason: 'Integrated by decision.',
-          }),
+          ...adapters.map(([id, { benchmarkId }]) =>
+            expect.objectContaining({
+              id,
+              status: 'scored',
+              captureRegistered: true,
+              benchmarkId,
+              reason: id === 'gdp-xlsx' ? 'Integrated by decision.' : null,
+            }),
+          ),
           expect.objectContaining({
             id: 'handbook',
             status: 'reviewed-deferred',
@@ -409,7 +341,6 @@ describe('source monitor in a temporary workspace', () => {
           }),
         ]),
       );
-      expect(report.inventory).toEqual(initialReports[0]?.inventory);
       const state = JSON.parse(
         await readFile(
           join(
@@ -424,164 +355,54 @@ describe('source monitor in a temporary workspace', () => {
       );
       expect(
         state.snapshot.benchmarks.map(({ id }: { id: string }) => id),
-      ).toEqual([
-        report.sourceId === SOURCE
-          ? 'chartography'
-          : report.sourceId === complexSource
-            ? 'complex-constraints'
-            : report.sourceId === corecraftSource
-              ? 'enterprisebench-corecraft'
-              : report.sourceId === riemannSource
-                ? 'riemann-bench'
-                : report.sourceId === financeSource
-                  ? 'dayjob-finance'
-                  : report.sourceId === healthcareSource
-                    ? 'dayjob-healthcare'
-                    : 'gdp-xlsx',
-      ]);
+      ).toEqual(
+        adapters
+          .filter(([, { sourceId }]) => sourceId === report.sourceId)
+          .map(([, { benchmarkId }]) => benchmarkId),
+      );
     }
+    const riemann = row(['riemann-bench', SURGE['riemann-bench']]);
     await writeCandidates(
-      [candidate({ ...riemannCandidate, benchmarkVersion: 'v2' })],
-      riemannSource,
-    );
-    await writeCandidates(
-      [candidate({ ...financeCandidate, benchmarkVersion: 'v2' })],
-      financeSource,
-    );
-    await writeCandidates(
-      [candidate({ ...healthcareCandidate, benchmarkVersion: 'v2' })],
-      healthcareSource,
-    );
-    await writeCandidates(
-      [candidate({ ...gdpXlsxCandidate, benchmarkVersion: 'v2' })],
-      gdpXlsxSource,
+      [{ ...riemann, benchmarkVersion: 'v2' }],
+      riemann.sourceId,
     );
     expect((await monitorSources({ root })).errorCount).toBe(0);
-    const reports = (await readReport()).sources;
     expect(
-      reports.find(({ sourceId }) => sourceId === SOURCE)?.findings,
-    ).toEqual([]);
-    expect(
-      reports.find(({ sourceId }) => sourceId === complexSource)?.findings,
-    ).toEqual([]);
-    expect(
-      reports.find(({ sourceId }) => sourceId === corecraftSource)?.findings,
-    ).toEqual([]);
-    expect(
-      reports.find(({ sourceId }) => sourceId === riemannSource)?.findings,
+      (await readReport()).sources.flatMap(({ sourceId, findings }) =>
+        findings.map((finding) => ({ sourceId, ...finding })),
+      ),
     ).toEqual([
       expect.objectContaining({
+        sourceId: 'surge-riemann',
         kind: 'versions-changed',
         benchmarkId: 'riemann-bench',
       }),
     ]);
-    expect(
-      reports.find(({ sourceId }) => sourceId === financeSource)?.findings,
-    ).toEqual([
-      expect.objectContaining({
-        kind: 'versions-changed',
-        benchmarkId: 'dayjob-finance',
-      }),
-    ]);
-    expect(
-      reports.find(({ sourceId }) => sourceId === healthcareSource)?.findings,
-    ).toEqual([
-      expect.objectContaining({
-        kind: 'versions-changed',
-        benchmarkId: 'dayjob-healthcare',
-      }),
-    ]);
-    expect(
-      reports.find(({ sourceId }) => sourceId === gdpXlsxSource)?.findings,
-    ).toEqual([
-      expect.objectContaining({
-        kind: 'versions-changed',
-        benchmarkId: 'gdp-xlsx',
-      }),
-    ]);
   });
 
-  it.each([false, true])(
-    'shares Surge catalog inventory when companion snapshots are absent (active: %s)',
-    async (active) => {
-      const complexSource = 'surge-complex-constraints';
-      const corecraftSource = 'surge-corecraft';
-      const riemannSource = 'surge-riemann';
-      const financeSource = 'surge-dayjob-finance';
-      const healthcareSource = 'surge-dayjob-healthcare';
-      const taxSource = 'surge-dayjob-tax';
-      const gdpXlsxSource = 'surge-gdp-xlsx';
-      if (active)
-        await writeFile(
-          join(root, 'data', 'mappings', 'sources.json'),
-          JSON.stringify({
-            whitelist: [
-              SOURCE,
-              complexSource,
-              corecraftSource,
-              riemannSource,
-              financeSource,
-              healthcareSource,
-              taxSource,
-              gdpXlsxSource,
-            ],
-          }),
-        );
-      capture(
-        '<a href="/benchmarks/chartography">Chartography</a><a href="/benchmarks/complexconstraints">ComplexConstraints</a><a href="/benchmarks/enterprisebench-corecraft">EnterpriseBench</a><a href="/benchmarks/riemann-bench">Riemann-bench</a><a href="/benchmarks/dayjob-finance">DAYJOB: Finance</a><a href="/benchmarks/dayjob-healthcare">DAYJOB: Healthcare</a><a href="/benchmarks/dayjob-tax">DAYJOB: Tax</a><a href="/benchmarks/gdp-xlsx">GDP.xlsx</a>',
-      );
-      expect(await monitorSources({ root, sourceIds: [SOURCE] })).toMatchObject(
-        { errorCount: 0, attentionCount: 7 },
-      );
-      const inventory = (await readReport()).sources[0]?.inventory;
-      expect(inventory).toEqual(
-        expect.arrayContaining([
+  it('shares the Surge catalog inventory when active companion snapshots are absent', async () => {
+    await whitelist(Object.values(SURGE).map(({ sourceId }) => sourceId));
+    capture(surgeLinks(Object.keys(SURGE)));
+    const companions = Object.entries(SURGE).filter(
+      ([, { sourceId }]) => sourceId !== SOURCE,
+    );
+    expect(await monitorSources({ root, sourceIds: [SOURCE] })).toMatchObject({
+      errorCount: 0,
+      attentionCount: companions.length,
+    });
+    expect((await readReport()).sources[0]?.inventory).toEqual(
+      expect.arrayContaining(
+        companions.map(([id, { benchmarkId }]) =>
           expect.objectContaining({
-            id: 'complexconstraints',
+            id,
             status: 'supported-no-scores',
             captureRegistered: true,
-            benchmarkId: 'complex-constraints',
+            benchmarkId,
           }),
-          expect.objectContaining({
-            id: 'enterprisebench-corecraft',
-            status: 'supported-no-scores',
-            captureRegistered: true,
-            benchmarkId: 'enterprisebench-corecraft',
-          }),
-          expect.objectContaining({
-            id: 'riemann-bench',
-            status: 'supported-no-scores',
-            captureRegistered: true,
-            benchmarkId: 'riemann-bench',
-          }),
-          expect.objectContaining({
-            id: 'dayjob-finance',
-            status: 'supported-no-scores',
-            captureRegistered: true,
-            benchmarkId: 'dayjob-finance',
-          }),
-          expect.objectContaining({
-            id: 'dayjob-healthcare',
-            status: 'supported-no-scores',
-            captureRegistered: true,
-            benchmarkId: 'dayjob-healthcare',
-          }),
-          expect.objectContaining({
-            id: 'dayjob-tax',
-            status: 'supported-no-scores',
-            captureRegistered: true,
-            benchmarkId: 'dayjob-tax',
-          }),
-          expect.objectContaining({
-            id: 'gdp-xlsx',
-            status: 'supported-no-scores',
-            captureRegistered: true,
-            benchmarkId: 'gdp-xlsx',
-          }),
-        ]),
-      );
-    },
-  );
+        ),
+      ),
+    );
+  });
 
   it('allows absent baselines only before refreshing, and rejects corrupted existing snapshots', async () => {
     await expect(

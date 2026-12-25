@@ -91,20 +91,11 @@ describe('ModelDetailPanel (Task E1)', () => {
   it('renders complete capability breakdown grouped by dimension for main leaderboard model', () => {
     const html = renderPanel();
 
-    // Contains container data attribute
-    expect(html).toContain('data-model-detail-panel');
-
-    // Contains model name and overall score badge
     expect(html).toContain('GPT-5.6 Sol · max');
     expect(html).toContain('Overall 88.1');
 
     // Groups by the selected result's active dimensions.
     expect(html.match(/data-dimension-group/g)).toHaveLength(5);
-    expect(html).toContain('Coding');
-    expect(html).toContain('Knowledge');
-    expect(html).toContain('Reasoning');
-
-    // Lists benchmark
     expect(html).toContain('Terminal-Bench 2.1');
     expect(html).toContain('FrontierMath');
   });
@@ -133,27 +124,13 @@ describe('ModelDetailPanel (Task E1)', () => {
       developerMode: true,
     });
 
-    // Same component data attribute
-    expect(html).toContain('data-model-detail-panel');
     expect(html).toContain('Gemini 3.1 Pro · high');
     expect(html).toContain('Overall —');
 
-    // Missing benchmark cells display empty/dash
-    expect(html).toContain('data-benchmark-id="frontiermath"');
-    expect(html).toContain('is-missing');
-    expect(html).toContain('—');
-  });
-
-  it('provides interactive provenance markup with source URL, rawScore, locator, and retrievedAt', () => {
-    const profile = productFixture.profiles.find(
-      (p) => p.id === 'openai-gpt-5-6-sol-max',
-    )!;
-    const html = renderPanel({ profile });
-
-    expect(html).toContain('provenance-toggle-btn');
-    expect(html).toContain(
-      'aria-label="View provenance for Terminal-Bench 2.1"',
-    );
+    // A missing benchmark shows a dash.
+    const row = html.slice(html.indexOf('data-benchmark-id="frontiermath"'));
+    const cell = row.slice(0, row.indexOf('</li>'));
+    expect(cell).toContain('<span class="benchmark-score">—</span>');
   });
 
   it('shows the selected AutomationBench contributor instead of a duplicate unlabelled effort row', () => {

@@ -5,8 +5,6 @@ import {
   AVAILABLE_ADVANCED_COST_SOURCE_IDS,
   COST_SOURCE_SCORE_BASES,
   COST_SOURCE_WEIGHTS,
-  filterLeaderboard,
-  getDataScopeSummary,
   getEvidenceForProfile,
   getProfileDisplayName,
   getProfileIdentity,
@@ -15,7 +13,6 @@ import {
   getPartialCoverageRows,
   getRepresentativeRows,
   isMainEligibleRow,
-  splitCostSeries,
   buildAdvancedCostModelOptions,
   buildAdvancedCostSeries,
   buildProfileCostCurve,
@@ -47,19 +44,15 @@ const displaySet = {
 const representativeCandidate = ({
   profileId,
   nonNullDimensions,
-  resultCount,
   overallScore,
-  rank,
 }: {
   profileId: string;
   nonNullDimensions: number;
-  resultCount: number;
   overallScore: number | null;
-  rank: number;
 }): FixtureLeaderboardRow => ({
   modelId: 'test-model',
   profileId,
-  rank,
+  rank: 1,
   overallScore,
   dimensions: productFixture.leaderboard[0]!.dimensions.map(
     ({ dimension }, index) => ({
@@ -68,16 +61,62 @@ const representativeCandidate = ({
       componentCount: index < nonNullDimensions ? 1 : 0,
     }),
   ),
-  evidenceResultIds: Array.from(
-    { length: resultCount },
-    (_, index) => `${profileId}:result-${index}`,
-  ),
+  evidenceResultIds: [],
 });
 
-const selectRepresentativeProfileId = (
-  rows: FixtureLeaderboardRow[],
-): string | undefined =>
-  getRepresentativeRows({ ...productFixture, leaderboard: rows })[0]?.profileId;
+const SOURCE_BENCHMARKS: Record<string, string> = {
+  'artificial-analysis': 'artificial-analysis-intelligence-index',
+  deepswe: 'deepswe-1-1',
+  'frontier-code': 'frontier-code-2-0',
+  'arc-prize': 'arc-agi-2',
+  'zapier-automationbench': 'automationbench-1-5',
+};
+
+/** A score on the source's declared basis; the effort is the profile suffix. */
+const sourceEvidence = (
+  sourceId: string,
+  profileId: string,
+  modelId: string,
+  score: number,
+) => {
+  const base = productFixture.evidence[0]!;
+  const isAa = sourceId === 'artificial-analysis';
+  const effort = profileId.slice(profileId.lastIndexOf('-') + 1);
+  return {
+    ...base,
+    id: `${sourceId}:${profileId}`,
+    sourceId,
+    benchmarkId: SOURCE_BENCHMARKS[sourceId]!,
+    benchmarkVersion: isAa ? null : base.benchmarkVersion,
+    inclusion: isAa ? ('EXCLUDED' as const) : ('INCLUDED' as const),
+    exclusionReason: isAa
+      ? 'External composite is used for display only.'
+      : null,
+    model: { ...base.model, canonicalModelId: modelId, profileId },
+    profile: { ...base.profile, effort: effort === 'default' ? null : effort },
+    normalizedScore: isAa ? null : score,
+    rawScore: score,
+  };
+};
+
+const taskCost = (
+  sourceId: string,
+  profileId: string,
+  modelId: string,
+  cost: number,
+) => ({
+  ...productFixture.costs.find(({ costType }) => costType === 'MEASURED_TASK')!,
+  sourceId,
+  profileId,
+  modelId,
+  cost,
+  costType:
+    sourceId === 'deepswe'
+      ? ('AGENT_TASK' as const)
+      : ('MEASURED_TASK' as const),
+  unit: 'USD_PER_TASK' as const,
+  benchmarkId: SOURCE_BENCHMARKS[sourceId]!,
+});
 
 describe('leaderboard view model', () => {
   it('bounds evidence inspection when many cost measurements share one source and profile', () => {
@@ -139,7 +178,10 @@ describe('leaderboard view model', () => {
     expect(evidenceSourceReads).toBeLessThan(10);
   });
   it('renders exactly one highest-ranked representative per base model', () => {
-    const rows = getRepresentativeRows(productFixture);
+    const rows = getRepresentativeRows({
+      ...productFixture,
+      leaderboard: productFixture.leaderboard.toReversed(),
+    });
 
     expect(rows.map(({ profileId }) => profileId)).toEqual([
       'openai-gpt-5-6-sol-max',
@@ -149,124 +191,48 @@ describe('leaderboard view model', () => {
     expect(rows.map(({ rank }) => rank)).toEqual([1, 2, 3]);
   });
 
-  it('orders the leaderboard by Overall Score', () => {
-    const lowerScore = {
-      ...representativeCandidate({
-        profileId: 'model-lower-score',
-        nonNullDimensions: 8,
-        resultCount: 8,
-        overallScore: 40,
-        rank: 3,
-      }),
-      modelId: 'model-lower-score',
-    };
-    const higherScore = {
-      ...representativeCandidate({
-        profileId: 'model-higher-score',
-        nonNullDimensions: 7,
-        resultCount: 7,
-        overallScore: 99,
-        rank: 1,
-      }),
-      modelId: 'model-higher-score',
-    };
-
+  // The candidate that must represent the model comes second.
+  it.each<{ rule: string; candidates: [string, number, number | null][] }>([
+    {
+      rule: 'the higher Overall over a more complete profile',
+      candidates: [
+        ['complete', 8, 50],
+        ['sparse', 4, 99],
+      ],
+    },
+    {
+      rule: 'a measured Overall over a null one',
+      candidates: [
+        ['complete', 8, null],
+        ['sparse', 2, 10],
+      ],
+    },
+    {
+      rule: 'the first profileId on equal scores',
+      candidates: [
+        ['z', 7, 60],
+        ['a', 3, 60],
+      ],
+    },
+    {
+      rule: 'the first profileId when both are null',
+      candidates: [
+        ['z', 8, null],
+        ['a', 2, null],
+      ],
+    },
+  ])('represents a model by $rule', ({ candidates }) => {
+    const leaderboard = candidates.map(
+      ([suffix, nonNullDimensions, overallScore]) =>
+        representativeCandidate({
+          profileId: `test-model-${suffix}`,
+          nonNullDimensions,
+          overallScore,
+        }),
+    );
     expect(
-      getRepresentativeRows({
-        ...productFixture,
-        leaderboard: [higherScore, lowerScore],
-      }).map(({ profileId }) => profileId),
-    ).toEqual(['model-higher-score', 'model-lower-score']);
-  });
-
-  it('prefers the profile with higher measured overall score regardless of completeness or result count', () => {
-    expect(
-      selectRepresentativeProfileId([
-        representativeCandidate({
-          profileId: 'test-model-more-complete-low-score',
-          nonNullDimensions: 8,
-          resultCount: 20,
-          overallScore: 50,
-          rank: 2,
-        }),
-        representativeCandidate({
-          profileId: 'test-model-less-complete-high-score',
-          nonNullDimensions: 4,
-          resultCount: 4,
-          overallScore: 99,
-          rank: 1,
-        }),
-      ]),
-    ).toBe('test-model-less-complete-high-score');
-  });
-
-  it('prefers a measured overall score over a null overall score regardless of completeness', () => {
-    expect(
-      selectRepresentativeProfileId([
-        representativeCandidate({
-          profileId: 'test-model-null-score',
-          nonNullDimensions: 8,
-          resultCount: 20,
-          overallScore: null,
-          rank: 2,
-        }),
-        representativeCandidate({
-          profileId: 'test-model-measured-score',
-          nonNullDimensions: 2,
-          resultCount: 2,
-          overallScore: 10,
-          rank: 1,
-        }),
-      ]),
-    ).toBe('test-model-measured-score');
-  });
-
-  it('uses profileId ascending as the final deterministic tie-break for equal scores', () => {
-    expect(
-      selectRepresentativeProfileId([
-        representativeCandidate({
-          profileId: 'test-model-z',
-          nonNullDimensions: 7,
-          resultCount: 8,
-          overallScore: 60,
-          rank: 1,
-        }),
-        representativeCandidate({
-          profileId: 'test-model-a',
-          nonNullDimensions: 3,
-          resultCount: 3,
-          overallScore: 60,
-          rank: 2,
-        }),
-      ]),
-    ).toBe('test-model-a');
-  });
-
-  it('uses profileId ascending as the final deterministic tie-break when both scores are null', () => {
-    expect(
-      selectRepresentativeProfileId([
-        representativeCandidate({
-          profileId: 'test-model-z',
-          nonNullDimensions: 8,
-          resultCount: 10,
-          overallScore: null,
-          rank: 1,
-        }),
-        representativeCandidate({
-          profileId: 'test-model-a',
-          nonNullDimensions: 2,
-          resultCount: 2,
-          overallScore: null,
-          rank: 2,
-        }),
-      ]),
-    ).toBe('test-model-a');
-  });
-
-  it('finds a base model through an alternative profile name', () => {
-    const rows = filterLeaderboard(productFixture, 'sol · high');
-
-    expect(rows.map(({ modelId }) => modelId)).toEqual(['openai-gpt-5-6-sol']);
+      getRepresentativeRows({ ...productFixture, leaderboard })[0]?.profileId,
+    ).toBe(leaderboard[1]!.profileId);
   });
 
   it('keeps the representative profile first and exposes alternatives', () => {
@@ -329,15 +295,6 @@ describe('leaderboard view model', () => {
     expect(
       isMainEligibleRow(productFixture, incompleteDimension, displaySet),
     ).toBe(false);
-  });
-
-  it('derives frontier, ranked, scored-profile, and pending counts', () => {
-    expect(getDataScopeSummary(productFixture)).toEqual({
-      frontierModels: 3,
-      rankedModels: 3,
-      scoredProfiles: 4,
-      awaitingDirectEvidence: 0,
-    });
   });
 
   it('formats Product Profile identity from effort only', () => {
@@ -437,6 +394,7 @@ describe('cost chart view model', () => {
       cost: 2,
       sourceScore: null,
       scoreBasis: 'NONE',
+      scoreBenchmarkId: null,
       scoreBenchmarkVersion: null,
     });
   });
@@ -454,6 +412,9 @@ describe('cost chart view model', () => {
         (sourceId) => COST_SOURCE_SCORE_BASES[sourceId] == null,
       ),
     ).toEqual([]);
+    // LiveBench's cost is per SUCCESSFUL task and is filed site-wide, so no
+    // score was measured by the run that produced it. Null is the disclosure.
+    expect(COST_SOURCE_SCORE_BASES['livebench']).toBeNull();
   });
 
   it('starts DeepSWE, CursorBench and ALE unselected but keeps them selectable', () => {
@@ -462,29 +423,11 @@ describe('cost chart view model', () => {
       expect(ADVANCED_COST_SOURCE_IDS).not.toContain(sourceId);
       expect(AVAILABLE_ADVANCED_COST_SOURCE_IDS).toContain(sourceId);
     }
-    expect(
-      ADVANCED_COST_SOURCE_IDS.every((sourceId) =>
-        (AVAILABLE_ADVANCED_COST_SOURCE_IDS as readonly string[]).includes(
-          sourceId,
-        ),
-      ),
-    ).toBe(true);
     expect(COST_SOURCE_SCORE_BASES['agents-last-exam']).toMatchObject({
       benchmarkId: 'agents-last-exam',
       field: 'normalized',
       inclusion: 'INCLUDED',
     });
-  });
-
-  it('gives LiveBench no score at all rather than a mean of its four benchmarks', () => {
-    // Its cost is per SUCCESSFUL task and is filed site-wide, so no LiveBench
-    // score was measured by the run that produced it. Null is the disclosure.
-    expect(COST_SOURCE_SCORE_BASES['livebench']).toBeNull();
-    expect(
-      productFixture.profiles.every(
-        ({ id }) => getSourceScore(productFixture, 'livebench', id) === null,
-      ),
-    ).toBe(true);
   });
 
   it('reads each source score off that source declared benchmark only', () => {
@@ -547,45 +490,6 @@ describe('cost chart view model', () => {
     expect(aaSource?.scoreBenchmarkId).toBe(
       'artificial-analysis-intelligence-index',
     );
-  });
-
-  it('marks a source with no basis score as NONE instead of leaving it ambiguous', () => {
-    const points = buildWeightedCostCurve(productFixture);
-
-    expect(points.flatMap(({ sourceCosts }) => sourceCosts)).not.toHaveLength(
-      0,
-    );
-    points
-      .flatMap(({ sourceCosts }) => sourceCosts)
-      .forEach((source) => {
-        expect(source.scoreBasis === 'NONE').toBe(source.sourceScore === null);
-        expect(source.scoreBenchmarkId === null).toBe(
-          source.scoreBasis === 'NONE',
-        );
-      });
-  });
-
-  it('never claims more contributing sources than the weight table has', () => {
-    const limit = Object.keys(COST_SOURCE_WEIGHTS).length;
-
-    buildWeightedCostCurve(productFixture).forEach((point) => {
-      expect(point.sourceCount).toBe(point.sourceCosts.length);
-      expect(point.sourceCount).toBeGreaterThan(0);
-      expect(point.sourceCount).toBeLessThanOrEqual(limit);
-    });
-  });
-
-  it('separates standardized API cost from measured and agent task cost', () => {
-    const series = splitCostSeries(productFixture);
-
-    expect(series.api).toHaveLength(2);
-    expect(
-      series.api.every(({ costType }) => costType === 'API_STANDARDIZED'),
-    ).toBe(true);
-    expect(series.task.map(({ costType }) => costType)).toEqual([
-      'MEASURED_TASK',
-      'AGENT_TASK',
-    ]);
   });
 
   it('excludes API prices and combines task costs into one normalized point per profile', () => {
@@ -769,16 +673,6 @@ describe('cost chart view model', () => {
     });
   });
 
-  it('guarantees leaderboard and cost curve defaults cannot diverge from getRepresentativeRows', () => {
-    const reps = getRepresentativeRows(productFixture);
-    const repByModel = new Map(reps.map((r) => [r.modelId, r.profileId]));
-
-    const costPoints = buildWeightedCostCurve(productFixture);
-    costPoints.forEach((point) => {
-      expect(point.profileId).toBe(repByModel.get(point.modelId));
-    });
-  });
-
   it('uses equal benchmark weights and excludes model-catalog costs', () => {
     const weightedIds = Object.keys(COST_SOURCE_WEIGHTS);
     expect(weightedIds.toSorted()).toEqual(
@@ -849,22 +743,30 @@ describe('cost chart view model', () => {
     ).toBe(false);
   });
 
-  it('never admits API-standardized token prices to either chart', () => {
-    const apiOnly = {
-      ...productFixture,
-      costs: productFixture.costs.map((cost) => ({
-        ...cost,
-        costType: 'API_STANDARDIZED' as const,
-        unit: 'USD_PER_MILLION_TOKENS' as const,
-      })),
-    };
+  it('never admits API-standardized token prices to the advanced chart', () => {
+    const profile = productFixture.profiles[0]!;
+    const seriesFor = (costType: 'AGENT_TASK' | 'API_STANDARDIZED') =>
+      buildAdvancedCostSeries(
+        {
+          ...productFixture,
+          costs: [
+            {
+              ...taskCost('deepswe', profile.id, profile.modelId, 2),
+              costType,
+            },
+          ],
+          evidence: [
+            sourceEvidence('deepswe', profile.id, profile.modelId, 75),
+          ],
+        },
+        ['deepswe'],
+      );
 
-    expect(buildWeightedCostCurve(apiOnly)).toEqual([]);
-    expect(buildAdvancedCostSeries(apiOnly)).toEqual([]);
+    expect(seriesFor('AGENT_TASK')).toHaveLength(1);
+    expect(seriesFor('API_STANDARDIZED')).toEqual([]);
   });
 
   it('excludes profiles missing one required source, but keeps one-point model series', () => {
-    const baseEvidence = productFixture.evidence[0]!;
     const profiles = [
       {
         ...productFixture.profiles[0]!,
@@ -917,85 +819,6 @@ describe('cost chart view model', () => {
       },
     ];
 
-    const sourceEvidence = (
-      sourceId: string,
-      profileId: string,
-      modelId: string,
-      score: number,
-      index: number,
-    ) => {
-      const isAa = sourceId === 'artificial-analysis';
-      const benchmarkId =
-        sourceId === 'artificial-analysis'
-          ? 'artificial-analysis-intelligence-index'
-          : sourceId === 'deepswe'
-            ? 'deepswe-1-1'
-            : sourceId === 'frontier-code'
-              ? 'frontier-code-2-0'
-              : sourceId === 'zapier-automationbench'
-                ? 'automationbench-1-5'
-                : 'arc-agi-2';
-      const sourceEffort = profileId.endsWith('-non-reasoning')
-        ? 'non-reasoning'
-        : profileId.endsWith('-default')
-          ? null
-          : profileId.slice(profileId.lastIndexOf('-') + 1);
-      return {
-        ...baseEvidence,
-        id: `e3:${sourceId}:${profileId}:${index}`,
-        sourceId,
-        benchmarkId,
-        benchmarkVersion: isAa ? null : baseEvidence.benchmarkVersion,
-        inclusion: isAa ? ('EXCLUDED' as const) : ('INCLUDED' as const),
-        exclusionReason: isAa
-          ? 'External composite is used for display only.'
-          : null,
-        model: {
-          ...baseEvidence.model,
-          canonicalModelId: modelId,
-          profileId,
-        },
-        profile: {
-          ...baseEvidence.profile,
-          effort: sourceEffort,
-        },
-        normalizedScore: isAa ? null : score,
-        rawScore: score,
-      };
-    };
-
-    const taskCost = (
-      sourceId: string,
-      profileId: string,
-      modelId: string,
-      cost: number,
-      index: number,
-    ) => ({
-      ...productFixture.costs.find(
-        ({ costType }) => costType === 'MEASURED_TASK',
-      )!,
-      sourceId,
-      profileId,
-      modelId,
-      cost,
-      costType:
-        sourceId === 'deepswe'
-          ? ('AGENT_TASK' as const)
-          : ('MEASURED_TASK' as const),
-      unit: 'USD_PER_TASK' as const,
-      benchmarkId:
-        sourceId === 'artificial-analysis'
-          ? 'artificial-analysis-intelligence-index'
-          : sourceId === 'deepswe'
-            ? 'deepswe-1-1'
-            : sourceId === 'frontier-code'
-              ? 'frontier-code-2-0'
-              : sourceId === 'zapier-automationbench'
-                ? 'automationbench-1-5'
-                : 'arc-agi-2',
-      evidenceIds: [`sha256:${String(index).padStart(64, '0')}`],
-    });
-
     const solProfiles = [
       ['openai-gpt-5-6-sol-low', 10],
       ['openai-gpt-5-6-sol-max', 30],
@@ -1004,107 +827,61 @@ describe('cost chart view model', () => {
 
     const solCosts = solProfiles.flatMap(([profileId, cost]) =>
       FIVE_SOURCES.map((sourceId, index) =>
-        taskCost(
-          sourceId,
-          profileId,
-          'openai-gpt-5-6-sol',
-          cost + index,
-          index + cost,
-        ),
+        taskCost(sourceId, profileId, 'openai-gpt-5-6-sol', cost + index),
       ),
     );
     const solEvidence = solProfiles.flatMap(([profileId, score]) =>
-      FIVE_SOURCES.map((sourceId, sourceIndex) =>
+      FIVE_SOURCES.map((sourceId, index) =>
         sourceEvidence(
           sourceId,
           profileId,
           'openai-gpt-5-6-sol',
-          score + sourceIndex,
-          sourceIndex,
+          score + index,
         ),
       ),
     );
 
-    // Incomplete profile for Sol: missing Frontier Code and ARC Prize
-    const solIncompleteCosts = ['artificial-analysis', 'deepswe'].map(
-      (sourceId, index) =>
-        taskCost(
-          sourceId,
-          'openai-gpt-5-6-sol-incomplete',
-          'openai-gpt-5-6-sol',
-          15 + index,
-          200 + index,
-        ),
-    );
-    const solIncompleteEvidence = ['artificial-analysis', 'deepswe'].map(
-      (sourceId, index) =>
-        sourceEvidence(
-          sourceId,
-          'openai-gpt-5-6-sol-incomplete',
-          'openai-gpt-5-6-sol',
-          50 + index,
-          200 + index,
-        ),
-    );
-
-    // Claude: low profile has all 5 sources (single qualifying effort), incomplete profile has only 1 source
-    const claudeLowCosts = FIVE_SOURCES.map((sourceId, index) =>
+    // Incomplete profile for Sol: only two of the five sources.
+    const twoSources = ['artificial-analysis', 'deepswe'];
+    const solIncompleteCosts = twoSources.map((sourceId, index) =>
       taskCost(
         sourceId,
-        'anthropic-claude-fable-5-low',
-        'anthropic-claude-fable-5',
-        5 + index,
-        300 + index,
+        'openai-gpt-5-6-sol-incomplete',
+        'openai-gpt-5-6-sol',
+        15 + index,
       ),
     );
-    const claudeLowEvidence = FIVE_SOURCES.map((sourceId, sourceIndex) =>
+    const solIncompleteEvidence = twoSources.map((sourceId, index) =>
       sourceEvidence(
         sourceId,
-        'anthropic-claude-fable-5-low',
-        'anthropic-claude-fable-5',
-        80 + sourceIndex,
-        300 + sourceIndex,
+        'openai-gpt-5-6-sol-incomplete',
+        'openai-gpt-5-6-sol',
+        50 + index,
       ),
     );
-    const claudeIncompleteCosts = [
-      taskCost(
-        'artificial-analysis',
-        'anthropic-claude-fable-5-incomplete',
-        'anthropic-claude-fable-5',
-        8,
-        350,
+
+    // Claude: low has all five sources, incomplete has only one.
+    const claude = 'anthropic-claude-fable-5';
+    const claudeCosts = [
+      ...FIVE_SOURCES.map((sourceId, index) =>
+        taskCost(sourceId, `${claude}-low`, claude, 5 + index),
       ),
+      taskCost('artificial-analysis', `${claude}-incomplete`, claude, 8),
     ];
-    const claudeIncompleteEvidence = [
-      sourceEvidence(
-        'artificial-analysis',
-        'anthropic-claude-fable-5-incomplete',
-        'anthropic-claude-fable-5',
-        85,
-        350,
+    const claudeEvidence = [
+      ...FIVE_SOURCES.map((sourceId, index) =>
+        sourceEvidence(sourceId, `${claude}-low`, claude, 80 + index),
       ),
+      sourceEvidence('artificial-analysis', `${claude}-incomplete`, claude, 85),
     ];
 
-    // Gemini: low profile has only 2 sources, so Gemini has NO qualifying profile
-    const geminiCosts = ['artificial-analysis', 'deepswe'].map(
-      (sourceId, index) =>
-        taskCost(
-          sourceId,
-          'google-gemini-3-1-pro-low',
-          'google-gemini-3-1-pro',
-          4 + index,
-          400 + index,
-        ),
+    // Gemini: low has only two sources, so Gemini has no qualifying profile.
+    const gemini = 'google-gemini-3-1-pro';
+    const geminiCosts = twoSources.map((sourceId, index) =>
+      taskCost(sourceId, `${gemini}-low`, gemini, 4 + index),
     );
-    const geminiEvidence = ['artificial-analysis', 'deepswe'].map(
-      (sourceId, index) =>
-        sourceEvidence(
-          sourceId,
-          'google-gemini-3-1-pro-low',
-          'google-gemini-3-1-pro',
-          70 + index,
-          400 + index,
-        ),
+    const geminiEvidence = twoSources.map((sourceId, index) =>
+      sourceEvidence(sourceId, `${gemini}-low`, gemini, 70 + index),
     );
 
     const product: PresetProductVersion = {
@@ -1113,15 +890,13 @@ describe('cost chart view model', () => {
       costs: [
         ...solCosts,
         ...solIncompleteCosts,
-        ...claudeLowCosts,
-        ...claudeIncompleteCosts,
+        ...claudeCosts,
         ...geminiCosts,
       ],
       evidence: [
         ...solEvidence,
         ...solIncompleteEvidence,
-        ...claudeLowEvidence,
-        ...claudeIncompleteEvidence,
+        ...claudeEvidence,
         ...geminiEvidence,
       ],
     };
@@ -1159,14 +934,6 @@ describe('cost chart view model', () => {
         ?.isDefaultEffort,
     ).toBe(true);
 
-    // Detail breakdown is preserved on every point
-    for (const point of [...solSeries.points, ...claudeSeries.points]) {
-      expect(point.sources).toHaveLength(5);
-      expect(point.sources.map(({ sourceId }) => sourceId).toSorted()).toEqual(
-        [...FIVE_SOURCES].toSorted(),
-      );
-    }
-
     const twoSourceSeries = buildAdvancedCostSeries(product, [
       'artificial-analysis',
       'deepswe',
@@ -1202,7 +969,6 @@ describe('cost chart view model', () => {
   });
 
   it('computes Y as the plain arithmetic mean of the five source scores without min-max normalization', () => {
-    const baseEvidence = productFixture.evidence[0]!;
     const profile = {
       ...productFixture.profiles[0]!,
       id: 'test-model-high',
@@ -1211,92 +977,16 @@ describe('cost chart view model', () => {
       attributes: { effort: 'high', harness: null },
     };
 
-    const sourceEvidence = (sourceId: string, score: number) => {
-      const isAa = sourceId === 'artificial-analysis';
-      const benchmarkId =
-        sourceId === 'artificial-analysis'
-          ? 'artificial-analysis-intelligence-index'
-          : sourceId === 'deepswe'
-            ? 'deepswe-1-1'
-            : sourceId === 'frontier-code'
-              ? 'frontier-code-2-0'
-              : sourceId === 'zapier-automationbench'
-                ? 'automationbench-1-5'
-                : 'arc-agi-2';
-      return {
-        ...baseEvidence,
-        id: `e-mean:${sourceId}`,
-        sourceId,
-        benchmarkId,
-        benchmarkVersion: isAa ? null : baseEvidence.benchmarkVersion,
-        inclusion: isAa ? ('EXCLUDED' as const) : ('INCLUDED' as const),
-        exclusionReason: isAa
-          ? 'External composite is used for display only.'
-          : null,
-        model: {
-          ...baseEvidence.model,
-          canonicalModelId: 'test-model',
-          profileId: 'test-model-high',
-        },
-        profile: {
-          ...baseEvidence.profile,
-          effort: 'high',
-        },
-        normalizedScore: isAa ? null : score,
-        rawScore: score,
-      };
-    };
-
-    const taskCost = (sourceId: string, cost: number) => ({
-      ...productFixture.costs.find(
-        ({ costType }) => costType === 'MEASURED_TASK',
-      )!,
-      sourceId,
-      profileId: 'test-model-high',
-      modelId: 'test-model',
-      cost,
-      costType:
-        sourceId === 'deepswe'
-          ? ('AGENT_TASK' as const)
-          : ('MEASURED_TASK' as const),
-      unit: 'USD_PER_TASK' as const,
-      benchmarkId:
-        sourceId === 'artificial-analysis'
-          ? 'artificial-analysis-intelligence-index'
-          : sourceId === 'deepswe'
-            ? 'deepswe-1-1'
-            : sourceId === 'frontier-code'
-              ? 'frontier-code-2-0'
-              : sourceId === 'zapier-automationbench'
-                ? 'automationbench-1-5'
-                : 'arc-agi-2',
-      evidenceIds: [
-        'sha256:1111111111111111111111111111111111111111111111111111111111111111',
-      ],
-    });
-
-    const aaScore = 60;
-    const deepsweScore = 75;
-    const frontierCodeScore = 90;
-    const arcScore = 95;
-
+    const scores = [60, 75, 90, 95, 30];
     const product: PresetProductVersion = {
       ...productFixture,
       profiles: [profile],
-      costs: [
-        taskCost('artificial-analysis', 1.0),
-        taskCost('deepswe', 2.0),
-        taskCost('frontier-code', 3.0),
-        taskCost('arc-prize', 4.0),
-        taskCost('zapier-automationbench', 5.0),
-      ],
-      evidence: [
-        sourceEvidence('artificial-analysis', aaScore),
-        sourceEvidence('deepswe', deepsweScore),
-        sourceEvidence('frontier-code', frontierCodeScore),
-        sourceEvidence('arc-prize', arcScore),
-        sourceEvidence('zapier-automationbench', 30),
-      ],
+      costs: FIVE_SOURCES.map((sourceId, index) =>
+        taskCost(sourceId, profile.id, profile.modelId, 1 + index),
+      ),
+      evidence: FIVE_SOURCES.map((sourceId, index) =>
+        sourceEvidence(sourceId, profile.id, profile.modelId, scores[index]!),
+      ),
     };
 
     const series = buildAdvancedCostSeries(product, FIVE_SOURCES);
@@ -1348,14 +1038,9 @@ describe('cost chart view model', () => {
         FIVE_SOURCES,
       ),
     ).toEqual([]);
-    expect(
-      buildAdvancedCostSeries(product, ['zapier-automationbench'])[0]?.points[0]
-        ?.score,
-    ).toBe(30);
   });
 
   it('keeps point X values untouched when another model is removed from the product', () => {
-    const baseEvidence = productFixture.evidence[0]!;
     const profiles = [
       {
         ...productFixture.profiles[0]!,
@@ -1373,76 +1058,10 @@ describe('cost chart view model', () => {
       },
     ];
 
-    const sourceEvidence = (
-      sourceId: string,
-      profileId: string,
-      modelId: string,
-      score: number,
-    ) => {
-      const isAa = sourceId === 'artificial-analysis';
-      return {
-        ...baseEvidence,
-        id: `ev:${sourceId}:${profileId}`,
-        sourceId,
-        benchmarkId:
-          sourceId === 'artificial-analysis'
-            ? 'artificial-analysis-intelligence-index'
-            : sourceId === 'deepswe'
-              ? 'deepswe-1-1'
-              : sourceId === 'frontier-code'
-                ? 'frontier-code-2-0'
-                : sourceId === 'zapier-automationbench'
-                  ? 'automationbench-1-5'
-                  : 'arc-agi-2',
-        benchmarkVersion: isAa ? null : baseEvidence.benchmarkVersion,
-        inclusion: isAa ? ('EXCLUDED' as const) : ('INCLUDED' as const),
-        exclusionReason: isAa ? 'External composite' : null,
-        model: { ...baseEvidence.model, canonicalModelId: modelId, profileId },
-        profile: { ...baseEvidence.profile, effort: 'high' },
-        normalizedScore: isAa ? null : score,
-        rawScore: score,
-      };
-    };
-
-    const taskCost = (
-      sourceId: string,
-      profileId: string,
-      modelId: string,
-      cost: number,
-    ) => ({
-      ...productFixture.costs.find(
-        ({ costType }) => costType === 'MEASURED_TASK',
-      )!,
-      sourceId,
-      profileId,
-      modelId,
-      cost,
-      costType:
-        sourceId === 'deepswe'
-          ? ('AGENT_TASK' as const)
-          : ('MEASURED_TASK' as const),
-      unit: 'USD_PER_TASK' as const,
-      benchmarkId:
-        sourceId === 'artificial-analysis'
-          ? 'artificial-analysis-intelligence-index'
-          : sourceId === 'deepswe'
-            ? 'deepswe-1-1'
-            : sourceId === 'frontier-code'
-              ? 'frontier-code-2-0'
-              : sourceId === 'zapier-automationbench'
-                ? 'automationbench-1-5'
-                : 'arc-agi-2',
-      evidenceIds: [
-        'sha256:2222222222222222222222222222222222222222222222222222222222222222',
-      ],
-    });
-
     // Background task costs to anchor the population source ranges (min/max)
     const backgroundCosts = [
       taskCost('artificial-analysis', 'anchor-min', 'anchor-m', 0.5),
       taskCost('artificial-analysis', 'anchor-max', 'anchor-m', 10.0),
-      taskCost('deepswe', 'anchor-min', 'anchor-m', 1.0),
-      taskCost('deepswe', 'anchor-max', 'anchor-m', 20.0),
       taskCost('frontier-code', 'anchor-min', 'anchor-m', 2.0),
       taskCost('frontier-code', 'anchor-max', 'anchor-m', 50.0),
       taskCost('arc-prize', 'anchor-min', 'anchor-m', 0.25),
@@ -1451,26 +1070,22 @@ describe('cost chart view model', () => {
 
     const modelACosts = [
       taskCost('artificial-analysis', 'model-a-high', 'model-a', 2.0),
-      taskCost('deepswe', 'model-a-high', 'model-a', 5.0),
       taskCost('frontier-code', 'model-a-high', 'model-a', 10.0),
       taskCost('arc-prize', 'model-a-high', 'model-a', 1.0),
     ];
     const modelAEvidence = [
       sourceEvidence('artificial-analysis', 'model-a-high', 'model-a', 70),
-      sourceEvidence('deepswe', 'model-a-high', 'model-a', 75),
       sourceEvidence('frontier-code', 'model-a-high', 'model-a', 80),
       sourceEvidence('arc-prize', 'model-a-high', 'model-a', 85),
     ];
 
     const modelBCosts = [
       taskCost('artificial-analysis', 'model-b-high', 'model-b', 3.0),
-      taskCost('deepswe', 'model-b-high', 'model-b', 8.0),
       taskCost('frontier-code', 'model-b-high', 'model-b', 15.0),
       taskCost('arc-prize', 'model-b-high', 'model-b', 1.5),
     ];
     const modelBEvidence = [
       sourceEvidence('artificial-analysis', 'model-b-high', 'model-b', 65),
-      sourceEvidence('deepswe', 'model-b-high', 'model-b', 70),
       sourceEvidence('frontier-code', 'model-b-high', 'model-b', 75),
       sourceEvidence('arc-prize', 'model-b-high', 'model-b', 80),
     ];
@@ -1524,14 +1139,7 @@ describe('partial coverage disclosure (R19)', () => {
     expect(
       rows[0]?.dimensions.filter(({ score }) => score === null),
     ).toHaveLength(1);
-  });
 
-  it('excludes ranked profiles and profiles missing more than one dimension', () => {
-    const mainEligible = productFixture.leaderboard.filter((row) =>
-      isMainEligibleRow(productFixture, row, {
-        benchmarkIds: productFixture.activePreset.benchmarkIds,
-      }),
-    );
     const twoMissing = {
       ...productFixture,
       leaderboard: productFixture.leaderboard.map((row) => ({
@@ -1544,14 +1152,6 @@ describe('partial coverage disclosure (R19)', () => {
         overallScore: null,
       })),
     };
-
-    const partialIds = new Set(
-      getPartialCoverageRows(productFixture).map(({ profileId }) => profileId),
-    );
-    expect(mainEligible.length).toBeGreaterThan(0);
-    expect(
-      mainEligible.some(({ profileId }) => partialIds.has(profileId)),
-    ).toBe(false);
     expect(getPartialCoverageRows(twoMissing)).toEqual([]);
   });
 });

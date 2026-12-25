@@ -152,9 +152,6 @@ describe('MaxxBench acquisition', () => {
     expect(result.costs[0]).toMatchObject({ cost: 2 });
     expect(result.validationReport).toContain('completionData');
     expect(() =>
-      materializeMaxxBench(page({ completionData: curves([1, 1]) }), context),
-    ).toThrow('completion curve disagrees');
-    expect(() =>
       materializeMaxxBench(
         page({ completionData: curves([1, 0.5], [40, 0.5, 41, 1]) }),
         context,

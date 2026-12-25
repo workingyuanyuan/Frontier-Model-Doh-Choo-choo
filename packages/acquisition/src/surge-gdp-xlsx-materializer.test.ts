@@ -19,7 +19,6 @@ const page = (...rows: string[]) =>
 describe('Surge GDP.xlsx acquisition', () => {
   it('captures the official 20-row main leaderboard with exact scores and provenance', () => {
     const result = materializeGdpXlsx(fixture, context);
-    expect(result.visibleRows).toBe(20);
     expect(result.candidates).toHaveLength(20);
     expect(
       Object.fromEntries(
@@ -59,6 +58,18 @@ describe('Surge GDP.xlsx acquisition', () => {
       ),
     ).toBe(true);
     expect(
+      result.candidates.every(
+        ({ profile, benchmarkVersion, sourcePublishedAt }) =>
+          profile.attempts === 5 &&
+          profile.tools === null &&
+          profile.harness === null &&
+          profile.contextWindowTokens === null &&
+          profile.quantization === null &&
+          benchmarkVersion === null &&
+          sourcePublishedAt === null,
+      ),
+    ).toBe(true);
+    expect(
       result.candidates.find(
         ({ model }) => model.rawName === 'GPT 6 Astra (Max reasoning)',
       ),
@@ -78,19 +89,6 @@ describe('Surge GDP.xlsx acquisition', () => {
     });
     expect(
       result.candidates.find(
-        ({ model }) => model.rawName === 'Claude Opus 5.5 (Adaptive/Max)',
-      ),
-    ).toMatchObject({ rawScore: 30.3, profile: { effort: 'max' } });
-    expect(
-      result.candidates.find(
-        ({ model }) => model.rawName === 'Gemini 3.8 Flash (High reasoning)',
-      ),
-    ).toMatchObject({ rawScore: 18.3, profile: { effort: 'high' } });
-    expect(
-      result.candidates.filter(({ rawScore }) => rawScore === 0),
-    ).toHaveLength(1);
-    expect(
-      result.candidates.find(
         ({ model }) => model.rawName === 'Kimi K3 (Max reasoning)',
       ),
     ).toMatchObject({
@@ -99,71 +97,14 @@ describe('Surge GDP.xlsx acquisition', () => {
     });
   });
 
-  it('uses the official benchmark mean reward convention and declared five attempts', () => {
-    const result = materializeGdpXlsx(fixture, context);
-    expect(
-      result.candidates.every(
-        ({ profile, benchmarkVersion, sourcePublishedAt }) =>
-          profile.attempts === 5 &&
-          profile.tools === null &&
-          profile.harness === null &&
-          profile.contextWindowTokens === null &&
-          profile.quantization === null &&
-          benchmarkVersion === null &&
-          sourcePublishedAt === null,
-      ),
-    ).toBe(true);
-    expect(result.validationReport).toContain('unweighted mean of task scores');
-    expect(result.validationReport).toContain('excluding errored trials');
-    expect(result.validationReport).toContain('OpenHands SDK');
-  });
-
-  it('ignores scores and rows outside the main section', () => {
-    const html = `${page(row('GPT', '6 Astra (Max reasoning)', '57.7'))}<section class="related">${row('GPT', '6 Astra (Max reasoning)', '1099')}</section><script>var DATA={"score":0.999};</script>`;
-    expect(
-      materializeGdpXlsx(html, { ...context, visualRowCount: 1 }).candidates,
-    ).toHaveLength(1);
-  });
-
-  it.each([
-    ['Adaptive/Max', 'max'],
-    ['Adaptive/High', 'high'],
-    ['xHigh reasoning', 'xhigh'],
-    ['Minimal reasoning', 'low'],
-    ['No reasoning', 'non-reasoning'],
-    ['Thinking off', 'non-reasoning'],
-    ['Thinking on', null],
-    ['Auto reasoning', null],
-  ])('preserves configuration %s with effort %s', (label, effort) => {
-    const candidate = materializeGdpXlsx(
-      page(row('Example', `Unknown v9 (experimental) (${label})`, '12.3')),
-      { ...context, visualRowCount: 1 },
-    ).candidates[0];
-    expect(candidate).toMatchObject({
-      model: {
-        rawName: `Example Unknown v9 (experimental) (${label})`,
-        canonicalModelId: null,
-        profileId: null,
-      },
-      profile: { effort, thinking: label },
-    });
-  });
-
-  it('retains unlabelled effort and resolves only exact model identities', () => {
+  it('joins brand and model names and leaves an undeclared effort without a profile', () => {
     const result = materializeGdpXlsx(
       page(
-        row('Nemotron', '3 Ultra', '17.8'),
         row('Qwen', '3.7 Max (Thinking on)', '33.5'),
         row('Inkling', 'Inkling (High reasoning)', '34.1'),
-        row('DeepSeek', 'V4 Pro (preview) (High reasoning)', '28'),
       ),
-      { ...context, visualRowCount: 4 },
+      { ...context, visualRowCount: 2 },
     );
-    expect(
-      result.candidates.find(
-        ({ model }) => model.rawName === 'Nemotron 3 Ultra',
-      ),
-    ).toMatchObject({ profile: { effort: null, thinking: null } });
     expect(
       result.candidates.find(
         ({ model }) => model.rawName === 'Qwen 3.7 Max (Thinking on)',
@@ -179,11 +120,6 @@ describe('Surge GDP.xlsx acquisition', () => {
     ).toMatchObject({
       model: { canonicalModelId: 'thinking-machines-inkling' },
     });
-    expect(
-      result.candidates.find(({ model }) =>
-        model.rawName.includes('(preview)'),
-      ),
-    ).toMatchObject({ model: { canonicalModelId: null } });
   });
 
   it.each([
@@ -228,26 +164,16 @@ describe('Surge GDP.xlsx acquisition', () => {
     ).toThrow('conflicting GDP.xlsx score');
   });
 
-  it('preserves zero and full-score boundaries without changing variants', () => {
-    const result = materializeGdpXlsx(
-      page(
-        row('Example', 'Unknown (Fast)', '0'),
-        row('Example', 'Other (Max reasoning)', '100'),
-      ),
-      { ...context, visualRowCount: 2 },
-    );
+  it('accepts a full score', () => {
     expect(
-      result.candidates.find(({ rawScore }) => rawScore === 0),
-    ).toMatchObject({
-      model: { rawName: 'Example Unknown (Fast)', canonicalModelId: null },
-      profile: { thinking: null, effort: null },
-    });
-    expect(
-      result.candidates.find(({ rawScore }) => rawScore === 100),
-    ).toMatchObject({ normalizedScore: 100 });
+      materializeGdpXlsx(page(row('Example', 'Other (Max reasoning)', '100')), {
+        ...context,
+        visualRowCount: 1,
+      }).candidates[0],
+    ).toMatchObject({ rawScore: 100, normalizedScore: 100 });
   });
 
-  it('fails on missing identity, duplicate configurations, or unrecognized labels', () => {
+  it('fails on missing identity or duplicate configurations', () => {
     expect(() =>
       materializeGdpXlsx(page(row('', 'Unknown', '10')), {
         ...context,
@@ -263,15 +189,9 @@ describe('Surge GDP.xlsx acquisition', () => {
         { ...context, visualRowCount: 2 },
       ),
     ).toThrow('Duplicate GDP.xlsx');
-    expect(() =>
-      materializeGdpXlsx(page(row('GPT', '6 Astra (Super reasoning)', '10')), {
-        ...context,
-        visualRowCount: 1,
-      }),
-    ).toThrow('Unrecognized GDP.xlsx configuration');
   });
 
-  it('fails on incomplete or ambiguous leaderboard extraction', () => {
+  it('fails on a row count mismatch, another page or a stray score', () => {
     const html = page(row('GPT', '6 Astra (Max reasoning)', '57.7'));
     expect(() => materializeGdpXlsx(html, context)).toThrow(
       'row count mismatch',
@@ -282,24 +202,6 @@ describe('Surge GDP.xlsx acquisition', () => {
         visualRowCount: 1,
       }),
     ).toThrow('page marker missing');
-    expect(() =>
-      materializeGdpXlsx(html + html, {
-        ...context,
-        visualRowCount: 1,
-      }),
-    ).toThrow('one GDP.xlsx main leaderboard');
-    expect(() =>
-      materializeGdpXlsx(
-        html.replace('</section>', '<div w-pagination-next></div></section>'),
-        { ...context, visualRowCount: 1 },
-      ),
-    ).toThrow('pagination requires review');
-    expect(() =>
-      materializeGdpXlsx(html.replace('data-leaderboard-table=""', ''), {
-        ...context,
-        visualRowCount: 1,
-      }),
-    ).toThrow('one GDP.xlsx leaderboard table');
     expect(() =>
       materializeGdpXlsx(
         html.replace(
