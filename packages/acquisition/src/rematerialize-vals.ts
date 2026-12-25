@@ -1,7 +1,8 @@
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
-import { join, resolve } from 'node:path';
+import { join } from 'node:path';
 
+import { rootArgument } from './cli-options.js';
 import {
   BenchmarkDimensionMappingSchema,
   EvidenceRecordSchema,
@@ -20,7 +21,7 @@ import {
   valsSlugsToMaterialize,
 } from './vals-materializer.js';
 import { writeValsSnapshot } from './vals-snapshot.js';
-import { getWorkspaceRoot, readJson, readText } from './refresh-utils.js';
+import { readJson, readText } from './refresh-utils.js';
 
 /**
  * Rebuild the Vals snapshot from the artifacts already on disk.
@@ -170,10 +171,7 @@ export async function rematerializeVals(root: string): Promise<{
 }
 
 async function main() {
-  const rootArgument = process.argv
-    .slice(2)
-    .find((argument) => !argument.startsWith('--'));
-  const root = resolve(rootArgument ?? getWorkspaceRoot());
+  const root = rootArgument();
   console.log(JSON.stringify(await rematerializeVals(root)));
 }
 
