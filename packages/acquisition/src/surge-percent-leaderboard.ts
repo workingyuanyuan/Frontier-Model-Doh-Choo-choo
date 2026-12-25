@@ -12,6 +12,7 @@ import {
   surgePercentRow,
   surgeText as text,
 } from './surge-materializer-utils.js';
+import { surgeBenchmarkVersion } from './surge-version.js';
 
 /** Everything that distinguishes one Surge percentage leaderboard from another. */
 export interface SurgePercentLeaderboardSpec {
@@ -20,6 +21,8 @@ export interface SurgePercentLeaderboardSpec {
   pageUrl: string;
   /** Exact `<h1>` text; a different title means a different page. */
   pageTitle: string;
+  /** The page publishes its version in a chip inside the title. */
+  versioned?: boolean;
   /** Short name used in errors and the report heading. */
   label: string;
   displayName: string;
@@ -44,20 +47,23 @@ export interface SurgePercentLeaderboardContext {
 /** Parse only the main leaderboard's HTML. Related benchmark cards and the
  * independently maintained cost/token charts are outside this snapshot. */
 export function materializeSurgePercentLeaderboard(
-  spec: SurgePercentLeaderboardSpec,
+  spec: Omit<SurgePercentLeaderboardSpec, 'displayName' | 'manifestNotes'>,
   html: string,
   context: SurgePercentLeaderboardContext,
 ): {
   candidates: CandidateResult[];
   visibleRows: number;
+  benchmarkVersion: string | null;
   validationReport: string;
 } {
+  const title = text(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/u)?.[1] ?? '');
   if (
-    text(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/u)?.[1] ?? '') !==
+    (spec.versioned ? title.replace(/\s*v\d+(?:\.\d+)+$/u, '') : title) !==
     spec.pageTitle
   ) {
     throw new Error(`${spec.label} page marker missing`);
   }
+  const benchmarkVersion = spec.versioned ? surgeBenchmarkVersion(html) : null;
   const rows = surgeLeaderboardRows(html, context.visualRowCount, spec.label);
   const candidates = rows
     .map((row, index) => {
@@ -81,7 +87,7 @@ export function materializeSurgePercentLeaderboard(
         sourceId: spec.sourceId,
         sourceRole: 'ORGANIZER',
         benchmarkId: spec.benchmarkId,
-        benchmarkVersion: null,
+        benchmarkVersion,
         model: {
           rawName,
           canonicalModelId,
@@ -115,6 +121,16 @@ export function materializeSurgePercentLeaderboard(
         sourcePublishedAt: null,
         evidenceIds: [context.evidenceId],
         provenance: {
+          ...(benchmarkVersion === null
+            ? {}
+            : {
+                benchmarkVersion: {
+                  evidenceId: context.evidenceId,
+                  locator:
+                    '.lead-hero-title h1 .v2-chip (official inline version markup)',
+                  method: 'DOM',
+                },
+              }),
           rawScore: {
             evidenceId: context.evidenceId,
             locator: `${locator} [data-score] (row ${index + 1}: ${rawName})`,
@@ -137,10 +153,14 @@ export function materializeSurgePercentLeaderboard(
   return {
     candidates,
     visibleRows: rows.length,
+    benchmarkVersion,
     validationReport: [
       `# Surge ${spec.label} acquisition validation`,
       '',
       `- Source: <${spec.pageUrl}>`,
+      ...(spec.versioned
+        ? [`- Benchmark version: ${benchmarkVersion ?? 'unpublished'}.`]
+        : []),
       `- Evidence: \`${context.evidenceId}\``,
       `- Main leaderboard: ${rows.length} rows; rendered browser count: ${context.visualRowCount}.`,
       '- Every row contains one numeric score; empty score attributes require the published percent marker. Numeric attributes agree with displayed text; no pagination.',
