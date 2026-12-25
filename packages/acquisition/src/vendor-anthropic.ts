@@ -712,7 +712,7 @@ function materializeExpandedRelease(
 /** Page identity remains part of every candidate ID and its evidence lineage. */
 export function materializeAnthropicReleases(
   pages: readonly AnthropicReleasePage[],
-): MaterializeAnthropicReleaseResult {
+): Omit<MaterializeAnthropicReleaseResult, 'chartCounts'> {
   if (pages.length === 0) throw new Error('No Anthropic release pages');
   if (new Set(pages.map(({ sourceUrl }) => sourceUrl)).size !== pages.length)
     throw new Error('Duplicate Anthropic release URL');
@@ -729,10 +729,6 @@ export function materializeAnthropicReleases(
     costs: results
       .flatMap(({ costs }) => costs)
       .sort((a, b) => a.id.localeCompare(b.id)),
-    chartCounts: Object.assign(
-      {},
-      ...results.map(({ chartCounts }) => chartCounts),
-    ),
     validationReport: results
       .map(({ validationReport }) => validationReport)
       .join('\n'),
