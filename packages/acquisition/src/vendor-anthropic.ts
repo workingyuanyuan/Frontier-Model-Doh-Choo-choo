@@ -159,20 +159,14 @@ const EFFORT_LABELS: Readonly<Record<string, string>> = {
 const EXPECTED_EFFORTS = ['low', 'medium', 'high', 'xhigh', 'max'] as const;
 const CSV_HEADER = 'series,x,y,label,labelPlacement';
 
-const exactCount = (text: string, value: string): number =>
-  [
-    ...text.matchAll(
-      new RegExp(value.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&'), 'gu'),
-    ),
-  ].length;
-
 function extractChartCsv(html: string, key: string): string {
-  const markerIndex = html.indexOf(key);
-  if (markerIndex < 0 || exactCount(html, key) !== 1) {
+  const count = html.split(key).length - 1;
+  if (count !== 1) {
     throw new Error(
-      `Expected exactly one Anthropic release chart key ${key}; found ${exactCount(html, key)}`,
+      `Expected exactly one Anthropic release chart key ${key}; found ${count}`,
     );
   }
+  const markerIndex = html.indexOf(key);
 
   const nextChartIndex = html.indexOf('tuskchart', markerIndex + key.length);
   const csvStart = html.indexOf(CSV_HEADER, markerIndex + key.length);
