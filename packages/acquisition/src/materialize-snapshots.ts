@@ -1183,7 +1183,6 @@ if (
   if (process.argv.includes('--check')) {
     const report = replayCheckReport(() => checkSnapshotReplay(root));
     console.log(report.text);
-    // Reports are regenerated prose; only a changed score or cost row fails.
     if (report.failed) process.exitCode = 1;
   } else {
     rebuildSnapshots(root, { force: process.argv.includes('--force') });
