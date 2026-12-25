@@ -267,9 +267,8 @@ const includedEvidenceForProfile = (
 export const getMissingDisplaySetBenchmarks = (
   product: ProductVersion,
   profileId: string,
-  displaySet: { benchmarkIds: readonly string[] } | null,
+  displaySet: { benchmarkIds: readonly string[] },
 ): string[] => {
-  if (!displaySet) return [];
   const available = new Set(
     includedEvidenceForProfile(product, profileId).map(
       ({ benchmarkId }) => benchmarkId,
@@ -279,14 +278,6 @@ export const getMissingDisplaySetBenchmarks = (
     (benchmarkId) => !available.has(benchmarkId),
   );
 };
-
-export const hasCompleteDisplaySet = (
-  product: ProductVersion,
-  profileId: string,
-  displaySet: { benchmarkIds: readonly string[] } | null,
-): boolean =>
-  displaySet !== null &&
-  getMissingDisplaySetBenchmarks(product, profileId, displaySet).length === 0;
 
 export const hasCompleteDimensionScores = (row: LeaderboardRow): boolean =>
   row.overallScore !== null &&
@@ -300,10 +291,10 @@ export const hasCompleteDimensionScores = (row: LeaderboardRow): boolean =>
 export const isMainEligibleRow = (
   product: ProductVersion,
   row: LeaderboardRow,
-  displaySet: { benchmarkIds: readonly string[] } | null,
+  displaySet: { benchmarkIds: readonly string[] },
 ): boolean =>
-  hasCompleteDisplaySet(product, row.profileId, displaySet) &&
-  hasCompleteDimensionScores(row);
+  getMissingDisplaySetBenchmarks(product, row.profileId, displaySet).length ===
+    0 && hasCompleteDimensionScores(row);
 
 /**
  * The main-screen projection of a preset: only profiles that pass
