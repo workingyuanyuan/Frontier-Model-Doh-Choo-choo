@@ -18,6 +18,12 @@ data/sources/*/validation-report.md
 # them dominated `pnpm format` in CI.
 docs/**/*.json
 
+# The dated row-by-row tables of the refresh runs (over 20 MB), written once from
+# the validation reports and never edited. Aligning their columns took most of
+# the time of `pnpm format` in a checkout without a cache.
+docs/refresh/*-effort-inferences.md
+docs/refresh/*-deltas.md
+
 # Byte-for-byte copies of artifacts entries used by the materializer tests.
 # Reformatting them would change the bytes the tests parse and break the link
 # back to the SHA-256 each filename records.
