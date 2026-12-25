@@ -1,4 +1,10 @@
-import { expect, test, type Page } from './test';
+import {
+  expect,
+  expectNoPageOverflow,
+  rankedProfileIds,
+  test,
+  type Page,
+} from './test';
 import { readFileSync } from 'node:fs';
 import { buildCommonComparison } from '../lib/common-benchmarks';
 import {
@@ -75,11 +81,7 @@ async function axes(page: Page, count: number) {
   await expect(
     page.locator('.dimension-bar-row:not([data-axis="economy"])'),
   ).toHaveCount(count);
-  expect(
-    await page.evaluate(
-      () => document.documentElement.scrollWidth - innerWidth,
-    ),
-  ).toBeLessThanOrEqual(1);
+  await expectNoPageOverflow(page);
 }
 
 test('phase3: clear, reselect, intersect, sort, export and reset dynamic dimensions', async ({
@@ -180,15 +182,9 @@ test('phase3: clear, reselect, intersect, sort, export and reset dynamic dimensi
     await page.getByRole('button', { name: 'Default', exact: true }).click();
   });
   await axes(page, defaultLabels.length);
-  expect(
-    (
-      await page
-        .locator('[data-ranked-row]')
-        .evaluateAll((rows) =>
-          rows.map((r) => r.getAttribute('data-profile-id')),
-        )
-    ).sort(),
-  ).toEqual(product.leaderboard.map((r) => r.profileId).sort());
+  expect(await rankedProfileIds(page)).toEqual(
+    product.leaderboard.map((r) => r.profileId).sort(),
+  );
   expect(errors).toEqual([]);
 });
 
