@@ -265,7 +265,7 @@ jobs:
           retention-days: 7
 
   e2e:
-    name: Dashboard browser gates (${{ matrix.shard }}/3)
+    name: Dashboard browser gates (${{ matrix.shard }}/2)
     needs: build
     # Explicit, because the implicit success() also fails when `reuse`, an
     # ancestor through `build`, was skipped.
@@ -278,7 +278,7 @@ jobs:
     strategy:
       fail-fast: true
       matrix:
-        shard: [1, 2, 3]
+        shard: [1, 2]
     env:
       CI: true
       NEXT_PUBLIC_BASE_PATH: ${{ format('/{0}', github.event.repository.name) }}
@@ -296,9 +296,10 @@ jobs:
         with:
           name: ${{ needs.build.outputs.e2e }}
 
-      # The browser download is cached per Playwright version. The system
-      # packages come from the runner's apt mirror, which has stalled for
-      # over ten minutes; bounded attempts turn a stall into a retry.
+      # The browser download is cached per Playwright version. Its system
+      # libraries come with the runner image, which ships Google Chrome, so
+      # nothing is installed with apt: that step cost every shard 13 s and
+      # stalled for up to eight minutes when the mirror did.
       - name: Resolve Playwright version
         id: playwright
         run: echo "version=$(node -p "require('./package.json').devDependencies['@playwright/test']")" >> "$GITHUB_OUTPUT"
@@ -314,24 +315,8 @@ jobs:
         if: steps.chromium-cache.outputs.cache-hit != 'true'
         run: pnpm exec playwright install chromium
 
-      # timeout runs as root so that, on expiry, it kills its whole process
-      # group: Playwright running as root calls apt-get without sudo, and
-      # Dpkg::Use-Pty off stops apt moving dpkg into its own session, so no
-      # orphaned apt-get or dpkg keeps a lock and blocks the next attempt.
-      - name: Install Chromium system packages
-        run: |
-          printf 'Acquire::Retries "3";\nAcquire::http::Timeout "30";\nDpkg::Use-Pty "false";\n' |
-            sudo tee /etc/apt/apt.conf.d/80-ci-retries > /dev/null
-          for attempt in 1 2 3; do
-            sudo timeout --kill-after=15 240 "$(command -v node)" \
-              node_modules/@playwright/test/cli.js install-deps chromium && exit 0
-            echo "::warning::Chromium system packages attempt $attempt failed"
-            sudo timeout --kill-after=15 120 dpkg --configure -a || true
-          done
-          exit 1
-
       - name: Run Dashboard browser and accessibility gates
-        run: pnpm e2e --shard=${{ matrix.shard }}/3
+        run: pnpm e2e --shard=${{ matrix.shard }}/2
 
       # quality requires one receipt per shard naming the build it tested,
       # instead of trusting the matrix's combined result alone.
@@ -416,7 +401,7 @@ jobs:
             test -n "$TREE"
             test -n "$ARTIFACT"
             test -n "$TESTED"
-            for shard in 1 2 3; do
+            for shard in 1 2; do
               grep -qxF "$TESTED" e2e-receipt/shard-$shard-attempt-* ||
                 { echo "::error::No receipt from shard $shard for $TESTED"; exit 1; }
             done

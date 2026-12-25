@@ -1,12 +1,4 @@
-import {
-  appendFile,
-  cp,
-  mkdir,
-  mkdtemp,
-  readFile,
-  rm,
-  writeFile,
-} from 'node:fs/promises';
+import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -14,9 +6,15 @@ import { join, resolve } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import {
+  COMPARISON_SOURCE,
+  syntheticSources,
+  writeSyntheticWorkspace,
+} from '../test-support/synthetic-workspace.js';
+import {
   CandidateResultSchema,
   isMinimalBesideLowExclusion,
   SourcesConfigSchema,
+  type ProductVersion,
 } from './index.js';
 import {
   COVERAGE_WINDOW_MODELS,
@@ -26,11 +24,7 @@ import {
 import { buildWorkspaceProduct, writeWorkspaceCurrent } from './workspace.js';
 
 // Copy the saved build inputs so input edits stay private to this test file.
-const copyWorkspaceInputs = async (
-  from: string,
-  to: string,
-  omitFrontierSwe = false,
-) => {
+const copyWorkspaceInputs = async (from: string, to: string) => {
   const sourceConfig = SourcesConfigSchema.parse(
     JSON.parse(
       await readFile(join(from, 'data/mappings/sources.json'), 'utf8'),
@@ -39,16 +33,7 @@ const copyWorkspaceInputs = async (
   await cp(join(from, 'data/mappings'), join(to, 'data/mappings'), {
     recursive: true,
   });
-  const whitelist = sourceConfig.whitelist.filter(
-    (source) => !omitFrontierSwe || source !== 'frontier-swe',
-  );
-  if (omitFrontierSwe) {
-    await writeFile(
-      join(to, 'data/mappings/sources.json'),
-      JSON.stringify({ ...sourceConfig, whitelist }),
-    );
-  }
-  for (const source of whitelist) {
+  for (const source of sourceConfig.whitelist) {
     const destination = join(to, 'data/sources', source);
     await mkdir(destination, { recursive: true });
     for (const file of [
@@ -63,108 +48,64 @@ const copyWorkspaceInputs = async (
   }
 };
 
+// Measured integration budget: docs/analysis/2026-10-24-workspace-build-performance.md
+// and docs/analysis/2026-11-24-coverage-search-ci-timeout.md. One build takes
+// about 1 s; the 15 s budgets leave room for a slow CI runner.
 describe('buildWorkspaceProduct', () => {
+  const generatedAt = '2026-10-01T00:00:00.000Z';
   let root: string;
-  let fixtureSetupMs = 0;
+  // One build of the whole saved workspace, shared by the tests that read it.
+  let product: ProductVersion;
   beforeAll(async () => {
-    const started = performance.now();
     root = await mkdtemp(join(tmpdir(), 'workspace-inputs-'));
-    try {
-      await copyWorkspaceInputs(resolve(import.meta.dirname, '../../..'), root);
-    } catch (error) {
-      await rm(root, { recursive: true, force: true });
-      throw error;
-    }
-    fixtureSetupMs = performance.now() - started;
-  });
+    await copyWorkspaceInputs(resolve(import.meta.dirname, '../../..'), root);
+    // Any attempt to read a directory outside the whitelist fails the build.
+    const frozen = join(root, 'data/sources/dummy-unwhitelisted-source');
+    await mkdir(frozen);
+    await writeFile(join(frozen, 'manifest.json'), 'not json');
+    await writeFile(join(frozen, 'candidates.json'), 'not json');
+    product = await buildWorkspaceProduct(root, generatedAt);
+  }, 15_000);
   afterAll(async () => {
     if (root) await rm(root, { recursive: true, force: true });
   });
 
-  // Measured integration budget: docs/analysis/2026-10-24-workspace-build-performance.md
-  // and docs/analysis/2026-11-24-coverage-search-ci-timeout.md.
-  // Shared frontier inputs and indexed cost matching cut build CPU by 40%.
-  // Four-CPU concurrent target runs take about 2 s; use a 15 s budget.
-  it('preserves every existing preset and cost with the real FrontierSWE V2 snapshot', async () => {
-    const timingOutput = process.env.WORKSPACE_TIMING_OUTPUT;
-    const stages: {
-      stage: string;
-      wallMs: number;
-      cpuUserMs: number;
-      cpuSystemMs: number;
-      fsRead: number;
-      fsWrite: number;
-    }[] = [];
-    let stageStart = performance.now();
-    let stageCpu = process.cpuUsage();
-    let stageResources = process.resourceUsage();
-    const mark = (stage: string) => {
-      const now = performance.now();
-      const cpu = process.cpuUsage(stageCpu);
-      const resources = process.resourceUsage();
-      stages.push({
-        stage,
-        wallMs: now - stageStart,
-        cpuUserMs: cpu.user / 1000,
-        cpuSystemMs: cpu.system / 1000,
-        fsRead: resources.fsRead - stageResources.fsRead,
-        fsWrite: resources.fsWrite - stageResources.fsWrite,
-      });
-      stageStart = now;
-      stageCpu = process.cpuUsage();
-      stageResources = resources;
-    };
-    const baselineRoot = await mkdtemp(join(tmpdir(), 'comparison-baseline-'));
+  it('preserves every existing preset, profile and cost when a comparison-only source joins the whitelist', async () => {
+    const synthetic = await mkdtemp(join(tmpdir(), 'comparison-only-'));
     try {
-      await copyWorkspaceInputs(root, baselineRoot, true);
-      mark('setup');
-      const generatedAt = '2026-10-01T00:00:00.000Z';
-      const baseline = await buildWorkspaceProduct(baselineRoot, generatedAt);
-      mark('baseline-build');
-      const added = await buildWorkspaceProduct(root, generatedAt);
-      mark('added-build');
+      await writeSyntheticWorkspace(synthetic);
+      const added = await buildWorkspaceProduct(synthetic, generatedAt);
+      // The baseline keeps the source's valid files on disk, unlisted.
+      await writeSyntheticWorkspace(
+        synthetic,
+        Object.keys(syntheticSources).filter((id) => id !== COMPARISON_SOURCE),
+      );
+      const baseline = await buildWorkspaceProduct(synthetic, generatedAt);
+      expect(baseline.sourceSnapshotIds).toHaveLength(3);
+      expect(added.sourceSnapshotIds).toHaveLength(4);
       expect(added.presets).toEqual(baseline.presets);
       expect(added.defaultPresetId).toEqual(baseline.defaultPresetId);
+      expect(baseline.costs).toHaveLength(1);
       expect(added.costs).toEqual(baseline.costs);
       expect(added.frontier).toEqual(baseline.frontier);
+      const compared = added.evidence.filter(
+        ({ sourceId }) => sourceId === COMPARISON_SOURCE,
+      );
+      expect(compared).toHaveLength(1);
+      expect(added.comparisonEvidenceIds).toContain(compared[0]!.id);
       expect(
-        added.evidence.filter((row) => row.sourceId !== 'frontier-swe'),
+        added.evidence.filter(({ sourceId }) => sourceId !== COMPARISON_SOURCE),
       ).toEqual(baseline.evidence);
-      const comparisonIds = new Set(added.comparisonEvidenceIds);
-      expect(
-        added.evidence.some(
-          (row) => row.sourceId === 'frontier-swe' && comparisonIds.has(row.id),
-        ),
-      ).toBe(true);
-      const existingProfiles = new Set(baseline.profiles.map(({ id }) => id));
-      expect(
-        added.profiles.filter(({ id }) => existingProfiles.has(id)),
-      ).toEqual(baseline.profiles);
-      mark('assertions');
+      const existing = new Set(baseline.profiles.map(({ id }) => id));
+      expect(added.profiles.filter(({ id }) => existing.has(id))).toEqual(
+        baseline.profiles,
+      );
     } finally {
-      const cleanupStart = performance.now();
-      const cleanupCpu = process.cpuUsage();
-      const cleanupResources = process.resourceUsage();
-      await rm(baselineRoot, { recursive: true, force: true });
-      stageStart = cleanupStart;
-      stageCpu = cleanupCpu;
-      stageResources = cleanupResources;
-      mark('cleanup');
-      if (timingOutput) {
-        await appendFile(
-          timingOutput,
-          `${JSON.stringify({ fixtureSetupMs, stages })}\n`,
-        );
-      }
+      await rm(synthetic, { recursive: true, force: true });
     }
-  }, 15_000);
+  });
 
   it('assembles the verified workspace sources into a frontier ProductVersion', async () => {
-    const product = await buildWorkspaceProduct(
-      root,
-      '2026-07-16T14:00:00.000Z',
-    );
-
     const defaultLeaderboard =
       product.presets.find(({ id }) => id === product.defaultPresetId)
         ?.leaderboard ?? [];
@@ -447,43 +388,6 @@ describe('buildWorkspaceProduct', () => {
     expect(
       product.costs.every(({ sourceUrl }) => sourceUrl.startsWith('https://')),
     ).toBe(true);
-  }, 15_000);
-
-  it('ignores frozen or non-whitelisted source directories in data/sources without error', async () => {
-    const baseline = await buildWorkspaceProduct(
-      root,
-      '2026-07-16T14:00:00.000Z',
-    );
-
-    const dummyDir = join(
-      root,
-      'data',
-      'sources',
-      'dummy-unwhitelisted-source',
-    );
-    await mkdir(dummyDir, { recursive: true });
-    await writeFile(
-      join(dummyDir, 'invalid.json'),
-      'invalid json content that would throw if read',
-    );
-
-    try {
-      const productWithDummy = await buildWorkspaceProduct(
-        root,
-        '2026-07-16T14:00:00.000Z',
-      );
-      expect(productWithDummy.versionId).toBe(baseline.versionId);
-      expect(productWithDummy.sourceSnapshotIds).toEqual(
-        baseline.sourceSnapshotIds,
-      );
-      expect(productWithDummy.evidence.length).toBe(baseline.evidence.length);
-      expect(productWithDummy.costs.length).toBe(baseline.costs.length);
-      expect(productWithDummy.presets[0]!.leaderboard.length).toBe(
-        baseline.presets[0]!.leaderboard.length,
-      );
-    } finally {
-      await rm(dummyDir, { recursive: true, force: true });
-    }
   }, 15_000);
 
   it('fails a fresh AA needs-review audit and preserves the current product', async () => {

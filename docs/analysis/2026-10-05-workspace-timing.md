@@ -1,5 +1,7 @@
 # Workspace integration timing — 2026-10-05
 
+> The workflow `.github/workflows/workspace-timing.yml` and `scripts/measure-workspace-tests.mjs` were removed on 2026-12-25; `git log` holds them.
+
 Issue: [#6](https://github.com/workingyuanyuan/Frontier-Model-Doh-Choo-choo/issues/6)
 
 ## Finding and fix

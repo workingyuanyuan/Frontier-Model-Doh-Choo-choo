@@ -591,7 +591,7 @@ const readMapping = async (root: string, name: string): Promise<unknown> =>
   JSON.parse(await readFile(join(root, 'data/mappings', name), 'utf8'));
 
 /** Whitelisted source candidates with the catalog and profile policy, before any mapping. */
-export async function loadWorkspaceSources(repositoryRoot: string): Promise<{
+async function loadWorkspaceSources(repositoryRoot: string): Promise<{
   sourceCandidates: CandidateResult[];
   catalog: ModelCatalog;
   profilePolicy: ProfilePolicy;
