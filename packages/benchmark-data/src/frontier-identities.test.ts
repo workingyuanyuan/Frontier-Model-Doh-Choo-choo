@@ -5,7 +5,7 @@ import {
   resolveFrontierIdentities,
   type FrontierIdentities,
 } from './frontier-identities.js';
-import type { CandidateResult } from './index.js';
+import { UNKNOWN_PROFILE, type CandidateResult } from './index.js';
 
 const evidenceId = `sha256:${'a'.repeat(64)}`;
 const candidate = (
@@ -19,15 +19,7 @@ const candidate = (
   benchmarkId: 'artificial-analysis-intelligence-index',
   benchmarkVersion: 'v4.3.2',
   model: { rawName, canonicalModelId: null, profileId: null },
-  profile: {
-    effort: 'max',
-    thinking: 'reasoning',
-    tools: null,
-    harness: null,
-    contextWindowTokens: null,
-    quantization: null,
-    attempts: null,
-  },
+  profile: { ...UNKNOWN_PROFILE, effort: 'max', thinking: 'reasoning' },
   metric: {
     id: 'intelligence-index',
     name: 'Intelligence Index',
