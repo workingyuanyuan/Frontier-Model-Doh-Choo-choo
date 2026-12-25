@@ -1,20 +1,25 @@
 /**
  * `pnpm worktree:setup [path]`: gives a git worktree of this repository the
- * gitignored `artifacts/` that source and release commands need, taken from
- * the main checkout, then installs, builds the packages and runs
- * `pnpm evidence init` there.
+ * gitignored `artifacts/` that source and release commands need: installs and
+ * builds the packages there, takes the artifacts from the main checkout, then
+ * runs `pnpm evidence init`.
  *
  * - `artifacts/sha256` and `artifacts/research` are hard-linked (`cp -al`):
  *   the blobs are content-addressed and never rewritten, and without them the
  *   store reports missing blobs. Symlinks do not work: the evidence store
  *   refuses paths that leave the root through one.
- * - `artifacts/evidence/store.sqlite` is copied with SQLite's online backup,
- *   never hard-linked: two checkouts writing one database file through their
- *   own WAL files corrupt it.
- * - The store schema only moves forward, so the worktree's code must support
- *   the main store's schema: create the worktree from current main.
+ * - The evidence store starts empty and `evidence init` registers the
+ *   worktree's own source snapshots, which is all that the source commands and
+ *   `data:release` read. The main store's history is over 10 GB; copying and
+ *   checking it took about ten minutes per worktree.
+ * - `--with-history` copies that store too, for `pnpm evidence` queries on
+ *   earlier captures and snapshots. It uses SQLite's online backup, never a
+ *   hard link: two checkouts writing one database file through their own WAL
+ *   files corrupt it. The store schema only moves forward, so the worktree's
+ *   code must support the main store's: create the worktree from current main.
  *
- * Usage: pnpm worktree:setup [worktree-path]   (default: the current worktree)
+ * Usage: pnpm worktree:setup [worktree-path] [--with-history]
+ *        (default path: the current worktree)
  */
 import { execFileSync, spawnSync } from 'node:child_process';
 import {
@@ -79,6 +84,7 @@ const checkTarget = (worktree) => {
   for (const part of [
     'artifacts',
     'artifacts/evidence',
+    STORE,
     ...LINKED.map((name) => `artifacts/${name}`),
   ]) {
     const path = join(worktree, part);
@@ -108,31 +114,35 @@ const isLink = (path) => {
 };
 
 /**
- * Links the blobs and copies the store from `main` into `worktree`. Everything
- * is staged under artifacts/.worktree-setup and moved into place at the end,
- * the store last, so an interrupted run leaves no half-copied store behind.
+ * Links the blobs, and with `history` copies the store, from `main` into
+ * `worktree`. Everything is staged under artifacts/.worktree-setup and moved
+ * into place at the end, the store last, so an interrupted run leaves no
+ * half-copied store behind.
  */
 export const prepareWorktreeArtifacts = async ({
   main,
   worktree,
+  history = false,
   log = console.log,
 }) => {
   const store = join(main, STORE);
-  if (!existsSync(store)) fail(`The main checkout has no ${STORE}.`);
+  if (history && !existsSync(store)) fail(`The main checkout has no ${STORE}.`);
   if (!existsSync(join(main, 'artifacts', 'sha256')))
     fail(`The main checkout has no artifacts/sha256.`);
   checkTarget(worktree);
 
-  const source = new DatabaseSync(store, { readOnly: true });
+  const source = history ? new DatabaseSync(store, { readOnly: true }) : null;
   try {
-    const { user_version: schema } = source
-      .prepare('PRAGMA user_version')
-      .get();
-    const supported = supportedSchema(worktree);
-    if (schema > supported)
-      fail(
-        `The main store has schema ${schema}, but this worktree's code supports schema ${supported}. The store cannot go back: create the worktree from current main.`,
-      );
+    if (source) {
+      const { user_version: schema } = source
+        .prepare('PRAGMA user_version')
+        .get();
+      const supported = supportedSchema(worktree);
+      if (schema > supported)
+        fail(
+          `The main store has schema ${schema}, but this worktree's code supports schema ${supported}. The store cannot go back: create the worktree from current main.`,
+        );
+    }
 
     mkdirSync(join(worktree, 'artifacts'), { recursive: true });
     if (
@@ -158,22 +168,24 @@ export const prepareWorktreeArtifacts = async ({
       });
     }
 
-    log(`${STORE}: copying with SQLite backup (not a hard link)`);
-    let reported = -1;
-    await backup(source, join(staging, 'store.sqlite'), {
-      rate: 4096,
-      progress: ({ totalPages, remainingPages }) => {
-        const percent = Math.floor(
-          ((totalPages - remainingPages) / totalPages) * 10,
-        );
-        if (percent > reported) {
-          reported = percent;
-          log(`  ${percent * 10}%`);
-        }
-      },
-    });
+    if (source) {
+      log(`${STORE}: copying with SQLite backup (not a hard link)`);
+      let reported = -1;
+      await backup(source, join(staging, 'store.sqlite'), {
+        rate: 4096,
+        progress: ({ totalPages, remainingPages }) => {
+          const percent = Math.floor(
+            ((totalPages - remainingPages) / totalPages) * 10,
+          );
+          if (percent > reported) {
+            reported = percent;
+            log(`  ${percent * 10}%`);
+          }
+        },
+      });
+    }
   } finally {
-    source.close();
+    source?.close();
   }
 
   const staging = join(worktree, STAGING);
@@ -181,8 +193,10 @@ export const prepareWorktreeArtifacts = async ({
     if (existsSync(join(staging, name)))
       renameSync(join(staging, name), join(worktree, 'artifacts', name));
   }
-  mkdirSync(join(worktree, 'artifacts', 'evidence'), { recursive: true });
-  renameSync(join(staging, 'store.sqlite'), join(worktree, STORE));
+  if (history) {
+    mkdirSync(join(worktree, 'artifacts', 'evidence'), { recursive: true });
+    renameSync(join(staging, 'store.sqlite'), join(worktree, STORE));
+  }
   rmSync(staging, { recursive: true, force: true });
 };
 
@@ -198,18 +212,26 @@ const run = (cwd, args) => {
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   try {
-    const args = process.argv.slice(2).filter((arg) => arg !== '--');
+    const typed = process.argv.slice(2).filter((arg) => arg !== '--');
+    const history = typed.includes('--with-history');
+    const args = typed.filter((arg) => arg !== '--with-history');
     if (args.length > 1 || args.some((arg) => arg.startsWith('-')))
-      fail('Usage: pnpm worktree:setup [worktree-path]');
+      fail('Usage: pnpm worktree:setup [worktree-path] [--with-history]');
     // pnpm runs root scripts from the root; INIT_CWD is where it was typed.
     const base = process.env.INIT_CWD ?? process.cwd();
     const { main, worktree } = resolveWorktrees(resolve(base, args[0] ?? '.'));
     console.log(`Setting up ${worktree}\n  from ${main}`);
-    await prepareWorktreeArtifacts({ main, worktree });
+    // Artifacts come last: after a failed install or build, the same command
+    // can simply run again.
+    checkTarget(worktree);
     if (!existsSync(join(worktree, 'node_modules')))
       run(worktree, ['install', '--frozen-lockfile', '--prefer-offline']);
     run(worktree, ['--filter', './packages/*', 'build']);
-    run(worktree, ['evidence', 'init']);
+    await prepareWorktreeArtifacts({ main, worktree, history });
+    // The linked blobs were hashed when the main checkout stored them, and
+    // `verify` still hashes every one that the worktree's sources cite. The
+    // scan would hash the other tens of gigabytes as well.
+    run(worktree, ['evidence', 'init', ...(history ? [] : ['--no-scan'])]);
     console.log(`\nWorktree ready: ${worktree}`);
   } catch (error) {
     if (!error?.setupError) throw error;

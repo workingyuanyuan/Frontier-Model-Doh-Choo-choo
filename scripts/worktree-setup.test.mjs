@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import {
+  existsSync,
   mkdirSync,
   mkdtempSync,
   rmSync,
@@ -56,12 +57,36 @@ const repository = (schema = 3) => {
   return { main, worktree: join(main, '.worktrees/w') };
 };
 
-test('worktree setup links blobs and copies the store', async () => {
+test('worktree setup links blobs and leaves the store to evidence init', async () => {
+  // Schema 4 is newer than the worktree's code, which only matters for a copy.
+  const { main, worktree } = repository(4);
+  try {
+    await prepareWorktreeArtifacts({ main, worktree, log: () => {} });
+    const blob = 'artifacts/sha256/ab/abcd.html';
+    assert.equal(
+      statSync(join(worktree, blob)).ino,
+      statSync(join(main, blob)).ino,
+    );
+    assert.equal(existsSync(join(worktree, 'artifacts/evidence')), false);
+    assert.equal(
+      existsSync(join(worktree, 'artifacts/.worktree-setup')),
+      false,
+    );
+  } finally {
+    rmSync(main, { recursive: true, force: true });
+  }
+});
+
+test('worktree setup copies the store when its history is asked for', async () => {
   const { main, worktree } = repository();
   try {
     const resolved = resolveWorktrees(worktree);
     assert.equal(resolved.worktree, worktree);
-    await prepareWorktreeArtifacts({ ...resolved, log: () => {} });
+    await prepareWorktreeArtifacts({
+      ...resolved,
+      history: true,
+      log: () => {},
+    });
     const blob = 'artifacts/sha256/ab/abcd.html';
     assert.equal(
       statSync(join(worktree, blob)).ino,
@@ -84,7 +109,11 @@ test('worktree setup links blobs and copies the store', async () => {
     );
     copy.close();
     await assert.rejects(
-      prepareWorktreeArtifacts({ ...resolved, log: () => {} }),
+      prepareWorktreeArtifacts({
+        ...resolved,
+        history: true,
+        log: () => {},
+      }),
       /already exists/u,
     );
   } finally {
@@ -97,9 +126,25 @@ test('worktree setup refuses the main checkout, symlinks and newer stores', asyn
   try {
     assert.throws(() => resolveWorktrees(main), /is the main checkout/u);
     await assert.rejects(
-      prepareWorktreeArtifacts({ main, worktree, log: () => {} }),
+      prepareWorktreeArtifacts({
+        main,
+        worktree,
+        history: true,
+        log: () => {},
+      }),
       /schema 4.*supports schema 3.*current main/u,
     );
+    // A dangling link would make SQLite create the store at its target.
+    mkdirSync(join(worktree, 'artifacts/evidence'), { recursive: true });
+    symlinkSync(
+      join(main, 'missing.sqlite'),
+      join(worktree, 'artifacts/evidence/store.sqlite'),
+    );
+    await assert.rejects(
+      prepareWorktreeArtifacts({ main, worktree, log: () => {} }),
+      /is a symlink/u,
+    );
+    rmSync(join(worktree, 'artifacts'), { recursive: true });
     symlinkSync(join(main, 'artifacts'), join(worktree, 'artifacts'));
     await assert.rejects(
       prepareWorktreeArtifacts({ main, worktree, log: () => {} }),

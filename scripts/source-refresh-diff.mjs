@@ -313,7 +313,9 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
       process.exitCode = 1;
     } else {
       git(root, 'checkout', 'HEAD', '--', ...RESTORED_PATHS);
-      execFileSync('pnpm', ['-s', 'evidence', 'init'], {
+      // Only the restored snapshots need registering. Without `--no-scan`, init
+      // would also hash every raw file, and none of them changed.
+      execFileSync('pnpm', ['-s', 'evidence', 'init', '--no-scan'], {
         cwd: root,
         stdio: ['ignore', 'ignore', 'inherit'],
       });
