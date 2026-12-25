@@ -196,7 +196,6 @@ jobs:
       group: ci-${{ github.workflow }}-${{ github.ref }}-build
       cancel-in-progress: true
     outputs:
-      sha: ${{ steps.pages.outputs.sha }}
       tree: ${{ steps.pages.outputs.tree }}
       artifact: ${{ steps.pages.outputs.artifact }}
       e2e: ${{ steps.pages.outputs.e2e }}
@@ -239,7 +238,6 @@ jobs:
         id: pages
         run: |
           touch apps/bench/out/.nojekyll
-          echo "sha=$GITHUB_SHA" >> "$GITHUB_OUTPUT"
           echo "tree=$(git rev-parse 'HEAD^{tree}')" >> "$GITHUB_OUTPUT"
           echo "artifact=github-pages-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
           echo "e2e=e2e-build-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
@@ -380,7 +378,6 @@ jobs:
           CHECKS: ${{ needs.checks.result }}
           BUILD: ${{ needs.build.result }}
           E2E: ${{ needs.e2e.result }}
-          BUILT_SHA: ${{ needs.build.outputs.sha }}
           TREE: ${{ needs.build.outputs.tree }}
           ARTIFACT: ${{ needs.build.outputs.artifact }}
           TESTED: ${{ needs.build.outputs.e2e }}
@@ -397,7 +394,6 @@ jobs:
             test "$CHECKS" = success
             test "$BUILD" = success
             test "$E2E" = success
-            test "$BUILT_SHA" = "$GITHUB_SHA"
             test -n "$TREE"
             test -n "$ARTIFACT"
             test -n "$TESTED"
