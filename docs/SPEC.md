@@ -231,6 +231,8 @@ metric` 認定同一量測，**不含 `benchmarkVersion`**；各站對同一 ben
 分別為 2.69、4.24、14.23 分。這是「多次量測取最好」的已知向上選擇偏誤，不代表任一來源
 造假；本階段維持使用者裁決的取最高規則，但必須隨報告揭露。
 
+**同一來源內，自己標明檔位的列優先（2026-12-25）。** 同一來源對同一 benchmark、同一 harness 既有標明檔位的列，又有未標檔位（由 §4.5 推測成同一檔）或 `minimal`（歸為 `low`）的列時，只用標明檔位的列，不看日期與分數。來源已經實際跑過那一檔，未標的列就是另一種設定，不能代表它。成本依同一規則，避免成本圖取兩次執行的中位數。跨來源的重複仍依上文取較高分。
+
 ### 4.4 思考強度檔位
 
 **本節於 2026-08-18 新增**，取代 `DATA_METHODOLOGY.md` 的「未標 effort 的結果歸入可判定的最高強度，不建立 `unspecified`」。那條規則寫在 Artificial Analysis 還沒有 non-reasoning 變體的年代；審核關卡 1 查出它把 110 筆明確標示 `(Non-reasoning)` 的列標成了 `max`，語義完全顛倒。
@@ -252,6 +254,8 @@ non-reasoning  <  low  <  medium  <  high  <  xhigh  <  max  <  persistent
    - **1a. 代表「各模型最高檔」的來源標記**（2026-12-10 使用者裁決）：`data/mappings/profile-policy.json` 的 `modelHighestTierLabels` 列出的來源＋benchmark＋標記，不當成字面檔位，而是改用同一模型其他 `INCLUDED` 列直接標明的最高具名檔位（其他來源與同來源的其他 benchmark 都算；同一規則下的列、`non-reasoning`、推測或 `default` 結果不算）。找不到任何依據時維持來源標記。決定依據 `MODEL_HIGHEST` 會與跨來源推測一樣逐筆寫入該來源 validation report 的 C6 區段。目前只有 Vals SalesBench 的 `max`：它對 28 個模型一律標 `max`，包括 Vals 其他頁標為 `xhigh` 或 `high` 的模型。
 2. **來源名稱自報配置** → 依名稱歸檔，不需推測。
    - `(Non-reasoning)` → `non-reasoning`
+   - Epoch 的 `(no thinking)` → `non-reasoning`（2026-12-25）。Claude 關閉推理的 model version 沒有後綴，只有顯示名稱寫明。
+   - ARC Prize 的顯示名稱沒有檔位、但 model ID 以 `-none` 結尾 → `non-reasoning`（2026-12-25，`gpt-5-2-2025-12-11-thinking-none` 的名稱只寫 `GPT-5.2`）。ID 中的其他檔位字不採用，因為可能是模型名稱的一部分。
    - `(minimal)` → `low`。Artificial Analysis 對 Gemini 3.5 Flash 用 `minimal`，對 Gemini 3.7 Flash 用 `low`，是同一檔的兩種寫法。
    - **例外（2026-08-22 使用者裁決）：同一個來源對同一個模型同時發布 `minimal` 與 `low` 兩列時，`minimal` 那列標為 `EXCLUDED`。**
      上一條的依據是「兩個字指同一檔」，而那是從兩個不同模型家族的用字推得的。ARC Prize 打破了這個前提——它在同一個分割裡對同一個模型同時發布兩者，而且分數差距極大（Gemini 3.6 Flash 的 `Low` 是 30.42、`Minimal` 是 2.64；Gemini 3.5 Flash-Lite 是 1.53 對 0.83）。來源自己把它們當成兩次不同的量測，就不能再假設是同一檔的兩種寫法。

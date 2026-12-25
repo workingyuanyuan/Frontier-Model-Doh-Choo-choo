@@ -7847,7 +7847,7 @@
     "metricName": "ARC-AGI-2 cost per task",
     "model": {
       "canonicalModelId": "openai-gpt-5-2",
-      "profileId": null,
+      "profileId": "openai-gpt-5-2-non-reasoning",
       "rawName": "GPT-5.2"
     },
     "observedAt": "2026-12-23T06:55:45.481Z",
@@ -7855,7 +7855,7 @@
     "profile": {
       "attempts": null,
       "contextWindowTokens": null,
-      "effort": null,
+      "effort": "non-reasoning",
       "harness": null,
       "quantization": null,
       "thinking": null,
