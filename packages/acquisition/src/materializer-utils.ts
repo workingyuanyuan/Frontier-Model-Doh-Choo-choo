@@ -385,9 +385,7 @@ const CURRENT_BUILD_ALIASES: Readonly<Record<string, string>> = {
 /**
  * True when this source publishes the row as a superseded build.
  *
- * `SUPERSEDED_BUILDS` matches on prefix because Artificial Analysis appends the
- * configuration to the slug: the April build appears as `deepseek-v4-pro-0424`,
- * `deepseek-v4-pro-0424-high` and `deepseek-v4-pro-0424-non-reasoning`.
+ * `SUPERSEDED_BUILDS` matches on prefix: LiveBench appends date and effort.
  */
 export function isSupersededBuild(sourceId: string, key: string): boolean {
   const slug = slugify(key);
