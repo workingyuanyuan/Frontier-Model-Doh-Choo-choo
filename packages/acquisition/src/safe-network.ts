@@ -261,7 +261,6 @@ export class AcquisitionClient {
           try {
             response = await this.transport(url, destination, headers, signal);
             status = response.statusCode ?? 0;
-            if ([301, 302, 303, 307, 308].includes(status)) break;
             if (status < 200 || status >= 300) break;
 
             const bytes = await readAcquisitionBody(
@@ -306,16 +305,14 @@ export class AcquisitionClient {
           continue;
         }
         const responseHeaders = responseHeadersFrom(response.headers);
-        if (status < 200 || status >= 300) {
-          response.destroy();
-          return {
-            url: url.href,
-            status,
-            ok: false,
-            headers: responseHeaders,
-            bytes: new Uint8Array(),
-          };
-        }
+        response.destroy();
+        return {
+          url: url.href,
+          status,
+          ok: false,
+          headers: responseHeaders,
+          bytes: new Uint8Array(),
+        };
       }
     } finally {
       clearTimeout(timer);
