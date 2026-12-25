@@ -70,9 +70,8 @@ export const resolveFrontierIdentities = (
   candidates: readonly CandidateResult[],
   identities: FrontierIdentities,
 ): CandidateResult[] => {
-  const config = FrontierIdentitiesSchema.parse(identities);
   const bySourceAndName = new Map(
-    config.mappings.flatMap((mapping) =>
+    identities.mappings.flatMap((mapping) =>
       mapping.aliases.map(
         (alias) =>
           [JSON.stringify([mapping.sourceId, alias]), mapping] as const,
