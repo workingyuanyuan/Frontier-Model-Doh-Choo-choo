@@ -229,7 +229,7 @@ export const decisionContestantIdentity = (row: DecisionContestant) => {
   const isLlm = kind === 'llm';
   const { canonicalModelId, profileId } = isLlm
     ? resolveModel(rawName, SOURCE_ID, null)
-    : resolveExactModelName(rawName, SOURCE_ID);
+    : resolveExactModelName(rawName);
   return {
     rawName,
     modelSlug,

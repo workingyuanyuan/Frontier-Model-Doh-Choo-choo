@@ -2,7 +2,10 @@ import { getWorkspaceRoot } from './workspace-root.js';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const exactModelMappings = {
+const exactModelMappings: Record<
+  string,
+  Record<string, { canonicalModelId: string; profileId: string }>
+> = {
   'epoch-ai': {
     // GPT-5.6 Sol Pro stays under GPT-5.6 Sol (user decision, 2026-08-22):
     // Epoch publishes it as `gpt-5.6-sol_promax`, still named "GPT-5.6 Sol" and
@@ -27,21 +30,7 @@ const exactModelMappings = {
       profileId: 'openai-gpt-5-2-pro-xhigh-epoch-inspect',
     },
   },
-  'artificial-analysis': {
-    'Claude Fable 5 (with fallback)': {
-      canonicalModelId: 'anthropic-claude-fable-5',
-      profileId: 'anthropic-claude-fable-5-with-fallback-aa-index',
-    },
-    'GPT-5.6 Sol (max)': {
-      canonicalModelId: 'openai-gpt-5-6-sol',
-      profileId: 'openai-gpt-5-6-sol-max-aa-briefcase',
-    },
-    'GPT-5.6 Sol (max) in Codex': {
-      canonicalModelId: 'openai-gpt-5-6-sol',
-      profileId: 'openai-gpt-5-6-sol-max-codex',
-    },
-  },
-} as const;
+};
 
 interface ModelCatalogItem {
   modelId: string;
@@ -271,24 +260,11 @@ export function resolveModel(
   loadModelsCatalog();
 
   // 1. Check exact mappings from existing candidates
-  const mappings = exactModelMappings[sourceId] as Record<
-    string,
-    { readonly canonicalModelId: string; readonly profileId: string }
-  >;
-  const exact = mappings[rawName];
+  const exact = exactModelMappings[sourceId]?.[rawName];
   if (exact) {
-    // A reviewed bare name keeps its profile ID, with the source-stated tier
-    // inserted before the source suffix as the alias path below does.
-    const suffix = sourceId === 'epoch-ai' ? 'epoch-inspect' : 'aa-index';
-    const tiered =
-      fieldEffort !== null &&
-      parseEffort(rawName) === null &&
-      exact.profileId.endsWith(`-${suffix}`)
-        ? `${exact.profileId.slice(0, -suffix.length)}${fieldEffort}-${suffix}`
-        : exact.profileId;
     return {
       canonicalModelId: exact.canonicalModelId,
-      profileId: tiered,
+      profileId: exact.profileId,
       rawName,
     };
   }
@@ -329,30 +305,19 @@ export function resolveModel(
 }
 
 /**
- * A model whose whole source name is a reviewed exact mapping or a catalog
- * alias, with nothing stripped. For names whose parenthetical is part of the
- * model's identity rather than a configuration: AA's decision contestant
+ * A model whose whole source name is a catalog alias, with nothing stripped.
+ * For names whose parenthetical is part of the model's identity rather than a
+ * configuration: AA's decision contestant
  * `GPT-6 Luna (Decisions)` is GPT-6 Luna served through OpenAI's Decisions API,
  * and stripping the parenthetical would credit its scores to the language
  * model's profile. No effort tier is read from the
  * name, so the profile is the model's tierless AA profile.
  */
-export function resolveExactModelName(
-  rawName: string,
-  sourceId: 'artificial-analysis',
-): { canonicalModelId: string | null; profileId: string | null } {
+export function resolveExactModelName(rawName: string): {
+  canonicalModelId: string | null;
+  profileId: string | null;
+} {
   loadModelsCatalog();
-  const exact = (
-    exactModelMappings[sourceId] as Record<
-      string,
-      { readonly canonicalModelId: string; readonly profileId: string }
-    >
-  )[rawName];
-  if (exact)
-    return {
-      canonicalModelId: exact.canonicalModelId,
-      profileId: exact.profileId,
-    };
   const model = modelAliasIndex.get(slugify(rawName));
   return model
     ? {
