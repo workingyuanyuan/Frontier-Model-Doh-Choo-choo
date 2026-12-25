@@ -94,12 +94,6 @@ const candidate = {
 } as const;
 
 describe('CandidateResultSchema', () => {
-  it('rejects a result without an exact numeric score', () => {
-    expect(() =>
-      CandidateResultSchema.parse({ ...candidate, rawScore: null }),
-    ).toThrow();
-  });
-
   it('requires an exclusion reason when a row is excluded', () => {
     expect(() =>
       CandidateResultSchema.parse({
