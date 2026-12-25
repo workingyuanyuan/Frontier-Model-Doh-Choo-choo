@@ -152,7 +152,6 @@ export function materializeGdpx(
   costs: CostRecord[];
   specialists: string[];
   renderedRows: number;
-  version: string;
   validationReport: string;
 } {
   if (
@@ -398,7 +397,6 @@ export function materializeGdpx(
     costs,
     specialists,
     renderedRows: rendered.size,
-    version: REVIEWED_VERSION,
     validationReport: [
       '# SemiAnalysis GDPx acquisition validation',
       '',
