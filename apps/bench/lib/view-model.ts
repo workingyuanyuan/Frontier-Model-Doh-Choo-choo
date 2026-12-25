@@ -150,14 +150,7 @@ export interface AdvancedCostSourceDetail {
   normalizedCost: number;
   score: number;
   /** The score is intentionally source-local; it is never ProductCost.performance. */
-  scoreBasis:
-    | 'AA_INTELLIGENCE_INDEX'
-    | 'DEEPSWE_1_1'
-    | 'FRONTIER_CODE_2_0'
-    | 'ARC_AGI'
-    | 'ZAPIER_AUTOMATIONBENCH_1_5'
-    | 'CURSORBENCH_4'
-    | 'AGENTS_LAST_EXAM';
+  scoreBasis: Exclude<CostSourceScoreBasisId, 'VALS_INDEX' | 'NONE'>;
   scoreBenchmarkId: string;
   scoreBenchmarkVersion?: string | null;
   metricName: string;
