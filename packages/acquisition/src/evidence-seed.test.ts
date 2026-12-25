@@ -1,4 +1,5 @@
 import {
+  copyFileSync,
   existsSync,
   mkdtempSync,
   mkdirSync,
@@ -105,8 +106,22 @@ test('old manifests are pruned along with blobs no kept manifest cites', () => {
     join(origin.root, 'data/sources/source/cross-checks.json'),
     '{}',
   );
-  for (let day = 2; day <= SEED_MANIFESTS_KEPT + 1; day++)
-    exportSeed(origin.root, seed, new Date(Date.UTC(2026, 0, day)));
+  const { manifest } = exportSeed(
+    origin.root,
+    seed,
+    new Date('2026-01-02T00:00:00Z'),
+  );
+  // Stand-ins for the exports of the days between, without running each one.
+  for (let day = 3; day <= SEED_MANIFESTS_KEPT; day++)
+    copyFileSync(
+      join(seed, manifest),
+      join(seed, manifest.replace('-02T', `-${String(day).padStart(2, '0')}T`)),
+    );
+  exportSeed(
+    origin.root,
+    seed,
+    new Date(Date.UTC(2026, 0, SEED_MANIFESTS_KEPT + 1)),
+  );
 
   expect(readdirSync(join(seed, 'manifests'))).toHaveLength(
     SEED_MANIFESTS_KEPT,

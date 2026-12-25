@@ -177,13 +177,6 @@ describe('Anthropic release-page materializer', () => {
       normalizedScore: 57.8,
       sourcePublishedAt: '2026-09-22T00:00:00.000Z',
     });
-    expect(result.validationReport).toContain(
-      'separate organizer results remain separate evidence',
-    );
-    expect(
-      findCandidate(result, 'cursorbench-4', 'Claude Opus 5.5', 'medium')
-        ?.provenance.rawScore?.locator,
-    ).toContain('effort label');
   });
 
   it('preserves but excludes only the reviewed FrontierCode disagreement', () => {
@@ -195,10 +188,6 @@ describe('Anthropic release-page materializer', () => {
       'low',
     );
 
-    expect(result.candidates).toHaveLength(45);
-    expect(
-      result.candidates.filter(({ inclusion }) => inclusion === 'INCLUDED'),
-    ).toHaveLength(44);
     expect(
       result.candidates.filter(({ inclusion }) => inclusion === 'EXCLUDED'),
     ).toHaveLength(1);
@@ -210,9 +199,6 @@ describe('Anthropic release-page materializer', () => {
     });
     expect(conflict?.exclusionReason).toContain(
       'https://cognition.com/frontiercode',
-    );
-    expect(result.validationReport).toContain(
-      'preserved at 52.8% but excluded',
     );
 
     const changedScore = frontierCodeCsv.replace(

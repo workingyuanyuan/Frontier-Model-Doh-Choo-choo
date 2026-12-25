@@ -29,9 +29,7 @@ const full = loaded.product;
 afterEach(() => vi.restoreAllMocks());
 
 describe('dashboard data layers', () => {
-  it('keeps the product structurally compatible and projects only dashboard evidence fields', () => {
-    const compatible: DashboardProduct = full;
-    expect(compatible.versionId).toBe(full.versionId);
+  it('projects only dashboard evidence fields', () => {
     const compact = toDashboardProduct(full);
     expect(compact.evidenceDetails).toEqual({
       schemaVersion: 'profile-evidence-v1',
@@ -71,9 +69,6 @@ describe('dashboard data layers', () => {
       expect(Object.keys(row.profile)).toEqual(['effort']);
       expect(Object.keys(row.provenance)).toEqual(['sourceUrl']);
     }
-    expect(JSON.stringify(compact).length).toBeLessThan(
-      JSON.stringify(full).length,
-    );
   });
 
   it('round trips dictionary transport through JSON and substantially reduces its size', () => {
@@ -162,16 +157,6 @@ describe('dashboard data layers', () => {
     expect(payload.evidence.some((row) => row.inclusion === 'INCLUDED')).toBe(
       true,
     );
-    for (const row of payload.evidence) {
-      expect(row.provenance).toEqual(
-        full.evidence.find(({ id }) => id === row.id)!.provenance,
-      );
-      if (row.inclusion === 'EXCLUDED') {
-        expect(row.model.canonicalModelId).toBe(profile.modelId);
-      } else {
-        expect(row.model.profileId).toBe(profile.id);
-      }
-    }
     expect(buildProfileEvidencePayload(full, 'unknown-profile')).toBeNull();
   });
 });

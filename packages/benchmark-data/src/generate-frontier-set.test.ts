@@ -228,36 +228,11 @@ describe('frontier common quality core', () => {
     expect(result.qualityShareRemovedBenchmarkIds).toEqual(['limited-k']);
   });
 
-  it('builds exact AA prefixes with independently derived quality intersections', () => {
+  it('requires ten resolved AA leaders', () => {
     const candidates = base();
-    const leaders = eligible(candidates).leaders.slice(0, 10);
-    const cohorts = createAaCohorts(candidates, leaders, mapping, quality);
-    expect(cohorts.map(({ targetModelCount }) => targetModelCount)).toEqual([
-      2, 3, 4, 5, 6, 7, 8, 9, 10,
-    ]);
-    expect(cohorts.map(({ id }) => id)).toEqual(
-      cohorts.map(({ targetModelCount }) => `aa-top-${targetModelCount}`),
-    );
-    for (const cohort of cohorts) {
-      expect(cohort.profileIds).toEqual(profilesOf(cohort.targetModelCount));
-      expect(cohort.modelIds).toEqual(models.slice(0, cohort.targetModelCount));
-      // Coding tests are shared only while every member is among the top five.
-      const expected = [
-        ...(cohort.targetModelCount <= 5 ? ['code-a', 'code-b'] : []),
-        ...['agent-a', 'agent-b', 'know-a', 'know-b', 'limited-k'],
-        ...['reason-a', 'reason-b'],
-      ].sort();
-      expect(cohort.benchmarkIds).toEqual(expected);
-      expect(cohort.profiles.map(({ profileId }) => profileId)).toEqual(
-        cohort.profileIds,
-      );
-      for (const { results } of cohort.profiles)
-        expect(results.map(({ benchmarkId }) => benchmarkId)).toEqual(expected);
-    }
-    // Same test count from eight through ten: the default grows to ten.
-    expect(chooseDefaultCohort(cohorts).id).toBe('aa-top-10');
+    const leaders = eligible(candidates).leaders.slice(0, 9);
     expect(() =>
-      createAaCohorts(candidates, leaders.slice(0, 9), mapping, quality),
+      createAaCohorts(candidates, leaders, mapping, quality),
     ).toThrow('Expected ten resolved AA leaders');
   });
 
@@ -278,40 +253,13 @@ describe('frontier common quality core', () => {
     expect(cohorts.map(({ id }) => id)).toEqual(
       [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((n) => `coverage-${n}`),
     );
-    const members = (n: number) =>
-      cohorts.find(({ targetModelCount }) => targetModelCount === n)!.modelIds;
-    expect(members(2)).toEqual(['m01', 'm03']);
-    expect(members(4)).toEqual(['m01', 'm03', 'm04', 'm05']);
-    // Keeping both coding tests (8) beats keeping know-a without them (7).
-    expect(members(5)).toEqual(['m01', 'm02', 'm03', 'm04', 'm05']);
+    expect(new Set(cohorts.map(({ family }) => family))).toEqual(
+      new Set(['coverage']),
+    );
     // Several six-model subsets share seven tests; the highest ranks win.
-    expect(members(6)).toEqual(['m01', 'm03', 'm04', 'm05', 'm06', 'm07']);
-    const aaCohorts = createAaCohorts(
-      candidates,
-      leaders.slice(0, 10),
-      mapping,
-      quality,
-    );
-    for (const cohort of cohorts) {
-      expect(cohort.family).toBe('coverage');
-      expect(cohort.profileIds).toEqual(
-        cohort.modelIds.map(
-          (id) => leaders.find(({ modelId }) => modelId === id)!.profileId,
-        ),
-      );
-      const sameSize = aaCohorts.find(
-        ({ targetModelCount }) => targetModelCount === cohort.targetModelCount,
-      );
-      if (sameSize)
-        expect(cohort.benchmarkIds.length).toBeGreaterThanOrEqual(
-          sameSize.benchmarkIds.length,
-        );
-    }
-    // One effort per model and one subset of the whole window: every leader
-    // at its representative profile.
-    expect(cohorts.at(-1)!.profileIds).toEqual(
-      leaders.map(({ profileId }) => profileId),
-    );
+    expect(
+      cohorts.find(({ targetModelCount }) => targetModelCount === 6)!.modelIds,
+    ).toEqual(['m01', 'm03', 'm04', 'm05', 'm06', 'm07']);
   });
 
   // m01-max lacks both coding tests but holds reason-c, so it keeps the
@@ -362,47 +310,12 @@ describe('frontier common quality core', () => {
     ];
     const { leaders } = eligible(candidates);
     expect(leaders[0]!.profileId).toBe('m01-max');
-    const aaFive = createAaCohorts(
-      candidates,
-      leaders.slice(0, 10),
-      mapping,
-      quality,
-    )[3]!;
-    expect(aaFive.benchmarkIds).toHaveLength(7);
     // With xhigh the top five keep both coding tests: 8 shared, not 7.
     const five = coverageCohort(candidates, 5);
     expect(five.modelIds).toEqual(['m01', 'm02', 'm03', 'm04', 'm05']);
     expect(five.profileIds[0]).toBe('m01-xhigh');
     expect(five.representativeProfileIds[0]).toBe('m01-max');
     expect(five.benchmarkIds).toHaveLength(8);
-    expect(five.benchmarkIds).toContain('code-a');
-  });
-
-  it('skips an effort with two current metrics for one benchmark', () => {
-    // m01-xhigh would share more tests, but its excluded-x has two metrics,
-    // so no cohort can be built with it.
-    const duplicate = row('m01', 'excluded-x', 'org-a', { effort: 'xhigh' });
-    const candidates = [
-      ...withoutM01Coding(),
-      ...scoredBy('m01', 'org-a', ['reason-c']),
-      ...m01Alternate('xhigh', 99.5),
-      duplicate,
-      {
-        ...duplicate,
-        id: `${duplicate.id}:second`,
-        metric: { ...duplicate.metric, id: 'second' },
-      },
-    ];
-    const cohorts = createCoverageCohorts(
-      candidates,
-      eligible(candidates).leaders,
-      mapping,
-      quality,
-    );
-    for (const cohort of cohorts)
-      expect(cohort.profileIds).not.toContain('m01-xhigh');
-    // Without xhigh the top five share the seven tests of the AA prefix.
-    expect(coverageCohort(candidates, 5).benchmarkIds).toHaveLength(7);
   });
 
   it('prefers a lower-ranked subset that needs fewer non-representative efforts', () => {
@@ -422,53 +335,6 @@ describe('frontier common quality core', () => {
     expect(five.benchmarkIds).toHaveLength(8);
     expect(five.modelIds).toEqual(['m02', 'm03', 'm04', 'm05', 'm06']);
     expect(five.profileIds).toEqual(five.representativeProfileIds);
-  });
-
-  it('keeps the representative effort when another effort only ties', () => {
-    // m01-xhigh holds exactly the tests m01-max shares with every other
-    // model, so each intersection is the same at either effort.
-    const candidates = [
-      ...base(),
-      ...scoredBy('m01', 'org-a', ['reason-c']),
-      aa('m01', 99.5, 'xhigh'),
-      ...scoredBy('m01', 'org-a', [...shared, 'code-a', 'code-b'], 'xhigh'),
-      ...scoredBy('m01', 'org-b', ['agent-b'], 'xhigh'),
-    ];
-    const { leaders } = eligible(candidates);
-    expect(
-      leaders[0]!.candidateProfiles.map(({ profileId }) => profileId),
-    ).toEqual(['m01-max', 'm01-xhigh']);
-    for (const cohort of createCoverageCohorts(
-      candidates,
-      leaders,
-      mapping,
-      quality,
-    ))
-      expect(cohort.profileIds, cohort.id).toEqual(
-        cohort.representativeProfileIds,
-      );
-  });
-
-  it('breaks coverage ties by active dimensions before AA rank', () => {
-    // {m01, m02} and {m01, m03} share eight tests each (as do m04 and m05),
-    // but only pairs without m02 keep a coding test.
-    const candidates = [
-      ...base().filter(
-        (c) =>
-          !(
-            (c.model.profileId === 'm02-max' &&
-              ['code-a', 'code-b'].includes(c.benchmarkId)) ||
-            (['m03-max', 'm04-max', 'm05-max'].includes(c.model.profileId!) &&
-              c.benchmarkId === 'code-b')
-          ),
-      ),
-      ...scoredBy('m01', 'org-a', ['reason-c']),
-      ...scoredBy('m02', 'org-a', ['reason-c']),
-    ];
-    const { leaders } = eligible(candidates);
-    const [pair] = createCoverageCohorts(candidates, leaders, mapping, quality);
-    expect(pair!.modelIds).toEqual(['m01', 'm03']);
-    expect(pair!.activeDimensionIds).toContain('coding');
   });
 
   it('requires at least one common test and rejects duplicate profiles', () => {

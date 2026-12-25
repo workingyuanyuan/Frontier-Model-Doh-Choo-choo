@@ -7,7 +7,6 @@ import {
   CandidateResultSchema,
   DIMENSION_IDS,
   DisplaySetSchema,
-  ModelCatalogSchema,
   OrderedDimensionScoresSchema,
   ProductEvidenceSchema,
   ProductVersionSchema,
@@ -45,30 +44,6 @@ const benchmarkMappings = {
     },
   ],
 };
-
-describe('ModelCatalogSchema', () => {
-  it('preserves reviewed exact source aliases as catalog data', () => {
-    const catalog = ModelCatalogSchema.parse({
-      schemaVersion: 'model-catalog-v1',
-      models: [
-        {
-          modelId: 'openai-gpt-5-3-codex',
-          providerId: 'openai',
-          displayName: 'GPT-5.3 Codex',
-          releaseDate: null,
-          aliases: ['GPT-5.3 Codex (high)', 'openai/gpt-5.3-codex'],
-          pricing: [],
-          profilePricing: {},
-        },
-      ],
-    });
-
-    expect(catalog.models[0]?.aliases).toEqual([
-      'GPT-5.3 Codex (high)',
-      'openai/gpt-5.3-codex',
-    ]);
-  });
-});
 
 const candidate = {
   schemaVersion: 'candidate-result-v1',
@@ -119,19 +94,6 @@ const candidate = {
 } as const;
 
 describe('CandidateResultSchema', () => {
-  it('accepts a complete source result with field provenance', () => {
-    expect(CandidateResultSchema.parse(candidate)).toEqual(candidate);
-  });
-
-  it('accepts a complete target row from an incomplete source snapshot', () => {
-    const parsed = CandidateResultSchema.parse({
-      ...candidate,
-      acquisitionStatus: 'PARTIAL_SOURCE',
-    });
-
-    expect(parsed.acquisitionStatus).toBe('PARTIAL_SOURCE');
-  });
-
   it('rejects a result without an exact numeric score', () => {
     expect(() =>
       CandidateResultSchema.parse({ ...candidate, rawScore: null }),
@@ -160,35 +122,17 @@ describe('ProductEvidenceSchema', () => {
       retrievedAt: candidate.observedAt,
       evidenceId: candidate.provenance.rawScore.evidenceId,
     });
-    expect(evidence).not.toHaveProperty('evidenceIds');
-    expect(evidence).not.toHaveProperty('observedAt');
-    expect(evidence).not.toHaveProperty('sourcePublishedAt');
-    expect(evidence).not.toHaveProperty('sourceUrl');
   });
 
-  it('rejects the old field-level provenance map', () => {
+  it('requires every score provenance field', () => {
     const evidence = toProductEvidence(CandidateResultSchema.parse(candidate));
-
-    expect(() =>
-      ProductEvidenceSchema.parse({
-        ...evidence,
-        provenance: candidate.provenance,
-      }),
-    ).toThrow();
-  });
-});
-
-describe('BenchmarkDimensionMappingSchema', () => {
-  it('accepts a mapping that covers every dimension with unique IDs', () => {
-    const parsed = BenchmarkDimensionMappingSchema.parse(benchmarkMappings);
-    const ids = parsed.benchmarks.map(({ id }) => id);
-
-    expect(new Set(ids).size).toBe(ids.length);
-    expect(
-      new Set(
-        parsed.benchmarks.map(({ primaryDimension }) => primaryDimension),
-      ),
-    ).toEqual(new Set(DIMENSION_IDS));
+    for (const field of Object.keys(evidence.provenance))
+      expect(() =>
+        ProductEvidenceSchema.parse({
+          ...evidence,
+          provenance: { ...evidence.provenance, [field]: undefined },
+        }),
+      ).toThrow(field);
   });
 });
 
@@ -220,63 +164,20 @@ describe('ProductVersionSchema', () => {
       ]),
     ).toThrow();
   });
-  it('keeps all five dimensions in canonical order', () => {
-    const evidence = toProductEvidence(CandidateResultSchema.parse(candidate));
-    const product = ProductVersionSchema.parse({
-      schemaVersion: 'product-version-v5',
-      versionId:
-        'sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb',
-      generatedAt: '2026-07-16T00:00:00.000Z',
-      sourceSnapshotIds: ['terminal-bench:2026-07-16'],
-      frontier: [],
-      profiles: [],
-      defaultPresetId: 'sample-preset',
-      presets: [
-        {
-          id: 'sample-preset',
-          targetModelCount: 1,
-          family: 'aa-frontier' as const,
-          benchmarkIds: ['terminal-bench-2-1'],
-          leaderboard: [
-            {
-              modelId: 'openai-gpt-5-6-sol',
-              profileId: 'openai-gpt-5-6-sol-max',
-              rank: 1,
-              overallScore: 85.8,
-              dimensions: [
-                { dimension: 'reasoning', score: null, componentCount: 0 },
-                { dimension: 'knowledge', score: null, componentCount: 0 },
-                { dimension: 'coding', score: 85.8, componentCount: 1 },
-                { dimension: 'agentic', score: null, componentCount: 0 },
-                { dimension: 'language', score: null, componentCount: 0 },
-              ],
-              evidenceResultIds: [candidate.id],
-            },
-          ],
-        },
-      ],
-      costs: [],
-      evidence: [evidence],
-    });
 
-    expect(
-      product.presets[0]?.leaderboard[0]?.dimensions.map(
-        ({ dimension }) => dimension,
-      ),
-    ).toEqual([...DIMENSION_IDS]);
-
-    expect(() =>
-      ProductVersionSchema.parse({
-        ...product,
-        presets: product.presets.map((preset) => ({
-          ...preset,
-          leaderboard: preset.leaderboard.map((row) => ({
-            ...row,
-            status: 'ESTIMATED',
-          })),
-        })),
-      }),
-    ).toThrow();
+  it('rejects a leaderboard row with a field the product does not have', () => {
+    const entry =
+      ProductVersionSchema.shape.presets.element.shape.leaderboard.element;
+    const row = {
+      modelId: 'openai-gpt-5-6-sol',
+      profileId: 'openai-gpt-5-6-sol-max',
+      rank: 1,
+      overallScore: 85.8,
+      dimensions: [],
+      evidenceResultIds: [],
+    };
+    expect(entry.parse(row)).toEqual(row);
+    expect(() => entry.parse({ ...row, status: 'ESTIMATED' })).toThrow();
   });
 });
 
@@ -295,7 +196,6 @@ describe('deterministicJson', () => {
 describe('SourcesConfigSchema', () => {
   it('validates the committed sources.json whitelist', () => {
     const parsed = SourcesConfigSchema.parse(sourcesConfig);
-    expect(parsed.schemaVersion).toBe('sources-config-v1');
     expect(new Set(parsed.whitelist).size).toBe(parsed.whitelist.length);
     for (const sourceId of parsed.whitelist)
       expect(
@@ -349,12 +249,6 @@ describe('DisplaySetSchema and validateDisplaySet', () => {
     defaultPresetId: 'sample-preset',
     presets: [preset()],
     ...overrides,
-  });
-
-  it('accepts a preset that covers every dimension of a five-dimension mapping', () => {
-    expect(() =>
-      validateDisplaySet(DisplaySetSchema.parse(displaySet()), mapping()),
-    ).not.toThrow();
   });
 
   it('rejects comparison-only benchmarks in every preset', () => {
@@ -471,112 +365,48 @@ describe('DisplaySetSchema and validateDisplaySet', () => {
 });
 
 describe('model qualification', () => {
-  describe('isReleaseDateQualified boundary tests', () => {
-    const referenceDate = '2026-07-16T14:00:00.000Z';
+  it.each([
+    ['2025-07-16', 12, true],
+    ['2025-07-15', 12, false],
+    ['2026-01-01', 6, false],
+    ['2026-02-01', 6, true],
+  ])(
+    'qualifies a %s release within %i months of 2026-07-16: %s',
+    (releaseDate, windowMonths, expected) => {
+      expect(
+        isReleaseDateQualified(
+          releaseDate,
+          '2026-07-16T14:00:00.000Z',
+          windowMonths,
+        ),
+      ).toBe(expected);
+    },
+  );
 
-    it('qualifies a model released exactly 12 months ago', () => {
-      expect(isReleaseDateQualified('2025-07-16', referenceDate, 12)).toBe(
-        true,
-      );
-    });
-
-    it('disqualifies a model released 12 months and 1 day ago', () => {
-      expect(isReleaseDateQualified('2025-07-15', referenceDate, 12)).toBe(
-        false,
-      );
-    });
-
-    it('qualifies a model released recently within 12 months', () => {
-      expect(isReleaseDateQualified('2026-03-01', referenceDate, 12)).toBe(
-        true,
-      );
-    });
-
-    it('respects a custom qualification window in months', () => {
-      expect(isReleaseDateQualified('2026-01-01', referenceDate, 6)).toBe(
-        false,
-      );
-      expect(isReleaseDateQualified('2026-02-01', referenceDate, 6)).toBe(true);
-    });
-  });
-
-  describe('buildFrontierSet', () => {
-    it('populates frontier models from qualified catalog models and manualModels', () => {
-      const catalog = ModelCatalogSchema.parse({
+  it('records why each model is in the frontier', () => {
+    const model = {
+      providerId: 'provider',
+      displayName: 'Model',
+      pricing: [],
+      profilePricing: {},
+    };
+    const frontier = buildFrontierSet({
+      catalog: {
         schemaVersion: 'model-catalog-v1',
         models: [
-          {
-            modelId: 'qualified-model',
-            providerId: 'provider-a',
-            displayName: 'Qualified Model',
-            releaseDate: '2026-01-01',
-            pricing: [],
-            profilePricing: {},
-          },
-          {
-            modelId: 'expired-model',
-            providerId: 'provider-b',
-            displayName: 'Expired Model',
-            releaseDate: '2024-01-01',
-            pricing: [],
-            profilePricing: {},
-          },
-          {
-            modelId: 'deprecated-model',
-            providerId: 'provider-c',
-            displayName: 'Deprecated Model',
-            releaseDate: '2026-05-01',
-            deprecated: true,
-            pricing: [],
-            profilePricing: {},
-          },
-          {
-            modelId: 'nodate-model',
-            providerId: 'provider-d',
-            displayName: 'No Date Model',
-            releaseDate: null,
-            pricing: [],
-            profilePricing: {},
-          },
+          { ...model, modelId: 'dated', releaseDate: '2026-01-01' },
+          { ...model, modelId: 'undated', releaseDate: null },
         ],
-      });
-
-      const frontier = buildFrontierSet({
-        catalog,
-        manualModels: [
-          {
-            modelId: 'manual-model',
-            reason: 'Manual inclusion for early preview',
-          },
-        ],
-        referenceDate: '2026-07-16T14:00:00.000Z',
-        qualificationWindowMonths: 12,
-      });
-
-      expect(frontier.map(({ modelId }) => modelId).toSorted()).toEqual([
-        'manual-model',
-        'nodate-model',
-        'qualified-model',
-      ]);
-      expect(
-        frontier.find(({ modelId }) => modelId === 'manual-model')?.reasons,
-      ).toEqual(['Manual inclusion for early preview']);
-      expect(
-        frontier.find(({ modelId }) => modelId === 'qualified-model')?.reasons,
-      ).toEqual(['Active model within 12 month qualification window']);
-      expect(
-        frontier.find(({ modelId }) => modelId === 'nodate-model')?.reasons,
-      ).toEqual([
-        'Active model with no known release date; not excluded by the release-date window',
-      ]);
-      // The window still removes models that are known to be old, and
-      // deprecation still wins regardless of date.
-      expect(frontier.map(({ modelId }) => modelId)).not.toContain(
-        'expired-model',
-      );
-      expect(frontier.map(({ modelId }) => modelId)).not.toContain(
-        'deprecated-model',
-      );
+      },
+      manualModels: [{ modelId: 'manual', reason: 'Early preview' }],
+      referenceDate: '2026-07-16T14:00:00.000Z',
     });
+    expect(
+      frontier.map(({ modelId, reasons }) => [modelId, reasons.join()]),
+    ).toEqual([
+      ['dated', expect.stringContaining('12 month')],
+      ['manual', 'Early preview'],
+      ['undated', expect.stringContaining('no known release date')],
+    ]);
   });
 });

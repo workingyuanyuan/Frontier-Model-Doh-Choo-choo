@@ -30,6 +30,9 @@ const row = (brand: string, name: string, score: string, visible = score) =>
 const page = (...rows: string[]) =>
   `<h1>DAYJOB: Finance</h1><section class="lead-main"><div data-leaderboard-table="">${rows.join('')}</div></section>`;
 
+// The canonical suite for the shared Surge percentage parser
+// (surge-percent-leaderboard.ts and surge-materializer-utils.ts). The other
+// Surge suites test only what is specific to their board.
 describe('Surge DAYJOB Finance acquisition', () => {
   it('captures the official 32-row main leaderboard with exact scores and provenance', () => {
     const result = materializeDayjobFinance(fixture, context);
@@ -82,10 +85,6 @@ describe('Surge DAYJOB Finance acquisition', () => {
       model: { canonicalModelId: 'moonshot-kimi-k2-7-code' },
       rawScore: 0,
     });
-  });
-
-  it('uses the official domain mean reward convention and declared five attempts', () => {
-    const result = materializeDayjobFinance(fixture, context);
     expect(
       result.candidates.every(
         ({ profile, benchmarkVersion, sourcePublishedAt }) =>
@@ -96,9 +95,6 @@ describe('Surge DAYJOB Finance acquisition', () => {
           sourcePublishedAt === null,
       ),
     ).toBe(true);
-    expect(result.validationReport).toContain('unweighted mean of task scores');
-    expect(result.validationReport).toContain('excluding errored trials');
-    expect(result.validationReport).toContain('OpenHands SDK');
   });
 
   it('ignores scores and rows outside the main section', () => {
@@ -175,7 +171,7 @@ describe('Surge DAYJOB Finance acquisition', () => {
     ['-1', '-1'],
     ['101', '101'],
     ['NaN', 'NaN'],
-    ['3e1', '30'],
+    ['3e1', '3e1'],
     ['12.3', '12.4'],
     ['12.3', ''],
   ])('rejects malformed or conflicting scores %s / %s', (score, visible) => {
@@ -207,6 +203,13 @@ describe('Surge DAYJOB Finance acquisition', () => {
         visualRowCount: 1,
       }),
     ).toThrow('Invalid DAYJOB Finance row');
+    // An empty attribute without any percent marker.
+    expect(() =>
+      materializeDayjobFinance(
+        page(row('GPT', '6 Astra (Max reasoning)', '', '57.7')),
+        { ...context, visualRowCount: 1 },
+      ),
+    ).toThrow('Invalid DAYJOB Finance row');
     expect(() =>
       materializeDayjobFinance(
         page(row('GPT', '6 Astra (Max reasoning)', '57.70', '57.7')),
@@ -218,7 +221,7 @@ describe('Surge DAYJOB Finance acquisition', () => {
   it('preserves zero and full-score boundaries without changing variants', () => {
     const result = materializeDayjobFinance(
       page(
-        row('Example', 'Unknown (Fast)', '0'),
+        row('Grok', '4.7 (Fast)', '0'),
         row('Example', 'Other (Max reasoning)', '100'),
       ),
       { ...context, visualRowCount: 2 },
@@ -226,7 +229,7 @@ describe('Surge DAYJOB Finance acquisition', () => {
     expect(
       result.candidates.find(({ rawScore }) => rawScore === 0),
     ).toMatchObject({
-      model: { rawName: 'Example Unknown (Fast)', canonicalModelId: null },
+      model: { rawName: 'Grok 4.7 (Fast)', canonicalModelId: null },
       profile: { thinking: null, effort: null },
     });
     expect(

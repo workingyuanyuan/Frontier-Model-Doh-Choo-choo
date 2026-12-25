@@ -22,8 +22,9 @@ describe('Vals external loader data', () => {
     `<astro-island component-url="/_astro/BenchmarkViewLoader.ABC.js" props="${JSON.stringify({ benchmarkViewUrl: [0, url] }).replaceAll('"', '&quot;')}">`;
   // Origins, router and other chart views: vals-materializer.property.test.ts.
   it('rejects non-data paths and finds no URL without a loader island', () => {
-    for (const url of ['/_astro/code.js', '//other.test/a.json'])
-      expect(() => extractValsBenchmarkDataUrl(loader(url))).toThrow();
+    expect(() =>
+      extractValsBenchmarkDataUrl(loader('/_astro/code.js')),
+    ).toThrow();
     expect(
       extractValsBenchmarkDataUrl(
         '<astro-island component-url="/_astro/RsiBenchmarkView.A.js">',
@@ -147,15 +148,6 @@ describe('Vals Astro parsing', () => {
     });
   });
 
-  it('selects BenchmarkView rather than another Astro island', () => {
-    const parsed = parseValsBenchmarkPage(fixture());
-    expect(parsed?.metadata.total_models).toBe(2);
-    expect(Object.keys(parsed?.rows ?? {})).toEqual([
-      'GPT-5.6 Sol',
-      'unknown/model',
-    ]);
-  });
-
   it('ignores RSI views while preserving duplicate benchmark detection', () => {
     const rsi =
       '<astro-island component-url="/_astro/RsiBenchmarkView._8slnq0o.js" props="{}"></astro-island>';
@@ -165,12 +157,6 @@ describe('Vals Astro parsing', () => {
     );
     expect(() => parseValsBenchmarkPage(fixture() + fixture())).toThrow(
       /found 2/u,
-    );
-  });
-
-  it('fails when metadata.total_models differs from overall rows', () => {
-    expect(() => parseValsBenchmarkPage(fixture(3))).toThrow(
-      /total_models mismatch/u,
     );
   });
 
@@ -255,29 +241,8 @@ describe('Vals materialization policy', () => {
     ).toEqual(materializeVals([{ ...page, html: fixture() }], context));
   });
 
-  it('maps underscore slugs explicitly and records per-benchmark roles', () => {
-    expect(APPROVED_VALS_BENCHMARKS.corp_fin_v2).toEqual({
-      benchmarkId: 'corpfin',
-      role: 'ORGANIZER',
-    });
-    expect(APPROVED_VALS_BENCHMARKS.legal_research?.benchmarkId).toBe(
-      'legal-research',
-    );
-    expect(APPROVED_VALS_BENCHMARKS.mmlu_pro?.benchmarkId).toBe('mmlu-pro');
-    expect(APPROVED_VALS_BENCHMARKS.ioi?.role).toBe('INDEPENDENT');
-    expect(APPROVED_VALS_BENCHMARKS.emb?.role).toBe('ORGANIZER');
-    expect(APPROVED_VALS_BENCHMARKS.cyber?.role).toBe('INDEPENDENT');
-    // Terminal-Bench generations keep separate IDs.
-    expect(APPROVED_VALS_BENCHMARKS['terminal-bench-4']).toEqual({
-      benchmarkId: 'terminal-bench-4-0',
-      role: 'INDEPENDENT',
-    });
-    // 4.1 shares the organizer's metric ID so one profile has one metric.
-    expect(APPROVED_VALS_BENCHMARKS['terminal-bench-4-1']).toEqual({
-      benchmarkId: 'terminal-bench-4-1',
-      role: 'INDEPENDENT',
-      metricId: 'resolution-rate',
-    });
+  it('gives a benchmark revision its own ID', () => {
+    // Terminal-Bench 2 is not adopted.
     expect(APPROVED_VALS_BENCHMARKS['terminal-bench-2']).toBeUndefined();
     // A revision gets its own ID instead of joining the archived version.
     for (const [archived, revision] of [

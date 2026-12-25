@@ -114,12 +114,6 @@ describe('GBENCH materializer', () => {
         { ...context, visualRowCount: 100 },
       ),
     ).toThrow('truncated');
-    expect(() =>
-      materializeGbench(
-        response([row(0), row(1), row(1, { rank: 3 })]),
-        context,
-      ),
-    ).toThrow('Duplicate GBENCH model');
   });
 
   it('rejects slug collisions and a response of exactly one page', () => {

@@ -5,19 +5,27 @@ import { product } from './product-data';
 
 // Vendor-reported score/task-cost pairs are plotted per source with their
 // publisher and evidence link; vendor-vs-organizer table rows live in
-// common-benchmarks.
-for (const sourceId of [
-  'deepswe',
-  'zapier-automationbench',
-  'cursorbench',
-] as const) {
-  test(`plots vendor score and task cost pairs for ${sourceId}`, async ({
-    page,
-  }) => {
-    const series = buildAdvancedCostSeries(product, [sourceId]);
-    const points = series.flatMap((line) => line.points);
-    const point = points.find(({ sources }) => sources[0]!.reportedSourceId);
-    test.skip(!point, `${sourceId} has no vendor-reported cost pair`);
+// common-benchmarks. Pairing per source is unit tested (vendor-costs), so one
+// source that has a pair is enough here.
+test(
+  'plots a vendor score and task cost pair with its publisher',
+  { tag: '@desktop' },
+  async ({ page }) => {
+    const found = (
+      ['deepswe', 'zapier-automationbench', 'cursorbench'] as const
+    )
+      .map((sourceId) => {
+        const points = buildAdvancedCostSeries(product, [sourceId]).flatMap(
+          (line) => line.points,
+        );
+        const point = points.find(
+          ({ sources }) => sources[0]!.reportedSourceId,
+        );
+        return { sourceId, points, point };
+      })
+      .find(({ point }) => point);
+    test.skip(!found, 'no source has a vendor-reported cost pair');
+    const { sourceId, points, point } = found!;
     await page.goto('/');
     await openAdvancedCostChartWithEveryModel(page);
     await page.locator('.cost-model-overflow-trigger').click();
@@ -29,10 +37,6 @@ for (const sourceId of [
     await expect(page.locator('.advanced-cost-point')).toHaveCount(
       points.length,
     );
-    for (const line of series)
-      await expect(
-        page.locator(`.advanced-cost-point[data-series-id="${line.seriesId}"]`),
-      ).toHaveCount(line.points.length);
     const source = point!.sources[0]!;
     await page
       .locator(`.advanced-cost-point[data-profile-id="${point!.profileId}"]`)
@@ -46,5 +50,5 @@ for (const sourceId of [
     });
     await expect(link).toHaveAttribute('href', source.sourceUrl);
     await expect(link).toContainText('(vendor)');
-  });
-}
+  },
+);

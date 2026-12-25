@@ -3,7 +3,6 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import * as viewModel from '../lib/view-model';
-import * as visualization from '../lib/visualization';
 import { productFixture } from '../test/fixture';
 import { CostChart } from './cost-chart';
 import { RadarChart } from './radar-chart';
@@ -33,32 +32,15 @@ describe('chart computation', () => {
     expect(html).toContain('Show advanced effort curves');
   });
 
-  it('shares representative rows between the initial radar selection and picker', () => {
-    const representatives = vi.spyOn(viewModel, 'getRepresentativeRows');
+  it('offers the models not yet plotted in the editable radar', () => {
+    const radar = (fixedProfileIds?: string[]) =>
+      renderToStaticMarkup(
+        createElement(RadarChart, { product: productFixture, fixedProfileIds }),
+      );
 
-    const html = renderToStaticMarkup(
-      createElement(RadarChart, {
-        product: productFixture,
-      }),
+    expect(radar()).toContain('data-add-model');
+    expect(radar([productFixture.leaderboard[0]!.profileId])).not.toContain(
+      'data-add-model',
     );
-
-    expect(representatives).toHaveBeenCalledExactlyOnceWith(productFixture);
-    expect(html).toContain('Add model...');
-  });
-
-  it('shares radar coordinates between a series shape and its point markers', () => {
-    const buildPoints = vi.spyOn(visualization, 'buildRadarPoints');
-    const profileId = productFixture.leaderboard[0]!.profileId;
-
-    const html = renderToStaticMarkup(
-      createElement(RadarChart, {
-        product: productFixture,
-        fixedProfileIds: [profileId],
-      }),
-    );
-
-    expect(buildPoints).toHaveBeenCalledTimes(1);
-    expect(html).toContain('radar-area');
-    expect(html).toContain('radar-point');
   });
 });

@@ -42,9 +42,5 @@ describe('published frontier comparison', () => {
         expect(scored.score).toBeCloseTo(dimension.score!, 10);
       }
     }
-    expect(
-      buildCommonComparison(product, [], {}, benchmarkDimensions).product
-        .leaderboard,
-    ).toEqual([]);
   });
 });

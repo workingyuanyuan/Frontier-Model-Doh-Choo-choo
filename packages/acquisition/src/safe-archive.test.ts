@@ -16,23 +16,13 @@ describe('bounded archive reader', () => {
     expect(zip.text('missing.csv')).toBeUndefined();
   });
 
-  it('rejects input bytes and entry counts before expanding', () => {
-    const bytes = archive('a', 'b');
-    expect(
-      () => new AcquisitionArchive(bytes, { archiveBytes: bytes.length - 1 }),
-    ).toThrow(/byte limit/);
-    expect(() => new AcquisitionArchive(bytes, { archiveEntries: 1 })).toThrow(
-      /entry limit/,
-    );
-  });
-
-  it('rejects declared single-entry and total expansion', () => {
-    expect(
-      () =>
-        new AcquisitionArchive(archive('a'.repeat(100)), { entryBytes: 99 }),
-    ).toThrow(/expansion/);
-    expect(
-      () => new AcquisitionArchive(archive('abc', 'def'), { expandedBytes: 5 }),
-    ).toThrow(/expansion/);
+  it.each([
+    ['input bytes', { archiveBytes: 1 }, /byte limit/],
+    ['entry count', { archiveEntries: 1 }, /entry limit/],
+    ['declared entry size', { entryBytes: 2 }, /expansion/],
+    ['declared total size', { expandedBytes: 5 }, /expansion/],
+  ])('rejects excessive %s before expanding', (_limit, limits, message) => {
+    const bytes = archive('abc', 'def');
+    expect(() => new AcquisitionArchive(bytes, limits)).toThrow(message);
   });
 });

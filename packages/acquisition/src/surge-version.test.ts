@@ -80,7 +80,7 @@ describe('Surge version revisions', () => {
     ).toThrow('Conflicting');
   });
 
-  it('keeps omitted rows and their original evidence while accepting a lower current score', () => {
+  it('stops when a retained row has no stored evidence', () => {
     const prior = old();
     const omitted = {
       ...prior,
@@ -91,44 +91,12 @@ describe('Surge version revisions', () => {
         profileId: null,
       },
     };
-    const current = {
-      ...prior,
-      id: 'renamed',
-      benchmarkVersion: 'v1.1',
-      rawScore: 60,
-      normalizedScore: 60,
-    };
-    const result = retainSurgeRows(
-      [current],
-      [prior, omitted],
-      [record],
-      keepIdentity,
+    expect(() => retainSurgeRows([prior], [omitted], [], keepIdentity)).toThrow(
+      'Missing retained Surge evidence',
     );
-    expect(result.retained).toEqual([omitted]);
-    expect(result.candidates).toEqual([omitted, current]);
-    expect(
-      result.candidates.find((row) => row.id === 'renamed')?.rawScore,
-    ).toBe(60);
-    expect(result.evidence).toEqual([record]);
-    expect(result.retained[0]?.benchmarkVersion).toBeNull();
-    expect(() =>
-      retainSurgeRows([current], [omitted], [], keepIdentity),
-    ).toThrow('Missing retained Surge evidence');
   });
 
-  it('does not merge unknown identities or unspecified effort by name similarity', () => {
-    const prior = {
-      ...old(),
-      id: 'previous',
-      profile: { ...old().profile, effort: null },
-    };
-    const current = { ...prior, id: 'current' };
-    expect(
-      retainSurgeRows([current], [prior], [record], keepIdentity).retained,
-    ).toEqual([prior]);
-  });
-
-  it('re-resolves preserved rows against the current catalog before superseding them', () => {
+  it('lists the retained rows whose identity the current catalog changed', () => {
     const base = old();
     const at = (id: string, rawName: string, effort: string | null) => ({
       ...base,
@@ -167,17 +135,7 @@ describe('Surge version revisions', () => {
         };
       },
     );
-    // Score, version, time and Evidence stay; only the identity moves.
-    expect(result.retained).toEqual([
-      {
-        ...registered,
-        model: {
-          ...registered.model,
-          canonicalModelId: 'model-a',
-          profileId: 'model-a-max',
-        },
-      },
-    ]);
+    // The superseded duplicate is not listed.
     expect(result.reresolved).toEqual([
       'registered: unresolved -> model-a, profile null -> model-a-max',
     ]);

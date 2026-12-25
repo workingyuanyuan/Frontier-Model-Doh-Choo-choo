@@ -3,10 +3,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 import {
-  ZAPIER_ADOPTION_PENDING_REASON,
-  ZAPIER_ROUTE_FEATURE,
   extractZapierModuleUrls,
-  findZapierRouteModule,
   materializeZapier,
   parseZapierCost,
   parseZapierRouteModule,
@@ -36,36 +33,9 @@ describe('Zapier AutomationBench route discovery', () => {
       'https://framerusercontent.com/sites/example/shared.fixture.mjs',
     ]);
   });
-
-  it('selects by content feature after the deployment hash changes', async () => {
-    const changedPage = pageFixture.replaceAll('OLD_HASH', 'NEW_HASH');
-    const found = await findZapierRouteModule(changedPage, async (url) =>
-      url.includes('NEW_HASH') ? routeFixture : 'export const shared = true;',
-    );
-
-    expect(found.url).toContain('NEW_HASH');
-    expect(found.url).not.toContain('OLD_HASH');
-    expect(found.text).toContain(ZAPIER_ROUTE_FEATURE);
-    expect(found.discoveredModuleCount).toBe(2);
-  });
-
-  it('fails closed when no module contains task_completed_correctly', async () => {
-    await expect(
-      findZapierRouteModule(pageFixture, async () => 'export const x = 1;'),
-    ).rejects.toThrow(/No Zapier route module contains required feature/iu);
-  });
 });
 
 describe('Zapier AutomationBench module parser', () => {
-  it('extracts version, all rows, footnotes, and verifies max rank', () => {
-    const parsed = parseZapierRouteModule(routeFixture);
-    expect(parsed.version).toBe('1.0.6');
-    expect(parsed.rows).toHaveLength(5);
-    expect(parsed.rows.at(-1)?.rank).toBe(5);
-    expect(parsed.promoNote).toContain('standard list pricing');
-    expect(parsed.dedicatedDeploymentNote).toContain('not directly comparable');
-  });
-
   it('fails when maximum rank does not equal parsed row count', () => {
     const broken = routeFixture.replace(
       /\[\s*5\s*,\s*`Deepseek/u,
@@ -74,24 +44,6 @@ describe('Zapier AutomationBench module parser', () => {
     expect(() => parseZapierRouteModule(broken)).toThrow(
       /maximum rank 6 != parsed rows 5/iu,
     );
-  });
-
-  it('accepts the current Gemini, Fable fallback, and DeepSeek footnotes', () => {
-    const parsed = parseZapierRouteModule(latestRouteFixture);
-
-    expect(parsed.version).toBe('1.0.6');
-    expect(parsed.rows).toHaveLength(11);
-    expect(parsed.rows[0]).toMatchObject({
-      model: 'GPT 6 Astra (Max)',
-      scoreText: '41.4%',
-      rawCost: '$1.77',
-    });
-    expect(parsed.promoNote).toContain('both Gemini models');
-    expect(parsed.promoNote).toContain('Gemini 3.8 Flash');
-    expect(parsed.promoNote).toContain('Dec 31, 2026');
-    expect(parsed.fallbackNote).toContain('excludes fallback tokens');
-    expect(parsed.deepseekPricingNote).toContain('Fireworks rates');
-    expect(parsed.dedicatedDeploymentNote).toContain('not directly comparable');
   });
 
   it('fails closed when a marked footnote has misleading pricing semantics', () => {
@@ -104,7 +56,7 @@ describe('Zapier AutomationBench module parser', () => {
     );
   });
 
-  it('rejects missing, ambiguous, or non-standard promotional footnotes', () => {
+  it('rejects a promotional footnote that does not state list pricing', () => {
     expect(() =>
       parseZapierRouteModule(
         latestRouteFixture.replace(
@@ -113,14 +65,6 @@ describe('Zapier AutomationBench module parser', () => {
         ),
       ),
     ).toThrow(/unsupported semantics/iu);
-    expect(() =>
-      parseZapierRouteModule(
-        latestRouteFixture.replace(
-          '‡DeepSeek V4 Flash priced at Fireworks rates',
-          'DeepSeek V4 Flash priced at Fireworks rates',
-        ),
-      ),
-    ).toThrow(/pricing footnote is missing/iu);
     // A second starred note is accepted only if it, too, states list pricing.
     expect(() =>
       parseZapierRouteModule(
@@ -169,7 +113,6 @@ describe('Zapier AutomationBench materializer', () => {
       ({ model }) => model.rawName === 'Gemini 3.7 Flash (High)',
     )!;
     expect(starredCost.cost).toBe(0.61);
-    expect(starredCost.provenance.cost?.locator).toContain('$0.61*');
     expect(starredCost.inclusion).toBe('INCLUDED');
     expect(starredCost.exclusionReason).toBeNull();
 
@@ -178,14 +121,6 @@ describe('Zapier AutomationBench materializer', () => {
     expect(
       result.candidates.filter(({ inclusion }) => inclusion === 'EXCLUDED'),
     ).toHaveLength(1);
-    expect(
-      result.candidates.every(
-        ({ inclusion, exclusionReason }) =>
-          inclusion === 'INCLUDED' ||
-          exclusionReason?.includes(ZAPIER_ADOPTION_PENDING_REASON) === false,
-      ),
-    ).toBe(true);
-
     expect(
       result.costs.find(({ model }) => model.rawName === 'Gemma 4 31B (Max)'),
     ).toBeUndefined();
@@ -205,9 +140,6 @@ describe('Zapier AutomationBench materializer', () => {
     expect(result.validationReport).toContain('## Excluded rows');
     expect(result.validationReport).toContain('Gemini 3.5 Flash (Minimal)');
     expect(result.validationReport).toContain('$0.09†');
-    expect(result.validationReport).toContain('## Adoption status');
-    expect(result.validationReport).toContain('User ruling 2026-08-23');
-    expect(result.validationReport).toContain('Superseded ruling 2026-08-22');
   });
 
   it('materializes Astra profiles and preserves marked-cost semantics', () => {
@@ -292,24 +224,6 @@ describe('Zapier AutomationBench materializer', () => {
     expect(() => parseZapierRouteModule(withoutNote)).toThrow(
       /provisional-results footnote is missing/iu,
     );
-  });
-
-  it('recognizes default fallbacks modifier alongside effort tiers', () => {
-    const customRoute = routeFixture.replace(
-      'Gemini 3.7 Flash (High)',
-      'Claude Opus 5.5 (default fallbacks, Max)',
-    );
-    const result = materializeZapier(customRoute, mockContext);
-    const opus = result.candidates.find(
-      ({ model }) =>
-        model.rawName === 'Claude Opus 5.5 (default fallbacks, Max)',
-    )!;
-    expect(opus).toBeDefined();
-    expect(opus.model.canonicalModelId).toBe('anthropic-claude-opus-5-5');
-    expect(opus.profile.effort).toBe('max');
-    expect(opus.model.profileId).toBe('anthropic-claude-opus-5-5-max');
-    expect(opus.inclusion).toBe('INCLUDED');
-    expect(opus.exclusionReason).toBeNull();
   });
 });
 

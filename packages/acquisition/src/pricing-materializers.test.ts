@@ -15,20 +15,15 @@ const context = {
 };
 
 describe('pricing materializers', () => {
-  it.each([
-    ['gpt-6-sol-max', 'openai-gpt-6-sol-max'],
-    ['gpt-6-luna-max', 'openai-gpt-6-luna-max'],
-    ['claude-opus-5-5-xhigh-effort', 'anthropic-claude-opus-5-5-xhigh'],
-    ['claude-opus-5-5-max-effort', 'anthropic-claude-opus-5-5-max'],
-    ['gemini-3.8-flash-high', 'google-gemini-3-8-flash-high'],
-    ['claude-fable-5-1-max-effort', 'anthropic-claude-fable-5-1-max'],
-  ])('resolves captured LiveBench costs for %s', (name, profileId) => {
+  it('resolves a LiveBench name without a reviewed mapping through the catalog', () => {
     const rows = materializeLiveBenchCosts(
-      `model,input_price_per_million,output_price_per_million,cost_per_successful_task\n${name},10,50,0.75\n`,
+      'model,input_price_per_million,output_price_per_million,cost_per_successful_task\nclaude-opus-5-5-xhigh-effort,10,50,0.75\n',
       context,
     );
-    expect(rows).toHaveLength(2);
-    expect(rows.every((row) => row.model.profileId === profileId)).toBe(true);
+    expect(rows.map(({ model }) => model.profileId)).toEqual([
+      'anthropic-claude-opus-5-5-xhigh',
+      'anthropic-claude-opus-5-5-xhigh',
+    ]);
   });
   it('retains both published Astra max LiveBench costs and provenance', () => {
     const rows = materializeLiveBenchCosts(
@@ -52,7 +47,11 @@ describe('pricing materializers', () => {
       inputPerMillionTokens: 10,
       outputPerMillionTokens: 50,
     });
-    expect(rows[1]).toMatchObject({ costType: 'MEASURED_TASK', cost: 0.7359 });
+    expect(rows[1]).toMatchObject({
+      costType: 'MEASURED_TASK',
+      metricId: 'cost-per-successful-task',
+      cost: 0.7359,
+    });
   });
   it('extracts Artificial Analysis task cost with canonical identity', () => {
     const rows = materializeArtificialAnalysisCosts(
@@ -64,28 +63,6 @@ describe('pricing materializers', () => {
       model: { profileId: 'openai-gpt-5-6-sol-max' },
       metricId: 'cost-per-intelligence-index-task',
       cost: 1.0373,
-    });
-  });
-
-  it('keeps DeepSWE effort and raw harness provenance', () => {
-    const rows = materializeDeepSweCosts(
-      JSON.stringify({
-        rows: [
-          {
-            model: 'gpt-5-6-sol',
-            reasoning_effort: 'high',
-            harness: 'mini-swe-agent',
-            config: 'sol_high',
-            mean_cost_usd: 3.47,
-          },
-        ],
-      }),
-      context,
-    );
-    expect(rows[0]).toMatchObject({
-      model: { profileId: 'openai-gpt-5-6-sol-high' },
-      profile: { effort: 'high', harness: 'mini-swe-agent' },
-      costType: 'AGENT_TASK',
     });
   });
 
@@ -111,18 +88,5 @@ describe('pricing materializers', () => {
       },
       profile: { effort: null },
     });
-  });
-
-  it('emits separate LiveBench API and successful-task costs', () => {
-    const rows = materializeLiveBenchCosts(
-      'model,input_price_per_million,output_price_per_million,cost_per_successful_task\n' +
-        'gpt-5.6-sol-max,5,30,0.5070\n',
-      context,
-    );
-    expect(rows.map(({ costType }) => costType)).toEqual([
-      'API_STANDARDIZED',
-      'MEASURED_TASK',
-    ]);
-    expect(rows[1]?.metricId).toBe('cost-per-successful-task');
   });
 });

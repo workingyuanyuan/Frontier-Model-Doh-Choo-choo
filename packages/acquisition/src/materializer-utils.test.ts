@@ -15,24 +15,20 @@ import {
 
 describe('materializer utilities', () => {
   it.each([
-    ['Gemini 3.8 Flash', 'google-gemini-3-8-flash'],
-    ['gemini-3-8-flash', 'google-gemini-3-8-flash'],
     ['google/gemini-3.8-flash', 'google-gemini-3-8-flash'],
-    ['Claude Fable 5.1', 'anthropic-claude-fable-5-1'],
-    ['claude-fable-5-1', 'anthropic-claude-fable-5-1'],
     ['anthropic/claude-fable-5-1', 'anthropic-claude-fable-5-1'],
-  ])('resolves the captured model name %s', (name, id) => {
+    ['openai/gpt-6-astra', 'openai-gpt-6-astra'],
+    ['Claude Fable 5.0', 'anthropic-claude-fable-5'],
+  ])('resolves the reviewed alias %s', (name, id) => {
     expect(resolveCatalogModel(name!).canonicalModelId).toBe(id);
   });
   it('resolves configured new models while preserving efforts and exact version identity', () => {
-    for (const effort of ['max', 'xhigh', 'high', 'medium', 'low']) {
-      const result = resolveModel(
-        `Claude Fable 5.1 (Adaptive Reasoning, ${effort} Effort, Default Fallback)`,
+    expect(
+      resolveModel(
+        'Claude Fable 5.1 (Adaptive Reasoning, xhigh Effort, Default Fallback)',
         'artificial-analysis',
-      );
-      expect(result.canonicalModelId).toBe('anthropic-claude-fable-5-1');
-      expect(result.profileId).toContain(`-5-1-${effort}-`);
-    }
+      ).profileId,
+    ).toBe('anthropic-claude-fable-5-1-xhigh-aa-index');
     expect(
       resolveModel('Gemini 3.8 Flash (medium)', 'artificial-analysis')
         .profileId,
@@ -49,41 +45,20 @@ describe('materializer utilities', () => {
     expect(
       resolveModel('Gemini 3.5 Flash', 'artificial-analysis', 'low').profileId,
     ).toBe('google-gemini-3-5-flash-low-aa-index');
-    expect(resolveCatalogModel('Claude Fable 5').canonicalModelId).toBe(
-      'anthropic-claude-fable-5',
-    );
-    expect(resolveCatalogModel('Gemini 3.7 Flash').canonicalModelId).toBe(
-      'google-gemini-3-7-flash',
-    );
     expect(
       resolveCatalogModel('Claude Fable 5.1 with Opus 5 Fallback')
         .canonicalModelId,
     ).toBeNull();
   });
-  it.each(['GPT-6 Astra', 'GPT 6 Astra', 'gpt-6-astra', 'openai/gpt-6-astra'])(
-    'resolves the reviewed Astra catalog name %s',
-    (name) => {
-      expect(resolveCatalogModel(name).canonicalModelId).toBe(
-        'openai-gpt-6-astra',
+  it.each([
+    ['artificial-analysis', 'aa-index'],
+    ['epoch-ai', 'epoch-inspect'],
+  ] as const)(
+    'gives an Astra configuration on %s the profile suffix of its source',
+    (source, suffix) => {
+      expect(resolveModel('GPT-6 Astra (max)', source).profileId).toBe(
+        `openai-gpt-6-astra-max-${suffix}`,
       );
-    },
-  );
-
-  it.each(['artificial-analysis', 'epoch-ai'] as const)(
-    'resolves Astra configurations on %s without merging effort tiers',
-    (source) => {
-      for (const effort of [
-        'low',
-        'medium',
-        'high',
-        'xhigh',
-        'max',
-        'non-reasoning',
-      ]) {
-        const result = resolveModel(`GPT-6 Astra (${effort})`, source);
-        expect(result.canonicalModelId).toBe('openai-gpt-6-astra');
-        expect(result.profileId).toContain(`openai-gpt-6-astra-${effort}-`);
-      }
       expect(
         resolveModel('GPT-6 Astra Mini (max)', source).canonicalModelId,
       ).toBeNull();
@@ -108,36 +83,19 @@ describe('materializer utilities', () => {
     expect(normalizeSourceEffort('0.99')).toBeNull();
     expect(normalizeSourceEffort('none')).toBeNull();
   });
-
-  it('resolves the Zapier Fable 5.0 label through its reviewed catalog alias', () => {
-    expect(resolveCatalogModel('Claude Fable 5.0').canonicalModelId).toBe(
-      'anthropic-claude-fable-5',
-    );
-  });
 });
 
-describe('superseded DeepSeek builds', () => {
-  it('keeps only the current release and drops the superseded build', () => {
-    // The user decided on 2026-08-18 to keep only the current release rather
-    // than merging it with the April build under one identity. Artificial
-    // Analysis is filtered by its own release_date field instead of a slug
-    // list; LiveBench publishes no date, so its dated slugs remain the signal.
-    expect(isSupersededBuild('livebench', 'deepseek-v4-pro')).toBe(true);
-    expect(isSupersededBuild('livebench', 'deepseek-v4-flash')).toBe(true);
-    expect(
-      isSupersededBuild('artificial-analysis', 'deepseek-v4-pro-0424'),
-    ).toBe(false);
-  });
-
-  it('matches an exact superseded name without swallowing later versions', () => {
-    expect(isSupersededBuild('livebench', 'mistral-large-4')).toBe(true);
-    expect(isSupersededBuild('livebench', 'mistral-large-4-0')).toBe(false);
-    expect(isSupersededBuild('livebench', 'mistral-large-4-preview')).toBe(
-      false,
-    );
-    expect(isSupersededBuild('livebench', 'mistral-large-4.1')).toBe(false);
-    expect(isSupersededBuild('frontier-code', 'mistral-large-4')).toBe(false);
-  });
+describe('superseded builds', () => {
+  it.each(['deepseek-v4-pro', 'deepseek-v4-flash', 'mistral-large-4'])(
+    'drops the superseded LiveBench build %s',
+    (name) => {
+      // The user decided on 2026-08-18 to keep only the current release rather
+      // than merging it with the April build under one identity. Artificial
+      // Analysis is filtered by its own release_date field instead of a slug
+      // list; LiveBench publishes no date, so its dated slugs remain the signal.
+      expect(isSupersededBuild('livebench', name)).toBe(true);
+    },
+  );
 
   it('maps the dated current-release names onto the canonical id', () => {
     expect(currentBuildCanonicalId('deepseek-v4-pro-0813')).toBe(
@@ -149,13 +107,7 @@ describe('superseded DeepSeek builds', () => {
     expect(currentBuildCanonicalId('deepseek-v4-pro')).toBeNull();
   });
 
-  it('routes livebench rows through the source-aware resolver', () => {
-    expect(
-      resolveCatalogModel('deepseek-v4-pro', 'livebench').canonicalModelId,
-    ).toBeNull();
-    expect(
-      resolveCatalogModel('deepseek-v4-pro-0813', 'livebench').canonicalModelId,
-    ).toBe('deepseek-deepseek-v4-pro');
+  it('resolves a bare name on a source that dates no build', () => {
     expect(
       resolveCatalogModel('deepseek-v4-pro', 'deepswe').canonicalModelId,
     ).toBe('deepseek-deepseek-v4-pro');

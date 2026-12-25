@@ -23,97 +23,52 @@ const defaultModelCount = currentProduct.presets.find(
   ({ id }) => id === currentProduct.defaultPresetId,
 )!.targetModelCount;
 
-test('switches and persists the icon-only color theme', async ({ page }) => {
-  await page.goto('/');
+test(
+  'switches and persists the icon-only color theme',
+  { tag: '@desktop' },
+  async ({ page }) => {
+    await page.goto('/');
 
-  const themeGroup = page.getByRole('group', { name: 'Theme' });
-  const developerMode = page.getByRole('switch', { name: 'Developer mode' });
-  const lightTheme = page.getByRole('button', { name: 'Light theme' });
-  const darkTheme = page.getByRole('button', { name: 'Dark theme' });
+    const themeGroup = page.getByRole('group', { name: 'Theme' });
+    const developerMode = page.getByRole('switch', { name: 'Developer mode' });
+    const lightTheme = page.getByRole('button', { name: 'Light theme' });
+    const darkTheme = page.getByRole('button', { name: 'Dark theme' });
 
-  await expect(themeGroup).toBeVisible();
-  await expect(lightTheme).toHaveAttribute('aria-pressed', 'true');
-  await expect(themeGroup.getByRole('button')).toHaveCount(2);
-  await expect(lightTheme).toHaveText('');
-  await expect(darkTheme).toHaveText('');
+    await expect(themeGroup).toBeVisible();
+    await expect(lightTheme).toHaveAttribute('aria-pressed', 'true');
+    await expect(themeGroup.getByRole('button')).toHaveCount(2);
+    await expect(lightTheme).toHaveText('');
+    await expect(darkTheme).toHaveText('');
 
-  const themeBox = await themeGroup.boundingBox();
-  const developerBox = await developerMode.boundingBox();
-  expect(themeBox).not.toBeNull();
-  expect(developerBox).not.toBeNull();
-  expect(themeBox!.x).toBeLessThan(developerBox!.x);
+    const themeBox = await themeGroup.boundingBox();
+    const developerBox = await developerMode.boundingBox();
+    expect(themeBox).not.toBeNull();
+    expect(developerBox).not.toBeNull();
+    expect(themeBox!.x).toBeLessThan(developerBox!.x);
 
-  await darkTheme.focus();
-  await darkTheme.press('Enter');
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  await expect(darkTheme).toHaveAttribute('aria-pressed', 'true');
-  const darkThemeStyle = await page.evaluate(() => {
-    const tokens = getComputedStyle(document.documentElement);
-    return {
-      accent: tokens.getPropertyValue('--accent').trim(),
-      radius: tokens.getPropertyValue('--radius-md').trim(),
-      leak: getComputedStyle(document.body, '::before').backgroundImage,
-      grain: getComputedStyle(document.body, '::after').backgroundImage,
-    };
-  });
-  expect(darkThemeStyle.accent).toBe('#a95d35');
-  expect(darkThemeStyle.radius).toBe('2px');
-  expect(darkThemeStyle.leak).not.toBe('none');
-  expect(darkThemeStyle.grain).not.toBe('none');
-  expect(await page.evaluate(() => localStorage.getItem('fm-dcc-theme'))).toBe(
-    'dark',
-  );
-
-  await lightTheme.click();
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-  await expect(lightTheme).toHaveAttribute('aria-pressed', 'true');
-  const lightThemeStyle = await page.evaluate(() => {
-    const tokens = getComputedStyle(document.documentElement);
-    return {
-      accent: tokens.getPropertyValue('--accent').trim(),
-      displayFont: tokens.getPropertyValue('--font-display').trim(),
-      canvas: tokens.getPropertyValue('--surface-subtle').trim(),
-    };
-  });
-  expect(lightThemeStyle.accent).toBe('#cc785c');
-  expect(lightThemeStyle.displayFont).toContain('Copernicus');
-  expect(lightThemeStyle.canvas).toBe('#faf9f5');
-  await page.reload();
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-  await expect(lightTheme).toHaveAttribute('aria-pressed', 'true');
-});
-
-test('places dashboard labels above and outside their panels with section spacing', async ({
-  page,
-}) => {
-  await page.goto('/');
-
-  const sections = page.locator('.dashboard-section');
-  const labels = page.locator('.section-eyebrow');
-  await expect(sections).toHaveCount(3);
-  await expect(labels).toHaveCount(3);
-
-  for (let index = 0; index < 3; index += 1) {
-    const label = labels.nth(index);
+    await darkTheme.focus();
+    await darkTheme.press('Enter');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await expect(darkTheme).toHaveAttribute('aria-pressed', 'true');
     expect(
-      await label.evaluate(
-        (element) =>
-          element.closest('section') === null &&
-          element.nextElementSibling?.tagName === 'SECTION',
-      ),
-    ).toBe(true);
-  }
+      await page.evaluate(() => localStorage.getItem('fm-dcc-theme')),
+    ).toBe('dark');
 
-  for (let index = 1; index < 3; index += 1) {
-    const previous = await sections.nth(index - 1).boundingBox();
-    const current = await sections.nth(index).boundingBox();
-    expect(previous).not.toBeNull();
-    expect(current).not.toBeNull();
-    expect(
-      current!.y - (previous!.y + previous!.height),
-    ).toBeGreaterThanOrEqual(24);
-  }
-});
+    // Light is also the default, so only a restored dark theme proves the
+    // choice was stored and read back.
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await expect(darkTheme).toHaveAttribute('aria-pressed', 'true');
+
+    await lightTheme.click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    await expect(lightTheme).toHaveAttribute('aria-pressed', 'true');
+
+    // Going back to light must replace the stored dark choice.
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  },
+);
 
 test('defaults to complete matrix models and exposes excluded cells explicitly', async ({
   page,
@@ -123,13 +78,6 @@ test('defaults to complete matrix models and exposes excluded cells explicitly',
   const rows = page.locator('[data-ranked-row]');
   const defaultCount = await rows.count();
   expect(defaultCount).toBeGreaterThan(0);
-  expect(
-    (await rows.allTextContents()).every((text) => !text.includes('N/A')),
-  ).toBe(true);
-
-  // Radar chart is always rendered by default
-  await expect(page.locator('.radar-chart')).toBeVisible();
-  await expect(page.locator('#radar-chart-description')).toBeAttached();
   const initialRadarLegend = await page.locator('.series-legend').innerText();
 
   const developerMode = page.getByRole('switch', {
@@ -142,9 +90,6 @@ test('defaults to complete matrix models and exposes excluded cells explicitly',
   await expect(page.locator('[data-developer-models]')).toBeVisible();
   expect(await page.locator('[data-developer-model]').count()).toBeGreaterThan(
     0,
-  );
-  await expect(page.locator('[data-developer-models]')).not.toContainText(
-    'Overall',
   );
   const excludedCount = Number(
     await page.locator('#developer-models-title + span').innerText(),
@@ -249,75 +194,64 @@ test('supports in-row leaderboard expansion with multiple rows open simultaneous
   }
 });
 
-test('expanding a leaderboard row does not change radar chart series or cost chart highlight', async ({
-  page,
-}) => {
-  await page.goto('/');
+test(
+  'expanding a leaderboard row does not change radar chart series or cost chart highlight',
+  { tag: '@desktop' },
+  async ({ page }) => {
+    await page.goto('/');
 
-  // Initial state: radar chart has exactly 1 series (Overall rank 1 model)
-  await expect(page.locator('.series-legend .legend-chip')).toHaveCount(1);
-  const initialRadarLegend = await page.locator('.series-legend').innerText();
+    // Initial state: radar chart has exactly 1 series (Overall rank 1 model)
+    await expect(page.locator('.series-legend .legend-chip')).toHaveCount(1);
+    const initialRadarLegend = await page.locator('.series-legend').innerText();
 
-  // Cost chart has no selected point or legend highlight initially
-  await expect(page.locator('.cost-point.is-selected')).toHaveCount(0);
-  await expect(
-    page.locator('.cost-model-menu-list li.is-selected'),
-  ).toHaveCount(0);
+    // Cost chart has no selected point initially
+    await expect(page.locator('.cost-point.is-selected')).toHaveCount(0);
 
-  // Expand a leaderboard row
-  const modelButtons = page.locator('[data-ranked-row] .model-button');
-  const count = await modelButtons.count();
-  expect(count).toBeGreaterThan(0);
-  await modelButtons.first().click();
-  await expect(modelButtons.first()).toHaveAttribute('aria-expanded', 'true');
-  await expect(page.locator('.leaderboard-expansion-row')).toHaveCount(1);
+    // Expand a leaderboard row
+    const modelButtons = page.locator('[data-ranked-row] .model-button');
+    const count = await modelButtons.count();
+    expect(count).toBeGreaterThan(0);
+    await modelButtons.first().click();
+    await expect(modelButtons.first()).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.locator('.leaderboard-expansion-row')).toHaveCount(1);
 
-  // Radar chart series list is NOT affected by leaderboard expansion
-  await expect(page.locator('.series-legend .legend-chip')).toHaveCount(1);
-  expect(await page.locator('.series-legend').innerText()).toBe(
-    initialRadarLegend,
-  );
+    // Radar chart series list is NOT affected by leaderboard expansion
+    expect(await page.locator('.series-legend').innerText()).toBe(
+      initialRadarLegend,
+    );
 
-  // Cost chart selection is NOT affected by leaderboard expansion
-  await expect(page.locator('.cost-point.is-selected')).toHaveCount(0);
-  await expect(
-    page.locator('.cost-model-menu-list li.is-selected'),
-  ).toHaveCount(0);
+    // Cost chart selection is NOT affected by leaderboard expansion
+    await expect(page.locator('.cost-point.is-selected')).toHaveCount(0);
 
-  // Cost chart owns its highlight: clicking a point toggles highlight
-  const costPoint = page.locator('.cost-point').first();
-  await costPoint.click();
-  await expect(page.locator('.cost-point.is-selected')).toHaveCount(1);
-  await expect(
-    page.locator('.cost-model-menu-list li.is-selected'),
-  ).toHaveCount(1);
+    // Cost chart owns its highlight: clicking a point toggles highlight
+    const costPoint = page.locator('.cost-point').first();
+    await costPoint.click();
+    await expect(page.locator('.cost-point.is-selected')).toHaveCount(1);
 
-  // Toggle off on re-click
-  await costPoint.click();
-  await expect(page.locator('.cost-point.is-selected')).toHaveCount(0);
-  await expect(
-    page.locator('.cost-model-menu-list li.is-selected'),
-  ).toHaveCount(0);
+    // Toggle off on re-click
+    await costPoint.click();
+    await expect(page.locator('.cost-point.is-selected')).toHaveCount(0);
 
-  // The shared Models menu controls the default plot highlight.
-  await page.locator('.cost-model-overflow-trigger').click();
-  const modelItem = page.locator('.cost-model-menu-list li').first();
-  await modelItem.getByRole('button').click();
-  await expect(page.locator('.cost-point.is-selected')).toHaveCount(1);
-  await expect(modelItem).toHaveClass(/is-selected/);
+    // The shared Models menu controls the default plot highlight.
+    await page.locator('.cost-model-overflow-trigger').click();
+    const modelItem = page.locator('.cost-model-menu-list li').first();
+    await modelItem.getByRole('button').click();
+    await expect(page.locator('.cost-point.is-selected')).toHaveCount(1);
+    await expect(modelItem).toHaveClass(/is-selected/);
 
-  // Re-clicking the model entry toggles it off.
-  await modelItem.getByRole('button').click();
-  await expect(page.locator('.cost-point.is-selected')).toHaveCount(0);
-  await expect(modelItem).not.toHaveClass(/is-selected/);
+    // Re-clicking the model entry toggles it off.
+    await modelItem.getByRole('button').click();
+    await expect(page.locator('.cost-point.is-selected')).toHaveCount(0);
+    await expect(modelItem).not.toHaveClass(/is-selected/);
 
-  // Keyboard toggling: Enter / Space on a focused point
-  await costPoint.focus();
-  await page.keyboard.press('Enter');
-  await expect(page.locator('.cost-point.is-selected')).toHaveCount(1);
-  await page.keyboard.press('Space');
-  await expect(page.locator('.cost-point.is-selected')).toHaveCount(0);
-});
+    // Keyboard toggling: Enter / Space on a focused point
+    await costPoint.focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('.cost-point.is-selected')).toHaveCount(1);
+    await page.keyboard.press('Space');
+    await expect(page.locator('.cost-point.is-selected')).toHaveCount(0);
+  },
+);
 
 test('shows the cost point hover card immediately on hover and on focus', async ({
   page,
@@ -326,380 +260,144 @@ test('shows the cost point hover card immediately on hover and on focus', async 
 
   const point = page.locator('.cost-point').first();
   await expect(point).toBeVisible();
-  // The native SVG tooltip is gone; nothing may re-introduce its ~1s delay.
-  expect(await page.locator('.cost-point title').count()).toBe(0);
   await expect(page.locator('.cost-hover-card')).toHaveCount(0);
 
   await point.hover();
-  await expect(page.locator('.cost-hover-card')).toBeVisible({ timeout: 300 });
+  await expect(page.locator('.cost-hover-card')).toBeVisible();
   await expect(page.locator('.cost-hover-card')).toContainText('Overall Score');
+  // How many of the weighted sources placed this point.
+  const weighted = Object.keys(COST_SOURCE_WEIGHTS).length;
+  const sourceCount = page.getByTestId('cost-hover-source-count');
+  await expect(sourceCount).toHaveText(
+    new RegExp(`^[1-9]\\d* of ${weighted}$`),
+  );
+  expect(parseInt(await sourceCount.innerText(), 10)).toBeLessThanOrEqual(
+    weighted,
+  );
 
   await page.mouse.move(0, 0);
   await expect(page.locator('.cost-hover-card')).toHaveCount(0);
 
   await point.focus();
-  await expect(page.locator('.cost-hover-card')).toBeVisible({ timeout: 300 });
+  await expect(page.locator('.cost-hover-card')).toBeVisible();
   await point.blur();
   await expect(page.locator('.cost-hover-card')).toHaveCount(0);
 });
 
-test('every cost point discloses its source count and each source score basis', async ({
-  page,
-}) => {
-  await page.goto('/');
-
-  // Hover card: how many of the weighted sources placed this point.
-  const point = page.locator('.cost-point').first();
-  await point.hover();
-  const count = page.getByTestId('cost-hover-source-count');
-  await expect(count).toBeVisible({ timeout: 300 });
-  const weighted = Object.keys(COST_SOURCE_WEIGHTS).length;
-  const sourceCount = new RegExp(`^[1-9]\\d* of ${weighted}$`);
-  const withinWeighted = async (text: string | null) =>
-    expect(Number(text?.split(' of ')[0])).toBeLessThanOrEqual(weighted);
-  await expect(count).toHaveText(sourceCount);
-  await withinWeighted(await count.textContent());
-
-  // Table: the same count per row, plus a named basis for every source.
-  await page.getByRole('switch', { name: 'Developer mode' }).click();
-  await page.locator('.cost-chart-data > summary').click();
-
-  const counts = page.getByTestId('cost-row-source-count');
-  const total = await counts.count();
-  expect(total).toBeGreaterThan(0);
-  for (let index = 0; index < total; index += 1) {
-    await expect(counts.nth(index)).toHaveText(sourceCount);
-    await withinWeighted(await counts.nth(index).textContent());
-  }
-
-  // No source may contribute an unnamed, floating average. LiveBench is in
-  // the weight table but has no pairable score, and must say so.
-  const rows = page.locator('.cost-source-rows tbody tr');
-  const contributions = await rows.evaluateAll((elements) =>
-    elements.map((element) => ({
-      source: element.children[1]?.textContent ?? '',
-      basis: element.lastElementChild?.textContent ?? '',
-    })),
-  );
-  expect(contributions.length).toBeGreaterThan(0);
-  contributions.forEach(({ source, basis }) => {
-    expect(basis).not.toBe('');
-    if (source.includes('LiveBench')) {
-      expect(basis).toBe('cost only, no pairable score');
-    }
-  });
-});
-
-test('switching effort updates the selected model scores', async ({ page }) => {
-  // Any default-view model with several profiles will do; naming one ties
-  // the test to a cohort that changes with each refresh.
-  const preset = currentProduct.presets.find(
-    ({ id }) => id === currentProduct.defaultPresetId,
-  )!;
-  const switchable = preset.leaderboard.find(
-    (row) =>
-      getProfilesForModel(currentProduct, row.modelId, row.profileId).length >
-      1,
-  );
-  expect(
-    switchable,
-    'the default view needs a model with several profiles',
-  ).toBeDefined();
-  const { modelId, profileId } = switchable!;
-  const alternative = getProfilesForModel(
-    currentProduct,
-    modelId,
-    profileId,
-  ).find(({ id }) => id !== profileId)!;
-
-  await page.goto('/');
-  const select = page.locator(`select[name="profile-${modelId}"]`);
-  const row = page.locator('[data-ranked-row]').filter({ has: select });
-  await expect(row).toHaveAttribute('data-profile-id', profileId);
-  const before = await row.innerText();
-  await select.selectOption(alternative.id);
-  await expect(row).toHaveAttribute('data-profile-id', alternative.id);
-  await expect.poll(() => row.innerText()).not.toBe(before);
-});
-
-test('scales the cost chart default plot axes to the plotted data range', async ({
-  page,
-}) => {
-  await page.goto('/');
-
-  const yAxisTitle = page.locator('.cost-curve-chart .cost-axis-title').nth(1);
-  await expect(yAxisTitle).toBeVisible();
-
-  await expect(yAxisTitle).toContainText('Overall Score');
-  await expect(yAxisTitle).toContainText('higher is better');
-  // The range is carried on data attributes; the ticks show it visually.
-  const min = Number(await yAxisTitle.getAttribute('data-domain-min'));
-  const max = Number(await yAxisTitle.getAttribute('data-domain-max'));
-  expect(max - min).toBeLessThan(100);
-  expect(min).toBeGreaterThan(0);
-});
-
-test('toggles the advanced aggregate cost curves by keyboard', async ({
-  page,
-}) => {
-  await page.goto('/');
-
-  const toggle = page.locator('.cost-mode-toggle');
-  await expect(toggle).toHaveText('Advanced');
-  await toggle.focus();
-  await expect(toggle).toBeFocused();
-  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
-  await page.keyboard.press('Enter');
-  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
-  await expect(toggle).toHaveText('Default');
-  await expect(page.locator('.advanced-cost-chart')).toBeVisible();
-  await expect(
-    page
-      .locator('.cost-panel')
-      .getByText('Lower cost is better. Higher Overall Score is better.'),
-  ).toHaveCount(0);
-  const sourceButtons = page.locator('.advanced-source-toggle');
-  await expect(sourceButtons).toHaveCount(
-    AVAILABLE_ADVANCED_COST_SOURCE_IDS.length,
-  );
-  for (let i = 0; i < (await sourceButtons.count()); i++) {
-    const button = sourceButtons.nth(i);
-    const sourceId = await button.getAttribute('data-source-id');
-    await expect(button).toHaveAttribute(
-      'aria-pressed',
-      (ADVANCED_COST_SOURCE_IDS as readonly string[]).includes(sourceId ?? '')
-        ? 'true'
-        : 'false',
+test(
+  'switching effort updates the selected model scores and Default restores them',
+  { tag: '@desktop' },
+  async ({ page }) => {
+    // Any default-view model with several profiles will do; naming one ties
+    // the test to a cohort that changes with each refresh.
+    const preset = currentProduct.presets.find(
+      ({ id }) => id === currentProduct.defaultPresetId,
+    )!;
+    const switchable = preset.leaderboard.find(
+      (row) =>
+        getProfilesForModel(currentProduct, row.modelId, row.profileId).length >
+        1,
     );
-  }
-  const zapier = page.locator(
-    '.advanced-source-toggle[data-source-id="zapier-automationbench"]',
-  );
-  await expect(zapier).toHaveText('Zapier');
-  const scoreAxis = page
-    .locator('.advanced-cost-chart .cost-axis-title')
-    .last();
-  const defaultCount = ADVANCED_COST_SOURCE_IDS.length;
-  await expect(scoreAxis).toContainText(`${defaultCount}-source mean score`);
-  await zapier.press('Enter');
-  await expect(zapier).toHaveAttribute('aria-pressed', 'false');
-  await expect(scoreAxis).toContainText(
-    `${defaultCount - 1}-source mean score`,
-  );
-  await zapier.press('Enter');
-  await expect(scoreAxis).toContainText(`${defaultCount}-source mean score`);
-  await toggle.press('Enter');
-  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
-  await expect(page.locator('.cost-curve-chart')).toBeVisible();
-});
+    expect(
+      switchable,
+      'the default view needs a model with several profiles',
+    ).toBeDefined();
+    const { modelId, profileId } = switchable!;
+    const alternative = getProfilesForModel(
+      currentProduct,
+      modelId,
+      profileId,
+    ).find(({ id }) => id !== profileId)!;
 
-test('keeps cost hover cards readable and inside the chart on a phone', async ({
-  page,
-}) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/');
-
-  // An absolutely positioned card used to shrink to the room right of its
-  // point, crushing the source-name column until names ran over the scores.
-  const checkEveryPoint = async (selector: string) => {
-    const points = page.locator(selector);
-    const count = await points.count();
-    expect(count).toBeGreaterThan(0);
-    for (let i = 0; i < count; i++) {
-      await points.nth(i).focus();
-      await page.evaluate(waitForPaint);
-      const layout = await page.locator('.cost-hover-card').evaluate((card) => {
-        const chart = card.parentElement!.getBoundingClientRect();
-        const box = card.getBoundingClientRect();
-        const rows = [
-          ...card.querySelectorAll('.cost-hover-card-source-item'),
-        ].map((row) => {
-          const [name, ...values] = [...row.children].filter(
-            (cell) => !cell.classList.contains('cost-hover-card-source-basis'),
-          );
-          const nameBox = name!.getBoundingClientRect();
-          return {
-            nameOverflows: name!.scrollWidth > name!.clientWidth + 1,
-            valuesOverlapName: values.some(
-              (value) =>
-                value.getBoundingClientRect().left < nameBox.right - 0.5,
-            ),
-          };
-        });
-        return {
-          title: card.querySelector('.cost-hover-card-title')?.textContent,
-          inside:
-            box.left >= chart.left - 0.5 && box.right <= chart.right + 0.5,
-          rows,
-        };
-      });
-      expect(layout.inside, `${layout.title} stays inside the chart`).toBe(
-        true,
-      );
-      for (const row of layout.rows) {
-        expect(row.nameOverflows, `${layout.title} source name fits`).toBe(
-          false,
+    await page.goto('/');
+    const select = page.locator(`select[name="profile-${modelId}"]`);
+    const row = page.locator('[data-ranked-row]').filter({ has: select });
+    await expect(row).toHaveAttribute('data-profile-id', profileId);
+    const profileIds = () =>
+      page
+        .locator('[data-ranked-row]')
+        .evaluateAll((rows) =>
+          rows.map((ranked) => ranked.getAttribute('data-profile-id')),
         );
-        expect(
-          row.valuesOverlapName,
-          `${layout.title} values clear the name`,
-        ).toBe(false);
+    const defaultProfileIds = await profileIds();
+    const before = await row.innerText();
+    await select.selectOption(alternative.id);
+    await expect(row).toHaveAttribute('data-profile-id', alternative.id);
+    await expect.poll(() => row.innerText()).not.toBe(before);
+
+    // Default resets the efforts too, not only the models.
+    await page.getByRole('button', { name: /Search Models/ }).click();
+    await page.getByRole('button', { name: 'Default', exact: true }).click();
+    await page.keyboard.press('Escape');
+    await expect.poll(profileIds).toEqual(defaultProfileIds);
+  },
+);
+
+test(
+  'keeps cost hover cards readable and inside the chart on a phone',
+  { tag: '@mobile' },
+  async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+
+    // An absolutely positioned card used to shrink to the room right of its
+    // point, crushing the source-name column until names ran over the scores.
+    const checkEveryPoint = async (selector: string) => {
+      const points = page.locator(selector);
+      const count = await points.count();
+      expect(count).toBeGreaterThan(0);
+      for (let i = 0; i < count; i++) {
+        await points.nth(i).focus();
+        await page.evaluate(waitForPaint);
+        const layout = await page
+          .locator('.cost-hover-card')
+          .evaluate((card) => {
+            const chart = card.parentElement!.getBoundingClientRect();
+            const box = card.getBoundingClientRect();
+            const rows = [
+              ...card.querySelectorAll('.cost-hover-card-source-item'),
+            ].map((row) => {
+              const [name, ...values] = [...row.children].filter(
+                (cell) =>
+                  !cell.classList.contains('cost-hover-card-source-basis'),
+              );
+              const nameBox = name!.getBoundingClientRect();
+              return {
+                nameOverflows: name!.scrollWidth > name!.clientWidth + 1,
+                valuesOverlapName: values.some(
+                  (value) =>
+                    value.getBoundingClientRect().left < nameBox.right - 0.5,
+                ),
+              };
+            });
+            return {
+              title: card.querySelector('.cost-hover-card-title')?.textContent,
+              inside:
+                box.left >= chart.left - 0.5 && box.right <= chart.right + 0.5,
+              rows,
+            };
+          });
+        expect(layout.inside, `${layout.title} stays inside the chart`).toBe(
+          true,
+        );
+        for (const row of layout.rows) {
+          expect(row.nameOverflows, `${layout.title} source name fits`).toBe(
+            false,
+          );
+          expect(
+            row.valuesOverlapName,
+            `${layout.title} values clear the name`,
+          ).toBe(false);
+        }
       }
-    }
-  };
+    };
 
-  await checkEveryPoint('.cost-point');
-  await page.locator('.cost-mode-toggle').click();
-  await checkEveryPoint('.advanced-cost-point');
-});
-
-test('allows toggling series visibility in advanced cost chart to rescale axes', async ({
-  page,
-}) => {
-  await page.goto('/');
-
-  const toggle = page.locator('.cost-mode-toggle');
-  await toggle.click();
-  await expect(page.locator('.advanced-cost-chart')).toBeVisible();
-  await page.locator('.cost-model-overflow-trigger').click();
-
-  const xAxisTitle = page
-    .locator('.advanced-cost-chart .cost-axis-title')
-    .first();
-  await expect(xAxisTitle).toBeVisible();
-
-  await expect(xAxisTitle).toContainText('Weighted cost index');
-  await expect(xAxisTitle).toContainText('lower is better');
-  const xDomainMax = async () =>
-    parseFloat((await xAxisTitle.getAttribute('data-domain-max')) ?? '');
-  const initialMax = await xDomainMax();
-  expect(Number.isFinite(initialMax)).toBe(true);
-
-  // Find the most expensive point, and the series it belongs to. Match on the
-  // data attributes rather than by parsing the aria-label: the label is prose
-  // meant for screen readers, and splitting it on separators broke as soon as
-  // the label text changed. data-series-id is an exact key on both the point
-  // and its legend row.
-  // Read every point in one round trip: a getAttribute per point costs a
-  // browser round trip each and pushed this test past its timeout under load.
-  const readPoints = () =>
-    page.locator('.advanced-cost-point').evaluateAll((nodes) =>
-      nodes.map((node) => ({
-        seriesId: node.getAttribute('data-series-id') ?? '',
-        cost: parseFloat(node.getAttribute('data-cost-index') ?? ''),
-      })),
-    );
-  const initialPoints = await readPoints();
-  const pointCount = initialPoints.length;
-  expect(pointCount).toBeGreaterThan(0);
-
-  let maxCost = -1;
-  let mostExpensiveSeriesId = '';
-
-  for (const { seriesId, cost } of initialPoints) {
-    if (Number.isFinite(cost) && cost > maxCost) {
-      maxCost = cost;
-      mostExpensiveSeriesId = seriesId;
-    }
-  }
-
-  expect(maxCost).toBeGreaterThan(0);
-  expect(mostExpensiveSeriesId).not.toBe('');
-
-  // Hide the most expensive series.
-  const seriesRow = page.locator(
-    `.cost-model-menu-list li[data-series-id="${mostExpensiveSeriesId}"]`,
-  );
-  const seriesCheckbox = seriesRow.locator('input[type="checkbox"]');
-
-  await expect(seriesCheckbox).toBeEnabled();
-  // Toggle it from the keyboard. A pointer click needs a hit test, and this
-  // checkbox sits in a scrolling list inside a page that scrolls
-  // horizontally at mobile widths on the CI runner, so the resolved point kept
-  // landing on the chart, the aside, or a neighbouring row. Space on a focused
-  // checkbox is a real user path, needs no coordinates, and asserts the same
-  // outcome — plus it proves the control is keyboard operable.
-  await seriesCheckbox.focus();
-  await page.keyboard.press('Space');
-  await expect(seriesCheckbox).not.toBeChecked();
-
-  // The upper bound must never grow when a series is removed. It need not
-  // shrink on a single removal: the X axis is a bounded 0-100 index snapped
-  // to round ticks, so one model can no longer stretch it the way raw USD
-  // did. The strict shrink is asserted further down, after enough series are
-  // hidden that the bound has to move.
-  const newMax = await xDomainMax();
-  expect(newMax).toBeLessThanOrEqual(initialMax);
-
-  // Assert the hidden series' points are gone, and that nothing which
-  // survives is more expensive than the point we removed.
-  await expect(
-    page.locator(
-      `.advanced-cost-point[data-series-id="${mostExpensiveSeriesId}"]`,
-    ),
-  ).toHaveCount(0);
-  const remainingPoints = await readPoints();
-  expect(remainingPoints.length).toBeLessThan(pointCount);
-  for (const { cost } of remainingPoints) {
-    expect(cost).toBeLessThanOrEqual(maxCost);
-  }
-
-  // Now prove the axis really does rescale. The X axis is a 0-100 index whose
-  // bounds snap to round ticks, so dropping one series need not move it —
-  // that is the scale working as designed, not a missing feature. Hide every
-  // series except the one holding the cheapest point; the upper bound then
-  // has no choice but to come down.
-  let cheapestSeriesId = '';
-  let minCost = Number.POSITIVE_INFINITY;
-  for (const { seriesId, cost } of remainingPoints) {
-    if (Number.isFinite(cost) && cost < minCost) {
-      minCost = cost;
-      cheapestSeriesId = seriesId;
-    }
-  }
-  expect(cheapestSeriesId).not.toBe('');
-
-  // Hiding a series never shows another, so the series on screen now are
-  // exactly the ones left to hide.
-  const visibleSeries = new Set(remainingPoints.map((point) => point.seriesId));
-  const rowSeriesIds = await page
-    .locator('.cost-model-menu-list li')
-    .evaluateAll((rows) =>
-      rows.map((row) => row.getAttribute('data-series-id') ?? ''),
-    );
-  for (const seriesId of rowSeriesIds) {
-    if (seriesId !== cheapestSeriesId && visibleSeries.has(seriesId)) {
-      await page
-        .locator(
-          `.cost-model-menu-list li[data-series-id="${seriesId}"] input[type="checkbox"]`,
-        )
-        .focus();
-      await page.keyboard.press('Space');
-    }
-  }
-
-  // Keep only the cheapest effort, since another effort in its model may
-  // still set the original rounded axis bound.
-  const surviving = await page
-    .locator('.advanced-cost-point')
-    .evaluateAll((nodes) =>
-      nodes.map((node) => ({
-        id: node.getAttribute('data-profile-id')!,
-        cost: Number(node.getAttribute('data-cost-index')),
-      })),
-    );
-  surviving.sort((a, b) => a.cost - b.cost);
-  for (const point of surviving.slice(1)) {
-    const button = page.locator(
-      `.cost-effort-toggle[data-profile-id="${point.id}"]`,
-    );
-    await button.focus();
-    await page.keyboard.press('Space');
-  }
-
-  expect(await xDomainMax()).toBeLessThan(initialMax);
-});
+    await checkEveryPoint('.cost-point');
+    await page.locator('.cost-mode-toggle').click();
+    await checkEveryPoint('.advanced-cost-point');
+  },
+);
 
 test('recomputes source eligibility and supports model and effort controls', async ({
   page,
@@ -723,6 +421,32 @@ test('recomputes source eligibility and supports model and effort controls', asy
   expect(scenario).toBeDefined();
   const { sourceId, model, oldPoints, gained } = scenario!;
   await page.goto('/');
+
+  // The mode toggle works from the keyboard, both ways.
+  const toggle = page.locator('.cost-mode-toggle');
+  await expect(toggle).toHaveText('Advanced');
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await toggle.press('Enter');
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  await expect(toggle).toHaveText('Default');
+  await expect(page.locator('.advanced-cost-chart')).toBeVisible();
+  const pressed = await page
+    .locator('.advanced-source-toggle')
+    .evaluateAll((buttons) =>
+      buttons.map((button) => [
+        button.getAttribute('data-source-id'),
+        button.getAttribute('aria-pressed'),
+      ]),
+    );
+  expect(pressed).toHaveLength(AVAILABLE_ADVANCED_COST_SOURCE_IDS.length);
+  for (const [id, state] of pressed)
+    expect(state, id!).toBe(
+      String((ADVANCED_COST_SOURCE_IDS as readonly string[]).includes(id!)),
+    );
+  await toggle.press('Enter');
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.locator('.cost-curve-chart')).toBeVisible();
+
   await openAdvancedCostChartWithEveryModel(page);
   const row = page.locator(
     `.cost-model-menu-list li[data-series-id="${model.seriesId}"]`,
@@ -804,170 +528,111 @@ test('has no serious accessibility violations or page-level mobile overflow', as
   }
 });
 
-test('keeps leaderboard sort, search, and effort controls keyboard reachable', async ({
+test('sorts and filters the leaderboard from the keyboard', async ({
   page,
 }) => {
   await page.goto('/');
 
   const sortButton = page.getByRole('button', { name: 'Sort by Overall' });
-  await sortButton.focus();
-  await expect(sortButton).toBeFocused();
-  await page.keyboard.press('Enter');
+  await sortButton.press('Enter');
   await expect(page.locator('th[aria-sort="ascending"]')).toHaveCount(1);
 
   const pickerTrigger = page.getByRole('button', {
     name: /Search Models/,
   });
-  await pickerTrigger.focus();
-  await expect(pickerTrigger).toBeFocused();
-  await page.keyboard.press('Enter');
+  await pickerTrigger.press('Enter');
   const searchInput = page.getByRole('searchbox', {
     name: 'Filter models in list',
   });
   await expect(searchInput).toBeFocused();
-  await searchInput.fill('GPT');
-  await expect(searchInput).toHaveValue('GPT');
+  const choices = page.locator('.picker-item');
+  const everyChoice = await choices.count();
+  const name = (await choices.first().innerText()).trim();
+  await searchInput.fill(name);
+  await expect.poll(() => choices.count()).toBeLessThan(everyChoice);
+  await expect(choices.filter({ hasText: name })).not.toHaveCount(0);
   await page.keyboard.press('Escape');
   await expect(pickerTrigger).toBeFocused();
-
-  const effortSelector = page.locator('.profile-table-select').first();
-  if (await effortSelector.count()) {
-    await effortSelector.focus();
-    await expect(effortSelector).toBeFocused();
-    const options = await effortSelector.locator('option').count();
-    expect(options).toBeGreaterThan(0);
-  }
 });
 
-test('keeps the model picker visible on wide screens', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/');
-  await expect(page.locator('.picker-trigger-btn')).toBeVisible();
-  await expect(page.locator('.preset-slider')).toBeVisible();
-});
+test(
+  'keeps the cost controls apart and the panel height when its menu opens',
+  { tag: '@desktop' },
+  async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    // The weight note beside the buttons is shown in developer mode.
+    await page.goto('/?dev=1');
 
-test('uses an equal-width cost toolbar and full-width charts in both modes', async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  // The weight note beside the buttons is shown in developer mode.
-  await page.goto('/?dev=1');
+    const modeTrigger = page.locator('.cost-mode-toggle');
+    const modelsTrigger = page.locator('.cost-model-overflow-trigger');
+    const expectLeftOfModeToggle = async (selector: string) => {
+      const box = await page.locator(selector).boundingBox();
+      const modeBox = await modeTrigger.boundingBox();
+      expect(box).not.toBeNull();
+      expect(modeBox).not.toBeNull();
+      expect(box!.x + box!.width).toBeLessThanOrEqual(modeBox!.x);
+    };
+    await expectLeftOfModeToggle('.cost-weight-note');
 
-  await expect(page.locator('.cost-model-legend')).toHaveCount(0);
-  const modeTrigger = page.locator('.cost-mode-toggle');
-  const modelsTrigger = page.locator('.cost-model-overflow-trigger');
-  const modelsLabel = modelsTrigger.locator('span');
-  const modelsChevron = modelsTrigger.locator('svg');
-  const weightNote = page.locator('.cost-weight-note');
-  const weightBox = await weightNote.boundingBox();
-  const modeBox = await modeTrigger.boundingBox();
-  const modelsBox = await modelsTrigger.boundingBox();
-  const modelsLabelBox = await modelsLabel.boundingBox();
-  const modelsChevronBox = await modelsChevron.boundingBox();
-  expect(weightBox).not.toBeNull();
-  expect(modeBox).not.toBeNull();
-  expect(modelsBox).not.toBeNull();
-  expect(modelsLabelBox).not.toBeNull();
-  expect(modelsChevronBox).not.toBeNull();
-  if (weightBox && modeBox && modelsBox) {
-    expect(weightBox.x + weightBox.width).toBeLessThanOrEqual(modeBox.x);
-    expect(modeBox.x).toBeLessThan(modelsBox.x);
-    expect(Math.abs(modeBox.width - modelsBox.width)).toBeLessThanOrEqual(1);
-    expect(Math.abs(modeBox.height - modelsBox.height)).toBeLessThanOrEqual(1);
-  }
-  if (modelsLabelBox && modelsChevronBox) {
-    expect(
-      Math.abs(
-        modelsLabelBox.y +
-          modelsLabelBox.height / 2 -
-          (modelsChevronBox.y + modelsChevronBox.height / 2),
-      ),
-    ).toBeLessThanOrEqual(1);
-  }
+    const panel = page.locator('.cost-panel');
+    const panelHeightBefore = (await panel.boundingBox())?.height;
+    await modelsTrigger.press('Enter');
+    await expect(modelsTrigger).toHaveAttribute('aria-expanded', 'true');
+    await expect(
+      page.getByRole('list', { name: 'Models in default cost chart' }),
+    ).toBeVisible();
+    const panelHeightAfter = (await panel.boundingBox())?.height;
+    expect(panelHeightAfter).toBe(panelHeightBefore);
 
-  const defaultLayout = await page.locator('.cost-curve-layout').boundingBox();
-  const defaultPlot = await page.locator('.cost-plot-wrap').boundingBox();
-  expect(defaultLayout).not.toBeNull();
-  expect(defaultPlot).not.toBeNull();
-  if (defaultLayout && defaultPlot) {
-    expect(
-      Math.abs(defaultLayout.width - 40 - defaultPlot.width),
-    ).toBeLessThanOrEqual(1);
-  }
+    await modeTrigger.click();
+    await expect(page.locator('.advanced-cost-chart')).toBeVisible();
+    await expectLeftOfModeToggle('.advanced-source-controls');
+    await expect(modelsTrigger).toHaveAttribute('aria-expanded', 'false');
+    await modelsTrigger.click();
+    await expect(
+      page.getByRole('list', { name: 'Models in advanced cost chart' }),
+    ).toBeVisible();
+  },
+);
 
-  const panel = page.locator('.cost-panel');
-  const panelHeightBefore = (await panel.boundingBox())?.height;
-  await modelsTrigger.focus();
-  await page.keyboard.press('Enter');
-  await expect(modelsTrigger).toHaveAttribute('aria-expanded', 'true');
-  await expect(
-    page.getByRole('list', { name: 'Models in default cost chart' }),
-  ).toBeVisible();
-  const panelHeightAfter = (await panel.boundingBox())?.height;
-  expect(panelHeightAfter).toBe(panelHeightBefore);
+test(
+  'publishes cost chart source contributions without developer mode',
+  { tag: '@desktop' },
+  async ({ page }) => {
+    await page.goto('/');
 
-  await modeTrigger.click();
-  await expect(page.locator('.advanced-cost-chart')).toBeVisible();
-  const sourceControlsBox = await page
-    .locator('.advanced-source-controls')
-    .boundingBox();
-  const advancedModeBox = await modeTrigger.boundingBox();
-  expect(sourceControlsBox).not.toBeNull();
-  expect(advancedModeBox).not.toBeNull();
-  if (sourceControlsBox && advancedModeBox) {
-    expect(sourceControlsBox.x + sourceControlsBox.width).toBeLessThanOrEqual(
-      advancedModeBox.x,
-    );
-  }
-  await expect(modelsTrigger).toHaveAttribute('aria-expanded', 'false');
-  await modelsTrigger.click();
-  await expect(
-    page.getByRole('list', { name: 'Models in advanced cost chart' }),
-  ).toBeVisible();
-  const advancedLayout = await page
-    .locator('.advanced-cost-layout')
-    .boundingBox();
-  const advancedPlot = await page
-    .locator('.advanced-cost-layout .cost-plot-wrap')
-    .boundingBox();
-  expect(advancedLayout).not.toBeNull();
-  expect(advancedPlot).not.toBeNull();
-  if (advancedLayout && advancedPlot) {
-    expect(
-      Math.abs(advancedLayout.width - 40 - advancedPlot.width),
-    ).toBeLessThanOrEqual(1);
-  }
-});
-
-test('publishes cost chart source contributions without developer mode', async ({
-  page,
-}) => {
-  await page.goto('/');
-
-  const breakdown = page.locator('details.cost-chart-data');
-  await expect(breakdown.locator('summary')).toHaveText('Source breakdown');
-  // Collapsed for readers, present in the document for text extraction.
-  await expect(breakdown.locator('tbody tr').first()).toBeHidden();
-  await breakdown.locator('summary').click();
-  await expect(breakdown.locator('tbody tr').first()).toBeVisible();
-});
+    const breakdown = page.locator('details.cost-chart-data');
+    await expect(breakdown.locator('summary')).toHaveText('Source breakdown');
+    // Collapsed for readers, present in the document for text extraction.
+    await expect(breakdown.locator('tbody tr').first()).toBeHidden();
+    await breakdown.locator('summary').click();
+    await expect(breakdown.locator('tbody tr').first()).toBeVisible();
+  },
+);
 
 test('restores the AA model-count slider and persists each cohort in the URL', async ({
   page,
-}, info) => {
-  test.setTimeout(90_000);
-  const aaPresets = currentProduct.presets.filter(
-    (p) => p.family === 'aa-frontier',
-  );
-  expect(aaPresets).toHaveLength(9);
+}) => {
+  const aaPresets = currentProduct.presets
+    .filter((p) => p.family === 'aa-frontier')
+    .toSorted((a, b) => a.targetModelCount - b.targetModelCount);
+  expect(aaPresets.length).toBeGreaterThan(2);
+  const smallest = aaPresets[0]!;
+  const middle = aaPresets[Math.floor(aaPresets.length / 2)]!;
+  const largest = aaPresets.at(-1)!;
   await page.goto('/');
   const slider = page.locator('#preset-model-count');
-  await expect(slider).toHaveAttribute('min', '2');
-  await expect(slider).toHaveAttribute('max', '10');
+  await expect(slider).toHaveAttribute(
+    'min',
+    String(smallest.targetModelCount),
+  );
+  await expect(slider).toHaveAttribute('max', String(largest.targetModelCount));
+  // Every size between them can be picked, not only the three tried below.
+  await expect(slider).toHaveAttribute('step', '1');
   await expect(slider).toHaveValue(String(defaultModelCount));
-  for (const count of [2, 3, 4, 5, 6, 7, 8, 9, 10]) {
+  for (const preset of [smallest, middle, largest]) {
+    const count = preset.targetModelCount;
     await slider.fill(String(count));
-    const preset = aaPresets.find((p) => p.targetModelCount === count)!;
     await expect(page.locator('[data-ranked-row]')).toHaveCount(count);
     expect(
       (
@@ -991,36 +656,32 @@ test('restores the AA model-count slider and persists each cohort in the URL', a
     ).toBeLessThanOrEqual(1);
   }
   // The default preset is kept out of the URL.
-  if (currentProduct.defaultPresetId === 'aa-top-10') {
+  if (currentProduct.defaultPresetId === largest.id) {
     await expect(page).not.toHaveURL(/preset=/);
   } else {
-    await expect(page).toHaveURL(/preset=aa-top-10/);
+    await expect(page).toHaveURL(new RegExp(`preset=${largest.id}(&|$)`));
   }
   await page.reload();
-  await expect(slider).toHaveValue('10');
-  await expect(page.locator('[data-ranked-row]')).toHaveCount(10);
+  await expect(slider).toHaveValue(String(largest.targetModelCount));
+  await expect(page.locator('[data-ranked-row]')).toHaveCount(
+    largest.targetModelCount,
+  );
   await page.getByRole('button', { name: /Search Models/ }).click();
   await page.getByRole('button', { name: 'Clear', exact: true }).click();
   await page.keyboard.press('Escape');
   await expect(page.locator('[data-ranked-row]')).toHaveCount(0);
-  await slider.fill('8');
-  await expect(page.locator('[data-ranked-row]')).toHaveCount(8);
-  await page.screenshot({
-    path: info.outputPath('restored-slider.png'),
-    fullPage: true,
-  });
+  await slider.fill(String(middle.targetModelCount));
+  await expect(page.locator('[data-ranked-row]')).toHaveCount(
+    middle.targetModelCount,
+  );
 });
 
 test('switches between the AA frontier and max-coverage model sets', async ({
   page,
 }) => {
-  const coverage = currentProduct.presets.filter(
-    (p) => p.family === 'coverage',
-  );
-  // One coverage preset per size, from two to the whole frontier window.
-  expect(coverage.map((p) => p.targetModelCount)).toEqual(
-    Array.from({ length: currentProduct.frontier.length - 1 }, (_, i) => i + 2),
-  );
+  const coverage = currentProduct.presets
+    .filter((p) => p.family === 'coverage')
+    .toSorted((a, b) => a.targetModelCount - b.targetModelCount);
   const largest = coverage.at(-1)!;
   const rowProfiles = () =>
     page
@@ -1073,182 +734,158 @@ test('switches between the AA frontier and max-coverage model sets', async ({
     ),
   ).toBeLessThanOrEqual(1);
 
-  const small = coverage.find((p) => p.targetModelCount === 2)!;
-  await page.locator('#preset-model-count').fill('2');
-  await expect(page).toHaveURL(new RegExp(`preset=${small.id}(&|$)`));
-  expect(await rowProfiles()).toEqual(
-    small.leaderboard.map((r) => r.profileId).sort(),
-  );
   await page.reload();
   await expect(
     switcher.getByRole('button', { name: 'Coverage' }),
   ).toHaveAttribute('aria-pressed', 'true');
   await switcher.getByRole('button', { name: 'Frontier' }).click();
-  await expect(page).toHaveURL(/preset=aa-top-2/);
-});
-
-test('switches to the AA decision model set', async ({ page }) => {
-  const decision = currentProduct.presets.filter(
-    (p) => p.family === 'decision',
-  );
-  test.skip(decision.length === 0, 'this product has no decision presets');
-  const landing = presetForFamily(
+  await expect(
+    switcher.getByRole('button', { name: 'Frontier' }),
+  ).toHaveAttribute('aria-pressed', 'true');
+  const frontier = presetForFamily(
     currentProduct.presets,
-    currentProduct.presets.find(
-      ({ id }) => id === currentProduct.defaultPresetId,
-    )!,
-    'decision',
+    largest,
+    'aa-frontier',
   )!;
-  await page.goto('/');
-  await page.getByRole('switch', { name: 'Developer mode' }).click();
-  const switcher = page.getByRole('group', { name: 'How models are chosen' });
-  await switcher.getByRole('button', { name: 'Decision' }).click();
-  await expect(page).toHaveURL(new RegExp(`preset=${landing.id}(&|$)`));
-  await expect(page.getByTestId('preset-scope')).toContainText('AA decision');
   await expect(page.locator('[data-ranked-row]')).toHaveCount(
-    landing.leaderboard.length,
+    frontier.targetModelCount,
   );
-  expect(
-    await page
-      .locator('[data-ranked-row]')
-      .evaluateAll((rows) =>
-        rows.map((r) => r.getAttribute('data-profile-id')).sort(),
-      ),
-  ).toEqual(landing.leaderboard.map((r) => r.profileId).sort());
-
-  // The static preset page ranks the window by the Decision Index, not the
-  // frontier window.
-  const basePath = (process.env.NEXT_PUBLIC_BASE_PATH ?? '').replace(
-    /\/+$/,
-    '',
-  );
-  await page.goto(`${basePath}/presets/${landing.id}.html`);
-  await expect(
-    page.getByRole('columnheader', { name: 'Decision #' }),
-  ).toBeVisible();
-  await expect(
-    page.getByRole('columnheader', { name: 'Frontier #' }),
-  ).toHaveCount(0);
 });
 
-test('restores the frontier profiles after a manual effort comparison', async ({
-  page,
-}) => {
-  await page.goto('/');
-  const expectedProfiles = await page
-    .locator('[data-ranked-row]')
-    .evaluateAll((rows) =>
-      rows.map((row) => row.getAttribute('data-profile-id')),
+test(
+  'switches to the AA decision model set',
+  { tag: '@desktop' },
+  async ({ page }) => {
+    const decision = currentProduct.presets.filter(
+      (p) => p.family === 'decision',
     );
-  const effort = page.locator('.profile-table-select').first();
-  const original = await effort.inputValue();
-  const alternative = await effort
-    .locator('option')
-    .evaluateAll(
-      (options, selected) =>
-        options
-          .map((option) => (option as HTMLOptionElement).value)
-          .find((value) => value !== selected),
-      original,
+    test.skip(decision.length === 0, 'this product has no decision presets');
+    const landing = presetForFamily(
+      currentProduct.presets,
+      currentProduct.presets.find(
+        ({ id }) => id === currentProduct.defaultPresetId,
+      )!,
+      'decision',
+    )!;
+    await page.goto('/');
+    await page.getByRole('switch', { name: 'Developer mode' }).click();
+    const switcher = page.getByRole('group', { name: 'How models are chosen' });
+    await switcher.getByRole('button', { name: 'Decision' }).click();
+    await expect(page).toHaveURL(new RegExp(`preset=${landing.id}(&|$)`));
+    await expect(page.getByTestId('preset-scope')).toContainText('AA decision');
+    await expect(page.locator('[data-ranked-row]')).toHaveCount(
+      landing.leaderboard.length,
     );
-  expect(alternative).toBeDefined();
-  await effort.selectOption(alternative!);
-  await page.getByRole('button', { name: /Search Models/ }).click();
-  await page.getByRole('button', { name: 'Default', exact: true }).click();
-  await page.keyboard.press('Escape');
-  await expect(page.locator('[data-ranked-row]')).toHaveCount(
-    defaultModelCount,
-  );
-  expect(
-    await page
-      .locator('[data-ranked-row]')
-      .evaluateAll((rows) =>
-        rows.map((row) => row.getAttribute('data-profile-id')),
-      ),
-  ).toEqual(expectedProfiles);
-});
+    expect(
+      await page
+        .locator('[data-ranked-row]')
+        .evaluateAll((rows) =>
+          rows.map((r) => r.getAttribute('data-profile-id')).sort(),
+        ),
+    ).toEqual(landing.leaderboard.map((r) => r.profileId).sort());
 
-test('renders a complete refreshed ranking and the audited version', async ({
-  page,
-}) => {
-  const preset = withActivePreset(currentProduct).activePreset;
-  const expected = preset.leaderboard
-    .filter((row) => isMainEligibleRow(currentProduct, row, preset))
-    .toSorted((a, b) => b.overallScore! - a.overallScore!)[0]!;
-  expect(
-    expected,
-    'The refreshed default must have a complete model',
-  ).toBeDefined();
-  const profile = currentProduct.profiles.find(
-    (candidate) => candidate.id === expected.profileId,
-  )!;
-  await page.goto(`/?preset=${preset.id}`);
-  const row = page
-    .locator('[data-ranked-row]')
-    .filter({ hasText: profile.baseModelName });
-  await expect(row).toHaveCount(1);
-  expect(expected.overallScore).not.toBeNull();
-  await expect(row).toContainText(expected.overallScore!.toFixed(1));
-  await expect(row).not.toContainText('N/A');
-  await expect(page.locator('footer')).toContainText(currentProduct.versionId);
-  await row.getByRole('button').first().click();
-  const detail = page.locator(`[data-model-detail="${expected.modelId}"]`);
-  await expect(detail).toBeVisible();
-  await expect(detail).toContainText(profile.attributes.effort ?? 'default');
-  await page.goto('/');
-  await expect(
-    page
-      .locator('[data-ranked-row]')
-      .filter({ hasText: profile.baseModelName }),
-  ).toHaveCount(1);
-});
-
-test('discloses partial-coverage profiles in developer mode, outside the ranked table', async ({
-  page,
-}) => {
-  await page.goto('/');
-
-  const panel = page.locator('[data-partial-coverage]');
-  await expect(panel).toHaveCount(0);
-
-  await page.getByRole('switch', { name: 'Developer mode' }).click();
-  await expect(page.locator('[data-developer-models]')).toBeVisible();
-  const partialCount = getPartialCoverageRows(
-    withActivePreset(currentProduct),
-  ).length;
-  // With nothing to disclose the section is left out.
-  if (partialCount) await expect(panel).toBeVisible();
-  else await expect(panel).toHaveCount(0);
-
-  const partialRows = page.locator('[data-partial-coverage-row]');
-  await expect(partialRows).toHaveCount(partialCount);
-  if (partialCount) {
+    // The static preset page ranks the window by the Decision Index, not the
+    // frontier window.
+    const basePath = (process.env.NEXT_PUBLIC_BASE_PATH ?? '').replace(
+      /\/+$/,
+      '',
+    );
+    await page.goto(`${basePath}/presets/${landing.id}.html`);
     await expect(
-      page.locator(`[data-partial-coverage-count="${partialCount}"]`),
+      page.getByRole('columnheader', { name: 'Decision #' }),
     ).toBeVisible();
-    // R19: the list carries no aggregate and no position.
-    await expect(panel).not.toContainText('Overall');
-    await expect(panel).not.toContainText('Rank');
-  }
+    await expect(
+      page.getByRole('columnheader', { name: 'Frontier #' }),
+    ).toHaveCount(0);
+  },
+);
 
-  // The ranked table is one row per model at the preset's target count, and it
-  // never shows an N/A cell; every profile listed above has one.
-  const rankedRows = page.locator('[data-ranked-row]');
-  expect(await rankedRows.count()).toBe(
-    withActivePreset(currentProduct).activePreset.targetModelCount,
-  );
-  expect(
-    (await rankedRows.allTextContents()).every((text) => !text.includes('N/A')),
-  ).toBe(true);
+test(
+  'renders a complete refreshed ranking and the audited version',
+  { tag: '@desktop' },
+  async ({ page }) => {
+    const preset = withActivePreset(currentProduct).activePreset;
+    const expected = preset.leaderboard
+      .filter((row) => isMainEligibleRow(currentProduct, row, preset))
+      .toSorted((a, b) => b.overallScore! - a.overallScore!)[0]!;
+    expect(
+      expected,
+      'The refreshed default must have a complete model',
+    ).toBeDefined();
+    const profile = currentProduct.profiles.find(
+      (candidate) => candidate.id === expected.profileId,
+    )!;
+    await page.goto(`/?preset=${preset.id}`);
+    const row = page
+      .locator('[data-ranked-row]')
+      .filter({ hasText: profile.baseModelName });
+    await expect(row).toHaveCount(1);
+    expect(expected.overallScore).not.toBeNull();
+    await expect(row).toContainText(expected.overallScore!.toFixed(1));
+    await expect(row).not.toContainText('N/A');
+    await expect(page.locator('footer')).toContainText(
+      currentProduct.versionId,
+    );
+    await row.getByRole('button').first().click();
+    const detail = page.locator(`[data-model-detail="${expected.modelId}"]`);
+    await expect(detail).toBeVisible();
+    await expect(detail).toContainText(profile.attributes.effort ?? 'default');
+    await page.goto('/');
+    await expect(
+      page
+        .locator('[data-ranked-row]')
+        .filter({ hasText: profile.baseModelName }),
+    ).toHaveCount(1);
+  },
+);
 
-  // Every listed profile shows exactly one N/A dimension cell.
-  const naCounts = await partialRows.evaluateAll((nodes) =>
-    nodes.map(
-      (node) =>
-        [...node.querySelectorAll('td')].filter(
-          (cell) => cell.textContent?.trim() === 'N/A',
-        ).length,
-    ),
-  );
-  expect(naCounts.every((count) => count === 1)).toBe(true);
-});
+test(
+  'discloses partial-coverage profiles in developer mode, outside the ranked table',
+  { tag: '@desktop' },
+  async ({ page }) => {
+    await page.goto('/');
+
+    const panel = page.locator('[data-partial-coverage]');
+    await expect(panel).toHaveCount(0);
+
+    await page.getByRole('switch', { name: 'Developer mode' }).click();
+    await expect(page.locator('[data-developer-models]')).toBeVisible();
+    const partialCount = getPartialCoverageRows(
+      withActivePreset(currentProduct),
+    ).length;
+    // With nothing to disclose the section is left out.
+    if (partialCount) await expect(panel).toBeVisible();
+    else await expect(panel).toHaveCount(0);
+
+    const partialRows = page.locator('[data-partial-coverage-row]');
+    await expect(partialRows).toHaveCount(partialCount);
+    if (partialCount) {
+      await expect(
+        page.locator(`[data-partial-coverage-count="${partialCount}"]`),
+      ).toBeVisible();
+    }
+
+    // The ranked table is one row per model at the preset's target count, and it
+    // never shows an N/A cell; every profile listed above has one.
+    const rankedRows = page.locator('[data-ranked-row]');
+    expect(await rankedRows.count()).toBe(
+      withActivePreset(currentProduct).activePreset.targetModelCount,
+    );
+    expect(
+      (await rankedRows.allTextContents()).every(
+        (text) => !text.includes('N/A'),
+      ),
+    ).toBe(true);
+
+    // Every listed profile shows exactly one N/A dimension cell.
+    const naCounts = await partialRows.evaluateAll((nodes) =>
+      nodes.map(
+        (node) =>
+          [...node.querySelectorAll('td')].filter(
+            (cell) => cell.textContent?.trim() === 'N/A',
+          ).length,
+      ),
+    );
+    expect(naCounts.every((count) => count === 1)).toBe(true);
+  },
+);

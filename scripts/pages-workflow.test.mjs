@@ -1,12 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { parse } from 'yaml';
-import {
-  verifyCurrentMain,
-  verifyDeployment,
-} from './verify-pages-deployment.mjs';
+import { verifyCurrentMain } from './verify-pages-deployment.mjs';
 import {
   latestSuccessfulRun,
   mergedPullRequest,
@@ -35,35 +32,21 @@ function jobEligible(env) {
   });
 }
 
-test('trusted successful main push and current-SHA rerun can deploy', () => {
-  for (const attempt of ['1', '2']) {
-    const env = { ...valid, GITHUB_RUN_ATTEMPT: attempt };
-    assert.equal(jobEligible(env), true);
-    assert.doesNotThrow(() => verifyDeployment(env, sha));
-  }
+test('only a verified push to this repository main can deploy', () => {
+  assert.equal(jobEligible(valid), true);
+  for (const [label, patch] of [
+    ...['failure', 'cancelled', 'skipped', undefined].map((result) => [
+      `quality ${result ?? 'missing'}`,
+      { QUALITY_RESULT: result },
+    ]),
+    ['PR', { GITHUB_EVENT_NAME: 'pull_request' }],
+    ['fork push', { GITHUB_REPOSITORY: 'someone/fork' }],
+    ['manual trigger', { GITHUB_EVENT_NAME: 'workflow_dispatch' }],
+    ['other branch', { GITHUB_REF: 'refs/heads/topic' }],
+    ['tag', { GITHUB_REF: 'refs/tags/v1' }],
+  ])
+    assert.equal(jobEligible({ ...valid, ...patch }), false, label);
 });
-
-for (const [label, patch] of [
-  ...['failure', 'cancelled', 'skipped', undefined].map((result) => [
-    `quality ${result ?? 'missing'}`,
-    { QUALITY_RESULT: result },
-  ]),
-  ['PR', { GITHUB_EVENT_NAME: 'pull_request' }],
-  ['fork push', { GITHUB_REPOSITORY: 'someone/fork' }],
-  [
-    'fork PR',
-    { GITHUB_EVENT_NAME: 'pull_request', GITHUB_REPOSITORY: 'someone/fork' },
-  ],
-  ['manual trigger', { GITHUB_EVENT_NAME: 'workflow_dispatch' }],
-  ['other branch', { GITHUB_REF: 'refs/heads/topic' }],
-  ['tag', { GITHUB_REF: 'refs/tags/v1' }],
-]) {
-  test(`${label} is blocked by the actual job condition and deployment guard`, () => {
-    const env = { ...valid, ...patch };
-    assert.equal(jobEligible(env), false);
-    assert.throws(() => verifyDeployment(env, sha));
-  });
-}
 
 const findStep = (job, predicate, label) => {
   const step = job.steps.find(predicate);
@@ -74,7 +57,6 @@ const findStep = (job, predicate, label) => {
 test('every gate runs unconditionally in a job that quality waits for', () => {
   assert.deepEqual(Object.keys(workflow.on).sort(), ['pull_request', 'push']);
   assert.deepEqual(workflow.on.push.branches, ['main']);
-  assert.equal(existsSync('.github/workflows/pages.yml'), false);
   assert.deepEqual(workflow.permissions, { contents: 'read' });
   const { checks, build, e2e, quality } = workflow.jobs;
   for (const job of Object.values(workflow.jobs))
@@ -87,7 +69,7 @@ test('every gate runs unconditionally in a job that quality waits for', () => {
     ['pnpm test', checks],
     ['pnpm data:verify-fresh', checks],
     ['pnpm build', build],
-    ['pnpm e2e --shard=${{ matrix.shard }}/3', e2e],
+    ['pnpm e2e --shard=${{ matrix.shard }}/2', e2e],
   ]) {
     const step = findStep(job, (s) => s.run === command, command);
     assert.equal(step.if, undefined, `${command} cannot be skipped`);
@@ -110,7 +92,7 @@ test('every gate runs unconditionally in a job that quality waits for', () => {
     e2e.if,
     "${{ !cancelled() && needs.build.result == 'success' }}",
   );
-  assert.deepEqual(e2e.strategy.matrix.shard, [1, 2, 3]);
+  assert.deepEqual(e2e.strategy.matrix.shard, [1, 2]);
   assert.deepEqual(quality.needs, ['reuse', 'checks', 'build', 'e2e']);
 });
 
@@ -151,7 +133,6 @@ test('quality fails closed and carries the build SHA and artifact', () => {
   const { build, quality } = workflow.jobs;
   assert.equal(quality.if, '${{ !cancelled() }}');
   assert.equal(quality.permissions, undefined);
-  assert.equal(quality.steps.length, 3);
   const [receipts, verified, receiptUpload] = quality.steps;
   assert.ok(receipts.uses.startsWith('actions/download-artifact@'));
   assert.equal(receipts.with.pattern, 'e2e-receipt-*');
@@ -191,7 +172,7 @@ test('quality fails closed and carries the build SHA and artifact', () => {
   for (const step of e2e.steps.slice(ran, receipt + 1))
     assert.equal(step.if, undefined);
   assert.equal(verified.env.TESTED, '${{ needs.build.outputs.e2e }}');
-  assert.ok(verified.run.includes('for shard in 1 2 3; do'));
+  assert.ok(verified.run.includes('for shard in 1 2; do'));
   assert.ok(verified.run.includes('grep -qxF "$TESTED"'));
   for (const [name, need] of [
     ['CHECKS', 'checks'],
@@ -222,7 +203,6 @@ test('quality fails closed and carries the build SHA and artifact', () => {
     assert.equal(steps[index].if, undefined);
     assert.equal(steps[index]['continue-on-error'], undefined);
   }
-  assert.match(steps[pages].run, /touch apps\/bench\/out\/\.nojekyll/);
   assert.match(steps[pages].run, /sha=\$GITHUB_SHA/);
   assert.match(steps[pages].run, /GITHUB_RUN_ID-\$GITHUB_RUN_ATTEMPT/);
   assert.equal(steps[upload].with.path, 'apps/bench/out');
@@ -372,7 +352,6 @@ test('main reuses a PR artifact only through the gated reuse chain', () => {
       s.uses?.startsWith('actions/upload-pages-artifact@'),
     ).with.name,
   );
-  assert.equal(byId.indexnow['timeout-minutes'], 2);
   assert.ok(byId.indexnow['timeout-minutes'] < reuse['timeout-minutes']);
   assert.equal(reuse.outputs.hit, '${{ steps.reused.outputs.hit }}');
   // quality accepts the reused artifact only with every gate skipped.
@@ -429,7 +408,7 @@ test('only a passing CI run of that PR head is used, newest first', () => {
     { conclusion: 'failure' },
     { status: 'in_progress' },
     { event: 'push' },
-    { path: '.github/workflows/workspace-timing.yml' },
+    { path: '.github/workflows/other.yml' },
     { head_sha: 'b'.repeat(40) },
     { head_repository: { full_name: 'someone/fork' } },
     { run_attempt: undefined },

@@ -17,10 +17,16 @@ const fixture = () => {
   const root = mkdtempSync(join(tmpdir(), 'evidence-migration-'));
   roots.push(root);
   const git = (...args: string[]) =>
-    execFileSync('git', ['-C', root, ...args], { stdio: 'pipe' });
+    execFileSync(
+      'git',
+      [
+        ...['-C', root, '-c', 'commit.gpgsign=false'],
+        ...['-c', 'user.email=test@example.test', '-c', 'user.name=Test'],
+        ...args,
+      ],
+      { stdio: 'pipe' },
+    );
   git('init');
-  git('config', 'user.email', 'test@example.test');
-  git('config', 'user.name', 'Test');
   const bytes = Buffer.from('{"score":42}');
   const record = buildArtifactRecord(
     bytes,

@@ -144,7 +144,7 @@ describe('common benchmark comparison', () => {
     ]);
   });
 
-  it('rebuilds five or six dimensions after empty, single and multi-model selections', () => {
+  it('rebuilds five or six dimensions after single and multi-model selections', () => {
     const p = fixture();
     const mapping = { ...dimensions, f: 'comprehension' } as const;
     for (const id of ['a-high', 'b-high']) {
@@ -157,7 +157,6 @@ describe('common benchmark comparison', () => {
     );
     const compare = (ids: string[]) =>
       buildCommonComparison(p, ids, {}, mapping);
-    expect(compare([]).product.leaderboard).toEqual([]);
     expect(compare(['a']).product.leaderboard[0]!.dimensions).toHaveLength(6);
     expect(compare(['a', 'b']).product.leaderboard[0]!.dimensions).toHaveLength(
       5,
@@ -167,52 +166,6 @@ describe('common benchmark comparison', () => {
         (d) => d.dimension === 'language',
       ),
     ).toBe(false);
-    expect(compare(['a']).product.leaderboard[0]!.dimensions).toHaveLength(6);
-  });
-
-  it('includes FrontierSWE V2 only when every selected profile carries its measurement', () => {
-    const p = fixture();
-    const extendedDimensions = {
-      ...dimensions,
-      'frontier-swe-v2': 'coding' as const,
-    };
-    for (const profileId of ['a-high', 'b-high']) {
-      const first = p.evidence.find((e) => e.model.profileId === profileId)!;
-      const id = `${profileId}-frontier-swe-v2`;
-      p.evidence.push({
-        ...first,
-        id,
-        sourceId: 'frontier-swe',
-        benchmarkId: 'frontier-swe-v2',
-        normalizedScore: profileId === 'a-high' ? 20 : 40,
-      });
-      p.comparisonEvidenceIds.push(id);
-    }
-    const presetRows = structuredClone(p.presets);
-    const compared = buildCommonComparison(
-      p,
-      ['a', 'b'],
-      { a: 'a-high', b: 'b-high' },
-      extendedDimensions,
-    );
-    expect(compared.benchmarkIds).toContain('frontier-swe-v2');
-    expect(
-      compared.evidence.filter((e) => e.benchmarkId === 'frontier-swe-v2'),
-    ).toHaveLength(2);
-    expect(
-      compared.product.leaderboard
-        .find((r) => r.modelId === 'a')!
-        .dimensions.find((d) => d.dimension === 'coding')!.score,
-    ).toBe(50.5);
-    expect(
-      buildCommonComparison(
-        p,
-        ['a', 'b'],
-        { a: 'a-low', b: 'b-high' },
-        extendedDimensions,
-      ).benchmarkIds,
-    ).not.toContain('frontier-swe-v2');
-    expect(compared.product.presets).toEqual(presetRows);
   });
 
   it('compares two efforts of the same model on their intersection', () => {

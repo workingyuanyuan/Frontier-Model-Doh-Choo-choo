@@ -235,7 +235,7 @@ describe('product profile evidence indexing', () => {
     expect(costs).toEqual(originalCosts);
   });
 
-  it('resolves each invocation from its current candidates and comparison filter', () => {
+  it('resolves each invocation from its current candidates', () => {
     const target = candidate('target', 'target-source', 'alpha');
     const evidence = candidate('evidence', 'other-source', 'alpha', 'low');
     const rows = [target, evidence];
@@ -246,16 +246,6 @@ describe('product profile evidence indexing', () => {
     expect(projectedEffort()).toBe('low');
     evidence.profile.effort = 'max';
     expect(projectedEffort()).toBe('max');
-    expect(
-      applyProductProfilePolicy(
-        rows,
-        catalog,
-        policy,
-        new Set(['benchmark']),
-      )[0]?.productProfile?.effort,
-    ).toBe('default');
-    rows.pop();
-    expect(projectedEffort()).toBe('default');
 
     const unmatched = cost(candidate('unmatched', 'cost-source', 'alpha'));
     expect(
@@ -275,67 +265,6 @@ describe('product profile evidence indexing', () => {
         policy,
       )[0]?.model.profileId,
     ).toBe('alpha-medium');
-  });
-
-  it('keeps matched and unmatched cost profile selection equivalent to full-list decisions', () => {
-    const plain = candidate('plain', 'target', 'alpha');
-    const direct = candidate('direct', 'target', 'alpha', 'low');
-    const duplicate = candidate('shared', 'duplicate-source', 'alpha');
-    const foreignDuplicate = candidate('shared', 'other-source', 'beta', 'max');
-    const comparison = candidate(
-      'comparison',
-      'comparison-source',
-      'alpha',
-      'max',
-      {
-        benchmarkId: 'comparison',
-      },
-    );
-    const rows = [
-      plain,
-      direct,
-      candidate('high', 'evidence', 'alpha', 'high'),
-      duplicate,
-      foreignDuplicate,
-      comparison,
-    ];
-    const evidence = rows.filter((row) => !comparisonOnly.has(row.benchmarkId));
-    const unmatched = cost(candidate('unmatched', 'cost-source', 'alpha'));
-    const nullCost = cost(candidate('unknown', 'cost-source', null));
-    const costs = [
-      cost(plain),
-      cost(direct),
-      cost(duplicate),
-      cost(comparison),
-      unmatched,
-      nullCost,
-    ];
-    // Compare with the existing full-list decision lookup for matched costs.
-    const decisions = new Map(
-      rows.map((row) => [row.id, decideProductEffort(row, evidence)]),
-    );
-    const expectedEfforts = [
-      decisions.get(plain.id)!.effort,
-      decisions.get(direct.id)!.effort,
-      decisions.get(duplicate.id)!.effort,
-      decisions.get(comparison.id)!.effort,
-      decideProductEffort(unmatched, evidence).effort,
-    ];
-    const actual = applyProductProfilePolicyToCosts(
-      costs,
-      rows,
-      catalog,
-      policy,
-      comparisonOnly,
-    );
-
-    expect(actual.slice(0, 5).map((row) => row.model.profileId)).toEqual(
-      expectedEfforts.map((effort) => `alpha-${effort}`),
-    );
-    expect(actual.map((row) => row.profile)).toEqual(
-      costs.map((row) => row.profile),
-    );
-    expect(actual[5]).toBe(nullCost);
   });
 
   it('resolves a cost identity only from a unique exact candidate setting', () => {

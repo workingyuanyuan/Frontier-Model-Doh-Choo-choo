@@ -126,20 +126,12 @@ describe('Terminal-Bench materializer', () => {
     ).toThrow(/link changed/u);
   });
 
-  it('rejects a resolution rate that disagrees with successes / trials', () => {
+  it.each([
+    ['a rate that disagrees with successes / trials', { accuracy: 51 }],
+    ['a fractional success count whose rate matches', { successes: 165.4 }],
+  ])('rejects %s', (_description, metrics) => {
     const bad = row('a', 'Opus 5.5', 'u', 'Claude Code', 'max', 165);
-    bad.metrics.accuracy = 51;
-    expect(() =>
-      materializeTerminalBench(page([bad]), {
-        ...context,
-        visualModelCount: 1,
-      }),
-    ).toThrow(/Invalid Terminal-Bench row/u);
-  });
-
-  it('rejects fractional success counts even when the rate matches', () => {
-    const bad = row('a', 'Opus 5.5', 'u', 'Claude Code', 'max', 165);
-    bad.metrics.successes = 165.4;
+    Object.assign(bad.metrics, metrics);
     expect(() =>
       materializeTerminalBench(page([bad]), {
         ...context,

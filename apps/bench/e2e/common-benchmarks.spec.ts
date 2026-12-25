@@ -59,110 +59,119 @@ const sourceBenchmarks: [
   ],
 ];
 
-for (const [benchmarkId, label, scenario, rule] of sourceBenchmarks) {
-  test(`compares ${label} scores with ${scenario ?? 'their evidence'}`, async ({
-    page,
-  }) => {
-    const pair = findPair(
-      benchmarkId,
-      (a, b) => !rule || rule(first(benchmarkId, a), first(benchmarkId, b)),
-    );
-    test.skip(
-      !pair,
-      `no two pickable profiles share ${label}${scenario ? ` with ${scenario}` : ''}`,
-    );
-    await selectModels(page, pair!);
-    await expectCommonRow(page, label, benchmarkId, pair!);
-  });
+// The table treats every benchmark alike, so these stand for the rest: a
+// normalized estimate, a benchmark no preset scores, and the two rows whose
+// sources differ. The effort tests below still search the whole list.
+const representative = [
+  'aa-3d-v2',
+  'frontier-swe-v2',
+  'deepswe-1-1',
+  'cursorbench-4',
+];
+
+for (const [benchmarkId, label, scenario, rule] of sourceBenchmarks.filter(
+  ([id]) => representative.includes(id),
+)) {
+  test(
+    `compares ${label} scores with ${scenario ?? 'their evidence'}`,
+    { tag: '@desktop' },
+    async ({ page }) => {
+      const pair = findPair(
+        benchmarkId,
+        (a, b) => !rule || rule(first(benchmarkId, a), first(benchmarkId, b)),
+      );
+      test.skip(
+        !pair,
+        `no two pickable profiles share ${label}${scenario ? ` with ${scenario}` : ''}`,
+      );
+      await selectModels(page, pair!);
+      await expectCommonRow(page, label, benchmarkId, pair!);
+    },
+  );
 }
 
-test('distinguishes the AA-3D site estimate from the source Elo', async ({
-  page,
-}) => {
-  const id = 'aa-3d-v2';
-  const pick = benchmarkPicks(id)[0];
-  test.skip(!pick, 'no selectable AA-3D results');
-  await selectModels(page, [pick!]);
-  const source = first(id, pick!);
-  const row = page.locator(
-    `[data-ranked-row][data-profile-id="${pick!.profileId}"]`,
-  );
-  await row.locator('.model-button').click();
-  const item = page.locator(
-    `[data-model-detail="${pick!.modelId}"] [data-benchmark-id="${id}"]`,
-  );
-  await item.getByRole('button', { name: /AA-3D v2 .*site estimate/ }).click();
-  await expect(item.locator('[data-provenance-details]')).toContainText(
-    source.rawScore.toFixed(1) + ' Elo',
-  );
-  await expect(item).toContainText('10:1 odds per 400 points');
-  await expect(item.locator('.benchmark-score')).toHaveText(score(source));
-});
+test(
+  'distinguishes the AA-3D site estimate from the source Elo',
+  { tag: '@desktop' },
+  async ({ page }) => {
+    const id = 'aa-3d-v2';
+    const pick = benchmarkPicks(id)[0];
+    test.skip(!pick, 'no selectable AA-3D results');
+    await selectModels(page, [pick!]);
+    const source = first(id, pick!);
+    const row = page.locator(
+      `[data-ranked-row][data-profile-id="${pick!.profileId}"]`,
+    );
+    await row.locator('.model-button').click();
+    const item = page.locator(
+      `[data-model-detail="${pick!.modelId}"] [data-benchmark-id="${id}"]`,
+    );
+    await item
+      .getByRole('button', { name: /AA-3D v2 .*site estimate/ })
+      .click();
+    await expect(item.locator('[data-provenance-details]')).toContainText(
+      source.rawScore.toFixed(1) + ' Elo',
+    );
+    await expect(item).toContainText('10:1 odds per 400 points');
+    await expect(item.locator('.benchmark-score')).toHaveText(score(source));
+  },
+);
 
 // Changing one model's effort either updates its score (another measured
 // effort) or removes the row (an unmeasured effort).
 for (const measured of [true, false]) {
-  test(`${measured ? 'updates the score for another measured' : 'removes the row for an unmeasured'} effort`, async ({
-    page,
-  }) => {
-    const found = sourceBenchmarks.flatMap(([benchmarkId, label]) => {
-      let alt: string | undefined;
-      const pair = findPair(benchmarkId, (a, b) => {
-        alt = profilesOf(a.modelId).find((id) => {
-          const rows = rowsFor(benchmarkId, id);
-          if (!measured) return rows.length === 0;
-          return (
-            id !== a.profileId &&
-            rows.length === 1 &&
-            score(rows[0]!) !== score(first(benchmarkId, a)) &&
-            commonIds([{ ...a, profileId: id }, b]).includes(benchmarkId)
-          );
+  test(
+    `${measured ? 'updates the score for another measured' : 'removes the row for an unmeasured'} effort`,
+    { tag: '@desktop' },
+    async ({ page }) => {
+      const found = sourceBenchmarks.flatMap(([benchmarkId, label]) => {
+        let alt: string | undefined;
+        const pair = findPair(benchmarkId, (a, b) => {
+          alt = profilesOf(a.modelId).find((id) => {
+            const rows = rowsFor(benchmarkId, id);
+            if (!measured) return rows.length === 0;
+            return (
+              id !== a.profileId &&
+              rows.length === 1 &&
+              score(rows[0]!) !== score(first(benchmarkId, a)) &&
+              commonIds([{ ...a, profileId: id }, b]).includes(benchmarkId)
+            );
+          });
+          return Boolean(alt);
         });
-        return Boolean(alt);
-      });
-      return pair ? [{ benchmarkId, label, pair, alt: alt! }] : [];
-    })[0];
-    test.skip(
-      !found,
-      `no source benchmark has a ${measured ? 'measured' : 'missing'} alternative effort`,
-    );
-    const { benchmarkId, label, pair, alt } = found!;
-    await selectModels(page, pair);
-    await expectCommonRow(page, label, benchmarkId, pair);
-    await effortSelect(page, pair[0]).selectOption(alt);
-    if (measured)
-      await expectCommonRow(page, label, benchmarkId, [
-        { ...pair[0], profileId: alt },
-        pair[1],
-      ]);
-    else await expect(commonRow(page, label)).toHaveCount(0);
-  });
+        return pair ? [{ benchmarkId, label, pair, alt: alt! }] : [];
+      })[0];
+      test.skip(
+        !found,
+        `no source benchmark has a ${measured ? 'measured' : 'missing'} alternative effort`,
+      );
+      const { benchmarkId, label, pair, alt } = found!;
+      await selectModels(page, pair);
+      await expectCommonRow(page, label, benchmarkId, pair);
+      await effortSelect(page, pair[0]).selectOption(alt);
+      if (measured)
+        await expectCommonRow(page, label, benchmarkId, [
+          { ...pair[0], profileId: alt },
+          pair[1],
+        ]);
+      else await expect(commonRow(page, label)).toHaveCount(0);
+    },
+  );
 }
 
-test('keeps comparison-only benchmarks out of presets and restores the default', async ({
-  page,
-}) => {
-  expect(
-    product.presets.every(
-      (preset) => !preset.benchmarkIds.includes('frontier-swe-v2'),
-    ),
-  ).toBe(true);
-  await page.goto('/');
-  await page.getByRole('switch', { name: 'Developer mode' }).click();
-  const section = commonSection(page);
-  // The default selection is compared before the user touches the picker.
-  await expect(section).toBeVisible();
-  await expect(section.locator('thead th')).toHaveCount(
-    product.activePreset.targetModelCount + 1,
-  );
-  await page.getByRole('button', { name: /Search Models/ }).click();
-  await page.getByRole('button', { name: 'Clear', exact: true }).click();
-  await page.getByRole('button', { name: 'Default', exact: true }).click();
-  await page.keyboard.press('Escape');
-  await expect(section.locator('thead th')).toHaveCount(
-    product.activePreset.targetModelCount + 1,
-  );
-});
+test(
+  'compares the default selection before the picker is used',
+  { tag: '@desktop' },
+  async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('switch', { name: 'Developer mode' }).click();
+    const section = commonSection(page);
+    await expect(section).toBeVisible();
+    await expect(section.locator('thead th')).toHaveCount(
+      product.activePreset.targetModelCount + 1,
+    );
+  },
+);
 
 test('keeps one effort while comparing another and removes the saved effort', async ({
   page,
@@ -259,32 +268,26 @@ test('compares selected models on their shared measurements and updates profiles
     () => document.documentElement.scrollWidth > window.innerWidth,
   );
   expect(overflow).toBe(false);
-  await page.screenshot({
-    path: `test-results/common-benchmarks-${test.info().project.name}.png`,
-    fullPage: true,
-  });
 });
 
-test('clears the comparison rows and radar axes', async ({ page }) => {
-  await page.goto('/');
-  await page.getByRole('switch', { name: 'Developer mode' }).click();
-  await page.getByRole('button', { name: /Search Models/ }).click();
-  await page.getByRole('button', { name: 'Clear', exact: true }).click();
-  await page.keyboard.press('Escape');
-  await expect(page.locator('.radar-axis')).toHaveCount(0);
-  await expect(page.locator('[data-ranked-row]')).toHaveCount(0);
-});
-
-test('compares three selected models together', async ({ page }) => {
-  const picks = findModels(3, (p) => commonIds(p).length > 0);
-  await selectModels(page, picks);
-  await expect(page.locator('[data-ranked-row]')).toHaveCount(3);
-  const section = commonSection(page);
-  await expect(section.locator('tbody tr')).toHaveCount(
-    commonIds(picks).length,
-  );
-  await expect(section.locator('thead th')).toHaveCount(4);
-  await expect(section.locator('tbody tr').first().locator('a')).toHaveCount(3);
-  for (const p of picks)
-    await expect(page.locator('.series-legend')).toContainText(p.name);
-});
+test(
+  'compares three selected models together',
+  { tag: '@desktop' },
+  async ({ page }) => {
+    const picks = findModels(3, (p) => commonIds(p).length > 0);
+    await selectModels(page, picks);
+    await expect(page.locator('[data-ranked-row]')).toHaveCount(3);
+    const section = commonSection(page);
+    await expect(section.locator('tbody tr')).toHaveCount(
+      commonIds(picks).length,
+    );
+    await expect(section.locator('thead th')).toHaveCount(4);
+    await expect(section.locator('tbody tr').first().locator('a')).toHaveCount(
+      3,
+    );
+    // A difference is defined for two columns only.
+    await expect(
+      section.getByRole('columnheader', { name: /Difference/ }),
+    ).toHaveCount(0);
+  },
+);

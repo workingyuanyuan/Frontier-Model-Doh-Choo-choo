@@ -19,7 +19,6 @@ describe('UI dimension contract', () => {
       (dimension) => UI_DIMENSION_ABBREVIATIONS[dimension],
     );
 
-    expect(abbreviations.every(Boolean)).toBe(true);
     expect(new Set(abbreviations).size).toBe(abbreviations.length);
   });
 

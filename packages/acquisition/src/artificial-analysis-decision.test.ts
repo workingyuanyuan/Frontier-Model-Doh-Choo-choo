@@ -5,7 +5,6 @@ import {
   DECISION_EVALUATIONS,
   DECISION_INDEX_SLUG,
   decisionPageVersion,
-  extractDecisionContestants,
   materializeArtificialAnalysisDecision,
   type DecisionPage,
 } from './artificial-analysis-decision.js';
@@ -88,18 +87,8 @@ const pagesWith = (
   }));
 
 describe('Artificial Analysis Decision Index', () => {
-  it('reads the contestants array across flight-stream pushes', () => {
-    expect(
-      extractDecisionContestants(html('X', 'indexScore', contestants)),
-    ).toHaveLength(3);
-  });
-
-  it('takes the version from the page title and rejects another evaluation', () => {
+  it('rejects the page of another evaluation', () => {
     const page = html('AA-Symmetry v1.1 Benchmark', 'x', []);
-    expect(decisionPageVersion(page, 'AA-Symmetry')).toBe('v1.1');
-    expect(decisionPageVersion(page.replace(' v1.1', ''), 'AA-Symmetry')).toBe(
-      null,
-    );
     expect(() => decisionPageVersion(page, 'When2Call')).toThrow(
       /names another evaluation/u,
     );

@@ -12,6 +12,11 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 2 : 0,
+  // The default is half the CPUs; the runner does nothing else meanwhile.
+  workers: process.env.CI ? '100%' : undefined,
+  // On CI Playwright otherwise fetches the PR's base commit for the report,
+  // which ran into its own three-second timeout on every shard.
+  captureGitInfo: { commit: false, diff: false },
   reporter: process.env.CI
     ? [['html', { outputFolder: 'playwright-report', open: 'never' }]]
     : 'list',
@@ -23,7 +28,8 @@ export default defineConfig({
     // click stolen by whatever sat at the old coordinates. The stylesheet
     // already turns smooth scrolling off under reduced motion; run the suite
     // that way instead of adding waits to individual tests.
-    reducedMotion: 'reduce',
+    // Playwright has no `use.reducedMotion`; it is a browser context option.
+    contextOptions: { reducedMotion: 'reduce' },
     // On some WSL hosts headless Chromium's GPU compositor stops producing
     // frames, so every click waits forever for the element to be "stable".
     // The suite checks layout and behaviour, not GPU rendering.
@@ -35,9 +41,20 @@ export default defineConfig({
       ],
     },
   },
+  // A test runs on both viewports unless its tag says that one is enough:
+  // `@desktop` where the viewport changes nothing it checks, `@mobile` where
+  // it sets up a phone itself.
   projects: [
-    { name: 'desktop-chromium', use: { ...devices['Desktop Chrome'] } },
-    { name: 'mobile-chromium', use: { ...devices['Pixel 7'] } },
+    {
+      name: 'desktop-chromium',
+      grepInvert: /@mobile\b/,
+      use: { ...devices['Desktop Chrome'] },
+    },
+    {
+      name: 'mobile-chromium',
+      grepInvert: /@desktop\b/,
+      use: { ...devices['Pixel 7'] },
+    },
   ],
   webServer: {
     command: `node scripts/serve-static.mjs apps/bench/out ${E2E_PORT}`,

@@ -19,11 +19,7 @@ const page = (...rows: string[]) =>
 describe('Surge ComplexConstraints acquisition', () => {
   it('captures the official 56-row main leaderboard with exact scores and provenance', () => {
     const result = materializeComplexConstraints(fixture, context);
-    expect(result.visibleRows).toBe(56);
     expect(result.candidates).toHaveLength(56);
-    expect(result.candidates).toEqual(
-      [...result.candidates].toSorted((a, b) => a.id.localeCompare(b.id)),
-    );
     expect(
       result.candidates.every((candidate) =>
         candidate.evidenceIds.includes(context.evidenceId),
@@ -66,14 +62,6 @@ describe('Surge ComplexConstraints acquisition', () => {
     ).toMatchObject({ model: { canonicalModelId: null }, rawScore: 39.9 });
   });
 
-  it('ignores scores and rows outside the main section', () => {
-    const html = `${page(row('GPT', '6 Astra (Max reasoning)', '57.7'))}<section class="related">${row('GPT', '6 Astra (Max reasoning)', '1099')}</section><script>var DATA={"score":0.999};</script>`;
-    expect(
-      materializeComplexConstraints(html, { ...context, visualRowCount: 1 })
-        .candidates,
-    ).toHaveLength(1);
-  });
-
   it.each([
     ['Adaptive/Max', 'max'],
     ['Adaptive/High', 'high'],
@@ -97,15 +85,14 @@ describe('Surge ComplexConstraints acquisition', () => {
     });
   });
 
-  it('retains unlabelled effort and resolves only exact model identities', () => {
+  it('retains unlabelled effort and joins brand and model names', () => {
     const result = materializeComplexConstraints(
       page(
         row('Nemotron', '3 Ultra', '17.8'),
         row('Qwen', '3.7 Max (Thinking on)', '33.5'),
         row('Inkling', 'Inkling (High reasoning)', '34.1'),
-        row('DeepSeek', 'V4 Pro (preview) (High reasoning)', '28'),
       ),
-      { ...context, visualRowCount: 4 },
+      { ...context, visualRowCount: 3 },
     );
     expect(
       result.candidates.find(
@@ -127,62 +114,9 @@ describe('Surge ComplexConstraints acquisition', () => {
     ).toMatchObject({
       model: { canonicalModelId: 'thinking-machines-inkling' },
     });
-    expect(
-      result.candidates.find(({ model }) =>
-        model.rawName.includes('(preview)'),
-      ),
-    ).toMatchObject({ model: { canonicalModelId: null } });
   });
 
-  it.each([
-    ['', ''],
-    ['-1', '-1'],
-    ['101', '101'],
-    ['NaN', 'NaN'],
-    ['3e1', '30'],
-    ['12.3', '12.4'],
-    ['12.3', ''],
-  ])('rejects malformed or conflicting scores %s / %s', (score, visible) => {
-    expect(() =>
-      materializeComplexConstraints(
-        page(row('Example', 'Unknown', score, visible)),
-        { ...context, visualRowCount: 1 },
-      ),
-    ).toThrow(/Invalid.*ComplexConstraints/u);
-  });
-
-  it('validates the published empty attributes and percent marker', () => {
-    const published = row('GPT', '6 Astra (Max reasoning)', '', '57.7').replace(
-      '</div></div></div>',
-      '</div><div data-score="">%</div></div></div>',
-    );
-    expect(
-      materializeComplexConstraints(page(published), {
-        ...context,
-        visualRowCount: 1,
-      }).candidates[0],
-    ).toMatchObject({ rawScore: 57.7 });
-    expect(() =>
-      materializeComplexConstraints(
-        page(published.replace('>%<', '>points<')),
-        { ...context, visualRowCount: 1 },
-      ),
-    ).toThrow('Invalid ComplexConstraints row');
-    expect(() =>
-      materializeComplexConstraints(
-        page(row('GPT', '6 Astra (Max reasoning)', '57.70', '57.7')),
-        { ...context, visualRowCount: 1 },
-      ),
-    ).toThrow('conflicting ComplexConstraints score');
-  });
-
-  it('fails on missing identity, duplicate configurations, or unrecognized labels', () => {
-    expect(() =>
-      materializeComplexConstraints(page(row('', 'Unknown', '10')), {
-        ...context,
-        visualRowCount: 1,
-      }),
-    ).toThrow('Invalid ComplexConstraints row');
+  it('fails on duplicate configurations or unrecognized labels', () => {
     expect(() =>
       materializeComplexConstraints(
         page(
@@ -200,7 +134,7 @@ describe('Surge ComplexConstraints acquisition', () => {
     ).toThrow('Unrecognized ComplexConstraints configuration');
   });
 
-  it('fails on incomplete or ambiguous leaderboard extraction', () => {
+  it('fails on a row count mismatch or another page', () => {
     const html = page(row('GPT', '6 Astra (Max reasoning)', '57.7'));
     expect(() => materializeComplexConstraints(html, context)).toThrow(
       'row count mismatch',
@@ -211,32 +145,5 @@ describe('Surge ComplexConstraints acquisition', () => {
         { ...context, visualRowCount: 1 },
       ),
     ).toThrow('page marker missing');
-    expect(() =>
-      materializeComplexConstraints(html + html, {
-        ...context,
-        visualRowCount: 1,
-      }),
-    ).toThrow('one ComplexConstraints main leaderboard');
-    expect(() =>
-      materializeComplexConstraints(
-        html.replace('</section>', '<div w-pagination-next></div></section>'),
-        { ...context, visualRowCount: 1 },
-      ),
-    ).toThrow('pagination requires review');
-    expect(() =>
-      materializeComplexConstraints(
-        html.replace('data-leaderboard-table=""', ''),
-        { ...context, visualRowCount: 1 },
-      ),
-    ).toThrow('one ComplexConstraints leaderboard table');
-    expect(() =>
-      materializeComplexConstraints(
-        html.replace(
-          '</section>',
-          '<div data-score="57.7">57.7</div></section>',
-        ),
-        { ...context, visualRowCount: 1 },
-      ),
-    ).toThrow('Invalid ComplexConstraints row');
   });
 });

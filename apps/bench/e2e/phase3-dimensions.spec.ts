@@ -102,7 +102,7 @@ async function axes(page: Page, count: number) {
 
 test('phase3: clear, reselect, intersect, sort, export and reset dynamic dimensions', async ({
   page,
-}, info) => {
+}) => {
   test.skip(!scenario, 'no profile loses a dimension against a default peer');
   const { wide, dims, peerProfileId, pairDims, dropped } = scenario!;
   const errors: string[] = [];
@@ -125,10 +125,6 @@ test('phase3: clear, reselect, intersect, sort, export and reset dynamic dimensi
   await expect(
     page.getByRole('region', { name: 'Common benchmarks', exact: true }),
   ).toHaveCount(0);
-  await page.screenshot({
-    path: info.outputPath('default.png'),
-    fullPage: true,
-  });
 
   await picker(page, async () => {
     await page.getByRole('button', { name: 'Clear', exact: true }).click();
@@ -154,10 +150,6 @@ test('phase3: clear, reselect, intersect, sort, export and reset dynamic dimensi
   await expect(page.locator('[data-ranked-row]')).toContainText(
     expected.overallScore!.toFixed(1),
   );
-  await page.screenshot({
-    path: info.outputPath('before-sort.png'),
-    fullPage: true,
-  });
   const languageSort = page.getByRole('button', {
     name: `Sort by ${dropped}`,
     exact: true,
@@ -172,10 +164,6 @@ test('phase3: clear, reselect, intersect, sort, export and reset dynamic dimensi
       page.evaluate(() => (window as unknown as { copied: string }).copied),
     )
     .toContain(droppedName(dropped));
-  await page.screenshot({
-    path: info.outputPath('selected-wide.png'),
-    fullPage: true,
-  });
 
   const peer = raw.profiles.find((p) => p.id === peerProfileId)!;
   await picker(page, async () => {
@@ -200,10 +188,6 @@ test('phase3: clear, reselect, intersect, sort, export and reset dynamic dimensi
       page.evaluate(() => (window as unknown as { copied: string }).copied),
     )
     .not.toContain(droppedName(dropped));
-  await page.screenshot({
-    path: info.outputPath('comparison-narrow.png'),
-    fullPage: true,
-  });
   await picker(page, async () => {
     await page
       .getByRole('checkbox', { name: peer.baseModelName, exact: true })
@@ -226,46 +210,48 @@ test('phase3: clear, reselect, intersect, sort, export and reset dynamic dimensi
   expect(errors).toEqual([]);
 });
 
-test('keeps the tenth frontier model when the ninth is manually excluded', async ({
-  page,
-}) => {
-  // Presets follow the eligible frontier, not the raw AA top ten. The AA
-  // family uses the first ten of the window.
-  const ranking = (
-    JSON.parse(readFileSync('data/derived/frontier-set.json', 'utf8'))
-      .eligibility.leaders as { profileId: string }[]
-  ).slice(0, 10);
-  const ninth = raw.profiles.find((p) => p.id === ranking[8]!.profileId)!;
-  await page.goto('/?preset=aa-top-10');
-  await expect(page.locator('[data-ranked-row]')).toHaveCount(10);
-  await picker(page, async () => {
-    await page
-      .getByRole('checkbox', { name: ninth.baseModelName, exact: true })
-      .uncheck();
-  });
-  const ids = ranking.filter((_, i) => i !== 8).map((p) => p.profileId);
-  const expected = compare(ids);
-  await expect(page.locator('[data-ranked-row]')).toHaveCount(9);
-  for (const row of expected.product.leaderboard) {
+test(
+  'keeps the tenth frontier model when the ninth is manually excluded',
+  { tag: '@desktop' },
+  async ({ page }) => {
+    // Presets follow the eligible frontier, not the raw AA top ten. The AA
+    // family uses the first ten of the window.
+    const ranking = (
+      JSON.parse(readFileSync('data/derived/frontier-set.json', 'utf8'))
+        .eligibility.leaders as { profileId: string }[]
+    ).slice(0, 10);
+    const ninth = raw.profiles.find((p) => p.id === ranking[8]!.profileId)!;
+    await page.goto('/?preset=aa-top-10');
+    await expect(page.locator('[data-ranked-row]')).toHaveCount(10);
+    await picker(page, async () => {
+      await page
+        .getByRole('checkbox', { name: ninth.baseModelName, exact: true })
+        .uncheck();
+    });
+    const ids = ranking.filter((_, i) => i !== 8).map((p) => p.profileId);
+    const expected = compare(ids);
+    await expect(page.locator('[data-ranked-row]')).toHaveCount(9);
+    for (const row of expected.product.leaderboard) {
+      await expect(
+        page.locator(
+          `[data-ranked-row][data-profile-id="${row.profileId}"] .overall-score`,
+        ),
+      ).toHaveText(row.overallScore!.toFixed(1));
+    }
+    await page.getByRole('switch', { name: 'Developer mode' }).click();
     await expect(
-      page.locator(
-        `[data-ranked-row][data-profile-id="${row.profileId}"] .overall-score`,
-      ),
-    ).toHaveText(row.overallScore!.toFixed(1));
-  }
-  await page.getByRole('switch', { name: 'Developer mode' }).click();
-  await expect(
-    page
-      .getByRole('region', { name: 'Common benchmarks', exact: true })
-      .locator('tbody tr'),
-  ).toHaveCount(expected.benchmarkIds.length);
-  await picker(page, async () => {
-    await page.getByRole('button', { name: 'Default', exact: true }).click();
-  });
-  await expect(page.locator('#preset-model-count')).toHaveValue(
-    String(defaultModelCount),
-  );
-  await expect(page.locator('[data-ranked-row]')).toHaveCount(
-    defaultModelCount,
-  );
-});
+      page
+        .getByRole('region', { name: 'Common benchmarks', exact: true })
+        .locator('tbody tr'),
+    ).toHaveCount(expected.benchmarkIds.length);
+    await picker(page, async () => {
+      await page.getByRole('button', { name: 'Default', exact: true }).click();
+    });
+    await expect(page.locator('#preset-model-count')).toHaveValue(
+      String(defaultModelCount),
+    );
+    await expect(page.locator('[data-ranked-row]')).toHaveCount(
+      defaultModelCount,
+    );
+  },
+);
