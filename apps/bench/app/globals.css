@@ -46,7 +46,6 @@
   --toolbar-border: #e6dfd8;
   --chart-grid: #e6dfd8;
   --chart-axis: #cfc4b8;
-  --chart-fill: rgb(204 120 92 / 15%);
   --chart-point-stroke: #faf9f5;
   --danger: #c64545;
   --delta-up: #2f7d4a;
@@ -113,7 +112,6 @@
   --toolbar-border: rgb(238 228 213 / 32%);
   --chart-grid: rgb(238 228 213 / 11%);
   --chart-axis: rgb(238 228 213 / 32%);
-  --chart-fill: rgb(169 93 53 / 18%);
   --chart-point-stroke: #0d0d0d;
   --danger: #9c4a3c;
   --delta-up: #8cc79a;
@@ -745,18 +743,6 @@ tbody tr {
 .chart-axis {
   stroke: var(--chart-axis);
   stroke-width: 1;
-}
-
-.radar-area {
-  fill: var(--chart-fill);
-  stroke: var(--accent);
-  stroke-width: 2;
-}
-
-.radar-point {
-  fill: var(--accent);
-  stroke: var(--chart-point-stroke);
-  stroke-width: 2;
 }
 
 .radar-label {
