@@ -78,7 +78,6 @@ export function splitScaleLabel(
   label: string,
   aliases: ReadonlyMap<string, string>,
 ): {
-  modelName: string;
   harness: string | null;
   canonicalModelId: string | null;
   effort: string | null;
@@ -90,7 +89,6 @@ export function splitScaleLabel(
       );
   const modelName = labelled?.[1] ?? label;
   return {
-    modelName,
     harness: labelled?.[2]?.trim() ?? null,
     canonicalModelId: aliases.get(modelName) ?? null,
     effort:
