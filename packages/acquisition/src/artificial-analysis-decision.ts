@@ -229,25 +229,17 @@ export const decisionContestantIdentity = (row: DecisionContestant) => {
   const modelSlug = stringField(row, 'modelSlug');
   if (!rawName || !modelSlug) return null;
   const kind = stringField(row, 'kind') ?? 'unknown';
-  if (kind === 'llm') {
-    const resolved = resolveModel(rawName, SOURCE_ID, null);
-    return {
-      rawName,
-      modelSlug,
-      kind,
-      canonicalModelId: resolved.canonicalModelId,
-      profileId: resolved.profileId,
-      effort: parseEffort(rawName),
-    };
-  }
-  const resolved = resolveExactModelName(rawName, SOURCE_ID);
+  const isLlm = kind === 'llm';
+  const { canonicalModelId, profileId } = isLlm
+    ? resolveModel(rawName, SOURCE_ID, null)
+    : resolveExactModelName(rawName, SOURCE_ID);
   return {
     rawName,
     modelSlug,
     kind,
-    canonicalModelId: resolved.canonicalModelId,
-    profileId: resolved.profileId,
-    effort: null,
+    canonicalModelId,
+    profileId,
+    effort: isLlm ? parseEffort(rawName) : null,
   };
 };
 
