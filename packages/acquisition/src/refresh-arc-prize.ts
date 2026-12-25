@@ -85,11 +85,7 @@ async function main() {
   const previousCandidateCount = previousSnapshotValue(
     previousReport,
     'Candidate rows',
-    previousSnapshotValue(
-      previousReport,
-      'CandidateResults',
-      previousCandidates.length,
-    ),
+    previousCandidates.length,
   );
 
   if (
