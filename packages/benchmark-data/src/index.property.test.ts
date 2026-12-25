@@ -752,6 +752,105 @@ describe('selectCurrentResults properties', () => {
   });
 });
 
+/** How a row of the `low` profile came by its tier. */
+const TIER_LABELS = {
+  stated: { effort: 'low', rawName: 'Model' },
+  named: { effort: null, rawName: 'Model (Low)' },
+  inferred: { effort: null, rawName: 'Model' },
+  minimal: { effort: 'minimal', rawName: 'Model' },
+  'named minimal': { effort: null, rawName: 'Model (Minimal)' },
+};
+type TierLabel = keyof typeof TIER_LABELS;
+const isStated = (label: TierLabel) => label === 'stated' || label === 'named';
+const tierLabel = fc.constantFrom(...(Object.keys(TIER_LABELS) as TierLabel[]));
+
+describe('stated tier properties', () => {
+  it('never lets a row whose tier is inferred, or a minimal read as low, stand in for the row of the same source that states the tier (fix be8d992)', () => {
+    fc.assert(
+      fc.property(
+        fc.array(
+          fc.record({
+            label: tierLabel,
+            sourceId: fc.constantFrom('aa', 'epoch'),
+            harness: fc.constantFrom(null, 'terminus'),
+            rawScore: fc.integer({ min: 0, max: 100 }),
+            published: fc.constantFrom(
+              null,
+              '2026-07-01T00:00:00.000Z',
+              '2026-08-15T00:00:00.000Z',
+            ),
+          }),
+          { minLength: 1, maxLength: 6 },
+        ),
+        fc.array(fc.integer(), { minLength: 6, maxLength: 6 }),
+        (specs, order) => {
+          const rows = specs.map((spec, index) =>
+            candidate({
+              id: `row-${index}`,
+              sourceId: spec.sourceId,
+              model: {
+                rawName: TIER_LABELS[spec.label].rawName,
+                canonicalModelId: 'vendor-model',
+                profileId: 'vendor-model-low',
+              },
+              profile: {
+                ...candidate().profile,
+                effort: TIER_LABELS[spec.label].effort,
+                harness: spec.harness,
+              },
+              rawScore: spec.rawScore,
+              normalizedScore: spec.rawScore,
+              sourcePublishedAt: spec.published,
+            }),
+          );
+          const superseded = rows.filter(
+            (_, index) =>
+              !isStated(specs[index]!.label) &&
+              specs.some(
+                (other) =>
+                  isStated(other.label) &&
+                  other.sourceId === specs[index]!.sourceId &&
+                  other.harness === specs[index]!.harness,
+              ),
+          );
+          const [winner] = selectCurrentResults(permute(rows, order));
+          expect(superseded).not.toContain(winner);
+          // They do not decide between the remaining rows either.
+          expect(
+            selectCurrentResults(
+              permute(rows, order).filter((row) => !superseded.includes(row)),
+            ),
+          ).toEqual([winner]);
+        },
+      ),
+      {
+        examples: [
+          // Zapier GPT-5.5 xhigh showed the unlabelled 1.07, not 16.59.
+          [
+            [
+              {
+                label: 'inferred',
+                sourceId: 'aa',
+                harness: null,
+                rawScore: 1,
+                published: null,
+              },
+              {
+                label: 'stated',
+                sourceId: 'aa',
+                harness: null,
+                rawScore: 17,
+                published: null,
+              },
+            ],
+            [0, 0, 0, 0, 0, 0],
+          ],
+        ],
+      },
+    );
+  });
+});
+
 const cost = (overrides: Partial<CostRecord> = {}): CostRecord => ({
   schemaVersion: 'cost-record-v1',
   id: 'cost',
@@ -1208,6 +1307,97 @@ describe('product cost provenance properties', () => {
                 output: null,
                 assumption: false,
               },
+            ],
+          ],
+        ],
+      },
+    );
+  });
+
+  it('publishes no cost whose tier is inferred, or a minimal read as low, beside the cost the same source published for that tier (fix be8d992)', () => {
+    fc.assert(
+      fc.property(
+        fc.array(
+          fc.record({
+            label: tierLabel,
+            sourceId: fc.constantFrom('cost-a', 'cost-b'),
+            version: fc.constantFrom(null, '1.0'),
+          }),
+          { maxLength: 6 },
+        ),
+        (specs) => {
+          const records = specs.map((spec, index) =>
+            cost({
+              id: `cost-${index}`,
+              sourceId: spec.sourceId,
+              benchmarkVersion: spec.version,
+              model: {
+                rawName: TIER_LABELS[spec.label].rawName,
+                canonicalModelId: 'model-a',
+                profileId: 'model-a-low',
+              },
+              profile: {
+                ...candidate().profile,
+                effort: TIER_LABELS[spec.label].effort,
+              },
+              evidenceIds: [hash(index + 1)],
+            }),
+          );
+          const candidates = [
+            candidate({
+              benchmarkId: 'bench-a',
+              model: {
+                rawName: 'Model',
+                canonicalModelId: 'model-a',
+                profileId: 'model-a-low',
+              },
+            }),
+          ];
+          const product = buildProduct({
+            generatedAt: '2026-12-25T00:00:00.000Z',
+            sourceSnapshotIds: [],
+            candidates,
+            profiles: deriveModelProfiles(candidates, EMPTY_CATALOG),
+            catalog: EMPTY_CATALOG,
+            manualModels: [{ modelId: 'model-a', reason: 'Synthetic' }],
+            benchmarkDimensions: new Map([['bench-a', 'coding' as const]]),
+            displaySet: {
+              schemaVersion: 'display-set-v2',
+              defaultPresetId: 'default-preset',
+              presets: [
+                {
+                  id: 'default-preset',
+                  targetModelCount: 2,
+                  family: 'aa-frontier',
+                  benchmarkIds: ['bench-a'],
+                },
+              ],
+            },
+            costRecords: records,
+          });
+          const kept = records.filter(
+            (_, index) =>
+              isStated(specs[index]!.label) ||
+              !specs.some(
+                (other) =>
+                  isStated(other.label) &&
+                  other.sourceId === specs[index]!.sourceId &&
+                  other.version === specs[index]!.version,
+              ),
+          );
+          expect(
+            product.costs.map(({ evidenceIds }) => evidenceIds[0]).toSorted(),
+          ).toEqual(kept.map(({ evidenceIds }) => evidenceIds[0]).toSorted());
+        },
+      ),
+      {
+        // The chart showed GPT-5.2 xhigh at $0.96, the median of $0.08 and
+        // $1.83, a cost neither run had.
+        examples: [
+          [
+            [
+              { label: 'inferred', sourceId: 'cost-a', version: null },
+              { label: 'stated', sourceId: 'cost-a', version: null },
             ],
           ],
         ],
