@@ -4,8 +4,7 @@ import {
   acquireEvidenceResponse,
   recordCapturedEvidence,
 } from './source-processing.js';
-import { existsSync } from 'node:fs';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 
 import {
@@ -35,15 +34,6 @@ import {
   snapshotDeltaMarkdown,
   writeMetadataJson,
 } from './refresh-utils.js';
-
-const readExistingEvidence = async (
-  path: string,
-): Promise<EvidenceRecord[]> => {
-  if (!existsSync(path)) return [];
-  return EvidenceRecordSchema.array().parse(
-    JSON.parse(await readFile(path, 'utf8')),
-  );
-};
 
 const fetchArtifact = async (
   root: string,
@@ -133,8 +123,9 @@ async function main() {
   const root = resolve(option('--root') ?? getWorkspaceRoot());
   const sourceDir = join(root, 'data', 'sources', 'frontier-code');
   const evidencePath = join(sourceDir, 'evidence-index.json');
-  await mkdir(sourceDir, { recursive: true });
-  const previousEvidence = await readExistingEvidence(evidencePath);
+  const previousEvidence = EvidenceRecordSchema.array().parse(
+    JSON.parse(await readFile(evidencePath, 'utf8')),
+  );
   const previousCandidates = CandidateResultSchema.array().parse(
     JSON.parse(await readFile(join(sourceDir, 'candidates.json'), 'utf8')),
   );
