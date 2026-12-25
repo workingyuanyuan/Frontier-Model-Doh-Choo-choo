@@ -1,4 +1,3 @@
-import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { integerOption, rootArgument } from './cli-options.js';
 import { SourceManifestSchema } from '@llm-bench/benchmark-data';
@@ -9,7 +8,7 @@ import {
 import {
   captureArtifact,
   readJson,
-  writeMetadataJson,
+  writeSourceSnapshot,
 } from './refresh-utils.js';
 
 async function main() {
@@ -77,19 +76,13 @@ async function main() {
     ],
   });
   const directory = join(root, 'data/sources/scale-rsi-bench');
-  await mkdir(directory, { recursive: true });
-  await writeMetadataJson(join(directory, 'manifest.json'), manifest);
-  await writeMetadataJson(join(directory, 'evidence-index.json'), [
-    page.record,
-  ]);
-  await writeMetadataJson(
-    join(directory, 'candidates.json'),
+  await writeSourceSnapshot(
+    directory,
+    manifest,
+    [page.record],
     result.candidates,
-  );
-  await writeMetadataJson(join(directory, 'costs.json'), []);
-  await writeFile(
-    join(directory, 'validation-report.md'),
-    result.validationReport,
+    () => result.validationReport,
+    { costs: [], prettyCandidates: true },
   );
   console.log(
     JSON.stringify({
