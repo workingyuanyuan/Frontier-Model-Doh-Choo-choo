@@ -100,7 +100,7 @@ describe('durable source processing', () => {
     }
   });
 
-  it('reuses extraction and reruns it on changed metadata or force', async () => {
+  it('reuses extraction and reruns it on changed metadata, parser, configuration or force', async () => {
     const root = await temporaryRoot();
     await mkdir(join(root, 'artifacts'), { recursive: true });
     const bytes = new TextEncoder().encode('raw');
@@ -141,8 +141,11 @@ describe('durable source processing', () => {
         ...base,
         evidence: [{ ...record, metadata: { rows: 3 } }],
       });
+      // A new parser or mapping must not be answered with cached scores.
+      processSource({ ...base, parserVersion: 'parser-2' });
+      processSource({ ...base, config: { aliases: 2 } });
       expect(processSource({ ...base, force: true })).toEqual(full);
-      expect(stats).toMatchObject({ hits: 1, misses: 3, parsedSources: 3 });
+      expect(stats).toMatchObject({ hits: 1, misses: 5, parsedSources: 5 });
     } finally {
       store.close();
     }
