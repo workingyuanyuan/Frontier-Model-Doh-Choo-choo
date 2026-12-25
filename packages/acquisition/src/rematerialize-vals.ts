@@ -1,4 +1,3 @@
-import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
@@ -11,6 +10,7 @@ import {
   type EvidenceRecord,
 } from '@llm-bench/benchmark-data';
 
+import { verifyArtifactRecord } from './index.js';
 import {
   VALS_SOURCE_ID,
   extractValsBenchmarkSlugs,
@@ -51,12 +51,7 @@ const readArtifact = async (
   record: EvidenceRecord,
 ): Promise<LoadedArtifact> => {
   const bytes = await readFile(join(root, record.artifactPath));
-  const digest = `sha256:${createHash('sha256').update(bytes).digest('hex')}`;
-  if (digest !== record.id) {
-    throw new Error(
-      `Artifact ${record.artifactPath} hashes to ${digest} but is recorded as ${record.id}. The stored bytes changed; refuse to re-materialize from them.`,
-    );
-  }
+  verifyArtifactRecord(record, bytes);
   return { record, text: new TextDecoder().decode(bytes) };
 };
 
