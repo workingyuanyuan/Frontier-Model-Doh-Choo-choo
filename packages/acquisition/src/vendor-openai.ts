@@ -136,7 +136,6 @@ export function materializeOpenAIRelease(
   candidates: CandidateResult[];
   costs: CostRecord[];
   validationReport: string;
-  chartCounts: Record<string, number>;
 } {
   const capture = object(JSON.parse(captureText) as unknown, 'root');
   if (capture.schemaVersion !== 'vendor-chart-capture-v1') {
@@ -170,7 +169,6 @@ export function materializeOpenAIRelease(
 
   const candidates: CandidateResult[] = [];
   const costs: CostRecord[] = [];
-  const chartCounts: Record<string, number> = {};
   const seenCharts = new Set<ChartId>();
   for (const [chartIndex, chartValue] of capture.charts.entries()) {
     const chart = object(chartValue, `charts[${chartIndex}]`);
@@ -187,7 +185,6 @@ export function materializeOpenAIRelease(
     ) {
       throw new Error(`OpenAI ${chartId} row count drift`);
     }
-    chartCounts[chartId] = chart.values.length;
     const seenRows = new Set<string>();
 
     for (const [rowIndex, rowValue] of chart.values.entries()) {
@@ -375,7 +372,6 @@ export function materializeOpenAIRelease(
     candidates: candidates.sort((left, right) =>
       left.id.localeCompare(right.id),
     ),
-    chartCounts,
     costs: costs.sort((left, right) => left.id.localeCompare(right.id)),
     validationReport: [
       '# OpenAI release chart acquisition validation',
@@ -420,13 +416,5 @@ export function materializeOpenAIReleaseCaptures(
     validationReport: results
       .map((result) => result.validationReport)
       .join('\n'),
-    chartCounts: Object.fromEntries(
-      results.flatMap((result, index) =>
-        Object.entries(result.chartCounts).map(([chart, count]) => [
-          `${JSON.parse(captures[index]!.captureText).pageId ?? 'gpt61'}:${chart}`,
-          count,
-        ]),
-      ),
-    ),
   };
 }
