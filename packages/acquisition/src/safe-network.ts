@@ -114,17 +114,8 @@ const MAX_READ_RESET_RETRIES = 2;
 
 function isRetryableReadReset(error: unknown): boolean {
   if (typeof error !== 'object' || error === null) return false;
-  const candidate = error as {
-    code?: unknown;
-    syscall?: unknown;
-    message?: unknown;
-  };
-  return (
-    candidate.code === 'ECONNRESET' &&
-    (candidate.syscall === 'read' ||
-      (typeof candidate.message === 'string' &&
-        /^read ECONNRESET(?:\b|$)/u.test(candidate.message)))
-  );
+  const candidate = error as { code?: unknown; syscall?: unknown };
+  return candidate.code === 'ECONNRESET' && candidate.syscall === 'read';
 }
 
 const pinnedHttps: HttpsTransport = (url, destination, headers, signal) =>
