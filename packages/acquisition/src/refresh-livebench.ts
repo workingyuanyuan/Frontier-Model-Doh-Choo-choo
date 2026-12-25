@@ -1,11 +1,7 @@
-import { writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 import { integerOption, rootArgument } from './cli-options.js';
-import {
-  SourceManifestSchema,
-  deterministicJson,
-} from '@llm-bench/benchmark-data';
+import { SourceManifestSchema } from '@llm-bench/benchmark-data';
 
 import {
   extractLiveBenchMetadata,
@@ -23,12 +19,11 @@ import {
 } from './livebench-snapshot.js';
 import {
   captureArtifact,
-  prettyDeterministicJson,
-  writeMetadataJson,
   previousSnapshotValue,
   readRequiredSnapshotComparison,
   snapshotDeltaMarkdown,
   type CapturedArtifact,
+  writeSourceSnapshot,
 } from './refresh-utils.js';
 
 const SOURCE_ID = 'livebench';
@@ -266,19 +261,14 @@ async function main() {
     v2Cost.record,
   ].toSorted((left, right) => left.requestUrl.localeCompare(right.requestUrl));
 
-  await Promise.all([
-    writeMetadataJson(join(sourceDirectory, 'evidence-index.json'), evidence),
-    writeFile(
-      join(sourceDirectory, 'candidates.json'),
-      deterministicJson(snapshot.candidates),
-    ),
-    writeFile(
-      join(sourceDirectory, 'costs.json'),
-      prettyDeterministicJson(snapshot.costs),
-    ),
-    writeFile(join(sourceDirectory, 'validation-report.md'), report),
-    writeMetadataJson(join(sourceDirectory, 'manifest.json'), manifest),
-  ]);
+  await writeSourceSnapshot(
+    sourceDirectory,
+    manifest,
+    evidence,
+    snapshot.candidates,
+    () => report,
+    { costs: snapshot.costs },
+  );
   console.log(
     JSON.stringify({
       v2Release: release2.date,
