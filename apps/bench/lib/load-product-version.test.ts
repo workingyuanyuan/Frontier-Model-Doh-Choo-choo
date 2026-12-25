@@ -79,9 +79,7 @@ describe('loadProductVersion', () => {
   it('requires the v2 benchmark mapping', () => {
     writeWorkspace(onDisk, null);
 
-    expect(() => loadProductVersion()).toThrow(
-      'v2 benchmark mapping does not exist',
-    );
+    expect(() => loadProductVersion()).toThrow('benchmarks-v2.json');
   });
 
   it('rejects a preset benchmark the taxonomy does not classify', () => {
