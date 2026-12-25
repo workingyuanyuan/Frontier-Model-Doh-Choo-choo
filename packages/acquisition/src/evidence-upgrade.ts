@@ -196,13 +196,13 @@ export function upgradeEvidenceStore(root: string) {
 
   const db = new DatabaseSync(from);
   try {
+    claim(db);
     const schema = value(db, 'PRAGMA user_version');
     // A run that stopped after retiring the old store starts over.
     if (schema !== 3 && schema !== RETIRED_SCHEMA)
       throw new Error(
         `Only schema 3 stores can be upgraded; this one has schema ${String(schema)}`,
       );
-    claim(db);
     // Only the run that holds the old store may touch the staged file.
     if (existsSync(to))
       throw new Error(`${to} already exists: this store is upgraded`);
@@ -215,11 +215,14 @@ export function upgradeEvidenceStore(root: string) {
         );
     try {
       discardStaged();
+      // SQLite would replay a log left by a removed store into the new one.
+      for (const suffix of ['-wal', '-shm', '-journal'])
+        rmSync(`${to}${suffix}`, { force: true });
       new EvidenceStore(root, staged).close();
       db.exec('PRAGMA temp_store=MEMORY; PRAGMA foreign_keys=ON');
       db.prepare('ATTACH ? AS new').run(staged);
-      // An incomplete staged file is discarded, so it needs no journal.
-      db.exec('PRAGMA new.journal_mode=OFF; PRAGMA new.synchronous=OFF');
+      // An incomplete staged file is discarded, and a complete one is synced.
+      db.exec('PRAGMA new.synchronous=OFF');
       convert(db);
       proveEqual(db);
       db.exec('DETACH new');
