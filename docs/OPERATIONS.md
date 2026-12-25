@@ -34,7 +34,7 @@
 匯入之後要判斷來源有沒有變，一律用 `pnpm data:refresh-diff`，不自行寫比對腳本。它只讀檔案，把工作區的 `data/sources` 與 HEAD 比對，並排除「內容沒變、只是重新擷取」必然造成的差異：Evidence 引用，以及等於該來源 `lastVerifiedAt` 的擷取時間（視為「本次擷取」；保留列的舊時間照原值比對）。`candidates.json`／`costs.json` 依列 ID 與列順序比對，`manifest.json` 與 Evidence 的網址、方法、metadata 比對內容，人工審核的擷取與研究輸入必須逐位元組相同；每次刷新都會重產的 `validation-report.md` 與 `cross-checks.json` 不列入。輸出各來源有差異的檔案與列數。寧可多報：拿不準的差異一律算有變。
 
 - `changed: true`：照常執行 `pnpm data:release`。
-- `changed: false`：執行 `pnpm data:discard-refresh` 放棄這次匯入。它把 `data/sources` 與 `data/source-monitoring` 還原到 HEAD，並執行 `pnpm evidence init` 讓證據庫登記的目前快照回到這個 checkout（見[證據儲存](EVIDENCE_STORE.md#匯出與-git-工作流程)）；上述比對有任何差異，或這兩個目錄下有已暫存（staged）或未追蹤的檔案時，會拒絕執行。不要只用 `git checkout` 還原：證據庫會停在已放棄的快照上。
+- `changed: false`：執行 `pnpm data:discard-refresh` 放棄這次匯入。它把 `data/sources` 與 `data/source-monitoring` 還原到 HEAD，並執行 `pnpm evidence init --no-scan` 讓證據庫登記的目前快照回到這個 checkout（見[證據儲存](EVIDENCE_STORE.md#匯出與-git-工作流程)）；上述比對有任何差異，或這兩個目錄下有已暫存（staged）或未追蹤的檔案時，會拒絕執行。不要只用 `git checkout` 還原：證據庫會停在已放棄的快照上。
 
 無變動時仍要提交當日的查核文件：開分支、提交 `docs/research/` 的兩個檔案、開 PR，CI 通過後合併。
 
@@ -79,9 +79,9 @@ git worktree add <worktree 路徑> -b <分支> origin/main
 pnpm worktree:setup <worktree 路徑>
 ```
 
-命令從主目錄把 `artifacts/sha256` 與 `artifacts/research` 以硬連結帶入（缺少時證據庫回報 missing blob；符號連結會被證據庫以 `Path escapes root through a symlink` 拒絕），再在 worktree 安裝依賴、編譯 packages 並執行 `pnpm evidence init --no-scan`，由 worktree 自己的來源快照建立一個小的證據庫。來源命令與 `pnpm data:release` 只需要這些；第一次離線物化沒有快取，會完整解析一次。worktree 與主目錄須在同一個檔案系統；已設定過或 `artifacts/` 是符號連結時命令會停止並說明原因。
+命令先在 worktree 安裝依賴並編譯 packages，再從主目錄把 `artifacts/sha256` 與 `artifacts/research` 以硬連結帶入（缺少時證據庫回報 missing blob；符號連結會被證據庫以 `Path escapes root through a symlink` 拒絕），最後執行 `pnpm evidence init --no-scan`，由 worktree 自己的來源快照建立一個小的證據庫。來源命令與 `pnpm data:release` 只需要這些；第一次離線物化沒有快取，會完整解析一次。worktree 與主目錄須在同一個檔案系統；已設定過或 `artifacts/` 是符號連結時命令會停止並說明原因。
 
-主目錄證據庫的採集歷史超過 10 GB，複製加檢查約 10 分鐘，所以預設不帶。要在 worktree 查詢舊的 capture 或 snapshot 時才加 `--with-history`：命令以 SQLite 備份複製 `artifacts/evidence/store.sqlite`（不可硬連結：兩個 checkout 各自的 WAL 會寫壞同一個檔案）。證據庫 schema 只能升級，worktree 的程式不支援主目錄證據庫的 schema 時這個選項會拒絕執行，所以 worktree 要從目前的 main 建立。
+主目錄證據庫的採集歷史超過 10 GB，複製加檢查約 10 分鐘，所以預設不帶。要在 worktree 查詢舊的 capture 或 snapshot 時才加 `--with-history`（完整備份 `pnpm evidence backup` 一律在主目錄執行，worktree 的證據庫不含歷史）：命令以 SQLite 備份複製 `artifacts/evidence/store.sqlite`（不可硬連結：兩個 checkout 各自的 WAL 會寫壞同一個檔案）。證據庫 schema 只能升級，worktree 的程式不支援主目錄證據庫的 schema 時這個選項會拒絕執行，所以 worktree 要從目前的 main 建立。
 
 Linux 瀏覽器測試首次執行前，安裝 Chromium 與系統函式庫；系統套件安裝可能要求 sudo 密碼：
 

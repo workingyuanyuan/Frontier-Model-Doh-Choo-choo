@@ -1,8 +1,8 @@
 /**
  * `pnpm worktree:setup [path]`: gives a git worktree of this repository the
- * gitignored `artifacts/` that source and release commands need, taken from
- * the main checkout, then installs, builds the packages and runs
- * `pnpm evidence init` there.
+ * gitignored `artifacts/` that source and release commands need: installs and
+ * builds the packages there, takes the artifacts from the main checkout, then
+ * runs `pnpm evidence init`.
  *
  * - `artifacts/sha256` and `artifacts/research` are hard-linked (`cp -al`):
  *   the blobs are content-addressed and never rewritten, and without them the
@@ -84,6 +84,7 @@ const checkTarget = (worktree) => {
   for (const part of [
     'artifacts',
     'artifacts/evidence',
+    STORE,
     ...LINKED.map((name) => `artifacts/${name}`),
   ]) {
     const path = join(worktree, part);
@@ -220,10 +221,13 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
     const base = process.env.INIT_CWD ?? process.cwd();
     const { main, worktree } = resolveWorktrees(resolve(base, args[0] ?? '.'));
     console.log(`Setting up ${worktree}\n  from ${main}`);
-    await prepareWorktreeArtifacts({ main, worktree, history });
+    // Artifacts come last: after a failed install or build, the same command
+    // can simply run again.
+    checkTarget(worktree);
     if (!existsSync(join(worktree, 'node_modules')))
       run(worktree, ['install', '--frozen-lockfile', '--prefer-offline']);
     run(worktree, ['--filter', './packages/*', 'build']);
+    await prepareWorktreeArtifacts({ main, worktree, history });
     // The linked blobs were hashed when the main checkout stored them, and
     // `verify` still hashes every one that the worktree's sources cite. The
     // scan would hash the other tens of gigabytes as well.

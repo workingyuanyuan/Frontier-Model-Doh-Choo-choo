@@ -134,6 +134,17 @@ test('worktree setup refuses the main checkout, symlinks and newer stores', asyn
       }),
       /schema 4.*supports schema 3.*current main/u,
     );
+    // A dangling link would make SQLite create the store at its target.
+    mkdirSync(join(worktree, 'artifacts/evidence'), { recursive: true });
+    symlinkSync(
+      join(main, 'missing.sqlite'),
+      join(worktree, 'artifacts/evidence/store.sqlite'),
+    );
+    await assert.rejects(
+      prepareWorktreeArtifacts({ main, worktree, log: () => {} }),
+      /is a symlink/u,
+    );
+    rmSync(join(worktree, 'artifacts'), { recursive: true });
     symlinkSync(join(main, 'artifacts'), join(worktree, 'artifacts'));
     await assert.rejects(
       prepareWorktreeArtifacts({ main, worktree, log: () => {} }),
