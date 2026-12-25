@@ -104,25 +104,8 @@ const makeCandidateEvidence = (
 });
 
 const evidence = (
-  id: string,
-  profileId: string,
-  modelId: string,
-  benchmarkId: string,
-  inclusion: 'INCLUDED' | 'EXCLUDED',
-  acquisitionStatus: 'FULL' | 'PARTIAL_SOURCE',
-  score: number,
-): ProductEvidence =>
-  toProductEvidence(
-    makeCandidateEvidence(
-      id,
-      profileId,
-      modelId,
-      benchmarkId,
-      inclusion,
-      acquisitionStatus,
-      score,
-    ),
-  );
+  ...args: Parameters<typeof makeCandidateEvidence>
+): ProductEvidence => toProductEvidence(makeCandidateEvidence(...args));
 
 const fixtureLeaderboard = [
   {
