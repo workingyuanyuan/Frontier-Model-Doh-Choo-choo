@@ -840,7 +840,7 @@ const lexicalOrder = (left: readonly number[], right: readonly number[]) => {
 /** A window model and the qualifying efforts it may be scored at. */
 type CoverageWindowModel = Pick<AaLeader, 'modelId' | 'profileId'> & {
   /** Qualifying efforts in representative order; the first is the representative. */
-  candidateProfiles?: readonly { profileId: string }[];
+  candidateProfiles: readonly { profileId: string }[];
 };
 
 /**
@@ -889,14 +889,8 @@ export function createCoverageCohorts(
     if (seenMetrics.has(key)) invalid.add(row.model.profileId);
     seenMetrics.add(key);
   }
-  const options = window.map(({ profileId, candidateProfiles }) => {
-    const ids = candidateProfiles?.map((candidate) => candidate.profileId) ?? [
-      profileId!,
-    ];
-    if (ids[0] !== profileId)
-      throw new Error(
-        `Expected ${profileId} first among its model's candidate profiles`,
-      );
+  const options = window.map(({ candidateProfiles }) => {
+    const ids = candidateProfiles.map(({ profileId }) => profileId);
     // An effort whose tests are all held by an effort earlier in
     // representative order is never chosen: with it, every intersection is a
     // subset of the one the earlier effort gives, the capped count and active
