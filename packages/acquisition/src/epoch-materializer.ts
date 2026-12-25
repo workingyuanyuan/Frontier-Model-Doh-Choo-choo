@@ -727,8 +727,9 @@ const resolveEpochProfile = (displayName: string, version: string) => {
 
   return {
     ...model,
+    rawName: displayName,
     ...configuration,
     effort: reasoningOff ? 'non-reasoning' : configuration.effort,
-    modelPart: model.profileId || slugify(model.rawName),
+    modelPart: model.profileId || slugify(displayName),
   };
 };

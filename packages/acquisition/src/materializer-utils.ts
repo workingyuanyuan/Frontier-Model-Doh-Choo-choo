@@ -265,7 +265,6 @@ export function resolveModel(
     return {
       canonicalModelId: exact.canonicalModelId,
       profileId: exact.profileId,
-      rawName,
     };
   }
 
@@ -292,7 +291,6 @@ export function resolveModel(
     return {
       canonicalModelId: modelId,
       profileId,
-      rawName,
     };
   }
 
@@ -300,7 +298,6 @@ export function resolveModel(
   return {
     canonicalModelId: null,
     profileId: null,
-    rawName,
   };
 }
 
@@ -330,21 +327,15 @@ export function resolveExactModelName(rawName: string): {
 export function resolveCatalogModel(
   rawName: string,
   sourceId?: string,
-): {
-  canonicalModelId: string | null;
-  rawName: string;
-} {
+): { canonicalModelId: string | null } {
   loadModelsCatalog();
   if (sourceId !== undefined && isSupersededBuild(sourceId, rawName)) {
-    return { canonicalModelId: null, rawName };
+    return { canonicalModelId: null };
   }
   const dated = currentBuildCanonicalId(rawName);
-  if (dated !== null) return { canonicalModelId: dated, rawName };
+  if (dated !== null) return { canonicalModelId: dated };
   const model = modelAliasIndex.get(slugify(rawName));
-  return {
-    canonicalModelId: model?.modelId ?? null,
-    rawName,
-  };
+  return { canonicalModelId: model?.modelId ?? null };
 }
 
 export interface ModelIdentity {
