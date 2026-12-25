@@ -31,6 +31,8 @@ export interface SurgePercentLeaderboardSpec {
   /** The percent marker may be a sibling without a data-score attribute. */
   bareUnit?: boolean;
   metric: { id: string; name: string };
+  /** Allowed configuration labels when Auto reasoning and Fast are not. */
+  labels?: readonly string[];
   /** Completes "Scores are the main leaderboard …". */
   scoreSummary: string;
   /** Methodology paragraphs closing the validation report. */
@@ -78,7 +80,7 @@ export function materializeSurgePercentLeaderboard(
         name === brand || name.startsWith(`${brand} `)
           ? name
           : `${brand} ${name}`;
-      const config = surgeConfiguration(rawName, spec.label);
+      const config = surgeConfiguration(rawName, spec.label, spec.labels);
       const canonicalModelId = resolveSurgeModel(config.modelName);
       const locator = `.lead-main [data-leaderboard-row] (zero-based index ${index})`;
       return CandidateResultSchema.parse({
@@ -166,7 +168,7 @@ export function materializeSurgePercentLeaderboard(
       '- Every row contains one numeric score; empty score attributes require the published percent marker. Numeric attributes agree with displayed text; no pagination.',
       `- Unresolved catalog identities (${unresolved.length}): ${unresolved.join('; ') || 'none'}.`,
       '',
-      `Scores are the main leaderboard ${spec.scoreSummary}. Explicit reasoning tiers are retained; Adaptive/Max maps to max, Adaptive/High to high, Minimal reasoning to low, and No reasoning / Thinking off to non-reasoning. Thinking on and Auto reasoning do not declare an effort tier. Fast is a model variant and stays in the identity lookup. Unresolved model variants retain null canonical identity.`,
+      `Scores are the main leaderboard ${spec.scoreSummary}. Explicit reasoning tiers are retained; Adaptive/Max maps to max, Adaptive/High to high, Minimal reasoning to low, and No reasoning / Thinking off to non-reasoning. ${spec.labels ? 'Thinking on does not declare an effort tier.' : 'Thinking on and Auto reasoning do not declare an effort tier. Fast is a model variant and stays in the identity lookup.'} Unresolved model variants retain null canonical identity.`,
       ...spec.reportParagraphs.flatMap((paragraph) => ['', paragraph]),
       '',
     ].join('\n'),

@@ -48,24 +48,27 @@ export const surgeLeaderboardRows = (
   return rows;
 };
 
-export function surgeConfiguration(name: string, sourceLabel: string) {
+const SURGE_LABELS: readonly string[] = [
+  'Adaptive/Max',
+  'Adaptive/High',
+  'Thinking on',
+  'Thinking off',
+  'No reasoning',
+  'Auto reasoning',
+  'Fast',
+];
+
+/** A label outside the board's allowed labels stops the parse for review. */
+export function surgeConfiguration(
+  name: string,
+  sourceLabel: string,
+  allowedLabels = SURGE_LABELS,
+) {
   const label = name.match(/\(([^()]*)\)$/u)?.[1] ?? null;
   const tier = label
     ?.match(/^(minimal|low|medium|high|xhigh|max) reasoning$/iu)?.[1]
     ?.toLowerCase();
-  if (
-    label !== null &&
-    !tier &&
-    ![
-      'Adaptive/Max',
-      'Adaptive/High',
-      'Thinking on',
-      'Thinking off',
-      'No reasoning',
-      'Auto reasoning',
-      'Fast',
-    ].includes(label)
-  ) {
+  if (label !== null && !tier && !allowedLabels.includes(label)) {
     throw new Error(`Unrecognized ${sourceLabel} configuration: ${label}`);
   }
   return {
