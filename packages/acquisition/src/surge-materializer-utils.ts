@@ -151,7 +151,7 @@ export const resolveSurgeModel = (modelName: string): string | null => {
 };
 
 /** Canonical model and profile of a parsed Surge configuration. */
-export const surgeModelIdentity = (config: {
+const surgeModelIdentity = (config: {
   modelName: string;
   effort: string | null;
 }): ModelIdentity => {
