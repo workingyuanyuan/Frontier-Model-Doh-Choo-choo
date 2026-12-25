@@ -1,15 +1,11 @@
-import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { integerOption, rootArgument } from './cli-options.js';
-import {
-  SourceManifestSchema,
-  deterministicJson,
-} from '@llm-bench/benchmark-data';
+import { SourceManifestSchema } from '@llm-bench/benchmark-data';
 import {
   MAXXBENCH_PAGE_URL,
   materializeMaxxBench,
 } from './maxxbench-materializer.js';
-import { captureArtifact, writeMetadataJson } from './refresh-utils.js';
+import { captureArtifact, writeSourceSnapshot } from './refresh-utils.js';
 
 async function main() {
   const root = rootArgument();
@@ -73,17 +69,14 @@ async function main() {
     ],
   });
   const directory = join(root, 'data', 'sources', 'maxxbench');
-  await mkdir(directory, { recursive: true });
-  await Promise.all([
-    writeMetadataJson(join(directory, 'manifest.json'), manifest),
-    writeMetadataJson(join(directory, 'evidence-index.json'), [page.record]),
-    writeFile(
-      join(directory, 'candidates.json'),
-      deterministicJson(result.candidates),
-    ),
-    writeMetadataJson(join(directory, 'costs.json'), result.costs),
-    writeFile(join(directory, 'validation-report.md'), result.validationReport),
-  ]);
+  await writeSourceSnapshot(
+    directory,
+    manifest,
+    [page.record],
+    result.candidates,
+    () => result.validationReport,
+    { costs: result.costs },
+  );
   console.log(
     JSON.stringify({
       configurations: result.candidates.length,
