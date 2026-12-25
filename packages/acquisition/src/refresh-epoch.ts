@@ -12,7 +12,7 @@ import {
   EPOCH_DIRECT_FILES,
   EPOCH_ECI_FILES,
   EPOCH_LIVE_TASKS,
-  EPOCH_LIVE_URL,
+  EPOCH_LIVE_URL as LIVE_URL,
   epochLiveTaskReport,
   materializeEpoch,
   retainEpochLiveTaskRows,
@@ -31,7 +31,6 @@ import {
 const SOURCE_ID = 'epoch-ai';
 const PAGE_URL = 'https://epoch.ai/benchmarks/use-this-data';
 const ZIP_URL = 'https://epoch.ai/data/benchmark_data.zip';
-const LIVE_URL = EPOCH_LIVE_URL;
 
 /**
  * Epoch publishes no countable model table in server-rendered HTML, so the
