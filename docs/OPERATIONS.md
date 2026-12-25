@@ -356,6 +356,8 @@ pnpm data:release
 - `baseline/`：執行前的 `current.json`、frontier、audit 與 mapping 副本。
 - `logs/`：各步驟的完整輸出 log。
 
+`tests` 與 `e2e` 有逐項逾時，主機被其他專案占滿時會因此失敗，整個 release 得重跑。所以這兩步開始前，若一分鐘平均負載高於核心數的 1.5 倍，會先等負載下降，最多 15 分鐘，之後照常執行；等待時間記在 receipt 該步驟的 `waitedMs`。
+
 同時只能執行一個 release（有 lock 機制）；執行期間輸入或程式若被改動，release 會直接判定失敗。原本在建置前手動審閱 frontier 的步驟，改由 `data:release` 自動檢查 audit 狀態，人工審閱則集中於事後的刷新報告。
 
 4. **交付審查。** 確認 `pnpm data:release` 退出碼為 0 且 `receipt.json` 的 `status` 為 `complete` 後，依 `report.md` 與 §5–6 撰寫 `docs/refresh/<YYYY-MM-DD>.md` 刷新審核報告，保存來源版本、政策、audit、逐集合差異、驗證證據及代理抽查結果，再依 §6 提交；有重大變更時改交由使用者審核。

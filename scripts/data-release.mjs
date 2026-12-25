@@ -20,7 +20,10 @@ import {
   rmSync,
   writeFileSync,
 } from 'node:fs';
+import { availableParallelism, loadavg } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
+import { performance } from 'node:perf_hooks';
+import { setTimeout as delay } from 'node:timers/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseEnv } from 'node:util';
 
@@ -113,6 +116,7 @@ const STEPS = [
     id: 'tests',
     title: 'Run unit tests against the rebuilt data',
     command: ['pnpm', 'test'],
+    timeLimited: true,
   },
   {
     id: 'site',
@@ -125,8 +129,40 @@ const STEPS = [
     title: 'Run browser and accessibility tests on this export',
     // playwright.config.ts starts its own server and never reuses one.
     command: ['pnpm', 'e2e'],
+    timeLimited: true,
   },
 ];
+
+/**
+ * The hosts also run other projects' jobs. From about two runnable tasks
+ * per core the tests can exceed their time limits (5 s, 15 s, 30 s) and the whole
+ * release has to run again, so wait for the load to drop before the steps
+ * that have such limits. After `limitMs` the step runs anyway. Windows
+ * reports a load of 0 and never waits. Returns the milliseconds waited.
+ */
+export const waitForCpu = async ({
+  load = () => loadavg()[0],
+  cores = availableParallelism(),
+  limitMs = 15 * 60_000,
+  pollMs = 15_000,
+  now = () => performance.now(),
+  sleep = delay,
+  log = console.log,
+} = {}) => {
+  const maximum = cores * 1.5;
+  if (load() <= maximum) return 0;
+  log(
+    `  load ${load().toFixed(0)} is above ${maximum} on ${cores} cores; waiting up to ${limitMs / 60_000} min`,
+  );
+  // The clock, not a count of polls: timers fire late on an overloaded host.
+  const started = now();
+  while (load() > maximum && now() - started < limitMs) await sleep(pollMs);
+  const waited = Math.round(now() - started);
+  log(
+    `  waited ${Math.round(waited / 1000)} s, load is now ${load().toFixed(0)}`,
+  );
+  return waited;
+};
 
 /**
  * Per-machine destination of the off-site evidence seed (OPERATIONS §8):
@@ -341,9 +377,24 @@ export const runRelease = async () => {
   // is built; e2e and completion must still see exactly those files.
   let verifiedOutputs = null;
   let builtExport = null;
+  const failOnDrift = (drift) => {
+    const changed = drift.filter(Boolean);
+    if (changed.length === 0) return;
+    receipt.failedStep = 'stability';
+    receipt.error = `${changed.join(', ')} changed while the release was running`;
+    throw new Error(receipt.error);
+  };
+  const startDrift = (state) => [
+    state.inputsDigest !== startState.inputsDigest && 'inputs',
+    state.implementationDigest !== startState.implementationDigest &&
+      'implementation',
+  ];
   try {
     for (const step of STEPS) {
       console.log(`▶ ${step.id}: ${step.title}`);
+      const waitedMs = step.timeLimited ? await waitForCpu() : 0;
+      // A long wait is time for someone to edit this checkout.
+      if (waitedMs > 0) failOnDrift(startDrift(computeReleaseState(root)));
       const started = Date.now();
       const log = step.command ? `${runDir}/logs/${step.id}.log` : null;
       let exitCode = 0;
@@ -371,6 +422,7 @@ export const runRelease = async () => {
         command: step.command?.join(' ') ?? null,
         exitCode,
         ms: Date.now() - started,
+        waitedMs,
         log,
       });
       if (error !== null) {
@@ -386,18 +438,11 @@ export const runRelease = async () => {
     }
 
     const endState = computeReleaseState(root);
-    const drift = [
-      endState.inputsDigest !== startState.inputsDigest && 'inputs',
-      endState.implementationDigest !== startState.implementationDigest &&
-        'implementation',
+    failOnDrift([
+      ...startDrift(endState),
       endState.outputsDigest !== verifiedOutputs && 'product outputs',
       exportDigest(root) !== builtExport && 'static export',
-    ].filter(Boolean);
-    if (drift.length > 0) {
-      receipt.failedStep = 'stability';
-      receipt.error = `${drift.join(', ')} changed while the release was running`;
-      throw new Error(receipt.error);
-    }
+    ]);
     Object.assign(receipt, endState);
     receipt.versionId = readJson('data/product/current.json').versionId;
     receipt.exportDigest = builtExport;
