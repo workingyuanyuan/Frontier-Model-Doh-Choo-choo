@@ -26,6 +26,7 @@ import {
   type ModelIdentity,
 } from './materializer-utils.js';
 import {
+  balancedArray,
   isArtificialAnalysisDecisionSlug,
   materializeArtificialAnalysisDecision,
 } from './artificial-analysis-decision.js';
@@ -747,36 +748,6 @@ const readPath = (value: unknown, path: readonly string[]): unknown => {
 const readNumber = (value: unknown): number | null =>
   typeof value === 'number' && Number.isFinite(value) ? value : null;
 
-const balancedSlice = (
-  text: string,
-  start: number,
-  open: string,
-  close: string,
-): string | null => {
-  let depth = 0;
-  let inString = false;
-  let escaped = false;
-  for (let index = start; index < text.length; index += 1) {
-    const char = text[index];
-    if (inString) {
-      if (escaped) escaped = false;
-      else if (char === '\\') escaped = true;
-      else if (char === '"') inString = false;
-      continue;
-    }
-    if (char === '"') {
-      inString = true;
-      continue;
-    }
-    if (char === open) depth += 1;
-    else if (char === close) {
-      depth -= 1;
-      if (depth === 0) return text.slice(start, index + 1);
-    }
-  }
-  return null;
-};
-
 /** Decode the JSON fragments embedded in the Next.js flight stream. */
 export const decodeArtificialAnalysisRsc = (html: string): string =>
   html.replaceAll('\\"', '"');
@@ -886,7 +857,7 @@ const parseObjectAtMarker = (
   let attempts = 0;
   while (start >= 0 && attempts < 240) {
     attempts += 1;
-    const candidate = balancedSlice(text, start, '{', '}');
+    const candidate = balancedArray(text, start);
     if (candidate?.includes(requiredKey)) {
       try {
         const parsed = asRecord(JSON.parse(candidate));
@@ -942,7 +913,7 @@ const extractInitialModels = (text: string): ArtificialAnalysisRow[] => {
     if (marker < 0) break;
     const start = text.indexOf('[', marker);
     if (start >= 0) {
-      const candidate = balancedSlice(text, start, '[', ']');
+      const candidate = balancedArray(text, start);
       if (candidate) {
         try {
           const parsed: unknown = JSON.parse(candidate);
@@ -988,7 +959,7 @@ const extractCurrentModels = (text: string): ArtificialAnalysisRow[] => {
     const opening = following.match(/^\s*\{/u);
     if (opening) {
       const start = marker + markerText.length + opening[0].length - 1;
-      const candidate = balancedSlice(text, start, '{', '}');
+      const candidate = balancedArray(text, start);
       if (candidate) {
         try {
           const row = asRecord(JSON.parse(candidate));
@@ -1042,9 +1013,9 @@ export const extractArtificialAnalysisIndexedReleaseSlugs = (
 ): string[] => {
   const text = decodeArtificialAnalysisRsc(html);
   const entries: unknown[] = [];
-  for (const [markerText, open, close] of [
-    ['"releases":', '[', ']'],
-    ['"currentRelease":', '{', '}'],
+  for (const [markerText, open] of [
+    ['"releases":', '['],
+    ['"currentRelease":', '{'],
   ] as const) {
     let from = 0;
     while (true) {
@@ -1052,7 +1023,7 @@ export const extractArtificialAnalysisIndexedReleaseSlugs = (
       if (marker < 0) break;
       const start = marker + markerText.length;
       if (text[start] === open) {
-        const candidate = balancedSlice(text, start, open, close);
+        const candidate = balancedArray(text, start);
         if (candidate) {
           try {
             const parsed: unknown = JSON.parse(candidate);
@@ -1136,12 +1107,7 @@ export const extractArtificialAnalysisLeaderboardRows = (
   while (true) {
     const marker = text.indexOf(markerText, from);
     if (marker < 0) break;
-    const candidate = balancedSlice(
-      text,
-      marker + markerText.length - 1,
-      '[',
-      ']',
-    );
+    const candidate = balancedArray(text, marker + markerText.length - 1);
     if (candidate) {
       try {
         const parsed: unknown = JSON.parse(candidate);
