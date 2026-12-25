@@ -802,32 +802,40 @@ const extractInitialModels = (text: string): ArtificialAnalysisRow[] => {
   );
 };
 
-/** Model detail pages expose their selected variant outside initialModels. */
-const extractCurrentModels = (text: string): ArtificialAnalysisRow[] => {
-  const rows: ArtificialAnalysisRow[] = [];
-  const markerText = '"currentModel":';
-  let from = 0;
-  while (true) {
-    const marker = text.indexOf(markerText, from);
-    if (marker < 0) break;
-    const following = text.slice(marker + markerText.length);
-    const opening = following.match(/^\s*\{/u);
-    if (opening) {
-      const start = marker + markerText.length + opening[0].length - 1;
-      const candidate = balancedArray(text, start);
-      if (candidate) {
-        try {
-          const row = asRecord(JSON.parse(candidate));
-          if (row && typeof row.slug === 'string') rows.push(row);
-        } catch {
-          // An unrelated RSC object is not a model row.
-        }
-      }
+/**
+ * The JSON objects or arrays that follow a marker in the decoded stream,
+ * whitespace allowed between them.
+ */
+function* jsonAfterMarker(
+  text: string,
+  marker: string,
+  open: '[' | '{',
+): Generator<unknown> {
+  for (
+    let at = text.indexOf(marker);
+    at >= 0;
+    at = text.indexOf(marker, at + marker.length)
+  ) {
+    const from = at + marker.length;
+    const start = from + text.slice(from).search(/\S/u);
+    const candidate = text[start] === open ? balancedArray(text, start) : null;
+    if (!candidate) continue;
+    try {
+      yield JSON.parse(candidate);
+    } catch {
+      // An unrelated RSC value under the same key is not JSON.
     }
-    from = marker + markerText.length;
   }
-  return rows;
-};
+}
+
+/** Model detail pages expose their selected variant outside initialModels. */
+const extractCurrentModels = (text: string): ArtificialAnalysisRow[] =>
+  [...jsonAfterMarker(text, '"currentModel":', '{')]
+    .map(asRecord)
+    .filter(
+      (row): row is ArtificialAnalysisRow =>
+        row !== null && typeof row.slug === 'string',
+    );
 
 const modelRowKey = (row: ArtificialAnalysisRow): string | null => {
   for (const key of ['slug', 'id', 'model_creator_id']) {
@@ -867,30 +875,10 @@ export const extractArtificialAnalysisIndexedReleaseSlugs = (
   html: string,
 ): string[] => {
   const text = decodeArtificialAnalysisRsc(html);
-  const entries: unknown[] = [];
-  for (const [markerText, open] of [
-    ['"releases":', '['],
-    ['"currentRelease":', '{'],
-  ] as const) {
-    let from = 0;
-    while (true) {
-      const marker = text.indexOf(markerText, from);
-      if (marker < 0) break;
-      const start = marker + markerText.length;
-      if (text[start] === open) {
-        const candidate = balancedArray(text, start);
-        if (candidate) {
-          try {
-            const parsed: unknown = JSON.parse(candidate);
-            entries.push(...(Array.isArray(parsed) ? parsed : [parsed]));
-          } catch {
-            // An unrelated RSC value under the same key is not a release list.
-          }
-        }
-      }
-      from = start;
-    }
-  }
+  const entries = [
+    ...[...jsonAfterMarker(text, '"releases":', '[')].flat(),
+    ...jsonAfterMarker(text, '"currentRelease":', '{'),
+  ];
   return [
     ...new Set(
       entries
@@ -955,39 +943,24 @@ export const extractArtificialAnalysisLeaderboardRows = (
   html: string,
 ): ArtificialAnalysisRow[] => {
   const text = decodeArtificialAnalysisRsc(html);
-  const markerText = '"models":[';
   const rows: ArtificialAnalysisRow[] = [];
   const seen = new Set<string>();
-  let from = 0;
-  while (true) {
-    const marker = text.indexOf(markerText, from);
-    if (marker < 0) break;
-    const candidate = balancedArray(text, marker + markerText.length - 1);
-    if (candidate) {
-      try {
-        const parsed: unknown = JSON.parse(candidate);
-        if (Array.isArray(parsed)) {
-          for (const item of parsed) {
-            const row = asRecord(item);
-            if (
-              !row ||
-              row.slug !== undefined ||
-              typeof row.id !== 'string' ||
-              typeof row.name !== 'string' ||
-              row.name.length === 0
-            )
-              continue;
-            const key = JSON.stringify([row.id, row.name]);
-            if (seen.has(key)) continue;
-            seen.add(key);
-            rows.push(row);
-          }
-        }
-      } catch {
-        // Other RSC arrays named `models` are not leaderboard tables.
-      }
+  for (const table of jsonAfterMarker(text, '"models":', '[')) {
+    for (const item of Array.isArray(table) ? table : []) {
+      const row = asRecord(item);
+      if (
+        !row ||
+        row.slug !== undefined ||
+        typeof row.id !== 'string' ||
+        typeof row.name !== 'string' ||
+        row.name.length === 0
+      )
+        continue;
+      const key = JSON.stringify([row.id, row.name]);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      rows.push(row);
     }
-    from = marker + markerText.length;
   }
   return rows;
 };
