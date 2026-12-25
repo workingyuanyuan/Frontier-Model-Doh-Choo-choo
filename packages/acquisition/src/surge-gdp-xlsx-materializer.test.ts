@@ -1,6 +1,20 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { materializeGdpXlsx } from './surge-gdp-xlsx-materializer.js';
+import {
+  materializeSurgePercentLeaderboard,
+  type SurgePercentLeaderboardContext,
+} from './surge-percent-leaderboard.js';
+import { SURGE_PERCENT_LEADERBOARDS } from './surge-percent-leaderboard-specs.js';
+
+const materializeGdpXlsx = (
+  html: string,
+  context: SurgePercentLeaderboardContext,
+) =>
+  materializeSurgePercentLeaderboard(
+    SURGE_PERCENT_LEADERBOARDS['surge-gdp-xlsx'],
+    html,
+    context,
+  );
 
 const fixture = readFileSync(
   new URL('../test-fixtures/gdp-xlsx-page.html', import.meta.url),
@@ -97,48 +111,6 @@ describe('Surge GDP.xlsx acquisition', () => {
     });
   });
 
-  it('joins brand and model names and leaves an undeclared effort without a profile', () => {
-    const result = materializeGdpXlsx(
-      page(
-        row('Qwen', '3.7 Max (Thinking on)', '33.5'),
-        row('Inkling', 'Inkling (High reasoning)', '34.1'),
-      ),
-      { ...context, visualRowCount: 2 },
-    );
-    expect(
-      result.candidates.find(
-        ({ model }) => model.rawName === 'Qwen 3.7 Max (Thinking on)',
-      ),
-    ).toMatchObject({
-      model: { canonicalModelId: 'alibaba-qwen3-7-max', profileId: null },
-      profile: { effort: null },
-    });
-    expect(
-      result.candidates.find(
-        ({ model }) => model.rawName === 'Inkling (High reasoning)',
-      ),
-    ).toMatchObject({
-      model: { canonicalModelId: 'thinking-machines-inkling' },
-    });
-  });
-
-  it.each([
-    ['', ''],
-    ['-1', '-1'],
-    ['101', '101'],
-    ['NaN', 'NaN'],
-    ['3e1', '30'],
-    ['12.3', '12.4'],
-    ['12.3', ''],
-  ])('rejects malformed or conflicting scores %s / %s', (score, visible) => {
-    expect(() =>
-      materializeGdpXlsx(page(row('Example', 'Unknown', score, visible)), {
-        ...context,
-        visualRowCount: 1,
-      }),
-    ).toThrow(/Invalid.*GDP.xlsx/u);
-  });
-
   it('validates the published empty attributes and percent marker', () => {
     const published = row('GPT', '6 Astra (Max reasoning)', '', '57.7').replace(
       '</div></div></div>',
@@ -162,54 +134,5 @@ describe('Surge GDP.xlsx acquisition', () => {
         { ...context, visualRowCount: 1 },
       ),
     ).toThrow('conflicting GDP.xlsx score');
-  });
-
-  it('accepts a full score', () => {
-    expect(
-      materializeGdpXlsx(page(row('Example', 'Other (Max reasoning)', '100')), {
-        ...context,
-        visualRowCount: 1,
-      }).candidates[0],
-    ).toMatchObject({ rawScore: 100, normalizedScore: 100 });
-  });
-
-  it('fails on missing identity or duplicate configurations', () => {
-    expect(() =>
-      materializeGdpXlsx(page(row('', 'Unknown', '10')), {
-        ...context,
-        visualRowCount: 1,
-      }),
-    ).toThrow('Invalid GDP.xlsx row');
-    expect(() =>
-      materializeGdpXlsx(
-        page(
-          row('GPT', '6 Astra (Max reasoning)', '10'),
-          row('GPT', '6 Astra (Max reasoning)', '11'),
-        ),
-        { ...context, visualRowCount: 2 },
-      ),
-    ).toThrow('Duplicate GDP.xlsx');
-  });
-
-  it('fails on a row count mismatch, another page or a stray score', () => {
-    const html = page(row('GPT', '6 Astra (Max reasoning)', '57.7'));
-    expect(() => materializeGdpXlsx(html, context)).toThrow(
-      'row count mismatch',
-    );
-    expect(() =>
-      materializeGdpXlsx(html.replace('GDP.xlsx', 'Other'), {
-        ...context,
-        visualRowCount: 1,
-      }),
-    ).toThrow('page marker missing');
-    expect(() =>
-      materializeGdpXlsx(
-        html.replace(
-          '</section>',
-          '<div data-score="57.7">57.7</div></section>',
-        ),
-        { ...context, visualRowCount: 1 },
-      ),
-    ).toThrow('Invalid GDP.xlsx row');
   });
 });

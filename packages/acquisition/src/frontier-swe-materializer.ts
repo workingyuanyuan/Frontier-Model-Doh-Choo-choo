@@ -7,44 +7,11 @@ import {
   resolveCatalogModel,
   slugify,
 } from './materializer-utils.js';
+import { scaleRscObjects } from './scale-swe-atlas-materializer.js';
 
 export const FRONTIER_SWE_PAGE_URL = 'https://www.frontierswe.com/';
 
 type Row = { model: string; harness: string; overall: number };
-/** Read JSON data only; never execute scripts supplied by the source. */
-function pageObjects(html: string): Record<string, unknown>[] {
-  const chunks = [
-    ...html.matchAll(/self\.__next_f\.push\((\[.*?\])\)<\/script>/gsu),
-  ]
-    .map((match) => JSON.parse(match[1]!) as unknown[])
-    .filter((chunk) => chunk[0] === 1 && typeof chunk[1] === 'string')
-    .map((chunk) => chunk[1] as string)
-    .join('');
-  const objects: Record<string, unknown>[] = [];
-  const visit = (value: unknown): void => {
-    if (Array.isArray(value)) value.forEach(visit);
-    else {
-      const item = record(value);
-      if (item) {
-        objects.push(item);
-        Object.values(item).forEach(visit);
-      }
-    }
-  };
-  for (const line of chunks.split('\n')) {
-    const body = line.slice(line.indexOf(':') + 1);
-    if (!body.startsWith('[') && !body.startsWith('{')) continue;
-    let parsed: unknown;
-    try {
-      parsed = JSON.parse(body);
-    } catch {
-      continue;
-    }
-    visit(parsed);
-  }
-  return objects;
-}
-
 export function materializeFrontierSwe(
   html: string,
   context: { evidenceId: string; observedAt: string },
@@ -60,7 +27,7 @@ export function materializeFrontierSwe(
     .trim();
   if (heading !== 'FrontierSWE V2')
     throw new Error('FrontierSWE V2 page marker missing');
-  const objects = pageObjects(html);
+  const objects = scaleRscObjects(html).map(({ value }) => value);
   const leaderboards = objects.filter(
     (object) => record(record(object.entries)?.abs)?.mean !== undefined,
   );

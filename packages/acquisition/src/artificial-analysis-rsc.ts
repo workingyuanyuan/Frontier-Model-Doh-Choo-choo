@@ -26,6 +26,7 @@ import {
   type ModelIdentity,
 } from './materializer-utils.js';
 import {
+  balancedArray,
   isArtificialAnalysisDecisionSlug,
   materializeArtificialAnalysisDecision,
 } from './artificial-analysis-decision.js';
@@ -171,42 +172,6 @@ const INTELLIGENCE_INDEX_ALIASES = ['intelligenceIndex'] as const;
 const INTELLIGENCE_INDEX_EXCLUSION_REASON =
   'External composite is used for frontier selection and display only; including it would double-count constituent benchmarks.';
 
-const EVALUATION_PRIORITY = new Map<string, number>([
-  ['omniscience', 0],
-  ['gdpval-aa', 0],
-  ['gdp-pdf', 0],
-  ['apex-agents-aa', 0],
-  ['aa-briefcase', 0],
-  ['mka', 0],
-  ['critpt', 0],
-  ['tau3-banking', 0],
-  ['gpqa-diamond', 0],
-  ['humanitys-last-exam', 0],
-  ['ifbench', 0],
-  ['scicode', 0],
-  ['terminalbench-v2-1', 0],
-  ['artificial-analysis-long-context-reasoning', 0],
-  ['mmmu-pro', 0],
-  ['aa-analyst-agent', 0],
-  ['automationbench-aa', 0],
-  ['enterprise-ops-gym-aa', 0],
-  ['harvey-lab-aa', 0],
-  ['itbench-aa', 0],
-  ['hle-diamond', 0],
-  ['terminal-bench-science', 0],
-  ['critpt-v2', 0],
-  ['frontiercode-2-0', 0],
-  ['terminalbench-4-0', 0],
-  // Own-field pages (below) rank after every other page, including unlisted
-  // evaluation pages (100), so they never become a profile's base observation
-  // while another page has the row.
-  ['terminalbench-4-1', 200],
-  ['frontierphysics', 200],
-  ['aa-calendarbench', 200],
-  ['atlas-finance-aa', 200],
-  ['mlcr-aa', 200],
-]);
-
 /**
  * Evaluation pages adopted for one field only (user decision, 2026-11-26).
  * Their payloads also carry other benchmarks' values for effort variants that
@@ -256,10 +221,6 @@ const projectOwnFieldRow = (
   const scoreFields = new Set<string>([
     ...APPROVED_SCORE_FIELDS,
     ...INTELLIGENCE_INDEX_ALIASES,
-    ...SCORE_MAPPING.flatMap(({ aliases, derived }) => [
-      ...aliases,
-      ...(derived?.aliases ?? []),
-    ]),
   ]);
   const projected: ArtificialAnalysisRow = {};
   for (const [key, value] of Object.entries(row)) {
@@ -278,54 +239,12 @@ const projectOwnFieldRow = (
   return projected;
 };
 
-const APPROVED_SCORE_FIELDS = [
-  'lcr',
-  'hle',
-  'gpqa',
-  'scicode',
-  'critpt',
-  'apex_agents',
-  'apexAgents',
-  'terminalbench_v2_1',
-  'terminalbenchV21',
-  'terminalBench21',
-  'tau_banking',
-  'tauBanking',
-  'livecodebench',
-  'gdpval_normalized',
-  'gdpvalNormalized',
-  'gdpval',
-  'gdpPdfAllPass',
-  'ifbench',
-  'mmlu_pro',
-  'mmluPro',
-  'omniscience',
-  'briefcase_breakdown',
-  'briefcaseBreakdown',
-  'mkaClimbWsr',
-  'hleDiamond',
-  'terminalBenchScience',
-  'critptAgentic',
-  'initialModels[slug=critpt-v2].score',
-  'frontierCode20',
-  'frontiercode20',
-  'terminalBench40',
-  'terminalBench41',
-  'frontierphysics',
-  'calendarbench',
-  'atlasFinance',
-  'mlcrOverall',
-] as const;
-
 interface ScoreMapping {
-  field: string;
   aliases: readonly string[];
   benchmarkId: string;
   metricId: string;
   metricName: string;
-  unit: string;
   sourceRole: CandidateResult['sourceRole'];
-  normalize: boolean;
   preferredPage: string;
   harness?: string;
   attempts?: number;
@@ -341,93 +260,69 @@ interface ScoreMapping {
 
 export const SCORE_MAPPING: readonly ScoreMapping[] = [
   {
-    field: 'lcr',
     aliases: ['lcr'],
     benchmarkId: 'aa-lcr',
     metricId: 'accuracy',
     metricName: 'Accuracy',
-    unit: 'percent',
     sourceRole: 'ORGANIZER' as const,
-    normalize: true,
     preferredPage: 'artificial-analysis-long-context-reasoning',
   },
   {
-    field: 'hle',
     aliases: ['hle'],
     benchmarkId: 'humanitys-last-exam',
     metricId: 'accuracy',
     metricName: 'Accuracy',
-    unit: 'percent',
     sourceRole: 'INDEPENDENT' as const,
-    normalize: true,
     preferredPage: 'humanitys-last-exam',
   },
   {
-    field: 'gpqa',
     aliases: ['gpqa'],
     benchmarkId: 'gpqa-diamond',
     metricId: 'accuracy',
     metricName: 'Accuracy',
-    unit: 'percent',
     sourceRole: 'INDEPENDENT' as const,
-    normalize: true,
     preferredPage: 'gpqa-diamond',
   },
   {
-    field: 'scicode',
     aliases: ['scicode'],
     benchmarkId: 'scicode',
     metricId: 'accuracy',
     metricName: 'Accuracy',
-    unit: 'percent',
     sourceRole: 'INDEPENDENT' as const,
-    normalize: true,
     preferredPage: 'scicode',
   },
   {
-    field: 'critpt',
     aliases: ['critpt'],
     benchmarkId: 'critpt',
     metricId: 'accuracy',
     metricName: 'Accuracy',
-    unit: 'percent',
     sourceRole: 'INDEPENDENT' as const,
-    normalize: true,
     preferredPage: 'critpt',
   },
   {
-    field: 'apex_agents',
     aliases: ['apex_agents', 'apexAgents'],
     benchmarkId: 'apex-agents',
     metricId: 'accuracy',
     metricName: 'Accuracy',
-    unit: 'percent',
     sourceRole: 'INDEPENDENT' as const,
-    normalize: true,
     preferredPage: 'apex-agents-aa',
   },
   {
-    field: 'terminalbench_v2_1',
     aliases: ['terminalbench_v2_1', 'terminalbenchV21', 'terminalBench21'],
     benchmarkId: 'terminal-bench-2-1',
     metricId: 'accuracy',
     metricName: 'Accuracy',
-    unit: 'percent',
     sourceRole: 'INDEPENDENT' as const,
-    normalize: true,
     preferredPage: 'terminalbench-v2-1',
   },
   {
     // All 66 Terminal-Bench 4.0 tasks, pass@1 averaged over three repeats with
     // the mini-swe-agent harness. A separate generation from 2.1, never merged.
-    field: 'terminalBench40',
     aliases: ['terminalBench40'],
     benchmarkId: 'terminal-bench-4-0',
     metricId: 'accuracy',
     metricName: 'Accuracy',
-    unit: 'percent',
     sourceRole: 'INDEPENDENT' as const,
-    normalize: true,
     preferredPage: 'terminalbench-4-0',
     harness: 'mini-swe-agent',
     attempts: 3,
@@ -439,50 +334,38 @@ export const SCORE_MAPPING: readonly ScoreMapping[] = [
     // shares the organizer's benchmark ID and metric so duplicate-measurement
     // selection applies: the ORGANIZER row (`terminal-bench`) wins every
     // overlapping profile, and AA only fills profiles the organizer did not run.
-    field: 'terminalBench41',
     aliases: ['terminalBench41'],
     benchmarkId: 'terminal-bench-4-1',
     metricId: 'resolution-rate',
     metricName: 'Resolution rate',
-    unit: 'percent',
     sourceRole: 'INDEPENDENT' as const,
-    normalize: true,
     preferredPage: 'terminalbench-4-1',
     harness: 'mini-swe-agent',
     attempts: 3,
     tools: true,
   },
   {
-    field: 'tau_banking',
     aliases: ['tau_banking', 'tauBanking'],
     benchmarkId: 'tau3-banking',
     metricId: 'accuracy',
     metricName: 'Accuracy',
-    unit: 'percent',
     sourceRole: 'INDEPENDENT' as const,
-    normalize: true,
     preferredPage: 'tau3-banking',
   },
   {
-    field: 'livecodebench',
     aliases: ['livecodebench'],
     benchmarkId: 'livecodebench',
     metricId: 'accuracy',
     metricName: 'Accuracy',
-    unit: 'percent',
     sourceRole: 'INDEPENDENT' as const,
-    normalize: true,
     preferredPage: 'models',
   },
   {
-    field: 'gdpPdfAllPass',
     aliases: ['gdpPdfAllPass'],
     benchmarkId: 'gdp-pdf',
     metricId: 'all-pass',
     metricName: 'All-pass',
-    unit: 'percent',
     sourceRole: 'INDEPENDENT' as const,
-    normalize: true,
     preferredPage: 'gdp-pdf',
     harness: 'Artificial Analysis GDP.pdf',
     attempts: 5,
@@ -490,28 +373,22 @@ export const SCORE_MAPPING: readonly ScoreMapping[] = [
   {
     // AA publishes the mean weighted share of Climb criteria as a fraction;
     // the leaderboard displays that same Climb WSR as a percentage.
-    field: 'mkaClimbWsr',
     aliases: ['mkaClimbWsr'],
     benchmarkId: 'mka',
     metricId: 'climb-wsr',
     metricName: 'Climb WSR',
-    unit: 'percent',
     sourceRole: 'INDEPENDENT' as const,
-    normalize: true,
     preferredPage: 'mka',
     harness: 'Artificial Analysis Stirrup',
     attempts: 1,
     tools: true,
   },
   {
-    field: 'gdpval_normalized',
     aliases: ['gdpval_normalized', 'gdpvalNormalized'],
     benchmarkId: 'gdpval-aa',
     metricId: 'normalized-score',
     metricName: 'GDPval-AA normalized score',
-    unit: 'percent',
     sourceRole: 'INDEPENDENT' as const,
-    normalize: true,
     preferredPage: 'gdpval-aa',
     // AA dropped `gdpvalNormalized` from its rows in October 2026 but still
     // publishes the Elo and, on /methodology/intelligence-benchmarking, the
@@ -524,25 +401,19 @@ export const SCORE_MAPPING: readonly ScoreMapping[] = [
     },
   },
   {
-    field: 'ifbench',
     aliases: ['ifbench'],
     benchmarkId: 'ifbench',
     metricId: 'accuracy',
     metricName: 'Accuracy',
-    unit: 'percent',
     sourceRole: 'INDEPENDENT' as const,
-    normalize: true,
     preferredPage: 'ifbench',
   },
   {
-    field: 'mmlu_pro',
     aliases: ['mmlu_pro', 'mmluPro'],
     benchmarkId: 'mmlu-pro',
     metricId: 'accuracy',
     metricName: 'Accuracy',
-    unit: 'percent',
     sourceRole: 'INDEPENDENT' as const,
-    normalize: true,
     preferredPage: 'models',
   },
   // Intelligence Index v5 (2026-10-27). Each field below was matched to its
@@ -550,28 +421,22 @@ export const SCORE_MAPPING: readonly ScoreMapping[] = [
   {
     // HLE-Diamond: 1,000 refined HLE questions, answered once without tools.
     // `hle` (the 2,500-question set) stays on `humanitys-last-exam`.
-    field: 'hleDiamond',
     aliases: ['hleDiamond'],
     benchmarkId: 'hle-diamond',
     metricId: 'accuracy',
     metricName: 'Accuracy',
-    unit: 'percent',
     sourceRole: 'INDEPENDENT' as const,
-    normalize: true,
     preferredPage: 'hle-diamond',
     attempts: 1,
     tools: false,
   },
   {
     // Pass@1 averaged over three repeats with the mini-swe-agent harness.
-    field: 'terminalBenchScience',
     aliases: ['terminalBenchScience'],
     benchmarkId: 'terminal-bench-science',
     metricId: 'accuracy',
     metricName: 'Accuracy',
-    unit: 'percent',
     sourceRole: 'INDEPENDENT' as const,
-    normalize: true,
     preferredPage: 'terminal-bench-science',
     harness: 'mini-swe-agent',
     attempts: 3,
@@ -582,14 +447,11 @@ export const SCORE_MAPPING: readonly ScoreMapping[] = [
     // default leaderboard tab. `critptAgenticHard` is the 40-question Hard
     // Subset weighted in the v5 Index; it is not materialized. `critpt` (v1,
     // no harness) stays on `critpt`.
-    field: 'critptAgentic',
     aliases: ['critptAgentic', 'initialModels[slug=critpt-v2].score'],
     benchmarkId: 'critpt-v2',
     metricId: 'accuracy',
     metricName: 'Accuracy (Full Set)',
-    unit: 'percent',
     sourceRole: 'INDEPENDENT' as const,
-    normalize: true,
     preferredPage: 'critpt-v2',
     harness: 'Artificial Analysis Stirrup',
     tools: true,
@@ -602,14 +464,11 @@ export const SCORE_MAPPING: readonly ScoreMapping[] = [
     // `frontierCode` is AA's FrontierCode 1.1 run and is not materialized.
     // AA renamed the field to `frontiercode20` on 2026-12-17; both spellings
     // carry the same value.
-    field: 'frontierCode20',
     aliases: ['frontierCode20', 'frontiercode20'],
     benchmarkId: 'frontier-code-2-0',
     metricId: 'weighted-rubric-score',
     metricName: 'Weighted rubric score',
-    unit: 'percent',
     sourceRole: 'INDEPENDENT' as const,
-    normalize: true,
     preferredPage: 'frontiercode-2-0',
     harness: 'Artificial Analysis Stirrup',
     attempts: 3,
@@ -622,14 +481,11 @@ export const SCORE_MAPPING: readonly ScoreMapping[] = [
     // or a blocking criterion. Standalone: not part of the Intelligence Index.
     // `frontierphysicsBreakdown` (Pass@1, verifier pass rate, domains) is not
     // materialized.
-    field: 'frontierphysics',
     aliases: ['frontierphysics'],
     benchmarkId: 'frontierphysics',
     metricId: 'score',
     metricName: 'Score',
-    unit: 'percent',
     sourceRole: 'INDEPENDENT' as const,
-    normalize: true,
     preferredPage: 'frontierphysics',
     harness: 'Artificial Analysis Stirrup',
     attempts: 3,
@@ -645,14 +501,11 @@ export const SCORE_MAPPING: readonly ScoreMapping[] = [
     // (`meanScore`, `hardFailRate`, `std` on the evaluation page) are not
     // materialized. Standalone: not part of the Intelligence Index. The page
     // states no version outside a navigation article title, so it stays null.
-    field: 'calendarbench',
     aliases: ['calendarbench'],
     benchmarkId: 'aa-calendarbench',
     metricId: 'pass-hat-5',
     metricName: 'pass^5',
-    unit: 'percent',
     sourceRole: 'INDEPENDENT' as const,
-    normalize: true,
     preferredPage: 'aa-calendarbench',
     harness: 'Artificial Analysis Stirrup',
     attempts: 5,
@@ -668,14 +521,11 @@ export const SCORE_MAPPING: readonly ScoreMapping[] = [
     // (`rubricScore` on the evaluation page, partial credit) and the check
     // category and task family breakdowns are not materialized. Standalone:
     // not part of the Intelligence Index. The page states no version.
-    field: 'atlasFinance',
     aliases: ['atlasFinance'],
     benchmarkId: 'atlas-finance-aa',
     metricId: 'pass-rate',
     metricName: 'Pass rate',
-    unit: 'percent',
     sourceRole: 'INDEPENDENT' as const,
-    normalize: true,
     preferredPage: 'atlas-finance-aa',
     harness: 'Artificial Analysis Stirrup',
     attempts: 3,
@@ -690,21 +540,29 @@ export const SCORE_MAPPING: readonly ScoreMapping[] = [
     // of claims contradicting the record. The separate accuracy and
     // completeness rates are not materialized. Standalone: not part of the
     // Intelligence Index. The page states no version.
-    field: 'mlcrOverall',
     aliases: ['mlcrOverall'],
     benchmarkId: 'mlcr-aa',
     metricId: 'pass-rate',
     metricName: 'Pass rate',
-    unit: 'percent',
     sourceRole: 'INDEPENDENT' as const,
-    normalize: true,
     preferredPage: 'mlcr-aa',
     attempts: 3,
   },
 ];
 
+/** Every field that marks a row as scored: the mapped ones and two breakdowns. */
+const APPROVED_SCORE_FIELDS: readonly string[] = [
+  ...SCORE_MAPPING.flatMap(({ aliases, derived }) => [
+    ...aliases,
+    ...(derived?.aliases ?? []),
+  ]),
+  'omniscience',
+  'briefcase_breakdown',
+  'briefcaseBreakdown',
+];
+
 /** v5 additions reported separately in the validation report. */
-const V5_EVALUATIONS = SCORE_MAPPING.filter(({ field }) =>
+const V5_EVALUATIONS = SCORE_MAPPING.filter(({ aliases }) =>
   [
     'hleDiamond',
     'terminalBenchScience',
@@ -712,10 +570,9 @@ const V5_EVALUATIONS = SCORE_MAPPING.filter(({ field }) =>
     'frontierCode20',
     'terminalBench40',
     'terminalBench41',
-  ].includes(field),
-).map(({ preferredPage, field, aliases, benchmarkId }) => ({
+  ].includes(aliases[0]!),
+).map(({ preferredPage, aliases, benchmarkId }) => ({
   page: preferredPage,
-  field,
   aliases,
   benchmarkId,
 }));
@@ -746,36 +603,6 @@ const readPath = (value: unknown, path: readonly string[]): unknown => {
 
 const readNumber = (value: unknown): number | null =>
   typeof value === 'number' && Number.isFinite(value) ? value : null;
-
-const balancedSlice = (
-  text: string,
-  start: number,
-  open: string,
-  close: string,
-): string | null => {
-  let depth = 0;
-  let inString = false;
-  let escaped = false;
-  for (let index = start; index < text.length; index += 1) {
-    const char = text[index];
-    if (inString) {
-      if (escaped) escaped = false;
-      else if (char === '\\') escaped = true;
-      else if (char === '"') inString = false;
-      continue;
-    }
-    if (char === '"') {
-      inString = true;
-      continue;
-    }
-    if (char === open) depth += 1;
-    else if (char === close) {
-      depth -= 1;
-      if (depth === 0) return text.slice(start, index + 1);
-    }
-  }
-  return null;
-};
 
 /** Decode the JSON fragments embedded in the Next.js flight stream. */
 export const decodeArtificialAnalysisRsc = (html: string): string =>
@@ -862,7 +689,6 @@ const PAGE_VERSION_METADATA = new WeakMap<
 
 const versionMetadataFor = (
   observation: RowObservation,
-  row: ArtificialAnalysisRow,
 ): ArtificialAnalysisVersionMetadata | null => {
   if (observation.page.versionMetadata) return observation.page.versionMetadata;
   if (observation.page.html !== undefined) {
@@ -874,7 +700,7 @@ const versionMetadataFor = (
     PAGE_VERSION_METADATA.set(observation.page, parsed);
     return parsed;
   }
-  return ROW_VERSION_METADATA.get(row) ?? null;
+  return ROW_VERSION_METADATA.get(observation.row) ?? null;
 };
 
 const parseObjectAtMarker = (
@@ -886,7 +712,7 @@ const parseObjectAtMarker = (
   let attempts = 0;
   while (start >= 0 && attempts < 240) {
     attempts += 1;
-    const candidate = balancedSlice(text, start, '{', '}');
+    const candidate = balancedArray(text, start);
     if (candidate?.includes(requiredKey)) {
       try {
         const parsed = asRecord(JSON.parse(candidate));
@@ -942,7 +768,7 @@ const extractInitialModels = (text: string): ArtificialAnalysisRow[] => {
     if (marker < 0) break;
     const start = text.indexOf('[', marker);
     if (start >= 0) {
-      const candidate = balancedSlice(text, start, '[', ']');
+      const candidate = balancedArray(text, start);
       if (candidate) {
         try {
           const parsed: unknown = JSON.parse(candidate);
@@ -976,32 +802,40 @@ const extractInitialModels = (text: string): ArtificialAnalysisRow[] => {
   );
 };
 
-/** Model detail pages expose their selected variant outside initialModels. */
-const extractCurrentModels = (text: string): ArtificialAnalysisRow[] => {
-  const rows: ArtificialAnalysisRow[] = [];
-  const markerText = '"currentModel":';
-  let from = 0;
-  while (true) {
-    const marker = text.indexOf(markerText, from);
-    if (marker < 0) break;
-    const following = text.slice(marker + markerText.length);
-    const opening = following.match(/^\s*\{/u);
-    if (opening) {
-      const start = marker + markerText.length + opening[0].length - 1;
-      const candidate = balancedSlice(text, start, '{', '}');
-      if (candidate) {
-        try {
-          const row = asRecord(JSON.parse(candidate));
-          if (row && typeof row.slug === 'string') rows.push(row);
-        } catch {
-          // An unrelated RSC object is not a model row.
-        }
-      }
+/**
+ * The JSON objects or arrays that follow a marker in the decoded stream,
+ * whitespace allowed between them.
+ */
+function* jsonAfterMarker(
+  text: string,
+  marker: string,
+  open: '[' | '{',
+): Generator<unknown> {
+  for (
+    let at = text.indexOf(marker);
+    at >= 0;
+    at = text.indexOf(marker, at + marker.length)
+  ) {
+    const from = at + marker.length;
+    const start = from + text.slice(from).search(/\S/u);
+    const candidate = text[start] === open ? balancedArray(text, start) : null;
+    if (!candidate) continue;
+    try {
+      yield JSON.parse(candidate);
+    } catch {
+      // An unrelated RSC value under the same key is not JSON.
     }
-    from = marker + markerText.length;
   }
-  return rows;
-};
+}
+
+/** Model detail pages expose their selected variant outside initialModels. */
+const extractCurrentModels = (text: string): ArtificialAnalysisRow[] =>
+  [...jsonAfterMarker(text, '"currentModel":', '{')]
+    .map(asRecord)
+    .filter(
+      (row): row is ArtificialAnalysisRow =>
+        row !== null && typeof row.slug === 'string',
+    );
 
 const modelRowKey = (row: ArtificialAnalysisRow): string | null => {
   for (const key of ['slug', 'id', 'model_creator_id']) {
@@ -1041,30 +875,10 @@ export const extractArtificialAnalysisIndexedReleaseSlugs = (
   html: string,
 ): string[] => {
   const text = decodeArtificialAnalysisRsc(html);
-  const entries: unknown[] = [];
-  for (const [markerText, open, close] of [
-    ['"releases":', '[', ']'],
-    ['"currentRelease":', '{', '}'],
-  ] as const) {
-    let from = 0;
-    while (true) {
-      const marker = text.indexOf(markerText, from);
-      if (marker < 0) break;
-      const start = marker + markerText.length;
-      if (text[start] === open) {
-        const candidate = balancedSlice(text, start, open, close);
-        if (candidate) {
-          try {
-            const parsed: unknown = JSON.parse(candidate);
-            entries.push(...(Array.isArray(parsed) ? parsed : [parsed]));
-          } catch {
-            // An unrelated RSC value under the same key is not a release list.
-          }
-        }
-      }
-      from = start;
-    }
-  }
+  const entries = [
+    ...[...jsonAfterMarker(text, '"releases":', '[')].flat(),
+    ...jsonAfterMarker(text, '"currentRelease":', '{'),
+  ];
   return [
     ...new Set(
       entries
@@ -1129,44 +943,24 @@ export const extractArtificialAnalysisLeaderboardRows = (
   html: string,
 ): ArtificialAnalysisRow[] => {
   const text = decodeArtificialAnalysisRsc(html);
-  const markerText = '"models":[';
   const rows: ArtificialAnalysisRow[] = [];
   const seen = new Set<string>();
-  let from = 0;
-  while (true) {
-    const marker = text.indexOf(markerText, from);
-    if (marker < 0) break;
-    const candidate = balancedSlice(
-      text,
-      marker + markerText.length - 1,
-      '[',
-      ']',
-    );
-    if (candidate) {
-      try {
-        const parsed: unknown = JSON.parse(candidate);
-        if (Array.isArray(parsed)) {
-          for (const item of parsed) {
-            const row = asRecord(item);
-            if (
-              !row ||
-              row.slug !== undefined ||
-              typeof row.id !== 'string' ||
-              typeof row.name !== 'string' ||
-              row.name.length === 0
-            )
-              continue;
-            const key = JSON.stringify([row.id, row.name]);
-            if (seen.has(key)) continue;
-            seen.add(key);
-            rows.push(row);
-          }
-        }
-      } catch {
-        // Other RSC arrays named `models` are not leaderboard tables.
-      }
+  for (const table of jsonAfterMarker(text, '"models":', '[')) {
+    for (const item of Array.isArray(table) ? table : []) {
+      const row = asRecord(item);
+      if (
+        !row ||
+        row.slug !== undefined ||
+        typeof row.id !== 'string' ||
+        typeof row.name !== 'string' ||
+        row.name.length === 0
+      )
+        continue;
+      const key = JSON.stringify([row.id, row.name]);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      rows.push(row);
     }
-    from = marker + markerText.length;
   }
   return rows;
 };
@@ -1181,7 +975,6 @@ interface RowObservation {
 
 const benchmarkVersionFor = (
   observation: RowObservation,
-  row: ArtificialAnalysisRow,
   benchmarkId: string,
 ): string | null => {
   // This benchmark is read exclusively from terminalbenchV21 / terminalbench_v2_1.
@@ -1191,15 +984,14 @@ const benchmarkVersionFor = (
   if (benchmarkId === 'terminal-bench-4-1') return 'v4.1';
   // Likewise read only from `frontierCode20` / `frontiercode20`; `frontierCode` is the 1.1 run.
   if (benchmarkId === 'frontier-code-2-0') return 'v2.0';
-  const metadata = versionMetadataFor(observation, row);
+  const metadata = versionMetadataFor(observation);
   return metadata?.benchmarkVersions[benchmarkId] ?? null;
 };
 
 const intelligenceIndexVersionFor = (
   observation: RowObservation,
-  row: ArtificialAnalysisRow,
 ): string | null => {
-  const metadata = versionMetadataFor(observation, row);
+  const metadata = versionMetadataFor(observation);
   if (metadata) return metadata.intelligenceIndexVersion;
   return null;
 };
@@ -1223,14 +1015,11 @@ const rowPriority = (
     return pageRowKey(row) === page.slug ? 1 : 3;
   }
   if (page.kind === 'models') return 2;
-  return 4 + (EVALUATION_PRIORITY.get(page.slug) ?? 100);
+  // Own-field pages rank after every other page, so they never become a
+  // profile's base observation while another page has the row.
+  return OWN_FIELD_PAGES.has(page.slug) ? 204 : 4;
 };
 
-/**
- * Where a human can verify this row. A detail page only shows its own model, so
- * a row observed on a foreign detail payload points at that row's own model
- * page instead of the page it happened to be parsed from.
- */
 /**
  * Where a human can verify this row.
  *
@@ -1519,11 +1308,11 @@ const modelIdentity = (row: ArtificialAnalysisRow) => {
 
 const makeScoreCandidate = (
   observation: RowObservation,
-  row: ArtificialAnalysisRow,
   mapping: ScoreMapping,
   rawScore: number,
   locator: string,
 ): CandidateResult | null => {
+  const { row } = observation;
   const identity = modelIdentity(row);
   const key = pageRowKey(row);
   if (!identity || !key) return null;
@@ -1532,7 +1321,6 @@ const makeScoreCandidate = (
   const effort = identity.effort;
   const benchmarkVersion = benchmarkVersionFor(
     observation,
-    row,
     mapping.benchmarkId,
   );
   const candidate = {
@@ -1566,11 +1354,11 @@ const makeScoreCandidate = (
     metric: {
       id: mapping.metricId,
       name: mapping.metricName,
-      unit: mapping.unit,
+      unit: 'percent',
       higherIsBetter: true,
     },
     rawScore,
-    normalizedScore: mapping.normalize ? rawScore * 100 : null,
+    normalizedScore: rawScore * 100,
     acquisitionStatus: 'PARTIAL_SOURCE' as const,
     inclusion: 'INCLUDED' as const,
     exclusionReason: null,
@@ -1599,13 +1387,13 @@ const makeScoreCandidate = (
 
 const makeIntelligenceIndexCandidate = (
   observation: RowObservation,
-  row: ArtificialAnalysisRow,
   /** Set for a `minimal` profile beside a `low` one: both resolve to the
    * same `low` profile ID, so the ID is built from the AA profile slug in its
    * own `aa-slug--` namespace instead, and the excluded row is not dropped as
    * a duplicate of the `low` row (or of another slug with the same name). */
   besideLow = false,
 ): CandidateResult | null => {
+  const { row } = observation;
   const identity = modelIdentity(row);
   const key = pageRowKey(row);
   const value = readNumberField(row, INTELLIGENCE_INDEX_ALIASES);
@@ -1619,7 +1407,7 @@ const makeIntelligenceIndexCandidate = (
       (parseEffort(identity.rawName) === null && identity.effort !== null
         ? `${slugify(identity.rawName)}--${slugify(identity.effort)}`
         : slugify(identity.rawName)));
-  const benchmarkVersion = intelligenceIndexVersionFor(observation, row);
+  const benchmarkVersion = intelligenceIndexVersionFor(observation);
   return CandidateResultSchema.parse({
     schemaVersion: 'candidate-result-v1',
     id: `${SOURCE_ID}:${modelPart}:intelligence-index-${intelligenceIndexIdVersion(benchmarkVersion)}`,
@@ -1677,8 +1465,8 @@ const makeIntelligenceIndexCandidate = (
 
 const makeOmniscienceIndexCandidate = (
   observation: RowObservation,
-  row: ArtificialAnalysisRow,
 ): CandidateResult | null => {
+  const { row } = observation;
   const identity = modelIdentity(row);
   const key = pageRowKey(row);
   const rawScore = readNumber(readRowField(row, ['omniscience']));
@@ -1776,28 +1564,12 @@ const readBriefcaseRubric = (
 };
 
 const extractApiRows = (payload: unknown): ArtificialAnalysisRow[] => {
-  if (Array.isArray(payload)) {
-    return payload
-      .map(asRecord)
-      .filter((row): row is ArtificialAnalysisRow => row !== null);
-  }
-  const root = asRecord(payload);
-  if (!root) return [];
-  for (const key of ['data', 'models', 'results']) {
-    const nested = root[key];
-    if (Array.isArray(nested)) {
-      return nested
+  const data = asRecord(payload)?.data;
+  return Array.isArray(data)
+    ? data
         .map(asRecord)
-        .filter((row): row is ArtificialAnalysisRow => row !== null);
-    }
-    const nestedRecord = asRecord(nested);
-    if (nestedRecord && Array.isArray(nestedRecord.models)) {
-      return nestedRecord.models
-        .map(asRecord)
-        .filter((row): row is ArtificialAnalysisRow => row !== null);
-    }
-  }
-  return [];
+        .filter((row): row is ArtificialAnalysisRow => row !== null)
+    : [];
 };
 
 const apiRowKey = (row: ArtificialAnalysisRow): string | null => {
@@ -1857,7 +1629,7 @@ export const compareArtificialAnalysisApi = (
       }
       mismatches.push({
         key,
-        field: field.field,
+        field: field.aliases[0]!,
         pageValue,
         apiValue,
       });
@@ -1880,12 +1652,12 @@ export const compareArtificialAnalysisApi = (
 
 const makeCostRecord = (
   observation: RowObservation,
-  row: ArtificialAnalysisRow,
   cost: number | null,
   input: number | null,
   output: number | null,
   intelligenceIndexVersion: string | null,
 ): CostRecord[] => {
+  const { row } = observation;
   const identity = modelIdentity(row);
   const key = pageRowKey(row);
   if (!identity || !key) return [];
@@ -2178,14 +1950,11 @@ const joinLeaderboardRows = (
 };
 
 const BRIEFCASE_RUBRIC_MAPPING: ScoreMapping = {
-  field: 'briefcase_rubric',
   aliases: [],
   benchmarkId: 'aa-briefcase',
   metricId: 'rubric-score',
   metricName: 'Rubric Score',
-  unit: 'percent',
   sourceRole: 'ORGANIZER',
-  normalize: true,
   preferredPage: 'aa-briefcase',
 };
 
@@ -2279,9 +2048,13 @@ export const materializeArtificialAnalysisRsc = (
 
   const candidates: CandidateResult[] = [];
   const candidateIds = new Set<string>();
+  const addCandidate = (candidate: CandidateResult | null): void => {
+    if (!candidate || candidateIds.has(candidate.id)) return;
+    candidateIds.add(candidate.id);
+    candidates.push(candidate);
+  };
   for (const [key, observations] of activeEntries) {
-    const base = chooseObservation(observations);
-    if (!base) continue;
+    const base = chooseObservation(observations)!;
     const firstCandidate = candidates.length;
     for (const mapping of SCORE_MAPPING) {
       const observation =
@@ -2310,17 +2083,13 @@ export const materializeArtificialAnalysisRsc = (
       const used = value === null ? derivedObservation! : observation;
       const candidate = makeScoreCandidate(
         used,
-        used.row,
         mapping,
         value ?? mapping.derived!.convert(derivedSource!),
         value === null
           ? `model slug=${pageRowKey(used.row) ?? 'unknown'}; field=${mapping.derived!.aliases.find((alias) => isArtificialAnalysisValuePresent(used.row[alias]))}; ${mapping.derived!.description}`
-          : `model slug=${pageRowKey(observation.row) ?? 'unknown'}; field=${mapping.aliases.find((alias) => isArtificialAnalysisValuePresent(observation.row[alias])) ?? mapping.field}`,
+          : `model slug=${pageRowKey(observation.row) ?? 'unknown'}; field=${mapping.aliases.find((alias) => isArtificialAnalysisValuePresent(observation.row[alias])) ?? mapping.aliases[0]}`,
       );
-      if (candidate && !candidateIds.has(candidate.id)) {
-        candidateIds.add(candidate.id);
-        candidates.push(candidate);
-      }
+      addCandidate(candidate);
     }
     const intelligenceIndexObservation =
       chooseObservationWithField(
@@ -2331,50 +2100,32 @@ export const materializeArtificialAnalysisRsc = (
       ) ?? base;
     const intelligenceIndex = makeIntelligenceIndexCandidate(
       intelligenceIndexObservation,
-      intelligenceIndexObservation.row,
       minimalWithLow.has(key),
     );
-    if (intelligenceIndex && !candidateIds.has(intelligenceIndex.id)) {
-      candidateIds.add(intelligenceIndex.id);
-      candidates.push(intelligenceIndex);
-    }
+    addCandidate(intelligenceIndex);
     // Read from the same page the provenance credits. The evaluations payload
     // nests the value at `omniscience_breakdown.total.accuracy` while a model
     // page exposes `omniscienceBreakdown.accuracy`; preferring the evaluations
     // page here produced a locator naming a path that does not exist on the
     // page the reviewer is sent to.
-    const omniscienceObservation = chooseObservation(observations) ?? base;
-    const omniscienceIndex = makeOmniscienceIndexCandidate(
-      omniscienceObservation,
-      omniscienceObservation.row,
-    );
-    if (omniscienceIndex && !candidateIds.has(omniscienceIndex.id)) {
-      candidateIds.add(omniscienceIndex.id);
-      candidates.push(omniscienceIndex);
-    }
-    const accuracy = readOmniscienceAccuracy(omniscienceObservation.row);
+    const omniscienceIndex = makeOmniscienceIndexCandidate(base);
+    addCandidate(omniscienceIndex);
+    const accuracy = readOmniscienceAccuracy(base.row);
     if (accuracy !== null) {
       const candidate = makeScoreCandidate(
-        omniscienceObservation,
-        omniscienceObservation.row,
+        base,
         {
-          field: 'omniscience_accuracy',
           aliases: [],
           benchmarkId: 'aa-omniscience',
           metricId: 'accuracy',
           metricName: 'Accuracy',
-          unit: 'percent',
           sourceRole: 'ORGANIZER',
-          normalize: true,
           preferredPage: 'omniscience',
         },
         accuracy.value,
-        `model slug=${pageRowKey(omniscienceObservation.row) ?? 'unknown'}; field=${accuracy.path}`,
+        `model slug=${pageRowKey(base.row) ?? 'unknown'}; field=${accuracy.path}`,
       );
-      if (candidate && !candidateIds.has(candidate.id)) {
-        candidateIds.add(candidate.id);
-        candidates.push(candidate);
-      }
+      addCandidate(candidate);
     }
     // Any captured row of this profile that still carries the rubric wins
     // over the leaderboard, preferring the AA-Briefcase page's own row.
@@ -2394,15 +2145,11 @@ export const materializeArtificialAnalysisRsc = (
     if (rubricObservation && rubric !== null) {
       const candidate = makeScoreCandidate(
         rubricObservation,
-        rubricObservation.row,
         BRIEFCASE_RUBRIC_MAPPING,
         rubric.value,
         `model slug=${pageRowKey(rubricObservation.row) ?? 'unknown'}; field=${rubric.path}`,
       );
-      if (candidate && !candidateIds.has(candidate.id)) {
-        candidateIds.add(candidate.id);
-        candidates.push(candidate);
-      }
+      addCandidate(candidate);
       if (listedRubric !== null && listedRubric !== rubric.value)
         briefcaseLeaderboardDisagreements.push(
           `${key}: ${rubric.path}=${rubric.value}, leaderboard rubricPassRate=${listedRubric}`,
@@ -2414,7 +2161,6 @@ export const materializeArtificialAnalysisRsc = (
       const { listed, profileRow } = match;
       const candidate = makeScoreCandidate(
         { page: listed.page, row: profileRow },
-        profileRow,
         BRIEFCASE_RUBRIC_MAPPING,
         listedRubric,
         `leaderboard row id=${String(listed.row.id)}; name=${JSON.stringify(listed.row.name)} matched exactly to model slug=${key}; field=rubricPassRate`,
@@ -2440,10 +2186,7 @@ export const materializeArtificialAnalysisRsc = (
   let taskCostRows = 0;
   let tokenPriceRows = 0;
   for (const [key, observations] of activeEntries) {
-    const observation =
-      chooseObservation(observations, 'model-detail') ??
-      chooseObservation(observations, 'models');
-    if (!observation) continue;
+    const observation = chooseObservation(observations)!;
     const row = observation.row;
     const cost = readNumber(
       readPath(readRowField(row, ['intelligenceIndexCostPerTask']), [
@@ -2460,11 +2203,10 @@ export const materializeArtificialAnalysisRsc = (
     if (cost === null && (input === null || output === null)) continue;
     const records = makeCostRecord(
       observation,
-      row,
       cost,
       input,
       output,
-      intelligenceIndexVersionFor(observation, row),
+      intelligenceIndexVersionFor(observation),
     );
     for (const made of records) {
       const record = minimalWithLow.has(key)
@@ -2606,7 +2348,7 @@ export const materializeArtificialAnalysisRsc = (
     '',
     '| Evaluation page | Field | Benchmark ID | Candidates | Canonically resolved |',
     '|---|---|---|---:|---:|',
-    ...V5_EVALUATIONS.map(({ page, field, aliases, benchmarkId }) => {
+    ...V5_EVALUATIONS.map(({ page, aliases, benchmarkId }) => {
       const rows = candidates.filter(
         (candidate) =>
           candidate.benchmarkId === benchmarkId &&
@@ -2614,7 +2356,7 @@ export const materializeArtificialAnalysisRsc = (
             candidate.provenance.rawScore?.locator.endsWith(`field=${alias}`),
           ),
       );
-      return `| \`${page}\` | \`${field}\` | \`${benchmarkId}\` | ${rows.length} | ${rows.filter(({ model }) => model.canonicalModelId !== null).length} |`;
+      return `| \`${page}\` | \`${aliases[0]}\` | \`${benchmarkId}\` | ${rows.length} | ${rows.filter(({ model }) => model.canonicalModelId !== null).length} |`;
     }),
     '',
     '- `frontier-code-2-0` is read from `frontierCode20` or, since AA renamed it on 2026-12-17, `frontiercode20`. It is shared with the organizer source `frontier-code` (Cognition). AA rows are INDEPENDENT/PARTIAL_SOURCE, so the ORGANIZER row wins every overlapping profile; AA rows only fill profiles Cognition did not run.',
@@ -2754,12 +2496,11 @@ export const readCapturedPageReferences = (
   });
 };
 
-const MODELS_PAGE_URL = 'https://artificialanalysis.ai/models';
 const API_MODELS_URL = 'https://artificialanalysis.ai/api/v2/data/llms/models';
 
 const isPageEvidence = ({ requestUrl }: EvidenceRecord): boolean =>
-  requestUrl === MODELS_PAGE_URL ||
-  requestUrl.startsWith(`${MODELS_PAGE_URL}/`) ||
+  requestUrl === ARTIFICIAL_ANALYSIS_MODELS_URL ||
+  requestUrl.startsWith(`${ARTIFICIAL_ANALYSIS_MODELS_URL}/`) ||
   requestUrl.startsWith('https://artificialanalysis.ai/evaluations/');
 
 /**
@@ -2797,7 +2538,7 @@ export const currentArtificialAnalysisCapture = (
     ]),
   );
   const modelsRecord = currentRecords.find(
-    ({ requestUrl }) => requestUrl === MODELS_PAGE_URL,
+    ({ requestUrl }) => requestUrl === ARTIFICIAL_ANALYSIS_MODELS_URL,
   );
   const evaluationOrder = (slug: string): number =>
     (ARTIFICIAL_ANALYSIS_EVALUATION_SLUGS as readonly string[]).indexOf(slug);
@@ -2814,8 +2555,10 @@ export const currentArtificialAnalysisCapture = (
     currentRecords
       .map(({ id, requestUrl }): CapturedPageReference => {
         const segment = requestUrl.split('/').at(-1) ?? requestUrl;
-        const isModels = requestUrl === MODELS_PAGE_URL;
-        const isDetail = requestUrl.startsWith(`${MODELS_PAGE_URL}/`);
+        const isModels = requestUrl === ARTIFICIAL_ANALYSIS_MODELS_URL;
+        const isDetail = requestUrl.startsWith(
+          `${ARTIFICIAL_ANALYSIS_MODELS_URL}/`,
+        );
         return {
           kind: isModels
             ? 'models'
@@ -2905,8 +2648,18 @@ export const previousArtificialAnalysisProfileSlugs = (
 /**
  * Benchmarks whose rows are carried forward when AA stops exposing them for a
  * profile it still lists. Row IDs are `artificial-analysis:<benchmark>:<slug>`.
+ *
+ * AA-Briefcase: since 2026-11-14 the model-detail payloads give only the Elo.
+ * The evaluation page still lists rubric pass rates, in profile rows for a
+ * subset and in a leaderboard table joined by exact name for the rest.
+ *
+ * CritPt v2 Full Set: until 2026-12-08 several evaluation pages embedded the
+ * named `critptAgentic` field for extra profiles. Since 2026-12-10 each page
+ * carries only a generic `score` for its own benchmark, so only the profiles
+ * the CritPt page lists (`initialModels` list `slug=critpt-v2`) are
+ * re-observed.
  */
-const RETAINED_BENCHMARKS = {
+export const RETAINED_BENCHMARKS = {
   briefcase: { benchmarkId: 'aa-briefcase', metricId: 'rubric-score' },
   critpt: { benchmarkId: 'critpt-v2', metricId: 'accuracy' },
 } as const;
@@ -2977,7 +2730,7 @@ interface ArtificialAnalysisRetention {
  * model and effort. A retained row's identity is re-resolved from its raw
  * name against the current catalog before that comparison.
  */
-const retainArtificialAnalysisRows = (
+export const retainArtificialAnalysisRows = (
   benchmark: RetainedBenchmark,
   current: readonly CandidateResult[],
   previous: readonly CandidateResult[],
@@ -3044,58 +2797,6 @@ const retainArtificialAnalysisRows = (
 };
 
 /**
- * Carry forward AA-Briefcase rubric rows the source stopped exposing.
- *
- * Since 2026-11-14 the model-detail payloads give only the Briefcase Elo. The
- * evaluation page still lists rubric pass rates, in profile rows for a subset
- * and in a leaderboard table joined by exact name for the rest. A previous
- * rubric row is kept unchanged (score, observedAt, Evidence) only when
- * today's capture has no row with the same ID, the same profile slug is still
- * an eligible (non-deleted, in-window, newest-build) profile today, and no
- * current rubric row already covers the same canonical model and effort.
- * Profiles AA no longer lists, or now filters out, are not retained. A
- * retained row's identity is re-resolved from its raw name against the
- * current catalog before that comparison; score and Evidence stay as captured.
- */
-export const retainArtificialAnalysisBriefcaseRows = (
-  current: readonly CandidateResult[],
-  previous: readonly CandidateResult[],
-  activeProfileKeys: readonly string[],
-  resolveIdentity: (row: CandidateResult) => CurrentIdentity,
-): ArtificialAnalysisRetention =>
-  retainArtificialAnalysisRows(
-    RETAINED_BENCHMARKS.briefcase,
-    current,
-    previous,
-    activeProfileKeys,
-    resolveIdentity,
-  );
-
-/**
- * Carry forward CritPt v2 Full Set rows the source stopped exposing.
- *
- * Until 2026-12-08 several evaluation pages embedded the named `critptAgentic`
- * field for extra profiles. Since 2026-12-10 each evaluation page carries only
- * a generic `score` for its own benchmark, so only the profiles listed on the
- * CritPt page itself (`initialModels` list `slug=critpt-v2`) are re-observed.
- * Rows of other still-eligible profiles are kept under the same rule as
- * AA-Briefcase (`retainArtificialAnalysisRows`).
- */
-export const retainArtificialAnalysisCritptRows = (
-  current: readonly CandidateResult[],
-  previous: readonly CandidateResult[],
-  activeProfileKeys: readonly string[],
-  resolveIdentity: (row: CandidateResult) => CurrentIdentity,
-): ArtificialAnalysisRetention =>
-  retainArtificialAnalysisRows(
-    RETAINED_BENCHMARKS.critpt,
-    current,
-    previous,
-    activeProfileKeys,
-    resolveIdentity,
-  );
-
-/**
  * Every AA carry-forward, as the online refresh and the offline rebuild apply
  * it. The benchmarks never share rows, so the order does not matter.
  */
@@ -3109,13 +2810,15 @@ export const retainArtificialAnalysisSnapshotRows = (
   briefcase: ArtificialAnalysisRetention;
   critpt: ArtificialAnalysisRetention;
 } => {
-  const briefcase = retainArtificialAnalysisBriefcaseRows(
+  const briefcase = retainArtificialAnalysisRows(
+    RETAINED_BENCHMARKS.briefcase,
     current,
     previous,
     activeProfileKeys,
     resolveIdentity,
   );
-  const critpt = retainArtificialAnalysisCritptRows(
+  const critpt = retainArtificialAnalysisRows(
+    RETAINED_BENCHMARKS.critpt,
     briefcase.candidates,
     previous,
     activeProfileKeys,

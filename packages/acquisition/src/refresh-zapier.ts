@@ -1,7 +1,7 @@
 import { acquisitionClient } from './safe-network.js';
-import { writeFile } from 'node:fs/promises';
-import { join, resolve } from 'node:path';
+import { join } from 'node:path';
 
+import { rootArgument } from './cli-options.js';
 import { SourceManifestSchema } from '@llm-bench/benchmark-data';
 
 import {
@@ -17,19 +17,14 @@ import {
 } from './zapier-materializer.js';
 import {
   captureArtifact,
-  getWorkspaceRoot,
-  prettyDeterministicJson,
-  writeMetadataJson,
   previousSnapshotValue,
   readOptionalSnapshotComparison,
   snapshotDeltaMarkdown,
+  writeSourceSnapshot,
 } from './refresh-utils.js';
 
 async function main() {
-  const rootArgument = process.argv
-    .slice(2)
-    .find((argument) => !argument.startsWith('--'));
-  const root = resolve(rootArgument ?? getWorkspaceRoot());
+  const root = rootArgument();
   const retrievedAt = new Date().toISOString();
   const sourceDirectory = join(root, 'data', 'sources', ZAPIER_SOURCE_ID);
 
@@ -210,25 +205,14 @@ async function main() {
   const evidenceRecords = [page.record, routeModule.record].toSorted(
     (left, right) => left.requestUrl.localeCompare(right.requestUrl),
   );
-  await Promise.all([
-    writeMetadataJson(
-      join(sourceDirectory, 'evidence-index.json'),
-      evidenceRecords,
-    ),
-    writeFile(
-      join(sourceDirectory, 'candidates.json'),
-      prettyDeterministicJson(result.candidates),
-    ),
-    writeFile(
-      join(sourceDirectory, 'costs.json'),
-      prettyDeterministicJson(result.costs),
-    ),
-    writeFile(
-      join(sourceDirectory, 'validation-report.md'),
-      `${result.validationReport.trimEnd()}\n\n${delta}`,
-    ),
-    writeMetadataJson(join(sourceDirectory, 'manifest.json'), manifest),
-  ]);
+  await writeSourceSnapshot(
+    sourceDirectory,
+    manifest,
+    evidenceRecords,
+    result.candidates,
+    () => `${result.validationReport.trimEnd()}\n\n${delta}`,
+    { costs: result.costs, prettyCandidates: true },
+  );
 
   console.log(
     JSON.stringify({

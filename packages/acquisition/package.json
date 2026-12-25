@@ -3,14 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "default": "./dist/index.js"
-    }
-  },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
     "materialize:snapshots": "tsx src/materialize-snapshots.ts",
     "check:replay": "tsx src/materialize-snapshots.ts --check",
     "materialize:costs": "tsx src/process-source-command.ts artificial-analysis,deepswe,livebench,frontier-code,openai-releases,anthropic-releases src/materialize-costs.ts",
@@ -25,7 +18,6 @@
     "materialize:scale-ai4sci-bench": "tsx src/refresh-with-audit.ts scale-ai4sci-bench src/refresh-scale-ai4sci-bench.ts",
     "materialize:gdpx": "tsx src/refresh-with-audit.ts semianalysis-gdpx src/refresh-gdpx.ts",
     "materialize:frontiercs": "tsx src/refresh-with-audit.ts frontiercs src/refresh-frontiercs.ts",
-    "materialize:gbench": "tsx src/refresh-with-audit.ts gbench src/refresh-gbench.ts",
     "materialize:maxxbench": "tsx src/refresh-with-audit.ts maxxbench src/refresh-maxxbench.ts",
     "materialize:biobasicsbench": "tsx src/process-source-command.ts biobasicsbench src/refresh-biobasicsbench.ts",
     "materialize:epoch": "tsx src/refresh-with-audit.ts epoch-ai src/refresh-epoch.ts",
@@ -40,9 +32,9 @@
     "test:run": "vitest run",
     "typecheck": "tsc -p tsconfig.json",
     "report:source-changes": "tsx src/report-source-changes.ts",
-    "materialize:complex-constraints": "tsx src/refresh-with-audit.ts surge-complex-constraints src/refresh-surge-complex-constraints.ts",
+    "materialize:complex-constraints": "tsx src/refresh-with-audit.ts surge-complex-constraints src/refresh-surge-retained-leaderboard.ts surge-complex-constraints",
     "materialize:corecraft": "tsx src/refresh-with-audit.ts surge-corecraft src/refresh-surge-leaderboard.ts surge-corecraft",
-    "materialize:riemann": "tsx src/refresh-with-audit.ts surge-riemann src/refresh-surge-riemann.ts",
+    "materialize:riemann": "tsx src/refresh-with-audit.ts surge-riemann src/refresh-surge-retained-leaderboard.ts surge-riemann",
     "materialize:dayjob-finance": "tsx src/refresh-with-audit.ts surge-dayjob-finance src/refresh-surge-leaderboard.ts surge-dayjob-finance",
     "materialize:dayjob-healthcare": "tsx src/refresh-with-audit.ts surge-dayjob-healthcare src/refresh-surge-leaderboard.ts surge-dayjob-healthcare",
     "materialize:dayjob-tax": "tsx src/refresh-with-audit.ts surge-dayjob-tax src/refresh-surge-leaderboard.ts surge-dayjob-tax",

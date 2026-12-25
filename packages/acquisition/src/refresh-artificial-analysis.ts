@@ -4,7 +4,6 @@ import {
   AA_3D_NOTE,
   materializeAA3D,
 } from './artificial-analysis-3d.js';
-import { getWorkspaceRoot } from './workspace-root.js';
 import {
   acquireEvidenceResponse,
   EvidencePersistenceError,
@@ -13,8 +12,9 @@ import {
 import { AcquisitionLimitError } from './acquisition-policy.js';
 import { acquisitionClient } from './safe-network.js';
 import { readFile, writeFile } from 'node:fs/promises';
-import { join, resolve } from 'node:path';
+import { join } from 'node:path';
 
+import { integerOption, rootArgument } from './cli-options.js';
 import {
   EvidenceRecordSchema,
   type EvidenceRecord,
@@ -49,6 +49,7 @@ import {
   previousSnapshotValue,
   snapshotDeltaMarkdown,
   writeMetadataJson,
+  writeSourceSnapshot,
 } from './refresh-utils.js';
 
 const MODELS_URL = 'https://artificialanalysis.ai/models';
@@ -83,9 +84,6 @@ const capture = async (
       headers: { Accept: 'text/html,application/json;q=0.9,*/*;q=0.8' },
     },
   );
-  if (!response.ok) {
-    throw new Error(`${url} returned HTTP ${response.status}`);
-  }
   const bytes = response.bytes;
   const mediaType = responseMediaType(
     response.headers.get('content-type'),
@@ -234,13 +232,6 @@ const fetchApi = async (
         headers: { Accept: 'application/json', 'x-api-key': key },
       },
     );
-    if (!response.ok) {
-      return {
-        page: null,
-        record: null,
-        warning: `API cross-validation returned HTTP ${response.status}; page pipeline continued.`,
-      };
-    }
     const bytes = response.bytes;
     const stored = await writeContentAddressedArtifact(
       join(root, 'artifacts', 'sha256'),
@@ -374,38 +365,18 @@ const refresh3DOnly = async (root: string) => {
 };
 
 const main = async () => {
-  const rootArgument = process.argv
-    .slice(2)
-    .find((argument) => !argument.startsWith('--'));
-  const root = resolve(rootArgument ?? getWorkspaceRoot());
+  const root = rootArgument();
   if (process.argv.includes('--aa-3d-only')) return refresh3DOnly(root);
-  const visualProfileCountArgument = process.argv.find((argument) =>
-    argument.startsWith('--visual-profile-count='),
+  const visualProfileCount = integerOption(
+    '--visual-profile-count',
+    'rendered Artificial Analysis profiles',
   );
-  const visualProfileCount = visualProfileCountArgument
-    ? Number(visualProfileCountArgument.split('=', 2)[1])
-    : null;
-  if (!Number.isInteger(visualProfileCount) || visualProfileCount === null) {
-    throw new Error(
-      'A verified --visual-profile-count=<integer> is required for Artificial Analysis refresh',
-    );
-  }
   // The Decision Index page shows "<default> of <N> models" for its decision
   // models; language-model contestants are listed apart and not counted.
-  const visualDecisionArgument = process.argv.find((argument) =>
-    argument.startsWith('--visual-decision-model-count='),
+  const visualDecisionModelCount = integerOption(
+    '--visual-decision-model-count',
+    'the Decision Index page\'s "of N models"',
   );
-  const visualDecisionModelCount = visualDecisionArgument
-    ? Number(visualDecisionArgument.split('=', 2)[1])
-    : null;
-  if (
-    !Number.isInteger(visualDecisionModelCount) ||
-    visualDecisionModelCount === null
-  ) {
-    throw new Error(
-      'A verified --visual-decision-model-count=<integer> (the Decision Index page\'s "of N models") is required for Artificial Analysis refresh',
-    );
-  }
   const retrievedAt = new Date().toISOString();
   const sourceDirectory = join(root, 'data', 'sources', SOURCE_ID);
   const previousManifest = await readJson<{ notes?: string[] }>(
@@ -421,11 +392,6 @@ const main = async () => {
     join(sourceDirectory, 'validation-report.md'),
     'utf8',
   );
-  const priorScope = (previousManifest.notes ?? [])
-    .join(' ')
-    .match(
-      /Capture observed (\d+) unique profiles, (\d+) active profiles, (\d+) task-cost rows, and (\d+) token-price rows/u,
-    );
   const existingEvidence = await readJson<EvidenceRecord[]>(
     join(sourceDirectory, 'evidence-index.json'),
   );
@@ -634,7 +600,7 @@ const main = async () => {
         previous: previousSnapshotValue(
           previousReport,
           'Unique source profiles',
-          Number(priorScope?.[1] ?? result.pageRows),
+          result.pageRows,
         ),
         refreshed: result.pageRows,
       },
@@ -643,7 +609,7 @@ const main = async () => {
         previous: previousSnapshotValue(
           previousReport,
           'Active source profiles',
-          Number(priorScope?.[2] ?? result.activeRows),
+          result.activeRows,
         ),
         refreshed: result.activeRows,
       },
@@ -689,20 +655,6 @@ const main = async () => {
       left.id.localeCompare(right.id),
   );
 
-  await writeMetadataJson(
-    join(sourceDirectory, 'evidence-index.json'),
-    mergedEvidence,
-  );
-  await writeFile(
-    join(sourceDirectory, 'candidates.json'),
-    prettyDeterministicJson(result.candidates),
-  );
-  await writeFile(
-    join(sourceDirectory, 'costs.json'),
-    prettyDeterministicJson(result.costs),
-  );
-  await writeFile(join(sourceDirectory, 'validation-report.md'), report);
-
   const manifest = previousManifest as Record<string, unknown>;
   const benchmarkIds = Array.isArray(manifest.benchmarkIds)
     ? manifest.benchmarkIds
@@ -743,9 +695,13 @@ const main = async () => {
       AA_3D_NOTE,
     ],
   };
-  await writeMetadataJson(
-    join(sourceDirectory, 'manifest.json'),
+  await writeSourceSnapshot(
+    sourceDirectory,
     updatedManifest,
+    mergedEvidence,
+    result.candidates,
+    () => report,
+    { costs: result.costs, prettyCandidates: true },
   );
 
   console.log(

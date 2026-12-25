@@ -7,6 +7,7 @@ import {
 } from '@llm-bench/benchmark-data';
 
 import {
+  profileIdFor,
   resolveCatalogModel,
   slugify,
   stripTrailingConfiguration,
@@ -29,7 +30,6 @@ export interface ArcPrizeEvaluationRow {
   modelId: string;
   score: number;
   costPerTask?: number | null;
-  resultsUrl?: string;
   display?: boolean;
 }
 
@@ -37,19 +37,11 @@ export interface ArcPrizeModelRow {
   id: string;
   displayName: string;
   modelReleaseDate?: string | null;
-  providerId?: string | null;
-  modelType?: string | null;
-  modelGroup?: string | null;
-  paperUrl?: string | null;
-  codeUrl?: string | null;
-  dataUrl?: string | null;
-  featured?: boolean | null;
 }
 
 export interface ArcPrizeDatasetRow {
   id: string;
   displayName: string;
-  url?: string;
 }
 
 export interface MaterializeArcPrizeContext {
@@ -73,15 +65,7 @@ export interface MaterializeArcPrizeResult {
   resolvedRowsCount: number;
   unresolvedRowsCount: number;
   unresolvedModels: string[];
-  missingModelIds: string[];
-  excludedCandidatesCount: number;
 }
-
-const profileIdFor = (
-  canonicalModelId: string | null,
-  effort: string | null,
-): string | null =>
-  canonicalModelId && effort ? `${canonicalModelId}-${slugify(effort)}` : null;
 
 const LEGAL_EFFORT_TIERS = new Set([
   'max',
@@ -521,7 +505,5 @@ export function materializeArcPrize(
     resolvedRowsCount,
     unresolvedRowsCount,
     unresolvedModels,
-    missingModelIds,
-    excludedCandidatesCount: excludedCandidates.length,
   };
 }

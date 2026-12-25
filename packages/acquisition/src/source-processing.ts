@@ -75,7 +75,6 @@ export const readSourceFiles = (
   sourceId: string,
 ): SourceFiles => {
   const directory = join(root, 'data', 'sources', sourceId);
-  if (!existsSync(directory)) return {};
   return directoryContents(directory);
 };
 

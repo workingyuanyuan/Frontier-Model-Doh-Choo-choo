@@ -1,8 +1,12 @@
 import { waitForPaint } from './wait-for-paint';
 import AxeBuilder from '@axe-core/playwright';
-import { expect, openAdvancedCostChartWithEveryModel, test } from './test';
-import { readFileSync } from 'node:fs';
-import type { ProductVersion } from '@llm-bench/benchmark-data';
+import {
+  expect,
+  expectNoPageOverflow,
+  openAdvancedCostChartWithEveryModel,
+  rankedProfileIds,
+  test,
+} from './test';
 import {
   ADVANCED_COST_SOURCE_IDS,
   AVAILABLE_ADVANCED_COST_SOURCE_IDS,
@@ -14,14 +18,10 @@ import {
   isMainEligibleRow,
 } from '../lib/view-model';
 import { presetForFamily } from '../lib/preset-family';
+import { product as currentProduct } from './product-data';
 
-const currentProduct = JSON.parse(
-  readFileSync('data/product/current.json', 'utf8'),
-) as ProductVersion;
 // The default cohort size follows the data (FRONTIER_POLICY), not a constant.
-const defaultModelCount = currentProduct.presets.find(
-  ({ id }) => id === currentProduct.defaultPresetId,
-)!.targetModelCount;
+const defaultModelCount = currentProduct.activePreset.targetModelCount;
 
 test(
   'switches and persists the icon-only color theme',
@@ -503,17 +503,11 @@ test('has no serious accessibility violations or page-level mobile overflow', as
   ).toEqual([]);
 
   if (testInfo.project.name === 'mobile-chromium') {
-    const overflow = await page.evaluate(
-      () => document.documentElement.scrollWidth - window.innerWidth,
-    );
-    expect(overflow).toBeLessThanOrEqual(1);
+    await expectNoPageOverflow(page);
 
     await page.locator('.cost-model-overflow-trigger').click();
     await expect(page.locator('.cost-model-overflow-menu')).toBeVisible();
-    const menuOverflow = await page.evaluate(
-      () => document.documentElement.scrollWidth - window.innerWidth,
-    );
-    expect(menuOverflow).toBeLessThanOrEqual(1);
+    await expectNoPageOverflow(page);
     await page.locator('.cost-model-overflow-trigger').click();
 
     // The advanced chart adds a second legend layout; it must not push the
@@ -521,10 +515,7 @@ test('has no serious accessibility violations or page-level mobile overflow', as
     // horizontally in this mode, which the default-mode check above misses.
     await page.locator('.cost-mode-toggle').click();
     await expect(page.locator('.advanced-cost-chart')).toBeVisible();
-    const advancedOverflow = await page.evaluate(
-      () => document.documentElement.scrollWidth - window.innerWidth,
-    );
-    expect(advancedOverflow).toBeLessThanOrEqual(1);
+    await expectNoPageOverflow(page);
   }
 });
 
@@ -634,26 +625,16 @@ test('restores the AA model-count slider and persists each cohort in the URL', a
     const count = preset.targetModelCount;
     await slider.fill(String(count));
     await expect(page.locator('[data-ranked-row]')).toHaveCount(count);
-    expect(
-      (
-        await page
-          .locator('[data-ranked-row]')
-          .evaluateAll((rows) =>
-            rows.map((r) => r.getAttribute('data-profile-id')),
-          )
-      ).sort(),
-    ).toEqual(preset.leaderboard.map((r) => r.profileId).sort());
+    expect(await rankedProfileIds(page)).toEqual(
+      preset.leaderboard.map((r) => r.profileId).sort(),
+    );
     const axes = preset.leaderboard[0]!.dimensions.filter(
       (d) => d.score !== null,
     ).length;
     await expect(
       page.locator('.radar-axis:not([data-axis="economy"])'),
     ).toHaveCount(axes);
-    expect(
-      await page.evaluate(
-        () => document.documentElement.scrollWidth - innerWidth,
-      ),
-    ).toBeLessThanOrEqual(1);
+    await expectNoPageOverflow(page);
   }
   // The default preset is kept out of the URL.
   if (currentProduct.defaultPresetId === largest.id) {
@@ -683,12 +664,6 @@ test('switches between the AA frontier and max-coverage model sets', async ({
     .filter((p) => p.family === 'coverage')
     .toSorted((a, b) => a.targetModelCount - b.targetModelCount);
   const largest = coverage.at(-1)!;
-  const rowProfiles = () =>
-    page
-      .locator('[data-ranked-row]')
-      .evaluateAll((rows) =>
-        rows.map((r) => r.getAttribute('data-profile-id')).sort(),
-      );
   await page.goto('/');
   // The sentence describing the model set is a developer-mode detail.
   await expect(page.getByTestId('preset-scope')).toHaveCount(0);
@@ -711,7 +686,7 @@ test('switches between the AA frontier and max-coverage model sets', async ({
   await expect(page.locator('[data-ranked-row]')).toHaveCount(
     defaultModelCount,
   );
-  expect(await rowProfiles()).toEqual(
+  expect(await rankedProfileIds(page)).toEqual(
     sameSize.leaderboard.map((r) => r.profileId).sort(),
   );
   await expect(page.getByTestId('preset-scope')).toContainText('Max coverage');
@@ -725,14 +700,10 @@ test('switches between the AA frontier and max-coverage model sets', async ({
   await expect(page.locator('[data-ranked-row]')).toHaveCount(
     largest.targetModelCount,
   );
-  expect(await rowProfiles()).toEqual(
+  expect(await rankedProfileIds(page)).toEqual(
     largest.leaderboard.map((r) => r.profileId).sort(),
   );
-  expect(
-    await page.evaluate(
-      () => document.documentElement.scrollWidth - innerWidth,
-    ),
-  ).toBeLessThanOrEqual(1);
+  await expectNoPageOverflow(page);
 
   await page.reload();
   await expect(
@@ -776,13 +747,9 @@ test(
     await expect(page.locator('[data-ranked-row]')).toHaveCount(
       landing.leaderboard.length,
     );
-    expect(
-      await page
-        .locator('[data-ranked-row]')
-        .evaluateAll((rows) =>
-          rows.map((r) => r.getAttribute('data-profile-id')).sort(),
-        ),
-    ).toEqual(landing.leaderboard.map((r) => r.profileId).sort());
+    expect(await rankedProfileIds(page)).toEqual(
+      landing.leaderboard.map((r) => r.profileId).sort(),
+    );
 
     // The static preset page ranks the window by the Decision Index, not the
     // frontier window.
@@ -820,7 +787,6 @@ test(
       .locator('[data-ranked-row]')
       .filter({ hasText: profile.baseModelName });
     await expect(row).toHaveCount(1);
-    expect(expected.overallScore).not.toBeNull();
     await expect(row).toContainText(expected.overallScore!.toFixed(1));
     await expect(row).not.toContainText('N/A');
     await expect(page.locator('footer')).toContainText(

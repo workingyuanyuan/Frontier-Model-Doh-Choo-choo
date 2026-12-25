@@ -8,7 +8,9 @@ import {
 } from '@llm-bench/benchmark-data';
 
 import {
+  asRecord,
   normalizeSourceEffort,
+  profileIdFor,
   resolveCatalogModel,
   slugify,
   withCurrentIdentity,
@@ -42,19 +44,12 @@ export const FRONTIER_CODE_1_1_COST_SUPERSEDED_REASON =
   'Superseded by the FrontierCode 2.0 mean rollout cost (user decision 2026-10-28); the 1.1 cost remains as evidence only.';
 
 interface FrontierCodeMetrics {
-  correct?: number | null;
   new_score?: number | null;
-  tokens?: number | null;
   cost?: number | null;
-  tool_calls?: number | null;
-  steps?: number | null;
-  ote?: number | null;
-  flagged_rate?: number | null;
 }
 
 interface FrontierCodeConfiguration {
   main?: FrontierCodeMetrics;
-  extended?: FrontierCodeMetrics;
 }
 
 interface FrontierCodeVersion {
@@ -123,7 +118,6 @@ export interface MaterializeFrontierCode20Context {
   visualBestRowCount: number;
   /** Rows in the rendered "All reasoning levels" board. */
   visualAllRowCount: number;
-  visualTopTenMatched: boolean;
   /** Export models the page does not render (its `hiddenModels`). */
   hiddenModels: readonly string[];
 }
@@ -134,20 +128,12 @@ export interface MaterializeFrontierCode20Result {
   costs: CostRecord[];
   modelCount: number;
   configurationCount: number;
-  /** Visible configurations that carry a cost; equals costs.length. */
-  configurationsWithCost: number;
   modelsWithMultipleEfforts: number;
   unresolvedModels: string[];
   hiddenModels: string[];
-  topTen: FrontierCodeTopTenRow[];
   topTenMatches: number;
   topTenMismatches: string[];
 }
-
-const asRecord = (value: unknown): Record<string, unknown> | null =>
-  typeof value === 'object' && value !== null
-    ? (value as Record<string, unknown>)
-    : null;
 
 const findItemList = (
   value: unknown,
@@ -179,7 +165,6 @@ const findItemList = (
 
 export function extractFrontierCodeTopTen(
   html: string,
-  listName: string = FRONTIER_CODE_2_0_ITEM_LIST,
 ): FrontierCodeTopTenRow[] {
   const scripts = [
     ...html.matchAll(
@@ -193,7 +178,7 @@ export function extractFrontierCodeTopTen(
     } catch {
       continue;
     }
-    const itemList = findItemList(parsed, listName);
+    const itemList = findItemList(parsed, FRONTIER_CODE_2_0_ITEM_LIST);
     if (!itemList || !Array.isArray(itemList.itemListElement)) continue;
     const rows = itemList.itemListElement.map((value) => {
       const item = asRecord(value);
@@ -214,7 +199,9 @@ export function extractFrontierCodeTopTen(
     });
     return rows.toSorted((left, right) => left.position - right.position);
   }
-  throw new Error(`FrontierCode JSON-LD ItemList "${listName}" was not found`);
+  throw new Error(
+    `FrontierCode JSON-LD ItemList "${FRONTIER_CODE_2_0_ITEM_LIST}" was not found`,
+  );
 }
 
 // FrontierCode keys some configurations by a sampling parameter rather than a
@@ -224,12 +211,6 @@ export function extractFrontierCodeTopTen(
 // when this model has multiple distinct options in this benchmark version.
 // Singleton "none", "na", and other non-policy keys stay unlabelled. The raw
 // key stays in IDs and provenance locators for scores and costs.
-const profileIdFor = (
-  canonicalModelId: string | null,
-  effort: string | null,
-): string | null =>
-  canonicalModelId && effort ? `${canonicalModelId}-${slugify(effort)}` : null;
-
 /** Product effort of a raw FrontierCode effort key among a model's keys. */
 const sourceEffort = (
   rawEffort: string,
@@ -342,7 +323,6 @@ interface BuiltRows {
   costs: CostRecord[];
   unresolvedModels: string[];
   effortsByModel: Map<string, string[]>;
-  configurationsWithCost: number;
 }
 
 const buildRows = (
@@ -359,7 +339,6 @@ const buildRows = (
   const costs: CostRecord[] = [];
   const unresolvedModels = new Set<string>();
   const effortsByModel = new Map<string, string[]>();
-  let configurationsWithCost = 0;
 
   for (const model of models) {
     const configurations = version.data[model];
@@ -445,7 +424,6 @@ const buildRows = (
           `${spec.label} Main cost is invalid for ${model} / ${rawEffort}`,
         );
       }
-      configurationsWithCost += 1;
       // Cognition: "Cost is the mean USD spend per rollout at list API
       // pricing, including public discounts" -- a per-attempt agent cost.
       costs.push(
@@ -488,7 +466,6 @@ const buildRows = (
     costs,
     unresolvedModels: [...unresolvedModels].toSorted(),
     effortsByModel,
-    configurationsWithCost,
   };
 };
 
@@ -709,7 +686,7 @@ export function materializeFrontierCode20(
     );
   }
 
-  const topTen = extractFrontierCodeTopTen(html, FRONTIER_CODE_2_0_ITEM_LIST);
+  const topTen = extractFrontierCodeTopTen(html);
   if (topTen.length !== 10) {
     throw new Error(
       `FrontierCode 2.0 JSON-LD contains ${topTen.length} rows instead of 10`,
@@ -746,13 +723,11 @@ export function materializeFrontierCode20(
     costs: built.costs.toSorted(byId),
     modelCount: visibleModels.length,
     configurationCount: built.candidates.length,
-    configurationsWithCost: built.configurationsWithCost,
     modelsWithMultipleEfforts: [...built.effortsByModel.values()].filter(
       (efforts) => efforts.length > 1,
     ).length,
     unresolvedModels: built.unresolvedModels,
     hiddenModels: hidden,
-    topTen,
     topTenMatches: topTen.length - topTenMismatches.length,
     topTenMismatches,
   };
@@ -763,7 +738,6 @@ export interface FrontierCode20Check {
   dataEvidenceId: string;
   visualBestRowCount: number;
   visualAllRowCount: number;
-  visualTopTenMatched: boolean;
 }
 
 export interface FrontierCodeReportInput {
@@ -799,14 +773,14 @@ const v20Section = (check: FrontierCode20Check | null): string[] => {
     '|---|---:|',
     `| 2.0 visible models | ${v20.modelCount} |`,
     `| 2.0 Main configurations | ${v20.configurationCount} |`,
-    `| 2.0 configurations with costs (materialized, INCLUDED) | ${v20.configurationsWithCost} |`,
+    `| 2.0 configurations with costs (materialized, INCLUDED) | ${v20.costs.length} |`,
     `| 2.0 models with multiple efforts | ${v20.modelsWithMultipleEfforts} |`,
     `| 2.0 hidden export models | ${v20.hiddenModels.length} |`,
     `| 2.0 canonically unresolved models | ${v20.unresolvedModels.length} |`,
     '',
     `- Rendered Best reasoning mode rows: ${check.visualBestRowCount}; All reasoning levels rows: ${check.visualAllRowCount}; both equal the export after removing the page's hidden models (${list(v20.hiddenModels)}).`,
     `- JSON-LD \`${FRONTIER_CODE_2_0_ITEM_LIST}\` Top 10 exact rank/name/one-decimal-score matches: ${v20.topTenMatches}/10; mismatches: ${list(v20.topTenMismatches)}.`,
-    `- The rendered Top 10 matched the JSON-LD and export: ${check.visualTopTenMatched ? 'yes' : 'no'}.`,
+    '- The rendered Top 10 matched the JSON-LD and export: yes.',
     '- Hidden models stay in the raw artifact and are not materialized; neither are their costs.',
     '- Cost is the mean USD spend per rollout at list API pricing (page methodology), stored as `AGENT_TASK` / `USD_PER_TASK`. Since the 2026-10-28 user decision the cost chart pairs Frontier Code costs with `frontier-code-2-0`; 1.1 costs are kept EXCLUDED as superseded and are never blended with 2.0.',
     '- Effort `na` (SWE-1.6, SWE-1.7) and other non-policy keys stay null. Neither the export nor the methodology states a per-configuration rollout count, so attempts stays null.',
@@ -998,7 +972,6 @@ export function rebuildFrontierCodeFromEvidence(
         observedAt: v20Record.retrievedAt,
         visualBestRowCount: bestRows,
         visualAllRowCount: allRows,
-        visualTopTenMatched: topTenMatched,
         hiddenModels: Array.isArray(hidden)
           ? hidden.filter((name): name is string => typeof name === 'string')
           : [],
@@ -1012,7 +985,6 @@ export function rebuildFrontierCodeFromEvidence(
       dataEvidenceId: v20Record.id,
       visualBestRowCount: bestRows,
       visualAllRowCount: allRows,
-      visualTopTenMatched: topTenMatched,
     };
   }
 

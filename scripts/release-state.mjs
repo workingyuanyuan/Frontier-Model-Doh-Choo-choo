@@ -6,7 +6,7 @@
  */
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
-import { join, relative, sep } from 'node:path';
+import { join, sep } from 'node:path';
 
 export const RELEASES_DIR = 'artifacts/releases';
 export const LATEST_RECEIPT = `${RELEASES_DIR}/latest.json`;
@@ -166,7 +166,6 @@ const sha256File = (path) =>
  */
 export const validateActiveSources = (root) => {
   const issues = [];
-  const sources = [];
   for (const source of readWhitelist(root)) {
     const directory = join(root, 'data/sources', source);
     const read = (file) =>
@@ -207,13 +206,6 @@ export const validateActiveSources = (root) => {
         issues.push(`${source}: SHA-256 differs ${record.artifactPath}`);
       }
     }
-    sources.push({
-      sourceId: source,
-      lastVerifiedAt: manifest.lastVerifiedAt ?? null,
-      evidence: evidence.length,
-    });
   }
-  return { issues, sources };
+  return { issues };
 };
-
-export const relativeTo = (root, path) => toPosix(relative(root, path));

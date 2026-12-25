@@ -4,33 +4,22 @@ import { existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 import {
-  BenchmarkDimensionMappingSchema,
-  BenchmarkQualityPolicySchema,
-  CandidateResultSchema,
   CostRecordSchema,
   EvidenceRecordSchema,
-  ModelCatalogSchema,
-  ProfilePolicySchema,
   SourceManifestSchema,
   SourcesConfigSchema,
-  applyProductProfilePolicy,
   applyProductProfilePolicyToCosts,
   buildProduct,
   deriveModelProfiles,
   getComparisonOnlyBenchmarkIds,
   validateDisplaySet,
   writeCurrentProductVersion,
-  type CandidateResult,
   type CostRecord,
   type ProductVersion,
 } from './index.js';
 import {
-  FrontierIdentitiesSchema,
-  resolveFrontierIdentities,
-} from './frontier-identities.js';
-import { IdentityReviewSchema } from './identity-review.js';
-import {
   computeFrontierSet,
+  loadFrontierSetInput,
   writeFrontierSet,
 } from './generate-frontier-set.js';
 
@@ -54,7 +43,6 @@ const computeWorkspace = async (
     .filter((entry) => entry.isDirectory() && whitelist.has(entry.name))
     .map(({ name }) => name)
     .sort();
-  const sourceCandidates: CandidateResult[] = [];
   const sourceSnapshotIds: string[] = [];
   const sourceCosts: CostRecord[] = [];
 
@@ -63,10 +51,6 @@ const computeWorkspace = async (
     const manifest = SourceManifestSchema.parse(
       await readJson(join(directory, 'manifest.json')),
     );
-    const parsedCandidates = CandidateResultSchema.array().parse(
-      await readJson(join(directory, 'candidates.json')),
-    );
-    sourceCandidates.push(...parsedCandidates);
     const costsPath = join(directory, 'costs.json');
     if (existsSync(costsPath)) {
       const parsedCosts = CostRecordSchema.array().parse(
@@ -93,46 +77,26 @@ const computeWorkspace = async (
     sourceSnapshotIds.push(`${manifest.sourceId}:${manifest.lastVerifiedAt}`);
   }
 
-  const benchmarkMapping = BenchmarkDimensionMappingSchema.parse(
-    await readJson(join(dataRoot, 'mappings', 'benchmarks-v2.json')),
-  );
-  const quality = BenchmarkQualityPolicySchema.parse(
-    await readJson(join(dataRoot, 'mappings', 'benchmark-quality-v2.json')),
-  );
+  const frontierInput = await loadFrontierSetInput(resolve(repositoryRoot));
+  const {
+    candidates,
+    catalog,
+    mapping: benchmarkMapping,
+    quality,
+    resolvedCandidates,
+    profilePolicy,
+  } = frontierInput;
   const benchmarkDimensions = new Map(
     benchmarkMapping.benchmarks.map(({ id, primaryDimension }) => [
       id,
       primaryDimension,
     ]),
   );
-  const catalog = ModelCatalogSchema.parse(
-    await readJson(join(dataRoot, 'mappings', 'models.json')),
-  );
-  const profilePolicy = ProfilePolicySchema.parse(
-    await readJson(join(dataRoot, 'mappings', 'profile-policy.json')),
-  );
   const comparisonOnlyBenchmarkIds =
     getComparisonOnlyBenchmarkIds(benchmarkMapping);
-  const identities = FrontierIdentitiesSchema.parse(
-    await readJson(join(dataRoot, 'mappings', 'frontier-identities.json')),
-  );
-  const identityReview = IdentityReviewSchema.parse(
-    await readJson(join(dataRoot, 'mappings', 'identity-review.json')),
-  );
-  const resolvedCandidates = resolveFrontierIdentities(
-    sourceCandidates,
-    identities,
-  );
-  const candidates = applyProductProfilePolicy(
-    resolvedCandidates,
-    catalog,
-    profilePolicy,
-    comparisonOnlyBenchmarkIds,
-  );
   const costRecords = applyProductProfilePolicyToCosts(
     sourceCosts,
     resolvedCandidates,
-    catalog,
     profilePolicy,
     comparisonOnlyBenchmarkIds,
   );
@@ -155,13 +119,7 @@ const computeWorkspace = async (
 
   // Recompute from saved captures on every build. A needs-review audit fails
   // the build instead of publishing an older successful frontier artifact.
-  const frontier = await computeFrontierSet(repositoryRoot, {
-    candidates,
-    catalog,
-    mapping: benchmarkMapping,
-    quality,
-    identityReview,
-  });
+  const frontier = await computeFrontierSet(repositoryRoot, frontierInput);
   if (frontier.status !== 'selected') return { frontier, product: null };
   const { artifact } = frontier;
   const displaySet = {
@@ -187,7 +145,6 @@ const computeWorkspace = async (
     profiles: deriveModelProfiles(candidates, catalog),
     benchmarkDimensions,
     comparisonOnlyBenchmarkIds,
-    catalog,
     displaySet,
     frontier: artifact.eligibility.leaders.map((row) => ({
       modelId: row.modelId,

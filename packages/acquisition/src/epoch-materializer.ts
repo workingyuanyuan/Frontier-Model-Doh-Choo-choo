@@ -719,24 +719,17 @@ export function epochLiveTaskReport(
 }
 
 const resolveEpochProfile = (displayName: string, version: string) => {
-  const { canonicalModelId, profileId, rawName } = resolveModel(
-    displayName,
-    'epoch-ai',
-  );
-
-  const { effort, thinking, proConfiguration } = decodeVersionSuffix(version);
+  const model = resolveModel(displayName, 'epoch-ai');
+  const configuration = decodeVersionSuffix(version);
   // Section 4.4 rule 2: a name that declares reasoning off is never inferred.
   // Claude Sonnet 5 (no thinking) took the place of its own max run.
   const reasoningOff = /\(no thinking\)\s*$/iu.test(displayName);
 
-  const modelPart = profileId || slugify(rawName);
   return {
-    canonicalModelId,
-    profileId,
-    rawName,
-    effort: reasoningOff ? 'non-reasoning' : effort,
-    thinking,
-    proConfiguration,
-    modelPart,
+    ...model,
+    rawName: displayName,
+    ...configuration,
+    effort: reasoningOff ? 'non-reasoning' : configuration.effort,
+    modelPart: model.profileId || slugify(displayName),
   };
 };

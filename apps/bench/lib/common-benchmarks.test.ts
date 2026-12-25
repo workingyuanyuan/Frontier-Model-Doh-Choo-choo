@@ -325,13 +325,6 @@ describe('common benchmark comparison', () => {
       buildCommonComparison(p, ['a', 'b'], {}, dimensions).benchmarkIds,
     ).not.toContain('a');
   });
-  it('only uses explicitly selected evidence in legacy snapshots', () => {
-    const p = fixture();
-    delete (p as { comparisonEvidenceIds?: string[] }).comparisonEvidenceIds;
-    expect(
-      buildCommonComparison(p, ['a', 'b'], {}, dimensions).benchmarkIds,
-    ).toEqual([]);
-  });
   it('reports the common benchmark change of each alternative effort', () => {
     const p = fixture();
     const options = comparisonOptions(p, dimensions);

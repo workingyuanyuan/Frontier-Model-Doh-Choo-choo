@@ -38,19 +38,11 @@ export const runSourceScript = (
   script: string,
   args: readonly string[],
 ): Promise<{ code: number; signal: NodeJS.Signals | null }> =>
-  new Promise<{
-    code: number;
-    signal: NodeJS.Signals | null;
-  }>((resolveResult, reject) => {
+  new Promise((resolveResult, reject) => {
     const child = spawn(
       process.execPath,
       ['--import', EXIT_WITHOUT_PARENT, '--import', 'tsx', script, ...args],
-      {
-        cwd: process.cwd(),
-        env: process.env,
-        stdio: 'inherit',
-        shell: false,
-      },
+      { stdio: 'inherit' },
     );
     let cancelled: NodeJS.Signals | null = null;
     const forward = (signal: NodeJS.Signals) => {

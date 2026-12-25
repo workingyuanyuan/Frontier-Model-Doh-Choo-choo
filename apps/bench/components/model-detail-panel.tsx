@@ -18,6 +18,7 @@ import {
 import {
   UI_DIMENSION_ABBREVIATIONS,
   UI_DIMENSION_IDS,
+  UI_DIMENSION_NAMES,
   getActiveDimensionIds,
 } from '../lib/ui-contract';
 import { getProfileDisplayName, type ProductPreset } from '../lib/view-model';
@@ -47,15 +48,6 @@ export interface ModelDetailPanelProps {
   /** Off where the surrounding row already names the profile. */
   showHeading?: boolean | undefined;
 }
-
-export const DIMENSION_DISPLAY_NAMES: Record<DimensionId, string> = {
-  comprehension: 'Comprehension',
-  agentic: 'Agentic',
-  coding: 'Coding',
-  reasoning: 'Reasoning',
-  knowledge: 'Knowledge',
-  language: 'Language',
-};
 
 const BENCHMARK_DISPLAY_NAMES: Record<string, string> = {
   'aa-3d-v2': 'AA-3D v2 (site estimate)',
@@ -550,7 +542,7 @@ export function ModelDetailPanel({
 
       <div className="model-detail-dimensions-grid">
         {displayedDimensionIds.map((dimension) => {
-          const dimLabel = DIMENSION_DISPLAY_NAMES[dimension];
+          const dimLabel = UI_DIMENSION_NAMES[dimension];
           const dimAbbr = UI_DIMENSION_ABBREVIATIONS[dimension];
           const dimScore = dimensionScoreMap.get(dimension);
           const benchmarkIds = benchmarksByDimension.get(dimension) ?? [];

@@ -2,7 +2,10 @@ import { getWorkspaceRoot } from './workspace-root.js';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const exactModelMappings = {
+const exactModelMappings: Record<
+  string,
+  Record<string, { canonicalModelId: string; profileId: string }>
+> = {
   'epoch-ai': {
     // GPT-5.6 Sol Pro stays under GPT-5.6 Sol (user decision, 2026-08-22):
     // Epoch publishes it as `gpt-5.6-sol_promax`, still named "GPT-5.6 Sol" and
@@ -18,184 +21,21 @@ const exactModelMappings = {
       canonicalModelId: 'openai-gpt-5-6-sol',
       profileId: 'openai-gpt-5-6-sol-pro-default-epoch-inspect',
     },
-    'GPT-5.5 Pro (xhigh)': {
-      canonicalModelId: 'openai-gpt-5-5-pro',
-      profileId: 'openai-gpt-5-5-pro-xhigh-epoch-inspect',
-    },
-    'Claude Fable 5 (max)': {
-      canonicalModelId: 'anthropic-claude-fable-5',
-      profileId: 'anthropic-claude-fable-5-max-epoch-inspect',
-    },
-    'GPT-5.5 (xhigh)': {
-      canonicalModelId: 'openai-gpt-5-5',
-      profileId: 'openai-gpt-5-5-xhigh-epoch-inspect',
-    },
-    'GPT-5.6 Terra (max)': {
-      canonicalModelId: 'openai-gpt-5-6-terra',
-      profileId: 'openai-gpt-5-6-terra-max-epoch-inspect',
-    },
     'Claude Opus 4.8': {
       canonicalModelId: 'anthropic-claude-opus-4-8',
       profileId: 'anthropic-claude-opus-4-8-max-epoch-inspect',
-    },
-    'GPT-5.4 Pro (xhigh)': {
-      canonicalModelId: 'openai-gpt-5-4-pro',
-      profileId: 'openai-gpt-5-4-pro-xhigh-epoch-inspect',
-    },
-    'GPT-5.4 (xhigh)': {
-      canonicalModelId: 'openai-gpt-5-4',
-      profileId: 'openai-gpt-5-4-xhigh-epoch-inspect',
-    },
-    'Claude Opus 4.7 (max)': {
-      canonicalModelId: 'anthropic-claude-opus-4-7',
-      profileId: 'anthropic-claude-opus-4-7-max-epoch-inspect',
-    },
-    'GPT-5.6 Luna (max)': {
-      canonicalModelId: 'openai-gpt-5-6-luna',
-      profileId: 'openai-gpt-5-6-luna-max-epoch-inspect',
-    },
-    'GPT-5.3 Codex (xhigh)': {
-      canonicalModelId: 'openai-gpt-5-3-codex',
-      profileId: 'openai-gpt-5-3-codex-xhigh-epoch-inspect',
-    },
-    'Claude Opus 4.6 (max)': {
-      canonicalModelId: 'anthropic-claude-opus-4-6',
-      profileId: 'anthropic-claude-opus-4-6-max-epoch-inspect',
-    },
-    'Gemini 3.1 Pro Preview': {
-      canonicalModelId: 'google-gemini-3-1-pro-preview',
-      profileId: 'google-gemini-3-1-pro-preview-default-epoch-inspect',
     },
     'GPT-5.2 Pro': {
       canonicalModelId: 'openai-gpt-5-2-pro',
       profileId: 'openai-gpt-5-2-pro-xhigh-epoch-inspect',
     },
-    'Gemini 3.5 Flash (high)': {
-      canonicalModelId: 'google-gemini-3-5-flash',
-      profileId: 'google-gemini-3-5-flash-high-epoch-inspect',
-    },
-    'Muse Spark': {
-      canonicalModelId: 'meta-muse-spark',
-      profileId: 'meta-muse-spark-default-epoch-inspect',
-    },
-    'GPT-5.2 (xhigh)': {
-      canonicalModelId: 'openai-gpt-5-2',
-      profileId: 'openai-gpt-5-2-xhigh-epoch-inspect',
-    },
-    'Gemini 3 Pro Preview': {
-      canonicalModelId: 'google-gemini-3-pro-preview',
-      profileId: 'google-gemini-3-pro-preview-default-epoch-inspect',
-    },
-    'Claude Sonnet 5 (max)': {
-      canonicalModelId: 'anthropic-claude-sonnet-5',
-      profileId: 'anthropic-claude-sonnet-5-max-epoch-inspect',
-    },
-    'Claude Sonnet 4.6 (max)': {
-      canonicalModelId: 'anthropic-claude-sonnet-4-6',
-      profileId: 'anthropic-claude-sonnet-4-6-max-epoch-inspect',
-    },
-    'GPT-5.6 Sol (max)': {
-      canonicalModelId: 'openai-gpt-5-6-sol',
-      profileId: 'openai-gpt-5-6-sol-max-epoch-inspect',
-    },
   },
-  'artificial-analysis': {
-    'Claude Fable 5 (with fallback)': {
-      canonicalModelId: 'anthropic-claude-fable-5',
-      profileId: 'anthropic-claude-fable-5-with-fallback-aa-index',
-    },
-    'GPT-5.6 Sol (max)': {
-      canonicalModelId: 'openai-gpt-5-6-sol',
-      profileId: 'openai-gpt-5-6-sol-max-aa-briefcase',
-    },
-    'Claude Opus 4.8 (max)': {
-      canonicalModelId: 'anthropic-claude-opus-4-8',
-      profileId: 'anthropic-claude-opus-4-8-max-aa-index',
-    },
-    'GPT-5.6 Terra (max)': {
-      canonicalModelId: 'openai-gpt-5-6-terra',
-      profileId: 'openai-gpt-5-6-terra-max-aa-index',
-    },
-    'GPT-5.5 (xhigh)': {
-      canonicalModelId: 'openai-gpt-5-5',
-      profileId: 'openai-gpt-5-5-xhigh-aa-index',
-    },
-    'Grok 4.5 (high)': {
-      canonicalModelId: 'xai-grok-4-5',
-      profileId: 'xai-grok-4-5-high-aa-index',
-    },
-    'Claude Sonnet 5 (max)': {
-      canonicalModelId: 'anthropic-claude-sonnet-5',
-      profileId: 'anthropic-claude-sonnet-5-max-aa-index',
-    },
-    'GPT-5.6 Luna (max)': {
-      canonicalModelId: 'openai-gpt-5-6-luna',
-      profileId: 'openai-gpt-5-6-luna-max-aa-index',
-    },
-    'GLM-5.2 (max)': {
-      canonicalModelId: 'zai-glm-5-2',
-      profileId: 'zai-glm-5-2-max-aa-index',
-    },
-    'Muse Spark 1.1 (xhigh)': {
-      canonicalModelId: 'meta-muse-spark-1-1',
-      profileId: 'meta-muse-spark-1-1-xhigh-aa-index',
-    },
-    'Gemini 3.5 Flash': {
-      canonicalModelId: 'google-gemini-3-5-flash',
-      profileId: 'google-gemini-3-5-flash-aa-index',
-    },
-    'Gemini 3.1 Pro Preview': {
-      canonicalModelId: 'google-gemini-3-1-pro-preview',
-      profileId: 'google-gemini-3-1-pro-preview-aa-index',
-    },
-    'Qwen3.7 Max': {
-      canonicalModelId: 'alibaba-qwen3-7-max',
-      profileId: 'alibaba-qwen3-7-max-aa-index',
-    },
-    'MiniMax-M3': {
-      canonicalModelId: 'minimax-minimax-m3',
-      profileId: 'minimax-minimax-m3-aa-index',
-    },
-    'DeepSeek V4 Pro (max)': {
-      canonicalModelId: 'deepseek-deepseek-v4-pro',
-      profileId: 'deepseek-deepseek-v4-pro-max-aa-index',
-    },
-    'Kimi K2.6': {
-      canonicalModelId: 'moonshot-kimi-k2-6',
-      profileId: 'moonshot-kimi-k2-6-aa-index',
-    },
-    'MiMo-V2.5-Pro': {
-      canonicalModelId: 'xiaomi-mimo-v2-5-pro',
-      profileId: 'xiaomi-mimo-v2-5-pro-aa-index',
-    },
-    Inkling: {
-      canonicalModelId: 'thinking-machines-inkling',
-      profileId: 'thinking-machines-inkling-aa-index',
-    },
-    'DeepSeek V4 Flash (max)': {
-      canonicalModelId: 'deepseek-deepseek-v4-flash',
-      profileId: 'deepseek-deepseek-v4-flash-max-aa-index',
-    },
-    'Nemotron 3 Ultra': {
-      canonicalModelId: 'nvidia-nemotron-3-ultra',
-      profileId: 'nvidia-nemotron-3-ultra-aa-index',
-    },
-    'GPT-5.6 Sol (max) in Codex': {
-      canonicalModelId: 'openai-gpt-5-6-sol',
-      profileId: 'openai-gpt-5-6-sol-max-codex',
-    },
-  },
-} as const;
+};
 
 interface ModelCatalogItem {
   modelId: string;
-  providerId: string;
   displayName: string;
-  releaseDate: string | null;
-  pricing: unknown[];
-  profilePricing: Record<string, unknown[]>;
   aliases?: string[];
-  isReasoning?: boolean;
 }
 
 interface ModelCatalog {
@@ -239,9 +79,9 @@ export function stripTrailingConfiguration(rawName: string): string {
 
 /**
  * The only reasoning-effort values that may become a product profile. Kept in
- * sync with `effortOrder` in data/mappings/profile-policy.json; the test
- * suite asserts the two stay identical. Source values outside this set are
- * treated as unlabelled rather than inventing a new effort tier.
+ * sync with EFFORT_TIERS in benchmark-data; the test suite asserts the two stay
+ * identical. Source values outside this set are treated as unlabelled rather
+ * than inventing a new effort tier.
  */
 export const LEGAL_SOURCE_EFFORTS: ReadonlySet<string> = new Set([
   'non-reasoning',
@@ -385,9 +225,7 @@ const CURRENT_BUILD_ALIASES: Readonly<Record<string, string>> = {
 /**
  * True when this source publishes the row as a superseded build.
  *
- * `SUPERSEDED_BUILDS` matches on prefix because Artificial Analysis appends the
- * configuration to the slug: the April build appears as `deepseek-v4-pro-0424`,
- * `deepseek-v4-pro-0424-high` and `deepseek-v4-pro-0424-non-reasoning`.
+ * `SUPERSEDED_BUILDS` matches on prefix: LiveBench appends date and effort.
  */
 export function isSupersededBuild(sourceId: string, key: string): boolean {
   const slug = slugify(key);
@@ -420,30 +258,13 @@ export function resolveModel(
   fieldEffort: string | null = null,
 ) {
   loadModelsCatalog();
-  if (!modelsCatalog) {
-    throw new Error('Models catalog not loaded');
-  }
 
   // 1. Check exact mappings from existing candidates
-  const mappings = exactModelMappings[sourceId] as Record<
-    string,
-    { readonly canonicalModelId: string; readonly profileId: string }
-  >;
-  const exact = mappings[rawName];
+  const exact = exactModelMappings[sourceId]?.[rawName];
   if (exact) {
-    // A reviewed bare name keeps its profile ID, with the source-stated tier
-    // inserted before the source suffix as the alias path below does.
-    const suffix = sourceId === 'epoch-ai' ? 'epoch-inspect' : 'aa-index';
-    const tiered =
-      fieldEffort !== null &&
-      parseEffort(rawName) === null &&
-      exact.profileId.endsWith(`-${suffix}`)
-        ? `${exact.profileId.slice(0, -suffix.length)}${fieldEffort}-${suffix}`
-        : exact.profileId;
     return {
       canonicalModelId: exact.canonicalModelId,
-      profileId: tiered,
-      rawName,
+      profileId: exact.profileId,
     };
   }
 
@@ -453,32 +274,23 @@ export function resolveModel(
   // display name still belongs to the superseded build.
   const dated =
     currentBuildCanonicalId(rawName) ?? currentBuildCanonicalId(clean);
-  if (dated !== null) {
-    const datedEffort = parseEffort(rawName) ?? fieldEffort;
-    const datedSuffix = sourceId === 'epoch-ai' ? 'epoch-inspect' : 'aa-index';
-    return {
-      canonicalModelId: dated,
-      profileId: `${dated}${datedEffort ? `-${datedEffort}` : ''}-${datedSuffix}`,
-      rawName,
-    };
-  }
-  const model =
-    modelAliasIndex.get(slugify(rawName)) ??
-    modelAliasIndex.get(slugify(clean));
-  if (model) {
+  const modelId =
+    dated ??
+    modelAliasIndex.get(slugify(rawName))?.modelId ??
+    modelAliasIndex.get(slugify(clean))?.modelId;
+  if (modelId) {
     const effort = parseEffort(rawName) ?? fieldEffort;
     const suffix = sourceId === 'epoch-ai' ? 'epoch-inspect' : 'aa-index';
     const effortPart = effort
       ? `-${effort}`
-      : sourceId === 'epoch-ai'
+      : sourceId === 'epoch-ai' && dated === null
         ? '-default'
         : '';
-    const profileId = `${model.modelId}${effortPart}-${suffix}`;
+    const profileId = `${modelId}${effortPart}-${suffix}`;
 
     return {
-      canonicalModelId: model.modelId,
+      canonicalModelId: modelId,
       profileId,
-      rawName,
     };
   }
 
@@ -486,35 +298,23 @@ export function resolveModel(
   return {
     canonicalModelId: null,
     profileId: null,
-    rawName,
   };
 }
 
 /**
- * A model whose whole source name is a reviewed exact mapping or a catalog
- * alias, with nothing stripped. For names whose parenthetical is part of the
- * model's identity rather than a configuration: AA's decision contestant
+ * A model whose whole source name is a catalog alias, with nothing stripped.
+ * For names whose parenthetical is part of the model's identity rather than a
+ * configuration: AA's decision contestant
  * `GPT-6 Luna (Decisions)` is GPT-6 Luna served through OpenAI's Decisions API,
  * and stripping the parenthetical would credit its scores to the language
  * model's profile. No effort tier is read from the
  * name, so the profile is the model's tierless AA profile.
  */
-export function resolveExactModelName(
-  rawName: string,
-  sourceId: 'artificial-analysis',
-): { canonicalModelId: string | null; profileId: string | null } {
+export function resolveExactModelName(rawName: string): {
+  canonicalModelId: string | null;
+  profileId: string | null;
+} {
   loadModelsCatalog();
-  const exact = (
-    exactModelMappings[sourceId] as Record<
-      string,
-      { readonly canonicalModelId: string; readonly profileId: string }
-    >
-  )[rawName];
-  if (exact)
-    return {
-      canonicalModelId: exact.canonicalModelId,
-      profileId: exact.profileId,
-    };
   const model = modelAliasIndex.get(slugify(rawName));
   return model
     ? {
@@ -527,21 +327,15 @@ export function resolveExactModelName(
 export function resolveCatalogModel(
   rawName: string,
   sourceId?: string,
-): {
-  canonicalModelId: string | null;
-  rawName: string;
-} {
+): { canonicalModelId: string | null } {
   loadModelsCatalog();
   if (sourceId !== undefined && isSupersededBuild(sourceId, rawName)) {
-    return { canonicalModelId: null, rawName };
+    return { canonicalModelId: null };
   }
   const dated = currentBuildCanonicalId(rawName);
-  if (dated !== null) return { canonicalModelId: dated, rawName };
+  if (dated !== null) return { canonicalModelId: dated };
   const model = modelAliasIndex.get(slugify(rawName));
-  return {
-    canonicalModelId: model?.modelId ?? null,
-    rawName,
-  };
+  return { canonicalModelId: model?.modelId ?? null };
 }
 
 export interface ModelIdentity {
@@ -633,6 +427,13 @@ export function parseCsv(text: string): string[][] {
   }
   return rows;
 }
+
+/** `<model>-<effort>`, or null while either part is unknown. */
+export const profileIdFor = (
+  canonicalModelId: string | null,
+  effort: string | null,
+): string | null =>
+  canonicalModelId && effort ? `${canonicalModelId}-${slugify(effort)}` : null;
 
 export const asRecord = (value: unknown): Record<string, unknown> | null =>
   typeof value === 'object' && value !== null && !Array.isArray(value)

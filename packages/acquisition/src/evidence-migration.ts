@@ -51,9 +51,6 @@ export function migrateEvidence(
 ) {
   const started = performance.now();
   const sources = retainedSourceIds(root);
-  let historicalImported = 0;
-  let historicalUnavailable = 0;
-  let commitsVisited = 0;
   const verified = new Map<string, boolean>();
   const complete = (files: Record<string, string>): boolean => {
     if (!files['evidence-index.json']) return false;
@@ -107,7 +104,7 @@ export function migrateEvidence(
       .filter(Boolean);
     if (options.historyLimit) commits = commits.slice(0, options.historyLimit);
     for (const commit of commits.reverse()) {
-      commitsVisited++;
+      history.commitsVisited++;
       const changed = new Set(
         git(root, [
           'diff-tree',
@@ -150,14 +147,14 @@ export function migrateEvidence(
           ]),
         );
         if (!complete(files)) {
-          historicalUnavailable++;
+          history.skippedUnavailableSnapshots++;
           continue;
         }
         store.importSnapshot(source, files, {
           kind: 'git-history',
           revision: commit,
         });
-        historicalImported++;
+        history.importedSnapshots++;
       }
     }
   }
@@ -170,11 +167,6 @@ export function migrateEvidence(
     return { sourceId, snapshotId, files: Object.keys(files).length };
   });
   const inventory = options.scan === false ? null : store.scanArtifacts();
-  Object.assign(history, {
-    commitsVisited,
-    importedSnapshots: historicalImported,
-    skippedUnavailableSnapshots: historicalUnavailable,
-  });
   return {
     current,
     inventory,

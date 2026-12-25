@@ -10,15 +10,6 @@ import { join } from 'node:path';
 
 import * as z from 'zod';
 
-/** Legacy product scoring order; replaced by selection-scoped axes in Phase 2. */
-export const DIMENSION_IDS = [
-  'reasoning',
-  'knowledge',
-  'coding',
-  'agentic',
-  'language',
-] as const;
-
 export const CATALOG_DIMENSION_IDS = [
   'reasoning',
   'knowledge',
@@ -33,10 +24,7 @@ export type DimensionId = z.infer<typeof DimensionIdSchema>;
 
 export const BenchmarkDimensionMappingSchema = z
   .object({
-    schemaVersion: z.enum([
-      'benchmark-dimensions-v1',
-      'benchmark-dimensions-v2',
-    ]),
+    schemaVersion: z.literal('benchmark-dimensions-v2'),
     dimensions: z.array(DimensionIdSchema),
     benchmarks: z.array(
       z.object({
@@ -52,30 +40,13 @@ export const BenchmarkDimensionMappingSchema = z
     ),
   })
   .superRefine((mapping, context) => {
-    const expected =
-      mapping.schemaVersion === 'benchmark-dimensions-v2'
-        ? CATALOG_DIMENSION_IDS
-        : DIMENSION_IDS;
-    if (mapping.dimensions.join(',') !== expected.join(',')) {
+    if (mapping.dimensions.join(',') !== CATALOG_DIMENSION_IDS.join(',')) {
       context.addIssue({
         code: 'custom',
         message: 'Dimensions must match taxonomy version',
         path: ['dimensions'],
       });
     }
-    mapping.benchmarks.forEach((benchmark, index) => {
-      if (
-        ![benchmark.primaryDimension, ...benchmark.secondaryDimensions].every(
-          (id) => (expected as readonly DimensionId[]).includes(id),
-        )
-      ) {
-        context.addIssue({
-          code: 'custom',
-          message: 'Benchmark dimension is outside taxonomy version',
-          path: ['benchmarks', index],
-        });
-      }
-    });
   });
 export type BenchmarkDimensionMapping = z.infer<
   typeof BenchmarkDimensionMappingSchema
@@ -185,7 +156,6 @@ export const ScoreProvenanceSchema = z.strictObject({
   retrievedAt: z.iso.datetime(),
   evidenceId: Sha256Schema,
 });
-export type ScoreProvenance = z.infer<typeof ScoreProvenanceSchema>;
 
 export const CandidateProfileAttributesSchema = z.object({
   effort: z.string().nullable(),
@@ -196,6 +166,18 @@ export const CandidateProfileAttributesSchema = z.object({
   quantization: z.string().nullable(),
   attempts: z.int().positive().nullable(),
 });
+
+/** Every profile field unknown; spread it and set what the source states. */
+export const UNKNOWN_PROFILE: z.infer<typeof CandidateProfileAttributesSchema> =
+  {
+    effort: null,
+    thinking: null,
+    tools: null,
+    harness: null,
+    contextWindowTokens: null,
+    quantization: null,
+    attempts: null,
+  };
 
 export const ModelProfileAttributesSchema = z.object({
   effort: z.string().nullable(),
@@ -351,51 +333,24 @@ export const ModelCatalogSchema = z.object({
 });
 export type ModelCatalog = z.infer<typeof ModelCatalogSchema>;
 
-export const ProfilePolicySchema = z
-  .object({
-    schemaVersion: z.literal('profile-policy-v2'),
-    effortOrder: z.array(z.string().min(1)).min(1),
-    defaultEffort: z.string().min(1),
-    /**
-     * Source labels that stand for "each model's highest tier" rather than a
-     * literal tier (SPEC §4.4 rule 1a). User decisions only.
-     */
-    modelHighestTierLabels: z
-      .array(
-        z.strictObject({
-          sourceId: SlugSchema,
-          benchmarkId: SlugSchema,
-          label: z.string().min(1),
-          decidedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/u),
-          reason: z.string().min(1),
-        }),
-      )
-      .optional(),
-  })
-  .superRefine((policy, context) => {
-    const normalizedOrder = policy.effortOrder.map(normalizedLabelKey);
-    if (new Set(normalizedOrder).size !== normalizedOrder.length) {
-      context.addIssue({
-        code: 'custom',
-        message: 'effortOrder cannot contain duplicate labels',
-        path: ['effortOrder'],
-      });
-    }
-    if (normalizedLabelKey(policy.defaultEffort) !== 'default') {
-      context.addIssue({
-        code: 'custom',
-        message: 'defaultEffort must be the outside-the-ladder "default" tier',
-        path: ['defaultEffort'],
-      });
-    }
-    if (normalizedOrder.includes('default')) {
-      context.addIssue({
-        code: 'custom',
-        message: 'default must not be included in effortOrder',
-        path: ['effortOrder'],
-      });
-    }
-  });
+export const ProfilePolicySchema = z.object({
+  schemaVersion: z.literal('profile-policy-v2'),
+  /**
+   * Source labels that stand for "each model's highest tier" rather than a
+   * literal tier (SPEC §4.4 rule 1a). User decisions only.
+   */
+  modelHighestTierLabels: z
+    .array(
+      z.strictObject({
+        sourceId: SlugSchema,
+        benchmarkId: SlugSchema,
+        label: z.string().min(1),
+        decidedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/u),
+        reason: z.string().min(1),
+      }),
+    )
+    .optional(),
+});
 export type ProfilePolicy = z.infer<typeof ProfilePolicySchema>;
 
 export const EFFORT_TIERS = [
@@ -414,6 +369,7 @@ export type ProductEffort = EffortTier | 'default';
 const EFFORT_TIER_RANK: ReadonlyMap<EffortTier, number> = new Map(
   EFFORT_TIERS.map((effort, index) => [effort, index]),
 );
+const byRank = (effort: EffortTier) => EFFORT_TIER_RANK.get(effort) ?? -1;
 
 export type EffortDecisionBasis =
   | 'SOURCE_FIELD'
@@ -453,7 +409,6 @@ export const SourcesConfigSchema = z.object({
   schemaVersion: z.literal('sources-config-v1'),
   whitelist: z.array(SlugSchema).min(1),
 });
-export type SourcesConfig = z.infer<typeof SourcesConfigSchema>;
 
 /**
  * Committed inputs to the display-set generator, so regenerating is
@@ -501,7 +456,6 @@ export const DisplaySetPresetSchema = z
     benchmarkIds: z.array(SlugSchema).min(1),
   })
   .strict();
-export type DisplaySetPreset = z.infer<typeof DisplaySetPresetSchema>;
 
 export const DisplaySetSchema = z
   .object({
@@ -514,17 +468,10 @@ export const DisplaySetSchema = z
 export type DisplaySet = z.infer<typeof DisplaySetSchema>;
 
 export const validateDisplaySet = (
-  displaySetInput: DisplaySet,
-  benchmarkMappingInput: BenchmarkDimensionMapping,
-  qualityInput?: BenchmarkQualityPolicy,
+  displaySet: DisplaySet,
+  benchmarkMapping: BenchmarkDimensionMapping,
+  quality?: BenchmarkQualityPolicy,
 ): void => {
-  const quality = qualityInput
-    ? BenchmarkQualityPolicySchema.parse(qualityInput)
-    : undefined;
-  const displaySet = DisplaySetSchema.parse(displaySetInput);
-  const benchmarkMapping = BenchmarkDimensionMappingSchema.parse(
-    benchmarkMappingInput,
-  );
   const knownBenchmarks = new Map(
     benchmarkMapping.benchmarks.map((benchmark) => [benchmark.id, benchmark]),
   );
@@ -567,23 +514,6 @@ export const validateDisplaySet = (
       );
     }
 
-    // D-N10-3: a preset is now the scoring basis, so one that cannot fill
-    // every dimension would publish an Overall Score nobody can reach.
-    const covered = new Set(
-      preset.benchmarkIds.map(
-        (id) => knownBenchmarks.get(id)!.primaryDimension,
-      ),
-    );
-    const uncovered = (
-      benchmarkMapping.schemaVersion === 'benchmark-dimensions-v2'
-        ? []
-        : DIMENSION_IDS
-    ).filter((dimension) => !covered.has(dimension));
-    if (uncovered.length > 0) {
-      throw new Error(
-        `Display set preset ${preset.id} leaves dimensions with no benchmark: ${uncovered.join(', ')}`,
-      );
-    }
     if (quality) {
       if (
         preset.benchmarkIds.some((id) =>
@@ -743,7 +673,6 @@ const higherEffortEvidence = (
   });
   if (direct.length === 0) return null;
 
-  const byRank = (effort: EffortTier) => EFFORT_TIER_RANK.get(effort) ?? -1;
   const voters = new Map<EffortTier, Set<string>>();
   for (const entry of direct) {
     const sources = voters.get(entry.effort) ?? new Set<string>();
@@ -797,7 +726,6 @@ const modelHighestTierEvidence = (
   const modelId = candidate.model.canonicalModelId;
   if (modelId === null || !matchesHighestTierLabel(candidate, labels))
     return null;
-  const byRank = (effort: EffortTier) => EFFORT_TIER_RANK.get(effort) ?? -1;
   const evidence = allCandidates.flatMap((other) => {
     if (
       other.id === candidate.id ||
@@ -907,16 +835,10 @@ const indexEffortEvidence = (
 
 export const applyProductProfilePolicy = (
   candidates: CandidateResult[],
-  catalogInput: ModelCatalog,
   policyInput: ProfilePolicy,
   comparisonOnlyBenchmarkIds: ReadonlySet<string> = new Set(),
 ): CandidateResult[] => {
-  ModelCatalogSchema.parse(catalogInput);
   const policy = ProfilePolicySchema.parse(policyInput);
-  // Parsing the policy here documents that the configured ladder is part of
-  // the input contract. The canonical ladder/ranks are fixed by §4.4 so a
-  // highest-tier decision remains correct if the JSON is presented in the
-  // older highest-first order.
   const evidence = indexEffortEvidence(candidates, comparisonOnlyBenchmarkIds);
 
   return candidates.map((candidate) => {
@@ -955,11 +877,9 @@ export const applyProductProfilePolicy = (
 export const applyProductProfilePolicyToCosts = (
   costs: CostRecord[],
   candidates: readonly CandidateResult[],
-  catalogInput: ModelCatalog,
   policyInput: ProfilePolicy,
   comparisonOnlyBenchmarkIds: ReadonlySet<string> = new Set(),
 ): CostRecord[] => {
-  ModelCatalogSchema.parse(catalogInput);
   const policy = ProfilePolicySchema.parse(policyInput);
   const evidence = indexEffortEvidence(candidates, comparisonOnlyBenchmarkIds);
   const decisionByCandidate = new Map(
@@ -1331,19 +1251,6 @@ export const selectCurrentResults = (
     .map(([, result]) => result);
 };
 
-export interface CompositeRankingRow {
-  sourceId: string;
-  rank: number;
-  modelId: string;
-  profileId: string;
-  score: number;
-}
-
-export interface ManualFrontierModel {
-  modelId: string;
-  reason: string;
-}
-
 export interface FrontierModel {
   modelId: string;
   representativeProfileId?: string;
@@ -1351,7 +1258,7 @@ export interface FrontierModel {
   externalCompositeScores: Record<string, number>;
 }
 
-const groupBy = <Item, Key>(
+export const groupBy = <Item, Key>(
   items: Iterable<Item>,
   getKey: (item: Item) => Key,
 ): Map<Key, Item[]> => {
@@ -1365,140 +1272,27 @@ const groupBy = <Item, Key>(
   return groups;
 };
 
-export const isReleaseDateQualified = (
-  releaseDateStr: string,
-  referenceDateStr: string,
-  windowMonths: number,
-): boolean => {
-  const ref = new Date(referenceDateStr);
-  const cutoffYear = ref.getUTCFullYear();
-  const cutoffMonth = ref.getUTCMonth() - windowMonths;
-  const cutoffDay = ref.getUTCDate();
-  const cutoffDate = new Date(
-    Date.UTC(cutoffYear, cutoffMonth, cutoffDay, 0, 0, 0, 0),
-  );
-
-  const releaseDate = new Date(
-    releaseDateStr.includes('T')
-      ? releaseDateStr
-      : `${releaseDateStr}T00:00:00.000Z`,
-  );
-
-  return releaseDate.getTime() >= cutoffDate.getTime();
-};
-
-/**
- * The release-date window is a negative filter only: it removes models that are
- * known to be old. A missing release date never disqualifies a model, because
- * frontier eligibility is decided by measured benchmark availability (the
- * display-set complete-matrix gate), not by whether a catalog row happens to
- * carry a date.
- * See SPEC.md section 5.1.
- */
-export const isModelQualified = (
-  model: {
-    modelId: string;
-    releaseDate: string | null;
-    deprecated?: boolean | undefined;
-  },
-  referenceDate: string,
-  windowMonths = 12,
-): boolean => {
-  if (model.deprecated) return false;
-  if (!model.releaseDate) return true;
-  return isReleaseDateQualified(model.releaseDate, referenceDate, windowMonths);
-};
-
-export const buildFrontierSet = ({
-  catalog,
-  manualModels,
-  referenceDate,
-  qualificationWindowMonths,
-}: {
-  catalog?: ModelCatalog | undefined;
-  manualModels?: ManualFrontierModel[] | undefined;
-  referenceDate: string;
-  qualificationWindowMonths?: number | undefined;
-}): FrontierModel[] => {
-  const frontier = new Map<string, FrontierModel>();
-  const windowMonths = qualificationWindowMonths ?? 12;
-
-  if (catalog) {
-    catalog.models.forEach((model) => {
-      if (isModelQualified(model, referenceDate, windowMonths)) {
-        frontier.set(model.modelId, {
-          modelId: model.modelId,
-          reasons: [
-            model.releaseDate
-              ? `Active model within ${windowMonths} month qualification window`
-              : 'Active model with no known release date; not excluded by the release-date window',
-          ],
-          externalCompositeScores: {},
-        });
-      }
-    });
-  }
-
-  (manualModels ?? []).forEach((manual) => {
-    const current = frontier.get(manual.modelId);
-    if (current) {
-      current.reasons.push(manual.reason);
-      return;
-    }
-    frontier.set(manual.modelId, {
-      modelId: manual.modelId,
-      reasons: [manual.reason],
-      externalCompositeScores: {},
-    });
-  });
-
-  return [...frontier.values()].toSorted((left, right) =>
-    left.modelId.localeCompare(right.modelId),
-  );
-};
-
 type LeaderboardEntry = z.infer<
   typeof ProductVersionSchema
 >['presets'][number]['leaderboard'][number];
 
-export interface ScoreProfilesOptions {
-  /**
-   * Restrict scoring to these benchmarks.
-   *
-   * Ruling R1: the selected display set is the scoring basis, not merely an
-   * eligibility gate. Filtering here rather than at the dimension map also
-   * keeps `evidenceResultIds` honest -- a detail panel must not cite a result
-   * that did not enter the score.
-   *
-   * Omitted means every benchmark, which is the pre-R1 behaviour and is still
-   * what a preset-less caller wants.
-   */
-  benchmarkIds?: ReadonlySet<string> | undefined;
-}
-
+/**
+ * Ruling R1: the selected display set is the scoring basis, not merely an
+ * eligibility gate. Filtering to `benchmarkIds` here rather than at the
+ * dimension map also keeps `evidenceResultIds` honest -- a detail panel must
+ * not cite a result that did not enter the score.
+ */
 export const scoreProfiles = (
   results: CandidateResult[],
   benchmarkDimensions: ReadonlyMap<string, DimensionId>,
-  options: ScoreProfilesOptions = {},
+  benchmarkIds: ReadonlySet<string>,
 ): LeaderboardEntry[] => {
-  const { benchmarkIds } = options;
-  const scoped =
-    benchmarkIds === undefined
-      ? results
-      : results.filter(({ benchmarkId }) => benchmarkIds.has(benchmarkId));
-  const selected = selectCurrentResults(scoped);
+  const selected = selectCurrentResults(
+    results.filter(({ benchmarkId }) => benchmarkIds.has(benchmarkId)),
+  );
   const byProfile = groupBy(selected, ({ model }) => model.profileId as string);
-  const activeBenchmarkIds =
-    benchmarkIds ??
-    new Set(
-      selected
-        .filter(({ normalizedScore }) => normalizedScore !== null)
-        .map(({ benchmarkId }) => benchmarkId),
-    );
   const activeDimensions = CATALOG_DIMENSION_IDS.filter((dimension) =>
-    [...activeBenchmarkIds].some(
-      (id) => benchmarkDimensions.get(id) === dimension,
-    ),
+    [...benchmarkIds].some((id) => benchmarkDimensions.get(id) === dimension),
   );
 
   const entries = [...byProfile.entries()].map(
@@ -1654,18 +1448,15 @@ export const deriveModelProfiles = (
       };
       const baseModelName =
         metadata?.displayName ?? readableModelName(bestRawName(results));
-      const qualifiers = [attributes.effort].filter(
-        (value): value is string => value !== null,
-      );
 
       return ModelProfileSchema.parse({
         id: profileId,
         modelId,
         providerId: metadata?.providerId ?? modelId.split('-')[0],
         displayName:
-          qualifiers.length > 0
-            ? `${baseModelName} · ${qualifiers.join(' · ')}`
-            : baseModelName,
+          attributes.effort === null
+            ? baseModelName
+            : `${baseModelName} · ${attributes.effort}`,
         baseModelName,
         releaseDate: metadata?.releaseDate ?? null,
         attributes,
@@ -1690,13 +1481,10 @@ export interface ProductInput {
    * applied after the fact.
    */
   displaySet: DisplaySet;
-  catalog?: ModelCatalog | undefined;
-  manualModels?: ManualFrontierModel[] | undefined;
-  qualificationWindowMonths?: number | undefined;
   costRecords?: CostRecord[] | undefined;
   comparisonOnlyBenchmarkIds?: ReadonlySet<string> | undefined;
   /** AA-selected models for the live product. */
-  frontier?: FrontierModel[] | undefined;
+  frontier: FrontierModel[];
   /** The Decision group's window, best first; omitted when it has no presets. */
   decisionWindow?: ProductVersion['decisionWindow'];
   /** Exact approved profile IDs for each preset; comparison evidence is broader. */
@@ -1748,23 +1536,9 @@ export const buildProduct = (input: ProductInput): ProductVersion => {
       );
     }
   }
-  const frontier =
-    input.frontier ??
-    buildFrontierSet({
-      catalog: input.catalog,
-      manualModels: input.manualModels ?? [],
-      referenceDate: input.generatedAt,
-      qualificationWindowMonths: input.qualificationWindowMonths ?? 12,
-    });
-  const frontierModelIds = new Set(frontier.map(({ modelId }) => modelId));
-  const scoringEvidence = input.candidates
-    .filter(
-      ({ model }) =>
-        input.frontier !== undefined ||
-        (model.canonicalModelId !== null &&
-          frontierModelIds.has(model.canonicalModelId)),
-    )
-    .toSorted((left, right) => left.id.localeCompare(right.id));
+  const scoringEvidence = input.candidates.toSorted((left, right) =>
+    left.id.localeCompare(right.id),
+  );
   const presets = input.displaySet.presets.map((preset) => ({
     id: preset.id,
     targetModelCount: preset.targetModelCount,
@@ -1781,9 +1555,7 @@ export const buildProduct = (input: ProductInput): ProductVersion => {
         );
       }),
       input.benchmarkDimensions,
-      {
-        benchmarkIds: new Set(preset.benchmarkIds),
-      },
+      new Set(preset.benchmarkIds),
     ),
   }));
   const defaultPreset = presets.find(
@@ -1900,7 +1672,7 @@ export const buildProduct = (input: ProductInput): ProductVersion => {
   return buildProductVersion({
     generatedAt: input.generatedAt,
     sourceSnapshotIds: input.sourceSnapshotIds.toSorted(),
-    frontier,
+    frontier: input.frontier,
     profiles,
     defaultPresetId: defaultPreset.id,
     presets,
@@ -1946,23 +1718,8 @@ export const writeCurrentProductVersion = async (
 ): Promise<string> => {
   const parsed = verifyProductVersion(version);
   const path = currentProductPath(root);
-  const bytes = deterministicJson(parsed);
   await mkdir(root, { recursive: true });
-
-  try {
-    const existing = await readFile(path, 'utf8');
-    if (existing === bytes) return path;
-  } catch (error) {
-    if (!(
-      error instanceof Error &&
-      'code' in error &&
-      error.code === 'ENOENT'
-    )) {
-      throw error;
-    }
-  }
-
-  await writeFile(path, bytes);
+  await writeFile(path, deterministicJson(parsed));
   return path;
 };
 
@@ -1971,9 +1728,7 @@ export const readCurrentProductVersion = async (
 ): Promise<ProductVersion> => {
   const path = currentProductPath(root);
   try {
-    return verifyProductVersion(
-      ProductVersionSchema.parse(JSON.parse(await readFile(path, 'utf8'))),
-    );
+    return verifyProductVersion(JSON.parse(await readFile(path, 'utf8')));
   } catch (error) {
     if (error instanceof Error && 'code' in error && error.code === 'ENOENT') {
       throw new Error('current product version does not exist', {

@@ -8,12 +8,15 @@ import {
   CandidateResultSchema,
   CostRecordSchema,
   MINIMAL_BESIDE_LOW_EXCLUSION_REASON,
+  UNKNOWN_PROFILE,
+  groupBy,
   type CandidateResult,
   type CostRecord,
 } from '@llm-bench/benchmark-data';
 
 import {
   normalizeSourceEffort,
+  profileIdFor,
   resolveCatalogModel,
   slugify,
   stripTrailingConfiguration,
@@ -169,10 +172,7 @@ export async function findZapierRouteModule(
       return null;
     }
   });
-  const matches = loaded.filter(
-    (entry): entry is { url: string; text: string } =>
-      entry !== null && entry.text.includes(ZAPIER_ROUTE_FEATURE),
-  );
+  const matches = loaded.filter((entry) => entry !== null);
 
   if (matches.length === 0) {
     throw new Error(
@@ -577,12 +577,6 @@ const parseEffort = (
   };
 };
 
-const profileIdFor = (
-  canonicalModelId: string | null,
-  effort: string | null,
-): string | null =>
-  canonicalModelId && effort ? `${canonicalModelId}-${slugify(effort)}` : null;
-
 interface ParsedEntry {
   candidate: CandidateResult;
   cost: CostRecord | null;
@@ -648,23 +642,17 @@ function materializeBoard(
 
     // Zapier was adopted on 2026-08-23. A row is now excluded only when that
     // row itself is unusable, never because of the source it came from.
-    let exclusionReason: string | null = null;
-    if (canonicalModelId !== null && !effort.recognized) {
-      exclusionReason = appendExclusionReason(
-        exclusionReason,
-        `${ZAPIER_UNRESOLVED_EFFORT_REASON_PREFIX} ${JSON.stringify(trailingSegment(displayName))} has not been reviewed as an effort tier.`,
-      );
-    }
+    const exclusionReason =
+      canonicalModelId !== null && !effort.recognized
+        ? `${ZAPIER_UNRESOLVED_EFFORT_REASON_PREFIX} ${JSON.stringify(trailingSegment(displayName))} has not been reviewed as an effort tier.`
+        : null;
     const inclusion = exclusionReason === null ? 'INCLUDED' : 'EXCLUDED';
 
     const model = { rawName: row.model, canonicalModelId, profileId };
     const profile = {
+      ...UNKNOWN_PROFILE,
       effort: effort.effort,
-      thinking: null,
-      tools: null,
       harness: 'Zapier API mode',
-      contextWindowTokens: null,
-      quantization: null,
       attempts: board.attempts,
     };
     const rowSlug = `${slugify(row.model)}-rank-${row.rank}`;
@@ -775,12 +763,7 @@ function materializeBoard(
     });
   }
 
-  const entriesByModel = new Map<string, ParsedEntry[]>();
-  for (const entry of entries) {
-    const group = entriesByModel.get(entry.cleanName) ?? [];
-    group.push(entry);
-    entriesByModel.set(entry.cleanName, group);
-  }
+  const entriesByModel = groupBy(entries, ({ cleanName }) => cleanName);
   for (const group of entriesByModel.values()) {
     if (group.some(({ minimal }) => minimal) && group.some(({ low }) => low)) {
       for (const entry of group.filter(({ minimal }) => minimal)) {

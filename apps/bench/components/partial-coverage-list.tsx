@@ -2,9 +2,9 @@ import { formatScore } from '../lib/score-format';
 import {
   UI_DIMENSION_ABBREVIATIONS,
   UI_DIMENSION_IDS,
+  UI_DIMENSION_NAMES,
   getActiveDimensionIds,
 } from '../lib/ui-contract';
-import { DIMENSION_DISPLAY_NAMES } from './model-detail-panel';
 import type { PartialCoverageRow } from '../lib/view-model';
 
 export interface PartialCoverageListProps {
@@ -51,7 +51,7 @@ export function PartialCoverageList({ rows }: PartialCoverageListProps) {
               <th scope="col">Missing</th>
               {dimensionIds.map((dimension) => (
                 <th key={dimension} scope="col" className="diagnostics-num">
-                  <abbr title={DIMENSION_DISPLAY_NAMES[dimension]}>
+                  <abbr title={UI_DIMENSION_NAMES[dimension]}>
                     {UI_DIMENSION_ABBREVIATIONS[dimension]}
                   </abbr>
                 </th>
@@ -74,7 +74,7 @@ export function PartialCoverageList({ rows }: PartialCoverageListProps) {
                 >
                   <th scope="row">{row.displayName}</th>
                   <td data-missing-dimension={row.missingDimension}>
-                    {DIMENSION_DISPLAY_NAMES[row.missingDimension]}
+                    {UI_DIMENSION_NAMES[row.missingDimension]}
                   </td>
                   {dimensionIds.map((dimension) => {
                     const score = scoreByDimension.get(dimension) ?? null;

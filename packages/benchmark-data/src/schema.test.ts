@@ -4,24 +4,22 @@ import sourcesConfig from '../../../data/mappings/sources.json';
 
 import {
   BenchmarkDimensionMappingSchema,
+  CATALOG_DIMENSION_IDS,
   CandidateResultSchema,
-  DIMENSION_IDS,
   DisplaySetSchema,
   OrderedDimensionScoresSchema,
   ProductEvidenceSchema,
   ProductVersionSchema,
   SourcesConfigSchema,
-  buildFrontierSet,
   deterministicJson,
-  isReleaseDateQualified,
   toProductEvidence,
   validateDisplaySet,
 } from './index.js';
 
-// One benchmark per five-dimension category plus a comparison-only entry.
+// Benchmarks of five dimensions plus a comparison-only entry.
 const benchmarkMappings = {
-  schemaVersion: 'benchmark-dimensions-v1',
-  dimensions: [...DIMENSION_IDS],
+  schemaVersion: 'benchmark-dimensions-v2',
+  dimensions: [...CATALOG_DIMENSION_IDS],
   benchmarks: [
     ...(
       [
@@ -94,12 +92,6 @@ const candidate = {
 } as const;
 
 describe('CandidateResultSchema', () => {
-  it('rejects a result without an exact numeric score', () => {
-    expect(() =>
-      CandidateResultSchema.parse({ ...candidate, rawScore: null }),
-    ).toThrow();
-  });
-
   it('requires an exclusion reason when a row is excluded', () => {
     expect(() =>
       CandidateResultSchema.parse({
@@ -228,8 +220,6 @@ describe('SourcesConfigSchema', () => {
 describe('DisplaySetSchema and validateDisplaySet', () => {
   const mapping = () =>
     BenchmarkDimensionMappingSchema.parse(benchmarkMappings);
-  // One benchmark per primary dimension, so the full-coverage rule passes and
-  // each test below fails for the single reason it is about.
   const allDimensionIds = [
     'livebench-reasoning',
     'mmlu-pro',
@@ -307,29 +297,6 @@ describe('DisplaySetSchema and validateDisplaySet', () => {
     );
   });
 
-  it('rejects a preset that leaves a dimension with no primary benchmark', () => {
-    // Ruling D-N10-3: a preset is the scoring basis, so one that cannot fill
-    // every dimension would publish an Overall Score nobody can reach.
-    expect(() =>
-      validateDisplaySet(
-        DisplaySetSchema.parse(
-          displaySet({
-            presets: [
-              preset({
-                benchmarkIds: allDimensionIds.filter(
-                  (id) => id !== 'livebench-language',
-                ),
-              }),
-            ],
-          }),
-        ),
-        mapping(),
-      ),
-    ).toThrowError(
-      'Display set preset sample-preset leaves dimensions with no benchmark: language',
-    );
-  });
-
   it('rejects duplicate preset ids, repeated benchmarks, and a dangling default', () => {
     expect(() =>
       validateDisplaySet(
@@ -361,52 +328,5 @@ describe('DisplaySetSchema and validateDisplaySet', () => {
     ).toThrowError(
       'Display set defaultPresetId not-a-preset is not one of its presets',
     );
-  });
-});
-
-describe('model qualification', () => {
-  it.each([
-    ['2025-07-16', 12, true],
-    ['2025-07-15', 12, false],
-    ['2026-01-01', 6, false],
-    ['2026-02-01', 6, true],
-  ])(
-    'qualifies a %s release within %i months of 2026-07-16: %s',
-    (releaseDate, windowMonths, expected) => {
-      expect(
-        isReleaseDateQualified(
-          releaseDate,
-          '2026-07-16T14:00:00.000Z',
-          windowMonths,
-        ),
-      ).toBe(expected);
-    },
-  );
-
-  it('records why each model is in the frontier', () => {
-    const model = {
-      providerId: 'provider',
-      displayName: 'Model',
-      pricing: [],
-      profilePricing: {},
-    };
-    const frontier = buildFrontierSet({
-      catalog: {
-        schemaVersion: 'model-catalog-v1',
-        models: [
-          { ...model, modelId: 'dated', releaseDate: '2026-01-01' },
-          { ...model, modelId: 'undated', releaseDate: null },
-        ],
-      },
-      manualModels: [{ modelId: 'manual', reason: 'Early preview' }],
-      referenceDate: '2026-07-16T14:00:00.000Z',
-    });
-    expect(
-      frontier.map(({ modelId, reasons }) => [modelId, reasons.join()]),
-    ).toEqual([
-      ['dated', expect.stringContaining('12 month')],
-      ['manual', 'Early preview'],
-      ['undated', expect.stringContaining('no known release date')],
-    ]);
   });
 });

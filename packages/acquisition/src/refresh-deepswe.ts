@@ -1,21 +1,16 @@
-import { writeFile } from 'node:fs/promises';
-import { join, resolve } from 'node:path';
+import { join } from 'node:path';
 
-import {
-  SourceManifestSchema,
-  deterministicJson,
-} from '@llm-bench/benchmark-data';
+import { integerOption, rootArgument } from './cli-options.js';
+import { SourceManifestSchema } from '@llm-bench/benchmark-data';
 
 import { materializeDeepSwe } from './deepswe-materializer.js';
 import { materializeDeepSweCosts } from './pricing-materializers.js';
 import {
   captureArtifact,
-  getWorkspaceRoot,
-  prettyDeterministicJson,
-  writeMetadataJson,
   readRequiredSnapshotComparison,
   previousSnapshotValue,
   snapshotDeltaMarkdown,
+  writeSourceSnapshot,
 } from './refresh-utils.js';
 
 const SOURCE_ID = 'deepswe';
@@ -24,21 +19,11 @@ const DATA_URL =
   'https://deepswe.datacurve.ai/artifacts/v1.1/leaderboard-live.json';
 
 async function main() {
-  const rootArgument = process.argv
-    .slice(2)
-    .find((argument) => !argument.startsWith('--'));
-  const root = resolve(rootArgument ?? getWorkspaceRoot());
-  const visualModelCountArgument = process.argv.find((argument) =>
-    argument.startsWith('--visual-model-count='),
+  const root = rootArgument();
+  const visualModelCount = integerOption(
+    '--visual-model-count',
+    'rendered DeepSWE models',
   );
-  const visualModelCount = visualModelCountArgument
-    ? Number(visualModelCountArgument.split('=', 2)[1])
-    : null;
-  if (!Number.isInteger(visualModelCount) || visualModelCount === null) {
-    throw new Error(
-      'A verified --visual-model-count=<integer> is required for DeepSWE refresh',
-    );
-  }
   const retrievedAt = new Date().toISOString();
   const sourceDirectory = join(root, 'data', 'sources', SOURCE_ID);
   const { previousCandidates, previousCosts, previousReport } =
@@ -158,24 +143,16 @@ async function main() {
     ],
   });
 
-  await Promise.all([
-    writeMetadataJson(
-      join(sourceDirectory, 'evidence-index.json'),
-      [data.record, page.record].toSorted((left, right) =>
-        left.requestUrl.localeCompare(right.requestUrl),
-      ),
+  await writeSourceSnapshot(
+    sourceDirectory,
+    manifest,
+    [data.record, page.record].toSorted((left, right) =>
+      left.requestUrl.localeCompare(right.requestUrl),
     ),
-    writeFile(
-      join(sourceDirectory, 'candidates.json'),
-      deterministicJson(result.candidates),
-    ),
-    writeFile(
-      join(sourceDirectory, 'costs.json'),
-      prettyDeterministicJson(costs),
-    ),
-    writeFile(join(sourceDirectory, 'validation-report.md'), report),
-    writeMetadataJson(join(sourceDirectory, 'manifest.json'), manifest),
-  ]);
+    result.candidates,
+    () => report,
+    { costs },
+  );
   console.log(
     JSON.stringify({
       configurations: result.configurationRows,

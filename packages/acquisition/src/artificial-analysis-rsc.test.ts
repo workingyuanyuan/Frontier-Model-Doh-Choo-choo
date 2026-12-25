@@ -14,7 +14,8 @@ import {
   extractArtificialAnalysisVariantSlugs,
   extractArtificialAnalysisVersionMetadata,
   materializeArtificialAnalysisRsc,
-  retainArtificialAnalysisCritptRows,
+  RETAINED_BENCHMARKS,
+  retainArtificialAnalysisRows,
   retainArtificialAnalysisSnapshotRows,
   artificialAnalysisRetentionReport,
   MINIMAL_WITH_LOW_EXCLUSION_REASON,
@@ -1458,7 +1459,8 @@ describe('Artificial Analysis Minimal beside Low (SPEC §4.4 rule 2 exception)',
       { ...minimal, inclusion: 'INCLUDED', exclusionReason: null },
       'model-q-low',
     );
-    const retained = retainArtificialAnalysisCritptRows(
+    const retained = retainArtificialAnalysisRows(
+      RETAINED_BENCHMARKS.critpt,
       [toCritpt(minimal, 'model-q-minimal')],
       [previousLow],
       result.activeProfileKeys,

@@ -109,22 +109,9 @@ export const presetScope = (
   const effortOf = (profileId: string) =>
     product.profiles.find(({ id }) => id === profileId)?.attributes.effort ??
     profileId;
-  // The frontier records each window model's representative profile; older
-  // products lack it, and their AA-family presets score exactly those.
-  const representative = new Map<string, string>([
-    ...product.presets
-      .filter(({ family }) => family === 'aa-frontier')
-      .flatMap(({ leaderboard }) =>
-        leaderboard.map(
-          ({ modelId, profileId }) => [modelId, profileId] as const,
-        ),
-      ),
-    ...product.frontier.flatMap(({ modelId, representativeProfileId }) =>
-      representativeProfileId
-        ? [[modelId, representativeProfileId] as const]
-        : [],
-    ),
-  ]);
+  const representative = new Map(
+    product.frontier.map((row) => [row.modelId, row.representativeProfileId]),
+  );
   // The AA family uses the representative profiles by definition.
   const comparedRows = preset.family === 'coverage' ? preset.leaderboard : [];
   const effortChanges = comparedRows.flatMap(({ modelId, profileId }) => {

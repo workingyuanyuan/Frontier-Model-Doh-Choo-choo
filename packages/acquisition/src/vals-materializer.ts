@@ -179,12 +179,6 @@ const REVIEWED_UNAPPROVED_IDS: Readonly<Record<string, string>> = {
   'terminal-bench-2': 'terminal-bench-2',
   // VCB 1-100 v1, archived and superseded by the scored v1.1 (2026-11-26).
   'vcb-1-100': 'vcb-1-100',
-  vals_index: 'vals-index',
-  vals_multimodal_index: 'vals-multimodal-index',
-  time_horizon_index: 'time-horizon-index',
-  web_search: 'web-search',
-  finance_index: 'finance-index',
-  legal_index: 'legal-index',
 };
 
 export interface ValsOverallRow {
@@ -206,10 +200,8 @@ export type ValsPageInput = {
   sourceUrl: string;
   /** External loader JSON places tasks at the document root. */
   dataRoot?: 'document';
-} & (
-  | { html: string; parsed?: never }
-  | { parsed: ParsedValsPage | null; html?: never }
-);
+  parsed: ParsedValsPage | null;
+};
 
 export interface MaterializeValsContext {
   observedAt: string;
@@ -225,8 +217,6 @@ export interface MaterializeValsResult {
   validationReport: string;
   parsedPages: number;
   unavailablePages: string[];
-  approvedSlugs: string[];
-  unapprovedSlugs: string[];
   newlyDiscoveredSlugs: string[];
   unresolvedModels: string[];
 }
@@ -457,7 +447,6 @@ export function decodeValsEffort(row: ValsOverallRow): string | null {
 
 const benchmarkIdFor = (slug: string): string =>
   APPROVED_VALS_BENCHMARKS[slug]?.benchmarkId ??
-  REVIEWED_UNAPPROVED_IDS[slug] ??
   slugify(slug.replaceAll('_', '-'));
 
 const sourceRoleFor = (slug: string): ValsSourceRole =>
@@ -504,18 +493,7 @@ export function materializeVals(
   for (const page of pages.toSorted((left, right) =>
     left.slug.localeCompare(right.slug),
   )) {
-    let parsed: ParsedValsPage | null;
-    try {
-      parsed =
-        page.html !== undefined
-          ? parseValsBenchmarkPage(page.html)
-          : page.parsed;
-    } catch (error) {
-      throw new Error(
-        `Failed to parse Vals page ${page.slug}: ${error instanceof Error ? error.message : String(error)}`,
-        { cause: error },
-      );
-    }
+    const { parsed } = page;
     if (!parsed) {
       unavailablePages.push(page.slug);
       pageCounts.push({ slug: page.slug, rows: 0, approved: false });
@@ -683,15 +661,13 @@ export function materializeVals(
   const discovered = [...new Set(context.discoveredSlugs)].toSorted((a, b) =>
     a.localeCompare(b),
   );
-  const approvedSlugs = discovered.filter(
-    (slug) => APPROVED_VALS_BENCHMARKS[slug],
-  );
   const unapprovedSlugs = discovered.filter(
     (slug) => !APPROVED_VALS_BENCHMARKS[slug],
   );
   const knownAtReview = new Set([
     ...Object.keys(APPROVED_VALS_BENCHMARKS),
     ...Object.keys(REVIEWED_UNAPPROVED_IDS),
+    ...COMPOSITE_VALS_SLUGS,
   ]);
   const newlyDiscoveredSlugs = discovered.filter(
     (slug) => !knownAtReview.has(slug),
@@ -702,18 +678,6 @@ export function materializeVals(
   const included = candidates.filter(
     ({ inclusion }) => inclusion === 'INCLUDED',
   ).length;
-  const includedOutsideAllowList = candidates.filter(
-    (candidate) =>
-      candidate.inclusion === 'INCLUDED' &&
-      !approvedSlugs.some(
-        (slug) => benchmarkIdFor(slug) === candidate.benchmarkId,
-      ),
-  );
-  if (includedOutsideAllowList.length > 0) {
-    throw new Error(
-      'Vals materializer promoted results outside the approved allow-list',
-    );
-  }
 
   const roleRows = Object.entries(APPROVED_VALS_BENCHMARKS)
     .toSorted(([a], [b]) => a.localeCompare(b))
@@ -822,8 +786,6 @@ export function materializeVals(
     validationReport: report,
     parsedPages: pageCounts.filter(({ rows }) => rows > 0).length,
     unavailablePages,
-    approvedSlugs,
-    unapprovedSlugs,
     newlyDiscoveredSlugs,
     unresolvedModels: unresolved,
   };

@@ -10,10 +10,11 @@ import {
   createAaCohorts,
   createCoverageCohorts,
 } from './generate-frontier-set.js';
-import type {
-  BenchmarkDimensionMapping,
-  BenchmarkQualityPolicy,
-  CandidateResult,
+import {
+  UNKNOWN_PROFILE,
+  type BenchmarkDimensionMapping,
+  type BenchmarkQualityPolicy,
+  type CandidateResult,
 } from './index.js';
 
 const EVIDENCE_ID = `sha256:${'a'.repeat(64)}` as const;
@@ -45,15 +46,7 @@ const row = (
     benchmarkId,
     benchmarkVersion: null,
     model: { rawName: modelId, canonicalModelId: modelId, profileId },
-    profile: {
-      effort,
-      thinking: null,
-      tools: null,
-      harness: null,
-      contextWindowTokens: null,
-      quantization: null,
-      attempts: null,
-    },
+    profile: { ...UNKNOWN_PROFILE, effort },
     metric: {
       id: metricId,
       name: metricId,

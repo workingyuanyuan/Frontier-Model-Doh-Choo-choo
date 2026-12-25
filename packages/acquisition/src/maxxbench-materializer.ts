@@ -5,17 +5,9 @@ import {
   type CostRecord,
 } from '@llm-bench/benchmark-data';
 import { resolveCatalogModel } from './materializer-utils.js';
+import { decodeHtmlEntities } from './vals-materializer.js';
 
 export const MAXXBENCH_PAGE_URL = 'https://maxxbench.unlap.ai/';
-
-function decodeHtml(value: string): string {
-  return value
-    .replace(/&quot;/gu, '"')
-    .replace(/&#39;/gu, "'")
-    .replace(/&lt;/gu, '<')
-    .replace(/&gt;/gu, '>')
-    .replace(/&amp;/gu, '&');
-}
 
 /** Decode Astro's JSON tuples without evaluating source JavaScript. */
 function decodeAstro(value: unknown): unknown {
@@ -174,7 +166,7 @@ export function materializeMaxxBench(
     throw new Error('Expected one MaxxBench leaderboard island');
   const encoded = islands[0]![0].match(/\bprops="([^"]+)"/u)?.[1];
   if (!encoded) throw new Error('MaxxBench leaderboard props missing');
-  const data = decodeAstro(JSON.parse(decodeHtml(encoded))) as {
+  const data = decodeAstro(JSON.parse(decodeHtmlEntities(encoded))) as {
     models: Model[];
     trials?: Trial[];
     completionData?: unknown;
@@ -236,7 +228,7 @@ export function materializeMaxxBench(
     ) {
       throw new Error(`Invalid MaxxBench model ${match[1]}`);
     }
-    const body = decodeHtml(match[2]!);
+    const body = decodeHtmlEntities(match[2]!);
     const label =
       body.match(/aria-label="Pin ([^"]+), ([^"]+) effort"/u) ??
       body.match(

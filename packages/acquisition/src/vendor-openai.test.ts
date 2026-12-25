@@ -95,7 +95,6 @@ describe('OpenAI release chart materializer', () => {
   });
   it('preserves complete selected charts, explicit efforts, percent scores, and source fraction provenance', () => {
     const result = materialize(capture());
-    expect(result.chartCounts).toEqual({ deepswe: 15, automationbench: 21 });
     expect(result.candidates).toHaveLength(36);
     const astra = result.candidates.find(
       ({ benchmarkId, model, profile }) =>
@@ -257,11 +256,6 @@ describe('reviewed multi-page OpenAI release captures', () => {
 
   it('preserves exact Luna score/task cost pairs and complete selected chart populations', () => {
     const result = materializeOpenAIRelease(readCapture('sol-luna'), context);
-    expect(result.chartCounts).toEqual({
-      automationbench: 31,
-      'frontiercode-extended': 35,
-      deepswe: 35,
-    });
     const luna = result.candidates.filter(
       (row) =>
         row.benchmarkId === 'deepswe-1-1' &&

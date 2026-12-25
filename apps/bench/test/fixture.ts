@@ -1,5 +1,4 @@
 import {
-  DIMENSION_IDS,
   buildProductVersion,
   toProductEvidence,
   type CandidateResult,
@@ -8,6 +7,14 @@ import {
 } from '@llm-bench/benchmark-data';
 
 import { withActivePreset } from '../lib/view-model';
+
+export const DIMENSION_IDS = [
+  'reasoning',
+  'knowledge',
+  'coding',
+  'agentic',
+  'language',
+] as const;
 
 const dimensions = (
   values: Array<number | null>,
@@ -104,25 +111,8 @@ const makeCandidateEvidence = (
 });
 
 const evidence = (
-  id: string,
-  profileId: string,
-  modelId: string,
-  benchmarkId: string,
-  inclusion: 'INCLUDED' | 'EXCLUDED',
-  acquisitionStatus: 'FULL' | 'PARTIAL_SOURCE',
-  score: number,
-): ProductEvidence =>
-  toProductEvidence(
-    makeCandidateEvidence(
-      id,
-      profileId,
-      modelId,
-      benchmarkId,
-      inclusion,
-      acquisitionStatus,
-      score,
-    ),
-  );
+  ...args: Parameters<typeof makeCandidateEvidence>
+): ProductEvidence => toProductEvidence(makeCandidateEvidence(...args));
 
 const fixtureLeaderboard = [
   {
@@ -223,6 +213,9 @@ const builtFixture = buildProductVersion({
       leaderboard: fixtureLeaderboard,
     },
   ],
+  comparisonEvidenceIds: fixtureLeaderboard.flatMap(
+    ({ evidenceResultIds }) => evidenceResultIds,
+  ),
   costs: [
     {
       modelId: 'openai-gpt-5-6-sol',

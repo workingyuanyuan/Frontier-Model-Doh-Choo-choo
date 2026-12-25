@@ -1,5 +1,6 @@
 import {
   CandidateResultSchema,
+  UNKNOWN_PROFILE,
   type CandidateResult,
   type CostRecord,
 } from '@llm-bench/benchmark-data';
@@ -9,21 +10,18 @@ const SOURCE_URL = 'https://openai.com/zh-Hant/index/introducing-gpt-6-1-sol/';
 const CHARTS = {
   deepswe: {
     version: '1.1',
-    count: 15,
     benchmarkId: 'deepswe-1-1',
     metricId: 'pass-at-1',
     metricName: 'Pass@1',
   },
   automationbench: {
     version: '1.0.6',
-    count: 21,
     benchmarkId: 'automationbench',
     metricId: 'task-completed-correctly',
     metricName: 'Task completed correctly',
   },
   'frontiercode-extended': {
     version: '1.1',
-    count: 35,
     benchmarkId: 'frontier-code-1-1',
     metricId: 'weighted-rubric-score',
     metricName: 'Weighted rubric score',
@@ -138,7 +136,6 @@ export function materializeOpenAIRelease(
   candidates: CandidateResult[];
   costs: CostRecord[];
   validationReport: string;
-  chartCounts: Record<string, number>;
 } {
   const capture = object(JSON.parse(captureText) as unknown, 'root');
   if (capture.schemaVersion !== 'vendor-chart-capture-v1') {
@@ -172,14 +169,10 @@ export function materializeOpenAIRelease(
 
   const candidates: CandidateResult[] = [];
   const costs: CostRecord[] = [];
-  const chartCounts: Record<string, number> = {};
   const seenCharts = new Set<ChartId>();
   for (const [chartIndex, chartValue] of capture.charts.entries()) {
     const chart = object(chartValue, `charts[${chartIndex}]`);
-    if (
-      typeof chart.id !== 'string' ||
-      !expectedChartIds.includes(chart.id as ChartId)
-    ) {
+    if (!expectedChartIds.includes(chart.id as ChartId)) {
       throw new Error('Unexpected OpenAI chart');
     }
     const chartId = chart.id as ChartId;
@@ -192,7 +185,6 @@ export function materializeOpenAIRelease(
     ) {
       throw new Error(`OpenAI ${chartId} row count drift`);
     }
-    chartCounts[chartId] = chart.values.length;
     const seenRows = new Set<string>();
 
     for (const [rowIndex, rowValue] of chart.values.entries()) {
@@ -217,11 +209,7 @@ export function materializeOpenAIRelease(
         /fallback|備援/iu.test(`${model} ${modelLabel}`)
       )
         expectedOrder = 0;
-      if (
-        typeof row.order !== 'number' ||
-        !Number.isInteger(row.order) ||
-        row.order !== expectedOrder
-      ) {
+      if (row.order !== expectedOrder) {
         throw new Error(`OpenAI effort/order conflict at ${locator}`);
       }
       const score = number(row.score, `${locator}.score`, 1);
@@ -304,15 +292,7 @@ export function materializeOpenAIRelease(
               ? `${canonicalModelId}-${effort}`
               : null,
           },
-          profile: {
-            effort,
-            thinking: null,
-            tools: null,
-            harness: null,
-            contextWindowTokens: null,
-            quantization: null,
-            attempts: null,
-          },
+          profile: { ...UNKNOWN_PROFILE, effort },
           metric: {
             id: definition.metricId,
             name: definition.metricName,
@@ -392,7 +372,6 @@ export function materializeOpenAIRelease(
     candidates: candidates.sort((left, right) =>
       left.id.localeCompare(right.id),
     ),
-    chartCounts,
     costs: costs.sort((left, right) => left.id.localeCompare(right.id)),
     validationReport: [
       '# OpenAI release chart acquisition validation',
@@ -437,13 +416,5 @@ export function materializeOpenAIReleaseCaptures(
     validationReport: results
       .map((result) => result.validationReport)
       .join('\n'),
-    chartCounts: Object.fromEntries(
-      results.flatMap((result, index) =>
-        Object.entries(result.chartCounts).map(([chart, count]) => [
-          `${JSON.parse(captures[index]!.captureText).pageId ?? 'gpt61'}:${chart}`,
-          count,
-        ]),
-      ),
-    ),
   };
 }

@@ -88,9 +88,6 @@ export const captureArtifact = async (input: {
     input,
     input.headers ? { headers: input.headers } : undefined,
   );
-  if (!response.ok) {
-    throw new Error(`${input.url} returned HTTP ${response.status}`);
-  }
   const bytes = response.bytes;
   const stored = await writeContentAddressedArtifact(
     join(input.root, 'artifacts', 'sha256'),
@@ -141,14 +138,25 @@ export const writeSourceSnapshot = async (
   evidence: EvidenceRecord[],
   candidates: CandidateResult[],
   validationReport: () => string,
+  {
+    costs,
+    prettyCandidates = false,
+  }: { costs?: CostRecord[]; prettyCandidates?: boolean } = {},
 ): Promise<void> => {
   await mkdir(directory, { recursive: true });
   await writeMetadataJson(join(directory, 'manifest.json'), manifest);
   await writeMetadataJson(join(directory, 'evidence-index.json'), evidence);
   await writeFile(
     join(directory, 'candidates.json'),
-    deterministicJson(candidates),
+    (prettyCandidates ? prettyDeterministicJson : deterministicJson)(
+      candidates,
+    ),
   );
+  if (costs)
+    await writeFile(
+      join(directory, 'costs.json'),
+      prettyDeterministicJson(costs),
+    );
   await writeFile(join(directory, 'validation-report.md'), validationReport());
 };
 

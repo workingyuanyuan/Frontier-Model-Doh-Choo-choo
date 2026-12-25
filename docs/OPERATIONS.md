@@ -60,7 +60,7 @@ pnpm install --frozen-lockfile
 
 ```bash
 pnpm install --frozen-lockfile
-pnpm --filter './packages/*' build   # pnpm evidence 需要兩個 package 的 dist/
+pnpm --filter './packages/*' build   # pnpm evidence 需要 benchmark-data 的 dist/
 pnpm evidence seed-import --directory <種子包目錄>
 pnpm exec playwright install --with-deps chromium
 pnpm data:release
@@ -182,7 +182,7 @@ AI4Sci-Bench 刷新先以瀏覽器核對 [榜單](https://labs.scale.com/leaderb
 
 Vals 的 index 也列出 Community 頁（`/community/<slug>`），`materialize:vals` 會一併擷取，鍵為 `community/<slug>`。Vals 會輪換 index 上的連結：已核可、前一份快照有成績的頁面即使 index 不再連到它，仍以頁面網址照常擷取（2026-12-19 index 把 `community/salesbench` 換成 `community/recruiterbench`，SalesBench 頁面仍在），validation report 的「Approved pages no longer linked from the index」列出這些頁面；頁面真的下架時擷取失敗，不會讓成績無聲消失。另有已連結的頁面計分同一個 benchmark（改名或改版的 slug）時，不保留舊頁。核可的 SalesBench（`community/salesbench`）刷新後以瀏覽器核對 [頁面](https://www.vals.ai/community/salesbench) 表格標題「Systems (N)」等於 validation report 的列數；散點圖的「Showing all models (N)」可能較少，不作為核對依據。
 
-GBENCH 已於 2026-12-23 由使用者決定凍結，每日刷新**不執行** `materialize:gbench`：舊的 Agentic Coding 榜已下架，API 對 `mode=agentic_coding` 回 HTTP 400 `INVALID_MODE`。`data/sources/gbench/` 保留 2026-12-22 的快照並照常計分，不必再列為「已知未解」。每日查核只看 [GBench 2.0](https://gertlabs.com/rankings) 是否開始測 `max` 檔或公布方法文件；出現任一項才提請使用者評估。
+GBENCH 已於 2026-12-23 由使用者決定凍結，線上擷取命令已移除：舊的 Agentic Coding 榜已下架，API 對 `mode=agentic_coding` 回 HTTP 400 `INVALID_MODE`。`data/sources/gbench/` 保留 2026-12-22 的快照並照常計分，不必再列為「已知未解」。每日查核只看 [GBench 2.0](https://gertlabs.com/rankings) 是否開始測 `max` 檔或公布方法文件；出現任一項才提請使用者評估。
 
 GDPx 刷新先以瀏覽器打開 [榜單](https://gdpx.semianalysis.com/)，把 Models 選單「N of M」的 M 傳入 `--visual-model-count`。擷取器自動核對總分；它因版本、權重、夥伴或 reasoning 標籤改變而停止時，先看 [changelog](https://gdpx.semianalysis.com/changelog)，審核後再改 `gdpx-materializer.ts` 的已審核常數。
 
@@ -205,7 +205,7 @@ pnpm report:source-changes -- --check
 
 輸出為 `data/source-monitoring/REPORT.md`、`current.json` 及 `state/<source-id>.json`；原始目錄回應保存到內容定址 artifact，每次完整報告另留存於 `artifacts/source-monitoring/`。初次執行建立基準，既有未整合項目列入清單，但不冒稱是本次才新增。子集檢查保留其他來源報告及各自檢查時間。
 
-目錄清單區分是否登記擷取，以及 `scored`、`captured-not-scored`、`supported-no-scores`、`unintegrated`、`reviewed-deferred`。`scored` 指來源已有 INCLUDED 候選列，不保證其模型已通過產品的 identity、前沿資格與共同集合條件。版本只採官方目錄明示值；缺失保持 unknown。模型覆蓋使用 canonical ID；設定覆蓋保留來源名稱、effort、thinking、harness、tools、quantization、attempts 與 context window，總數不變的成員流失也會回報。快照摘要另記 `includedRetainedRows`（`observedAt` 早於來源 `lastVerifiedAt` 的 INCLUDED 列，即刷新沿用而非本次重新觀測的列，例如 Surge、FrontierCode 1.1、AA-Briefcase 與 AA CritPt v2 的保留列；離線來源保留原擷取時間的列也計入）；此數增加時回報 `retained-rows-increased`，因此保留讓 `includedRows` 不變時，來源停止公布數值仍會被看見。舊狀態檔沒有此欄位時不比較。
+目錄清單區分是否登記擷取，以及 `scored`、`captured-not-scored`、`supported-no-scores`、`unintegrated`、`reviewed-deferred`。`scored` 指來源已有 INCLUDED 候選列，不保證其模型已通過產品的 identity、前沿資格與共同集合條件。版本只採官方目錄明示值；缺失保持 unknown。模型覆蓋使用 canonical ID；設定覆蓋保留來源名稱、effort、thinking、harness、tools、quantization、attempts 與 context window，總數不變的成員流失也會回報。快照摘要另記 `includedRetainedRows`（`observedAt` 早於來源 `lastVerifiedAt` 的 INCLUDED 列，即刷新沿用而非本次重新觀測的列，例如 Surge、FrontierCode 1.1、AA-Briefcase 與 AA CritPt v2 的保留列；離線來源保留原擷取時間的列也計入）；此數增加時回報 `retained-rows-increased`，因此保留讓 `includedRows` 不變時，來源停止公布數值仍會被看見。
 
 `data/mappings/source-monitoring.json` 的 `deferred` 保存明確的暫緩決定與原因；`integrated` 記錄依使用者決定整合的目錄項目（例如 2026-10-28 的 AA Intelligence Index v5 評測），只作為報告的審閱註記，不改變狀態判定，刷新產生成績前仍列為待處理。新 benchmark 的發現不會自動改變維度、來源優先序或計分政策；依使用者決定完成整合及驗證後再採用。暫緩項目若發生目錄版本變動仍會出現在差異報告中。
 

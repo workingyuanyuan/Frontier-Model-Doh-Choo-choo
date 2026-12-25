@@ -150,14 +150,7 @@ export interface AdvancedCostSourceDetail {
   normalizedCost: number;
   score: number;
   /** The score is intentionally source-local; it is never ProductCost.performance. */
-  scoreBasis:
-    | 'AA_INTELLIGENCE_INDEX'
-    | 'DEEPSWE_1_1'
-    | 'FRONTIER_CODE_2_0'
-    | 'ARC_AGI'
-    | 'ZAPIER_AUTOMATIONBENCH_1_5'
-    | 'CURSORBENCH_4'
-    | 'AGENTS_LAST_EXAM';
+  scoreBasis: Exclude<CostSourceScoreBasisId, 'VALS_INDEX' | 'NONE'>;
   scoreBenchmarkId: string;
   scoreBenchmarkVersion?: string | null;
   metricName: string;
@@ -267,9 +260,8 @@ const includedEvidenceForProfile = (
 export const getMissingDisplaySetBenchmarks = (
   product: ProductVersion,
   profileId: string,
-  displaySet: { benchmarkIds: readonly string[] } | null,
+  displaySet: { benchmarkIds: readonly string[] },
 ): string[] => {
-  if (!displaySet) return [];
   const available = new Set(
     includedEvidenceForProfile(product, profileId).map(
       ({ benchmarkId }) => benchmarkId,
@@ -279,14 +271,6 @@ export const getMissingDisplaySetBenchmarks = (
     (benchmarkId) => !available.has(benchmarkId),
   );
 };
-
-export const hasCompleteDisplaySet = (
-  product: ProductVersion,
-  profileId: string,
-  displaySet: { benchmarkIds: readonly string[] } | null,
-): boolean =>
-  displaySet !== null &&
-  getMissingDisplaySetBenchmarks(product, profileId, displaySet).length === 0;
 
 export const hasCompleteDimensionScores = (row: LeaderboardRow): boolean =>
   row.overallScore !== null &&
@@ -300,10 +284,10 @@ export const hasCompleteDimensionScores = (row: LeaderboardRow): boolean =>
 export const isMainEligibleRow = (
   product: ProductVersion,
   row: LeaderboardRow,
-  displaySet: { benchmarkIds: readonly string[] } | null,
+  displaySet: { benchmarkIds: readonly string[] },
 ): boolean =>
-  hasCompleteDisplaySet(product, row.profileId, displaySet) &&
-  hasCompleteDimensionScores(row);
+  getMissingDisplaySetBenchmarks(product, row.profileId, displaySet).length ===
+    0 && hasCompleteDimensionScores(row);
 
 /**
  * The main-screen projection of a preset: only profiles that pass
@@ -500,19 +484,6 @@ export const getProfilesForModel = (
       return left.displayName.localeCompare(right.displayName);
     });
 
-export const resolveSelectedProfileId = (
-  product: ProductVersion,
-  modelId: string,
-  requestedProfileId: string | undefined,
-  representativeProfileId: string,
-): string =>
-  requestedProfileId &&
-  getProfilesForModel(product, modelId, representativeProfileId).some(
-    ({ id }) => id === requestedProfileId,
-  )
-    ? requestedProfileId
-    : representativeProfileId;
-
 export const getEvidenceForProfile = <T extends ProductEvidence>(
   product: Omit<ProductVersion, 'evidence'> & { evidence: T[] },
   profileId: string,
@@ -653,7 +624,6 @@ interface SourceScore {
   score: number;
   basis: CostSourceScoreBasisId;
   benchmarkId: string | null;
-  sourceEffort: string | null;
   benchmarkVersion: string | null;
 }
 
@@ -720,62 +690,6 @@ const normalizeSourceEffort = (effort: string | null): string =>
  * with this source's cost. It is never ProductCost.performance, which is the
  * cross-source Overall Score and would make the column circular.
  */
-export const getSourceScore = (
-  product: ProductVersion,
-  sourceId: string,
-  profileId: string,
-  benchmarkVersion: string | null = sourceId === 'artificial-analysis'
-    ? latestAaIndexVersion(product)
-    : null,
-  reportedSourceId: string = sourceId,
-  reportedSourceUrl?: string,
-): SourceScore | null =>
-  sourceScoreFromEvidence(
-    product.evidence,
-    sourceId,
-    profileId,
-    benchmarkVersion,
-    reportedSourceId,
-    reportedSourceUrl,
-  );
-
-const sourceScoreFromEvidence = (
-  rows: ProductEvidence[],
-  sourceId: string,
-  profileId: string,
-  benchmarkVersion: string | null,
-  reportedSourceId: string,
-  reportedSourceUrl?: string,
-): SourceScore | null => {
-  const basis = COST_SOURCE_SCORE_BASES[sourceId];
-  if (!basis) return null;
-  const evidence = rows
-    .filter(
-      (result) =>
-        result.inclusion === basis.inclusion &&
-        result.sourceId === reportedSourceId &&
-        (reportedSourceUrl === undefined ||
-          result.provenance.sourceUrl === reportedSourceUrl) &&
-        result.model.profileId === profileId &&
-        result.benchmarkId === basis.benchmarkId &&
-        ((sourceId !== 'artificial-analysis' && benchmarkVersion === null) ||
-          result.benchmarkVersion === benchmarkVersion),
-    )
-    .toSorted((left, right) => left.id.localeCompare(right.id))[0];
-  if (!evidence) return null;
-  const score =
-    basis.field === 'raw' ? evidence.rawScore : evidence.normalizedScore;
-  return score === null
-    ? null
-    : {
-        score,
-        basis: basis.basis,
-        benchmarkId: basis.benchmarkId,
-        sourceEffort: evidence.profile.effort,
-        benchmarkVersion: evidence.benchmarkVersion,
-      };
-};
-
 const indexedSourceScore = (
   context: CostScoreContext,
   sourceId: string,
@@ -792,14 +706,27 @@ const indexedSourceScore = (
     context.byProfileSourceBenchmark.get(
       sourceEvidenceKey(profileId, reportedSourceId, basis.benchmarkId),
     ) ?? [];
-  return sourceScoreFromEvidence(
-    rows,
-    sourceId,
-    profileId,
-    benchmarkVersion,
-    reportedSourceId,
-    reportedSourceUrl,
-  );
+  const evidence = rows
+    .filter(
+      (result) =>
+        result.inclusion === basis.inclusion &&
+        (reportedSourceUrl === undefined ||
+          result.provenance.sourceUrl === reportedSourceUrl) &&
+        ((sourceId !== 'artificial-analysis' && benchmarkVersion === null) ||
+          result.benchmarkVersion === benchmarkVersion),
+    )
+    .toSorted((left, right) => left.id.localeCompare(right.id))[0];
+  if (!evidence) return null;
+  const score =
+    basis.field === 'raw' ? evidence.rawScore : evidence.normalizedScore;
+  return score === null
+    ? null
+    : {
+        score,
+        basis: basis.basis,
+        benchmarkId: basis.benchmarkId,
+        benchmarkVersion: evidence.benchmarkVersion,
+      };
 };
 
 /** Every source eligible for the advanced chart declares a score basis. */
@@ -1014,11 +941,7 @@ const weightedTaskCosts = (
   weights: Readonly<Record<string, number>>,
 ): CostPoint[] =>
   chartCostRows(product, context).filter(
-    (point) =>
-      isTaskCost(point) &&
-      currentAaCost(context, point) &&
-      point.cost > 0 &&
-      (weights[point.sourceId] ?? 0) > 0,
+    (point) => (weights[point.sourceId] ?? 0) > 0,
   );
 
 type ProfileCostBlend = Pick<
@@ -1120,10 +1043,9 @@ const profileCostBlends = (
  */
 export const buildProfileCostIndex = (
   product: PresetProductVersion,
-  weights: Readonly<Record<string, number>> = COST_SOURCE_WEIGHTS,
 ): Map<string, number> =>
   new Map(
-    profileCostBlends(product, weights).map((blend) => [
+    profileCostBlends(product, COST_SOURCE_WEIGHTS).map((blend) => [
       blend.profileId,
       blend.normalizedCost,
     ]),
@@ -1149,13 +1071,12 @@ export const buildProfileEconomy = (
  */
 export const buildProfileCostCurve = (
   product: PresetProductVersion,
-  weights: Readonly<Record<string, number>> = COST_SOURCE_WEIGHTS,
 ): WeightedCostPoint[] => {
   const rows = new Map(product.leaderboard.map((row) => [row.profileId, row]));
   const profiles = new Map(
     product.profiles.map((profile) => [profile.id, profile]),
   );
-  return profileCostBlends(product, weights)
+  return profileCostBlends(product, COST_SOURCE_WEIGHTS)
     .flatMap((blend) => {
       const performance = rows.get(blend.profileId)?.overallScore ?? null;
       const profile = profiles.get(blend.profileId);
@@ -1301,17 +1222,11 @@ export const getCostParetoFrontier = (
   points: WeightedCostPoint[],
 ): WeightedCostPoint[] => {
   let bestPerformance = Number.NEGATIVE_INFINITY;
-  return points
-    .toSorted(
-      (left, right) =>
-        left.normalizedCost - right.normalizedCost ||
-        right.performance - left.performance,
-    )
-    .filter((point) => {
-      if (point.performance <= bestPerformance) return false;
-      bestPerformance = point.performance;
-      return true;
-    });
+  return points.toSorted(compareCostPoints).filter((point) => {
+    if (point.performance <= bestPerformance) return false;
+    bestPerformance = point.performance;
+    return true;
+  });
 };
 
 const compareNamedModels = (
@@ -1365,12 +1280,8 @@ const advancedCostSeries = (
   );
   if (activeSourceIds.length === 0) return [];
 
-  const taskCosts = chartCostRows(product, context).filter(
-    (point) =>
-      isTaskCost(point) &&
-      currentAaCost(context, point) &&
-      point.cost > 0 &&
-      (activeSourceIds as readonly string[]).includes(point.sourceId),
+  const taskCosts = chartCostRows(product, context).filter((point) =>
+    (activeSourceIds as readonly string[]).includes(point.sourceId),
   );
   const sourceRanges = costSourceLogRanges(taskCosts, activeSourceIds);
 
@@ -1389,41 +1300,24 @@ const advancedCostSeries = (
     const modelId = profile.modelId;
 
     const sourceDetails: AdvancedCostSourceDetail[] = [];
-    let hasAllSources = true;
 
     for (const sourceId of activeSourceIds) {
       const key = `${modelId}\u0000${profileId}\u0000${sourceId}`;
       const rows = grouped.get(key);
-      if (!rows || rows.length === 0) {
-        hasAllSources = false;
-        break;
-      }
-      const exemplar = rows.toSorted(compareCostRows)[0];
-      if (!exemplar) {
-        hasAllSources = false;
-        break;
-      }
+      if (!rows) break;
+      const exemplar = rows.toSorted(compareCostRows)[0]!;
       const sourceScore = getAdvancedSourceScore(
         context,
         sourceId,
         profileId,
         exemplar,
       );
-      if (sourceScore === null) {
-        hasAllSources = false;
-        break;
-      }
-      const range = sourceRanges.get(sourceId);
-      if (!range) {
-        hasAllSources = false;
-        break;
-      }
+      if (sourceScore === null) break;
       const sourceCost = median(rows.map((row) => row.cost));
-      if (sourceCost <= 0) {
-        hasAllSources = false;
-        break;
-      }
-      const normalizedCost = normalizeCost(sourceCost, range);
+      const normalizedCost = normalizeCost(
+        sourceCost,
+        sourceRanges.get(sourceId)!,
+      );
       sourceDetails.push({
         sourceId,
         ...(exemplar.reportedSourceId
@@ -1442,9 +1336,7 @@ const advancedCostSeries = (
       });
     }
 
-    if (!hasAllSources || sourceDetails.length !== activeSourceIds.length) {
-      return;
-    }
+    if (sourceDetails.length !== activeSourceIds.length) return;
 
     const effort = normalizeSourceEffort(profile.attributes.effort ?? null);
     const sourceWeight = 1 / activeSourceIds.length;

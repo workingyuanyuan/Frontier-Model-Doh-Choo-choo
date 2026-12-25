@@ -76,12 +76,7 @@ describe('refresh with source audit', () => {
         'src/refresh-vendor-releases.ts',
         ...args,
       ],
-      {
-        cwd: process.cwd(),
-        env: process.env,
-        stdio: 'inherit',
-        shell: false,
-      },
+      { stdio: 'inherit' },
     );
     expect(mocks.readSourceSnapshots.mock.invocationCallOrder[0]).toBeLessThan(
       mocks.spawn.mock.invocationCallOrder[0]!,

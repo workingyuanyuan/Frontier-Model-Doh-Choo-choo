@@ -1,9 +1,7 @@
 import type { ProductEvidence } from '@llm-bench/benchmark-data';
 
-import {
-  evidenceVersionPath,
-  type ProfileEvidencePayload,
-} from './dashboard-data';
+import type { ProfileEvidencePayload } from './dashboard-data';
+import { profileEvidencePath, sitePath } from './site-paths';
 
 const requests = new Map<string, Promise<ProfileEvidencePayload>>();
 
@@ -119,16 +117,8 @@ export const loadProfileEvidence = (
   const cached = requests.get(key);
   if (cached) return validateExpectedRecords(cached);
 
-  const basePath = (process.env.NEXT_PUBLIC_BASE_PATH ?? '').replace(
-    /\/+$/,
-    '',
-  );
   const request = Promise.resolve()
-    .then(() =>
-      fetch(
-        `${basePath}/evidence/${encodeURIComponent(evidenceVersionPath(versionId))}/${encodeURIComponent(profileId)}.json`,
-      ),
-    )
+    .then(() => fetch(sitePath(profileEvidencePath(versionId, profileId))))
     .then(async (response) => {
       if (!response.ok) throw new Error('Could not load evidence details.');
       return parseProfileEvidence(await response.json(), versionId, profileId);

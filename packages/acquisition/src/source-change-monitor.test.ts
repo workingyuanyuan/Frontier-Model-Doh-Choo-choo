@@ -150,11 +150,6 @@ describe('source change comparisons', () => {
           '0 -> 1 included rows carried forward from earlier observations (1 of 2 observed in this snapshot)',
       },
     ]);
-    const { includedRetainedRows: _, ...legacy } = snapshot([fresh, fresh])
-      .benchmarks[0]!;
-    expect(compareSnapshots({ ...after, benchmarks: [legacy] }, after)).toEqual(
-      [],
-    );
   });
 
   it('detects added and removed catalog entries', () => {

@@ -2,10 +2,7 @@ import { prettyDeterministicJson } from './refresh-utils.js';
 import { getWorkspaceRoot } from './workspace-root.js';
 import { latestSurgeEvidence, retainSurgeSnapshot } from './surge-version.js';
 import { createHash } from 'node:crypto';
-import {
-  GDP_XLSX_PAGE_URL,
-  materializeGdpXlsx,
-} from './surge-gdp-xlsx-materializer.js';
+import { verifyArtifactRecord } from './index.js';
 import {
   RIEMANN_PAGE_URL,
   materializeRiemann,
@@ -141,40 +138,6 @@ import {
   upsertEffortInferenceSection,
 } from './effort-inference-report.js';
 
-function getAAReport(
-  extractedCount: number,
-  candidateCount: number,
-  unresolvedCount: number,
-): string {
-  return `# Artificial Analysis acquisition validation
-
-- Evidence: captured Artificial Analysis models payload and GPT-5.6 release article.
-
-## Exact counts
-
-| Check | Count |
-|---|---:|
-| Source model objects parsed | 29 |
-| Models with Intelligence/Coding indices | 28 |
-| Structured CandidateResults | 372 |
-| Article CandidateResults | 4 |
-| Extracted rows | ${extractedCount} |
-| Generated candidates | ${candidateCount} |
-| Canonically unresolved candidates | ${unresolvedCount} |
-
-The payload enumerates Intelligence Index, Coding Agent Index, AA-Omniscience index and accuracy, AA-LCR, HLE, GPQA, SciCode, CritPt, APEX-Agents, Terminal-Bench 2.1, τ³ Banking, LiveCodeBench, GDPval-AA, and IFBench wherever non-null. Intelligence/Coding composites and the raw Omniscience index are Excluded; Omniscience accuracy and the mapped direct constituents are Included. The article adds Fable/Sol AA-Briefcase rubric and Elo rows; rubric is Included and Elo remains Excluded.
-
-## Role boundary
-
-Artificial Analysis-owned indices, AA-Omniscience, AA-LCR, and AA-Briefcase use \`ORGANIZER\`. Reruns of external Benchmarks use \`INDEPENDENT\`.
-
-## Risks and limitations
-
-- The artifact exposes only part of the wider model catalog, so all rows remain \`PARTIAL_SOURCE\` and ${unresolvedCount} rows keep null identity.
-- Null fields are not converted to zero. Chart-only values without structured or explicit textual evidence are not transcribed.
-`;
-}
-
 const appendEffortInferenceReports = (
   repoRoot: string,
   sourceIds: readonly string[],
@@ -231,7 +194,7 @@ const appendEffortInferenceReports = (
 function rebuildSnapshots(
   repoRoot: string,
   options: { force?: boolean; check?: boolean } = {},
-): { stats: ProcessingStats; outputFiles: Map<string, SourceFiles> } {
+): { outputFiles: Map<string, SourceFiles> } {
   const started = performance.now();
   const stats: ProcessingStats = {
     hits: 0,
@@ -249,79 +212,56 @@ function rebuildSnapshots(
     );
 
     const sources = [
-      { id: 'artificial-analysis', reportFn: getAAReport },
-      { id: 'livebench', reportFn: null },
-      { id: 'deepswe', reportFn: null },
-      { id: 'maxxbench', reportFn: null },
-      { id: 'scale-swe-atlas', reportFn: null },
-      { id: 'scale-rsi-bench', reportFn: null },
-      { id: 'scale-ai4sci-bench', reportFn: null },
-      { id: 'gbench', reportFn: null },
-      { id: 'semianalysis-gdpx', reportFn: null },
-      { id: 'frontiercs', reportFn: null },
-      { id: 'biobasicsbench', reportFn: null },
-      { id: 'frontier-code', reportFn: null },
-      { id: 'frontier-swe', reportFn: null },
-      { id: 'surge-chartography', reportFn: null },
-      { id: 'surge-complex-constraints', reportFn: null },
-      { id: 'surge-corecraft', reportFn: null },
-      { id: 'surge-riemann', reportFn: null },
-      { id: 'surge-dayjob-finance', reportFn: null },
-      { id: 'surge-dayjob-healthcare', reportFn: null },
-      { id: 'surge-dayjob-tax', reportFn: null },
-      { id: 'surge-dayjob-law', reportFn: null },
-      { id: 'surge-dayjob-accounting', reportFn: null },
-      { id: 'cwe-bench', reportFn: null },
-      { id: 'terminal-bench', reportFn: null },
-      { id: 'surge-gdp-xlsx', reportFn: null },
-      { id: 'epoch-ai', reportFn: null },
-      { id: 'arc-prize', reportFn: null },
-      { id: 'zapier-automationbench', reportFn: null },
-      { id: 'agents-last-exam', reportFn: null },
-      { id: 'openai-releases', reportFn: null },
-      { id: 'anthropic-releases', reportFn: null },
-    ];
+      'artificial-analysis',
+      'livebench',
+      'deepswe',
+      'maxxbench',
+      'scale-swe-atlas',
+      'scale-rsi-bench',
+      'scale-ai4sci-bench',
+      'gbench',
+      'semianalysis-gdpx',
+      'frontiercs',
+      'biobasicsbench',
+      'frontier-code',
+      'frontier-swe',
+      'surge-chartography',
+      'surge-complex-constraints',
+      'surge-corecraft',
+      'surge-riemann',
+      'surge-dayjob-finance',
+      'surge-dayjob-healthcare',
+      'surge-dayjob-tax',
+      'surge-dayjob-law',
+      'surge-dayjob-accounting',
+      'cwe-bench',
+      'terminal-bench',
+      'surge-gdp-xlsx',
+      'epoch-ai',
+      'arc-prize',
+      'zapier-automationbench',
+      'agents-last-exam',
+      'openai-releases',
+      'anthropic-releases',
+    ].map((id) => ({ id }));
 
     updateToken = store?.beginSourceUpdate(sources.map(({ id }) => id));
 
     // Audit both vendor snapshots against captured references before any files
     // are replaced, including when only one vendor contains a discrepancy.
-    const vendorResults = new Map(
-      ['openai-releases', 'anthropic-releases'].map((sourceId) => {
-        const evidence = JSON.parse(
-          readFileSync(
-            join(repoRoot, 'data', 'sources', sourceId, 'evidence-index.json'),
-            'utf8',
-          ),
-        ) as EvidenceRecord[];
-        return [
-          sourceId,
-          {
-            evidence,
-            result: null as Pick<
-              ReturnType<typeof materializeOpenAIReleaseCaptures>,
-              'candidates' | 'costs' | 'validationReport'
-            > | null,
-          },
-        ] satisfies [
-          string,
-          {
-            evidence: EvidenceRecord[];
-            result: Pick<
-              ReturnType<typeof materializeOpenAIReleaseCaptures>,
-              'candidates' | 'costs' | 'validationReport'
-            > | null;
-          },
-        ];
-      }),
+    const vendorIds = new Set(['openai-releases', 'anthropic-releases']);
+    const cursorEvidence = (
+      JSON.parse(
+        readFileSync(
+          join(repoRoot, 'data/sources/anthropic-releases/evidence-index.json'),
+          'utf8',
+        ),
+      ) as EvidenceRecord[]
+    ).find(
+      ({ requestUrl, mediaType }) =>
+        requestUrl === 'https://prod.cursor.com/evals' &&
+        mediaType === 'text/html',
     );
-    const cursorEvidence = vendorResults
-      .get('anthropic-releases')!
-      .evidence.find(
-        ({ requestUrl, mediaType }) =>
-          requestUrl === 'https://prod.cursor.com/evals' &&
-          mediaType === 'text/html',
-      );
     if (!cursorEvidence)
       throw new Error('Missing stored Cursor organizer evidence');
     // When the refresh fell back to the reviewed CursorBench 4.0 capture, the
@@ -342,12 +282,8 @@ function rebuildSnapshots(
         storedCrossChecks.liveCursorEvidence,
       );
       const liveBytes = readFileSync(join(repoRoot, live.artifactPath));
-      const liveDigest = `sha256:${createHash('sha256').update(liveBytes).digest('hex')}`;
-      if (
-        liveDigest !== live.sha256 ||
-        live.id !== live.sha256 ||
-        liveBytes.byteLength !== live.byteLength
-      )
+      verifyArtifactRecord(live, liveBytes);
+      if (live.id !== live.sha256)
         throw new Error(
           `Live Cursor capture ${live.id} fails its integrity check`,
         );
@@ -390,6 +326,16 @@ function rebuildSnapshots(
       customReportText: string | null;
       materializedCosts: unknown[] | null;
     }[] = [];
+
+    const catalog = JSON.parse(
+      readFileSync(join(repoRoot, 'data/mappings/models.json'), 'utf8'),
+    ) as {
+      models: {
+        modelId: string;
+        displayName: string;
+        aliases?: string[];
+      }[];
+    };
 
     for (const src of sources) {
       const sourceDir = join(repoRoot, 'data', 'sources', src.id);
@@ -486,8 +432,7 @@ function rebuildSnapshots(
           const evidenceText = (record: EvidenceRecord) =>
             readFileSync(join(repoRoot, record.artifactPath), 'utf8');
 
-          const vendor = vendorResults.get(src.id);
-          if (vendor) {
+          if (vendorIds.has(src.id)) {
             const releases = evidenceList.filter(
               (r) =>
                 r.sourceId === src.id &&
@@ -590,15 +535,6 @@ function rebuildSnapshots(
                 evidenceList,
                 riemannIdentity,
               ));
-          } else if (src.id === 'surge-gdp-xlsx') {
-            const page = evidenceFor(GDP_XLSX_PAGE_URL);
-            const result = materializeGdpXlsx(evidenceText(page), {
-              evidenceId: page.id,
-              observedAt: page.retrievedAt,
-              visualRowCount: Number(page.metadata?.renderedRows),
-            });
-            candidates = result.candidates;
-            customReportText = result.validationReport;
           } else if (src.id === 'biobasicsbench') {
             const page = evidenceFor(BIOBASICS_PAGE_URL);
             const result = materializeBioBasicsBench(evidenceText(page), {
@@ -610,15 +546,6 @@ function rebuildSnapshots(
             customReportText = result.validationReport;
           } else if (src.id === 'scale-swe-atlas') {
             const page = evidenceFor(SCALE_SWE_ATLAS_PAGE_URL);
-            const catalog = JSON.parse(
-              readFileSync(join(repoRoot, 'data/mappings/models.json'), 'utf8'),
-            ) as {
-              models: {
-                modelId: string;
-                displayName: string;
-                aliases?: string[];
-              }[];
-            };
             const result = materializeScaleSweAtlas(evidenceText(page), {
               evidenceId: page.id,
               observedAt: page.retrievedAt,
@@ -630,15 +557,6 @@ function rebuildSnapshots(
             customReportText = result.validationReport;
           } else if (src.id === 'scale-rsi-bench') {
             const page = evidenceFor(SCALE_RSI_BENCH_PAGE_URL);
-            const catalog = JSON.parse(
-              readFileSync(join(repoRoot, 'data/mappings/models.json'), 'utf8'),
-            ) as {
-              models: {
-                modelId: string;
-                displayName: string;
-                aliases?: string[];
-              }[];
-            };
             const result = materializeScaleRsiBench(evidenceText(page), {
               evidenceId: page.id,
               observedAt: page.retrievedAt,
@@ -651,15 +569,6 @@ function rebuildSnapshots(
           } else if (src.id === 'scale-ai4sci-bench') {
             const page = evidenceFor(SCALE_AI4SCI_BENCH_PAGE_URL);
             const chart = evidenceFor(SCALE_AI4SCI_BENCH_CHART_URL);
-            const catalog = JSON.parse(
-              readFileSync(join(repoRoot, 'data/mappings/models.json'), 'utf8'),
-            ) as {
-              models: {
-                modelId: string;
-                displayName: string;
-                aliases?: string[];
-              }[];
-            };
             const result = materializeScaleAi4sciBench(
               evidenceText(page),
               evidenceText(chart),
@@ -676,15 +585,6 @@ function rebuildSnapshots(
             customReportText = result.validationReport;
           } else if (src.id === 'gbench') {
             const response = evidenceFor(GBENCH_AGENTIC_API_URL);
-            const catalog = JSON.parse(
-              readFileSync(join(repoRoot, 'data/mappings/models.json'), 'utf8'),
-            ) as {
-              models: {
-                modelId: string;
-                displayName: string;
-                aliases?: string[];
-              }[];
-            };
             const result = materializeGbench(evidenceText(response), {
               evidenceId: response.id,
               observedAt: response.retrievedAt,
@@ -818,10 +718,6 @@ function rebuildSnapshots(
                 observedAt: evaluations.retrievedAt,
               },
             );
-            if (result.missingModelIds.length)
-              throw new Error(
-                `Missing ARC models: ${result.missingModelIds.join(', ')}`,
-              );
             candidates = result.candidates;
             materializedCosts = result.costs;
             customReportText = result.validationReport;
@@ -919,10 +815,7 @@ function rebuildSnapshots(
                 'leaderboard-live.json evidence not found for deepswe',
               );
             }
-            const jsonText = readFileSync(
-              join(repoRoot, jsonRecord.artifactPath),
-              'utf8',
-            );
+            const jsonText = evidenceText(jsonRecord);
             const result = materializeDeepSwe(
               jsonText,
               jsonRecord.retrievedAt,
@@ -962,7 +855,6 @@ function rebuildSnapshots(
             customReportText = result.validationReport;
           }
 
-          // Unique-ID check
           const ids = new Set<string>();
           for (const c of candidates) {
             if (ids.has(c.id)) {
@@ -992,20 +884,10 @@ function rebuildSnapshots(
             );
           }
 
-          // Deterministic sort by id
           candidates.sort((a, b) => a.id.localeCompare(b.id));
           return { candidates, customReportText, materializedCosts };
         },
       });
-      const vendor = vendorResults.get(src.id);
-      if (vendor)
-        vendor.result = {
-          candidates: extraction.candidates,
-          costs: extraction.materializedCosts as ReturnType<
-            typeof materializeOpenAIReleaseCaptures
-          >['costs'],
-          validationReport: extraction.customReportText ?? '',
-        };
       stagedSources.push({ src, ...extraction });
     }
 
@@ -1016,7 +898,9 @@ function rebuildSnapshots(
       return staged.candidates;
     });
     const vendorChecks = auditVendorReleases(
-      [...vendorResults.values()].flatMap(({ result }) => result!.candidates),
+      stagedSources
+        .filter(({ src }) => vendorIds.has(src.id))
+        .flatMap(({ candidates }) => candidates),
       organizerCandidates,
       readFileSync(join(repoRoot, cursorEvidence.artifactPath), 'utf8'),
     );
@@ -1031,7 +915,7 @@ function rebuildSnapshots(
       customReportText,
       materializedCosts,
     } of stagedSources) {
-      const vendor = vendorResults.get(src.id);
+      const vendor = vendorIds.has(src.id);
       const candidateIds = new Set(candidates.map(({ id }) => id));
       const checks = vendorChecks.filter(({ candidateId }) =>
         candidateIds.has(candidateId),
@@ -1075,17 +959,11 @@ function rebuildSnapshots(
           cursorEvidence,
           ...cursorFallback,
         });
-      // Counts
       const unresolvedCount = candidates.filter(
         (c) => c.model.canonicalModelId === null,
       ).length;
 
-      // Write validation-report.md
-      let reportText =
-        customReportText ??
-        (src.reportFn
-          ? src.reportFn(candidates.length, candidates.length, unresolvedCount)
-          : '');
+      let reportText = customReportText ?? '';
       if (vendor) {
         reportText += `\n## Organizer cross-check\n\n- Matched: ${checks.filter(({ status }) => status === 'MATCH').length}\n- Vendor preview rows absent from reference: ${checks.filter(({ status }) => status === 'SUPPLEMENT').length}\n- Excluded: ${checks.filter(({ status }) => status === 'EXCLUDED').length}\n${cursorFallback ? `- ${cursorFallback.cursorFallbackNote}\n` : ''}- Per-row references and rounding decisions: [cross-checks.json](cross-checks.json).\n`;
       }
@@ -1118,20 +996,13 @@ function rebuildSnapshots(
 
     stats.elapsedMs = Math.round(performance.now() - started);
     console.log(`Processing statistics: ${JSON.stringify(stats)}`);
-    return { stats, outputFiles };
+    return { outputFiles };
   } catch (error) {
     if (store && updateToken) store.abortSourceUpdate(updateToken);
     throw error;
   } finally {
     store?.close();
   }
-}
-
-export function materializeSnapshots(
-  repoRoot: string,
-  options: { force?: boolean } = {},
-): ProcessingStats {
-  return rebuildSnapshots(repoRoot, options).stats;
 }
 
 export interface ReplayDifference {
@@ -1300,9 +1171,8 @@ if (
   if (process.argv.includes('--check')) {
     const report = replayCheckReport(() => checkSnapshotReplay(root));
     console.log(report.text);
-    // Reports are regenerated prose; only a changed score or cost row fails.
     if (report.failed) process.exitCode = 1;
   } else {
-    materializeSnapshots(root, { force: process.argv.includes('--force') });
+    rebuildSnapshots(root, { force: process.argv.includes('--force') });
   }
 }

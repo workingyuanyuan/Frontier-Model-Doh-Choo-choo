@@ -1,15 +1,14 @@
-import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
-import { join, resolve } from 'node:path';
+import { join } from 'node:path';
 
+import { rootArgument } from './cli-options.js';
 import {
   BenchmarkDimensionMappingSchema,
   EvidenceRecordSchema,
-  type CandidateResult,
-  type CostRecord,
   type EvidenceRecord,
 } from '@llm-bench/benchmark-data';
 
+import { verifyArtifactRecord } from './index.js';
 import {
   VALS_SOURCE_ID,
   extractValsBenchmarkSlugs,
@@ -20,7 +19,7 @@ import {
   valsSlugsToMaterialize,
 } from './vals-materializer.js';
 import { writeValsSnapshot } from './vals-snapshot.js';
-import { getWorkspaceRoot, readJson, readText } from './refresh-utils.js';
+import { readJson, readOptionalSnapshotComparison } from './refresh-utils.js';
 
 /**
  * Rebuild the Vals snapshot from the artifacts already on disk.
@@ -50,12 +49,7 @@ const readArtifact = async (
   record: EvidenceRecord,
 ): Promise<LoadedArtifact> => {
   const bytes = await readFile(join(root, record.artifactPath));
-  const digest = `sha256:${createHash('sha256').update(bytes).digest('hex')}`;
-  if (digest !== record.id) {
-    throw new Error(
-      `Artifact ${record.artifactPath} hashes to ${digest} but is recorded as ${record.id}. The stored bytes changed; refuse to re-materialize from them.`,
-    );
-  }
+  verifyArtifactRecord(record, bytes);
   return { record, text: new TextDecoder().decode(bytes) };
 };
 
@@ -151,15 +145,7 @@ export async function rematerializeVals(root: string): Promise<{
     benchmarkMapping: BenchmarkDimensionMappingSchema.parse(
       await readJson(join(root, 'data', 'mappings', 'benchmarks-v2.json')),
     ),
-    previousReport: await readText(
-      join(sourceDirectory, 'validation-report.md'),
-    ).catch(() => ''),
-    previousCandidates: await readJson<CandidateResult[]>(
-      join(sourceDirectory, 'candidates.json'),
-    ).catch(() => [] as CandidateResult[]),
-    previousCosts: await readJson<CostRecord[]>(
-      join(sourceDirectory, 'costs.json'),
-    ).catch(() => [] as CostRecord[]),
+    ...(await readOptionalSnapshotComparison(sourceDirectory)),
   });
 
   return {
@@ -170,10 +156,7 @@ export async function rematerializeVals(root: string): Promise<{
 }
 
 async function main() {
-  const rootArgument = process.argv
-    .slice(2)
-    .find((argument) => !argument.startsWith('--'));
-  const root = resolve(rootArgument ?? getWorkspaceRoot());
+  const root = rootArgument();
   console.log(JSON.stringify(await rematerializeVals(root)));
 }
 

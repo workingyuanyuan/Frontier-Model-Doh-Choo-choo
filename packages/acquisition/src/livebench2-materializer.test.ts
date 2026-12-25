@@ -189,7 +189,6 @@ describe('LiveBench snapshot across generations', () => {
   ) => ({
     mainJs,
     jsEvidenceId: sha('c'),
-    jsUrl: 'https://livebench.ai/static/js/main.x.js',
     release2: { path: '20261014', date: '2026-10-14' },
     v1: {
       table: file(

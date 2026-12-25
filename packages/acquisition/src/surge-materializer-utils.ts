@@ -48,24 +48,27 @@ export const surgeLeaderboardRows = (
   return rows;
 };
 
-export function surgeConfiguration(name: string, sourceLabel: string) {
+const SURGE_LABELS: readonly string[] = [
+  'Adaptive/Max',
+  'Adaptive/High',
+  'Thinking on',
+  'Thinking off',
+  'No reasoning',
+  'Auto reasoning',
+  'Fast',
+];
+
+/** A label outside the board's allowed labels stops the parse for review. */
+export function surgeConfiguration(
+  name: string,
+  sourceLabel: string,
+  allowedLabels = SURGE_LABELS,
+) {
   const label = name.match(/\(([^()]*)\)$/u)?.[1] ?? null;
   const tier = label
     ?.match(/^(minimal|low|medium|high|xhigh|max) reasoning$/iu)?.[1]
     ?.toLowerCase();
-  if (
-    label !== null &&
-    !tier &&
-    ![
-      'Adaptive/Max',
-      'Adaptive/High',
-      'Thinking on',
-      'Thinking off',
-      'No reasoning',
-      'Auto reasoning',
-      'Fast',
-    ].includes(label)
-  ) {
+  if (label !== null && !tier && !allowedLabels.includes(label)) {
     throw new Error(`Unrecognized ${sourceLabel} configuration: ${label}`);
   }
   return {
@@ -92,22 +95,30 @@ export const surgePercentRow = (
   row: string,
   index: number,
   label: string,
+  bareUnit = false,
 ): { brand: string; name: string; score: number } => {
   const { brand, name } = surgeRowIdentity(row);
   const scoreNodes = [
     ...row.matchAll(/<div\b[^>]*data-score="([^"]*)"[^>]*>([\s\S]*?)<\/div>/gu),
   ];
-  // This leaderboard publishes an empty data-score attribute on both
-  // the numeric cell and the adjacent percent marker.
+  // The boards publish an empty data-score attribute on both the numeric cell
+  // and the adjacent percent marker; a bareUnit marker may lack the attribute.
   const scores = scoreNodes.filter((node) => surgeText(node[2]!) !== '%');
   const units = scoreNodes.filter((node) => surgeText(node[2]!) === '%');
+  const markers = bareUnit
+    ? [
+        ...row.matchAll(
+          /<div\b[^>]*data-score="[^"]*"[^>]*>[\s\S]*?<\/div>\s*<div\b[^>]*>\s*%\s*<\/div>/gu,
+        ),
+      ]
+    : units;
   if (
     !brand ||
     !name ||
     scores.length !== 1 ||
     units.length > 1 ||
     units.some((node) => node[1] !== '') ||
-    (scores[0]![1] === '' && units.length !== 1)
+    (scores[0]![1] === '' && markers.length !== 1)
   )
     throw new Error(`Invalid ${label} row ${index + 1}`);
   const attributeScore = scores[0]![1]!;
@@ -140,7 +151,7 @@ export const resolveSurgeModel = (modelName: string): string | null => {
 };
 
 /** Canonical model and profile of a parsed Surge configuration. */
-export const surgeModelIdentity = (config: {
+const surgeModelIdentity = (config: {
   modelName: string;
   effort: string | null;
 }): ModelIdentity => {

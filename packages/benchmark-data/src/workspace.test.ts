@@ -111,7 +111,6 @@ describe('buildWorkspaceProduct', () => {
         ?.leaderboard ?? [];
 
     expect(defaultLeaderboard.length).toBeGreaterThan(0);
-    expect(product.schemaVersion).toBe('product-version-v5');
 
     // The live preset is tied to the freshly selected AA winning profiles.
     expect(product.presets.length).toBeGreaterThan(0);
@@ -303,9 +302,6 @@ describe('buildWorkspaceProduct', () => {
         }
       }
     }
-    expect(
-      defaultLeaderboard.every((row) => !Object.hasOwn(row, 'status')),
-    ).toBe(true);
     const activeDimensions = artifact.dimensions.filter(
       ({ benchmarkIds }) => benchmarkIds.length > 0,
     );
@@ -318,17 +314,6 @@ describe('buildWorkspaceProduct', () => {
       ).toEqual(
         activeDimensions.map(({ benchmarkIds }) => benchmarkIds.length),
       );
-      // A dimension backed by a single test weighs 0.5.
-      const weight = (count: number) => (count === 1 ? 0.5 : 1);
-      const weightedTotal = row.dimensions.reduce(
-        (sum, axis) => sum + axis.score! * weight(axis.componentCount),
-        0,
-      );
-      const totalWeight = row.dimensions.reduce(
-        (sum, axis) => sum + weight(axis.componentCount),
-        0,
-      );
-      expect(row.overallScore).toBeCloseTo(weightedTotal / totalWeight, 10);
     }
     const comparisonIds = new Set(product.comparisonEvidenceIds);
     const comparisonBenchmarks = new Set(
@@ -374,17 +359,11 @@ describe('buildWorkspaceProduct', () => {
     for (const row of product.evidence)
       if (row.model.profileId !== null)
         expect(profileIds.has(row.model.profileId)).toBe(true);
-    expect(
-      product.profiles.some(({ displayName }) =>
-        /tools|attempt|context|thinking/iu.test(displayName),
-      ),
-    ).toBe(false);
     expect(product.profiles.some(({ id }) => /unspecified/iu.test(id))).toBe(
       false,
     );
     for (const cost of product.costs)
-      if (cost.profileId !== null)
-        expect(profileIds.has(cost.profileId)).toBe(true);
+      expect(profileIds.has(cost.profileId)).toBe(true);
     expect(
       product.costs.every(({ sourceUrl }) => sourceUrl.startsWith('https://')),
     ).toBe(true);

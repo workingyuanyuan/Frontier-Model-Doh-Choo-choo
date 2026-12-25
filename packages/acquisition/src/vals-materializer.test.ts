@@ -222,25 +222,6 @@ describe('Vals Astro parsing', () => {
 });
 
 describe('Vals materialization policy', () => {
-  it('produces identical results after releasing each raw page body', () => {
-    const page = {
-      slug: 'swebench',
-      evidenceId,
-      sourceUrl: 'https://www.vals.ai/benchmarks/swebench',
-    };
-    const context = {
-      observedAt: '2026-08-22T00:00:00.000Z',
-      indexEvidenceId: evidenceId,
-      discoveredSlugs: ['swebench'],
-    };
-    expect(
-      materializeVals(
-        [{ ...page, parsed: parseValsBenchmarkPage(fixture()) }],
-        context,
-      ),
-    ).toEqual(materializeVals([{ ...page, html: fixture() }], context));
-  });
-
   it('gives a benchmark revision its own ID', () => {
     // Terminal-Bench 2 is not adopted.
     expect(APPROVED_VALS_BENCHMARKS['terminal-bench-2']).toBeUndefined();
@@ -262,7 +243,7 @@ describe('Vals materialization policy', () => {
       [
         {
           slug: 'vibe-code-v1-1',
-          html: fixture(),
+          parsed: parseValsBenchmarkPage(fixture()),
           evidenceId,
           sourceUrl: 'https://www.vals.ai/benchmarks/vibe-code-v1-1',
         },
@@ -286,7 +267,7 @@ describe('Vals materialization policy', () => {
       [
         {
           slug: 'terminal-bench-4-1',
-          html: fixture(),
+          parsed: parseValsBenchmarkPage(fixture()),
           evidenceId,
           sourceUrl: 'https://www.vals.ai/benchmarks/terminal-bench-4-1',
         },
@@ -310,7 +291,7 @@ describe('Vals materialization policy', () => {
     const result = materializeVals(
       ['vibe-code', 'vibe-code-v1-1-1'].map((slug) => ({
         slug,
-        html: fixture(),
+        parsed: parseValsBenchmarkPage(fixture()),
         evidenceId,
         sourceUrl: `https://www.vals.ai/benchmarks/${slug}`,
       })),
@@ -407,13 +388,13 @@ describe('Vals materialization policy', () => {
       [
         {
           slug: 'swebench',
-          html: fixture(),
+          parsed: parseValsBenchmarkPage(fixture()),
           evidenceId,
           sourceUrl: 'https://www.vals.ai/benchmarks/swebench',
         },
         {
           slug: 'brand_new',
-          html: fixture(),
+          parsed: parseValsBenchmarkPage(fixture()),
           evidenceId,
           sourceUrl: 'https://www.vals.ai/benchmarks/brand_new',
         },
@@ -448,7 +429,7 @@ describe('Vals materialization policy', () => {
       [
         {
           slug: 'vals_index',
-          html: fixture(),
+          parsed: parseValsBenchmarkPage(fixture()),
           evidenceId,
           sourceUrl: 'https://www.vals.ai/benchmarks/vals_index',
         },
@@ -470,7 +451,7 @@ describe('Vals materialization policy', () => {
     const result = materializeVals(
       ['finance_index', 'legal_index'].map((slug) => ({
         slug,
-        html: fixture(),
+        parsed: parseValsBenchmarkPage(fixture()),
         evidenceId,
         sourceUrl: `https://www.vals.ai/benchmarks/${slug}`,
       })),
@@ -499,7 +480,7 @@ describe('Vals materialization policy', () => {
       [
         {
           slug: 'poker_agent',
-          html,
+          parsed: parseValsBenchmarkPage(html),
           evidenceId,
           sourceUrl: 'https://www.vals.ai/benchmarks/poker_agent',
         },

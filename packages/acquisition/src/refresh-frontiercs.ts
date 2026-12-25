@@ -1,5 +1,5 @@
-import { mkdir, writeFile } from 'node:fs/promises';
-import { join, resolve } from 'node:path';
+import { join } from 'node:path';
+import { rootArgument } from './cli-options.js';
 import { SourceManifestSchema } from '@llm-bench/benchmark-data';
 import {
   FRONTIERCS_BENCHMARK_ID,
@@ -8,17 +8,10 @@ import {
   frontierCsDataUrl,
   materializeFrontierCs,
 } from './frontiercs-materializer.js';
-import {
-  captureArtifact,
-  getWorkspaceRoot,
-  writeMetadataJson,
-} from './refresh-utils.js';
+import { captureArtifact, writeSourceSnapshot } from './refresh-utils.js';
 
 async function main() {
-  const root = resolve(
-    process.argv.slice(2).find((argument) => !argument.startsWith('--')) ??
-      getWorkspaceRoot(),
-  );
+  const root = rootArgument();
   const observedAt = new Date().toISOString();
   const page = await captureArtifact({
     root,
@@ -71,19 +64,13 @@ async function main() {
     ],
   });
   const directory = join(root, 'data/sources', FRONTIERCS_SOURCE_ID);
-  await mkdir(directory, { recursive: true });
-  await writeMetadataJson(join(directory, 'manifest.json'), manifest);
-  await writeMetadataJson(join(directory, 'evidence-index.json'), [
-    page.record,
-    data.record,
-  ]);
-  await writeMetadataJson(
-    join(directory, 'candidates.json'),
+  await writeSourceSnapshot(
+    directory,
+    manifest,
+    [page.record, data.record],
     result.candidates,
-  );
-  await writeFile(
-    join(directory, 'validation-report.md'),
-    result.validationReport,
+    () => result.validationReport,
+    { prettyCandidates: true },
   );
   console.log(
     JSON.stringify({

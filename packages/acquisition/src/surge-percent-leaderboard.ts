@@ -12,6 +12,7 @@ import {
   surgePercentRow,
   surgeText as text,
 } from './surge-materializer-utils.js';
+import { surgeBenchmarkVersion } from './surge-version.js';
 
 /** Everything that distinguishes one Surge percentage leaderboard from another. */
 export interface SurgePercentLeaderboardSpec {
@@ -20,12 +21,18 @@ export interface SurgePercentLeaderboardSpec {
   pageUrl: string;
   /** Exact `<h1>` text; a different title means a different page. */
   pageTitle: string;
+  /** The page publishes its version in a chip inside the title. */
+  versioned?: boolean;
   /** Short name used in errors and the report heading. */
   label: string;
   displayName: string;
   /** Attempts per task when the organizer states it for every row. */
   attempts: number | null;
+  /** The percent marker may be a sibling without a data-score attribute. */
+  bareUnit?: boolean;
   metric: { id: string; name: string };
+  /** Allowed configuration labels when Auto reasoning and Fast are not. */
+  labels?: readonly string[];
   /** Completes "Scores are the main leaderboard …". */
   scoreSummary: string;
   /** Methodology paragraphs closing the validation report. */
@@ -39,33 +46,35 @@ export interface SurgePercentLeaderboardContext {
   visualRowCount: number;
 }
 
-/** Parse only the main leaderboard's HTML. Related benchmark cards and the
- * independently maintained cost/token charts are outside this snapshot. */
-export function materializeSurgePercentLeaderboard(
-  spec: SurgePercentLeaderboardSpec,
-  html: string,
+/** Build the sorted candidates of one board and reject duplicate rows. */
+export function surgeCandidates(
+  spec: Pick<
+    SurgePercentLeaderboardSpec,
+    | 'sourceId'
+    | 'benchmarkId'
+    | 'pageUrl'
+    | 'label'
+    | 'attempts'
+    | 'metric'
+    | 'labels'
+  >,
+  rows: readonly string[],
+  readRow: (
+    row: string,
+    index: number,
+  ) => { brand: string; name: string; score: number },
   context: SurgePercentLeaderboardContext,
-): {
-  candidates: CandidateResult[];
-  visibleRows: number;
-  validationReport: string;
-} {
-  if (
-    text(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/u)?.[1] ?? '') !==
-    spec.pageTitle
-  ) {
-    throw new Error(`${spec.label} page marker missing`);
-  }
-  const rows = surgeLeaderboardRows(html, context.visualRowCount, spec.label);
+  benchmarkVersion: string | null = null,
+): CandidateResult[] {
   const candidates = rows
     .map((row, index) => {
-      const { brand, name, score } = surgePercentRow(row, index, spec.label);
+      const { brand, name, score } = readRow(row, index);
       // Inkling's CMS row repeats its brand as the entire model name.
       const rawName =
         name === brand || name.startsWith(`${brand} `)
           ? name
           : `${brand} ${name}`;
-      const config = surgeConfiguration(rawName, spec.label);
+      const config = surgeConfiguration(rawName, spec.label, spec.labels);
       const canonicalModelId = resolveSurgeModel(config.modelName);
       const locator = `.lead-main [data-leaderboard-row] (zero-based index ${index})`;
       return CandidateResultSchema.parse({
@@ -74,7 +83,7 @@ export function materializeSurgePercentLeaderboard(
         sourceId: spec.sourceId,
         sourceRole: 'ORGANIZER',
         benchmarkId: spec.benchmarkId,
-        benchmarkVersion: null,
+        benchmarkVersion,
         model: {
           rawName,
           canonicalModelId,
@@ -108,6 +117,16 @@ export function materializeSurgePercentLeaderboard(
         sourcePublishedAt: null,
         evidenceIds: [context.evidenceId],
         provenance: {
+          ...(benchmarkVersion === null
+            ? {}
+            : {
+                benchmarkVersion: {
+                  evidenceId: context.evidenceId,
+                  locator:
+                    '.lead-hero-title h1 .v2-chip (official inline version markup)',
+                  method: 'DOM',
+                },
+              }),
           rawScore: {
             evidenceId: context.evidenceId,
             locator: `${locator} [data-score] (row ${index + 1}: ${rawName})`,
@@ -124,22 +143,57 @@ export function materializeSurgePercentLeaderboard(
     .sort((a, b) => a.id.localeCompare(b.id));
   if (new Set(candidates.map(({ id }) => id)).size !== candidates.length)
     throw new Error(`Duplicate ${spec.label} model/configuration`);
+  return candidates;
+}
+
+/** Parse only the main leaderboard's HTML. Related benchmark cards and the
+ * independently maintained cost/token charts are outside this snapshot. */
+export function materializeSurgePercentLeaderboard(
+  spec: Omit<SurgePercentLeaderboardSpec, 'displayName' | 'manifestNotes'>,
+  html: string,
+  context: SurgePercentLeaderboardContext,
+): {
+  candidates: CandidateResult[];
+  visibleRows: number;
+  benchmarkVersion: string | null;
+  validationReport: string;
+} {
+  const title = text(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/u)?.[1] ?? '');
+  if (
+    (spec.versioned ? title.replace(/\s*v\d+(?:\.\d+)+$/u, '') : title) !==
+    spec.pageTitle
+  ) {
+    throw new Error(`${spec.label} page marker missing`);
+  }
+  const benchmarkVersion = spec.versioned ? surgeBenchmarkVersion(html) : null;
+  const rows = surgeLeaderboardRows(html, context.visualRowCount, spec.label);
+  const candidates = surgeCandidates(
+    spec,
+    rows,
+    (row, index) => surgePercentRow(row, index, spec.label, spec.bareUnit),
+    context,
+    benchmarkVersion,
+  );
   const unresolved = candidates
     .filter((c) => c.model.canonicalModelId === null)
     .map((c) => c.model.rawName);
   return {
     candidates,
     visibleRows: rows.length,
+    benchmarkVersion,
     validationReport: [
       `# Surge ${spec.label} acquisition validation`,
       '',
       `- Source: <${spec.pageUrl}>`,
+      ...(spec.versioned
+        ? [`- Benchmark version: ${benchmarkVersion ?? 'unpublished'}.`]
+        : []),
       `- Evidence: \`${context.evidenceId}\``,
       `- Main leaderboard: ${rows.length} rows; rendered browser count: ${context.visualRowCount}.`,
       '- Every row contains one numeric score; empty score attributes require the published percent marker. Numeric attributes agree with displayed text; no pagination.',
       `- Unresolved catalog identities (${unresolved.length}): ${unresolved.join('; ') || 'none'}.`,
       '',
-      `Scores are the main leaderboard ${spec.scoreSummary}. Explicit reasoning tiers are retained; Adaptive/Max maps to max, Adaptive/High to high, Minimal reasoning to low, and No reasoning / Thinking off to non-reasoning. Thinking on and Auto reasoning do not declare an effort tier. Fast is a model variant and stays in the identity lookup. Unresolved model variants retain null canonical identity.`,
+      `Scores are the main leaderboard ${spec.scoreSummary}. Explicit reasoning tiers are retained; Adaptive/Max maps to max, Adaptive/High to high, Minimal reasoning to low, and No reasoning / Thinking off to non-reasoning. ${spec.labels ? 'Thinking on does not declare an effort tier.' : 'Thinking on and Auto reasoning do not declare an effort tier. Fast is a model variant and stays in the identity lookup.'} Unresolved model variants retain null canonical identity.`,
       ...spec.reportParagraphs.flatMap((paragraph) => ['', paragraph]),
       '',
     ].join('\n'),

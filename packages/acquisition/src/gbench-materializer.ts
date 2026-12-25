@@ -3,6 +3,10 @@ import {
   type CandidateResult,
 } from '@llm-bench/benchmark-data';
 import { asRecord, slugify } from './materializer-utils.js';
+import {
+  scaleCatalogAliases,
+  type ScaleCatalogModel,
+} from './scale-swe-atlas-materializer.js';
 
 const GBENCH_PAGE_URL = 'https://gertlabs.com/rankings?mode=agentic_coding';
 /**
@@ -17,12 +21,6 @@ const PAGE_SIZE = 100;
 /** Providers that are not models: the random baseline and the human player. */
 const NON_MODEL_PROVIDERS = new Set(['baseline', 'custom']);
 
-interface CatalogModel {
-  modelId: string;
-  displayName: string;
-  aliases?: string[];
-}
-
 const isUnitInterval = (value: unknown): value is number =>
   typeof value === 'number' &&
   Number.isFinite(value) &&
@@ -35,7 +33,7 @@ export function materializeGbench(
     evidenceId: string;
     observedAt: string;
     visualRowCount: number;
-    models: readonly CatalogModel[];
+    models: readonly ScaleCatalogModel[];
   },
 ): {
   candidates: CandidateResult[];
@@ -61,14 +59,7 @@ export function materializeGbench(
   if (context.visualRowCount !== Math.min(rows.length, PAGE_SIZE))
     throw new Error('GBENCH rendered and API row counts differ');
 
-  const aliases = new Map<string, string>();
-  for (const model of context.models) {
-    for (const alias of [model.displayName, ...(model.aliases ?? [])]) {
-      if (aliases.has(alias) && aliases.get(alias) !== model.modelId)
-        throw new Error(`Ambiguous exact catalog alias ${alias}`);
-      aliases.set(alias, model.modelId);
-    }
-  }
+  const aliases = scaleCatalogAliases(context.models);
 
   const seen = new Set<string>();
   const nonModelRows: string[] = [];

@@ -19,6 +19,7 @@ import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import {
   EvidenceRecordSchema,
+  deterministicJson,
   type EvidenceRecord,
 } from '@llm-bench/benchmark-data';
 
@@ -244,7 +245,9 @@ const fileSignature = (path: string): { signature: string; size: bigint } => {
     size: info.size,
   };
 };
-const fileDescriptor = (path: string): { sha256: string; bytes: number } => {
+export const fileDescriptor = (
+  path: string,
+): { sha256: string; bytes: number } => {
   const fd = openSync(path, 'r');
   const hash = createHash('sha256');
   const buffer = Buffer.allocUnsafe(1024 * 1024);
@@ -264,26 +267,11 @@ const fileDescriptor = (path: string): { sha256: string; bytes: number } => {
 const durableCopy = (source: string, target: string): void => {
   mkdirSync(dirname(target), { recursive: true });
   copyFileSync(source, target);
-  const fd = openSync(target, 'r');
-  try {
-    fsyncSync(fd);
-  } finally {
-    closeSync(fd);
-  }
+  syncPath(target);
 };
-const canonical = (value: unknown): string => {
-  const normalize = (item: unknown): unknown => {
-    if (Array.isArray(item)) return item.map(normalize);
-    if (item !== null && typeof item === 'object')
-      return Object.fromEntries(
-        Object.entries(item)
-          .sort(([a], [b]) => a.localeCompare(b))
-          .map(([key, val]) => [key, normalize(val)]),
-      );
-    return item;
-  };
-  return JSON.stringify(normalize(value)) ?? 'null';
-};
+/** Stored snapshot and capture IDs hash this text, so it must not change. */
+const canonical = (value: unknown): string =>
+  value === undefined ? 'null' : deterministicJson(value).slice(0, -1);
 const parse = <T>(value: string): T => JSON.parse(value) as T;
 const portable = (path: string): string => path.split(sep).join('/');
 const safeRelative = (path: string): string => {
@@ -321,8 +309,8 @@ const durableWrite = (path: string, bytes: string | Uint8Array): void => {
     closeSync(fd);
   }
 };
-const syncDirectory = (directory: string): void => {
-  const fd = openSync(directory, 'r');
+const syncPath = (path: string): void => {
+  const fd = openSync(path, 'r');
   try {
     fsyncSync(fd);
   } finally {
@@ -334,8 +322,6 @@ const normalizeFiles = (
 ): Record<string, string> => {
   for (const [name, contents] of Object.entries(files)) {
     safeRelative(name);
-    if (typeof contents !== 'string')
-      throw new Error(`Snapshot file must contain text: ${name}`);
     if (name.endsWith('.json')) JSON.parse(contents);
   }
   const sorted = Object.entries(files).sort(([a], [b]) => a.localeCompare(b));
@@ -532,13 +518,8 @@ export class EvidenceStore {
         this.verifiedImports.set(path, { signature, hash: descriptor.sha256 });
       }
       if (requireBytes) {
-        const fd = openSync(path, 'r');
-        try {
-          fsyncSync(fd);
-        } finally {
-          closeSync(fd);
-        }
-        syncDirectory(dirname(path));
+        syncPath(path);
+        syncPath(dirname(path));
       }
     }
     this.db
@@ -564,31 +545,6 @@ export class EvidenceStore {
           canonical(record),
           canonical(http),
           canonical({ kind: 'capture' }),
-        );
-      return id;
-    });
-  }
-
-  /** Imports retain the observation timestamp; the same historical event imports once. */
-  importCapture(
-    record: EvidenceRecord,
-    provenance: EvidenceProvenance = { kind: 'import' },
-  ): string {
-    const id = `capture:${digest(canonical(record)).slice(7)}`;
-    return this.transaction(() => {
-      this.registerRecord(record);
-      this.db
-        .prepare(
-          'INSERT OR IGNORE INTO captures(id,hash,source_id,retrieved_at,record,http,provenance) VALUES(?,?,?,?,?,?,?)',
-        )
-        .run(
-          id,
-          record.sha256,
-          record.sourceId,
-          record.retrievedAt,
-          canonical(record),
-          '{}',
-          canonical(provenance),
         );
       return id;
     });
@@ -790,9 +746,6 @@ export class EvidenceStore {
         )
         .all(...args) as unknown as SnapshotRow[]
     ).map((row) => this.getSnapshot(row.id));
-  }
-  history(query: EvidenceQuery = {}): StoredSnapshot[] {
-    return this.snapshots(query);
   }
   captures(query: EvidenceQuery = {}): StoredCapture[] {
     const { where, args } = this.queryParts(query, 'captures');
@@ -1083,7 +1036,7 @@ export class EvidenceStore {
             )
               rmSync(target, { force: true });
           }
-          syncDirectory(directory);
+          syncPath(directory);
         };
         prune(destination);
         for (const [file, contents] of Object.entries(snapshot.files)) {
@@ -1091,9 +1044,9 @@ export class EvidenceStore {
           const temporary = `${target}.evidence-${plan.id}.tmp`;
           durableWrite(temporary, contents);
           renameSync(temporary, target);
-          syncDirectory(dirname(target));
+          syncPath(dirname(target));
         }
-        syncDirectory(dirname(destination));
+        syncPath(dirname(destination));
         this.setCurrentSnapshot(snapshot.id);
         this.db
           .prepare("UPDATE export_journal SET state='complete' WHERE id=?")
@@ -1661,9 +1614,9 @@ export class EvidenceStore {
           durableWrite(temporary, Buffer.from(bytes, 'base64'));
           renameSync(temporary, target);
         }
-        syncDirectory(directory);
+        syncPath(directory);
       }
-      if (existsSync(dirname(directory))) syncDirectory(dirname(directory));
+      if (existsSync(dirname(directory))) syncPath(dirname(directory));
     }
     this.db
       .prepare(
@@ -1818,17 +1771,12 @@ export class EvidenceStore {
       });
       copied.add(blob.path);
     }
-    const backupFd = openSync(join(destination, databasePath), 'r');
-    try {
-      fsyncSync(backupFd);
-    } finally {
-      closeSync(backupFd);
-    }
+    syncPath(join(destination, databasePath));
     durableWrite(
       join(destination, 'manifest.json'),
       `${canonical(manifest)}\n`,
     );
-    syncDirectory(destination);
+    syncPath(destination);
     return manifest;
   }
 
@@ -1920,7 +1868,7 @@ export class EvidenceStore {
     mkdirSync(dirname(targetDb), { recursive: true });
     durableCopy(backupDbPath, `${targetDb}.restore.tmp`);
     renameSync(`${targetDb}.restore.tmp`, targetDb);
-    syncDirectory(dirname(targetDb));
+    syncPath(dirname(targetDb));
     const store = new EvidenceStore(targetRoot, targetDb, { recover: false });
     try {
       // An update that was running during the backup belongs to that checkout.

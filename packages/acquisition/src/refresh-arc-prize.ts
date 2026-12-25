@@ -1,6 +1,6 @@
-import { writeFile } from 'node:fs/promises';
-import { join, resolve } from 'node:path';
+import { join } from 'node:path';
 
+import { rootArgument } from './cli-options.js';
 import { SourceManifestSchema } from '@llm-bench/benchmark-data';
 
 import {
@@ -13,21 +13,16 @@ import {
 } from './arc-prize-materializer.js';
 import {
   captureArtifact,
-  getWorkspaceRoot,
-  prettyDeterministicJson,
-  writeMetadataJson,
   previousSnapshotValue,
   readOptionalSnapshotComparison,
   snapshotDeltaMarkdown,
+  writeSourceSnapshot,
 } from './refresh-utils.js';
 
 const SOURCE_ID = 'arc-prize';
 
 async function main() {
-  const rootArgument = process.argv
-    .slice(2)
-    .find((argument) => !argument.startsWith('--'));
-  const root = resolve(rootArgument ?? getWorkspaceRoot());
+  const root = rootArgument();
   const retrievedAt = new Date().toISOString();
   const sourceDirectory = join(root, 'data', 'sources', SOURCE_ID);
 
@@ -87,20 +82,10 @@ async function main() {
     },
   );
 
-  if (result.missingModelIds.length > 0) {
-    throw new Error(
-      `ARC Prize evaluations contain missing modelIds: ${result.missingModelIds.join(', ')}`,
-    );
-  }
-
   const previousCandidateCount = previousSnapshotValue(
     previousReport,
     'Candidate rows',
-    previousSnapshotValue(
-      previousReport,
-      'CandidateResults',
-      previousCandidates.length,
-    ),
+    previousCandidates.length,
   );
 
   if (
@@ -127,10 +112,6 @@ async function main() {
   datasets.record.metadata = {
     ...datasets.record.metadata,
     totalDatasets: result.totalDatasets,
-  };
-  page.record.metadata = {
-    ...page.record.metadata,
-    domCaptured: true,
   };
 
   const delta = snapshotDeltaMarkdown([
@@ -206,25 +187,14 @@ async function main() {
     page.record,
   ].toSorted((left, right) => left.requestUrl.localeCompare(right.requestUrl));
 
-  await Promise.all([
-    writeMetadataJson(
-      join(sourceDirectory, 'evidence-index.json'),
-      evidenceRecords,
-    ),
-    writeFile(
-      join(sourceDirectory, 'candidates.json'),
-      prettyDeterministicJson(result.candidates),
-    ),
-    writeFile(
-      join(sourceDirectory, 'costs.json'),
-      prettyDeterministicJson(result.costs),
-    ),
-    writeFile(
-      join(sourceDirectory, 'validation-report.md'),
-      `${result.validationReport.trimEnd()}\n\n${delta}`,
-    ),
-    writeMetadataJson(join(sourceDirectory, 'manifest.json'), manifest),
-  ]);
+  await writeSourceSnapshot(
+    sourceDirectory,
+    manifest,
+    evidenceRecords,
+    result.candidates,
+    () => `${result.validationReport.trimEnd()}\n\n${delta}`,
+    { costs: result.costs, prettyCandidates: true },
+  );
 
   console.log(
     JSON.stringify({

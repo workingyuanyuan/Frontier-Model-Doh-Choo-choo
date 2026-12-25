@@ -1,10 +1,9 @@
-import { writeFile } from 'node:fs/promises';
-import { join, resolve } from 'node:path';
+import { join } from 'node:path';
 
+import { rootArgument } from './cli-options.js';
 import { AcquisitionArchive } from './safe-archive.js';
 import {
   SourceManifestSchema,
-  deterministicJson,
   type CandidateResult,
   type EvidenceRecord,
 } from '@llm-bench/benchmark-data';
@@ -13,7 +12,7 @@ import {
   EPOCH_DIRECT_FILES,
   EPOCH_ECI_FILES,
   EPOCH_LIVE_TASKS,
-  EPOCH_LIVE_URL,
+  EPOCH_LIVE_URL as LIVE_URL,
   epochLiveTaskReport,
   materializeEpoch,
   retainEpochLiveTaskRows,
@@ -22,18 +21,16 @@ import {
 import { parseCsv } from './materializer-utils.js';
 import {
   captureArtifact,
-  getWorkspaceRoot,
-  writeMetadataJson,
   readJson,
   readText,
   previousSnapshotValue,
   snapshotDeltaMarkdown,
+  writeSourceSnapshot,
 } from './refresh-utils.js';
 
 const SOURCE_ID = 'epoch-ai';
 const PAGE_URL = 'https://epoch.ai/benchmarks/use-this-data';
 const ZIP_URL = 'https://epoch.ai/data/benchmark_data.zip';
-const LIVE_URL = EPOCH_LIVE_URL;
 
 /**
  * Epoch publishes no countable model table in server-rendered HTML, so the
@@ -207,10 +204,7 @@ ${input.delta}`;
 };
 
 async function main() {
-  const rootArgument = process.argv
-    .slice(2)
-    .find((argument) => !argument.startsWith('--'));
-  const root = resolve(rootArgument ?? getWorkspaceRoot());
+  const root = rootArgument();
   const retrievedAt = new Date().toISOString();
   const sourceDirectory = join(root, 'data', 'sources', SOURCE_ID);
   const previousCandidates = await readJson<CandidateResult[]>(
@@ -427,22 +421,17 @@ async function main() {
     ],
   });
 
-  await Promise.all([
-    writeMetadataJson(
-      join(sourceDirectory, 'evidence-index.json'),
-      [archive.record, live.record, page.record, ...retainedEvidence].toSorted(
-        (left, right) =>
-          left.requestUrl.localeCompare(right.requestUrl) ||
-          left.id.localeCompare(right.id),
-      ),
+  await writeSourceSnapshot(
+    sourceDirectory,
+    manifest,
+    [archive.record, live.record, page.record, ...retainedEvidence].toSorted(
+      (left, right) =>
+        left.requestUrl.localeCompare(right.requestUrl) ||
+        left.id.localeCompare(right.id),
     ),
-    writeFile(
-      join(sourceDirectory, 'candidates.json'),
-      deterministicJson(candidates),
-    ),
-    writeFile(join(sourceDirectory, 'validation-report.md'), report),
-    writeMetadataJson(join(sourceDirectory, 'manifest.json'), manifest),
-  ]);
+    candidates,
+    () => report,
+  );
 
   console.log(
     JSON.stringify({

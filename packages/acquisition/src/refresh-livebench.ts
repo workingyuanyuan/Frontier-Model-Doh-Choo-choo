@@ -1,10 +1,7 @@
-import { writeFile } from 'node:fs/promises';
-import { join, resolve } from 'node:path';
+import { join } from 'node:path';
 
-import {
-  SourceManifestSchema,
-  deterministicJson,
-} from '@llm-bench/benchmark-data';
+import { integerOption, rootArgument } from './cli-options.js';
+import { SourceManifestSchema } from '@llm-bench/benchmark-data';
 
 import {
   extractLiveBenchMetadata,
@@ -22,13 +19,11 @@ import {
 } from './livebench-snapshot.js';
 import {
   captureArtifact,
-  getWorkspaceRoot,
-  prettyDeterministicJson,
-  writeMetadataJson,
   previousSnapshotValue,
   readRequiredSnapshotComparison,
   snapshotDeltaMarkdown,
   type CapturedArtifact,
+  writeSourceSnapshot,
 } from './refresh-utils.js';
 
 const SOURCE_ID = 'livebench';
@@ -36,15 +31,6 @@ const PAGE_URL = 'https://livebench.ai/';
 
 const csvRows = (text: string): number =>
   Math.max(0, text.trim().split(/\r?\n/u).length - 1);
-
-const integerOption = (name: string, purpose: string): number => {
-  const argument = process.argv.find((value) => value.startsWith(`${name}=`));
-  const value = argument ? Number(argument.split('=', 2)[1]) : NaN;
-  if (!Number.isInteger(value)) {
-    throw new Error(`A verified ${name}=<integer> is required: ${purpose}`);
-  }
-  return value;
-};
 
 const asFile = (artifact: CapturedArtifact): LiveBenchFile => ({
   text: artifact.text,
@@ -55,10 +41,7 @@ const asFile = (artifact: CapturedArtifact): LiveBenchFile => ({
 });
 
 async function main() {
-  const rootArgument = process.argv
-    .slice(2)
-    .find((argument) => !argument.startsWith('--'));
-  const root = resolve(rootArgument ?? getWorkspaceRoot());
+  const root = rootArgument();
   const visibleV2 = integerOption(
     '--visual-profile-count',
     'rendered LiveBench 2.0 leaderboard rows',
@@ -128,7 +111,6 @@ async function main() {
   const snapshot = buildLiveBenchSnapshot({
     mainJs: script.text,
     jsEvidenceId: script.record.id,
-    jsUrl: scriptUrl,
     v1: {
       table: asFile(v1Table),
       categories: asFile(v1Categories),
@@ -279,19 +261,14 @@ async function main() {
     v2Cost.record,
   ].toSorted((left, right) => left.requestUrl.localeCompare(right.requestUrl));
 
-  await Promise.all([
-    writeMetadataJson(join(sourceDirectory, 'evidence-index.json'), evidence),
-    writeFile(
-      join(sourceDirectory, 'candidates.json'),
-      deterministicJson(snapshot.candidates),
-    ),
-    writeFile(
-      join(sourceDirectory, 'costs.json'),
-      prettyDeterministicJson(snapshot.costs),
-    ),
-    writeFile(join(sourceDirectory, 'validation-report.md'), report),
-    writeMetadataJson(join(sourceDirectory, 'manifest.json'), manifest),
-  ]);
+  await writeSourceSnapshot(
+    sourceDirectory,
+    manifest,
+    evidence,
+    snapshot.candidates,
+    () => report,
+    { costs: snapshot.costs },
+  );
   console.log(
     JSON.stringify({
       v2Release: release2.date,

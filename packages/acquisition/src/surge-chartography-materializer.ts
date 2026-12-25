@@ -1,45 +1,13 @@
 import {
-  resolveSurgeModel,
   surgeLeaderboardRows,
   surgeRowIdentity,
   surgeText as text,
 } from './surge-materializer-utils.js';
-import {
-  CandidateResultSchema,
-  type CandidateResult,
-} from '@llm-bench/benchmark-data';
-import { slugify } from './materializer-utils.js';
+import { type CandidateResult } from '@llm-bench/benchmark-data';
+import { surgeCandidates } from './surge-percent-leaderboard.js';
 
 export const CHARTOGRAPHY_PAGE_URL =
   'https://surgehq.ai/benchmarks/chartography';
-
-function configuration(name: string) {
-  const label = name.match(/\(([^()]*)\)$/u)?.[1] ?? null;
-  const tier = label
-    ?.match(/^(minimal|low|medium|high|xhigh|max) reasoning$/iu)?.[1]
-    ?.toLowerCase();
-  if (
-    label !== null &&
-    !tier &&
-    !['Adaptive/Max', 'Thinking on', 'Thinking off'].includes(label)
-  ) {
-    throw new Error(`Unrecognized Chartography configuration: ${label}`);
-  }
-  return {
-    modelName:
-      label === null ? name : name.slice(0, name.lastIndexOf('(')).trim(),
-    effort:
-      tier === 'minimal'
-        ? 'low'
-        : (tier ??
-          (label === 'Adaptive/Max'
-            ? 'max'
-            : label === 'Thinking off'
-              ? 'non-reasoning'
-              : null)),
-    thinking: label,
-  };
-}
 
 /** Parse only the main leaderboard's HTML. Related benchmark cards and the
  * independently maintained cost/token charts are outside this snapshot. */
@@ -66,8 +34,18 @@ export function materializeChartography(
     context.visualRowCount,
     'Chartography',
   );
-  const candidates = rows
-    .map((row, index) => {
+  const candidates = surgeCandidates(
+    {
+      sourceId: 'surge-chartography',
+      benchmarkId: 'chartography',
+      pageUrl: CHARTOGRAPHY_PAGE_URL,
+      label: 'Chartography',
+      attempts: null,
+      metric: { id: 'pass-at-1', name: 'Pass@1' },
+      labels: ['Adaptive/Max', 'Thinking on', 'Thinking off'],
+    },
+    rows,
+    (row, index) => {
       const { brand, name } = surgeRowIdentity(row);
       const scores = [
         ...row.matchAll(
@@ -91,70 +69,10 @@ export function materializeChartography(
           `Invalid or conflicting Chartography score in row ${index + 1}`,
         );
       }
-      // Inkling's CMS row repeats its brand as the entire model name.
-      const rawName =
-        name === brand || name.startsWith(`${brand} `)
-          ? name
-          : `${brand} ${name}`;
-      const config = configuration(rawName);
-      const canonicalModelId = resolveSurgeModel(config.modelName);
-      const locator = `.lead-main [data-leaderboard-row] (zero-based index ${index})`;
-      return CandidateResultSchema.parse({
-        schemaVersion: 'candidate-result-v1',
-        id: `surge-chartography:chartography:${slugify(rawName)}`,
-        sourceId: 'surge-chartography',
-        sourceRole: 'ORGANIZER',
-        benchmarkId: 'chartography',
-        benchmarkVersion: null,
-        model: {
-          rawName,
-          canonicalModelId,
-          profileId:
-            canonicalModelId && config.effort
-              ? `${canonicalModelId}-${config.effort}`
-              : null,
-        },
-        profile: {
-          effort: config.effort,
-          thinking: config.thinking,
-          tools: null,
-          harness: null,
-          contextWindowTokens: null,
-          quantization: null,
-          attempts: null,
-        },
-        metric: {
-          id: 'pass-at-1',
-          name: 'Pass@1',
-          unit: 'percent',
-          higherIsBetter: true,
-        },
-        rawScore: score,
-        normalizedScore: score,
-        acquisitionStatus: 'FULL',
-        inclusion: 'INCLUDED',
-        exclusionReason: null,
-        sourceUrl: CHARTOGRAPHY_PAGE_URL,
-        observedAt: context.observedAt,
-        sourcePublishedAt: null,
-        evidenceIds: [context.evidenceId],
-        provenance: {
-          rawScore: {
-            evidenceId: context.evidenceId,
-            locator: `${locator} [data-score] (row ${index + 1}: ${rawName})`,
-            method: 'DOM',
-          },
-          profile: {
-            evidenceId: context.evidenceId,
-            locator: `${locator} .head-rank-table-name (row ${index + 1}: ${rawName})`,
-            method: 'DOM',
-          },
-        },
-      });
-    })
-    .sort((a, b) => a.id.localeCompare(b.id));
-  if (new Set(candidates.map(({ id }) => id)).size !== candidates.length)
-    throw new Error('Duplicate Chartography model/configuration');
+      return { brand, name, score };
+    },
+    context,
+  );
   const unresolved = candidates
     .filter((c) => c.model.canonicalModelId === null)
     .map((c) => c.model.rawName);

@@ -1,5 +1,5 @@
-import { mkdir, writeFile } from 'node:fs/promises';
-import { join, resolve } from 'node:path';
+import { join } from 'node:path';
+import { integerOption, rootArgument } from './cli-options.js';
 import { SourceManifestSchema } from '@llm-bench/benchmark-data';
 import {
   SCALE_SWE_ATLAS_PAGE_URL,
@@ -7,25 +7,16 @@ import {
 } from './scale-swe-atlas-materializer.js';
 import {
   captureArtifact,
-  getWorkspaceRoot,
   readJson,
-  writeMetadataJson,
+  writeSourceSnapshot,
 } from './refresh-utils.js';
 
 async function main() {
-  const args = process.argv.slice(2).filter((argument) => argument !== '--');
-  const root = resolve(
-    args.find((argument) => !argument.startsWith('--')) ?? getWorkspaceRoot(),
+  const root = rootArgument();
+  const visualRowCount = integerOption(
+    '--visual-row-count',
+    'rendered SWE Atlas Overall rows',
   );
-  const visualRowCount = Number(
-    args
-      .find((argument) => argument.startsWith('--visual-row-count='))
-      ?.split('=')[1],
-  );
-  if (!Number.isInteger(visualRowCount) || visualRowCount <= 0)
-    throw new Error(
-      'A verified --visual-row-count=<positive integer> is required',
-    );
   const observedAt = new Date().toISOString();
   const page = await captureArtifact({
     root,
@@ -89,19 +80,13 @@ async function main() {
     ],
   });
   const directory = join(root, 'data/sources/scale-swe-atlas');
-  await mkdir(directory, { recursive: true });
-  await writeMetadataJson(join(directory, 'manifest.json'), manifest);
-  await writeMetadataJson(join(directory, 'evidence-index.json'), [
-    page.record,
-  ]);
-  await writeMetadataJson(
-    join(directory, 'candidates.json'),
+  await writeSourceSnapshot(
+    directory,
+    manifest,
+    [page.record],
     result.candidates,
-  );
-  await writeMetadataJson(join(directory, 'costs.json'), []);
-  await writeFile(
-    join(directory, 'validation-report.md'),
-    result.validationReport,
+    () => result.validationReport,
+    { costs: [], prettyCandidates: true },
   );
   console.log(
     JSON.stringify({

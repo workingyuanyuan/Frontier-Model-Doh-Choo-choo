@@ -11,10 +11,6 @@ const context = {
   observedAt: '2026-10-03T00:00:00.000Z',
   visualRowCount: 44,
 };
-const row = (brand: string, name: string, score: string, visible = score) =>
-  `<div data-leaderboard-row=""><div><div class="head-rank-table-brand">${brand}</div></div><div><div class="head-rank-table-name">${name}</div></div><div><div data-score="${score}">${visible}</div></div></div>`;
-const page = (...rows: string[]) =>
-  `<h1>Riemann-bench</h1><section class="lead-main"><div data-leaderboard-table="">${rows.join('')}</div></section>`;
 
 describe('Surge Riemann-bench acquisition', () => {
   it('captures the official 44-row main leaderboard with exact scores and provenance', () => {
@@ -79,30 +75,5 @@ describe('Surge Riemann-bench acquisition', () => {
       rawScore: 4.8,
       profile: { effort: null, thinking: null },
     });
-  });
-
-  it('fails on duplicate configurations', () => {
-    expect(() =>
-      materializeRiemann(
-        page(
-          row('GPT', '6 Astra (Max reasoning)', '10'),
-          row('GPT', '6 Astra (Max reasoning)', '11'),
-        ),
-        { ...context, visualRowCount: 2 },
-      ),
-    ).toThrow('Duplicate Riemann-bench');
-  });
-
-  it('fails on a row count mismatch or another page', () => {
-    const html = page(row('GPT', '6 Astra (Max reasoning)', '57.7'));
-    expect(() => materializeRiemann(html, context)).toThrow(
-      'row count mismatch',
-    );
-    expect(() =>
-      materializeRiemann(html.replace('Riemann-bench', 'Other'), {
-        ...context,
-        visualRowCount: 1,
-      }),
-    ).toThrow('page marker missing');
   });
 });

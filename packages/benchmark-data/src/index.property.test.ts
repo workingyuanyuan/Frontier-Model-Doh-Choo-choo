@@ -7,17 +7,15 @@ import { describe, expect, it } from 'vitest';
 import {
   applyProductProfilePolicy,
   applyProductProfilePolicyToCosts,
-  buildFrontierSet,
   buildProduct,
   buildProductVersion,
   decideProductEffort,
   deriveModelProfiles,
-  isModelQualified,
-  isReleaseDateQualified,
   normalizeProductEffort,
   ProductCostSchema,
   selectCurrentResults,
   verifyProductVersion,
+  UNKNOWN_PROFILE,
   type CandidateResult,
   type CostRecord,
   type EffortResolutionInput,
@@ -340,153 +338,6 @@ describe('decideProductEffort properties', () => {
   });
 });
 
-const day = 86_400_000;
-const isoDay = (time: number) => new Date(time).toISOString().slice(0, 10);
-/** Reference instants in 2025-2027 and release dates up to three years before or one after. */
-const referenceDate = fc
-  .integer({ min: Date.UTC(2025, 0, 1), max: Date.UTC(2027, 11, 31) })
-  .map((time) => new Date(time).toISOString());
-const releaseOffsetDays = fc.integer({ min: -3 * 366, max: 366 });
-const catalogModel = fc.record({
-  modelId: fc.constantFrom('m-a', 'm-b', 'm-c', 'm-d', 'm-e', 'm-f'),
-  releaseOffset: fc.option(releaseOffsetDays, { nil: null }),
-  deprecated: fc.option(fc.boolean(), { nil: undefined }),
-});
-type CatalogModelSpec = {
-  modelId: string;
-  releaseOffset: number | null;
-  deprecated: boolean | undefined;
-};
-const catalogFrom = (
-  specs: readonly CatalogModelSpec[],
-  reference: string,
-): ModelCatalog => ({
-  schemaVersion: 'model-catalog-v1',
-  // The catalog is keyed by model id; later duplicates are dropped.
-  models: specs
-    .filter(
-      (spec, index) =>
-        specs.findIndex(({ modelId }) => modelId === spec.modelId) === index,
-    )
-    .map((spec) => ({
-      modelId: spec.modelId,
-      providerId: 'provider',
-      displayName: spec.modelId,
-      releaseDate:
-        spec.releaseOffset === null
-          ? null
-          : isoDay(Date.parse(reference) + spec.releaseOffset * day),
-      ...(spec.deprecated === undefined ? {} : { deprecated: spec.deprecated }),
-      pricing: [],
-      profilePricing: {},
-    })),
-});
-
-describe('model qualification and frontier set properties', () => {
-  it('lets the release-date window remove only models known to be old: no date never disqualifies, deprecation always does (fix 5dede77-b)', () => {
-    fc.assert(
-      fc.property(
-        catalogModel,
-        referenceDate,
-        fc.integer({ min: 1, max: 24 }),
-        (spec, reference, windowMonths) => {
-          const [model] = catalogFrom([spec], reference).models;
-          const qualified = isModelQualified(model!, reference, windowMonths);
-          if (model!.deprecated) expect(qualified).toBe(false);
-          else if (model!.releaseDate === null) expect(qualified).toBe(true);
-          else
-            expect(qualified).toBe(
-              isReleaseDateQualified(
-                model!.releaseDate,
-                reference,
-                windowMonths,
-              ),
-            );
-          // Forgetting a date can only keep a model in, never push it out.
-          if (qualified)
-            expect(
-              isModelQualified(
-                { ...model!, releaseDate: null },
-                reference,
-                windowMonths,
-              ),
-            ).toBe(true);
-        },
-      ),
-      {
-        // 33 of 38 catalog models had no date and all of them were dropped.
-        examples: [
-          [
-            { modelId: 'm-a', releaseOffset: null, deprecated: false },
-            '2026-08-17T00:00:00.000Z',
-            12,
-          ],
-        ],
-      },
-    );
-  });
-
-  it('builds the frontier from exactly the qualified catalog models and the manual models, with no profile id invented (fixes 5dede77-b, fbad060)', () => {
-    fc.assert(
-      fc.property(
-        fc.array(catalogModel, { maxLength: 6 }),
-        fc.array(
-          fc.record({
-            modelId: fc.constantFrom('m-a', 'm-c', 'm-x', 'm-y'),
-            reason: fc.constantFrom('Manual inclusion', 'Early preview'),
-          }),
-          { maxLength: 3 },
-        ),
-        referenceDate,
-        fc.integer({ min: 1, max: 24 }),
-        (specs, manualModels, reference, windowMonths) => {
-          const catalog = catalogFrom(specs, reference);
-          const frontier = buildFrontierSet({
-            catalog,
-            manualModels,
-            referenceDate: reference,
-            qualificationWindowMonths: windowMonths,
-          });
-          const expected = new Set([
-            ...catalog.models
-              .filter((model) =>
-                isModelQualified(model, reference, windowMonths),
-              )
-              .map(({ modelId }) => modelId),
-            ...manualModels.map(({ modelId }) => modelId),
-          ]);
-          const ids = frontier.map(({ modelId }) => modelId);
-          expect(ids).toEqual([...expected].sort());
-          for (const model of catalog.models)
-            if (!model.deprecated && model.releaseDate === null)
-              expect(ids).toContain(model.modelId);
-          // A frontier row is a model, not a profile: a placeholder profile id
-          // such as `<model>-unspecified` resolved to nothing.
-          for (const entry of frontier) {
-            expect(Object.keys(entry).sort()).toEqual([
-              'externalCompositeScores',
-              'modelId',
-              'reasons',
-            ]);
-            expect(JSON.stringify(entry)).not.toContain('unspecified');
-            expect(entry.reasons.length).toBeGreaterThan(0);
-          }
-        },
-      ),
-      {
-        examples: [
-          [
-            [{ modelId: 'm-a', releaseOffset: -30, deprecated: undefined }],
-            [{ modelId: 'm-x', reason: 'Manual inclusion' }],
-            '2026-08-21T00:00:00.000Z',
-            12,
-          ],
-        ],
-      },
-    );
-  });
-});
-
 const EVIDENCE_ID = `sha256:${'a'.repeat(64)}` as const;
 
 /** A schema-valid candidate; tests override only what they vary. */
@@ -504,15 +355,7 @@ const candidate = (
     canonicalModelId: 'vendor-model',
     profileId: 'vendor-model-high',
   },
-  profile: {
-    effort: 'high',
-    thinking: null,
-    tools: null,
-    harness: null,
-    contextWindowTokens: null,
-    quantization: null,
-    attempts: null,
-  },
+  profile: { ...UNKNOWN_PROFILE, effort: 'high' },
   metric: { id: 'score', name: 'Score', unit: 'percent', higherIsBetter: true },
   rawScore: 50,
   normalizedScore: 50,
@@ -903,8 +746,6 @@ const EMPTY_CATALOG: ModelCatalog = {
 };
 const PROFILE_POLICY: ProfilePolicy = {
   schemaVersion: 'profile-policy-v2',
-  effortOrder: TIER_RANK,
-  defaultEffort: 'default',
 };
 
 /**
@@ -937,7 +778,6 @@ describe('applyProductProfilePolicyToCosts properties', () => {
     const profileOf = new Map(
       applyProductProfilePolicy(
         [...candidates],
-        EMPTY_CATALOG,
         PROFILE_POLICY,
         COMPARISON_ONLY,
       ).map((row) => [row.id, row.model.profileId]),
@@ -1043,7 +883,6 @@ describe('applyProductProfilePolicyToCosts properties', () => {
             applyProductProfilePolicyToCosts(
               costRows,
               candidateRows,
-              EMPTY_CATALOG,
               PROFILE_POLICY,
               COMPARISON_ONLY,
             );
@@ -1215,8 +1054,11 @@ describe('product cost provenance properties', () => {
             sourceSnapshotIds: [],
             candidates,
             profiles: deriveModelProfiles(candidates, catalog),
-            catalog,
-            manualModels: [],
+            frontier: catalog.models.map(({ modelId }) => ({
+              modelId,
+              reasons: ['Synthetic'],
+              externalCompositeScores: {},
+            })),
             benchmarkDimensions: new Map([
               ['bench-a', 'coding' as const],
               ['bench-b', 'reasoning' as const],
@@ -1372,8 +1214,13 @@ describe('product cost provenance properties', () => {
             sourceSnapshotIds: [],
             candidates,
             profiles: deriveModelProfiles(candidates, EMPTY_CATALOG),
-            catalog: EMPTY_CATALOG,
-            manualModels: [{ modelId: 'model-a', reason: 'Synthetic' }],
+            frontier: [
+              {
+                modelId: 'model-a',
+                reasons: ['Synthetic'],
+                externalCompositeScores: {},
+              },
+            ],
             benchmarkDimensions: new Map([['bench-a', 'coding' as const]]),
             displaySet: {
               schemaVersion: 'display-set-v2',

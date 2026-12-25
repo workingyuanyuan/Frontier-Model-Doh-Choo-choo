@@ -17,9 +17,15 @@ const evidenceId =
 
 const profilePolicy: ProfilePolicy = {
   schemaVersion: 'profile-policy-v2',
-  effortOrder: ['non-reasoning', 'low', 'medium', 'high', 'xhigh', 'max'],
-  defaultEffort: 'default',
 };
+
+const frontier = [
+  {
+    modelId: 'openai-gpt-5-6-sol',
+    reasons: ['Fixture'],
+    externalCompositeScores: {},
+  },
+];
 
 const makeCandidate = (
   overrides: Partial<CandidateResult> = {},
@@ -118,6 +124,7 @@ describe('scoreProfiles', () => {
     const scored = scoreProfiles(
       [makeCandidate({ normalizedScore: null })],
       new Map([['terminal-bench-2-1', 'coding']]),
+      new Set(['terminal-bench-2-1']),
     );
 
     expect(scored[0]?.overallScore).toBeNull();
@@ -147,6 +154,7 @@ describe('scoreProfiles', () => {
         ['reason-two', 'reasoning'],
         ['comprehension-one', 'comprehension'],
       ]),
+      new Set(['reason-one', 'reason-two', 'comprehension-one']),
     );
     expect(scored[0]!.dimensions).toEqual([
       { dimension: 'reasoning', score: 80, componentCount: 2 },
@@ -170,6 +178,7 @@ describe('scoreProfiles', () => {
     const scored = scoreProfiles(
       [first, second],
       new Map([['same-design', 'knowledge']]),
+      new Set(['same-design']),
     );
     expect(scored[0]!.dimensions).toEqual([
       { dimension: 'knowledge', score: 50, componentCount: 1 },
@@ -182,12 +191,10 @@ describe('scoreProfiles', () => {
       makeCandidate({ benchmarkId: 'writing', normalizedScore: 75 }),
     ];
     const mapping = new Map([['writing', 'language' as const]]);
-    expect(scoreProfiles(candidates, mapping)[0]!.dimensions).toEqual([
-      { dimension: 'language', score: 75, componentCount: 1 },
-    ]);
     expect(
-      scoreProfiles(candidates, mapping, { benchmarkIds: new Set() }),
-    ).toEqual([]);
+      scoreProfiles(candidates, mapping, new Set(['writing']))[0]!.dimensions,
+    ).toEqual([{ dimension: 'language', score: 75, componentCount: 1 }]);
+    expect(scoreProfiles(candidates, mapping, new Set())).toEqual([]);
   });
 });
 
@@ -242,12 +249,10 @@ describe('buildProduct', () => {
     const comparisonOnly = new Set(['frontier-swe-v2']);
     const baselineCandidates = applyProductProfilePolicy(
       [unlabelled, high],
-      catalog,
       profilePolicy,
     );
     const candidates = applyProductProfilePolicy(
       [unlabelled, high, comparison],
-      catalog,
       profilePolicy,
       comparisonOnly,
     );
@@ -257,7 +262,6 @@ describe('buildProduct', () => {
     expect(
       applyProductProfilePolicy(
         [unlabelled, high, comparison],
-        catalog,
         profilePolicy,
       )[0]!.model.profileId,
     ).toBe('openai-gpt-5-6-sol-max');
@@ -265,7 +269,6 @@ describe('buildProduct', () => {
     const costs = applyProductProfilePolicyToCosts(
       [cost],
       [unlabelled, high, comparison],
-      catalog,
       profilePolicy,
       comparisonOnly,
     );
@@ -273,15 +276,13 @@ describe('buildProduct', () => {
       applyProductProfilePolicyToCosts(
         [cost],
         [unlabelled, high],
-        catalog,
         profilePolicy,
       ),
     );
     const input = {
       generatedAt: '2026-07-16T00:00:00.000Z',
       sourceSnapshotIds: [],
-      catalog,
-      manualModels: [{ modelId: 'openai-gpt-5-6-sol', reason: 'Fixture' }],
+      frontier,
       benchmarkDimensions: new Map([
         ['terminal-bench-2-1', 'coding' as const],
         ['deepswe-1-1', 'coding' as const],
@@ -347,8 +348,7 @@ describe('buildProduct', () => {
       sourceSnapshotIds: ['test:snapshot'],
       candidates,
       profiles: deriveModelProfiles(candidates, catalog),
-      catalog,
-      manualModels: [{ modelId: 'openai-gpt-5-6-sol', reason: 'Fixture' }],
+      frontier,
       benchmarkDimensions: new Map([
         ['terminal-bench-2-1', 'coding'],
         ['frontiermath', 'reasoning'],
@@ -382,8 +382,7 @@ describe('buildProduct', () => {
       sourceSnapshotIds: ['test:snapshot'],
       candidates,
       profiles: deriveModelProfiles(candidates, catalog),
-      catalog,
-      manualModels: [{ modelId: 'openai-gpt-5-6-sol', reason: 'Fixture' }],
+      frontier,
       benchmarkDimensions: new Map([['terminal-bench-2-1', 'coding']]),
       displaySet: displaySetFor(['terminal-bench-2-1']),
     });
@@ -397,7 +396,7 @@ describe('buildProduct', () => {
       profileId: null,
     });
   });
-  it('selects the frontier from qualified models in catalog and scores from direct evidence', () => {
+  it('scores from direct evidence', () => {
     const catalog: ModelCatalog = {
       schemaVersion: 'model-catalog-v1',
       models: [
@@ -426,11 +425,9 @@ describe('buildProduct', () => {
       profiles: deriveModelProfiles(candidates, catalog),
       benchmarkDimensions: new Map([['livebench-reasoning', 'reasoning']]),
       displaySet: displaySetFor(['livebench-reasoning']),
-      catalog,
-      manualModels: [],
+      frontier,
     });
 
-    expect(product.frontier).toHaveLength(1);
     expect(product.presets[0]!.leaderboard[0]?.overallScore).toBe(91);
     expect(product.evidence.map(({ id }) => id)).toEqual(['direct']);
     expect(product.comparisonEvidenceIds).toEqual(['direct']);
@@ -445,12 +442,7 @@ describe('buildProduct', () => {
         profiles: [],
         benchmarkDimensions: new Map([['terminal-bench-2-1', 'coding']]),
         displaySet: displaySetFor(['terminal-bench-2-1']),
-        manualModels: [
-          {
-            modelId: 'openai-gpt-5-6-sol',
-            reason: 'New release',
-          },
-        ],
+        frontier,
       }),
     ).toThrow('model catalog is missing profiles');
   });
@@ -497,11 +489,7 @@ describe('deriveModelProfiles', () => {
         },
       ],
     };
-    const resolved = applyProductProfilePolicy(
-      [first, second],
-      catalog,
-      profilePolicy,
-    );
+    const resolved = applyProductProfilePolicy([first, second], profilePolicy);
     // The raw harness and attempts stay with the measurement.
     expect(resolved[1]).toMatchObject({
       productProfile: { effort: 'max', harness: null },
@@ -564,7 +552,6 @@ describe('deriveModelProfiles', () => {
     };
     const candidates = applyProductProfilePolicy(
       [independentHarness, organizer],
-      catalog,
       profilePolicy,
     );
     const product = buildProduct({
@@ -574,13 +561,7 @@ describe('deriveModelProfiles', () => {
       profiles: deriveModelProfiles(candidates, catalog),
       benchmarkDimensions: new Map([['terminal-bench-2-1', 'coding']]),
       displaySet: displaySetFor(['terminal-bench-2-1']),
-      catalog,
-      manualModels: [
-        {
-          modelId: 'openai-gpt-5-6-sol',
-          reason: 'test frontier',
-        },
-      ],
+      frontier,
     });
 
     expect(product.evidence.map(({ id }) => id)).toEqual([

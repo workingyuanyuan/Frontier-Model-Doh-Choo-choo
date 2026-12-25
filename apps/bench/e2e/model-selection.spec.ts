@@ -2,10 +2,10 @@ import {
   expect,
   keepEffort,
   openAdvancedCostChartWithEveryModel,
+  rankedProfileIds,
   test,
 } from './test';
 import {
-  buildCommonComparison,
   commonBenchmarkCountDeltas,
   comparisonOptions,
 } from '../lib/common-benchmarks';
@@ -46,6 +46,9 @@ const selected = {
   [firstId]: first.profileId,
   [secondId]: second.profileId,
 };
+const options = new Set(
+  comparisonOptions(product, benchmarkDimensions).map(({ modelId }) => modelId),
+);
 
 test(
   'shows effort deltas, copies the common table and restores the comparison from the URL',
@@ -85,12 +88,6 @@ test(
       );
     }
 
-    const comparison = buildCommonComparison(
-      product,
-      [firstId, secondId],
-      selected,
-      benchmarkDimensions,
-    );
     const section = page.getByRole('region', {
       name: 'Common benchmarks',
       exact: true,
@@ -109,7 +106,6 @@ test(
     );
     expect(lines).toHaveLength(2 + (await section.locator('tbody tr').count()));
     expect(lines.join('\n')).not.toMatch(/https?:|Original score/);
-    expect(comparison.benchmarkIds.length).toBeGreaterThan(0);
 
     await expect(page).toHaveURL(/[?&]dev=1/);
     await expect(page).toHaveURL(
@@ -138,11 +134,6 @@ test(
         missingAdvancedCostSources(model, ADVANCED_COST_SOURCE_IDS).length,
     );
     expect(excluded).toBeDefined();
-    const options = new Set(
-      comparisonOptions(product, benchmarkDimensions).map(
-        ({ modelId }) => modelId,
-      ),
-    );
     const kept = series
       .filter(({ modelId }) => options.has(modelId))
       .slice(0, 2);
@@ -215,11 +206,6 @@ test(
   'drops pins the chart hides and never pins the handed-over effort',
   { tag: '@desktop' },
   async ({ page }) => {
-    const options = new Set(
-      comparisonOptions(product, benchmarkDimensions).map(
-        ({ modelId }) => modelId,
-      ),
-    );
     const series = buildAdvancedCostSeries(product, ADVANCED_COST_SOURCE_IDS);
     const line = series.find(
       ({ modelId, points }) => options.has(modelId) && points.length >= 2,
@@ -325,18 +311,12 @@ test(
         .filter(({ modelId }) => modelIds.includes(modelId))
         .flatMap(({ points }) => points.map(({ profileId }) => profileId))
         .sort();
-    const rankedModelIds = async () =>
-      (
-        await page
-          .locator('[data-ranked-row]')
-          .evaluateAll((rows) =>
-            rows.map((row) => row.getAttribute('data-profile-id')!),
-          )
-      ).map((id) => profile(id).modelId);
 
     await page.goto('/');
     await page.locator('.cost-mode-toggle').click();
-    const preset = await rankedModelIds();
+    const preset = (await rankedProfileIds(page)).map(
+      (id) => profile(id).modelId,
+    );
     // Every effort of the preset's models, and no other model.
     expect(expected(preset).length).toBeGreaterThan(0);
     expect(expected(preset).length).toBeLessThan(

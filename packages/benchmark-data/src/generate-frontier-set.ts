@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { format } from 'prettier';
 import {
   AA_FRONTIER_POLICY,
+  bestAaRowsByModel,
   isAaIndexRow,
   rankAaModels,
   selectAaTopTen,
@@ -29,6 +30,7 @@ import {
   SourcesConfigSchema,
   applyProductProfilePolicy,
   getComparisonOnlyBenchmarkIds,
+  groupBy,
   selectCurrentResults,
   type BenchmarkDimensionMapping,
   type BenchmarkQualityPolicy,
@@ -245,12 +247,7 @@ export function selectEligibleFrontier(
   const known = new Set(mapping.benchmarks.map(({ id }) => id));
   // Pick current rows within each source: selecting across sources keeps one
   // winner per benchmark and would drop the other organization's measurement.
-  const bySource = new Map<string, CandidateResult[]>();
-  for (const row of candidates) {
-    const rows = bySource.get(row.sourceId) ?? [];
-    rows.push(row);
-    bySource.set(row.sourceId, rows);
-  }
+  const bySource = groupBy(candidates, ({ sourceId }) => sourceId);
   const current = [...bySource.values()].flatMap((rows) =>
     selectCurrentResults(rows),
   );
@@ -403,16 +400,6 @@ export const DECISION_GROUP_POLICY = {
   minModels: 2,
 } as const;
 
-export interface DecisionLeader {
-  /** 1-based position among resolved models by best Decision Index score. */
-  rank: number;
-  modelId: string;
-  profileId: string | null;
-  score: number;
-  resultId: string;
-  evidenceIds: string[];
-}
-
 /**
  * Ranks every resolved model by its best Decision Index row and keeps the
  * first DECISION_GROUP_POLICY.windowModels eligible ones. Throws when the
@@ -444,28 +431,12 @@ export function selectDecisionWindow(
     DECISION_GROUP_POLICY.componentBenchmarkIds.filter((id) =>
       held.get(profileId ?? '')?.has(id),
     );
-  const best = new Map<string, CandidateResult>();
-  for (const row of rows) {
-    const modelId = row.model.canonicalModelId;
-    if (modelId === null) continue;
-    const prior = best.get(modelId);
-    if (
-      !prior ||
-      row.rawScore > prior.rawScore ||
-      (row.rawScore === prior.rawScore && row.id.localeCompare(prior.id) < 0)
-    )
-      best.set(modelId, row);
-  }
-  const ranked = [...best.values()].toSorted(
-    (left, right) =>
-      right.rawScore - left.rawScore ||
-      left.model.canonicalModelId!.localeCompare(right.model.canonicalModelId!),
-  );
-  const leaders: (DecisionLeader & { componentBenchmarkIds: string[] })[] = [];
-  const skipped: (DecisionLeader & { reason: string })[] = [];
+  const ranked = bestAaRowsByModel(rows);
+  const leaders: (AaLeader & { componentBenchmarkIds: string[] })[] = [];
+  const skipped: (AaLeader & { reason: string })[] = [];
   for (const [index, row] of ranked.entries()) {
     if (leaders.length === DECISION_GROUP_POLICY.windowModels) break;
-    const leader: DecisionLeader = {
+    const leader: AaLeader = {
       rank: index + 1,
       modelId: row.model.canonicalModelId!,
       profileId: row.model.profileId,
@@ -518,7 +489,7 @@ export function selectDecisionWindow(
  */
 export function createDecisionCohorts(
   candidates: CandidateResult[],
-  window: readonly Pick<DecisionLeader, 'modelId' | 'profileId'>[],
+  window: readonly Pick<AaLeader, 'modelId' | 'profileId'>[],
   mapping: BenchmarkDimensionMapping,
   quality: BenchmarkQualityPolicy,
 ) {
@@ -625,7 +596,8 @@ async function loadWorkspaceSources(repositoryRoot: string): Promise<{
   };
 }
 
-async function loadFrontierSetInput(root: string): Promise<FrontierSetInput> {
+/** The saved inputs, plus what the product build needs before profiles are applied. */
+export async function loadFrontierSetInput(root: string) {
   const { sourceCandidates, catalog, profilePolicy } =
     await loadWorkspaceSources(root);
   const quality = BenchmarkQualityPolicySchema.parse(
@@ -634,21 +606,29 @@ async function loadFrontierSetInput(root: string): Promise<FrontierSetInput> {
   const mapping = BenchmarkDimensionMappingSchema.parse(
     await readMapping(root, 'benchmarks-v2.json'),
   );
-  const candidates = applyProductProfilePolicy(
-    resolveFrontierIdentities(
-      sourceCandidates,
-      FrontierIdentitiesSchema.parse(
-        await readMapping(root, 'frontier-identities.json'),
-      ),
+  const resolvedCandidates = resolveFrontierIdentities(
+    sourceCandidates,
+    FrontierIdentitiesSchema.parse(
+      await readMapping(root, 'frontier-identities.json'),
     ),
-    catalog,
+  );
+  const candidates = applyProductProfilePolicy(
+    resolvedCandidates,
     profilePolicy,
     getComparisonOnlyBenchmarkIds(mapping),
   );
   const identityReview = IdentityReviewSchema.parse(
     await readMapping(root, 'identity-review.json'),
   );
-  return { candidates, catalog, mapping, quality, identityReview };
+  return {
+    candidates,
+    catalog,
+    mapping,
+    quality,
+    identityReview,
+    resolvedCandidates,
+    profilePolicy,
+  };
 }
 
 /** Computes the frontier artifact and audit without writing or reloading prepared inputs. */
@@ -869,7 +849,7 @@ const lexicalOrder = (left: readonly number[], right: readonly number[]) => {
 /** A window model and the qualifying efforts it may be scored at. */
 type CoverageWindowModel = Pick<AaLeader, 'modelId' | 'profileId'> & {
   /** Qualifying efforts in representative order; the first is the representative. */
-  candidateProfiles?: readonly { profileId: string }[];
+  candidateProfiles: readonly { profileId: string }[];
 };
 
 /**
@@ -918,14 +898,8 @@ export function createCoverageCohorts(
     if (seenMetrics.has(key)) invalid.add(row.model.profileId);
     seenMetrics.add(key);
   }
-  const options = window.map(({ profileId, candidateProfiles }) => {
-    const ids = candidateProfiles?.map((candidate) => candidate.profileId) ?? [
-      profileId!,
-    ];
-    if (ids[0] !== profileId)
-      throw new Error(
-        `Expected ${profileId} first among its model's candidate profiles`,
-      );
+  const options = window.map(({ candidateProfiles }) => {
+    const ids = candidateProfiles.map(({ profileId }) => profileId);
     // An effort whose tests are all held by an effort earlier in
     // representative order is never chosen: with it, every intersection is a
     // subset of the one the earlier effort gives, the capped count and active

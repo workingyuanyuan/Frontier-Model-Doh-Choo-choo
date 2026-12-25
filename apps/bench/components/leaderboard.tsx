@@ -14,12 +14,9 @@ import {
   type SortDirection,
 } from '../lib/table-sort';
 import {
-  getRepresentativeRows,
-  resolveSelectedProfileId,
   type LeaderboardRow,
   type ProductPreset,
   type PresetProductVersion,
-  buildProfileEconomy,
 } from '../lib/view-model';
 import { CopyMarkdownButton } from './copy-markdown-button';
 import { ModelPicker } from './leaderboard-controls';
@@ -41,11 +38,10 @@ export type LeaderboardProps = {
   initialExpandedModelIds?: string[] | undefined;
   developerMode: boolean;
   pickerProduct?: PresetProductVersion;
-  /** Economy of each profile shown; computed over `product` when omitted. */
-  economyByProfile?: ReadonlyMap<string, number>;
-  onResetModels?: () => void;
-  selectedProfiles?: Record<string, string>;
-  onSelectedProfileChange?: (modelId: string, profileId: string) => void;
+  /** Economy of each profile shown. */
+  economyByProfile: ReadonlyMap<string, number>;
+  onResetModels: () => void;
+  onSelectedProfileChange: (modelId: string, profileId: string) => void;
   commonMode?: boolean;
   controlPreset?: ProductPreset;
   pinnedProfileIds?: string[];
@@ -66,9 +62,8 @@ export function Leaderboard({
   initialExpandedModelIds,
   developerMode,
   pickerProduct = product,
-  economyByProfile: givenEconomy,
+  economyByProfile,
   onResetModels,
-  selectedProfiles,
   onSelectedProfileChange,
   commonMode = false,
   controlPreset,
@@ -86,52 +81,7 @@ export function Leaderboard({
     direction: SortDirection;
   }>({ key: 'overall', direction: 'descending' });
 
-  const [localModelProfiles, setModelProfiles] = useState<
-    Record<string, string>
-  >(() => {
-    const initialProfiles: Record<string, string> = {};
-    const allRepresentatives = getRepresentativeRows(product);
-    allRepresentatives.forEach((row) => {
-      initialProfiles[row.modelId] = row.profileId;
-    });
-    product.leaderboard.forEach((row) => {
-      if (!initialProfiles[row.modelId]) {
-        initialProfiles[row.modelId] = row.profileId;
-      }
-    });
-    return initialProfiles;
-  });
-
-  const handleProfileChange = (modelId: string, profileId: string) => {
-    onSelectedProfileChange?.(modelId, profileId);
-    setModelProfiles((prev) => ({ ...prev, [modelId]: profileId }));
-  };
-
-  const modelProfiles = selectedProfiles ?? localModelProfiles;
-  const activeRows = useMemo(
-    () =>
-      rows.map((representative) => {
-        if (commonMode) return representative;
-        const profileId = resolveSelectedProfileId(
-          product,
-          representative.modelId,
-          modelProfiles[representative.modelId],
-          representative.profileId,
-        );
-        const selected = product.leaderboard.find(
-          (row) => row.profileId === profileId,
-        );
-        return selected
-          ? { ...selected, rank: representative.rank }
-          : representative;
-      }),
-    [modelProfiles, product.leaderboard, rows, commonMode],
-  );
-
-  const dimensionIds = useMemo(
-    () => getActiveDimensionIds(activeRows),
-    [activeRows],
-  );
+  const dimensionIds = useMemo(() => getActiveDimensionIds(rows), [rows]);
   const effectiveSort =
     UI_DIMENSION_IDS.some((dimension) => dimension === sort.key) &&
     !dimensionIds.some((dimension) => dimension === sort.key)
@@ -140,15 +90,9 @@ export function Leaderboard({
   useEffect(() => {
     if (effectiveSort !== sort) setSort(effectiveSort);
   }, [effectiveSort, sort]);
-  // Each row's Economy comes from the task costs of the profile it shows.
-  const economyByProfile = useMemo(
-    () => givenEconomy ?? buildProfileEconomy(product),
-    [givenEconomy, product],
-  );
   const sortedRows = useMemo(
-    () =>
-      sortLeaderboardRows(product, activeRows, effectiveSort, economyByProfile),
-    [activeRows, product, effectiveSort, economyByProfile],
+    () => sortLeaderboardRows(product, rows, effectiveSort, economyByProfile),
+    [rows, product, effectiveSort, economyByProfile],
   );
 
   // The first press on a score shows its best models; names and ranks start
@@ -178,7 +122,7 @@ export function Leaderboard({
       dimensionIds.map((dimensionId) => [
         dimensionId,
         topFive(
-          activeRows.map(
+          rows.map(
             (row) =>
               row.dimensions.find(({ dimension }) => dimension === dimensionId)
                 ?.score,
@@ -187,10 +131,10 @@ export function Leaderboard({
       ]),
     );
     map[ECONOMY_AXIS_ID] = topFive(
-      activeRows.map((row) => economyByProfile.get(row.profileId)),
+      rows.map((row) => economyByProfile.get(row.profileId)),
     );
     return map;
-  }, [activeRows, dimensionIds, economyByProfile]);
+  }, [rows, dimensionIds, economyByProfile]);
 
   const scopePreset = controlPreset ?? product.activePreset;
   const scope = presetScope(pickerProduct, scopePreset.id);
@@ -263,8 +207,7 @@ export function Leaderboard({
           onSort={onSort}
           heatMap={heatMap}
           economyByProfile={economyByProfile}
-          modelProfiles={modelProfiles}
-          onProfileChange={handleProfileChange}
+          onProfileChange={onSelectedProfileChange}
           benchmarkDimensions={benchmarkDimensions}
           preset={preset}
           expandedModelIds={expandedModelIds}

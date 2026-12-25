@@ -114,17 +114,8 @@ const MAX_READ_RESET_RETRIES = 2;
 
 function isRetryableReadReset(error: unknown): boolean {
   if (typeof error !== 'object' || error === null) return false;
-  const candidate = error as {
-    code?: unknown;
-    syscall?: unknown;
-    message?: unknown;
-  };
-  return (
-    candidate.code === 'ECONNRESET' &&
-    (candidate.syscall === 'read' ||
-      (typeof candidate.message === 'string' &&
-        /^read ECONNRESET(?:\b|$)/u.test(candidate.message)))
-  );
+  const candidate = error as { code?: unknown; syscall?: unknown };
+  return candidate.code === 'ECONNRESET' && candidate.syscall === 'read';
 }
 
 const pinnedHttps: HttpsTransport = (url, destination, headers, signal) =>
@@ -270,7 +261,6 @@ export class AcquisitionClient {
           try {
             response = await this.transport(url, destination, headers, signal);
             status = response.statusCode ?? 0;
-            if ([301, 302, 303, 307, 308].includes(status)) break;
             if (status < 200 || status >= 300) break;
 
             const bytes = await readAcquisitionBody(
@@ -315,16 +305,14 @@ export class AcquisitionClient {
           continue;
         }
         const responseHeaders = responseHeadersFrom(response.headers);
-        if (status < 200 || status >= 300) {
-          response.destroy();
-          return {
-            url: url.href,
-            status,
-            ok: false,
-            headers: responseHeaders,
-            bytes: new Uint8Array(),
-          };
-        }
+        response.destroy();
+        return {
+          url: url.href,
+          status,
+          ok: false,
+          headers: responseHeaders,
+          bytes: new Uint8Array(),
+        };
       }
     } finally {
       clearTimeout(timer);

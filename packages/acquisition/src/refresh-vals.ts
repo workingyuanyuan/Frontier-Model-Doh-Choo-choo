@@ -1,7 +1,8 @@
 import { mapAcquisitionItems } from './acquisition-policy.js';
 import { acquisitionClient } from './safe-network.js';
-import { join, resolve } from 'node:path';
+import { join } from 'node:path';
 
+import { rootArgument } from './cli-options.js';
 import {
   BenchmarkDimensionMappingSchema,
   type EvidenceRecord,
@@ -23,7 +24,6 @@ import {
 import { writeValsSnapshot } from './vals-snapshot.js';
 import {
   captureArtifact,
-  getWorkspaceRoot,
   readJson,
   readOptionalSnapshotComparison,
 } from './refresh-utils.js';
@@ -91,10 +91,7 @@ async function capturePagesInBatches(input: {
 }
 
 async function main() {
-  const rootArgument = process.argv
-    .slice(2)
-    .find((argument) => !argument.startsWith('--'));
-  const root = resolve(rootArgument ?? getWorkspaceRoot());
+  const root = rootArgument();
   const retrievedAt = new Date().toISOString();
   const sourceDirectory = join(root, 'data', 'sources', VALS_SOURCE_ID);
   const { previousCandidates, previousCosts, previousReport } =

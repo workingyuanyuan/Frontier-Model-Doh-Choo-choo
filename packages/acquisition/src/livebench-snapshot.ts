@@ -50,7 +50,6 @@ export const LIVEBENCH_V1_SUPERSEDED_REASON =
 export interface LiveBenchSnapshotInput {
   mainJs: string;
   jsEvidenceId: string;
-  jsUrl: string;
   v1: LiveBenchReleaseFiles;
   v2: LiveBenchReleaseFiles;
   release2: LiveBench2Release;
@@ -79,10 +78,7 @@ export function buildLiveBenchSnapshot(
     {
       tableEvidenceId: input.v1.table.evidenceId,
       categoriesEvidenceId: input.v1.categories.evidenceId,
-      jsEvidenceId: input.jsEvidenceId,
       tableUrl: input.v1.table.url,
-      categoriesUrl: input.v1.categories.url,
-      jsUrl: input.jsUrl,
     },
   );
   // Every 1.0 Reasoning row is superseded, including models 2.0 does not
@@ -184,10 +180,7 @@ export function buildLiveBenchSnapshot(
     (left, right) => left.id.localeCompare(right.id),
   );
   const unresolvedModels = [
-    ...new Set([
-      ...v1.unresolvedModels.map(({ rawName }) => rawName),
-      ...v2.unresolvedModels,
-    ]),
+    ...new Set([...v1.unresolvedModels, ...v2.unresolvedModels]),
   ].toSorted();
   const validationReport = [
     '# LiveBench acquisition validation',
@@ -229,6 +222,7 @@ export function buildLiveBenchSnapshot(
     input.previousCandidates === null
       ? '- Retained 1.0 rows were not compared (no saved snapshot supplied).'
       : `- Retained 1.0 rows compared with the saved snapshot by candidate ID and score: none removed or changed; ${added.length} added since the last capture${added.length ? ` (${[...new Set(added.map(({ model }) => model.rawName))].join(', ')})` : ''}.`,
+    ...v1.discrepancies.map((detail) => `- LiveBench 1.0: ${detail}.`),
     '- 2.0 cost per task is Σ suite cost / Σ suite tasks, as the methodology defines it. 1.0 cost-per-successful-task records are kept but EXCLUDED, so the two generations are never blended.',
     '',
     '## Unresolved model names',
@@ -287,7 +281,6 @@ export function liveBenchInputFromEvidence<T extends LiveBenchEvidence>(
   return {
     mainJs: readText(js),
     jsEvidenceId: js.id,
-    jsUrl: js.requestUrl,
     release2: {
       path,
       date: `${path.slice(0, 4)}-${path.slice(4, 6)}-${path.slice(6, 8)}`,

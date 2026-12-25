@@ -1,15 +1,17 @@
 import { surgeVisualRowCount } from './surge-refresh-utils.js';
 import { join } from 'node:path';
-import { SourceManifestSchema } from '@llm-bench/benchmark-data';
 import {
-  GDP_XLSX_PAGE_URL,
-  materializeGdpXlsx,
-} from './surge-gdp-xlsx-materializer.js';
+  materializeSurgePercentLeaderboard,
+  surgePercentLeaderboardManifest,
+} from './surge-percent-leaderboard.js';
+import { SURGE_PERCENT_LEADERBOARDS } from './surge-percent-leaderboard-specs.js';
 import {
   captureArtifact,
   getWorkspaceRoot,
   writeSourceSnapshot,
 } from './refresh-utils.js';
+
+const SPEC = SURGE_PERCENT_LEADERBOARDS['surge-gdp-xlsx'];
 
 async function main() {
   const visualRowCount = surgeVisualRowCount('GDP.xlsx');
@@ -18,45 +20,18 @@ async function main() {
   const page = await captureArtifact({
     root,
     sourceId: 'surge-gdp-xlsx',
-    url: GDP_XLSX_PAGE_URL,
+    url: SPEC.pageUrl,
     retrievedAt: observedAt,
     mediaType: 'text/html',
     method: 'DOM',
     metadata: { renderedRows: visualRowCount, scope: 'main leaderboard' },
   });
-  const result = materializeGdpXlsx(page.text, {
+  const result = materializeSurgePercentLeaderboard(SPEC, page.text, {
     evidenceId: page.record.id,
     observedAt,
     visualRowCount,
   });
-  const manifest = SourceManifestSchema.parse({
-    schemaVersion: 'source-manifest-v1',
-    sourceId: 'surge-gdp-xlsx',
-    displayName: 'Surge AI GDP.xlsx',
-    role: 'ORGANIZER',
-    baseUrl: GDP_XLSX_PAGE_URL,
-    targetUrls: [GDP_XLSX_PAGE_URL],
-    benchmarkIds: ['gdp-xlsx'],
-    accessMethods: ['DOM'],
-    completeness: {
-      expectedCountMethod:
-        'Compare main leaderboard rows with rendered browser count, validate one numeric score and percent marker per row, and cross-check any numeric data-score attributes against visible text.',
-      pagination: null,
-      visibleComparisonRequired: true,
-    },
-    fieldMapping: {
-      '.head-rank-table-brand + .head-rank-table-name':
-        'model.rawName / profile.effort / profile.thinking',
-      '[data-score] numeric displayed text': 'rawScore / normalizedScore',
-    },
-    fallbackMethods: ['VISUAL'],
-    lastVerifiedAt: observedAt,
-    notes: [
-      'Main leaderboard benchmark mean reward percentages. GDP.xlsx covers 70 professional spreadsheet tasks across 12 domains.',
-      'Official methodology: https://surgehq.ai/blog/gdp-xlsx and https://github.com/surge-ai/gdp-xlsx#grading. Benchmark score is the unweighted mean of task scores, each averaging five trial rewards excluding errored trials. A trial reward is the mean of binary rubric verdicts. The README explicitly specifies five attempts per task.',
-      'Published harness uses Harbor and OpenHands SDK, with Gemini 3.8 Flash grading final response text; exact current per-row tools and harness remain unconfirmed and null. Benchmark version and leaderboard publication date are unpublished.',
-    ],
-  });
+  const manifest = surgePercentLeaderboardManifest(SPEC, observedAt);
   const directory = join(root, 'data', 'sources', 'surge-gdp-xlsx');
   await writeSourceSnapshot(
     directory,

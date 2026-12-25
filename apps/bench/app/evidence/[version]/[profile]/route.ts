@@ -1,8 +1,6 @@
-import {
-  buildProfileEvidencePayload,
-  evidenceVersionPath,
-} from '../../../../lib/dashboard-data';
+import { buildProfileEvidencePayload } from '../../../../lib/dashboard-data';
 import { loadProductVersion } from '../../../../lib/load-product-version';
+import { evidenceVersionPath } from '../../../../lib/site-paths';
 
 export const dynamic = 'force-static';
 export const dynamicParams = false;

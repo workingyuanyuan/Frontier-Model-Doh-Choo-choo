@@ -1,4 +1,7 @@
-import { type CandidateResult } from '@llm-bench/benchmark-data';
+import {
+  UNKNOWN_PROFILE,
+  type CandidateResult,
+} from '@llm-bench/benchmark-data';
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -32,15 +35,7 @@ function candidate(overrides: Partial<CandidateResult> = {}): CandidateResult {
       canonicalModelId: 'openai-gpt-6-astra',
       profileId: 'openai-gpt-6-astra-low',
     },
-    profile: {
-      effort: 'low',
-      thinking: null,
-      tools: null,
-      harness: null,
-      contextWindowTokens: null,
-      quantization: null,
-      attempts: null,
-    },
+    profile: { ...UNKNOWN_PROFILE, effort: 'low' },
     metric: {
       id: 'pass-at-1',
       name: 'Pass@1',

@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
 import {
-  materializeArtificialAnalysisCosts,
   materializeDeepSweCosts,
   materializeLiveBenchCosts,
 } from './pricing-materializers.js';
@@ -53,19 +52,6 @@ describe('pricing materializers', () => {
       cost: 0.7359,
     });
   });
-  it('extracts Artificial Analysis task cost with canonical identity', () => {
-    const rows = materializeArtificialAnalysisCosts(
-      '{"label":"GPT-5.6 Sol (max)","costPerIntelligenceIndexTask":1.0373,"detailsUrl":"/models/gpt-5-6-sol"}',
-      context,
-    );
-    expect(rows).toHaveLength(1);
-    expect(rows[0]).toMatchObject({
-      model: { profileId: 'openai-gpt-5-6-sol-max' },
-      metricId: 'cost-per-intelligence-index-task',
-      cost: 1.0373,
-    });
-  });
-
   it('keeps an unlabelled DeepSWE cost null instead of defaulting to max', () => {
     const rows = materializeDeepSweCosts(
       JSON.stringify({

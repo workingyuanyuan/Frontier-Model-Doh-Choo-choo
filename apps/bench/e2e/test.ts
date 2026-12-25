@@ -1,4 +1,4 @@
-import { test as base, type Page } from '@playwright/test';
+import { expect, test as base, type Page } from '@playwright/test';
 
 /**
  * A plain `page.goto` of the dashboard resolves once its controls respond.
@@ -62,3 +62,19 @@ export const openAdvancedCostChartWithEveryModel = async (
     .locator('.cost-model-menu-actions button', { hasText: 'Select all' })
     .click();
 };
+
+/** The page itself never scrolls sideways; one pixel allows for rounding. */
+export const expectNoPageOverflow = async (page: Page): Promise<void> => {
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+};
+
+/** The profile IDs the leaderboard shows, sorted. */
+export const rankedProfileIds = (page: Page) =>
+  page
+    .locator('[data-ranked-row]')
+    .evaluateAll((rows) =>
+      rows.map((row) => row.getAttribute('data-profile-id')!).sort(),
+    );

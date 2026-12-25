@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import profilePolicy from '../../../data/mappings/profile-policy.json';
+import { EFFORT_TIERS } from '@llm-bench/benchmark-data';
 
 import {
   LEGAL_SOURCE_EFFORTS,
@@ -41,10 +41,6 @@ describe('materializer utilities', () => {
       resolveModel('Gemini 3.8 Flash (medium)', 'artificial-analysis', 'high')
         .profileId,
     ).toBe('google-gemini-3-8-flash-medium-aa-index');
-    // A reviewed exact mapping of a bare name takes the tier the same way.
-    expect(
-      resolveModel('Gemini 3.5 Flash', 'artificial-analysis', 'low').profileId,
-    ).toBe('google-gemini-3-5-flash-low-aa-index');
     expect(
       resolveCatalogModel('Claude Fable 5.1 with Opus 5 Fallback')
         .canonicalModelId,
@@ -64,9 +60,9 @@ describe('materializer utilities', () => {
       ).toBeNull();
     },
   );
-  it('keeps the legal effort tiers identical to profile-policy.json', () => {
+  it('keeps the legal effort tiers identical to EFFORT_TIERS', () => {
     expect([...LEGAL_SOURCE_EFFORTS].toSorted()).toEqual(
-      [...profilePolicy.effortOrder].toSorted(),
+      [...EFFORT_TIERS].toSorted(),
     );
   });
 

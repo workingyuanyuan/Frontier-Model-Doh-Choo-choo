@@ -4,26 +4,13 @@
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 
+import { encodeAstro as encode } from '../test-support/astro.js';
 import { materializeMaxxBench } from './maxxbench-materializer.js';
 
 const context = {
   evidenceId: `sha256:${'a'.repeat(64)}`,
   observedAt: '2026-11-15T00:00:00Z',
   visualRowCount: 1,
-};
-
-/** Astro's island prop encoding. */
-const encode = (value: unknown): unknown => {
-  if (Array.isArray(value)) return [1, value.map(encode)];
-  if (value !== null && typeof value === 'object') {
-    return [
-      0,
-      Object.fromEntries(
-        Object.entries(value).map(([key, item]) => [key, encode(item)]),
-      ),
-    ];
-  }
-  return [0, value];
 };
 
 interface Board {

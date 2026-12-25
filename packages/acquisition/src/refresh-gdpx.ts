@@ -1,5 +1,5 @@
-import { mkdir, writeFile } from 'node:fs/promises';
-import { join, resolve } from 'node:path';
+import { join } from 'node:path';
+import { integerOption, rootArgument } from './cli-options.js';
 import { SourceManifestSchema } from '@llm-bench/benchmark-data';
 import {
   GDPX_PAGE_URL,
@@ -7,27 +7,15 @@ import {
   findGdpxDataChunk,
   materializeGdpx,
 } from './gdpx-materializer.js';
-import {
-  captureArtifact,
-  getWorkspaceRoot,
-  writeMetadataJson,
-} from './refresh-utils.js';
+import { captureArtifact, writeSourceSnapshot } from './refresh-utils.js';
 import { acquisitionClient } from './safe-network.js';
 
 async function main() {
-  const args = process.argv.slice(2).filter((argument) => argument !== '--');
-  const root = resolve(
-    args.find((argument) => !argument.startsWith('--')) ?? getWorkspaceRoot(),
+  const root = rootArgument();
+  const visualModelCount = integerOption(
+    '--visual-model-count',
+    'rendered GDPx models',
   );
-  const visualModelCount = Number(
-    args
-      .find((argument) => argument.startsWith('--visual-model-count='))
-      ?.split('=')[1],
-  );
-  if (!Number.isInteger(visualModelCount) || visualModelCount <= 0)
-    throw new Error(
-      'A verified --visual-model-count=<positive integer> is required',
-    );
   const observedAt = new Date().toISOString();
   const page = await captureArtifact({
     root,
@@ -101,20 +89,13 @@ async function main() {
     ],
   });
   const directory = join(root, 'data/sources', GDPX_SOURCE_ID);
-  await mkdir(directory, { recursive: true });
-  await writeMetadataJson(join(directory, 'manifest.json'), manifest);
-  await writeMetadataJson(join(directory, 'evidence-index.json'), [
-    page.record,
-    chunk.record,
-  ]);
-  await writeMetadataJson(
-    join(directory, 'candidates.json'),
+  await writeSourceSnapshot(
+    directory,
+    manifest,
+    [page.record, chunk.record],
     result.candidates,
-  );
-  await writeMetadataJson(join(directory, 'costs.json'), result.costs);
-  await writeFile(
-    join(directory, 'validation-report.md'),
-    result.validationReport,
+    () => result.validationReport,
+    { costs: result.costs, prettyCandidates: true },
   );
   console.log(
     JSON.stringify({

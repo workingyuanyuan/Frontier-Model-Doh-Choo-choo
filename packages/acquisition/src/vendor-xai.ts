@@ -1,5 +1,6 @@
 import {
   CandidateResultSchema,
+  UNKNOWN_PROFILE,
   type CandidateResult,
   type CostRecord,
 } from '@llm-bench/benchmark-data';
@@ -72,15 +73,7 @@ export function materializeXaiRelease(
         canonicalModelId,
         profileId: effort ? `${canonicalModelId}-${effort}` : null,
       },
-      profile: {
-        effort,
-        thinking: null,
-        tools: null,
-        harness: null,
-        contextWindowTokens: null,
-        quantization: null,
-        attempts: null,
-      },
+      profile: { ...UNKNOWN_PROFILE, effort },
       metric: {
         id: benchmarkId === 'cursorbench-4' ? 'accuracy' : 'pass-at-1',
         name: benchmarkId === 'cursorbench-4' ? 'Accuracy' : 'Pass@1',

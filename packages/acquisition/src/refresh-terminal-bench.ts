@@ -1,29 +1,20 @@
-import { join, resolve } from 'node:path';
+import { join } from 'node:path';
+import { integerOption, rootArgument } from './cli-options.js';
 import {
   TERMINAL_BENCH_PAGE_URL,
   TERMINAL_BENCH_SOURCE_ID,
   materializeTerminalBench,
   terminalBenchManifest,
 } from './terminal-bench-materializer.js';
-import {
-  captureArtifact,
-  getWorkspaceRoot,
-  writeSourceSnapshot,
-} from './refresh-utils.js';
+import { captureArtifact, writeSourceSnapshot } from './refresh-utils.js';
 
 /** Usage: refresh-terminal-bench [root] --visual-model-count=<rendered rows> */
 async function main() {
-  const args = process.argv.slice(2);
-  const root = resolve(
-    args.find((arg) => !arg.startsWith('--')) ?? getWorkspaceRoot(),
+  const root = rootArgument();
+  const visualModelCount = integerOption(
+    '--visual-model-count',
+    'rendered Terminal-Bench rows',
   );
-  const visualModelCount = Number(
-    args.find((arg) => arg.startsWith('--visual-model-count='))?.split('=')[1],
-  );
-  if (!Number.isInteger(visualModelCount) || visualModelCount < 1)
-    throw new Error(
-      'First verify the rendered Terminal-Bench table, then pass --visual-model-count=<count>',
-    );
   const observedAt = new Date().toISOString();
   const page = await captureArtifact({
     root,

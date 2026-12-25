@@ -89,7 +89,6 @@ const v20Context = (
   observedAt,
   visualBestRowCount: 10,
   visualAllRowCount: 10,
-  visualTopTenMatched: true,
   hiddenModels: [],
   ...overrides,
 });
@@ -336,7 +335,6 @@ describe('Frontier Code materializer', () => {
     );
 
     expect(result.candidates).toHaveLength(10);
-    expect(result.configurationsWithCost).toBe(9);
     // GPT-5.6 Luna has a null cost: omitted, never zero.
     expect(result.costs).toHaveLength(9);
     expect(
@@ -481,7 +479,7 @@ describe('Frontier Code materializer', () => {
     expect(result.costs.some(({ model }) => model.rawName === hidden)).toBe(
       false,
     );
-    expect(result.configurationsWithCost).toBe(9);
+    expect(result.costs).toHaveLength(9);
 
     // Without declaring it hidden, the export no longer matches the page.
     expect(() =>
@@ -523,7 +521,7 @@ describe('Frontier Code materializer', () => {
     const result = materializeFrontierCode20(
       v20Payload,
       htmlFor(mismatched),
-      v20Context({ visualTopTenMatched: false }),
+      v20Context(),
     );
     expect(result.topTenMatches).toBe(9);
     expect(result.topTenMismatches[0]).toContain('rank 1');

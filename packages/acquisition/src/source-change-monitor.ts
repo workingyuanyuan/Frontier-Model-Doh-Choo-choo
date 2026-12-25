@@ -15,6 +15,7 @@ import {
   APPROVED_VALS_BENCHMARKS,
   COMPOSITE_VALS_SLUGS,
 } from './vals-materializer.js';
+import { SURGE_PERCENT_LEADERBOARDS } from './surge-percent-leaderboard-specs.js';
 import { acquisitionClient } from './safe-network.js';
 import {
   readJson as json,
@@ -40,9 +41,9 @@ export interface BenchmarkSnapshot {
    * INCLUDED rows observed before the snapshot's verification time: rows a
    * refresh carried forward instead of re-observing (Surge, FrontierCode 1.1,
    * AA-Briefcase). Offline sources whose rows keep their capture time count
-   * here too. Absent in states written before this field existed.
+   * here too.
    */
-  includedRetainedRows?: number;
+  includedRetainedRows: number;
   rows: number;
 }
 export interface SourceSnapshot {
@@ -113,39 +114,21 @@ const SURGE_ADAPTERS = {
     sourceId: 'surge-complex-constraints',
     benchmarkId: 'complex-constraints',
   },
-  'enterprisebench-corecraft': {
-    sourceId: 'surge-corecraft',
-    benchmarkId: 'enterprisebench-corecraft',
-  },
   'riemann-bench': {
     sourceId: 'surge-riemann',
     benchmarkId: 'riemann-bench',
-  },
-  'dayjob-finance': {
-    sourceId: 'surge-dayjob-finance',
-    benchmarkId: 'dayjob-finance',
-  },
-  'dayjob-healthcare': {
-    sourceId: 'surge-dayjob-healthcare',
-    benchmarkId: 'dayjob-healthcare',
-  },
-  'dayjob-tax': {
-    sourceId: 'surge-dayjob-tax',
-    benchmarkId: 'dayjob-tax',
-  },
-  'dayjob-law': {
-    sourceId: 'surge-dayjob-law',
-    benchmarkId: 'dayjob-law',
-  },
-  'dayjob-accounting': {
-    sourceId: 'surge-dayjob-accounting',
-    benchmarkId: 'dayjob-accounting',
   },
   'gdp-xlsx': {
     sourceId: 'surge-gdp-xlsx',
     benchmarkId: 'gdp-xlsx',
   },
-} as const;
+  ...Object.fromEntries(
+    Object.values(SURGE_PERCENT_LEADERBOARDS).map((spec) => [
+      spec.benchmarkId,
+      spec,
+    ]),
+  ),
+};
 const isSurgeSource = (sourceId: string): boolean =>
   Object.values(SURGE_ADAPTERS).some(
     (adapter) => adapter.sourceId === sourceId,
@@ -317,11 +300,7 @@ export function compareSnapshots(
       });
     // Retention keeps includedRows steady while the source stops publishing
     // values, so report rows that were carried forward rather than re-observed.
-    if (
-      old.includedRetainedRows !== undefined &&
-      current.includedRetainedRows !== undefined &&
-      current.includedRetainedRows > old.includedRetainedRows
-    )
+    if (current.includedRetainedRows > old.includedRetainedRows)
       findings.push({
         kind: 'retained-rows-increased',
         benchmarkId: old.id,
@@ -386,8 +365,6 @@ function integratedIds(sourceId: string): Record<string, string> {
       ['aa-3d', 'aa-3d-v2'],
       ['aa-briefcase', 'aa-briefcase'],
       ['omniscience', 'aa-omniscience'],
-      ['aa-omniscience', 'aa-omniscience'],
-      ['terminal-bench-2-1', 'terminal-bench-2-1'],
       ['terminalbench-2-1', 'terminal-bench-2-1'],
       [
         'artificial-analysis-intelligence-index',

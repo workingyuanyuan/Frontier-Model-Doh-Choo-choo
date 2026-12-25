@@ -6,7 +6,6 @@ import {
   getProfileIdentity,
   profileById,
   getProfilesForModel,
-  resolveSelectedProfileId,
   type LeaderboardRow,
   type ProductPreset,
   type PresetProductVersion,
@@ -56,7 +55,6 @@ export function LeaderboardTable({
   onSort,
   heatMap,
   economyByProfile = new Map(),
-  modelProfiles,
   onProfileChange,
   benchmarkDimensions,
   preset,
@@ -76,7 +74,6 @@ export function LeaderboardTable({
   heatMap: HeatMap;
   /** Economy of each profile shown: 100 minus its weighted cost index. */
   economyByProfile?: ReadonlyMap<string, number>;
-  modelProfiles: Record<string, string>;
   onProfileChange: (modelId: string, profileId: string) => void;
   benchmarkDimensions: Record<string, DimensionId>;
   preset: ProductPreset | null;
@@ -189,14 +186,7 @@ export function LeaderboardTable({
               row.profileId,
             );
             const pinned = pinnedProfileIds.includes(row.profileId);
-            const chosenProfileId = commonMode
-              ? row.profileId
-              : resolveSelectedProfileId(
-                  product,
-                  row.modelId,
-                  modelProfiles[row.modelId],
-                  row.profileId,
-                );
+            const chosenProfileId = row.profileId;
             const profile = profileById(product, chosenProfileId);
             const rowKey = commonMode ? row.profileId : row.modelId;
             const isExpanded = expandedModelIds.includes(rowKey);

@@ -63,7 +63,6 @@ describe('LiveBench materializer', () => {
       expect(resolveLiveBenchModel('kimi-k3')).toMatchObject({
         canonicalModelId: 'moonshot-kimi-k3',
         effort: null,
-        rule: 'exact-catalog',
       });
 
       // The max token is part of this model family name, not an effort
@@ -71,7 +70,6 @@ describe('LiveBench materializer', () => {
       expect(resolveLiveBenchModel('qwen3.7-max')).toMatchObject({
         canonicalModelId: 'alibaba-qwen3-7-max',
         effort: null,
-        rule: 'exact-catalog',
       });
     });
 
@@ -79,12 +77,10 @@ describe('LiveBench materializer', () => {
       expect(resolveLiveBenchModel('claude-opus-5-max-effort')).toMatchObject({
         canonicalModelId: 'anthropic-claude-opus-5',
         effort: 'max',
-        rule: 'effort-suffix',
       });
       expect(resolveLiveBenchModel('gemini-3.6-flash-high')).toMatchObject({
         canonicalModelId: 'google-gemini-3-6-flash',
         effort: 'high',
-        rule: 'effort-suffix',
       });
     });
 
@@ -92,7 +88,6 @@ describe('LiveBench materializer', () => {
       expect(resolveLiveBenchModel('deepseek-v4-flash-0731')).toMatchObject({
         canonicalModelId: 'deepseek-deepseek-v4-flash',
         effort: null,
-        rule: 'exact-catalog',
       });
       expect(
         resolveLiveBenchModel(
@@ -101,18 +96,14 @@ describe('LiveBench materializer', () => {
       ).toMatchObject({
         canonicalModelId: 'anthropic-claude-sonnet-4-6',
         effort: 'medium',
-        rule: 'claude-thinking-effort',
       });
     });
 
-    it('returns an explicit unresolved reason without fuzzy matching', () => {
-      const result = resolveLiveBenchModel('smaug-agentic');
-      expect(result).toMatchObject({
+    it('leaves a name unresolved without fuzzy matching', () => {
+      expect(resolveLiveBenchModel('smaug-agentic')).toEqual({
         canonicalModelId: null,
         effort: null,
-        rule: 'unresolved',
       });
-      expect(result.reason).toContain('no documented exact');
       expect(
         resolveLiveBenchModel('gpt-6-astra-mini-max').canonicalModelId,
       ).toBeNull();
@@ -139,21 +130,15 @@ describe('LiveBench materializer', () => {
           'sha256:1599f36a8888c62fc85ac6a5509b5041cec747844b38638f064aba4903297fe7',
         categoriesEvidenceId:
           'sha256:dad300ad18655b69db720e1b88fc5a5eac06c5b2f0e52c2bf50f10ff057674f3',
-        jsEvidenceId:
-          'sha256:7ad013edfc9ccaec78ad4a25dfebd0c8a1fa7f54744fc0e0354a1ffcf88c97db',
         tableUrl: 'https://livebench.ai/table_2026_06_25.csv?v=1786549038',
-        categoriesUrl:
-          'https://livebench.ai/categories_2026_06_25.json?v=1786549038',
-        jsUrl: 'https://livebench.ai/static/js/main.b540d9a3.js',
       },
     );
 
     // Exactly 40 models * 4 approved categories = 160 candidates
     expect(result.populationRows).toBe(40);
-    expect(result.extractedCandidates).toBe(160);
     expect(result.candidates).toHaveLength(160);
     expect(result.release).toBe('2026-06-25');
-    expect(result.cacheVersion).toBe('1786549038');
+    expect(extractLiveBenchMetadata(jsText).cacheVersion).toBe('1786549038');
 
     // Coding, Agentic Coding and Data Analysis are not approved.
     expect(

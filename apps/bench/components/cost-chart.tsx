@@ -227,7 +227,6 @@ function CostPlotAxes({
   x,
   y,
   scoreLabel,
-  keyPrefix,
 }: {
   xDomain: CostDomain;
   yDomain: CostDomain;
@@ -238,14 +237,13 @@ function CostPlotAxes({
   x: (value: number) => number;
   y: (value: number) => number;
   scoreLabel: string;
-  keyPrefix: string;
 }) {
   return (
     <>
       {/* Not drawn; tells a reader of the text which axis the numbers are on. */}
       <desc>{`${scoreLabel} axis: `}</desc>
       {yDomain.ticks.map((tick) => (
-        <g key={`${keyPrefix}y-${tick}`}>
+        <g key={`y-${tick}`}>
           <line
             className="cost-grid-line"
             x1={left}
@@ -265,7 +263,7 @@ function CostPlotAxes({
       ))}
       <desc>Cost axis: </desc>
       {xDomain.ticks.map((tick) => (
-        <g key={`${keyPrefix}x-${tick}`}>
+        <g key={`x-${tick}`}>
           <line
             className="cost-grid-line"
             x1={x(tick)}
@@ -742,7 +740,6 @@ export const DefaultCostPlot = memo(function DefaultCostPlot({
                   x={x}
                   y={y}
                   scoreLabel="Overall Score"
-                  keyPrefix=""
                 />
                 {frontierPath ? (
                   <path
@@ -976,6 +973,8 @@ export const DefaultCostPlot = memo(function DefaultCostPlot({
   );
 });
 
+const NO_HIDDEN_PROFILES = new Set<string>();
+
 export const AdvancedCostPlot = memo(function AdvancedCostPlot({
   series,
   modelOptions,
@@ -983,9 +982,7 @@ export const AdvancedCostPlot = memo(function AdvancedCostPlot({
   selectedProfileId = null,
   onToggleSelect,
   initialActivePoint = null,
-  initialHiddenSeriesIds,
-  initialHiddenProfileIds,
-  hiddenProfileIds: controlledHiddenProfileIds,
+  hiddenProfileIds = NO_HIDDEN_PROFILES,
 }: {
   series: AdvancedCostSeries[];
   modelOptions?: AdvancedCostModelOption[];
@@ -996,27 +993,12 @@ export const AdvancedCostPlot = memo(function AdvancedCostPlot({
     series: AdvancedCostSeries;
     point: AdvancedCostSeries['points'][number];
   } | null;
-  initialHiddenSeriesIds?: Set<string> | readonly string[];
-  initialHiddenProfileIds?: Set<string> | readonly string[];
   hiddenProfileIds?: Set<string>;
 }) {
-  const [internalHiddenProfileIds] = useState<Set<string>>(
-    () =>
-      new Set([
-        ...(initialHiddenProfileIds ?? []),
-        ...series
-          .filter(({ seriesId }) =>
-            new Set(initialHiddenSeriesIds ?? []).has(seriesId),
-          )
-          .flatMap(({ points }) => points.map(({ profileId }) => profileId)),
-      ]),
-  );
   const [activePoint, setActivePoint] = useState<{
     series: AdvancedCostSeries;
     point: AdvancedCostSeries['points'][number];
   } | null>(initialActivePoint);
-  const hiddenProfileIds =
-    controlledHiddenProfileIds ?? internalHiddenProfileIds;
   const left = 62;
   const right = 610;
   const top = 28;
@@ -1091,7 +1073,6 @@ export const AdvancedCostPlot = memo(function AdvancedCostPlot({
               x={x}
               y={y}
               scoreLabel={scoreAxisLabel}
-              keyPrefix="advanced-"
             />
             {visibleSeries.map((line) => {
               const effortLadderPoints = line.points.filter(

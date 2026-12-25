@@ -20,7 +20,6 @@ import {
   buildProfileEconomy,
   buildWeightedCostCurve,
   getCostParetoFrontier,
-  getSourceScore,
   type AdvancedCostSourceId,
   type PresetProductVersion,
 } from './view-model';
@@ -117,6 +116,13 @@ const taskCost = (
   unit: 'USD_PER_TASK' as const,
   benchmarkId: SOURCE_BENCHMARKS[sourceId]!,
 });
+
+const solHighCost = taskCost(
+  'artificial-analysis',
+  'openai-gpt-5-6-sol-high',
+  'openai-gpt-5-6-sol',
+  0.85,
+);
 
 describe('leaderboard view model', () => {
   it('bounds evidence inspection when many cost measurements share one source and profile', () => {
@@ -345,12 +351,6 @@ describe('cost chart view model', () => {
         cost: i === 0 ? 100 : 2,
       })),
     };
-    expect(
-      getSourceScore(product, 'artificial-analysis', profileId),
-    ).toMatchObject({ score: 50, benchmarkVersion: 'v4.3' });
-    expect(
-      getSourceScore(product, 'artificial-analysis', profileId, 'v4.2'),
-    ).toMatchObject({ score: 80, benchmarkVersion: 'v4.2' });
     const point = buildWeightedCostCurve(product)[0];
     expect(point?.sourceCosts[0]).toMatchObject({
       cost: 2,
@@ -382,9 +382,6 @@ describe('cost chart view model', () => {
         model: { ...row.model, profileId: 'other-profile' },
       })),
     };
-    expect(
-      getSourceScore(missingScore, 'artificial-analysis', profileId),
-    ).toBeNull();
     expect(
       buildAdvancedCostSeries(missingScore, ['artificial-analysis']),
     ).toEqual([]);
@@ -472,16 +469,6 @@ describe('cost chart view model', () => {
 
     // The second AA row is off-basis and must not move the number, which is
     // exactly what the old "mean of every INCLUDED AA row" did.
-    expect(
-      getSourceScore(product, 'artificial-analysis', 'openai-gpt-5-6-sol-max'),
-    ).toEqual({
-      score: 61.2,
-      basis: 'AA_INTELLIGENCE_INDEX',
-      benchmarkId: 'artificial-analysis-intelligence-index',
-      sourceEffort: 'max',
-      benchmarkVersion: null,
-    });
-
     const aaSource = buildWeightedCostCurve(product)
       .find(({ profileId }) => profileId === 'openai-gpt-5-6-sol-max')
       ?.sourceCosts.find(({ sourceId }) => sourceId === 'artificial-analysis');
@@ -532,27 +519,7 @@ describe('cost chart view model', () => {
             }
           : row,
       ),
-      costs: [
-        ...productFixture.costs,
-        {
-          modelId: 'openai-gpt-5-6-sol',
-          profileId: 'openai-gpt-5-6-sol-high',
-          costType: 'MEASURED_TASK' as const,
-          cost: 0.85,
-          performance: 84.2,
-          assumptionId: null,
-          sourceUrl: 'https://artificialanalysis.ai/models',
-          sourceId: 'artificial-analysis',
-          metricId: 'cost-per-intelligence-index-task',
-          metricName: 'Cost per Intelligence Index task',
-          unit: 'USD_PER_TASK' as const,
-          benchmarkId: 'artificial-analysis-intelligence-index',
-          benchmarkVersion: null,
-          evidenceIds: [
-            'sha256:ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccd051',
-          ],
-        },
-      ],
+      costs: [...productFixture.costs, solHighCost],
     };
     const reps = getRepresentativeRows(productWithMultiProfileCosts);
     const solRep = reps.find((r) => r.modelId === 'openai-gpt-5-6-sol');
@@ -574,26 +541,7 @@ describe('cost chart view model', () => {
       ...productFixture,
       costs: productFixture.costs
         .filter((c) => c.profileId !== 'openai-gpt-5-6-sol-max')
-        .concat([
-          {
-            modelId: 'openai-gpt-5-6-sol',
-            profileId: 'openai-gpt-5-6-sol-high',
-            costType: 'MEASURED_TASK' as const,
-            cost: 0.85,
-            performance: 84.2,
-            assumptionId: null,
-            sourceUrl: 'https://artificialanalysis.ai/models',
-            sourceId: 'artificial-analysis',
-            metricId: 'cost-per-intelligence-index-task',
-            metricName: 'Cost per Intelligence Index task',
-            unit: 'USD_PER_TASK' as const,
-            benchmarkId: 'artificial-analysis-intelligence-index',
-            benchmarkVersion: null,
-            evidenceIds: [
-              'sha256:ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccd052',
-            ],
-          },
-        ]),
+        .concat([solHighCost]),
     };
     const reps = getRepresentativeRows(productWithoutRepCost);
     const solRep = reps.find((r) => r.modelId === 'openai-gpt-5-6-sol');

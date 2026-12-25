@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import {
   EvidenceRecordSchema,
@@ -76,7 +76,6 @@ const manifest = SourceManifestSchema.parse({
     'Source effort none is explicit disabled reasoning, retained for product effort normalization.',
   ],
 });
-await mkdir(directory, { recursive: true });
 await writeMetadataJson(join(directory, 'manifest.json'), manifest);
 await writeMetadataJson(join(directory, 'evidence-index.json'), [evidence]);
 await writeMetadataJson(join(directory, 'candidates.json'), result.candidates);

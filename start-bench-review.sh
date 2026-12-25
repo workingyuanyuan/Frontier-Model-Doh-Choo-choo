@@ -36,4 +36,4 @@ pnpm --filter @llm-bench/benchmark-data build
 
 echo "Starting LLM Bench at http://localhost:$port"
 echo "Open this URL in your browser once ready. Press Ctrl+C to stop."
-exec pnpm web --hostname 127.0.0.1 --port "$port"
+exec pnpm dev --hostname 127.0.0.1 --port "$port"

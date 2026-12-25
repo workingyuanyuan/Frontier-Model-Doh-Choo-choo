@@ -7,14 +7,14 @@ import { getWorkspaceRoot } from './refresh-utils.js';
 import { parserRevision, readSourceFiles } from './source-processing.js';
 
 /** Journal the baseline before a writer starts, and publish only its successful output. */
-export async function runSourceCommand<
-  T extends { code: number; signal: NodeJS.Signals | null },
->(
+export async function runSourceCommand(
   root: string,
   sourceIds: readonly string[],
   /** Call `recordOutput` once the files are written, before slower checks. */
-  run: (recordOutput: () => void) => Promise<T>,
-): Promise<T> {
+  run: (
+    recordOutput: () => void,
+  ) => Promise<{ code: number; signal: NodeJS.Signals | null }>,
+): Promise<{ code: number; signal: NodeJS.Signals | null }> {
   const store = new EvidenceStore(root);
   const token = store.beginSourceUpdate([...sourceIds]);
   try {

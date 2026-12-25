@@ -7,7 +7,10 @@ import {
   type FrontierSelectionEvidence,
 } from './frontier-selection.js';
 import type { CandidateResult, ProductEvidence } from './index.js';
-import { MINIMAL_BESIDE_LOW_EXCLUSION_REASON } from './index.js';
+import {
+  MINIMAL_BESIDE_LOW_EXCLUSION_REASON,
+  UNKNOWN_PROFILE,
+} from './index.js';
 
 const evidenceId = `sha256:${'1'.repeat(64)}`;
 const row = (score: number, index: number): ProductEvidence => ({
@@ -21,15 +24,7 @@ const row = (score: number, index: number): ProductEvidence => ({
     profileId: `model-${index}-max`,
     rawName: `Model ${index}`,
   },
-  profile: {
-    effort: 'max',
-    thinking: null,
-    tools: null,
-    harness: null,
-    contextWindowTokens: null,
-    quantization: null,
-    attempts: null,
-  },
+  profile: { ...UNKNOWN_PROFILE, effort: 'max' },
   metric: {
     id: 'intelligence-index',
     name: 'Intelligence Index',

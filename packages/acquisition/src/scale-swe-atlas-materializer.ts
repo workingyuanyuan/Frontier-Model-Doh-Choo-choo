@@ -78,7 +78,6 @@ export function splitScaleLabel(
   label: string,
   aliases: ReadonlyMap<string, string>,
 ): {
-  modelName: string;
   harness: string | null;
   canonicalModelId: string | null;
   effort: string | null;
@@ -90,7 +89,6 @@ export function splitScaleLabel(
       );
   const modelName = labelled?.[1] ?? label;
   return {
-    modelName,
     harness: labelled?.[2]?.trim() ?? null,
     canonicalModelId: aliases.get(modelName) ?? null,
     effort:
@@ -188,7 +186,6 @@ export function materializeScaleSweAtlas(
         !Number.isFinite(row.score) ||
         row.score < 0 ||
         row.score > 100 ||
-        typeof row.version !== 'string' ||
         row.version !== '' ||
         row.deprecated !== false ||
         typeof row.rank !== 'number' ||
@@ -196,7 +193,6 @@ export function materializeScaleSweAtlas(
         row.rank < 1 ||
         typeof row.createdAt !== 'string' ||
         !Number.isFinite(Date.parse(row.createdAt)) ||
-        typeof row.contaminationMessage !== 'string' ||
         row.contaminationMessage !== ''
       )
         throw new Error(

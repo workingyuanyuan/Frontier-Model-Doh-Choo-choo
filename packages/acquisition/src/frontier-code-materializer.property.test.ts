@@ -76,7 +76,6 @@ const context = (rows: number): MaterializeFrontierCode20Context => ({
   observedAt: '2026-10-28T00:00:00.000Z',
   visualBestRowCount: 10,
   visualAllRowCount: rows,
-  visualTopTenMatched: true,
   hiddenModels: [],
 });
 

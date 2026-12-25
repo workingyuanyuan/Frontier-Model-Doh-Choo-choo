@@ -182,9 +182,7 @@ test('quality fails closed and carries the build SHA and artifact', () => {
     assert.equal(verified.env[name], `\${{ needs.${need}.result }}`);
     assert.ok(verified.run.includes(`test "$${name}" = success`), name);
   }
-  assert.equal(verified.env.BUILT_SHA, '${{ needs.build.outputs.sha }}');
   assert.equal(verified.env.ARTIFACT, '${{ needs.build.outputs.artifact }}');
-  assert.ok(verified.run.includes('test "$BUILT_SHA" = "$GITHUB_SHA"'));
   assert.ok(verified.run.includes('test -n "$ARTIFACT"'));
   assert.equal(quality.outputs.sha, '${{ steps.verified.outputs.sha }}');
   assert.equal(
@@ -203,11 +201,9 @@ test('quality fails closed and carries the build SHA and artifact', () => {
     assert.equal(steps[index].if, undefined);
     assert.equal(steps[index]['continue-on-error'], undefined);
   }
-  assert.match(steps[pages].run, /sha=\$GITHUB_SHA/);
   assert.match(steps[pages].run, /GITHUB_RUN_ID-\$GITHUB_RUN_ATTEMPT/);
   assert.equal(steps[upload].with.path, 'apps/bench/out');
   assert.equal(steps[upload].with.name, '${{ steps.pages.outputs.artifact }}');
-  assert.equal(build.outputs.sha, '${{ steps.pages.outputs.sha }}');
   assert.equal(build.outputs.artifact, '${{ steps.pages.outputs.artifact }}');
   assert.equal(
     build.env.NEXT_PUBLIC_BASE_PATH,

@@ -33,8 +33,6 @@ export interface ProfileEvidencePayload {
   evidence: ProductEvidence[];
 }
 
-export { evidenceVersionPath } from './site-paths';
-
 type EvidenceTuple = [
   id: number,
   sourceId: number,

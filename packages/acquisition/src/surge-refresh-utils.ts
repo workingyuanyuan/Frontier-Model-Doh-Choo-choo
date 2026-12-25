@@ -1,5 +1,3 @@
-export { readBaselineSnapshot as readSurgeBaseline } from './refresh-utils.js';
-
 export function surgeVisualRowCount(label: string): number {
   const visualRowCount = Number(
     process.argv

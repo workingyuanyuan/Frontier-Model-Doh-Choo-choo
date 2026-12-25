@@ -36,7 +36,7 @@ describe('profile evidence loading', () => {
   it('deduplicates in-flight and completed requests and respects the site base path', async () => {
     const fetch = vi.fn().mockResolvedValue(response(payload()));
     vi.stubGlobal('fetch', fetch);
-    vi.stubEnv('NEXT_PUBLIC_BASE_PATH', '/bench/');
+    vi.stubEnv('NEXT_PUBLIC_BASE_PATH', '/bench');
     const { loadProfileEvidence } = await import('./profile-evidence');
 
     const first = loadProfileEvidence(productFixture.versionId, profileId);

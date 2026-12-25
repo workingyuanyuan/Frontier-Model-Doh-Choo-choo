@@ -69,18 +69,14 @@ const readProductVersion = (root: string): LoadedProductVersion => {
     ),
   );
 
-  let mappingJson: string;
-  try {
-    mappingJson = readFileSync(
-      resolve(root, '..', 'mappings', 'benchmarks-v2.json'),
-      'utf8',
-    );
-  } catch (error) {
-    throw new Error('v2 benchmark mapping does not exist', { cause: error });
-  }
   const benchmarkDimensions: Record<string, DimensionId> = {};
   BenchmarkDimensionMappingSchema.parse(
-    JSON.parse(mappingJson),
+    JSON.parse(
+      readFileSync(
+        resolve(root, '..', 'mappings', 'benchmarks-v2.json'),
+        'utf8',
+      ),
+    ),
   ).benchmarks.forEach(({ id, primaryDimension }) => {
     benchmarkDimensions[id] = primaryDimension;
   });

@@ -49,18 +49,13 @@ export function ModelPicker({
   representatives: LeaderboardRow[];
   checkedModelIds: string[];
   setCheckedModelIds: React.Dispatch<React.SetStateAction<string[]>>;
-  onReset?: (() => void) | undefined;
+  onReset: () => void;
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState('');
   const popoverRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
-
-  const defaultCheckedIds = useMemo(
-    () => representatives.map((row) => row.modelId),
-    [representatives],
-  );
 
   useEffect(() => {
     if (!isOpen) return;
@@ -146,7 +141,7 @@ export function ModelPicker({
       {isOpen ? (
         <div
           ref={popoverRef}
-          className="picker-popover is-open"
+          className="picker-popover"
           role="dialog"
           aria-label="Model visibility options"
           id="picker-popover"
@@ -195,12 +190,7 @@ export function ModelPicker({
             <button type="button" onClick={() => setCheckedModelIds([])}>
               Clear
             </button>
-            <button
-              type="button"
-              onClick={() =>
-                onReset ? onReset() : setCheckedModelIds(defaultCheckedIds)
-              }
-            >
+            <button type="button" onClick={onReset}>
               Default
             </button>
           </div>

@@ -63,17 +63,14 @@ describe('DeepSWE materializer', () => {
         'https://deepswe.datacurve.ai/artifacts/v1.1/leaderboard-live.json',
     });
 
-    // Exact count verification
     expect(result.configurationRows).toBe(53);
     expect(result.distinctModels).toBe(21);
     expect(result.candidates).toHaveLength(53);
 
-    // Verify all candidates have benchmarkId deepswe-1-1
     expect(
       result.candidates.every((c) => c.benchmarkId === 'deepswe-1-1'),
     ).toBe(true);
 
-    // Verify multi-effort reasoning ladder preservation for Claude Fable 5 (5 levels)
     const fableEfforts = result.candidates
       .filter((c) => c.model.rawName === 'claude-fable-5')
       .map((c) => c.profile.effort)

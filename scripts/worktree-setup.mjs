@@ -90,7 +90,7 @@ const checkTarget = (worktree) => {
     ...LINKED.map((name) => `artifacts/${name}`),
   ]) {
     const path = join(worktree, part);
-    if (isLink(path))
+    if (lstatSync(path, { throwIfNoEntry: false })?.isSymbolicLink())
       fail(
         `${path} is a symlink. The evidence store refuses paths that leave the worktree through a symlink; remove it and rerun.`,
       );
@@ -105,14 +105,6 @@ const checkTarget = (worktree) => {
       fail(
         `${join(worktree, 'artifacts', name)} already exists but the store does not. Delete the worktree's artifacts/ and rerun.`,
       );
-  }
-};
-
-const isLink = (path) => {
-  try {
-    return lstatSync(path).isSymbolicLink();
-  } catch {
-    return false;
   }
 };
 

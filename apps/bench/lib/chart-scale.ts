@@ -4,15 +4,6 @@ export interface ChartDomain {
   ticks: number[];
 }
 
-export interface ChartScaleOptions {
-  /** Target number of ticks (default: 5) */
-  targetTicks?: number;
-  /** Minimum number of ticks (default: 4) */
-  minTicks?: number;
-  /** Maximum number of ticks (default: 6) */
-  maxTicks?: number;
-}
-
 function getDecimals(num: number): number {
   if (Number.isInteger(num)) return 0;
   const str = num.toString();
@@ -31,7 +22,6 @@ function getPrecision(step: number, min: number): number {
  * Computes a dynamic chart domain and round tick values based on plotted data values.
  *
  * Ensures:
- * - A small padding beyond the data range so edge points are not flush with axis borders
  * - Snapped round min/max and tick values (no fractional noise like 61.37)
  * - 4 to 6 clean ticks
  * - Safe behavior for degenerate inputs: empty array, single value, identical values, non-finites
@@ -39,9 +29,10 @@ function getPrecision(step: number, min: number): number {
  */
 export function getChartDomain(
   values: readonly number[] | number[],
-  options: ChartScaleOptions = {},
 ): ChartDomain {
-  const { targetTicks = 5, minTicks = 4, maxTicks = 6 } = options;
+  const targetTicks = 5;
+  const minTicks = 4;
+  const maxTicks = 6;
 
   const valid = values.filter(
     (v): v is number => typeof v === 'number' && Number.isFinite(v),
@@ -79,10 +70,7 @@ export function getChartDomain(
   // No explicit padding: snapping the bounds out to the nearest round tick is
   // itself the breathing room. Padding first and snapping afterwards compounds
   // the two, which pushed the 0-100 cost index out to a nonsensical 0-125.
-  const paddedMin = dataMin;
-  const paddedMax = dataMax;
-
-  const targetSpan = paddedMax - paddedMin;
+  const targetSpan = dataMax - dataMin;
   const roughStep = targetSpan / Math.max(1, targetTicks - 1);
   const exponent = Math.floor(Math.log10(roughStep || 1));
   const base = Math.pow(10, exponent);
@@ -94,16 +82,13 @@ export function getChartDomain(
     .filter((s) => s > 0 && Number.isFinite(s));
 
   let bestStep = candidateSteps[0] ?? 1;
-  let bestMin = Math.floor(paddedMin);
-  let bestMax = Math.ceil(paddedMax);
+  let bestMin = Math.floor(dataMin);
+  let bestMax = Math.ceil(dataMax);
   let bestScore = Number.POSITIVE_INFINITY;
 
   for (const step of candidateSteps) {
-    let niceMin = Math.floor(paddedMin / step) * step;
-    if (dataMin >= 0 && niceMin < 0) {
-      niceMin = 0;
-    }
-    const niceMax = Math.ceil(paddedMax / step) * step;
+    const niceMin = Math.floor(dataMin / step) * step;
+    const niceMax = Math.ceil(dataMax / step) * step;
     const tickCount = Math.round((niceMax - niceMin) / step) + 1;
 
     if (tickCount < 2) continue;
@@ -129,11 +114,6 @@ export function getChartDomain(
       bestMin = niceMin;
       bestMax = niceMax;
     }
-  }
-
-  // Safety fallback if min === max
-  if (bestMin === bestMax) {
-    bestMax = bestMin + bestStep;
   }
 
   // Determine precision to prevent JS floating point inaccuracies (e.g. 0.30000000000000004)

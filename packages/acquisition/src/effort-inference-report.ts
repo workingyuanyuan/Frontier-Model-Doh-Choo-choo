@@ -11,9 +11,7 @@ export const EFFORT_INFERENCE_END = '<!-- C6-EFFORT-INFERENCE:END -->';
 
 export interface EffortInferenceReportRow {
   model: string;
-  canonicalModelId: string;
   candidateId: string;
-  sourceId: string;
   rawEffort: string | null;
   effort: string;
   basis: EffortDecision['basis'];
@@ -30,9 +28,7 @@ const rowFor = (
     return null;
   return {
     model: candidate.model.rawName,
-    canonicalModelId: candidate.model.canonicalModelId,
     candidateId: candidate.id,
-    sourceId: candidate.sourceId,
     rawEffort: candidate.profile.effort,
     effort: decision.effort,
     basis: decision.basis,
@@ -97,7 +93,7 @@ export const renderEffortInferenceSection = (
     EFFORT_INFERENCE_START,
     '## C6 effort inference — PENDING USER REVIEW',
     '',
-    `This tagged section is generated deterministically for \`${sourceId}\`. Raw \`profile.effort\` remains unchanged; \`productProfile.effort\` is the transient product decision. Policy default: \`${policy.defaultEffort}\`.`,
+    `This tagged section is generated deterministically for \`${sourceId}\`. Raw \`profile.effort\` remains unchanged; \`productProfile.effort\` is the transient product decision. Policy default: \`default\`.`,
     '',
     ...(highestRows.length === 0
       ? []

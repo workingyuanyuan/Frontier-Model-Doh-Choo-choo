@@ -113,16 +113,6 @@ export const createStaticServer = (
       }
 
       const stream = createReadStream(file);
-      stream.on('error', () => {
-        if (!response.headersSent) {
-          response.writeHead(500, {
-            'content-type': 'text/plain; charset=utf-8',
-          });
-          response.end('Internal server error');
-        } else {
-          response.destroy();
-        }
-      });
       response.writeHead(200, {
         'content-type':
           CONTENT_TYPES.get(extname(file)) ?? 'application/octet-stream',

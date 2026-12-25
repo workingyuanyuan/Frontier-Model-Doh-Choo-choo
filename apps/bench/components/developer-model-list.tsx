@@ -20,7 +20,6 @@ export interface DeveloperModelListProps {
   product?: ProductVersion | undefined;
   benchmarkDimensions?: Record<string, DimensionId> | undefined;
   preset?: ProductPreset | null | undefined;
-  initialExpandedModelIds?: string[] | undefined;
 }
 
 export function DeveloperModelList({
@@ -28,11 +27,8 @@ export function DeveloperModelList({
   product,
   benchmarkDimensions,
   preset,
-  initialExpandedModelIds,
 }: DeveloperModelListProps) {
-  const { expandedModelIds, toggleExpand } = useExpandedModels(
-    initialExpandedModelIds,
-  );
+  const { expandedModelIds, toggleExpand } = useExpandedModels();
 
   const [showAll, setShowAll] = useState(false);
   const visibleRows = showAll ? rows : rows.slice(0, COLLAPSED_ROW_COUNT);
