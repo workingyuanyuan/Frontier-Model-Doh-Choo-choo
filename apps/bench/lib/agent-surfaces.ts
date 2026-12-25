@@ -471,14 +471,6 @@ export const llmsTxt = (
   ].join('\n');
 };
 
-const hostOf = (url: string): string => {
-  try {
-    return new URL(url).host;
-  } catch {
-    return 'unknown';
-  }
-};
-
 interface SourceRow {
   sourceId: string;
   publisherSite: string;
@@ -508,7 +500,7 @@ const sourceRows = (product: ProductVersion): SourceRow[] => {
     };
     entry.included += 1;
     entry.roles.add(row.sourceRole);
-    const host = hostOf(row.provenance.sourceUrl);
+    const host = new URL(row.provenance.sourceUrl).host;
     entry.hosts.set(host, (entry.hosts.get(host) ?? 0) + 1);
     bySource.set(row.sourceId, entry);
   });
