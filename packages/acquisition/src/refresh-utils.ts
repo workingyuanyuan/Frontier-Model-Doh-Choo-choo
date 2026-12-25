@@ -88,9 +88,6 @@ export const captureArtifact = async (input: {
     input,
     input.headers ? { headers: input.headers } : undefined,
   );
-  if (!response.ok) {
-    throw new Error(`${input.url} returned HTTP ${response.status}`);
-  }
   const bytes = response.bytes;
   const stored = await writeContentAddressedArtifact(
     join(input.root, 'artifacts', 'sha256'),
