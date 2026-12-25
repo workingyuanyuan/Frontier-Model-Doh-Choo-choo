@@ -33,7 +33,8 @@ const downgrade = (): void => {
     )
     .all() as Array<{ sql: string }>)
     db.exec(sql);
-  for (const table of ['blobs', 'captures', 'processes', 'attempts'])
+  // Never written, `attempts` has no AUTOINCREMENT entry in the old store.
+  for (const table of ['blobs', 'captures', 'processes'])
     db.exec(`INSERT INTO main.${table} SELECT * FROM new.${table}`);
   for (const { id } of db.prepare('SELECT id FROM new.snapshots').all()) {
     db.prepare(
@@ -93,11 +94,10 @@ it('converts a schema 3 store without changing what it answers', () => {
   expect(() => new EvidenceStore(root, old)).toThrow('newer than supported');
   expect(() => upgradeEvidenceStore(root)).toThrow('is upgraded');
 
-  // A run that stopped between retiring the old store and the rename.
+  // Records made since the upgrade would be lost by converting again.
   rmSync(path);
   expect(() => new EvidenceStore(root)).toThrow('pnpm evidence upgrade');
-  upgradeEvidenceStore(root);
-  expect(contents()).toEqual(before);
+  expect(() => upgradeEvidenceStore(root)).toThrow('already replaced');
 });
 
 it('leaves the schema 3 store in place when it cannot prove or claim it', () => {

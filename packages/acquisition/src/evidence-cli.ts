@@ -172,8 +172,10 @@ export function runEvidenceCommand(args: string[]): {
       store.close();
     }
   }
-  if (command === 'upgrade')
+  if (command === 'upgrade') {
+    if (db) throw new Error('upgrade converts the default store; use --root');
     return { value: upgradeEvidenceStore(root), code: 0 };
+  }
   const store = new EvidenceStore(root, db);
   try {
     const page = <T>(rows: T[]) => ({

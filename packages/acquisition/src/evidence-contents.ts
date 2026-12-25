@@ -92,7 +92,9 @@ const modelNames = (text: string): Set<string> => {
     if (Array.isArray(value)) value.forEach(walk);
     else if (value && typeof value === 'object')
       for (const [key, item] of Object.entries(value)) {
-        if (MODEL_KEYS.has(key) && typeof item === 'string') models.add(item);
+        // SQLite stores a lone surrogate as U+FFFD, and so does this.
+        if (MODEL_KEYS.has(key) && typeof item === 'string')
+          models.add(Buffer.from(item).toString());
         walk(item);
       }
   };

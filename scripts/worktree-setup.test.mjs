@@ -53,7 +53,7 @@ const repository = (schema = 4) => {
     join(main, `artifacts/evidence/store-v${schema}.sqlite`),
   );
   db.exec(
-    `PRAGMA journal_mode=WAL; CREATE TABLE t(v); INSERT INTO t VALUES ('kept');`,
+    `PRAGMA journal_mode=WAL; PRAGMA user_version=${schema}; CREATE TABLE t(v); INSERT INTO t VALUES ('kept');`,
   );
   db.close();
   return { main, worktree: join(main, '.worktrees/w') };

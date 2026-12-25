@@ -10,8 +10,8 @@ import {
   closeSync,
   existsSync,
   fsyncSync,
+  linkSync,
   openSync,
-  renameSync,
   rmSync,
   statSync,
 } from 'node:fs';
@@ -98,7 +98,7 @@ const convert = (db: DatabaseSync): void => {
       `INSERT INTO new.${table} SELECT * FROM main.${table} ORDER BY rowid`,
     );
   // AUTOINCREMENT numbers of deleted rows must not be handed out again.
-  db.exec(`DELETE FROM new.sqlite_sequence WHERE name IN (SELECT name FROM main.sqlite_sequence);
+  db.exec(`DELETE FROM new.sqlite_sequence WHERE name<>'contents';
     INSERT INTO new.sqlite_sequence(name,seq) SELECT name,seq FROM main.sqlite_sequence`);
   db.exec('COMMIT');
 };
@@ -198,14 +198,16 @@ export function upgradeEvidenceStore(root: string) {
   try {
     claim(db);
     const schema = value(db, 'PRAGMA user_version');
-    // A run that stopped after retiring the old store starts over.
-    if (schema !== 3 && schema !== RETIRED_SCHEMA)
+    // Converting again would drop everything recorded since. A run can also
+    // stop just before the new store appears, but only a person can tell.
+    if (schema === RETIRED_SCHEMA)
+      throw new Error(
+        `${from} was already replaced by ${to}, which is missing. Restore that file, or see docs/EVIDENCE_STORE.md if an upgrade was interrupted`,
+      );
+    if (schema !== 3)
       throw new Error(
         `Only schema 3 stores can be upgraded; this one has schema ${String(schema)}`,
       );
-    // Only the run that holds the old store may touch the staged file.
-    if (existsSync(to))
-      throw new Error(`${to} already exists: this store is upgraded`);
     for (const table of ['source_updates', 'export_journal'])
       if (
         value(db, `SELECT COUNT(*) FROM ${table} WHERE state='pending'`) !== 0
@@ -213,6 +215,9 @@ export function upgradeEvidenceStore(root: string) {
         throw new Error(
           `${table} has an interrupted operation. Run \`pnpm evidence recover\` with the code from before schema 4, then rerun`,
         );
+    if (value(db, 'PRAGMA integrity_check(1)') !== 'ok')
+      throw new Error('The old store fails its integrity check');
+    // Only the run that holds the old store may touch the staged file.
     try {
       discardStaged();
       // SQLite would replay a log left by a removed store into the new one.
@@ -241,8 +246,10 @@ export function upgradeEvidenceStore(root: string) {
         );
       sync(staged);
       db.exec(`PRAGMA synchronous=FULL; PRAGMA user_version=${RETIRED_SCHEMA}`);
-      renameSync(staged, to);
+      // Unlike a rename, a link never replaces a store created meanwhile.
+      linkSync(staged, to);
       sync(dirname(to));
+      rmSync(staged);
       return {
         schema: 4,
         store: to,

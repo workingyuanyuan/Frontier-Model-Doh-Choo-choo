@@ -141,6 +141,11 @@ export const prepareWorktreeArtifacts = async ({
     ? new DatabaseSync(join(main, store), { readOnly: true })
     : null;
   try {
+    const schema = source?.prepare('PRAGMA user_version').get().user_version;
+    if (source && !store.endsWith(`-v${schema}.sqlite`))
+      fail(
+        `${join(main, store)} holds schema ${schema}, not what its name says.`,
+      );
     mkdirSync(join(worktree, 'artifacts'), { recursive: true });
     if (
       statSync(join(main, 'artifacts')).dev !==
