@@ -4,7 +4,6 @@ import {
   AA_3D_NOTE,
   materializeAA3D,
 } from './artificial-analysis-3d.js';
-import { getWorkspaceRoot } from './workspace-root.js';
 import {
   acquireEvidenceResponse,
   EvidencePersistenceError,
@@ -13,8 +12,9 @@ import {
 import { AcquisitionLimitError } from './acquisition-policy.js';
 import { acquisitionClient } from './safe-network.js';
 import { readFile, writeFile } from 'node:fs/promises';
-import { join, resolve } from 'node:path';
+import { join } from 'node:path';
 
+import { integerOption, rootArgument } from './cli-options.js';
 import {
   EvidenceRecordSchema,
   type EvidenceRecord,
@@ -374,38 +374,18 @@ const refresh3DOnly = async (root: string) => {
 };
 
 const main = async () => {
-  const rootArgument = process.argv
-    .slice(2)
-    .find((argument) => !argument.startsWith('--'));
-  const root = resolve(rootArgument ?? getWorkspaceRoot());
+  const root = rootArgument();
   if (process.argv.includes('--aa-3d-only')) return refresh3DOnly(root);
-  const visualProfileCountArgument = process.argv.find((argument) =>
-    argument.startsWith('--visual-profile-count='),
+  const visualProfileCount = integerOption(
+    '--visual-profile-count',
+    'rendered Artificial Analysis profiles',
   );
-  const visualProfileCount = visualProfileCountArgument
-    ? Number(visualProfileCountArgument.split('=', 2)[1])
-    : null;
-  if (!Number.isInteger(visualProfileCount) || visualProfileCount === null) {
-    throw new Error(
-      'A verified --visual-profile-count=<integer> is required for Artificial Analysis refresh',
-    );
-  }
   // The Decision Index page shows "<default> of <N> models" for its decision
   // models; language-model contestants are listed apart and not counted.
-  const visualDecisionArgument = process.argv.find((argument) =>
-    argument.startsWith('--visual-decision-model-count='),
+  const visualDecisionModelCount = integerOption(
+    '--visual-decision-model-count',
+    'the Decision Index page\'s "of N models"',
   );
-  const visualDecisionModelCount = visualDecisionArgument
-    ? Number(visualDecisionArgument.split('=', 2)[1])
-    : null;
-  if (
-    !Number.isInteger(visualDecisionModelCount) ||
-    visualDecisionModelCount === null
-  ) {
-    throw new Error(
-      'A verified --visual-decision-model-count=<integer> (the Decision Index page\'s "of N models") is required for Artificial Analysis refresh',
-    );
-  }
   const retrievedAt = new Date().toISOString();
   const sourceDirectory = join(root, 'data', 'sources', SOURCE_ID);
   const previousManifest = await readJson<{ notes?: string[] }>(
