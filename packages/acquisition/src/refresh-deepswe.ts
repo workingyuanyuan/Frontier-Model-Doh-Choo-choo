@@ -1,21 +1,16 @@
-import { writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 import { integerOption, rootArgument } from './cli-options.js';
-import {
-  SourceManifestSchema,
-  deterministicJson,
-} from '@llm-bench/benchmark-data';
+import { SourceManifestSchema } from '@llm-bench/benchmark-data';
 
 import { materializeDeepSwe } from './deepswe-materializer.js';
 import { materializeDeepSweCosts } from './pricing-materializers.js';
 import {
   captureArtifact,
-  prettyDeterministicJson,
-  writeMetadataJson,
   readRequiredSnapshotComparison,
   previousSnapshotValue,
   snapshotDeltaMarkdown,
+  writeSourceSnapshot,
 } from './refresh-utils.js';
 
 const SOURCE_ID = 'deepswe';
@@ -148,24 +143,16 @@ async function main() {
     ],
   });
 
-  await Promise.all([
-    writeMetadataJson(
-      join(sourceDirectory, 'evidence-index.json'),
-      [data.record, page.record].toSorted((left, right) =>
-        left.requestUrl.localeCompare(right.requestUrl),
-      ),
+  await writeSourceSnapshot(
+    sourceDirectory,
+    manifest,
+    [data.record, page.record].toSorted((left, right) =>
+      left.requestUrl.localeCompare(right.requestUrl),
     ),
-    writeFile(
-      join(sourceDirectory, 'candidates.json'),
-      deterministicJson(result.candidates),
-    ),
-    writeFile(
-      join(sourceDirectory, 'costs.json'),
-      prettyDeterministicJson(costs),
-    ),
-    writeFile(join(sourceDirectory, 'validation-report.md'), report),
-    writeMetadataJson(join(sourceDirectory, 'manifest.json'), manifest),
-  ]);
+    result.candidates,
+    () => report,
+    { costs },
+  );
   console.log(
     JSON.stringify({
       configurations: result.configurationRows,

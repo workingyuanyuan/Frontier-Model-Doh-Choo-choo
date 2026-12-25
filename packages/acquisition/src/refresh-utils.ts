@@ -141,6 +141,7 @@ export const writeSourceSnapshot = async (
   evidence: EvidenceRecord[],
   candidates: CandidateResult[],
   validationReport: () => string,
+  { costs }: { costs?: CostRecord[] } = {},
 ): Promise<void> => {
   await mkdir(directory, { recursive: true });
   await writeMetadataJson(join(directory, 'manifest.json'), manifest);
@@ -149,6 +150,11 @@ export const writeSourceSnapshot = async (
     join(directory, 'candidates.json'),
     deterministicJson(candidates),
   );
+  if (costs)
+    await writeFile(
+      join(directory, 'costs.json'),
+      prettyDeterministicJson(costs),
+    );
   await writeFile(join(directory, 'validation-report.md'), validationReport());
 };
 
