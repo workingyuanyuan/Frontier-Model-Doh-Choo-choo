@@ -4,6 +4,7 @@ import {
   type CandidateResult,
   type SourceManifest,
 } from '@llm-bench/benchmark-data';
+import { balancedArray, flightText } from './artificial-analysis-decision.js';
 import {
   normalizeSourceEffort,
   resolveCatalogModel,
@@ -80,35 +81,6 @@ interface Payload {
   rows: Row[];
 }
 
-/** Concatenate the `self.__next_f.push([1, "…"])` RSC string chunks. */
-function decodeNextFlight(html: string): string {
-  const chunks = [
-    ...html.matchAll(/self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)/gu),
-  ].map(([, literal]) => JSON.parse(literal!) as string);
-  if (chunks.length === 0) throw new Error('No Next.js flight data found');
-  return chunks.join('');
-}
-
-/** Read one JSON object starting at `start` without evaluating page code. */
-function readJsonObject(text: string, start: number): unknown {
-  if (text[start] !== '{') throw new Error('Expected a JSON object');
-  let depth = 0;
-  let inString = false;
-  for (let index = start; index < text.length; index += 1) {
-    const char = text[index];
-    if (inString) {
-      if (char === '\\') index += 1;
-      else if (char === '"') inString = false;
-    } else if (char === '"') inString = true;
-    else if (char === '{' || char === '[') depth += 1;
-    else if (char === '}' || char === ']') {
-      depth -= 1;
-      if (depth === 0) return JSON.parse(text.slice(start, index + 1));
-    }
-  }
-  throw new Error('Unterminated JSON object');
-}
-
 const isNumber = (value: unknown, max = Infinity): value is number =>
   typeof value === 'number' &&
   Number.isFinite(value) &&
@@ -142,8 +114,10 @@ function locatePayload(flight: string): number {
 }
 
 function readPayload(html: string): Payload {
-  const flight = decodeNextFlight(html);
-  const payload = readJsonObject(flight, locatePayload(flight)) as Payload;
+  const flight = flightText(html);
+  const json = balancedArray(flight, locatePayload(flight));
+  if (!json) throw new Error('Unterminated JSON object');
+  const payload = JSON.parse(json) as Payload;
   const { leaderboard, rows } = payload;
   if (
     leaderboard?.package !== LEADERBOARD.package ||
