@@ -194,7 +194,6 @@ const exportSeed = async (runDir) => {
         '--directory',
         directory,
       ),
-      {},
       join(root, log),
     );
     const output = JSON.parse(
@@ -228,7 +227,7 @@ const exportSeed = async (runDir) => {
 };
 
 /** Resolves with the exit code; spawn or log failures reject into the step. */
-const runCommand = (command, env, logPath) =>
+const runCommand = (command, logPath) =>
   new Promise((resolvePromise, rejectPromise) => {
     let settled = false;
     const settle = (callback) => {
@@ -240,7 +239,6 @@ const runCommand = (command, env, logPath) =>
     log.on('error', (error) => settle(() => rejectPromise(error)));
     const child = spawn(command[0], command.slice(1), {
       cwd: root,
-      env: { ...process.env, ...env },
       stdio: ['ignore', 'pipe', 'pipe'],
     });
     child.on('error', (error) => settle(() => rejectPromise(error)));
@@ -401,11 +399,7 @@ export const runRelease = async () => {
       let error = null;
       try {
         if (step.command) {
-          exitCode = await runCommand(
-            step.command,
-            step.env ?? {},
-            join(root, log),
-          );
+          exitCode = await runCommand(step.command, join(root, log));
           if (exitCode !== 0) {
             error = `${step.command.join(' ')} exited ${exitCode}`;
           }
