@@ -760,6 +760,10 @@ const TIER_LABELS = {
   minimal: { effort: 'minimal', rawName: 'Model' },
   'named minimal': { effort: null, rawName: 'Model (Minimal)' },
   'minimal stored as low': { effort: 'low', rawName: 'Model (Minimal)' },
+  'qualified minimal stored as low': {
+    effort: 'low',
+    rawName: 'Model (Preview, Minimal-Effort)',
+  },
 };
 type TierLabel = keyof typeof TIER_LABELS;
 const isStated = (label: TierLabel) => label === 'stated' || label === 'named';

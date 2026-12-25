@@ -1212,8 +1212,9 @@ const comparableScore = (result: CandidateResult): number =>
  */
 const statesItsTier = (row: EffortResolutionInput): boolean =>
   directEffort(row) !== null &&
-  // Some materializers already store `low` for a row named "(Minimal)".
-  !/\(\s*minimal\s*\)/iu.test(row.model.rawName) &&
+  // Some materializers already store `low` for a row named "(Minimal)" or
+  // "(Minimal-Effort)".
+  !/\([^)]*\bminimal\b[^)]*\)/iu.test(row.model.rawName) &&
   (row.profile.effort === null ||
     normalizedEffortKey(row.profile.effort) !== 'minimal');
 
