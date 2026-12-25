@@ -117,6 +117,13 @@ const taskCost = (
   benchmarkId: SOURCE_BENCHMARKS[sourceId]!,
 });
 
+const solHighCost = taskCost(
+  'artificial-analysis',
+  'openai-gpt-5-6-sol-high',
+  'openai-gpt-5-6-sol',
+  0.85,
+);
+
 describe('leaderboard view model', () => {
   it('bounds evidence inspection when many cost measurements share one source and profile', () => {
     const profile = productFixture.profiles[0]!;
@@ -512,27 +519,7 @@ describe('cost chart view model', () => {
             }
           : row,
       ),
-      costs: [
-        ...productFixture.costs,
-        {
-          modelId: 'openai-gpt-5-6-sol',
-          profileId: 'openai-gpt-5-6-sol-high',
-          costType: 'MEASURED_TASK' as const,
-          cost: 0.85,
-          performance: 84.2,
-          assumptionId: null,
-          sourceUrl: 'https://artificialanalysis.ai/models',
-          sourceId: 'artificial-analysis',
-          metricId: 'cost-per-intelligence-index-task',
-          metricName: 'Cost per Intelligence Index task',
-          unit: 'USD_PER_TASK' as const,
-          benchmarkId: 'artificial-analysis-intelligence-index',
-          benchmarkVersion: null,
-          evidenceIds: [
-            'sha256:ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccd051',
-          ],
-        },
-      ],
+      costs: [...productFixture.costs, solHighCost],
     };
     const reps = getRepresentativeRows(productWithMultiProfileCosts);
     const solRep = reps.find((r) => r.modelId === 'openai-gpt-5-6-sol');
@@ -554,26 +541,7 @@ describe('cost chart view model', () => {
       ...productFixture,
       costs: productFixture.costs
         .filter((c) => c.profileId !== 'openai-gpt-5-6-sol-max')
-        .concat([
-          {
-            modelId: 'openai-gpt-5-6-sol',
-            profileId: 'openai-gpt-5-6-sol-high',
-            costType: 'MEASURED_TASK' as const,
-            cost: 0.85,
-            performance: 84.2,
-            assumptionId: null,
-            sourceUrl: 'https://artificialanalysis.ai/models',
-            sourceId: 'artificial-analysis',
-            metricId: 'cost-per-intelligence-index-task',
-            metricName: 'Cost per Intelligence Index task',
-            unit: 'USD_PER_TASK' as const,
-            benchmarkId: 'artificial-analysis-intelligence-index',
-            benchmarkVersion: null,
-            evidenceIds: [
-              'sha256:ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccd052',
-            ],
-          },
-        ]),
+        .concat([solHighCost]),
     };
     const reps = getRepresentativeRows(productWithoutRepCost);
     const solRep = reps.find((r) => r.modelId === 'openai-gpt-5-6-sol');
