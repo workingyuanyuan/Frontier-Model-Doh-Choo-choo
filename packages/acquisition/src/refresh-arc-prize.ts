@@ -113,10 +113,6 @@ async function main() {
     ...datasets.record.metadata,
     totalDatasets: result.totalDatasets,
   };
-  page.record.metadata = {
-    ...page.record.metadata,
-    domCaptured: true,
-  };
 
   const delta = snapshotDeltaMarkdown([
     {
