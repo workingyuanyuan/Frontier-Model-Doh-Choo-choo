@@ -393,13 +393,6 @@
   min-width: 0;
 }
 
-.model-cell-content .model-button strong {
-  display: block;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
 .profile-select-label {
   align-items: center;
   display: inline-flex;
