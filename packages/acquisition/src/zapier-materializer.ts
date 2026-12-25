@@ -171,10 +171,7 @@ export async function findZapierRouteModule(
       return null;
     }
   });
-  const matches = loaded.filter(
-    (entry): entry is { url: string; text: string } =>
-      entry !== null && entry.text.includes(ZAPIER_ROUTE_FEATURE),
-  );
+  const matches = loaded.filter((entry) => entry !== null);
 
   if (matches.length === 0) {
     throw new Error(
