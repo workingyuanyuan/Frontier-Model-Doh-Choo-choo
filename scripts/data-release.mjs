@@ -144,21 +144,22 @@ export const waitForCpu = async ({
   cores = availableParallelism(),
   limitMs = 15 * 60_000,
   pollMs = 15_000,
+  now = () => performance.now(),
   sleep = delay,
   log = console.log,
 } = {}) => {
   const maximum = cores * 1.5;
-  let waited = 0;
-  while (load() > maximum && waited < limitMs) {
-    if (waited === 0)
-      log(
-        `  load ${load().toFixed(0)} is above ${maximum} on ${cores} cores; waiting up to ${limitMs / 60_000} min`,
-      );
-    await sleep(pollMs);
-    waited += pollMs;
-  }
-  if (waited > 0)
-    log(`  waited ${waited / 1000} s, load is now ${load().toFixed(0)}`);
+  if (load() <= maximum) return 0;
+  log(
+    `  load ${load().toFixed(0)} is above ${maximum} on ${cores} cores; waiting up to ${limitMs / 60_000} min`,
+  );
+  // The clock, not a count of polls: timers fire late on an overloaded host.
+  const started = now();
+  while (load() > maximum && now() - started < limitMs) await sleep(pollMs);
+  const waited = Math.round(now() - started);
+  log(
+    `  waited ${Math.round(waited / 1000)} s, load is now ${load().toFixed(0)}`,
+  );
   return waited;
 };
 
@@ -375,10 +376,24 @@ export const runRelease = async () => {
   // is built; e2e and completion must still see exactly those files.
   let verifiedOutputs = null;
   let builtExport = null;
+  const failOnDrift = (drift) => {
+    const changed = drift.filter(Boolean);
+    if (changed.length === 0) return;
+    receipt.failedStep = 'stability';
+    receipt.error = `${changed.join(', ')} changed while the release was running`;
+    throw new Error(receipt.error);
+  };
+  const startDrift = (state) => [
+    state.inputsDigest !== startState.inputsDigest && 'inputs',
+    state.implementationDigest !== startState.implementationDigest &&
+      'implementation',
+  ];
   try {
     for (const step of STEPS) {
       console.log(`▶ ${step.id}: ${step.title}`);
       const waitedMs = step.timeLimited ? await waitForCpu() : 0;
+      // A long wait is time for someone to edit this checkout.
+      if (waitedMs > 0) failOnDrift(startDrift(computeReleaseState(root)));
       const started = Date.now();
       const log = step.command ? `${runDir}/logs/${step.id}.log` : null;
       let exitCode = 0;
@@ -422,18 +437,11 @@ export const runRelease = async () => {
     }
 
     const endState = computeReleaseState(root);
-    const drift = [
-      endState.inputsDigest !== startState.inputsDigest && 'inputs',
-      endState.implementationDigest !== startState.implementationDigest &&
-        'implementation',
+    failOnDrift([
+      ...startDrift(endState),
       endState.outputsDigest !== verifiedOutputs && 'product outputs',
       exportDigest(root) !== builtExport && 'static export',
-    ].filter(Boolean);
-    if (drift.length > 0) {
-      receipt.failedStep = 'stability';
-      receipt.error = `${drift.join(', ')} changed while the release was running`;
-      throw new Error(receipt.error);
-    }
+    ]);
     Object.assign(receipt, endState);
     receipt.versionId = readJson('data/product/current.json').versionId;
     receipt.exportDigest = builtExport;
