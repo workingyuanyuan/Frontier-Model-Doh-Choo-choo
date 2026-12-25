@@ -1,8 +1,5 @@
 import { projectPresets } from './agent-surfaces';
-import {
-  loadProductVersion,
-  type LoadedProductVersion,
-} from './load-product-version';
+import type { LoadedProductVersion } from './load-product-version';
 import type { PresetProjection } from './preset-projection';
 
 // Every preset page and file needs the projections of all presets, because
@@ -14,9 +11,13 @@ let cached: {
   projections: readonly PresetProjection[];
 } | null = null;
 
-/** The current product's preset projections, computed once per process. */
-export const loadPresetProjections = (): readonly PresetProjection[] => {
-  const loaded = loadProductVersion();
+/**
+ * The preset projections of a loaded product, computed again only when a
+ * different product is passed. Callers share the result: do not modify it.
+ */
+export const presetProjections = (
+  loaded: LoadedProductVersion,
+): readonly PresetProjection[] => {
   if (cached?.loaded !== loaded) {
     cached = {
       loaded,

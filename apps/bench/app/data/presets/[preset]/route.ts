@@ -1,6 +1,6 @@
 import { presetJson, presetMarkdown } from '../../../../lib/agent-surfaces';
-import { loadPresetProjections } from '../../../../lib/load-preset-projections';
 import { loadProductVersion } from '../../../../lib/load-product-version';
+import { presetProjections } from '../../../../lib/preset-projections';
 
 export const dynamic = 'force-static';
 export const dynamicParams = false;
@@ -23,7 +23,7 @@ export async function GET(
   const { preset: file } = await params;
   const split = file.lastIndexOf('.');
   const format = file.slice(split + 1);
-  const presets = loadPresetProjections();
+  const presets = presetProjections(loadProductVersion());
   const projection = presets.find(
     ({ preset }) => preset.id === file.slice(0, split),
   );
