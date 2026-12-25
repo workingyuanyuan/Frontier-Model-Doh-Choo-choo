@@ -231,7 +231,7 @@ const appendEffortInferenceReports = (
 function rebuildSnapshots(
   repoRoot: string,
   options: { force?: boolean; check?: boolean } = {},
-): { stats: ProcessingStats; outputFiles: Map<string, SourceFiles> } {
+): { outputFiles: Map<string, SourceFiles> } {
   const started = performance.now();
   const stats: ProcessingStats = {
     hits: 0,
@@ -1106,20 +1106,13 @@ function rebuildSnapshots(
 
     stats.elapsedMs = Math.round(performance.now() - started);
     console.log(`Processing statistics: ${JSON.stringify(stats)}`);
-    return { stats, outputFiles };
+    return { outputFiles };
   } catch (error) {
     if (store && updateToken) store.abortSourceUpdate(updateToken);
     throw error;
   } finally {
     store?.close();
   }
-}
-
-export function materializeSnapshots(
-  repoRoot: string,
-  options: { force?: boolean } = {},
-): ProcessingStats {
-  return rebuildSnapshots(repoRoot, options).stats;
 }
 
 export interface ReplayDifference {
@@ -1291,6 +1284,6 @@ if (
     // Reports are regenerated prose; only a changed score or cost row fails.
     if (report.failed) process.exitCode = 1;
   } else {
-    materializeSnapshots(root, { force: process.argv.includes('--force') });
+    rebuildSnapshots(root, { force: process.argv.includes('--force') });
   }
 }
