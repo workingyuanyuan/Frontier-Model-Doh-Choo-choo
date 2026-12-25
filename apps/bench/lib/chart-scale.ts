@@ -4,15 +4,6 @@ export interface ChartDomain {
   ticks: number[];
 }
 
-export interface ChartScaleOptions {
-  /** Target number of ticks (default: 5) */
-  targetTicks?: number;
-  /** Minimum number of ticks (default: 4) */
-  minTicks?: number;
-  /** Maximum number of ticks (default: 6) */
-  maxTicks?: number;
-}
-
 function getDecimals(num: number): number {
   if (Number.isInteger(num)) return 0;
   const str = num.toString();
@@ -38,9 +29,10 @@ function getPrecision(step: number, min: number): number {
  */
 export function getChartDomain(
   values: readonly number[] | number[],
-  options: ChartScaleOptions = {},
 ): ChartDomain {
-  const { targetTicks = 5, minTicks = 4, maxTicks = 6 } = options;
+  const targetTicks = 5;
+  const minTicks = 4;
+  const maxTicks = 6;
 
   const valid = values.filter(
     (v): v is number => typeof v === 'number' && Number.isFinite(v),
