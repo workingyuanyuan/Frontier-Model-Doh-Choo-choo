@@ -2715,12 +2715,11 @@ export const readCapturedPageReferences = (
   });
 };
 
-const MODELS_PAGE_URL = 'https://artificialanalysis.ai/models';
 const API_MODELS_URL = 'https://artificialanalysis.ai/api/v2/data/llms/models';
 
 const isPageEvidence = ({ requestUrl }: EvidenceRecord): boolean =>
-  requestUrl === MODELS_PAGE_URL ||
-  requestUrl.startsWith(`${MODELS_PAGE_URL}/`) ||
+  requestUrl === ARTIFICIAL_ANALYSIS_MODELS_URL ||
+  requestUrl.startsWith(`${ARTIFICIAL_ANALYSIS_MODELS_URL}/`) ||
   requestUrl.startsWith('https://artificialanalysis.ai/evaluations/');
 
 /**
@@ -2758,7 +2757,7 @@ export const currentArtificialAnalysisCapture = (
     ]),
   );
   const modelsRecord = currentRecords.find(
-    ({ requestUrl }) => requestUrl === MODELS_PAGE_URL,
+    ({ requestUrl }) => requestUrl === ARTIFICIAL_ANALYSIS_MODELS_URL,
   );
   const evaluationOrder = (slug: string): number =>
     (ARTIFICIAL_ANALYSIS_EVALUATION_SLUGS as readonly string[]).indexOf(slug);
@@ -2775,8 +2774,10 @@ export const currentArtificialAnalysisCapture = (
     currentRecords
       .map(({ id, requestUrl }): CapturedPageReference => {
         const segment = requestUrl.split('/').at(-1) ?? requestUrl;
-        const isModels = requestUrl === MODELS_PAGE_URL;
-        const isDetail = requestUrl.startsWith(`${MODELS_PAGE_URL}/`);
+        const isModels = requestUrl === ARTIFICIAL_ANALYSIS_MODELS_URL;
+        const isDetail = requestUrl.startsWith(
+          `${ARTIFICIAL_ANALYSIS_MODELS_URL}/`,
+        );
         return {
           kind: isModels
             ? 'models'
