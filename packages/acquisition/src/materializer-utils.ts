@@ -189,13 +189,8 @@ const exactModelMappings = {
 
 interface ModelCatalogItem {
   modelId: string;
-  providerId: string;
   displayName: string;
-  releaseDate: string | null;
-  pricing: unknown[];
-  profilePricing: Record<string, unknown[]>;
   aliases?: string[];
-  isReasoning?: boolean;
 }
 
 interface ModelCatalog {
