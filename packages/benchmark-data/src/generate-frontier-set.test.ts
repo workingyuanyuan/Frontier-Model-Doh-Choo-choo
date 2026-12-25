@@ -371,6 +371,11 @@ describe('default cohort selection', () => {
 });
 
 describe('frontier eligibility', () => {
+  const unresolved = (score: number) => ({
+    ...aa(null, score),
+    id: `unresolved-${score}`,
+  });
+
   it('skips AA leaders scored by fewer than two independent organizations', () => {
     const dropped: Record<string, string[]> = {
       m03: ['org-b'],
@@ -530,10 +535,6 @@ describe('frontier eligibility', () => {
   });
 
   it('fails closed only when an unresolved identity scores inside the window', () => {
-    const unresolved = (score: number) => ({
-      ...aa(null, score),
-      id: `unresolved-${score}`,
-    });
     // The last eligible leader (m12) scores 89.
     expect(() => eligible(base(), [unresolved(89)])).toThrow(
       /Unresolved AA identities can affect the eligible frontier: unresolved-89/u,
@@ -542,10 +543,6 @@ describe('frontier eligibility', () => {
   });
 
   it('keeps at most the coverage window of eligible models', () => {
-    const unresolved = (score: number) => ({
-      ...aa(null, score),
-      id: `unresolved-${score}`,
-    });
     const extra = Array.from(
       { length: COVERAGE_WINDOW_MODELS },
       (_, i) => `x${String(i + 1).padStart(2, '0')}`,
