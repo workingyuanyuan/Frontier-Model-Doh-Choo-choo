@@ -166,7 +166,6 @@ const findItemList = (
 
 export function extractFrontierCodeTopTen(
   html: string,
-  listName: string = FRONTIER_CODE_2_0_ITEM_LIST,
 ): FrontierCodeTopTenRow[] {
   const scripts = [
     ...html.matchAll(
@@ -180,7 +179,7 @@ export function extractFrontierCodeTopTen(
     } catch {
       continue;
     }
-    const itemList = findItemList(parsed, listName);
+    const itemList = findItemList(parsed, FRONTIER_CODE_2_0_ITEM_LIST);
     if (!itemList || !Array.isArray(itemList.itemListElement)) continue;
     const rows = itemList.itemListElement.map((value) => {
       const item = asRecord(value);
@@ -201,7 +200,9 @@ export function extractFrontierCodeTopTen(
     });
     return rows.toSorted((left, right) => left.position - right.position);
   }
-  throw new Error(`FrontierCode JSON-LD ItemList "${listName}" was not found`);
+  throw new Error(
+    `FrontierCode JSON-LD ItemList "${FRONTIER_CODE_2_0_ITEM_LIST}" was not found`,
+  );
 }
 
 // FrontierCode keys some configurations by a sampling parameter rather than a
@@ -686,7 +687,7 @@ export function materializeFrontierCode20(
     );
   }
 
-  const topTen = extractFrontierCodeTopTen(html, FRONTIER_CODE_2_0_ITEM_LIST);
+  const topTen = extractFrontierCodeTopTen(html);
   if (topTen.length !== 10) {
     throw new Error(
       `FrontierCode 2.0 JSON-LD contains ${topTen.length} rows instead of 10`,
