@@ -397,6 +397,7 @@ export type ProductEffort = EffortTier | 'default';
 const EFFORT_TIER_RANK: ReadonlyMap<EffortTier, number> = new Map(
   EFFORT_TIERS.map((effort, index) => [effort, index]),
 );
+const byRank = (effort: EffortTier) => EFFORT_TIER_RANK.get(effort) ?? -1;
 
 export type EffortDecisionBasis =
   | 'SOURCE_FIELD'
@@ -702,7 +703,6 @@ const higherEffortEvidence = (
   });
   if (direct.length === 0) return null;
 
-  const byRank = (effort: EffortTier) => EFFORT_TIER_RANK.get(effort) ?? -1;
   const voters = new Map<EffortTier, Set<string>>();
   for (const entry of direct) {
     const sources = voters.get(entry.effort) ?? new Set<string>();
@@ -756,7 +756,6 @@ const modelHighestTierEvidence = (
   const modelId = candidate.model.canonicalModelId;
   if (modelId === null || !matchesHighestTierLabel(candidate, labels))
     return null;
-  const byRank = (effort: EffortTier) => EFFORT_TIER_RANK.get(effort) ?? -1;
   const evidence = allCandidates.flatMap((other) => {
     if (
       other.id === candidate.id ||
