@@ -1,5 +1,6 @@
 import { mkdir, writeFile } from 'node:fs/promises';
-import { join, resolve } from 'node:path';
+import { join } from 'node:path';
+import { integerOption, rootArgument } from './cli-options.js';
 import { SourceManifestSchema } from '@llm-bench/benchmark-data';
 import {
   GDPX_PAGE_URL,
@@ -7,27 +8,15 @@ import {
   findGdpxDataChunk,
   materializeGdpx,
 } from './gdpx-materializer.js';
-import {
-  captureArtifact,
-  getWorkspaceRoot,
-  writeMetadataJson,
-} from './refresh-utils.js';
+import { captureArtifact, writeMetadataJson } from './refresh-utils.js';
 import { acquisitionClient } from './safe-network.js';
 
 async function main() {
-  const args = process.argv.slice(2).filter((argument) => argument !== '--');
-  const root = resolve(
-    args.find((argument) => !argument.startsWith('--')) ?? getWorkspaceRoot(),
+  const root = rootArgument();
+  const visualModelCount = integerOption(
+    '--visual-model-count',
+    'rendered GDPx models',
   );
-  const visualModelCount = Number(
-    args
-      .find((argument) => argument.startsWith('--visual-model-count='))
-      ?.split('=')[1],
-  );
-  if (!Number.isInteger(visualModelCount) || visualModelCount <= 0)
-    throw new Error(
-      'A verified --visual-model-count=<positive integer> is required',
-    );
   const observedAt = new Date().toISOString();
   const page = await captureArtifact({
     root,
