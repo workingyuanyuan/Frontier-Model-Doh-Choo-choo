@@ -1,6 +1,20 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { materializeGdpXlsx } from './surge-gdp-xlsx-materializer.js';
+import {
+  materializeSurgePercentLeaderboard,
+  type SurgePercentLeaderboardContext,
+} from './surge-percent-leaderboard.js';
+import { SURGE_PERCENT_LEADERBOARDS } from './surge-percent-leaderboard-specs.js';
+
+const materializeGdpXlsx = (
+  html: string,
+  context: SurgePercentLeaderboardContext,
+) =>
+  materializeSurgePercentLeaderboard(
+    SURGE_PERCENT_LEADERBOARDS['surge-gdp-xlsx'],
+    html,
+    context,
+  );
 
 const fixture = readFileSync(
   new URL('../test-fixtures/gdp-xlsx-page.html', import.meta.url),

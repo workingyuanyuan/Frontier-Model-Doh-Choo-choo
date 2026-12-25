@@ -149,6 +149,31 @@ export const SURGE_PERCENT_LEADERBOARDS = {
       'Per-row trial count, benchmark version and publication date are unpublished.',
     ],
   },
+  'surge-gdp-xlsx': {
+    sourceId: 'surge-gdp-xlsx',
+    benchmarkId: 'gdp-xlsx',
+    pageUrl: 'https://surgehq.ai/benchmarks/gdp-xlsx',
+    pageTitle: 'GDP.xlsx',
+    label: 'GDP.xlsx',
+    displayName: 'Surge AI GDP.xlsx',
+    attempts: 5,
+    bareUnit: true,
+    metric: {
+      id: 'mean-reward',
+      name: 'Mean reward',
+    },
+    scoreSummary: 'mean reward percentages (0–100)',
+    reportParagraphs: [
+      'The official GDP.xlsx repository defines each trial reward as the mean of binary rubric verdicts on 0–1, each task score as the mean reward over five attempts excluding errored trials, and the benchmark score as the unweighted mean of task scores. The main leaderboard displays that benchmark score as a percentage. The repository explicitly specifies five attempts per task, so attempts is 5. Tasks with no successful attempts are missing rather than zero.',
+      'GDP.xlsx covers 70 professional spreadsheet tasks across 12 domains. The official repository documents a Harbor adapter and OpenHands SDK agent harness, with Gemini 3.8 Flash as an agentic judge grading final response text. These published general descriptions do not establish exact tools or harness metadata for each current row, so those profile fields remain null. Benchmark version, context windows and leaderboard publication dates are unpublished and remain null.',
+      '- Methodology: <https://surgehq.ai/blog/gdp-xlsx> and <https://github.com/surge-ai/gdp-xlsx#grading>. The blog publication date is not the leaderboard publication date.',
+    ],
+    manifestNotes: [
+      'Main leaderboard benchmark mean reward percentages. GDP.xlsx covers 70 professional spreadsheet tasks across 12 domains.',
+      'Official methodology: https://surgehq.ai/blog/gdp-xlsx and https://github.com/surge-ai/gdp-xlsx#grading. Benchmark score is the unweighted mean of task scores, each averaging five trial rewards excluding errored trials. A trial reward is the mean of binary rubric verdicts. The README explicitly specifies five attempts per task.',
+      'Published harness uses Harbor and OpenHands SDK, with Gemini 3.8 Flash grading final response text; exact current per-row tools and harness remain unconfirmed and null. Benchmark version and leaderboard publication date are unpublished.',
+    ],
+  },
 } as const satisfies Record<string, SurgePercentLeaderboardSpec>;
 
 export type SurgePercentLeaderboardId = keyof typeof SURGE_PERCENT_LEADERBOARDS;

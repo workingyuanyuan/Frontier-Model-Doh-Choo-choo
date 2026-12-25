@@ -92,22 +92,30 @@ export const surgePercentRow = (
   row: string,
   index: number,
   label: string,
+  bareUnit = false,
 ): { brand: string; name: string; score: number } => {
   const { brand, name } = surgeRowIdentity(row);
   const scoreNodes = [
     ...row.matchAll(/<div\b[^>]*data-score="([^"]*)"[^>]*>([\s\S]*?)<\/div>/gu),
   ];
-  // This leaderboard publishes an empty data-score attribute on both
-  // the numeric cell and the adjacent percent marker.
+  // The boards publish an empty data-score attribute on both the numeric cell
+  // and the adjacent percent marker; a bareUnit marker may lack the attribute.
   const scores = scoreNodes.filter((node) => surgeText(node[2]!) !== '%');
   const units = scoreNodes.filter((node) => surgeText(node[2]!) === '%');
+  const markers = bareUnit
+    ? [
+        ...row.matchAll(
+          /<div\b[^>]*data-score="[^"]*"[^>]*>[\s\S]*?<\/div>\s*<div\b[^>]*>\s*%\s*<\/div>/gu,
+        ),
+      ]
+    : units;
   if (
     !brand ||
     !name ||
     scores.length !== 1 ||
     units.length > 1 ||
     units.some((node) => node[1] !== '') ||
-    (scores[0]![1] === '' && units.length !== 1)
+    (scores[0]![1] === '' && markers.length !== 1)
   )
     throw new Error(`Invalid ${label} row ${index + 1}`);
   const attributeScore = scores[0]![1]!;

@@ -25,6 +25,8 @@ export interface SurgePercentLeaderboardSpec {
   displayName: string;
   /** Attempts per task when the organizer states it for every row. */
   attempts: number | null;
+  /** The percent marker may be a sibling without a data-score attribute. */
+  bareUnit?: boolean;
   metric: { id: string; name: string };
   /** Completes "Scores are the main leaderboard …". */
   scoreSummary: string;
@@ -59,7 +61,12 @@ export function materializeSurgePercentLeaderboard(
   const rows = surgeLeaderboardRows(html, context.visualRowCount, spec.label);
   const candidates = rows
     .map((row, index) => {
-      const { brand, name, score } = surgePercentRow(row, index, spec.label);
+      const { brand, name, score } = surgePercentRow(
+        row,
+        index,
+        spec.label,
+        spec.bareUnit,
+      );
       // Inkling's CMS row repeats its brand as the entire model name.
       const rawName =
         name === brand || name.startsWith(`${brand} `)

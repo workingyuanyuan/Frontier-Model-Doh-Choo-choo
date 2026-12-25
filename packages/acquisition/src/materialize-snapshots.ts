@@ -4,10 +4,6 @@ import { latestSurgeEvidence, retainSurgeSnapshot } from './surge-version.js';
 import { createHash } from 'node:crypto';
 import { verifyArtifactRecord } from './index.js';
 import {
-  GDP_XLSX_PAGE_URL,
-  materializeGdpXlsx,
-} from './surge-gdp-xlsx-materializer.js';
-import {
   RIEMANN_PAGE_URL,
   materializeRiemann,
   riemannIdentity,
@@ -539,15 +535,6 @@ function rebuildSnapshots(
                 evidenceList,
                 riemannIdentity,
               ));
-          } else if (src.id === 'surge-gdp-xlsx') {
-            const page = evidenceFor(GDP_XLSX_PAGE_URL);
-            const result = materializeGdpXlsx(evidenceText(page), {
-              evidenceId: page.id,
-              observedAt: page.retrievedAt,
-              visualRowCount: Number(page.metadata?.renderedRows),
-            });
-            candidates = result.candidates;
-            customReportText = result.validationReport;
           } else if (src.id === 'biobasicsbench') {
             const page = evidenceFor(BIOBASICS_PAGE_URL);
             const result = materializeBioBasicsBench(evidenceText(page), {
