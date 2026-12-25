@@ -409,14 +409,6 @@ summary:focus-visible {
   transform: translateX(1.1875rem);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .theme-option,
-  .developer-mode-switch,
-  .developer-mode-switch-knob {
-    transition: none;
-  }
-}
-
 .brand {
   align-items: center;
   color: var(--ink);
@@ -586,10 +578,6 @@ summary:focus-visible {
 [data-theme='dark'] .section-heading h2 {
   font-weight: 600;
   letter-spacing: 0.035em;
-}
-
-[data-theme='dark'] .panel {
-  box-shadow: var(--shadow);
 }
 
 [data-theme='dark'] .section-eyebrow {
@@ -2074,10 +2062,6 @@ tbody tr {
 
   .cost-axis-hint {
     display: none;
-  }
-
-  .cost-chart-canvas svg {
-    overflow: visible;
   }
 
   .cost-chart-actions {
