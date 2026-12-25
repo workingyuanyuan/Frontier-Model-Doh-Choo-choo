@@ -527,31 +527,6 @@ export class EvidenceStore {
     });
   }
 
-  /** Imports retain the observation timestamp; the same historical event imports once. */
-  importCapture(
-    record: EvidenceRecord,
-    provenance: EvidenceProvenance = { kind: 'import' },
-  ): string {
-    const id = `capture:${digest(canonical(record)).slice(7)}`;
-    return this.transaction(() => {
-      this.registerRecord(record);
-      this.db
-        .prepare(
-          'INSERT OR IGNORE INTO captures(id,hash,source_id,retrieved_at,record,http,provenance) VALUES(?,?,?,?,?,?,?)',
-        )
-        .run(
-          id,
-          record.sha256,
-          record.sourceId,
-          record.retrievedAt,
-          canonical(record),
-          '{}',
-          canonical(provenance),
-        );
-      return id;
-    });
-  }
-
   importBlob(path: string): string {
     const target = inside(this.root, path);
     const descriptor = fileDescriptor(target);

@@ -123,13 +123,6 @@ describe('EvidenceStore', () => {
   it('imports observations and snapshots idempotently without manufacturing timestamps', () => {
     const database = store();
     const captured = record(database.root);
-    const firstCapture = database.importCapture(captured, {
-      kind: 'git',
-      revision: 'a',
-    });
-    expect(
-      database.importCapture(captured, { kind: 'git', revision: 'b' }),
-    ).toBe(firstCapture);
     const snapshot = database.importSnapshot('example', files([captured]), {
       kind: 'git',
       revision: 'a',
@@ -153,6 +146,11 @@ describe('EvidenceStore', () => {
         )
         .digest('hex')}`,
     );
+    // The same observation from another revision stays one capture.
+    database.importSnapshot('example', files([captured]), {
+      kind: 'git',
+      revision: 'b',
+    });
     expect(database.captures()).toHaveLength(1);
     expect(database.getSnapshot(snapshot).createdAt).toBe(captured.retrievedAt);
     const noObservation = database.importSnapshot(
@@ -311,7 +309,7 @@ describe('EvidenceStore', () => {
     const database = store();
     const historical = record(database.root);
     rmSync(join(database.root, historical.artifactPath));
-    database.importCapture(historical, { kind: 'git' });
+    database.importSnapshot('example', files([historical]), { kind: 'git' });
     expect(database.verify()).toMatchObject({
       ok: false,
       unknown: 1,
@@ -481,7 +479,7 @@ describe('EvidenceStore', () => {
   it('verifies the whole backup before writing restored database or blobs', () => {
     const database = store();
     const captured = record(database.root);
-    database.importCapture(captured);
+    database.recordCapture(captured);
     const backup = root();
     database.backup(backup);
     writeFileSync(join(backup, 'blobs', captured.artifactPath), 'broken');
@@ -511,7 +509,7 @@ describe('EvidenceStore', () => {
     ).toThrow();
     const captured = record(database.root);
     expect(() =>
-      database.importCapture({ ...captured, artifactPath: '../outside' }),
+      database.recordCapture({ ...captured, artifactPath: '../outside' }),
     ).toThrow('Unsafe relative path');
     const directory = database.root;
     const dbPath = database.dbPath;
