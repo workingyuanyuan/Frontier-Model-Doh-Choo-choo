@@ -64,7 +64,6 @@ export interface MaterializeArcPrizeResult {
   resolvedRowsCount: number;
   unresolvedRowsCount: number;
   unresolvedModels: string[];
-  missingModelIds: string[];
   excludedCandidatesCount: number;
 }
 
@@ -512,7 +511,6 @@ export function materializeArcPrize(
     resolvedRowsCount,
     unresolvedRowsCount,
     unresolvedModels,
-    missingModelIds,
     excludedCandidatesCount: excludedCandidates.length,
   };
 }
