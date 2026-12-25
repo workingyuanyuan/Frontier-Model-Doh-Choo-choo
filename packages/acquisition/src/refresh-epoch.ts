@@ -1,6 +1,7 @@
 import { writeFile } from 'node:fs/promises';
-import { join, resolve } from 'node:path';
+import { join } from 'node:path';
 
+import { rootArgument } from './cli-options.js';
 import { AcquisitionArchive } from './safe-archive.js';
 import {
   SourceManifestSchema,
@@ -22,7 +23,6 @@ import {
 import { parseCsv } from './materializer-utils.js';
 import {
   captureArtifact,
-  getWorkspaceRoot,
   writeMetadataJson,
   readJson,
   readText,
@@ -207,10 +207,7 @@ ${input.delta}`;
 };
 
 async function main() {
-  const rootArgument = process.argv
-    .slice(2)
-    .find((argument) => !argument.startsWith('--'));
-  const root = resolve(rootArgument ?? getWorkspaceRoot());
+  const root = rootArgument();
   const retrievedAt = new Date().toISOString();
   const sourceDirectory = join(root, 'data', 'sources', SOURCE_ID);
   const previousCandidates = await readJson<CandidateResult[]>(
