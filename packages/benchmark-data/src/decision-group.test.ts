@@ -5,10 +5,11 @@ import {
   createDecisionCohorts,
   selectDecisionWindow,
 } from './generate-frontier-set.js';
-import type {
-  BenchmarkDimensionMapping,
-  BenchmarkQualityPolicy,
-  CandidateResult,
+import {
+  UNKNOWN_PROFILE,
+  type BenchmarkDimensionMapping,
+  type BenchmarkQualityPolicy,
+  type CandidateResult,
 } from './index.js';
 
 // Synthetic fixture: the index evaluations plus one extra test only some
@@ -71,15 +72,7 @@ const row = (
       canonicalModelId: modelId,
       profileId: modelId && `${modelId}-${effort}`,
     },
-    profile: {
-      effort,
-      thinking: null,
-      tools: null,
-      harness: null,
-      contextWindowTokens: null,
-      quantization: null,
-      attempts: null,
-    },
+    profile: { ...UNKNOWN_PROFILE, effort },
     metric: {
       id: 'score',
       name: 'Score',
