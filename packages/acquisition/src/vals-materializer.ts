@@ -223,8 +223,6 @@ export interface MaterializeValsResult {
   validationReport: string;
   parsedPages: number;
   unavailablePages: string[];
-  approvedSlugs: string[];
-  unapprovedSlugs: string[];
   newlyDiscoveredSlugs: string[];
   unresolvedModels: string[];
 }
@@ -809,8 +807,6 @@ export function materializeVals(
     validationReport: report,
     parsedPages: pageCounts.filter(({ rows }) => rows > 0).length,
     unavailablePages,
-    approvedSlugs,
-    unapprovedSlugs,
     newlyDiscoveredSlugs,
     unresolvedModels: unresolved,
   };
