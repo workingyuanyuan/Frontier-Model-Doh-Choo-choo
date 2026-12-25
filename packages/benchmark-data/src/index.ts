@@ -1613,18 +1613,15 @@ export const deriveModelProfiles = (
       };
       const baseModelName =
         metadata?.displayName ?? readableModelName(bestRawName(results));
-      const qualifiers = [attributes.effort].filter(
-        (value): value is string => value !== null,
-      );
 
       return ModelProfileSchema.parse({
         id: profileId,
         modelId,
         providerId: metadata?.providerId ?? modelId.split('-')[0],
         displayName:
-          qualifiers.length > 0
-            ? `${baseModelName} · ${qualifiers.join(' · ')}`
-            : baseModelName,
+          attributes.effort === null
+            ? baseModelName
+            : `${baseModelName} · ${attributes.effort}`,
         baseModelName,
         releaseDate: metadata?.releaseDate ?? null,
         attributes,
