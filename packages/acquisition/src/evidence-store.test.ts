@@ -12,11 +12,13 @@ import {
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
+import { zstdCompressSync } from 'node:zlib';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { EvidenceRecord } from '@llm-bench/benchmark-data';
 import {
   EvidenceStore,
   FULL_VERIFY_INTERVAL_MS,
+  STORE_PATH,
   type ProcessInput,
 } from './evidence-store.js';
 
@@ -138,6 +140,19 @@ describe('EvidenceStore', () => {
         revision: 'a',
       }),
     ).toBe(snapshot);
+    // Dated reports cite snapshot IDs, so how they are computed must not change.
+    const sorted = Object.fromEntries(Object.entries(files([captured])).sort());
+    expect(snapshot).toBe(
+      `sha256:${createHash('sha256')
+        .update(
+          JSON.stringify({
+            files: sorted,
+            provenance: { kind: 'git', revision: 'a' },
+            sourceId: 'example',
+          }),
+        )
+        .digest('hex')}`,
+    );
     expect(database.captures()).toHaveLength(1);
     expect(database.getSnapshot(snapshot).createdAt).toBe(captured.retrievedAt);
     const noObservation = database.importSnapshot(
@@ -474,9 +489,7 @@ describe('EvidenceStore', () => {
     expect(() => EvidenceStore.restore(backup, destination)).toThrow(
       'Backup blob checksum mismatch',
     );
-    expect(
-      existsSync(join(destination, 'artifacts/evidence/store.sqlite')),
-    ).toBe(false);
+    expect(existsSync(join(destination, STORE_PATH))).toBe(false);
     expect(existsSync(join(destination, captured.artifactPath))).toBe(false);
   });
 
@@ -509,29 +522,128 @@ describe('EvidenceStore', () => {
     expect(() => new EvidenceStore(directory)).toThrow('newer than supported');
   });
 
-  it('detects SQLite snapshot payload and reference index corruption', () => {
+  it('stores a text shared by snapshots and file names once and answers queries by JSON file only', () => {
     const database = store();
     const captured = record(database.root);
-    const snapshot = database.importSnapshot('example', files([captured]), {
-      kind: 'git',
+    const text = JSON.stringify({ rawName: 'model-b', hashes: [captured.id] });
+    const first = database.importSnapshot(
+      'example',
+      { 'notes.md': text },
+      { kind: 'git', revision: 'a' },
+    );
+    // Cited only from a file that is not JSON: no reference, no model.
+    expect(database.references(captured.id)).toEqual([]);
+    expect(database.snapshots({ model: 'model-b' })).toEqual([]);
+    const second = database.importSnapshot(
+      'example',
+      { 'a.json': text, 'b.json': text, 'notes.md': text },
+      { kind: 'git', revision: 'b' },
+    );
+    const sqlite = new DatabaseSync(database.dbPath, { readOnly: true });
+    expect(sqlite.prepare('SELECT COUNT(*) AS n FROM contents').get()).toEqual({
+      n: 1,
     });
-    const sqlite = new DatabaseSync(database.dbPath);
-    sqlite
-      .prepare('DELETE FROM snapshot_refs WHERE snapshot_id=?')
-      .run(snapshot);
-    expect(database.verify().issues).toContainEqual(
-      expect.objectContaining({ kind: 'snapshot-references' }),
-    );
-    sqlite
-      .prepare('UPDATE snapshots SET files=? WHERE id=?')
-      .run('{}', snapshot);
     sqlite.close();
-    expect(() => database.getSnapshot(snapshot)).toThrow(
-      'Corrupt stored snapshot',
+    expect(database.references(captured.id)).toEqual(
+      ['a.json', 'b.json'].map((file) => ({
+        snapshotId: second,
+        sourceId: 'example',
+        file,
+        pointer: '/hashes/0',
+        hash: captured.id,
+      })),
     );
-    expect(database.verify().issues).toContainEqual(
-      expect.objectContaining({ kind: 'corrupt-snapshot' }),
+    expect(
+      database.snapshots({ model: 'model-b' }).map(({ id }) => id),
+    ).toEqual([second]);
+    expect(database.getSnapshot(first).files).toEqual({ 'notes.md': text });
+    expect(database.verify().ok).toBe(true);
+    expect(() =>
+      database.importSnapshot(
+        'example',
+        { 'notes.md': '\ud800' },
+        { kind: 'git' },
+      ),
+    ).toThrow('not valid Unicode');
+  });
+
+  it('reports damage to a shared content for every snapshot that uses it', () => {
+    const database = store();
+    const captured = record(database.root);
+    const [first, second] = ['a', 'b'].map((revision) =>
+      database.importSnapshot('example', files([captured]), {
+        kind: 'git',
+        revision,
+      }),
     );
+    const cached = { cache: true, now: Date.parse('2026-11-01T00:00:00.000Z') };
+    expect(database.verify(cached).ok).toBe(true);
+    const sqlite = new DatabaseSync(database.dbPath);
+    const candidates =
+      "(SELECT content_id FROM snapshot_files WHERE file='candidates.json')";
+
+    // A write to the index alone leaves the snapshots readable.
+    sqlite.exec(`DELETE FROM content_models WHERE content_id IN ${candidates}`);
+    expect(database.verify(cached)).toMatchObject({
+      mode: 'incremental',
+      issues: [{ kind: 'content-index' }],
+    });
+    sqlite.exec(
+      `INSERT INTO content_models SELECT DISTINCT content_id,'model-a' FROM snapshot_files WHERE file='candidates.json'`,
+    );
+    expect(database.verify(cached).ok).toBe(true);
+
+    // SQL gives a content that was never indexed its first JSON name.
+    sqlite.exec(
+      `INSERT INTO snapshot_files SELECT snapshot_id,'extra.json',content_id FROM snapshot_files WHERE file='validation-report.md'`,
+    );
+    expect(database.verify(cached)).toMatchObject({
+      mode: 'incremental',
+      issues: expect.arrayContaining([
+        expect.objectContaining({ kind: 'content-index' }),
+      ]) as unknown,
+    });
+    sqlite.exec("DELETE FROM snapshot_files WHERE file='extra.json'");
+    expect(database.verify(cached).ok).toBe(true);
+
+    // Another text stored with its own correct hash and index passes the
+    // content check; the snapshot IDs still give it away.
+    const other = '{}';
+    sqlite.exec(`DELETE FROM content_models WHERE content_id IN ${candidates};
+      DELETE FROM content_hashes WHERE content_id IN ${candidates}`);
+    sqlite
+      .prepare(
+        `UPDATE contents SET hash=?,bytes=?,body=? WHERE id IN ${candidates}`,
+      )
+      .run(
+        `sha256:${createHash('sha256').update(other).digest('hex')}`,
+        other.length,
+        zstdCompressSync(other),
+      );
+    const swapped = database.verify(cached);
+    expect(swapped.mode).toBe('incremental');
+    expect(
+      swapped.issues.map(({ kind, snapshotId }) => [kind, snapshotId]),
+    ).toEqual([first, second].map((id) => ['corrupt-snapshot', id]));
+
+    sqlite.exec(`UPDATE contents SET body=x'00' WHERE id IN ${candidates}`);
+    sqlite.close();
+    expect(database.verify().issues.map(({ kind }) => kind)).toEqual([
+      'corrupt-content',
+      'corrupt-snapshot',
+      'corrupt-snapshot',
+    ]);
+    expect(() => database.getSnapshot(first!)).toThrow(
+      'Corrupt stored content',
+    );
+    // A new snapshot must not start to rely on the damaged copy.
+    expect(() =>
+      database.importSnapshot(
+        'example',
+        { 'candidates.json': other },
+        { kind: 'git' },
+      ),
+    ).toThrow('Corrupt stored content');
   });
 
   it('cached verify skips unchanged evidence but still catches edits', () => {
@@ -592,7 +704,7 @@ describe('EvidenceStore', () => {
     expect(database.verify(at(FULL_VERIFY_INTERVAL_MS + 7)).ok).toBe(true);
 
     sqlite
-      .prepare('UPDATE snapshots SET files=? WHERE id=?')
+      .prepare('UPDATE snapshots SET provenance=? WHERE id=?')
       .run('{}', snapshot);
     sqlite.close();
     const edited = database.verify(at(FULL_VERIFY_INTERVAL_MS + 8));
@@ -608,12 +720,15 @@ describe('EvidenceStore', () => {
     database.recordCapture(captured, { status: 200 });
     database.importSnapshot('example', files([captured]), { kind: 'git' });
     const sqlite = new DatabaseSync(database.dbPath);
-    expect(() => sqlite.exec('DELETE FROM snapshot_changes')).toThrow(
-      'snapshot change counters only grow',
-    );
-    expect(() => sqlite.exec('UPDATE snapshot_changes SET n=0')).toThrow(
-      'snapshot change counters only grow',
-    );
+    for (const counters of ['snapshot_changes', 'content_changes']) {
+      expect(() => sqlite.exec(`DELETE FROM ${counters}`)).toThrow('only grow');
+      expect(() => sqlite.exec(`UPDATE ${counters} SET n=0`)).toThrow(
+        'only grow',
+      );
+      expect(() =>
+        sqlite.exec(`REPLACE INTO ${counters} SELECT * FROM ${counters}`),
+      ).toThrow('only grow');
+    }
     sqlite.close();
   });
 
@@ -668,7 +783,7 @@ describe('EvidenceStore', () => {
     // trigger back changes the schema, so the next run is full.
     sqlite.exec('DROP TRIGGER snapshots_count_update');
     sqlite
-      .prepare('UPDATE snapshots SET files=? WHERE id=?')
+      .prepare('UPDATE snapshots SET provenance=? WHERE id=?')
       .run('{}', snapshot);
     sqlite.exec(definition);
     sqlite.close();

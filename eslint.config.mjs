@@ -24,7 +24,13 @@ export default tseslint.config(
   tseslint.configs.recommended,
   {
     files: ['packages/acquisition/src/**/*.ts'],
-    ignores: ['**/*.test.ts', '**/safe-network.ts', '**/safe-archive.ts'],
+    ignores: [
+      '**/*.test.ts',
+      '**/safe-network.ts',
+      '**/safe-archive.ts',
+      // Compresses the store's own texts, never downloaded archives.
+      '**/evidence-contents.ts',
+    ],
     rules: {
       'no-restricted-globals': [
         'error',

@@ -81,7 +81,7 @@ pnpm worktree:setup <worktree 路徑>
 
 命令先在 worktree 安裝依賴並編譯 packages，再從主目錄把 `artifacts/sha256` 與 `artifacts/research` 以硬連結帶入（缺少時證據庫回報 missing blob；符號連結會被證據庫以 `Path escapes root through a symlink` 拒絕），最後執行 `pnpm evidence init --no-scan`，由 worktree 自己的來源快照建立一個小的證據庫。來源命令與 `pnpm data:release` 只需要這些；第一次離線物化沒有快取，會完整解析一次。worktree 與主目錄須在同一個檔案系統；已設定過或 `artifacts/` 是符號連結時命令會停止並說明原因。
 
-主目錄證據庫的採集歷史超過 10 GB，複製加檢查約 10 分鐘，所以預設不帶。要在 worktree 查詢舊的 capture 或 snapshot 時才加 `--with-history`（完整備份 `pnpm evidence backup` 一律在主目錄執行，worktree 的證據庫不含歷史）：命令以 SQLite 備份複製 `artifacts/evidence/store.sqlite`（不可硬連結：兩個 checkout 各自的 WAL 會寫壞同一個檔案）。證據庫 schema 只能升級，worktree 的程式不支援主目錄證據庫的 schema 時這個選項會拒絕執行，所以 worktree 要從目前的 main 建立。
+來源作業用不到主目錄證據庫的採集歷史，完整檢查它也要數分鐘，所以預設不帶。要在 worktree 查詢舊的 capture 或 snapshot 時才加 `--with-history`（完整備份 `pnpm evidence backup` 一律在主目錄執行，worktree 的證據庫不含歷史）：命令以 SQLite 備份複製 `artifacts/evidence/store-v4.sqlite`（不可硬連結：兩個 checkout 各自的 WAL 會寫壞同一個檔案）。worktree 的程式與主目錄證據庫的 schema 不同時這個選項會拒絕執行，所以 worktree 要從目前的 main 建立。
 
 Linux 瀏覽器測試首次執行前，安裝 Chromium 與系統函式庫；系統套件安裝可能要求 sudo 密碼：
 
