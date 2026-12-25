@@ -13,6 +13,8 @@ export default tseslint.config(
       'apps/bench/next-env.d.ts',
       'artifacts/**',
       'tmp/**',
+      // Agent worktrees: whole checkouts of other branches.
+      '.claude/worktrees/**',
       // Verbatim copies of artifacts entries; linting third-party bytes
       // reports thousands of findings about code this repository does not own.
       'packages/acquisition/test-fixtures/**',
