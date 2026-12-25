@@ -3,14 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "default": "./dist/index.js"
-    }
-  },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
     "materialize:snapshots": "tsx src/materialize-snapshots.ts",
     "check:replay": "tsx src/materialize-snapshots.ts --check",
     "materialize:costs": "tsx src/process-source-command.ts artificial-analysis,deepswe,livebench,frontier-code,openai-releases,anthropic-releases src/materialize-costs.ts",

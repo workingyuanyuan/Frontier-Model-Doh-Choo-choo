@@ -60,7 +60,7 @@ pnpm install --frozen-lockfile
 
 ```bash
 pnpm install --frozen-lockfile
-pnpm --filter './packages/*' build   # pnpm evidence 需要兩個 package 的 dist/
+pnpm --filter './packages/*' build   # pnpm evidence 需要 benchmark-data 的 dist/
 pnpm evidence seed-import --directory <種子包目錄>
 pnpm exec playwright install --with-deps chromium
 pnpm data:release
