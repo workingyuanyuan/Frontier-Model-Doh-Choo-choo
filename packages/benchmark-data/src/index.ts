@@ -1419,44 +1419,23 @@ type LeaderboardEntry = z.infer<
   typeof ProductVersionSchema
 >['presets'][number]['leaderboard'][number];
 
-export interface ScoreProfilesOptions {
-  /**
-   * Restrict scoring to these benchmarks.
-   *
-   * Ruling R1: the selected display set is the scoring basis, not merely an
-   * eligibility gate. Filtering here rather than at the dimension map also
-   * keeps `evidenceResultIds` honest -- a detail panel must not cite a result
-   * that did not enter the score.
-   *
-   * Omitted means every benchmark, which is the pre-R1 behaviour and is still
-   * what a preset-less caller wants.
-   */
-  benchmarkIds?: ReadonlySet<string> | undefined;
-}
-
+/**
+ * Ruling R1: the selected display set is the scoring basis, not merely an
+ * eligibility gate. Filtering to `benchmarkIds` here rather than at the
+ * dimension map also keeps `evidenceResultIds` honest -- a detail panel must
+ * not cite a result that did not enter the score.
+ */
 export const scoreProfiles = (
   results: CandidateResult[],
   benchmarkDimensions: ReadonlyMap<string, DimensionId>,
-  options: ScoreProfilesOptions = {},
+  benchmarkIds: ReadonlySet<string>,
 ): LeaderboardEntry[] => {
-  const { benchmarkIds } = options;
-  const scoped =
-    benchmarkIds === undefined
-      ? results
-      : results.filter(({ benchmarkId }) => benchmarkIds.has(benchmarkId));
-  const selected = selectCurrentResults(scoped);
+  const selected = selectCurrentResults(
+    results.filter(({ benchmarkId }) => benchmarkIds.has(benchmarkId)),
+  );
   const byProfile = groupBy(selected, ({ model }) => model.profileId as string);
-  const activeBenchmarkIds =
-    benchmarkIds ??
-    new Set(
-      selected
-        .filter(({ normalizedScore }) => normalizedScore !== null)
-        .map(({ benchmarkId }) => benchmarkId),
-    );
   const activeDimensions = CATALOG_DIMENSION_IDS.filter((dimension) =>
-    [...activeBenchmarkIds].some(
-      (id) => benchmarkDimensions.get(id) === dimension,
-    ),
+    [...benchmarkIds].some((id) => benchmarkDimensions.get(id) === dimension),
   );
 
   const entries = [...byProfile.entries()].map(
@@ -1736,9 +1715,7 @@ export const buildProduct = (input: ProductInput): ProductVersion => {
         );
       }),
       input.benchmarkDimensions,
-      {
-        benchmarkIds: new Set(preset.benchmarkIds),
-      },
+      new Set(preset.benchmarkIds),
     ),
   }));
   const defaultPreset = presets.find(

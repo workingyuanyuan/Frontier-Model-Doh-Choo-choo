@@ -118,6 +118,7 @@ describe('scoreProfiles', () => {
     const scored = scoreProfiles(
       [makeCandidate({ normalizedScore: null })],
       new Map([['terminal-bench-2-1', 'coding']]),
+      new Set(['terminal-bench-2-1']),
     );
 
     expect(scored[0]?.overallScore).toBeNull();
@@ -147,6 +148,7 @@ describe('scoreProfiles', () => {
         ['reason-two', 'reasoning'],
         ['comprehension-one', 'comprehension'],
       ]),
+      new Set(['reason-one', 'reason-two', 'comprehension-one']),
     );
     expect(scored[0]!.dimensions).toEqual([
       { dimension: 'reasoning', score: 80, componentCount: 2 },
@@ -170,6 +172,7 @@ describe('scoreProfiles', () => {
     const scored = scoreProfiles(
       [first, second],
       new Map([['same-design', 'knowledge']]),
+      new Set(['same-design']),
     );
     expect(scored[0]!.dimensions).toEqual([
       { dimension: 'knowledge', score: 50, componentCount: 1 },
@@ -182,12 +185,10 @@ describe('scoreProfiles', () => {
       makeCandidate({ benchmarkId: 'writing', normalizedScore: 75 }),
     ];
     const mapping = new Map([['writing', 'language' as const]]);
-    expect(scoreProfiles(candidates, mapping)[0]!.dimensions).toEqual([
-      { dimension: 'language', score: 75, componentCount: 1 },
-    ]);
     expect(
-      scoreProfiles(candidates, mapping, { benchmarkIds: new Set() }),
-    ).toEqual([]);
+      scoreProfiles(candidates, mapping, new Set(['writing']))[0]!.dimensions,
+    ).toEqual([{ dimension: 'language', score: 75, componentCount: 1 }]);
+    expect(scoreProfiles(candidates, mapping, new Set())).toEqual([]);
   });
 });
 
