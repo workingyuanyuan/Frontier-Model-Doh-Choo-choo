@@ -1,9 +1,6 @@
 /* Leaderboard layout and controls. Kept separate from the page-wide styles so
    table interaction changes remain local to the leaderboard feature. */
 
-.comparison-summary {
-  padding: 0 1.5rem;
-}
 .common-benchmark-panel {
   margin: 1.5rem 0 0;
   padding: 1.5rem;
@@ -104,8 +101,7 @@
   box-shadow: inset 0.0625rem 0 var(--line-strong);
 }
 
-.leaderboard-table tbody tr[data-ranked-row]:hover,
-.leaderboard-table tbody tr[data-ranked-row].is-selected {
+.leaderboard-table tbody tr[data-ranked-row]:hover {
   background: var(--surface-selected);
 }
 
@@ -116,8 +112,7 @@
   padding: 0.75rem 1rem;
 }
 
-.leaderboard-expansion-row,
-.leaderboard-table tbody tr.leaderboard-expansion-row:hover {
+.leaderboard-expansion-row {
   background: var(--surface-subtle);
 }
 
