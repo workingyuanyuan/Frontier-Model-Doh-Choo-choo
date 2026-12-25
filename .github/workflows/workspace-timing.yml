@@ -1,17 +1,10 @@
 name: Workspace integration timing
 
+# Runs the workspace tests 30 times to profile them, for about seven runner
+# minutes. It gates nothing: CI already runs the same tests, with the same time
+# budget, on every pull request. Start it by hand on the branch under study.
 on:
   workflow_dispatch:
-  pull_request:
-    paths:
-      - 'packages/benchmark-data/**'
-      - 'data/**'
-      - 'scripts/measure-workspace-tests.mjs'
-      - '.github/workflows/workspace-timing.yml'
-      - 'package.json'
-      - 'pnpm-lock.yaml'
-      - 'pnpm-workspace.yaml'
-      - 'turbo.json'
 
 permissions:
   contents: read
