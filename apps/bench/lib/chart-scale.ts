@@ -31,7 +31,6 @@ function getPrecision(step: number, min: number): number {
  * Computes a dynamic chart domain and round tick values based on plotted data values.
  *
  * Ensures:
- * - A small padding beyond the data range so edge points are not flush with axis borders
  * - Snapped round min/max and tick values (no fractional noise like 61.37)
  * - 4 to 6 clean ticks
  * - Safe behavior for degenerate inputs: empty array, single value, identical values, non-finites
