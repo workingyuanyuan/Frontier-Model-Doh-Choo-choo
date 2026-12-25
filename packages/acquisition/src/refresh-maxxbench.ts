@@ -1,5 +1,6 @@
 import { mkdir, writeFile } from 'node:fs/promises';
-import { join, resolve } from 'node:path';
+import { join } from 'node:path';
+import { integerOption, rootArgument } from './cli-options.js';
 import {
   SourceManifestSchema,
   deterministicJson,
@@ -8,25 +9,14 @@ import {
   MAXXBENCH_PAGE_URL,
   materializeMaxxBench,
 } from './maxxbench-materializer.js';
-import {
-  captureArtifact,
-  getWorkspaceRoot,
-  writeMetadataJson,
-} from './refresh-utils.js';
+import { captureArtifact, writeMetadataJson } from './refresh-utils.js';
 
 async function main() {
-  const args = process.argv.slice(2);
-  const root = resolve(
-    args.find((arg) => !arg.startsWith('--')) ?? getWorkspaceRoot(),
+  const root = rootArgument();
+  const visualRowCount = integerOption(
+    '--visual-row-count',
+    'rendered MaxxBench rows',
   );
-  const visualRowCount = Number(
-    args.find((arg) => arg.startsWith('--visual-row-count='))?.split('=')[1],
-  );
-  if (!Number.isInteger(visualRowCount) || visualRowCount <= 0) {
-    throw new Error(
-      'A verified --visual-row-count=<positive integer> is required',
-    );
-  }
   const observedAt = new Date().toISOString();
   const page = await captureArtifact({
     root,
