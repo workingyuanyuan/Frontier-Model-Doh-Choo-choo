@@ -8,6 +8,7 @@ import {
   CandidateResultSchema,
   CostRecordSchema,
   MINIMAL_BESIDE_LOW_EXCLUSION_REASON,
+  UNKNOWN_PROFILE,
   type CandidateResult,
   type CostRecord,
 } from '@llm-bench/benchmark-data';
@@ -654,12 +655,9 @@ function materializeBoard(
 
     const model = { rawName: row.model, canonicalModelId, profileId };
     const profile = {
+      ...UNKNOWN_PROFILE,
       effort: effort.effort,
-      thinking: null,
-      tools: null,
       harness: 'Zapier API mode',
-      contextWindowTokens: null,
-      quantization: null,
       attempts: board.attempts,
     };
     const rowSlug = `${slugify(row.model)}-rank-${row.rank}`;
