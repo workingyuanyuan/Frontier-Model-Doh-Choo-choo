@@ -132,7 +132,6 @@ export interface MaterializeFrontierCode20Result {
   modelsWithMultipleEfforts: number;
   unresolvedModels: string[];
   hiddenModels: string[];
-  topTen: FrontierCodeTopTenRow[];
   topTenMatches: number;
   topTenMismatches: string[];
 }
@@ -729,7 +728,6 @@ export function materializeFrontierCode20(
     ).length,
     unresolvedModels: built.unresolvedModels,
     hiddenModels: hidden,
-    topTen,
     topTenMatches: topTen.length - topTenMismatches.length,
     topTenMismatches,
   };
