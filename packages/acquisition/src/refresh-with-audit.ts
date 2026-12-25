@@ -43,10 +43,13 @@ export const refreshWithAudit = async (
   if (sourceIds.length === 0)
     throw new Error('At least one source ID is required');
   const root = refreshRoot(script, args);
-  const previousSnapshots = await readSourceSnapshots(root, sourceIds, true);
-  return runSourceCommand(root, sourceIds, async () => {
+  return runSourceCommand(root, sourceIds, async (recordOutput) => {
+    // Read once the store is open: opening it settles an interrupted refresh,
+    // whose leftovers are not the previous version.
+    const previousSnapshots = await readSourceSnapshots(root, sourceIds, true);
     const result = await runSourceScript(script, args);
     if (result.code !== 0 || result.signal) return result;
+    recordOutput();
     const audit = await monitorSources({ root, sourceIds, previousSnapshots });
     console.log(`Source change report: ${audit.reportPath}`);
     console.log(

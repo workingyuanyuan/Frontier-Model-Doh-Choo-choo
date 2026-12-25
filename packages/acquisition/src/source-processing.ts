@@ -46,7 +46,9 @@ const recordCaptureFailure = (
   status?: number,
 ): void => {
   try {
-    const store = new EvidenceStore(context.root);
+    const store = new EvidenceStore(context.root, undefined, {
+      recover: false,
+    });
     try {
       store.recordFailure({
         sourceId: context.sourceId,
@@ -122,7 +124,7 @@ export const recordCapturedEvidence = (
   response?: { status?: number; headers?: Record<string, string> },
 ): void => {
   try {
-    const store = new EvidenceStore(root);
+    const store = new EvidenceStore(root, undefined, { recover: false });
     try {
       store.recordCapture(record, response);
     } finally {

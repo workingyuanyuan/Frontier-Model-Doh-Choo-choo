@@ -28,6 +28,19 @@ const COMMANDS = [
   'seed-export',
   'seed-import',
 ] as const;
+/** These never touch `data/sources`, so they leave an interrupted update alone. */
+const READ_ONLY = new Set([
+  'find',
+  'captures',
+  'failures',
+  'snapshots',
+  'diff',
+  'references',
+  'verify',
+  'read',
+  'raw',
+  'backup',
+]);
 const ALLOWED = new Set([
   'root',
   'db',
@@ -50,7 +63,10 @@ const ALLOWED = new Set([
   'length',
   'directory',
   'full',
+  'keep-files',
+  'restore-baseline',
 ]);
+const FLAGS = ['history', 'no-scan', 'full', 'keep-files', 'restore-baseline'];
 
 export function parseEvidenceArguments(args: string[]) {
   const tokens = args.filter((arg) => arg !== '--');
@@ -63,7 +79,7 @@ export function parseEvidenceArguments(args: string[]) {
       throw new Error(`Unknown option: ${token}`);
     const name = match[1]!;
     if (name in options) throw new Error(`Duplicate option: --${name}`);
-    if (['history', 'no-scan', 'full'].includes(name)) {
+    if (FLAGS.includes(name)) {
       if (match[2] !== undefined) throw new Error(`--${name} takes no value`);
       options[name] = 'true';
     } else {
@@ -176,8 +192,20 @@ export function runEvidenceCommand(args: string[]): {
     if (db) throw new Error('upgrade converts the default store; use --root');
     return { value: upgradeEvidenceStore(root), code: 0 };
   }
-  const store = new EvidenceStore(root, db);
+  const keep = options['keep-files'] === 'true';
+  const restore = options['restore-baseline'] === 'true';
+  if ((keep || restore) && command !== 'recover')
+    throw new Error('--keep-files and --restore-baseline belong to recover');
+  if (keep && restore)
+    throw new Error('Choose one of --keep-files and --restore-baseline');
+  const readOnly = READ_ONLY.has(command);
+  const store = new EvidenceStore(root, db, {
+    recover: !readOnly && command !== 'recover',
+  });
   try {
+    // `verify` reports these as issues.
+    if (readOnly && command !== 'verify')
+      for (const message of store.interruptions()) console.error(message);
     const page = <T>(rows: T[]) => ({
       items: rows.slice(0, limit),
       offset,
@@ -199,6 +227,12 @@ export function runEvidenceCommand(args: string[]): {
           : {}),
       });
       return { value, code: value.verification.ok ? 0 : 2 };
+    }
+    if (command === 'recover') {
+      store.recoverSourceUpdates(
+        keep ? 'keep' : restore ? 'restore' : undefined,
+      );
+      store.recoverExports();
     }
     if (command === 'verify' || command === 'recover') {
       // `verify` reuses what the last passing check proved unchanged;

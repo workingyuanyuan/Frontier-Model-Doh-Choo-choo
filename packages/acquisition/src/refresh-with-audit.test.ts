@@ -13,8 +13,8 @@ vi.mock('./process-source-command.js', () => ({
   runSourceCommand: (
     _root: string,
     _sources: string[],
-    run: () => Promise<unknown>,
-  ) => run(),
+    run: (recordOutput: () => void) => Promise<unknown>,
+  ) => run(() => {}),
 }));
 vi.mock('./refresh-utils.js', () => ({
   getWorkspaceRoot: () => resolve('workspace'),
@@ -68,7 +68,14 @@ describe('refresh with source audit', () => {
     );
     expect(mocks.spawn).toHaveBeenCalledWith(
       process.execPath,
-      ['--import', 'tsx', 'src/refresh-vendor-releases.ts', ...args],
+      [
+        '--import',
+        expect.stringContaining('ppid'),
+        '--import',
+        'tsx',
+        'src/refresh-vendor-releases.ts',
+        ...args,
+      ],
       { stdio: 'inherit' },
     );
     expect(mocks.readSourceSnapshots.mock.invocationCallOrder[0]).toBeLessThan(

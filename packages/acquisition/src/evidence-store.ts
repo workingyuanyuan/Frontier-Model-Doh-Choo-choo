@@ -139,6 +139,27 @@ interface BackupManifest {
   unknown: Array<{ hash: string; path: string }>;
 }
 
+/** The files a source had when an update began, and what the update wrote. */
+interface SourceBaseline {
+  exists: boolean;
+  /** Path to base64 contents. */
+  files: Record<string, string>;
+  currentSnapshotId?: string | null;
+  /** Path to digest, once `recordSourceUpdateOutput` ran. */
+  written?: Record<string, string>;
+}
+interface SourceUpdate {
+  id: string;
+  baselines: Record<string, SourceBaseline>;
+}
+export interface EvidenceStoreOptions {
+  /**
+   * Settle what a dead process left behind, which can rewrite `data/sources`.
+   * Turn it off where the caller only reads or records evidence.
+   */
+  recover?: boolean;
+}
+
 const SCHEMA_VERSION = 4;
 /**
  * Each schema has its own file. Replacing a database file that another session
@@ -147,6 +168,10 @@ const SCHEMA_VERSION = 4;
 export const STORE_PATH = `artifacts/evidence/store-v${SCHEMA_VERSION}.sqlite`;
 /** Schemas 1 to 3; `pnpm evidence upgrade` converts it. */
 export const OLD_STORE_PATH = 'artifacts/evidence/store.sqlite';
+/** Where `recover --restore-baseline` puts copies of the files it replaces. */
+const REPLACED_PATH = 'artifacts/evidence/replaced';
+/** A file the store was still writing when its process died. */
+const STORE_TEMPORARY = /\.evidence-[0-9a-f-]{36}\.tmp$/u;
 const VERIFY_CACHE_VERSION = 4;
 /**
  * Every SQL write to the rows a snapshot or content check reads bumps that
@@ -310,6 +335,15 @@ const sourceName = (sourceId: string): string => {
     throw new Error(`Invalid source ID: ${sourceId}`);
   return sourceId;
 };
+const listFiles = (
+  files: Array<{ sourceId: string; file: string }>,
+): string => {
+  const shown = files
+    .slice(0, 10)
+    .map(({ sourceId, file }) => `data/sources/${sourceId}/${file}`)
+    .join(', ');
+  return files.length > 10 ? `${shown} and ${files.length - 10} more` : shown;
+};
 export const embeddedRecords = (
   files: Record<string, string>,
 ): EvidenceRecord[] => {
@@ -368,7 +402,11 @@ export class EvidenceStore {
     { signature: string; hash: string }
   >();
 
-  constructor(root: string, dbPath?: string) {
+  constructor(
+    root: string,
+    dbPath?: string,
+    { recover = true }: EvidenceStoreOptions = {},
+  ) {
     this.root = resolve(root);
     mkdirSync(this.root, { recursive: true });
     this.dbPath = dbPath
@@ -388,8 +426,10 @@ export class EvidenceStore {
         'PRAGMA foreign_keys=ON; PRAGMA busy_timeout=15000; PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL;',
       );
       this.migrate();
-      this.recoverSourceUpdates();
-      this.recoverExports();
+      if (recover) {
+        this.recoverSourceUpdates();
+        this.recoverExports();
+      }
     } catch (error) {
       this.db.close();
       throw error;
@@ -1329,6 +1369,12 @@ export class EvidenceStore {
     } finally {
       this.db.exec('COMMIT');
     }
+    // A failed check here says nothing about the stored bytes, so it leaves the
+    // cache alone.
+    const interruptions = this.interruptions().map((message) => ({
+      kind: 'interrupted' as const,
+      message,
+    }));
     // Only a passing check may vouch for what the next run skips, and a
     // failing one withdraws the old cache so the next run checks everything.
     if (options.cache && issues.length > 0)
@@ -1349,10 +1395,10 @@ export class EvidenceStore {
       renameSync(temporary, this.verifyCachePath);
     }
     return {
-      ok: issues.length === 0,
+      ok: issues.length + interruptions.length === 0,
       mode: cache ? 'incremental' : 'full',
       ...counts,
-      issues,
+      issues: [...issues, ...interruptions],
     };
   }
 
@@ -1398,23 +1444,31 @@ export class EvidenceStore {
       .all(...args) as unknown as ReturnType<EvidenceStore['failures']>;
   }
 
-  private ownerIdentity(pid: number): string {
+  /** When the process started, or null where `/proc` does not say. */
+  private startTime(pid: number): string | null {
     try {
       const stat = readFileSync(`/proc/${pid}/stat`, 'utf8');
-      return (
-        stat.slice(stat.lastIndexOf(')') + 2).split(' ')[19] ?? String(pid)
-      );
+      return stat.slice(stat.lastIndexOf(')') + 2).split(' ')[19] ?? null;
     } catch {
-      return String(pid);
+      return null;
     }
   }
+  private ownerIdentity(pid: number): string {
+    return this.startTime(pid) ?? String(pid);
+  }
   private ownerAlive(pid: number, identity: string): boolean {
+    let otherUser = false;
     try {
       process.kill(pid, 0);
-      return this.ownerIdentity(pid) === identity;
     } catch (error) {
-      return (error as NodeJS.ErrnoException).code === 'EPERM';
+      // EPERM: the PID exists under another user, perhaps reused after a reboot.
+      if ((error as NodeJS.ErrnoException).code !== 'EPERM') return false;
+      otherUser = true;
     }
+    const started = this.startTime(pid);
+    return started === null
+      ? otherUser || identity === String(pid)
+      : started === identity;
   }
   private sourceFiles(sourceId: string): {
     exists: boolean;
@@ -1483,26 +1537,52 @@ export class EvidenceStore {
     if (!Number(result.changes))
       throw new Error(`Unknown pending source update: ${id}`);
   }
-  abortSourceUpdate(id: string): void {
-    this.transaction(() => this.rollbackSourceUpdate(id));
+  /**
+   * Journal what this update wrote, so that a later recovery can tell it from
+   * files that someone else changed. Without `outputs`, reads the disk.
+   */
+  recordSourceUpdateOutput(
+    id: string,
+    outputs?: ReadonlyMap<string, Record<string, string>>,
+  ): void {
+    this.transaction(() => {
+      const baselines = this.pendingBaselines(id);
+      if (!baselines) throw new Error(`Unknown pending source update: ${id}`);
+      for (const [sourceId, baseline] of Object.entries(baselines))
+        baseline.written = Object.fromEntries(
+          Object.entries(
+            outputs
+              ? (outputs.get(sourceId) ?? {})
+              : this.sourceFiles(sourceId).files,
+          ).map(([file, contents]) => [
+            file,
+            digest(Buffer.from(contents, outputs ? 'utf8' : 'base64')),
+          ]),
+        );
+      this.db
+        .prepare('UPDATE source_updates SET baselines=? WHERE id=?')
+        .run(canonical(baselines), id);
+    });
   }
-  private rollbackSourceUpdate(id: string): void {
+  abortSourceUpdate(id: string): void {
+    this.transaction(() => {
+      const baselines = this.pendingBaselines(id);
+      if (baselines) this.settleSourceUpdate({ id, baselines }, 'restore');
+    });
+  }
+  private pendingBaselines(id: string): SourceUpdate['baselines'] | null {
     const row = this.db
       .prepare(
         "SELECT baselines FROM source_updates WHERE id=? AND state='pending'",
       )
       .get(id) as { baselines: string } | undefined;
-    if (!row) return;
-    const baselines = parse<
-      Record<
-        string,
-        {
-          exists: boolean;
-          files: Record<string, string>;
-          currentSnapshotId?: string | null;
-        }
-      >
-    >(row.baselines);
+    return row ? parse(row.baselines) : null;
+  }
+  /** Ends a pending update; the only way out besides `completeSourceUpdate`. */
+  private settleSourceUpdate(
+    { id, baselines }: SourceUpdate,
+    files: 'restore' | 'keep',
+  ): void {
     for (const [sourceId, baseline] of Object.entries(baselines)) {
       const directory = inside(
         this.root,
@@ -1519,15 +1599,21 @@ export class EvidenceStore {
         this.db
           .prepare('DELETE FROM current_snapshots WHERE source_id=?')
           .run(sourceId);
+      if (files === 'keep') continue;
       // The durable baseline remains pending until every original file and directory is restored.
       rmSync(directory, { recursive: true, force: true });
       if (baseline.exists) {
         mkdirSync(directory, { recursive: true });
-        for (const [file, bytes] of Object.entries(baseline.files))
-          durableWrite(
-            inside(this.root, `data/sources/${sourceId}/${safeRelative(file)}`),
-            Buffer.from(bytes, 'base64'),
+        for (const [file, bytes] of Object.entries(baseline.files)) {
+          const target = inside(
+            this.root,
+            `data/sources/${sourceId}/${safeRelative(file)}`,
           );
+          // A half-written file would look like someone else's change.
+          const temporary = `${target}.evidence-${randomUUID()}.tmp`;
+          durableWrite(temporary, Buffer.from(bytes, 'base64'));
+          renameSync(temporary, target);
+        }
         syncPath(directory);
       }
       if (existsSync(dirname(directory))) syncPath(dirname(directory));
@@ -1538,24 +1624,101 @@ export class EvidenceStore {
       )
       .run(id);
   }
-  recoverSourceUpdates(): number {
+  /** Pending updates whose process is gone. */
+  private interruptedUpdates(): SourceUpdate[] {
+    const rows = this.db
+      .prepare(
+        "SELECT id,owner_pid,owner_identity FROM source_updates WHERE state='pending' ORDER BY rowid",
+      )
+      .all() as unknown as Array<{
+      id: string;
+      owner_pid: number;
+      owner_identity: string;
+    }>;
+    return rows
+      .filter((row) => !this.ownerAlive(row.owner_pid, row.owner_identity))
+      .map(({ id }) => ({ id, baselines: this.pendingBaselines(id) ?? {} }));
+  }
+  /** What waits for `pnpm evidence recover`, for commands that only read. */
+  interruptions(): string[] {
+    const exports = this.db
+      .prepare(
+        // An update's exports are settled with it, and a live one is still writing.
+        "SELECT destination FROM export_journal e JOIN snapshots s ON s.id=e.snapshot_id WHERE e.state='pending' AND s.source_id NOT IN (SELECT b.key FROM source_updates u,json_each(u.baselines) b WHERE u.state='pending') ORDER BY e.rowid",
+      )
+      .all() as unknown as Array<{ destination: string }>;
+    return [
+      ...this.interruptedUpdates().map(
+        ({ baselines }) =>
+          `An interrupted update of data/sources (${Object.keys(baselines).join(', ')}) is not settled: run \`pnpm evidence recover\``,
+      ),
+      ...exports.map(
+        ({ destination }) =>
+          `An export to ${destination} is not finished: run \`pnpm evidence recover\``,
+      ),
+    ];
+  }
+  /** How the files on disk differ from the baseline. */
+  private changedFiles({ baselines }: SourceUpdate): Array<{
+    sourceId: string;
+    file: string;
+    /** `own`: the update itself wrote it. */
+    now: 'missing' | 'own' | 'unknown';
+  }> {
+    return Object.entries(baselines).flatMap(([sourceId, baseline]) => {
+      const { files } = this.sourceFiles(sourceId);
+      return [
+        ...new Set([...Object.keys(baseline.files), ...Object.keys(files)]),
+      ]
+        .filter((file) => files[file] !== baseline.files[file])
+        .map((file) => {
+          const bytes = files[file];
+          if (bytes === undefined)
+            return { sourceId, file, now: 'missing' as const };
+          const own =
+            STORE_TEMPORARY.test(file) ||
+            baseline.written?.[file] === digest(Buffer.from(bytes, 'base64'));
+          return { sourceId, file, now: own ? 'own' : 'unknown' } as const;
+        });
+    });
+  }
+  /**
+   * Settles updates whose process died. By itself it puts a baseline back only
+   * over files that the update wrote: any other content (a pull, a hand edit, a
+   * script cut off while writing) stops it until the caller chooses. `keep`
+   * leaves `data/sources` as it is; `restore` first copies the files it
+   * replaces.
+   */
+  recoverSourceUpdates(choice?: 'keep' | 'restore'): number {
     return this.transaction(() => {
-      const updates = this.db
-        .prepare(
-          "SELECT id,owner_pid,owner_identity FROM source_updates WHERE state='pending' ORDER BY rowid",
-        )
-        .all() as unknown as Array<{
-        id: string;
-        owner_pid: number;
-        owner_identity: string;
-      }>;
-      let recovered = 0;
+      const updates = this.interruptedUpdates();
+      // Look at every update before changing any file.
+      const changed =
+        choice === 'keep'
+          ? []
+          : updates.flatMap((update) => this.changedFiles(update));
+      const unknown = changed.filter(({ now }) => now === 'unknown');
+      if (!choice && unknown.length > 0)
+        throw new Error(
+          `A source update was interrupted, and these files are neither its baseline nor its output: ${listFiles(unknown)}. Nothing was changed. Run \`pnpm evidence recover --keep-files\` to keep data/sources as it is now, or \`pnpm evidence recover --restore-baseline\` to put back the files from before that update (the current ones are first copied to ${REPLACED_PATH})`,
+        );
+      const present = changed.filter(({ now }) => now !== 'missing');
+      if (choice === 'restore' && present.length > 0) {
+        const copies = `${REPLACED_PATH}/${new Date().toISOString().replaceAll(':', '-')}`;
+        for (const { sourceId, file } of present)
+          durableCopy(
+            inside(this.root, `data/sources/${sourceId}/${file}`),
+            inside(this.root, `${copies}/${sourceId}/${file}`),
+          );
+        console.error(`Copied the current files to ${copies}`);
+      }
       for (const update of updates)
-        if (!this.ownerAlive(update.owner_pid, update.owner_identity)) {
-          this.rollbackSourceUpdate(update.id);
-          recovered++;
-        }
-      return recovered;
+        this.settleSourceUpdate(update, choice ?? 'restore');
+      if (changed.length > 0)
+        console.error(
+          `Restored the files from before an interrupted update: ${[...new Set(changed.map(({ sourceId }) => `data/sources/${sourceId}`))].join(', ')}`,
+        );
+      return updates.length;
     });
   }
 
@@ -1706,8 +1869,20 @@ export class EvidenceStore {
     durableCopy(backupDbPath, `${targetDb}.restore.tmp`);
     renameSync(`${targetDb}.restore.tmp`, targetDb);
     syncPath(dirname(targetDb));
-    const store = new EvidenceStore(targetRoot, targetDb);
+    const store = new EvidenceStore(targetRoot, targetDb, { recover: false });
     try {
+      // An update that was running during the backup belongs to that checkout.
+      store.transaction(() => {
+        const rows = store.db
+          .prepare("SELECT id FROM source_updates WHERE state='pending'")
+          .all() as unknown as Array<{ id: string }>;
+        for (const { id } of rows)
+          store.settleSourceUpdate(
+            { id, baselines: store.pendingBaselines(id) ?? {} },
+            'keep',
+          );
+      });
+      store.recoverExports();
       const current = store.db
         .prepare('SELECT snapshot_id FROM current_snapshots ORDER BY source_id')
         .all() as unknown as Array<{ snapshot_id: string }>;

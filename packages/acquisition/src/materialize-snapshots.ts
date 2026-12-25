@@ -988,6 +988,7 @@ function rebuildSnapshots(
           revision,
         }),
       );
+      store.recordSourceUpdateOutput(updateToken!, outputFiles);
       for (const id of snapshots) store.exportSnapshot(id);
       store.completeSourceUpdate(updateToken!);
       updateToken = undefined;

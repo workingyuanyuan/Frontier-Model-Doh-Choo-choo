@@ -8,6 +8,7 @@ import { captureArtifact } from './refresh-utils.js';
 import { acquisitionClient } from './safe-network.js';
 import { processSource, type ProcessingStats } from './source-processing.js';
 import { runSourceCommand } from './process-source-command.js';
+import { finishCancelled, runSourceScript } from './source-script.js';
 
 const roots: string[] = [];
 const temporaryRoot = async () => {
@@ -178,5 +179,49 @@ describe('durable source processing', () => {
       store.close();
     }
     expect(await readFile(path, 'utf8')).toBe('[4]');
+  });
+
+  it('stops the script and restores its files when the command is cancelled', async () => {
+    const root = await temporaryRoot();
+    const directory = join(root, 'data/sources/example');
+    await mkdir(directory, { recursive: true });
+    const path = join(directory, 'candidates.json');
+    await writeFile(path, '[1]');
+    const script = join(root, 'script.mjs');
+    await writeFile(
+      script,
+      `import { writeFileSync } from 'node:fs';
+// Finishing by itself does not undo the cancellation.
+process.on('SIGTERM', () => process.exit(0));
+writeFileSync(${JSON.stringify(path)}, '[2]');
+setInterval(() => {}, 1000);`,
+    );
+    const before = new Set(process.listeners('SIGTERM'));
+    const running = runSourceCommand(root, ['example'], () =>
+      runSourceScript(script, []),
+    );
+    await vi.waitFor(
+      async () => expect(await readFile(path, 'utf8')).toBe('[2]'),
+      { timeout: 10_000 },
+    );
+    // Not a real signal: the test runner has handlers of its own.
+    for (const listener of process.listeners('SIGTERM'))
+      if (!before.has(listener))
+        (listener as (signal: NodeJS.Signals) => void)('SIGTERM');
+    expect((await running).signal).toBe('SIGTERM');
+    expect(await readFile(path, 'utf8')).toBe('[1]');
+    expect(process.listeners('SIGTERM')).toHaveLength(before.size);
+  });
+
+  it('lets the signals that follow a cancellation pass before it cleans up', async () => {
+    const before = process.listenerCount('SIGTERM');
+    const cleanup = vi.fn();
+    const finished = finishCancelled(cleanup);
+    // pnpm and tsx send these; nothing may be killed or blocked by them.
+    expect(process.listenerCount('SIGTERM')).toBe(before + 1);
+    expect(cleanup).not.toHaveBeenCalled();
+    await finished;
+    expect(cleanup).toHaveBeenCalledOnce();
+    expect(process.listenerCount('SIGTERM')).toBe(before);
   });
 });
