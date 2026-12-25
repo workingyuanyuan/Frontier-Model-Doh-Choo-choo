@@ -5,7 +5,7 @@ import {
   checkIdentityReview,
   type IdentityReview,
 } from './identity-review.js';
-import type { CandidateResult } from './index.js';
+import { UNKNOWN_PROFILE, type CandidateResult } from './index.js';
 
 const evidenceId = `sha256:${'b'.repeat(64)}`;
 const aaRow = (
@@ -27,15 +27,7 @@ const aaRow = (
     canonicalModelId: options.canonicalModelId ?? null,
     profileId: null,
   },
-  profile: {
-    effort: null,
-    thinking: null,
-    tools: null,
-    harness: null,
-    contextWindowTokens: null,
-    quantization: null,
-    attempts: null,
-  },
+  profile: UNKNOWN_PROFILE,
   metric: {
     id: 'index-score',
     name: 'Index',
