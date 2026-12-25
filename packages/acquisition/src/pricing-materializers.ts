@@ -8,24 +8,6 @@ import {
 
 type Identity = { modelId: string; effort: string | null };
 
-const AA_MODELS: Record<string, Identity> = {
-  'DeepSeek V4 Pro (max)': {
-    modelId: 'deepseek-deepseek-v4-pro',
-    effort: 'max',
-  },
-  'MiniMax-M3': { modelId: 'minimax-minimax-m3', effort: 'max' },
-  'Nemotron 3 Ultra': { modelId: 'nvidia-nemotron-3-ultra', effort: 'max' },
-  'Muse Spark 1.1 (xhigh)': { modelId: 'meta-muse-spark-1-1', effort: 'xhigh' },
-  'Grok 4.5 (high)': { modelId: 'xai-grok-4-5', effort: 'high' },
-  'GLM-5.2 (max)': { modelId: 'zai-glm-5-2', effort: 'max' },
-  'Gemini 3.5 Flash': { modelId: 'google-gemini-3-5-flash', effort: 'high' },
-  'GPT-5.6 Sol (max)': { modelId: 'openai-gpt-5-6-sol', effort: 'max' },
-  'Claude Fable 5 (with fallback)': {
-    modelId: 'anthropic-claude-fable-5',
-    effort: 'max',
-  },
-};
-
 const LIVEBENCH_MODELS: Record<string, Identity> = {
   'gemini-3.8-flash-high': {
     modelId: 'google-gemini-3-8-flash',
@@ -157,43 +139,6 @@ const makeRecord = (
       },
     },
   });
-
-export function materializeArtificialAnalysisCosts(
-  html: string,
-  context: Omit<Context, 'sourceId' | 'benchmarkId' | 'benchmarkVersion'>,
-): CostRecord[] {
-  const pattern =
-    /\{"label":"([^"]+)","costPerIntelligenceIndexTask":([0-9.]+),"detailsUrl":"[^"]+"\}/gu;
-  return [...html.matchAll(pattern)].flatMap((match) => {
-    const identity = AA_MODELS[match[1]!];
-    const cost = Number(match[2]);
-    if (!identity || !Number.isFinite(cost)) return [];
-    return [
-      makeRecord(
-        {
-          ...context,
-          sourceId: 'artificial-analysis',
-          benchmarkId: 'artificial-analysis-intelligence-index',
-          benchmarkVersion: null,
-        },
-        match[1]!,
-        identity,
-        {
-          suffix: 'cost-per-intelligence-index-task',
-          costType: 'MEASURED_TASK',
-          metricId: 'cost-per-intelligence-index-task',
-          metricName: 'Cost per Intelligence Index task',
-          unit: 'USD_PER_TASK',
-          cost,
-          input: null,
-          output: null,
-          assumptionId: null,
-          locator: `JSON-LD Cost per Task row for ${match[1]}`,
-        },
-      ),
-    ];
-  });
-}
 
 export function materializeDeepSweCosts(
   json: string,

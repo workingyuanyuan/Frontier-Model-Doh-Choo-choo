@@ -148,7 +148,6 @@ export {
   materializeArtificialAnalysisRsc,
 } from './artificial-analysis-rsc.js';
 export {
-  materializeArtificialAnalysisCosts,
   materializeDeepSweCosts,
   materializeLiveBenchCosts,
 } from './pricing-materializers.js';
