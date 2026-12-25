@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { link, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
-import { extname, join, resolve, sep } from 'node:path';
+import { join } from 'node:path';
 
 import {
   EvidenceRecordSchema,
@@ -29,17 +29,6 @@ const extensionForMediaType = (mediaType: string): string => {
     throw new Error(`unsupported artifact media type: ${mediaType}`);
   }
   return extension;
-};
-
-const ensureInside = (root: string, path: string): void => {
-  const resolvedRoot = resolve(root);
-  const resolvedPath = resolve(path);
-  if (
-    resolvedPath !== resolvedRoot &&
-    !resolvedPath.startsWith(`${resolvedRoot}${sep}`)
-  ) {
-    throw new Error('artifact path escapes its configured root');
-  }
 };
 
 export const buildArtifactRecord = (
@@ -97,8 +86,8 @@ export const writeContentAddressedArtifact = async (
 ): Promise<{ path: string; record: EvidenceRecord }> => {
   const digest = sha256(bytes).slice('sha256:'.length);
   const extension = extensionForMediaType(mediaType);
-  const path = join(root, digest.slice(0, 2), `${digest}${extension}`);
-  ensureInside(root, path);
+  const artifactPath = `${digest.slice(0, 2)}/${digest}${extension}`;
+  const path = join(root, artifactPath);
   await mkdir(join(root, digest.slice(0, 2)), { recursive: true });
 
   const verifyExisting = async (): Promise<void> => {
@@ -127,14 +116,7 @@ export const writeContentAddressedArtifact = async (
     }
   }
 
-  const relativePath = path
-    .slice(resolve(root).length)
-    .replace(/^[/\\]+/u, '')
-    .replaceAll('\\', '/');
-  const record = buildArtifactRecord(bytes, mediaType, relativePath);
-  if (extname(path) !== extension) {
-    throw new Error('artifact extension does not match its media type');
-  }
+  const record = buildArtifactRecord(bytes, mediaType, artifactPath);
   return { path, record };
 };
 
