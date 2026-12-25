@@ -2075,6 +2075,11 @@ export const materializeArtificialAnalysisRsc = (
 
   const candidates: CandidateResult[] = [];
   const candidateIds = new Set<string>();
+  const addCandidate = (candidate: CandidateResult | null): void => {
+    if (!candidate || candidateIds.has(candidate.id)) return;
+    candidateIds.add(candidate.id);
+    candidates.push(candidate);
+  };
   for (const [key, observations] of activeEntries) {
     const base = chooseObservation(observations)!;
     const firstCandidate = candidates.length;
@@ -2111,10 +2116,7 @@ export const materializeArtificialAnalysisRsc = (
           ? `model slug=${pageRowKey(used.row) ?? 'unknown'}; field=${mapping.derived!.aliases.find((alias) => isArtificialAnalysisValuePresent(used.row[alias]))}; ${mapping.derived!.description}`
           : `model slug=${pageRowKey(observation.row) ?? 'unknown'}; field=${mapping.aliases.find((alias) => isArtificialAnalysisValuePresent(observation.row[alias])) ?? mapping.aliases[0]}`,
       );
-      if (candidate && !candidateIds.has(candidate.id)) {
-        candidateIds.add(candidate.id);
-        candidates.push(candidate);
-      }
+      addCandidate(candidate);
     }
     const intelligenceIndexObservation =
       chooseObservationWithField(
@@ -2127,20 +2129,14 @@ export const materializeArtificialAnalysisRsc = (
       intelligenceIndexObservation,
       minimalWithLow.has(key),
     );
-    if (intelligenceIndex && !candidateIds.has(intelligenceIndex.id)) {
-      candidateIds.add(intelligenceIndex.id);
-      candidates.push(intelligenceIndex);
-    }
+    addCandidate(intelligenceIndex);
     // Read from the same page the provenance credits. The evaluations payload
     // nests the value at `omniscience_breakdown.total.accuracy` while a model
     // page exposes `omniscienceBreakdown.accuracy`; preferring the evaluations
     // page here produced a locator naming a path that does not exist on the
     // page the reviewer is sent to.
     const omniscienceIndex = makeOmniscienceIndexCandidate(base);
-    if (omniscienceIndex && !candidateIds.has(omniscienceIndex.id)) {
-      candidateIds.add(omniscienceIndex.id);
-      candidates.push(omniscienceIndex);
-    }
+    addCandidate(omniscienceIndex);
     const accuracy = readOmniscienceAccuracy(base.row);
     if (accuracy !== null) {
       const candidate = makeScoreCandidate(
@@ -2156,10 +2152,7 @@ export const materializeArtificialAnalysisRsc = (
         accuracy.value,
         `model slug=${pageRowKey(base.row) ?? 'unknown'}; field=${accuracy.path}`,
       );
-      if (candidate && !candidateIds.has(candidate.id)) {
-        candidateIds.add(candidate.id);
-        candidates.push(candidate);
-      }
+      addCandidate(candidate);
     }
     // Any captured row of this profile that still carries the rubric wins
     // over the leaderboard, preferring the AA-Briefcase page's own row.
@@ -2183,10 +2176,7 @@ export const materializeArtificialAnalysisRsc = (
         rubric.value,
         `model slug=${pageRowKey(rubricObservation.row) ?? 'unknown'}; field=${rubric.path}`,
       );
-      if (candidate && !candidateIds.has(candidate.id)) {
-        candidateIds.add(candidate.id);
-        candidates.push(candidate);
-      }
+      addCandidate(candidate);
       if (listedRubric !== null && listedRubric !== rubric.value)
         briefcaseLeaderboardDisagreements.push(
           `${key}: ${rubric.path}=${rubric.value}, leaderboard rubricPassRate=${listedRubric}`,
