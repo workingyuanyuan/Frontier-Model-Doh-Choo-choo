@@ -270,9 +270,6 @@ export function extractLiveBenchMetadata(mainJs: string): LiveBenchMetadata {
     );
   }
   const releases = JSON.parse(releasesMatch[0]) as string[];
-  if (releases.length === 0) {
-    throw new Error('Releases array in LiveBench main.js is empty');
-  }
   const latestRelease = releases[releases.length - 1]!;
 
   const cacheMatch = mainJs.match(/\?v=(\d+)/u);
