@@ -7,13 +7,13 @@ import {
 import { buildCommonComparison } from './common-benchmarks';
 import {
   buildProfileEvidencePayload,
-  evidenceVersionPath,
   packDashboardProduct,
   toDashboardProduct,
   unpackDashboardProduct,
   type DashboardProduct,
 } from './dashboard-data';
 import * as loader from './load-product-version';
+import { evidenceVersionPath } from './site-paths';
 import {
   buildAdvancedCostSeries,
   buildWeightedCostCurve,

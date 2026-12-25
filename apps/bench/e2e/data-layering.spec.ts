@@ -2,7 +2,7 @@ import { waitForPaint } from './wait-for-paint';
 import { expect, test, type Page } from './test';
 import { readFileSync } from 'node:fs';
 import type { ProductVersion } from '@llm-bench/benchmark-data';
-import { evidenceVersionPath } from '../lib/dashboard-data';
+import { evidenceVersionPath } from '../lib/site-paths';
 import { getProfileDisplayName } from '../lib/view-model';
 
 const product = JSON.parse(
