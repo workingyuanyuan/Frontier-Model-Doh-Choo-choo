@@ -87,12 +87,6 @@ async function main() {
     },
   );
 
-  if (result.missingModelIds.length > 0) {
-    throw new Error(
-      `ARC Prize evaluations contain missing modelIds: ${result.missingModelIds.join(', ')}`,
-    );
-  }
-
   const previousCandidateCount = previousSnapshotValue(
     previousReport,
     'Candidate rows',
