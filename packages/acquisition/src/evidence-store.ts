@@ -239,12 +239,7 @@ const fileDescriptor = (path: string): { sha256: string; bytes: number } => {
 const durableCopy = (source: string, target: string): void => {
   mkdirSync(dirname(target), { recursive: true });
   copyFileSync(source, target);
-  const fd = openSync(target, 'r');
-  try {
-    fsyncSync(fd);
-  } finally {
-    closeSync(fd);
-  }
+  syncPath(target);
 };
 const canonical = (value: unknown): string => {
   const normalize = (item: unknown): unknown => {
@@ -296,8 +291,8 @@ const durableWrite = (path: string, bytes: string | Uint8Array): void => {
     closeSync(fd);
   }
 };
-const syncDirectory = (directory: string): void => {
-  const fd = openSync(directory, 'r');
+const syncPath = (path: string): void => {
+  const fd = openSync(path, 'r');
   try {
     fsyncSync(fd);
   } finally {
@@ -490,13 +485,8 @@ export class EvidenceStore {
         this.verifiedImports.set(path, { signature, hash: descriptor.sha256 });
       }
       if (requireBytes) {
-        const fd = openSync(path, 'r');
-        try {
-          fsyncSync(fd);
-        } finally {
-          closeSync(fd);
-        }
-        syncDirectory(dirname(path));
+        syncPath(path);
+        syncPath(dirname(path));
       }
     }
     this.db
@@ -1013,7 +1003,7 @@ export class EvidenceStore {
             )
               rmSync(target, { force: true });
           }
-          syncDirectory(directory);
+          syncPath(directory);
         };
         prune(destination);
         for (const [file, contents] of Object.entries(snapshot.files)) {
@@ -1021,9 +1011,9 @@ export class EvidenceStore {
           const temporary = `${target}.evidence-${plan.id}.tmp`;
           durableWrite(temporary, contents);
           renameSync(temporary, target);
-          syncDirectory(dirname(target));
+          syncPath(dirname(target));
         }
-        syncDirectory(dirname(destination));
+        syncPath(dirname(destination));
         this.setCurrentSnapshot(snapshot.id);
         this.db
           .prepare("UPDATE export_journal SET state='complete' WHERE id=?")
@@ -1545,9 +1535,9 @@ export class EvidenceStore {
             inside(this.root, `data/sources/${sourceId}/${safeRelative(file)}`),
             Buffer.from(bytes, 'base64'),
           );
-        syncDirectory(directory);
+        syncPath(directory);
       }
-      if (existsSync(dirname(directory))) syncDirectory(dirname(directory));
+      if (existsSync(dirname(directory))) syncPath(dirname(directory));
     }
     this.db
       .prepare(
@@ -1625,17 +1615,12 @@ export class EvidenceStore {
       });
       copied.add(blob.path);
     }
-    const backupFd = openSync(join(destination, databasePath), 'r');
-    try {
-      fsyncSync(backupFd);
-    } finally {
-      closeSync(backupFd);
-    }
+    syncPath(join(destination, databasePath));
     durableWrite(
       join(destination, 'manifest.json'),
       `${canonical(manifest)}\n`,
     );
-    syncDirectory(destination);
+    syncPath(destination);
     return manifest;
   }
 
@@ -1727,7 +1712,7 @@ export class EvidenceStore {
     mkdirSync(dirname(targetDb), { recursive: true });
     durableCopy(backupDbPath, `${targetDb}.restore.tmp`);
     renameSync(`${targetDb}.restore.tmp`, targetDb);
-    syncDirectory(dirname(targetDb));
+    syncPath(dirname(targetDb));
     const store = new EvidenceStore(targetRoot, targetDb);
     try {
       const current = store.db
