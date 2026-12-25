@@ -762,11 +762,16 @@ const TIER_LABELS = {
   'minimal stored as low': { effort: 'low', rawName: 'Model (Minimal)' },
   'qualified minimal stored as low': {
     effort: 'low',
-    rawName: 'Model (Preview, Minimal-Effort)',
+    rawName: 'Model (Preview, Minimal_Effort)',
+  },
+  'stated beside another minimal': {
+    effort: 'low',
+    rawName: 'Model (Low, Minimal fallback)',
   },
 };
 type TierLabel = keyof typeof TIER_LABELS;
-const isStated = (label: TierLabel) => label === 'stated' || label === 'named';
+const isStated = (label: TierLabel) =>
+  ['stated', 'named', 'stated beside another minimal'].includes(label);
 const tierLabel = fc.constantFrom(...(Object.keys(TIER_LABELS) as TierLabel[]));
 
 describe('stated tier properties', () => {
