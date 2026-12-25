@@ -64,7 +64,6 @@ export interface MaterializeArcPrizeResult {
   resolvedRowsCount: number;
   unresolvedRowsCount: number;
   unresolvedModels: string[];
-  excludedCandidatesCount: number;
 }
 
 const profileIdFor = (
@@ -511,6 +510,5 @@ export function materializeArcPrize(
     resolvedRowsCount,
     unresolvedRowsCount,
     unresolvedModels,
-    excludedCandidatesCount: excludedCandidates.length,
   };
 }
