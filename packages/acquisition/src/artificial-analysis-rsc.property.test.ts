@@ -42,6 +42,16 @@ import {
 // Shared synthetic Artificial Analysis pages
 // ---------------------------------------------------------------------------
 
+/** The list in the order the ranks give. */
+const permute = <T>(items: readonly T[], order: readonly number[]): T[] =>
+  items
+    .map((item, index) => ({
+      item,
+      rank: order[index % Math.max(order.length, 1)] ?? 0,
+    }))
+    .toSorted((left, right) => left.rank - right.rank)
+    .map(({ item }) => item);
+
 const AA = 'https://artificialanalysis.ai';
 const NOW = '2026-11-30T00:00:00.000Z';
 const EARLIER = '2026-11-23T00:00:00.000Z';
@@ -434,11 +444,7 @@ const buildPages = (builds: readonly SlugBuild[], order: readonly number[]) => {
       ];
     },
   );
-  const ordered = rows
-    .map((row, index) => ({ row, rank: order[index % order.length] ?? 0 }))
-    .toSorted((left, right) => left.rank - right.rank)
-    .map(({ row }) => row);
-  return toPages(groupBySlot(ordered));
+  return toPages(groupBySlot(permute(rows, order)));
 };
 
 // The fix's own case: the MKA row states `high`, the detail row with the
@@ -1064,11 +1070,7 @@ const leaderboardPages = ({
       },
     })),
   );
-  const ordered = rows
-    .map((row, index) => ({ row, rank: order[index % order.length] ?? 0 }))
-    .toSorted((left, right) => left.rank - right.rank)
-    .map(({ row }) => row);
-  const entries = groupBySlot(ordered);
+  const entries = groupBySlot(permute(rows, order));
   const listed = leaderboard.map(({ name, day }, index) => ({
     id: `uuid-${index}`,
     name,
@@ -1301,12 +1303,7 @@ describe('Artificial Analysis observation properties', () => {
           const materialize = (pages: readonly PageEntry[]) =>
             materializeArtificialAnalysisRsc(toPages(pages)).candidates;
           const candidates = materialize(entries);
-          const shuffled = materialize(
-            entries
-              .map((entry, index) => ({ entry, rank: order[index]! }))
-              .toSorted((left, right) => left.rank - right.rank)
-              .map(({ entry }) => entry),
-          );
+          const shuffled = materialize(permute(entries, order));
           for (const { benchmarkId, key } of FALLBACK_FIELDS) {
             const emitted = candidates.filter(
               (c) => c.benchmarkId === benchmarkId,
@@ -1424,14 +1421,7 @@ describe('Artificial Analysis observation properties', () => {
               expect([own, ...observedAnywhere]).toContain(sourceUrl);
             else expect(sourceUrl).toBe(own);
           }
-          expect(
-            credited(
-              entries
-                .map((entry, index) => ({ entry, rank: order[index]! }))
-                .toSorted((left, right) => left.rank - right.rank)
-                .map(({ entry }) => entry),
-            ),
-          ).toEqual(records);
+          expect(credited(permute(entries, order))).toEqual(records);
         },
       ),
       {
@@ -1679,14 +1669,7 @@ describe('Artificial Analysis observation properties', () => {
             .map(({ slug }) => slug)
             .toSorted();
           expect(kept(rows)).toEqual(expected);
-          expect(
-            kept(
-              rows
-                .map((row, index) => ({ row, rank: order[index]! }))
-                .toSorted((left, right) => left.rank - right.rank)
-                .map(({ row }) => row),
-            ),
-          ).toEqual(expected);
+          expect(kept(permute(rows, order))).toEqual(expected);
         },
       ),
       {
@@ -1992,15 +1975,7 @@ describe('Artificial Analysis API, version and profile-list properties', () => {
           ).toEqual(expected);
           expect(
             previousArtificialAnalysisProfileSlugs(
-              asCandidates(
-                candidates
-                  .map((entry, index) => ({
-                    entry,
-                    rank: order[index % order.length]!,
-                  }))
-                  .toSorted((left, right) => left.rank - right.rank)
-                  .map(({ entry }) => entry),
-              ),
+              asCandidates(permute(candidates, order)),
             ),
           ).toEqual(expected);
         },
@@ -2090,16 +2065,6 @@ const evidenceRecord = (
   artifactPath: `artifacts/sha256/${id}`,
   metadata,
 });
-
-/** The list in the order the ranks give. */
-const permute = <T>(items: readonly T[], order: readonly number[]): T[] =>
-  items
-    .map((item, index) => ({
-      item,
-      rank: order[index % Math.max(order.length, 1)] ?? 0,
-    }))
-    .toSorted((left, right) => left.rank - right.rank)
-    .map(({ item }) => item);
 
 const CAPTURE_TIMES = ['2026-11-16T00:00:00.000Z', EARLIER, NOW] as const;
 const [FIRST_EVALUATION, SECOND_EVALUATION, THIRD_EVALUATION] =
