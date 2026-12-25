@@ -63,7 +63,6 @@ describe('LiveBench materializer', () => {
       expect(resolveLiveBenchModel('kimi-k3')).toMatchObject({
         canonicalModelId: 'moonshot-kimi-k3',
         effort: null,
-        rule: 'exact-catalog',
       });
 
       // The max token is part of this model family name, not an effort
@@ -71,7 +70,6 @@ describe('LiveBench materializer', () => {
       expect(resolveLiveBenchModel('qwen3.7-max')).toMatchObject({
         canonicalModelId: 'alibaba-qwen3-7-max',
         effort: null,
-        rule: 'exact-catalog',
       });
     });
 
@@ -79,12 +77,10 @@ describe('LiveBench materializer', () => {
       expect(resolveLiveBenchModel('claude-opus-5-max-effort')).toMatchObject({
         canonicalModelId: 'anthropic-claude-opus-5',
         effort: 'max',
-        rule: 'effort-suffix',
       });
       expect(resolveLiveBenchModel('gemini-3.6-flash-high')).toMatchObject({
         canonicalModelId: 'google-gemini-3-6-flash',
         effort: 'high',
-        rule: 'effort-suffix',
       });
     });
 
@@ -92,7 +88,6 @@ describe('LiveBench materializer', () => {
       expect(resolveLiveBenchModel('deepseek-v4-flash-0731')).toMatchObject({
         canonicalModelId: 'deepseek-deepseek-v4-flash',
         effort: null,
-        rule: 'exact-catalog',
       });
       expect(
         resolveLiveBenchModel(
@@ -101,18 +96,14 @@ describe('LiveBench materializer', () => {
       ).toMatchObject({
         canonicalModelId: 'anthropic-claude-sonnet-4-6',
         effort: 'medium',
-        rule: 'claude-thinking-effort',
       });
     });
 
-    it('returns an explicit unresolved reason without fuzzy matching', () => {
-      const result = resolveLiveBenchModel('smaug-agentic');
-      expect(result).toMatchObject({
+    it('leaves a name unresolved without fuzzy matching', () => {
+      expect(resolveLiveBenchModel('smaug-agentic')).toEqual({
         canonicalModelId: null,
         effort: null,
-        rule: 'unresolved',
       });
-      expect(result.reason).toContain('no documented exact');
       expect(
         resolveLiveBenchModel('gpt-6-astra-mini-max').canonicalModelId,
       ).toBeNull();

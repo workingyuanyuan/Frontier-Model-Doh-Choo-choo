@@ -180,10 +180,7 @@ export function buildLiveBenchSnapshot(
     (left, right) => left.id.localeCompare(right.id),
   );
   const unresolvedModels = [
-    ...new Set([
-      ...v1.unresolvedModels.map(({ rawName }) => rawName),
-      ...v2.unresolvedModels,
-    ]),
+    ...new Set([...v1.unresolvedModels, ...v2.unresolvedModels]),
   ].toSorted();
   const validationReport = [
     '# LiveBench acquisition validation',

@@ -74,39 +74,32 @@ const APPROVED_LIVEBENCH_CATEGORIES: Record<
   },
 };
 
-export type LiveBenchResolutionRule =
-  | 'exact-catalog'
-  | 'effort-suffix'
-  | 'claude-thinking-effort'
-  | 'dated-effort'
-  | 'dated-model-alias'
-  | 'thinking-marker'
-  | 'unresolved';
-
 export interface LiveBenchModelResolution {
   canonicalModelId: string | null;
   effort: string | null;
-  rule: LiveBenchResolutionRule;
-  reason: string;
 }
-
-type Effort = 'xhigh' | 'max' | 'high' | 'medium' | 'low';
 
 const EFFORT_PATTERN = '(xhigh|max|high|medium|low)';
 const DATE_PATTERN = '(?:\\d{8}|\\d{4}-\\d{2}-\\d{2}|\\d{4})';
 
-function catalogMatch(modelSlug: string): string | null {
-  return resolveCatalogModel(modelSlug, 'livebench').canonicalModelId;
-}
-
-function resolved(
-  canonicalModelId: string,
-  effort: string | null,
-  rule: LiveBenchResolutionRule,
-  reason: string,
-): LiveBenchModelResolution {
-  return { canonicalModelId, effort, rule, reason };
-}
+/** Documented slug forms, tried in order: group 1 is the model, 2 the effort. */
+const SLUG_TRANSFORMS = [
+  // Claude's published thinking configuration includes an optional release
+  // date and a context marker before the explicit effort tier.
+  `^(claude-.+?)(?:-${DATE_PATTERN})?-thinking-(?:64k|auto)-${EFFORT_PATTERN}-effort$`,
+  // Some LiveBench rows use a date between the model and an explicit effort,
+  // e.g. gpt-5.2-2025-12-11-high. Keep this transform exact and bounded.
+  `^(.+)-${DATE_PATTERN}-${EFFORT_PATTERN}(?:-effort)?$`,
+  // Standard LiveBench effort suffixes: `<model>-<effort>[-effort]`.
+  `^(.+)-${EFFORT_PATTERN}(?:-effort)?$`,
+  // `thinking` is a source configuration marker, not one of the legal
+  // product effort tiers. It can still be removed when the remaining model
+  // slug is an exact catalog name.
+  '^(.+)-thinking$',
+  // A small number of rows carry only a release suffix (not an effort), such
+  // as deepseek-v4-flash-0731. The base model must still exact-match catalog.
+  `^(.+)-${DATE_PATTERN}$`,
+].map((pattern) => new RegExp(pattern, 'u'));
 
 /**
  * Resolve LiveBench's model slugs without fuzzy matching.
@@ -118,140 +111,18 @@ function resolved(
 export function resolveLiveBenchModel(
   rawName: string,
 ): LiveBenchModelResolution {
+  const catalogMatch = (name: string): string | null =>
+    resolveCatalogModel(name, 'livebench').canonicalModelId;
   const trimmed = rawName.trim();
-  const fullSlug = slugify(trimmed);
   const exactModelId = catalogMatch(trimmed);
-  if (exactModelId) {
-    return resolved(
-      exactModelId,
-      null,
-      'exact-catalog',
-      `full slug "${fullSlug}" exactly matches a catalog display name or alias`,
-    );
+  if (exactModelId) return { canonicalModelId: exactModelId, effort: null };
+  const fullSlug = slugify(trimmed);
+  for (const transform of SLUG_TRANSFORMS) {
+    const match = fullSlug.match(transform);
+    const canonicalModelId = match && catalogMatch(match[1]!);
+    if (canonicalModelId) return { canonicalModelId, effort: match[2] ?? null };
   }
-
-  const attempts: string[] = [];
-
-  // Claude's published thinking configuration includes an optional release
-  // date and a context marker before the explicit effort tier.
-  const claudeThinkingMatch = fullSlug.match(
-    new RegExp(
-      `^(claude-.+?)(?:-${DATE_PATTERN})?-thinking-(?:64k|auto)-${EFFORT_PATTERN}-effort$`,
-      'u',
-    ),
-  );
-  if (claudeThinkingMatch) {
-    const modelSlug = claudeThinkingMatch[1]!;
-    const effort = claudeThinkingMatch[2]! as Effort;
-    const modelId = catalogMatch(modelSlug);
-    if (modelId) {
-      return resolved(
-        modelId,
-        effort,
-        'claude-thinking-effort',
-        `removed Claude thinking/date configuration from "${fullSlug}" and exactly matched catalog slug "${modelSlug}"`,
-      );
-    }
-    attempts.push(
-      `Claude thinking/date transform produced "${modelSlug}", which is not an exact catalog slug`,
-    );
-  }
-
-  // Some LiveBench rows use a date between the model and an explicit effort,
-  // e.g. gpt-5.2-2025-12-11-high. Keep this transform exact and bounded.
-  const datedEffortMatch = fullSlug.match(
-    new RegExp(`^(.+)-${DATE_PATTERN}-${EFFORT_PATTERN}(?:-effort)?$`, 'u'),
-  );
-  if (datedEffortMatch) {
-    const modelSlug = datedEffortMatch[1]!;
-    const effort = datedEffortMatch[2]! as Effort;
-    const modelId = catalogMatch(modelSlug);
-    if (modelId) {
-      return resolved(
-        modelId,
-        effort,
-        'dated-effort',
-        `removed release date and explicit effort from "${fullSlug}" and exactly matched catalog slug "${modelSlug}"`,
-      );
-    }
-    attempts.push(
-      `dated-effort transform produced "${modelSlug}", which is not an exact catalog slug`,
-    );
-  }
-
-  // Standard LiveBench effort suffixes. The explicit `-effort` spelling is
-  // checked first, then the shorter `<model>-<effort>` form.
-  for (const suffix of ['-effort', ''] as const) {
-    const match = fullSlug.match(
-      new RegExp(`^(.+)-${EFFORT_PATTERN}${suffix}$`, 'u'),
-    );
-    if (!match) continue;
-    const modelSlug = match[1]!;
-    const effort = match[2]! as Effort;
-    const modelId = catalogMatch(modelSlug);
-    if (modelId) {
-      return resolved(
-        modelId,
-        effort,
-        'effort-suffix',
-        `removed explicit effort suffix from "${fullSlug}" and exactly matched catalog slug "${modelSlug}"`,
-      );
-    }
-    attempts.push(
-      `effort-suffix transform produced "${modelSlug}", which is not an exact catalog slug`,
-    );
-    break;
-  }
-
-  // `thinking` is a source configuration marker, not one of the legal
-  // product effort tiers. It can still be removed when the remaining model
-  // slug is an exact catalog name.
-  if (fullSlug.endsWith('-thinking')) {
-    const modelSlug = fullSlug.slice(0, -'-thinking'.length);
-    const modelId = catalogMatch(modelSlug);
-    if (modelId) {
-      return resolved(
-        modelId,
-        null,
-        'thinking-marker',
-        `removed the non-tier thinking marker from "${fullSlug}" and exactly matched catalog slug "${modelSlug}"`,
-      );
-    }
-    attempts.push(
-      `thinking-marker transform produced "${modelSlug}", which is not an exact catalog slug`,
-    );
-  }
-
-  // A small number of rows carry only a release suffix (not an effort), such
-  // as deepseek-v4-flash-0731. The base model must still exact-match catalog.
-  const datedAliasMatch = fullSlug.match(
-    new RegExp(`^(.+)-${DATE_PATTERN}$`, 'u'),
-  );
-  if (datedAliasMatch) {
-    const modelSlug = datedAliasMatch[1]!;
-    const modelId = catalogMatch(modelSlug);
-    if (modelId) {
-      return resolved(
-        modelId,
-        null,
-        'dated-model-alias',
-        `removed release date suffix from "${fullSlug}" and exactly matched catalog slug "${modelSlug}"`,
-      );
-    }
-    attempts.push(
-      `dated-model-alias transform produced "${modelSlug}", which is not an exact catalog slug`,
-    );
-  }
-
-  return {
-    canonicalModelId: null,
-    effort: null,
-    rule: 'unresolved',
-    reason:
-      attempts.length > 0
-        ? `no exact catalog match; ${attempts.join('; ')}`
-        : `full slug "${fullSlug}" has no documented exact LiveBench transform to a catalog slug`,
-  };
+  return { canonicalModelId: null, effort: null };
 }
 
 export function extractLiveBenchMetadata(mainJs: string): LiveBenchMetadata {
@@ -289,7 +160,7 @@ export interface MaterializeLiveBenchResult {
   populationRows: number;
   /** Missing tasks or categories, for the snapshot's validation report. */
   discrepancies: string[];
-  unresolvedModels: Array<{ rawName: string; reason: string }>;
+  unresolvedModels: string[];
 }
 
 export function materializeLiveBench(
@@ -321,7 +192,7 @@ export function materializeLiveBench(
   });
 
   const discrepancies: string[] = [];
-  const resolutions = new Map<string, LiveBenchModelResolution>();
+  const unresolvedModels = new Set<string>();
 
   // Check category task column mapping against CSV header
   for (const [catName, tasks] of Object.entries(categories)) {
@@ -342,9 +213,8 @@ export function materializeLiveBench(
     const rawName = row[modelColIndex]?.trim();
     if (!rawName) continue;
 
-    const resolution = resolveLiveBenchModel(rawName);
-    resolutions.set(rawName, resolution);
-    const { canonicalModelId, effort } = resolution;
+    const { canonicalModelId, effort } = resolveLiveBenchModel(rawName);
+    if (canonicalModelId === null) unresolvedModels.add(rawName);
     const profileId = canonicalModelId
       ? `${canonicalModelId}-${effort ?? 'default'}-livebench-no-tools`
       : null;
@@ -444,19 +314,11 @@ export function materializeLiveBench(
 
   candidates.sort((a, b) => a.id.localeCompare(b.id));
 
-  const unresolvedModels = [...resolutions.entries()]
-    .filter(([, resolution]) => resolution.canonicalModelId === null)
-    .map(([rawName, resolution]) => ({
-      rawName,
-      reason: resolution.reason,
-    }))
-    .sort((a, b) => a.rawName.localeCompare(b.rawName));
-
   return {
     candidates,
     release: latestRelease,
     populationRows,
     discrepancies,
-    unresolvedModels,
+    unresolvedModels: [...unresolvedModels],
   };
 }
