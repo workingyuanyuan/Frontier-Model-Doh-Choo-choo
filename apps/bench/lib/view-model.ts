@@ -1056,10 +1056,9 @@ const profileCostBlends = (
  */
 export const buildProfileCostIndex = (
   product: PresetProductVersion,
-  weights: Readonly<Record<string, number>> = COST_SOURCE_WEIGHTS,
 ): Map<string, number> =>
   new Map(
-    profileCostBlends(product, weights).map((blend) => [
+    profileCostBlends(product, COST_SOURCE_WEIGHTS).map((blend) => [
       blend.profileId,
       blend.normalizedCost,
     ]),
@@ -1085,13 +1084,12 @@ export const buildProfileEconomy = (
  */
 export const buildProfileCostCurve = (
   product: PresetProductVersion,
-  weights: Readonly<Record<string, number>> = COST_SOURCE_WEIGHTS,
 ): WeightedCostPoint[] => {
   const rows = new Map(product.leaderboard.map((row) => [row.profileId, row]));
   const profiles = new Map(
     product.profiles.map((profile) => [profile.id, profile]),
   );
-  return profileCostBlends(product, weights)
+  return profileCostBlends(product, COST_SOURCE_WEIGHTS)
     .flatMap((blend) => {
       const performance = rows.get(blend.profileId)?.overallScore ?? null;
       const profile = profiles.get(blend.profileId);
