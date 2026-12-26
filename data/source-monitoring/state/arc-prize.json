@@ -1,6 +1,6 @@
 {
   "catalog": null,
-  "checkedAt": "2026-12-23T06:55:50.037Z",
+  "checkedAt": "2026-12-26T12:14:20.033Z",
   "evidence": null,
   "schemaVersion": "source-monitor-state-v1",
   "snapshot": {
@@ -218,7 +218,7 @@
           "[\"GPT-5.2 (XHigh)\",\"xhigh\",null,null,null,null,null,null]",
           "[\"GPT-5.2 Pro (High)\",\"high\",null,null,null,null,null,null]",
           "[\"GPT-5.2 Pro (Medium)\",\"medium\",null,null,null,null,null,null]",
-          "[\"GPT-5.2\",null,null,null,null,null,null,null]",
+          "[\"GPT-5.2\",\"non-reasoning\",null,null,null,null,null,null]",
           "[\"GPT-5.4 (High)\",\"high\",null,null,null,null,null,null]",
           "[\"GPT-5.4 (Low)\",\"low\",null,null,null,null,null,null]",
           "[\"GPT-5.4 (Medium)\",\"medium\",null,null,null,null,null,null]",
@@ -767,7 +767,7 @@
         "versions": ["ARC-AGI-2-v2_Semi_Private"]
       }
     ],
-    "observedAt": "2026-12-23T06:55:45.481Z",
+    "observedAt": "2026-12-26T12:14:14.915Z",
     "sourceId": "arc-prize"
   }
 }

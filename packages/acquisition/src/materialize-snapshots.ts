@@ -1,3 +1,17 @@
+import {
+  AA_DEEPRSI_PAGE_URL,
+  AA_DEEPRSI_CHART_URL,
+  materializeAADeepRsi,
+} from './aa-deeprsi-materializer.js';
+import {
+  WEBSITEBENCH_PAGE_URL,
+  WEBSITEBENCH_PAPER_URL,
+  materializeWebsiteBench,
+} from './websitebench-materializer.js';
+import {
+  SCALE_AGENTIC_CO_PAGE_URL,
+  materializeScaleAgenticCo,
+} from './scale-agentic-co-materializer.js';
 import { prettyDeterministicJson } from './refresh-utils.js';
 import { getWorkspaceRoot } from './workspace-root.js';
 import { latestSurgeEvidence, retainSurgeSnapshot } from './surge-version.js';
@@ -221,6 +235,9 @@ function rebuildSnapshots(
       'scale-ai4sci-bench',
       'gbench',
       'semianalysis-gdpx',
+      'aa-deeprsi',
+      'scale-agentic-co',
+      'websitebench',
       'frontiercs',
       'biobasicsbench',
       'frontier-code',
@@ -612,6 +629,49 @@ function rebuildSnapshots(
             );
             candidates = result.candidates;
             materializedCosts = result.costs;
+            customReportText = result.validationReport;
+          } else if (src.id === 'scale-agentic-co') {
+            const page = evidenceFor(SCALE_AGENTIC_CO_PAGE_URL);
+            const result = materializeScaleAgenticCo(evidenceText(page), {
+              evidenceId: page.id,
+              observedAt: page.retrievedAt,
+              visualRowCount: Number(page.metadata?.renderedRows),
+              models: catalog.models,
+            });
+            candidates = result.candidates;
+            materializedCosts = [];
+            customReportText = result.validationReport;
+          } else if (src.id === 'websitebench') {
+            const page = evidenceFor(WEBSITEBENCH_PAGE_URL);
+            const paper = evidenceFor(WEBSITEBENCH_PAPER_URL);
+            const result = materializeWebsiteBench(
+              evidenceText(page),
+              evidenceText(paper),
+              {
+                pageEvidenceId: page.id,
+                paperEvidenceId: paper.id,
+                observedAt: page.retrievedAt,
+                visualRowCount: Number(page.metadata?.renderedRows),
+                models: catalog.models,
+              },
+            );
+            candidates = result.candidates;
+            materializedCosts = result.costs;
+            customReportText = result.validationReport;
+          } else if (src.id === 'aa-deeprsi') {
+            const page = evidenceFor(AA_DEEPRSI_PAGE_URL);
+            const chart = evidenceFor(AA_DEEPRSI_CHART_URL);
+            const result = materializeAADeepRsi(
+              evidenceText(page),
+              evidenceText(chart),
+              {
+                pageEvidenceId: page.id,
+                chartEvidenceId: chart.id,
+                observedAt: page.retrievedAt,
+              },
+            );
+            candidates = result.candidates;
+            materializedCosts = [];
             customReportText = result.validationReport;
           } else if (src.id === 'frontiercs') {
             const page = evidenceFor(FRONTIERCS_PAGE_URL);

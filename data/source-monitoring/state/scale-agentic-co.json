@@ -1,0 +1,77 @@
+{
+  "catalog": null,
+  "checkedAt": "2026-12-26T12:16:41.058Z",
+  "evidence": null,
+  "schemaVersion": "source-monitor-state-v1",
+  "snapshot": {
+    "benchmarks": [
+      {
+        "id": "scale-agentic-co",
+        "includedRetainedRows": 0,
+        "includedRows": 17,
+        "metrics": ["strict-pass-rate:percent:true"],
+        "models": [
+          "alibaba-qwen4-max",
+          "amazon-ergo-1-0",
+          "anthropic-claude-fable-5-2",
+          "anthropic-claude-opus-5-5",
+          "anthropic-claude-opus-5-6",
+          "anthropic-claude-sonnet-5-6",
+          "google-gemini-4-carbon",
+          "google-gemini-4-neon",
+          "meta-muse-wonder",
+          "moonshot-kimi-k3-1-pro",
+          "nvidia-nemotron-3-5-super-vl",
+          "openai-gpt-6-2-astra",
+          "openai-gpt-6-3-astra",
+          "reflection-beam-1-0",
+          "thinking-machines-inkling-2-small",
+          "xai-grok-4-7"
+        ],
+        "profiles": [
+          "[\"Beam 1.0 (OpenCode) max\",\"max\",null,\"OpenCode\",null,null,3,null]",
+          "[\"Claude Fable 5.2 (Claude Code) max\",\"max\",null,\"Claude Code\",null,null,3,null]",
+          "[\"Claude Opus 5.5 (Claude Code) max\",\"max\",null,\"Claude Code\",null,null,3,null]",
+          "[\"Claude Opus 5.6 (Claude Code) max\",\"max\",null,\"Claude Code\",null,null,3,null]",
+          "[\"Claude Sonnet 5.6 (Claude Code) max\",\"max\",null,\"Claude Code\",null,null,3,null]",
+          "[\"Ergo 1.0 (OpenCode) max\",\"max\",null,\"OpenCode\",null,null,3,null]",
+          "[\"GLM 5.3 (OpenCode) max\",\"max\",null,\"OpenCode\",null,null,3,null]",
+          "[\"GPT 6.2 Astra (Codex) max\",\"max\",null,\"Codex\",null,null,3,null]",
+          "[\"GPT 6.3 Astra (Codex) max\",\"max\",null,\"Codex\",null,null,3,null]",
+          "[\"Gemini 4 Carbon (Antigravity CLI) high\",\"high\",null,\"Antigravity CLI\",null,null,3,null]",
+          "[\"Gemini 4 Neon (Antigravity CLI) xhigh\",\"xhigh\",null,\"Antigravity CLI\",null,null,3,null]",
+          "[\"Grok 4.7 (Grok Build) max\",\"max\",null,\"Grok Build\",null,null,3,null]",
+          "[\"Inkling 2 Small (OpenCode) max\",\"max\",null,\"OpenCode\",null,null,3,null]",
+          "[\"Kimi K3.1 Pro (OpenCode) max\",\"max\",null,\"OpenCode\",null,null,3,null]",
+          "[\"Muse Wonder 1.0 (Muse Code) \",null,null,\"Muse Code\",null,null,3,null]",
+          "[\"Nemotron 3.5 Super VL (OpenCode) max\",\"max\",null,\"OpenCode\",null,null,3,null]",
+          "[\"Qwen4 Max (OpenCode) max\",\"max\",null,\"OpenCode\",null,null,3,null]"
+        ],
+        "rawLabels": [
+          "Beam 1.0 (OpenCode) max",
+          "Claude Fable 5.2 (Claude Code) max",
+          "Claude Opus 5.5 (Claude Code) max",
+          "Claude Opus 5.6 (Claude Code) max",
+          "Claude Sonnet 5.6 (Claude Code) max",
+          "Ergo 1.0 (OpenCode) max",
+          "GLM 5.3 (OpenCode) max",
+          "GPT 6.2 Astra (Codex) max",
+          "GPT 6.3 Astra (Codex) max",
+          "Gemini 4 Carbon (Antigravity CLI) high",
+          "Gemini 4 Neon (Antigravity CLI) xhigh",
+          "Grok 4.7 (Grok Build) max",
+          "Inkling 2 Small (OpenCode) max",
+          "Kimi K3.1 Pro (OpenCode) max",
+          "Muse Wonder 1.0 (Muse Code) ",
+          "Nemotron 3.5 Super VL (OpenCode) max",
+          "Qwen4 Max (OpenCode) max"
+        ],
+        "rows": 17,
+        "sourceUrls": ["https://labs.scale.com/leaderboard/agentic-co"],
+        "versions": ["(unknown)"]
+      }
+    ],
+    "observedAt": "2026-12-26T12:16:40.182Z",
+    "sourceId": "scale-agentic-co"
+  }
+}

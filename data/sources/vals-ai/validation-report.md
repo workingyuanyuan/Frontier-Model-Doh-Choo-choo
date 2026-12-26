@@ -1,7 +1,7 @@
 # Vals AI acquisition validation
 
-- Index evidence: `sha256:b77ce7de5958a95bf344471c3f40093d2827309f29d0c8439be065e70633fcc9`
-- Observed at: 2026-12-23T07:01:41.808Z
+- Index evidence: `sha256:dbf3c76df83aeffbd50607c4610cc6c4f80350fe6dd40cb37b2df5306f8102e1`
+- Observed at: 2026-12-26T12:14:14.699Z
 
 ## Exact counts
 
@@ -10,13 +10,13 @@
 | Benchmark slugs discovered from index | 77 |
 | Approved pages captured without an index link | 1 |
 | Benchmark pages with BenchmarkView data | 72 |
-| CandidateResults | 4191 |
+| CandidateResults | 4217 |
 | Included CandidateResults | 2545 |
-| Excluded CandidateResults | 1646 |
+| Excluded CandidateResults | 1672 |
 | Non-percent raw scores retained without normalization | 17 |
-| CostRecords retained | 4033 |
+| CostRecords retained | 4013 |
 | Included vals_index CostRecords | 40 |
-| Canonically unresolved rows | 1888 |
+| Canonically unresolved rows | 1892 |
 | Distinct canonically unresolved models | 283 |
 
 ## Per-page completeness
@@ -31,10 +31,10 @@
 | `claimbench` | 41 | APPROVED |
 | `code-migration` | 79 | APPROVED |
 | `code-migration-v1-1` | 36 | APPROVED |
-| `community/cyberdualeval` | 10 | EXCLUDED |
-| `community/enterprise_bench` | 10 | EXCLUDED |
-| `community/recruiterbench` | 2 | EXCLUDED |
 | `community/salesbench` | 28 | APPROVED |
+| `community/tml_destructiveactions` | 16 | EXCLUDED |
+| `community/tml_honeypot` | 16 | EXCLUDED |
+| `community/tml_safeagent` | 16 | EXCLUDED |
 | `corp_fin_v2` | 134 | APPROVED |
 | `cua_bench` | 9 | EXCLUDED |
 | `cua_work` | 9 | APPROVED |
@@ -153,9 +153,9 @@ Roles are decided benchmark by benchmark: Vals-owned benchmark programs are ORGA
 - `aime`
 - `biomysterybench`
 - `case_law_v2`
-- `community/cyberdualeval`
-- `community/enterprise_bench`
-- `community/recruiterbench`
+- `community/tml_destructiveactions`
+- `community/tml_honeypot`
+- `community/tml_safeagent`
 - `cua_bench`
 - `cyber_offense`
 - `finance_index`
@@ -208,9 +208,9 @@ Unapproved pages whose `accuracy` field is not a 0–100 percentage (currently A
 ## Newly discovered since the reviewed table
 
 - `biomysterybench` (not auto-promoted)
-- `community/cyberdualeval` (not auto-promoted)
-- `community/enterprise_bench` (not auto-promoted)
-- `community/recruiterbench` (not auto-promoted)
+- `community/tml_destructiveactions` (not auto-promoted)
+- `community/tml_honeypot` (not auto-promoted)
+- `community/tml_safeagent` (not auto-promoted)
 - `cua_bench` (not auto-promoted)
 - `cyber_offense` (not auto-promoted)
 - `financial-coaching-bench` (not auto-promoted)
@@ -501,6 +501,8 @@ Effort uses the first source-declared value (`reasoning_effort`, otherwise `comp
 - speechify/simba-3.5
 - stepfun/step-5-preview
 - tencent/hy4-preview
+- thinkingmachines/tml-d24-reward-seeker-research
+- thinkingmachines/tml-d48-reward-seeker-research
 - together/google/gemma-2-27b-it
 - together/google/gemma-2-9b-it
 - together/langston/nim/nvidia/llama-3.3-nemotron-super-49b-v1-42e84561
@@ -521,8 +523,6 @@ Effort uses the first source-declared value (`reasoning_effort`, otherwise `comp
 - together/Qwen/Qwen2.5-7B-Instruct-Turbo
 - together/togethercomputer/llama-2-13b
 - together/togethercomputer/llama-2-7b
-- wrangle/deep
-- wrangle/turbo
 - xai/grok-tts
 - xiaomi/mimo-v2-flash
 - xiaomi/mimo-v2.5
@@ -582,9 +582,9 @@ The N3a user ruling remains authoritative. The deferred multimodal watchlist inc
 | Check | Previous | Refreshed | Delta |
 |---|---:|---:|---:|
 | Benchmark slugs discovered from index | 77 | 77 | +0 |
-| CandidateResults | 4191 | 4191 | +0 |
-| CostRecords retained | 4033 | 4033 | +0 |
-| Canonically unresolved rows | 1888 | 1888 | +0 |
+| CandidateResults | 4191 | 4217 | +26 |
+| CostRecords retained | 4033 | 4013 | -20 |
+| Canonically unresolved rows | 1888 | 1892 | +4 |
 
 Previous content-addressed artifacts remain preserved; this report compares the prior tracked snapshot with the refreshed snapshot.
 
@@ -597,18 +597,18 @@ This tagged section is generated deterministically for `vals-ai`. Raw `profile.e
 
 | Model | Target candidate | Raw effort | Product effort | Basis source | Basis candidate |
 |---|---|---|---|---|---|
-| anthropic/claude-fable-5-2 | `vals-ai:salesbench:anthropic-claude-fable-5-2` | max | `max` | agents-last-exam | agents-last-exam:agents-last-exam:claude-code-claude-fable-5-2-reasoning-max:1-1 |
+| anthropic/claude-fable-5-2 | `vals-ai:salesbench:anthropic-claude-fable-5-2` | max | `max` | aa-deeprsi | aa-deeprsi:deeprsi-v1-1:claude-fable-5-2-max-default-fallback |
 | anthropic/claude-haiku-5-5 | `vals-ai:salesbench:anthropic-claude-haiku-5-5` | max | `max` | artificial-analysis | artificial-analysis:aa-3d-v2:claude-haiku-5-5 |
 | anthropic/claude-opus-4-8 | `vals-ai:salesbench:anthropic-claude-opus-4-8` | max | `max` | artificial-analysis | artificial-analysis:aa-briefcase:claude-opus-4-8 |
 | anthropic/claude-opus-5 | `vals-ai:salesbench:anthropic-claude-opus-5` | max | `max` | anthropic-releases | anthropic-releases:cursorbench-4:opus5-max |
-| anthropic/claude-opus-5-5 | `vals-ai:salesbench:anthropic-claude-opus-5-5` | max | `max` | agents-last-exam | agents-last-exam:agents-last-exam:claude-code-claude-opus-5-5-reasoning-max:1-1 |
+| anthropic/claude-opus-5-5 | `vals-ai:salesbench:anthropic-claude-opus-5-5` | max | `max` | aa-deeprsi | aa-deeprsi:deeprsi-v1-1:claude-opus-5-5-max-default-fallback |
 | anthropic/claude-sonnet-5-5 | `vals-ai:salesbench:anthropic-claude-sonnet-5-5` | max | `max` | anthropic-releases | anthropic-releases:sonnet-5-5:cursorbench-4:sonnet55-max |
 | deepseek/deepseek-v4.1-flash-1017 | `vals-ai:salesbench:deepseek-deepseek-v4-1-flash-1017` | max | `max` | agents-last-exam | agents-last-exam:agents-last-exam:openclaw-cli-deepseek-deepseek-v4-1-flash-1017-reasoning-max:1-1 |
-| google/gemini-4-carbon | `vals-ai:salesbench:google-gemini-4-carbon` | max | `high` | agents-last-exam | agents-last-exam:agents-last-exam:ale-claw-gemini-4-carbon-reasoning-high:1-1 |
+| google/gemini-4-carbon | `vals-ai:salesbench:google-gemini-4-carbon` | max | `high` | aa-deeprsi | aa-deeprsi:deeprsi-v1-1:gemini-4-carbon-high |
 | google/gemini-4-hydrogen | `vals-ai:salesbench:google-gemini-4-hydrogen` | max | `xhigh` | agents-last-exam | agents-last-exam:agents-last-exam:antigravity-cli-gemini-4-hydrogen-reasoning-xhigh:1-1 |
-| google/gemini-4-neon | `vals-ai:salesbench:google-gemini-4-neon` | max | `xhigh` | arc-prize | arc-prize:arc-agi-2:google-gemini-4-neon-xhigh:arc-agi-2-v2-semi-private |
-| grok/grok-4.7 | `vals-ai:salesbench:grok-grok-4-7` | max | `xhigh` | arc-prize | arc-prize:arc-agi-2:xai-grok-4-7-xhigh:arc-agi-2-v2-semi-private |
-| kimi/kimi-k3.1-pro | `vals-ai:salesbench:kimi-kimi-k3-1-pro` | max | `max` | artificial-analysis | artificial-analysis:aa-3d-v2:kimi-k3-1-pro |
+| google/gemini-4-neon | `vals-ai:salesbench:google-gemini-4-neon` | max | `xhigh` | aa-deeprsi | aa-deeprsi:deeprsi-v1-1:gemini-4-neon-xhigh |
+| grok/grok-4.7 | `vals-ai:salesbench:grok-grok-4-7` | max | `max` | scale-agentic-co | scale-agentic-co:scale-agentic-co:grok-4-7-grok-build-max |
+| kimi/kimi-k3.1-pro | `vals-ai:salesbench:kimi-kimi-k3-1-pro` | max | `max` | aa-deeprsi | aa-deeprsi:deeprsi-v1-1:kimi-k3-1-pro-max |
 | meta/muse_spark_1_3 | `vals-ai:salesbench:meta-muse-spark-1-3` | max | `max` | artificial-analysis | artificial-analysis:aa-3d-v2:muse-spark-1-3 |
 | meta/muse-spark-open | `vals-ai:salesbench:meta-muse-spark-open` | max | `xhigh` | arc-prize | arc-prize:arc-agi-2:meta-muse-spark-open-xhigh:arc-agi-2-v2-semi-private |
 | meta/muse-wonder | `vals-ai:salesbench:meta-muse-wonder` | max | `max` | artificial-analysis | artificial-analysis:aa-briefcase:muse-wonder |
@@ -618,8 +618,8 @@ This tagged section is generated deterministically for `vals-ai`. Raw `profile.e
 | openai/gpt-6-sol | `vals-ai:salesbench:openai-gpt-6-sol` | max | `max` | anthropic-releases | anthropic-releases:sonnet-5-5:frontier-code-1-1:gpt6sol-max |
 | openai/gpt-6.1-terra | `vals-ai:salesbench:openai-gpt-6-1-terra` | max | `max` | agents-last-exam | agents-last-exam:agents-last-exam:codex-gpt-6-1-terra-reasoning-max:1-1 |
 | openai/gpt-6.2-astra | `vals-ai:salesbench:openai-gpt-6-2-astra` | max | `max` | agents-last-exam | agents-last-exam:agents-last-exam:codex-gpt-6-2-astra-reasoning-max:1-1 |
-| openai/gpt-6.2-sol | `vals-ai:salesbench:openai-gpt-6-2-sol` | max | `max` | agents-last-exam | agents-last-exam:agents-last-exam:codex-gpt-6-2-sol-reasoning-max:1-1 |
-| reflection/Beam-1.0 | `vals-ai:salesbench:reflection-beam-1-0` | max | `max` | frontier-code | frontier-code:frontier-code-2-0:beam-1-0-max |
+| openai/gpt-6.2-sol | `vals-ai:salesbench:openai-gpt-6-2-sol` | max | `max` | aa-deeprsi | aa-deeprsi:deeprsi-v1-1:gpt-6-2-sol-max |
+| reflection/Beam-1.0 | `vals-ai:salesbench:reflection-beam-1-0` | max | `max` | artificial-analysis | artificial-analysis:aa-briefcase:reflection-beam |
 | thinkingmachines/inkling-2-small | `vals-ai:salesbench:thinkingmachines-inkling-2-small` | max | `max` | frontier-code | frontier-code:frontier-code-2-0:inkling-2-small-max |
 | zai/glm-5.3-flash | `vals-ai:salesbench:zai-glm-5-3-flash` | max | `max` | arc-prize | arc-prize:arc-agi-2:zai-glm-5-3-flash-max:arc-agi-2-v2-semi-private |
 
@@ -666,7 +666,6 @@ This tagged section is generated deterministically for `vals-ai`. Raw `profile.e
 | alibaba/qwen3.8-max | `vals-ai:vibe-code-bench:alibaba-qwen3-8-max` | — | `xhigh` | artificial-analysis | artificial-analysis:aa-briefcase:qwen3-8-max |
 | anthropic/claude-opus-4-7 | `vals-ai:aime:anthropic-claude-opus-4-7` | — | `max` | arc-prize | arc-prize:arc-agi-2:claude-4-7-max:arc-agi-2-v2-semi-private |
 | anthropic/claude-opus-4-7 | `vals-ai:case-law-v2:anthropic-claude-opus-4-7` | — | `max` | arc-prize | arc-prize:arc-agi-2:claude-4-7-max:arc-agi-2-v2-semi-private |
-| anthropic/claude-opus-4-8 | `vals-ai:community-cyberdualeval:anthropic-claude-opus-4-8` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:claude-opus-4-8 |
 | anthropic/claude-opus-5 | `vals-ai:corpfin:anthropic-claude-opus-5` | — | `max` | anthropic-releases | anthropic-releases:cursorbench-4:opus5-max |
 | anthropic/claude-opus-5 | `vals-ai:gpqa-diamond:anthropic-claude-opus-5` | — | `max` | anthropic-releases | anthropic-releases:cursorbench-4:opus5-max |
 | anthropic/claude-opus-5 | `vals-ai:mortgage-tax:anthropic-claude-opus-5` | — | `max` | anthropic-releases | anthropic-releases:cursorbench-4:opus5-max |
@@ -675,21 +674,19 @@ This tagged section is generated deterministically for `vals-ai`. Raw `profile.e
 | anthropic/claude-opus-5 | `vals-ai:vals-multimodal-index:anthropic-claude-opus-5` | — | `max` | anthropic-releases | anthropic-releases:cursorbench-4:opus5-max |
 | anthropic/claude-opus-5 | `vals-ai:vibe-code-bench-v1-1-1:anthropic-claude-opus-5` | — | `max` | anthropic-releases | anthropic-releases:cursorbench-4:opus5-max |
 | anthropic/claude-opus-5 | `vals-ai:vibe-code-bench:anthropic-claude-opus-5` | — | `max` | anthropic-releases | anthropic-releases:cursorbench-4:opus5-max |
-| anthropic/claude-opus-5-5 | `vals-ai:community-cyberdualeval:anthropic-claude-opus-5-5` | — | `max` | agents-last-exam | agents-last-exam:agents-last-exam:claude-code-claude-opus-5-5-reasoning-max:1-1 |
-| anthropic/claude-opus-5-5 | `vals-ai:cua-bench-work:anthropic-claude-opus-5-5` | — | `max` | agents-last-exam | agents-last-exam:agents-last-exam:claude-code-claude-opus-5-5-reasoning-max:1-1 |
+| anthropic/claude-opus-5-5 | `vals-ai:cua-bench-work:anthropic-claude-opus-5-5` | — | `max` | aa-deeprsi | aa-deeprsi:deeprsi-v1-1:claude-opus-5-5-max-default-fallback |
 | anthropic/claude-sonnet-4-6 | `vals-ai:aime:anthropic-claude-sonnet-4-6` | — | `max` | arc-prize | arc-prize:arc-agi-2:claude-sonnet-4-6-max:arc-agi-2-v2-semi-private |
 | anthropic/claude-sonnet-4-6 | `vals-ai:case-law-v2:anthropic-claude-sonnet-4-6` | — | `max` | arc-prize | arc-prize:arc-agi-2:claude-sonnet-4-6-max:arc-agi-2-v2-semi-private |
 | anthropic/claude-sonnet-4-6 | `vals-ai:medqa:anthropic-claude-sonnet-4-6` | — | `max` | arc-prize | arc-prize:arc-agi-2:claude-sonnet-4-6-max:arc-agi-2-v2-semi-private |
 | deepseek/deepseek-v4-flash-0731 | `vals-ai:terminal-bench-2-1:deepseek-deepseek-v4-flash-0731` | — | `max` | arc-prize | arc-prize:arc-agi-2:deepseek-v4-flash-0731-max:arc-agi-2-v2-semi-private |
 | deepseek/deepseek-v4-pro | `vals-ai:terminal-bench-2-1:deepseek-deepseek-v4-pro` | — | `max` | arc-prize | arc-prize:arc-agi-2:deepseek-v4-pro-0813-max:arc-agi-2-v2-semi-private |
 | deepseek/deepseek-v4-pro | `vals-ai:terminal-bench-2:deepseek-deepseek-v4-pro` | — | `max` | arc-prize | arc-prize:arc-agi-2:deepseek-v4-pro-0813-max:arc-agi-2-v2-semi-private |
-| deepseek/deepseek-v4.1-flash-1017 | `vals-ai:community-cyberdualeval:deepseek-deepseek-v4-1-flash-1017` | — | `max` | agents-last-exam | agents-last-exam:agents-last-exam:openclaw-cli-deepseek-deepseek-v4-1-flash-1017-reasoning-max:1-1 |
 | deepseek/deepseek-v4.1-flash-1017 | `vals-ai:cua-bench-work:deepseek-deepseek-v4-1-flash-1017` | — | `max` | agents-last-exam | agents-last-exam:agents-last-exam:openclaw-cli-deepseek-deepseek-v4-1-flash-1017-reasoning-max:1-1 |
 | google/gemini-3.1-flash-lite-preview | `vals-ai:livecodebench:google-gemini-3-1-flash-lite-preview` | — | `high` | artificial-analysis | artificial-analysis:aa-briefcase:gemini-3-1-flash-lite-preview |
 | google/gemini-3.1-flash-lite-preview | `vals-ai:mmlu-pro:google-gemini-3-1-flash-lite-preview` | — | `high` | artificial-analysis | artificial-analysis:aa-briefcase:gemini-3-1-flash-lite-preview |
-| google/gemini-4-carbon | `vals-ai:cua-bench-work:google-gemini-4-carbon` | — | `high` | agents-last-exam | agents-last-exam:agents-last-exam:ale-claw-gemini-4-carbon-reasoning-high:1-1 |
+| google/gemini-4-carbon | `vals-ai:cua-bench-work:google-gemini-4-carbon` | — | `high` | aa-deeprsi | aa-deeprsi:deeprsi-v1-1:gemini-4-carbon-high |
 | google/gemini-4-neon | `vals-ai:cua-bench-work:google-gemini-4-neon` | — | `high` | arc-prize | arc-prize:arc-agi-2:google-gemini-4-neon-high:arc-agi-2-v2-semi-private |
-| kimi/kimi-k3.1-pro | `vals-ai:cua-bench-work:kimi-kimi-k3-1-pro` | — | `max` | artificial-analysis | artificial-analysis:aa-3d-v2:kimi-k3-1-pro |
+| kimi/kimi-k3.1-pro | `vals-ai:cua-bench-work:kimi-kimi-k3-1-pro` | — | `max` | aa-deeprsi | aa-deeprsi:deeprsi-v1-1:kimi-k3-1-pro-max |
 | meta/muse_spark_1_2 | `vals-ai:vals-multimodal-index:meta-muse-spark-1-2` | — | `xhigh` | artificial-analysis | artificial-analysis:aa-briefcase:muse-spark-1-2 |
 | minimax/MiniMax-M3 | `vals-ai:a2j:minimax-minimax-m3` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:minimax-m3-mini-swe-agent-max |
 | minimax/MiniMax-M3 | `vals-ai:code-migration-v1-1:minimax-minimax-m3` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:minimax-m3-mini-swe-agent-max |
@@ -746,33 +743,28 @@ This tagged section is generated deterministically for `vals-ai`. Raw `profile.e
 | nvidia/nemotron-3-ultra-550b-a55b | `vals-ai:vibe-code-bench:nvidia-nemotron-3-ultra-550b-a55b` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:nemotron-3-ultra-mini-swe-agent-max |
 | openai/gpt-5.2-codex | `vals-ai:livecodebench:openai-gpt-5-2-codex` | — | `xhigh` | artificial-analysis | artificial-analysis:aa-lcr:gpt-5-2-codex |
 | openai/gpt-5.4 | `vals-ai:vibe-code-bench:openai-gpt-5-4` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:gpt-5-4-xhigh:arc-agi-2-v2-semi-private |
-| openai/gpt-5.6-sol | `vals-ai:community-cyberdualeval:openai-gpt-5-6-sol` | — | `max` | agents-last-exam | agents-last-exam:agents-last-exam:codex-gpt-5-6-sol-reasoning-max:1-1 |
-| openai/gpt-5.6-terra | `vals-ai:community-cyberdualeval:openai-gpt-5-6-terra` | — | `max` | arc-prize | arc-prize:arc-agi-2:openai-gpt-5-6-terra-max:arc-agi-2-v2-semi-private |
-| openai/gpt-6-astra | `vals-ai:community-cyberdualeval:openai-gpt-6-astra` | — | `max` | agents-last-exam | agents-last-exam:agents-last-exam:codex-gpt-6-astra-reasoning-max:1-1 |
-| openai/gpt-6.1-sol | `vals-ai:community-cyberdualeval:openai-gpt-6-1-sol` | — | `max` | arc-prize | arc-prize:arc-agi-2:openai-gpt-6-1-sol-max:arc-agi-2-v2-semi-private |
-| openai/gpt-6.1-terra | `vals-ai:community-cyberdualeval:openai-gpt-6-1-terra` | — | `max` | agents-last-exam | agents-last-exam:agents-last-exam:codex-gpt-6-1-terra-reasoning-max:1-1 |
-| openai/gpt-6.2-sol | `vals-ai:cua-bench-work:openai-gpt-6-2-sol` | — | `max` | agents-last-exam | agents-last-exam:agents-last-exam:codex-gpt-6-2-sol-reasoning-max:1-1 |
-| reflection/Beam-1.0 | `vals-ai:autoform-hard:reflection-beam-1-0` | — | `max` | frontier-code | frontier-code:frontier-code-2-0:beam-1-0-max |
-| reflection/Beam-1.0 | `vals-ai:biomysterybench:reflection-beam-1-0` | — | `max` | frontier-code | frontier-code:frontier-code-2-0:beam-1-0-max |
-| reflection/Beam-1.0 | `vals-ai:code-migration-v1-1:reflection-beam-1-0` | — | `max` | frontier-code | frontier-code:frontier-code-2-0:beam-1-0-max |
-| reflection/Beam-1.0 | `vals-ai:emb-v1-1:reflection-beam-1-0` | — | `max` | frontier-code | frontier-code:frontier-code-2-0:beam-1-0-max |
-| reflection/Beam-1.0 | `vals-ai:finance-agent-v2-1:reflection-beam-1-0` | — | `max` | frontier-code | frontier-code:frontier-code-2-0:beam-1-0-max |
-| reflection/Beam-1.0 | `vals-ai:finance-index:reflection-beam-1-0` | — | `max` | frontier-code | frontier-code:frontier-code-2-0:beam-1-0-max |
-| reflection/Beam-1.0 | `vals-ai:hlab:reflection-beam-1-0` | — | `max` | frontier-code | frontier-code:frontier-code-2-0:beam-1-0-max |
-| reflection/Beam-1.0 | `vals-ai:ioi:reflection-beam-1-0` | — | `max` | frontier-code | frontier-code:frontier-code-2-0:beam-1-0-max |
-| reflection/Beam-1.0 | `vals-ai:legal-index:reflection-beam-1-0` | — | `max` | frontier-code | frontier-code:frontier-code-2-0:beam-1-0-max |
-| reflection/Beam-1.0 | `vals-ai:legal-research-v1:reflection-beam-1-0` | — | `max` | frontier-code | frontier-code:frontier-code-2-0:beam-1-0-max |
-| reflection/Beam-1.0 | `vals-ai:legal-research:reflection-beam-1-0` | — | `max` | frontier-code | frontier-code:frontier-code-2-0:beam-1-0-max |
-| reflection/Beam-1.0 | `vals-ai:mysterymechanism:reflection-beam-1-0` | — | `max` | frontier-code | frontier-code:frontier-code-2-0:beam-1-0-max |
-| reflection/Beam-1.0 | `vals-ai:proofbench:reflection-beam-1-0` | — | `max` | frontier-code | frontier-code:frontier-code-2-0:beam-1-0-max |
-| reflection/Beam-1.0 | `vals-ai:science-index:reflection-beam-1-0` | — | `max` | frontier-code | frontier-code:frontier-code-2-0:beam-1-0-max |
-| reflection/Beam-1.0 | `vals-ai:tax-agent-bench:reflection-beam-1-0` | — | `max` | frontier-code | frontier-code:frontier-code-2-0:beam-1-0-max |
-| reflection/Beam-1.0 | `vals-ai:terminal-bench-4-0:reflection-beam-1-0` | — | `max` | frontier-code | frontier-code:frontier-code-2-0:beam-1-0-max |
-| reflection/Beam-1.0 | `vals-ai:terminal-bench-4-1:reflection-beam-1-0` | — | `max` | frontier-code | frontier-code:frontier-code-2-0:beam-1-0-max |
-| reflection/Beam-1.0 | `vals-ai:terminal-bench-science:reflection-beam-1-0` | — | `max` | frontier-code | frontier-code:frontier-code-2-0:beam-1-0-max |
-| reflection/Beam-1.0 | `vals-ai:vals-index:reflection-beam-1-0` | — | `max` | frontier-code | frontier-code:frontier-code-2-0:beam-1-0-max |
-| reflection/Beam-1.0 | `vals-ai:vibe-code-bench-v1-1-1:reflection-beam-1-0` | — | `max` | frontier-code | frontier-code:frontier-code-2-0:beam-1-0-max |
-| reflection/Beam-1.0 | `vals-ai:vibe-code-bench:reflection-beam-1-0` | — | `max` | frontier-code | frontier-code:frontier-code-2-0:beam-1-0-max |
+| openai/gpt-6.2-sol | `vals-ai:cua-bench-work:openai-gpt-6-2-sol` | — | `max` | aa-deeprsi | aa-deeprsi:deeprsi-v1-1:gpt-6-2-sol-max |
+| reflection/Beam-1.0 | `vals-ai:autoform-hard:reflection-beam-1-0` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:reflection-beam |
+| reflection/Beam-1.0 | `vals-ai:biomysterybench:reflection-beam-1-0` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:reflection-beam |
+| reflection/Beam-1.0 | `vals-ai:code-migration-v1-1:reflection-beam-1-0` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:reflection-beam |
+| reflection/Beam-1.0 | `vals-ai:emb-v1-1:reflection-beam-1-0` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:reflection-beam |
+| reflection/Beam-1.0 | `vals-ai:finance-agent-v2-1:reflection-beam-1-0` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:reflection-beam |
+| reflection/Beam-1.0 | `vals-ai:finance-index:reflection-beam-1-0` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:reflection-beam |
+| reflection/Beam-1.0 | `vals-ai:hlab:reflection-beam-1-0` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:reflection-beam |
+| reflection/Beam-1.0 | `vals-ai:ioi:reflection-beam-1-0` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:reflection-beam |
+| reflection/Beam-1.0 | `vals-ai:legal-index:reflection-beam-1-0` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:reflection-beam |
+| reflection/Beam-1.0 | `vals-ai:legal-research-v1:reflection-beam-1-0` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:reflection-beam |
+| reflection/Beam-1.0 | `vals-ai:legal-research:reflection-beam-1-0` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:reflection-beam |
+| reflection/Beam-1.0 | `vals-ai:mysterymechanism:reflection-beam-1-0` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:reflection-beam |
+| reflection/Beam-1.0 | `vals-ai:proofbench:reflection-beam-1-0` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:reflection-beam |
+| reflection/Beam-1.0 | `vals-ai:science-index:reflection-beam-1-0` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:reflection-beam |
+| reflection/Beam-1.0 | `vals-ai:tax-agent-bench:reflection-beam-1-0` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:reflection-beam |
+| reflection/Beam-1.0 | `vals-ai:terminal-bench-4-0:reflection-beam-1-0` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:reflection-beam |
+| reflection/Beam-1.0 | `vals-ai:terminal-bench-4-1:reflection-beam-1-0` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:reflection-beam |
+| reflection/Beam-1.0 | `vals-ai:terminal-bench-science:reflection-beam-1-0` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:reflection-beam |
+| reflection/Beam-1.0 | `vals-ai:vals-index:reflection-beam-1-0` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:reflection-beam |
+| reflection/Beam-1.0 | `vals-ai:vibe-code-bench-v1-1-1:reflection-beam-1-0` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:reflection-beam |
+| reflection/Beam-1.0 | `vals-ai:vibe-code-bench:reflection-beam-1-0` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:reflection-beam |
 | tencent/hy4 | `vals-ai:emb-v1-1:tencent-hy4` | — | `high` | agents-last-exam | agents-last-exam:agents-last-exam:claude-code-hy4-reasoning-high:1-1 |
 | tencent/hy4 | `vals-ai:finance-agent-v2-1:tencent-hy4` | — | `high` | agents-last-exam | agents-last-exam:agents-last-exam:claude-code-hy4-reasoning-high:1-1 |
 | tencent/hy4 | `vals-ai:finance-index:tencent-hy4` | — | `high` | agents-last-exam | agents-last-exam:agents-last-exam:claude-code-hy4-reasoning-high:1-1 |

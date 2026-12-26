@@ -1,0 +1,522 @@
+[
+  {
+    "assumptionId": null,
+    "benchmarkId": "websitebench",
+    "benchmarkVersion": null,
+    "cost": 4.618233096774193,
+    "costType": "AGENT_TASK",
+    "evidenceIds": [
+      "sha256:80622da99176522b2d6f69577ba6a71f986d7f2267524b0cfab91e5cb72aaeec",
+      "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e"
+    ],
+    "exclusionReason": null,
+    "id": "websitebench:mean-task-cost:deepseek",
+    "inclusion": "INCLUDED",
+    "inputPerMillionTokens": null,
+    "metricId": "mean-task-cost-usd",
+    "metricName": "WebsiteBench mean cost per task",
+    "model": {
+      "canonicalModelId": null,
+      "profileId": null,
+      "rawName": "DeepSeek V4.1 Flash"
+    },
+    "observedAt": "2026-12-26T12:17:12.753Z",
+    "outputPerMillionTokens": null,
+    "profile": {
+      "attempts": 1,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Harbor 0.25.0 / Claude Code 2.1.268",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "cost": {
+        "evidenceId": "sha256:80622da99176522b2d6f69577ba6a71f986d7f2267524b0cfab91e5cb72aaeec",
+        "locator": "#leaderboard-data models[4].cost",
+        "method": "EMBEDDED_JSON"
+      },
+      "model.rawName": {
+        "evidenceId": "sha256:80622da99176522b2d6f69577ba6a71f986d7f2267524b0cfab91e5cb72aaeec",
+        "locator": "#leaderboard-data models[4].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.attempts": {
+        "evidenceId": "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e",
+        "locator": "Section 4.1 (#S4.SS1.SSS0.Px2), Budgets and execution",
+        "method": "DOM"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e",
+        "locator": "Table 10 (#A4.T10), Reasoning row",
+        "method": "DOM"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e",
+        "locator": "Table 10 (#A4.T10), Agent row",
+        "method": "DOM"
+      }
+    },
+    "schemaVersion": "cost-record-v1",
+    "sourceId": "websitebench",
+    "sourcePublishedAt": null,
+    "sourceUrl": "https://website-bench.com/",
+    "unit": "USD_PER_TASK"
+  },
+  {
+    "assumptionId": null,
+    "benchmarkId": "websitebench",
+    "benchmarkVersion": null,
+    "cost": 4.880457371428571,
+    "costType": "AGENT_TASK",
+    "evidenceIds": [
+      "sha256:80622da99176522b2d6f69577ba6a71f986d7f2267524b0cfab91e5cb72aaeec",
+      "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e"
+    ],
+    "exclusionReason": null,
+    "id": "websitebench:mean-task-cost:glm",
+    "inclusion": "INCLUDED",
+    "inputPerMillionTokens": null,
+    "metricId": "mean-task-cost-usd",
+    "metricName": "WebsiteBench mean cost per task",
+    "model": {
+      "canonicalModelId": "zai-glm-5-3-flash",
+      "profileId": "zai-glm-5-3-flash-max",
+      "rawName": "GLM 5.3 Flash"
+    },
+    "observedAt": "2026-12-26T12:17:12.753Z",
+    "outputPerMillionTokens": null,
+    "profile": {
+      "attempts": 1,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Harbor 0.25.0 / Claude Code 2.1.268",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "cost": {
+        "evidenceId": "sha256:80622da99176522b2d6f69577ba6a71f986d7f2267524b0cfab91e5cb72aaeec",
+        "locator": "#leaderboard-data models[3].cost",
+        "method": "EMBEDDED_JSON"
+      },
+      "model.rawName": {
+        "evidenceId": "sha256:80622da99176522b2d6f69577ba6a71f986d7f2267524b0cfab91e5cb72aaeec",
+        "locator": "#leaderboard-data models[3].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.attempts": {
+        "evidenceId": "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e",
+        "locator": "Section 4.1 (#S4.SS1.SSS0.Px2), Budgets and execution",
+        "method": "DOM"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e",
+        "locator": "Table 10 (#A4.T10), Reasoning row",
+        "method": "DOM"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e",
+        "locator": "Table 10 (#A4.T10), Agent row",
+        "method": "DOM"
+      }
+    },
+    "schemaVersion": "cost-record-v1",
+    "sourceId": "websitebench",
+    "sourcePublishedAt": null,
+    "sourceUrl": "https://website-bench.com/",
+    "unit": "USD_PER_TASK"
+  },
+  {
+    "assumptionId": null,
+    "benchmarkId": "websitebench",
+    "benchmarkVersion": null,
+    "cost": 74.969924,
+    "costType": "AGENT_TASK",
+    "evidenceIds": [
+      "sha256:80622da99176522b2d6f69577ba6a71f986d7f2267524b0cfab91e5cb72aaeec",
+      "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e"
+    ],
+    "exclusionReason": null,
+    "id": "websitebench:mean-task-cost:grok",
+    "inclusion": "INCLUDED",
+    "inputPerMillionTokens": null,
+    "metricId": "mean-task-cost-usd",
+    "metricName": "WebsiteBench mean cost per task",
+    "model": {
+      "canonicalModelId": "xai-grok-4-6",
+      "profileId": "xai-grok-4-6-max",
+      "rawName": "Grok 4.6"
+    },
+    "observedAt": "2026-12-26T12:17:12.753Z",
+    "outputPerMillionTokens": null,
+    "profile": {
+      "attempts": 1,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Harbor 0.25.0 / Claude Code 2.1.268",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "cost": {
+        "evidenceId": "sha256:80622da99176522b2d6f69577ba6a71f986d7f2267524b0cfab91e5cb72aaeec",
+        "locator": "#leaderboard-data models[5].cost",
+        "method": "EMBEDDED_JSON"
+      },
+      "model.rawName": {
+        "evidenceId": "sha256:80622da99176522b2d6f69577ba6a71f986d7f2267524b0cfab91e5cb72aaeec",
+        "locator": "#leaderboard-data models[5].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.attempts": {
+        "evidenceId": "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e",
+        "locator": "Section 4.1 (#S4.SS1.SSS0.Px2), Budgets and execution",
+        "method": "DOM"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e",
+        "locator": "Table 10 (#A4.T10), Reasoning row",
+        "method": "DOM"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e",
+        "locator": "Table 10 (#A4.T10), Agent row",
+        "method": "DOM"
+      }
+    },
+    "schemaVersion": "cost-record-v1",
+    "sourceId": "websitebench",
+    "sourcePublishedAt": null,
+    "sourceUrl": "https://website-bench.com/",
+    "unit": "USD_PER_TASK"
+  },
+  {
+    "assumptionId": null,
+    "benchmarkId": "websitebench",
+    "benchmarkVersion": null,
+    "cost": 36.13676470588235,
+    "costType": "AGENT_TASK",
+    "evidenceIds": [
+      "sha256:80622da99176522b2d6f69577ba6a71f986d7f2267524b0cfab91e5cb72aaeec",
+      "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e"
+    ],
+    "exclusionReason": null,
+    "id": "websitebench:mean-task-cost:kimi",
+    "inclusion": "INCLUDED",
+    "inputPerMillionTokens": null,
+    "metricId": "mean-task-cost-usd",
+    "metricName": "WebsiteBench mean cost per task",
+    "model": {
+      "canonicalModelId": "moonshot-kimi-k3",
+      "profileId": "moonshot-kimi-k3-max",
+      "rawName": "Kimi K3"
+    },
+    "observedAt": "2026-12-26T12:17:12.753Z",
+    "outputPerMillionTokens": null,
+    "profile": {
+      "attempts": 1,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Harbor 0.25.0 / Claude Code 2.1.268",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "cost": {
+        "evidenceId": "sha256:80622da99176522b2d6f69577ba6a71f986d7f2267524b0cfab91e5cb72aaeec",
+        "locator": "#leaderboard-data models[6].cost",
+        "method": "EMBEDDED_JSON"
+      },
+      "model.rawName": {
+        "evidenceId": "sha256:80622da99176522b2d6f69577ba6a71f986d7f2267524b0cfab91e5cb72aaeec",
+        "locator": "#leaderboard-data models[6].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.attempts": {
+        "evidenceId": "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e",
+        "locator": "Section 4.1 (#S4.SS1.SSS0.Px2), Budgets and execution",
+        "method": "DOM"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e",
+        "locator": "Table 10 (#A4.T10), Reasoning row",
+        "method": "DOM"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e",
+        "locator": "Table 10 (#A4.T10), Agent row",
+        "method": "DOM"
+      }
+    },
+    "schemaVersion": "cost-record-v1",
+    "sourceId": "websitebench",
+    "sourcePublishedAt": null,
+    "sourceUrl": "https://website-bench.com/",
+    "unit": "USD_PER_TASK"
+  },
+  {
+    "assumptionId": null,
+    "benchmarkId": "websitebench",
+    "benchmarkVersion": null,
+    "cost": 201.96310263768115,
+    "costType": "AGENT_TASK",
+    "evidenceIds": [
+      "sha256:80622da99176522b2d6f69577ba6a71f986d7f2267524b0cfab91e5cb72aaeec",
+      "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e"
+    ],
+    "exclusionReason": null,
+    "id": "websitebench:mean-task-cost:opus5",
+    "inclusion": "INCLUDED",
+    "inputPerMillionTokens": null,
+    "metricId": "mean-task-cost-usd",
+    "metricName": "WebsiteBench mean cost per task",
+    "model": {
+      "canonicalModelId": "anthropic-claude-opus-5",
+      "profileId": "anthropic-claude-opus-5-max",
+      "rawName": "Claude Opus 5"
+    },
+    "observedAt": "2026-12-26T12:17:12.753Z",
+    "outputPerMillionTokens": null,
+    "profile": {
+      "attempts": 1,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Harbor 0.25.0 / Claude Code 2.1.268",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "cost": {
+        "evidenceId": "sha256:80622da99176522b2d6f69577ba6a71f986d7f2267524b0cfab91e5cb72aaeec",
+        "locator": "#leaderboard-data models[2].cost",
+        "method": "EMBEDDED_JSON"
+      },
+      "model.rawName": {
+        "evidenceId": "sha256:80622da99176522b2d6f69577ba6a71f986d7f2267524b0cfab91e5cb72aaeec",
+        "locator": "#leaderboard-data models[2].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.attempts": {
+        "evidenceId": "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e",
+        "locator": "Section 4.1 (#S4.SS1.SSS0.Px2), Budgets and execution",
+        "method": "DOM"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e",
+        "locator": "Table 10 (#A4.T10), Reasoning row",
+        "method": "DOM"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e",
+        "locator": "Table 10 (#A4.T10), Agent row",
+        "method": "DOM"
+      }
+    },
+    "schemaVersion": "cost-record-v1",
+    "sourceId": "websitebench",
+    "sourcePublishedAt": null,
+    "sourceUrl": "https://website-bench.com/",
+    "unit": "USD_PER_TASK"
+  },
+  {
+    "assumptionId": null,
+    "benchmarkId": "websitebench",
+    "benchmarkVersion": null,
+    "cost": 305.09401138333334,
+    "costType": "AGENT_TASK",
+    "evidenceIds": [
+      "sha256:80622da99176522b2d6f69577ba6a71f986d7f2267524b0cfab91e5cb72aaeec",
+      "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e"
+    ],
+    "exclusionReason": null,
+    "id": "websitebench:mean-task-cost:opus55",
+    "inclusion": "INCLUDED",
+    "inputPerMillionTokens": null,
+    "metricId": "mean-task-cost-usd",
+    "metricName": "WebsiteBench mean cost per task",
+    "model": {
+      "canonicalModelId": "anthropic-claude-opus-5-5",
+      "profileId": "anthropic-claude-opus-5-5-max",
+      "rawName": "Claude Opus 5.5"
+    },
+    "observedAt": "2026-12-26T12:17:12.753Z",
+    "outputPerMillionTokens": null,
+    "profile": {
+      "attempts": 1,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Harbor 0.25.0 / Claude Code 2.1.268",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "cost": {
+        "evidenceId": "sha256:80622da99176522b2d6f69577ba6a71f986d7f2267524b0cfab91e5cb72aaeec",
+        "locator": "#leaderboard-data models[0].cost",
+        "method": "EMBEDDED_JSON"
+      },
+      "model.rawName": {
+        "evidenceId": "sha256:80622da99176522b2d6f69577ba6a71f986d7f2267524b0cfab91e5cb72aaeec",
+        "locator": "#leaderboard-data models[0].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.attempts": {
+        "evidenceId": "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e",
+        "locator": "Section 4.1 (#S4.SS1.SSS0.Px2), Budgets and execution",
+        "method": "DOM"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e",
+        "locator": "Table 10 (#A4.T10), Reasoning row",
+        "method": "DOM"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e",
+        "locator": "Table 10 (#A4.T10), Agent row",
+        "method": "DOM"
+      }
+    },
+    "schemaVersion": "cost-record-v1",
+    "sourceId": "websitebench",
+    "sourcePublishedAt": null,
+    "sourceUrl": "https://website-bench.com/",
+    "unit": "USD_PER_TASK"
+  },
+  {
+    "assumptionId": null,
+    "benchmarkId": "websitebench",
+    "benchmarkVersion": null,
+    "cost": 9.631884057971014,
+    "costType": "AGENT_TASK",
+    "evidenceIds": [
+      "sha256:80622da99176522b2d6f69577ba6a71f986d7f2267524b0cfab91e5cb72aaeec",
+      "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e"
+    ],
+    "exclusionReason": null,
+    "id": "websitebench:mean-task-cost:qwen",
+    "inclusion": "INCLUDED",
+    "inputPerMillionTokens": null,
+    "metricId": "mean-task-cost-usd",
+    "metricName": "WebsiteBench mean cost per task",
+    "model": {
+      "canonicalModelId": "alibaba-qwen3-8-max",
+      "profileId": "alibaba-qwen3-8-max-max",
+      "rawName": "Qwen 3.8 Max"
+    },
+    "observedAt": "2026-12-26T12:17:12.753Z",
+    "outputPerMillionTokens": null,
+    "profile": {
+      "attempts": 1,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Harbor 0.25.0 / Claude Code 2.1.268",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "cost": {
+        "evidenceId": "sha256:80622da99176522b2d6f69577ba6a71f986d7f2267524b0cfab91e5cb72aaeec",
+        "locator": "#leaderboard-data models[7].cost",
+        "method": "EMBEDDED_JSON"
+      },
+      "model.rawName": {
+        "evidenceId": "sha256:80622da99176522b2d6f69577ba6a71f986d7f2267524b0cfab91e5cb72aaeec",
+        "locator": "#leaderboard-data models[7].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.attempts": {
+        "evidenceId": "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e",
+        "locator": "Section 4.1 (#S4.SS1.SSS0.Px2), Budgets and execution",
+        "method": "DOM"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e",
+        "locator": "Table 10 (#A4.T10), Reasoning row",
+        "method": "DOM"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e",
+        "locator": "Table 10 (#A4.T10), Agent row",
+        "method": "DOM"
+      }
+    },
+    "schemaVersion": "cost-record-v1",
+    "sourceId": "websitebench",
+    "sourcePublishedAt": null,
+    "sourceUrl": "https://website-bench.com/",
+    "unit": "USD_PER_TASK"
+  },
+  {
+    "assumptionId": null,
+    "benchmarkId": "websitebench",
+    "benchmarkVersion": null,
+    "cost": 35.80454883428571,
+    "costType": "AGENT_TASK",
+    "evidenceIds": [
+      "sha256:80622da99176522b2d6f69577ba6a71f986d7f2267524b0cfab91e5cb72aaeec",
+      "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e"
+    ],
+    "exclusionReason": null,
+    "id": "websitebench:mean-task-cost:sol61",
+    "inclusion": "INCLUDED",
+    "inputPerMillionTokens": null,
+    "metricId": "mean-task-cost-usd",
+    "metricName": "WebsiteBench mean cost per task",
+    "model": {
+      "canonicalModelId": "openai-gpt-6-1-sol",
+      "profileId": "openai-gpt-6-1-sol-max",
+      "rawName": "GPT 6.1 Sol"
+    },
+    "observedAt": "2026-12-26T12:17:12.753Z",
+    "outputPerMillionTokens": null,
+    "profile": {
+      "attempts": 1,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Harbor 0.25.0 / Codex CLI v0.160.0–v0.162.1",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "cost": {
+        "evidenceId": "sha256:80622da99176522b2d6f69577ba6a71f986d7f2267524b0cfab91e5cb72aaeec",
+        "locator": "#leaderboard-data models[1].cost",
+        "method": "EMBEDDED_JSON"
+      },
+      "model.rawName": {
+        "evidenceId": "sha256:80622da99176522b2d6f69577ba6a71f986d7f2267524b0cfab91e5cb72aaeec",
+        "locator": "#leaderboard-data models[1].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.attempts": {
+        "evidenceId": "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e",
+        "locator": "Section 4.1 (#S4.SS1.SSS0.Px2), Budgets and execution",
+        "method": "DOM"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e",
+        "locator": "Table 10 (#A4.T10), Reasoning row",
+        "method": "DOM"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e",
+        "locator": "Table 10 (#A4.T10), Agent row",
+        "method": "DOM"
+      }
+    },
+    "schemaVersion": "cost-record-v1",
+    "sourceId": "websitebench",
+    "sourcePublishedAt": null,
+    "sourceUrl": "https://website-bench.com/",
+    "unit": "USD_PER_TASK"
+  }
+]

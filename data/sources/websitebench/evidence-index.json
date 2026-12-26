@@ -1,0 +1,35 @@
+[
+  {
+    "artifactPath": "artifacts/sha256/80/80622da99176522b2d6f69577ba6a71f986d7f2267524b0cfab91e5cb72aaeec.html",
+    "byteLength": 119349,
+    "finalUrl": "https://website-bench.com/",
+    "id": "sha256:80622da99176522b2d6f69577ba6a71f986d7f2267524b0cfab91e5cb72aaeec",
+    "mediaType": "text/html",
+    "metadata": {
+      "captureScope": "complete organizer page with the default leaderboard",
+      "renderedRows": 8
+    },
+    "method": "EMBEDDED_JSON",
+    "requestUrl": "https://website-bench.com/",
+    "retrievedAt": "2026-12-26T12:17:12.753Z",
+    "schemaVersion": "evidence-record-v1",
+    "sha256": "sha256:80622da99176522b2d6f69577ba6a71f986d7f2267524b0cfab91e5cb72aaeec",
+    "sourceId": "websitebench"
+  },
+  {
+    "artifactPath": "artifacts/sha256/18/188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e.html",
+    "byteLength": 568719,
+    "finalUrl": "https://arxiv.org/html/2612.39766v1",
+    "id": "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e",
+    "mediaType": "text/html",
+    "metadata": {
+      "captureScope": "paper Table 2, Section 4.1, and Table 10"
+    },
+    "method": "DOM",
+    "requestUrl": "https://arxiv.org/html/2612.39766v1",
+    "retrievedAt": "2026-12-26T12:17:12.753Z",
+    "schemaVersion": "evidence-record-v1",
+    "sha256": "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e",
+    "sourceId": "websitebench"
+  }
+]

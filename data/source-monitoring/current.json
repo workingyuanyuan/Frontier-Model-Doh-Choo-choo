@@ -1,7 +1,16 @@
 {
-  "checkedAt": "2026-12-23T08:18:39.491Z",
+  "checkedAt": "2026-12-26T12:19:05.362Z",
   "schemaVersion": "source-change-report-v1",
   "sources": [
+    {
+      "checkedAt": "2026-12-26T12:18:27.491Z",
+      "error": null,
+      "findings": [],
+      "inventory": [],
+      "scope": "offline-snapshot",
+      "snapshotObservedAt": "2026-12-26T12:17:39.488Z",
+      "sourceId": "aa-deeprsi"
+    },
     {
       "checkedAt": "2026-12-23T06:56:00.320Z",
       "error": null,
@@ -21,23 +30,18 @@
       "sourceId": "anthropic-releases"
     },
     {
-      "checkedAt": "2026-12-23T06:55:50.037Z",
+      "checkedAt": "2026-12-26T12:14:20.033Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-23T06:55:45.481Z",
+      "snapshotObservedAt": "2026-12-26T12:14:14.915Z",
       "sourceId": "arc-prize"
     },
     {
-      "checkedAt": "2026-12-23T08:18:39.491Z",
+      "checkedAt": "2026-12-26T12:19:05.362Z",
       "error": null,
       "findings": [
-        {
-          "benchmarkId": "mlcr-aa",
-          "detail": "195 rows; 195 included",
-          "kind": "benchmark-materialized"
-        },
         {
           "benchmarkId": "aa-analyst-agent",
           "detail": "https://artificialanalysis.ai/evaluations/aa-analyst-agent",
@@ -221,9 +225,9 @@
           "id": "artificial-analysis-intelligence-index",
           "reason": "Composite retained separately; excluded from capability scoring by existing policy.",
           "status": "reviewed-deferred",
-          "title": "Artificial Analysis Intelligence Index v5.1",
+          "title": "Artificial Analysis Intelligence Index v5.1.1",
           "url": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
-          "version": "v5.1"
+          "version": "v5.1.1"
         },
         {
           "benchmarkId": "aa-lcr",
@@ -284,6 +288,16 @@
           "title": "CritPt v2",
           "url": "https://artificialanalysis.ai/evaluations/critpt-v2",
           "version": "v2"
+        },
+        {
+          "benchmarkId": "deeprsi-v1-1",
+          "captureRegistered": true,
+          "id": "deeprsi",
+          "reason": "2026-12-26 user decision: score DeepRSI v1.1 via the dedicated aa-deeprsi adapter.",
+          "status": "scored",
+          "title": "DeepRSI v1.1",
+          "url": "https://artificialanalysis.ai/evaluations/deeprsi",
+          "version": "v1.1"
         },
         {
           "benchmarkId": null,
@@ -597,7 +611,7 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-23T08:09:20.195Z",
+      "snapshotObservedAt": "2026-12-26T12:13:45.729Z",
       "sourceId": "artificial-analysis"
     },
     {
@@ -610,12 +624,12 @@
       "sourceId": "biobasicsbench"
     },
     {
-      "checkedAt": "2026-12-23T06:56:50.634Z",
+      "checkedAt": "2026-12-26T12:14:11.053Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-23T06:56:49.541Z",
+      "snapshotObservedAt": "2026-12-26T12:14:09.188Z",
       "sourceId": "cwe-bench"
     },
     {
@@ -628,21 +642,21 @@
       "sourceId": "deepswe"
     },
     {
-      "checkedAt": "2026-12-23T06:55:41.106Z",
+      "checkedAt": "2026-12-26T12:14:13.040Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-23T06:55:38.080Z",
+      "snapshotObservedAt": "2026-12-26T12:14:09.810Z",
       "sourceId": "epoch-ai"
     },
     {
-      "checkedAt": "2026-12-23T06:54:53.006Z",
+      "checkedAt": "2026-12-26T12:14:10.238Z",
       "error": null,
       "findings": [],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-23T06:54:52.071Z",
+      "snapshotObservedAt": "2026-12-26T12:14:09.343Z",
       "sourceId": "frontier-code"
     },
     {
@@ -707,6 +721,15 @@
       "scope": "snapshot-only",
       "snapshotObservedAt": "2026-10-04T04:31:17.114Z",
       "sourceId": "openai-releases"
+    },
+    {
+      "checkedAt": "2026-12-26T12:16:41.058Z",
+      "error": null,
+      "findings": [],
+      "inventory": [],
+      "scope": "snapshot-only",
+      "snapshotObservedAt": "2026-12-26T12:16:40.182Z",
+      "sourceId": "scale-agentic-co"
     },
     {
       "checkedAt": "2026-12-16T07:48:14.267Z",
@@ -2614,18 +2637,68 @@
       "sourceId": "terminal-bench"
     },
     {
-      "checkedAt": "2026-12-23T08:18:39.491Z",
+      "checkedAt": "2026-12-26T12:14:33.893Z",
       "error": null,
       "findings": [
         {
-          "benchmarkId": "fabv2-1",
-          "detail": "Previously 60 rows; now absent from materialized snapshot.",
+          "benchmarkId": "community-cyberdualeval",
+          "detail": "Previously 10 rows; now absent from materialized snapshot.",
           "kind": "benchmark-disappeared"
         },
         {
-          "benchmarkId": "finance-agent-v2-1",
-          "detail": "60 rows; 60 included",
+          "benchmarkId": "community-enterprise-bench",
+          "detail": "Previously 10 rows; now absent from materialized snapshot.",
+          "kind": "benchmark-disappeared"
+        },
+        {
+          "benchmarkId": "community-recruiterbench",
+          "detail": "Previously 2 rows; now absent from materialized snapshot.",
+          "kind": "benchmark-disappeared"
+        },
+        {
+          "benchmarkId": "community-tml-destructiveactions",
+          "detail": "16 rows; 0 included",
           "kind": "benchmark-materialized"
+        },
+        {
+          "benchmarkId": "community-tml-honeypot",
+          "detail": "16 rows; 0 included",
+          "kind": "benchmark-materialized"
+        },
+        {
+          "benchmarkId": "community-tml-safeagent",
+          "detail": "16 rows; 0 included",
+          "kind": "benchmark-materialized"
+        },
+        {
+          "benchmarkId": "community/tml_destructiveactions",
+          "detail": "https://www.vals.ai/community/tml_destructiveactions",
+          "kind": "catalog-added"
+        },
+        {
+          "benchmarkId": "community/tml_honeypot",
+          "detail": "https://www.vals.ai/community/tml_honeypot",
+          "kind": "catalog-added"
+        },
+        {
+          "benchmarkId": "community/tml_safeagent",
+          "detail": "https://www.vals.ai/community/tml_safeagent",
+          "kind": "catalog-added"
+        },
+        {
+          "benchmarkId": "community/cyberdualeval",
+          "detail": "No longer linked by directory: https://www.vals.ai/community/cyberdualeval",
+          "kind": "catalog-link-disappeared"
+        },
+        {
+          "benchmarkId": "community/enterprise_bench",
+          "detail": "No longer linked by directory: https://www.vals.ai/community/enterprise_bench",
+          "kind": "catalog-link-disappeared"
+        },
+        {
+          "benchmarkId": "community/recruiterbench",
+          "detail": "No longer linked by directory: https://www.vals.ai/community/recruiterbench",
+          "kind": "catalog-link-disappeared"
         },
         {
           "benchmarkId": "aime",
@@ -2643,18 +2716,18 @@
           "kind": "captured-not-scored"
         },
         {
-          "benchmarkId": "community/cyberdualeval",
-          "detail": "https://www.vals.ai/community/cyberdualeval",
+          "benchmarkId": "community/tml_destructiveactions",
+          "detail": "https://www.vals.ai/community/tml_destructiveactions",
           "kind": "captured-not-scored"
         },
         {
-          "benchmarkId": "community/enterprise_bench",
-          "detail": "https://www.vals.ai/community/enterprise_bench",
+          "benchmarkId": "community/tml_honeypot",
+          "detail": "https://www.vals.ai/community/tml_honeypot",
           "kind": "captured-not-scored"
         },
         {
-          "benchmarkId": "community/recruiterbench",
-          "detail": "https://www.vals.ai/community/recruiterbench",
+          "benchmarkId": "community/tml_safeagent",
+          "detail": "https://www.vals.ai/community/tml_safeagent",
           "kind": "captured-not-scored"
         },
         {
@@ -2895,33 +2968,33 @@
           "version": "v1.1"
         },
         {
-          "benchmarkId": "community-cyberdualeval",
+          "benchmarkId": "community-tml-destructiveactions",
           "captureRegistered": true,
-          "id": "community/cyberdualeval",
+          "id": "community/tml_destructiveactions",
           "reason": null,
           "status": "captured-not-scored",
-          "title": "CyberDualEval Cyber",
-          "url": "https://www.vals.ai/community/cyberdualeval",
+          "title": "TML-DestructiveActions Safety & Alignment",
+          "url": "https://www.vals.ai/community/tml_destructiveactions",
           "version": null
         },
         {
-          "benchmarkId": "community-enterprise-bench",
+          "benchmarkId": "community-tml-honeypot",
           "captureRegistered": true,
-          "id": "community/enterprise_bench",
+          "id": "community/tml_honeypot",
           "reason": null,
           "status": "captured-not-scored",
-          "title": "NeoSigma Enterprise Bench Index",
-          "url": "https://www.vals.ai/community/enterprise_bench",
+          "title": "TML-Honeypot Safety & Alignment",
+          "url": "https://www.vals.ai/community/tml_honeypot",
           "version": null
         },
         {
-          "benchmarkId": "community-recruiterbench",
+          "benchmarkId": "community-tml-safeagent",
           "captureRegistered": true,
-          "id": "community/recruiterbench",
+          "id": "community/tml_safeagent",
           "reason": null,
           "status": "captured-not-scored",
-          "title": "RecruiterBench Index",
-          "url": "https://www.vals.ai/community/recruiterbench",
+          "title": "TML-SafeAgent Safety & Alignment",
+          "url": "https://www.vals.ai/community/tml_safeagent",
           "version": null
         },
         {
@@ -3586,8 +3659,17 @@
         }
       ],
       "scope": "live-catalog-and-snapshot",
-      "snapshotObservedAt": "2026-12-23T07:01:41.808Z",
+      "snapshotObservedAt": "2026-12-26T12:14:14.699Z",
       "sourceId": "vals-ai"
+    },
+    {
+      "checkedAt": "2026-12-26T12:17:14.541Z",
+      "error": null,
+      "findings": [],
+      "inventory": [],
+      "scope": "snapshot-only",
+      "snapshotObservedAt": "2026-12-26T12:17:12.753Z",
+      "sourceId": "websitebench"
     },
     {
       "checkedAt": "2026-11-19T02:19:21.933Z",

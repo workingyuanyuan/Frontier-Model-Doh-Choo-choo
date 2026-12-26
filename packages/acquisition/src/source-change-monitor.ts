@@ -363,6 +363,7 @@ function integratedIds(sourceId: string): Record<string, string> {
         mapping.benchmarkId,
       ]),
       ['aa-3d', 'aa-3d-v2'],
+      ['deeprsi', 'deeprsi-v1-1'],
       ['aa-briefcase', 'aa-briefcase'],
       ['omniscience', 'aa-omniscience'],
       ['terminalbench-2-1', 'terminal-bench-2-1'],
@@ -517,6 +518,15 @@ export async function monitorSources(input: {
               )),
             ]
           : [snapshot];
+        // The AA catalog also lists the separately captured DeepRSI chart.
+        if (
+          sourceId === 'artificial-analysis' &&
+          whitelist.includes('aa-deeprsi')
+        ) {
+          inventorySnapshots.push(
+            ...(await readSourceSnapshots(root, ['aa-deeprsi'], true)),
+          );
+        }
         const inventoryBenchmarks = inventorySnapshots.flatMap(
           (item) => item.benchmarks,
         );

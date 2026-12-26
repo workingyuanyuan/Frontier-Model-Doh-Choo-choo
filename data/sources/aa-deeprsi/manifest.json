@@ -1,0 +1,32 @@
+{
+  "accessMethods": ["NEXT_RSC", "DOM"],
+  "baseUrl": "https://artificialanalysis.ai/evaluations/deeprsi",
+  "benchmarkIds": ["deeprsi-v1-1"],
+  "completeness": {
+    "expectedCountMethod": "Match every initialModels entry to the visibly selected model, chart label and rounded Elo from the headline bar chart.",
+    "pagination": null,
+    "visibleComparisonRequired": true
+  },
+  "displayName": "Artificial Analysis DeepRSI",
+  "fallbackMethods": ["VISUAL"],
+  "fieldMapping": {
+    "initialModels[].effort.slug": "profile.effort",
+    "initialModels[].isReasoning": "profile.thinking",
+    "initialModels[].name": "model.rawName",
+    "initialModels[].release.name": "model.canonicalModelId",
+    "initialModels[].score": "rawScore; normalizedScore derived from Elo"
+  },
+  "lastVerifiedAt": "2026-12-26T12:17:39.488Z",
+  "notes": [
+    "Artificial Analysis runs each model once on each of 13 Hillclimb tasks in Stirrup, for up to 48 hours or 3,500 turns per task. The benchmark fits Elo from head-to-head comparisons of improvements over the starter code on private tests and credits zero improvement for reward hacking.",
+    "The headline raw score is an Elo rating with starter code fixed at 1000. The product estimates expected win probability against the starter code using an assumed Elo scale constant of 400.",
+    "The complete published headline chart is captured. Task-level results and non-headline metrics remain outside this snapshot."
+  ],
+  "role": "INDEPENDENT",
+  "schemaVersion": "source-manifest-v1",
+  "sourceId": "aa-deeprsi",
+  "targetUrls": [
+    "https://artificialanalysis.ai/evaluations/deeprsi",
+    "https://artificialanalysis.ai/evaluations/deeprsi#deeprsi-leaderboard"
+  ]
+}

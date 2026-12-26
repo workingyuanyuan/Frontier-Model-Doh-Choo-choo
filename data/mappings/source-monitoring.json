@@ -26,7 +26,8 @@
       "aa-omniscience-decision": "2026-12-16 user decision: score the AA-Omniscience-Decision v1.1 headline Decision Score (field omniscienceDecisionScore; a confident wrong answer scores 0, declining 50) as aa-omniscience-decision; dimensions proposed by the agent and approved by the user the same day: primary knowledge, secondary reasoning, like aa-omniscience.",
       "hle-multichoice": "2026-12-16 user decision: score the HLE-MultiChoice v1.1 headline Decision Score (field hleDecisionScore; 509 text-only multiple-choice HLE questions with a decline option) as hle-multichoice; dimensions proposed by the agent and approved by the user the same day: primary knowledge, secondary reasoning, like humanitys-last-exam and hle-diamond.",
       "aa-symmetry": "2026-12-16 user decision: score the AA-Symmetry v1.1 headline Symmetry Score (field invarianceSymmetry; 120 questions asked as 460 forms that mean the same, 0 when the most probable option changes) as aa-symmetry; dimensions proposed by the agent and approved by the user the same day: primary comprehension, secondary reasoning.",
-      "mlcr-aa": "2026-12-23 user decision: score MLCR-AA Pass rate (field mlcrOverall on the model pages; 60 private questions on long medical records, three attempts each; the evaluation page's generic score is only cross-checked) as mlcr-aa; primary comprehension, secondary reasoning, like aa-lcr. Accuracy and completeness are not scored. No version is published."
+      "mlcr-aa": "2026-12-23 user decision: score MLCR-AA Pass rate (field mlcrOverall on the model pages; 60 private questions on long medical records, three attempts each; the evaluation page's generic score is only cross-checked) as mlcr-aa; primary comprehension, secondary reasoning, like aa-lcr. Accuracy and completeness are not scored. No version is published.",
+      "deeprsi": "2026-12-26 user decision: score DeepRSI v1.1 via the dedicated aa-deeprsi adapter."
     },
     "vals-ai": {
       "a2j": "2026-11-12 user decision: score Access to Justice source accuracy as a2j; primary knowledge, secondary reasoning and language.",
@@ -61,6 +62,15 @@
     },
     "frontiercs": {
       "frontiercs-2": "2026-12-23 user decision: adopt FrontierCS 2. Score only the pass rate over 48 tasks as frontiercs-2; primary coding, secondary agentic and reasoning. Efforts come from a reviewed list because the page states none. FCI, mean score and estimated cost stay in raw evidence."
+    },
+    "aa-deeprsi": {
+      "deeprsi-v1-1": "2026-12-26 user decision: score DeepRSI v1.1, expected win percentage against the 1000 Elo starter code using a 400-point scale."
+    },
+    "scale-agentic-co": {
+      "scale-agentic-co": "2026-12-26 user decision: score Enterprise Atlas Agentic Co strict pass rate across 55 tasks with safety checks."
+    },
+    "websitebench": {
+      "websitebench": "2026-12-26 user decision: score WebsiteBench official hidden test pass rate over 70 websites."
     }
   }
 }

@@ -1,0 +1,543 @@
+[
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "websitebench",
+    "benchmarkVersion": null,
+    "evidenceIds": [
+      "sha256:80622da99176522b2d6f69577ba6a71f986d7f2267524b0cfab91e5cb72aaeec",
+      "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e"
+    ],
+    "exclusionReason": null,
+    "id": "websitebench:websitebench:deepseek",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "overall-test-pass-rate",
+      "name": "WebsiteBench Overall hidden-test pass rate",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": null,
+      "profileId": null,
+      "rawName": "DeepSeek V4.1 Flash"
+    },
+    "normalizedScore": 13.465212993143757,
+    "observedAt": "2026-12-26T12:17:12.753Z",
+    "profile": {
+      "attempts": 1,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Harbor 0.25.0 / Claude Code 2.1.268",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:80622da99176522b2d6f69577ba6a71f986d7f2267524b0cfab91e5cb72aaeec",
+        "locator": "#leaderboard-data models[4].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.attempts": {
+        "evidenceId": "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e",
+        "locator": "Section 4.1 (#S4.SS1.SSS0.Px2), Budgets and execution",
+        "method": "DOM"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e",
+        "locator": "Table 10 (#A4.T10), Reasoning row",
+        "method": "DOM"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e",
+        "locator": "Table 10 (#A4.T10), Agent row",
+        "method": "DOM"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:80622da99176522b2d6f69577ba6a71f986d7f2267524b0cfab91e5cb72aaeec",
+        "locator": "#leaderboard-data models[4].overall",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 13.465212993143757,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "websitebench",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://website-bench.com/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "websitebench",
+    "benchmarkVersion": null,
+    "evidenceIds": [
+      "sha256:80622da99176522b2d6f69577ba6a71f986d7f2267524b0cfab91e5cb72aaeec",
+      "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e"
+    ],
+    "exclusionReason": null,
+    "id": "websitebench:websitebench:glm",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "overall-test-pass-rate",
+      "name": "WebsiteBench Overall hidden-test pass rate",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "zai-glm-5-3-flash",
+      "profileId": "zai-glm-5-3-flash-max",
+      "rawName": "GLM 5.3 Flash"
+    },
+    "normalizedScore": 14.653849433029244,
+    "observedAt": "2026-12-26T12:17:12.753Z",
+    "profile": {
+      "attempts": 1,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Harbor 0.25.0 / Claude Code 2.1.268",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:80622da99176522b2d6f69577ba6a71f986d7f2267524b0cfab91e5cb72aaeec",
+        "locator": "#leaderboard-data models[3].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.attempts": {
+        "evidenceId": "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e",
+        "locator": "Section 4.1 (#S4.SS1.SSS0.Px2), Budgets and execution",
+        "method": "DOM"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e",
+        "locator": "Table 10 (#A4.T10), Reasoning row",
+        "method": "DOM"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e",
+        "locator": "Table 10 (#A4.T10), Agent row",
+        "method": "DOM"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:80622da99176522b2d6f69577ba6a71f986d7f2267524b0cfab91e5cb72aaeec",
+        "locator": "#leaderboard-data models[3].overall",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 14.653849433029244,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "websitebench",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://website-bench.com/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "websitebench",
+    "benchmarkVersion": null,
+    "evidenceIds": [
+      "sha256:80622da99176522b2d6f69577ba6a71f986d7f2267524b0cfab91e5cb72aaeec",
+      "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e"
+    ],
+    "exclusionReason": null,
+    "id": "websitebench:websitebench:grok",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "overall-test-pass-rate",
+      "name": "WebsiteBench Overall hidden-test pass rate",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "xai-grok-4-6",
+      "profileId": "xai-grok-4-6-max",
+      "rawName": "Grok 4.6"
+    },
+    "normalizedScore": 12.147241879103078,
+    "observedAt": "2026-12-26T12:17:12.753Z",
+    "profile": {
+      "attempts": 1,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Harbor 0.25.0 / Claude Code 2.1.268",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:80622da99176522b2d6f69577ba6a71f986d7f2267524b0cfab91e5cb72aaeec",
+        "locator": "#leaderboard-data models[5].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.attempts": {
+        "evidenceId": "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e",
+        "locator": "Section 4.1 (#S4.SS1.SSS0.Px2), Budgets and execution",
+        "method": "DOM"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e",
+        "locator": "Table 10 (#A4.T10), Reasoning row",
+        "method": "DOM"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e",
+        "locator": "Table 10 (#A4.T10), Agent row",
+        "method": "DOM"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:80622da99176522b2d6f69577ba6a71f986d7f2267524b0cfab91e5cb72aaeec",
+        "locator": "#leaderboard-data models[5].overall",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 12.147241879103078,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "websitebench",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://website-bench.com/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "websitebench",
+    "benchmarkVersion": null,
+    "evidenceIds": [
+      "sha256:80622da99176522b2d6f69577ba6a71f986d7f2267524b0cfab91e5cb72aaeec",
+      "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e"
+    ],
+    "exclusionReason": null,
+    "id": "websitebench:websitebench:kimi",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "overall-test-pass-rate",
+      "name": "WebsiteBench Overall hidden-test pass rate",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "moonshot-kimi-k3",
+      "profileId": "moonshot-kimi-k3-max",
+      "rawName": "Kimi K3"
+    },
+    "normalizedScore": 10.638438637115447,
+    "observedAt": "2026-12-26T12:17:12.753Z",
+    "profile": {
+      "attempts": 1,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Harbor 0.25.0 / Claude Code 2.1.268",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:80622da99176522b2d6f69577ba6a71f986d7f2267524b0cfab91e5cb72aaeec",
+        "locator": "#leaderboard-data models[6].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.attempts": {
+        "evidenceId": "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e",
+        "locator": "Section 4.1 (#S4.SS1.SSS0.Px2), Budgets and execution",
+        "method": "DOM"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e",
+        "locator": "Table 10 (#A4.T10), Reasoning row",
+        "method": "DOM"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e",
+        "locator": "Table 10 (#A4.T10), Agent row",
+        "method": "DOM"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:80622da99176522b2d6f69577ba6a71f986d7f2267524b0cfab91e5cb72aaeec",
+        "locator": "#leaderboard-data models[6].overall",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 10.638438637115447,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "websitebench",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://website-bench.com/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "websitebench",
+    "benchmarkVersion": null,
+    "evidenceIds": [
+      "sha256:80622da99176522b2d6f69577ba6a71f986d7f2267524b0cfab91e5cb72aaeec",
+      "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e"
+    ],
+    "exclusionReason": null,
+    "id": "websitebench:websitebench:opus5",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "overall-test-pass-rate",
+      "name": "WebsiteBench Overall hidden-test pass rate",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "anthropic-claude-opus-5",
+      "profileId": "anthropic-claude-opus-5-max",
+      "rawName": "Claude Opus 5"
+    },
+    "normalizedScore": 17.098255676060287,
+    "observedAt": "2026-12-26T12:17:12.753Z",
+    "profile": {
+      "attempts": 1,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Harbor 0.25.0 / Claude Code 2.1.268",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:80622da99176522b2d6f69577ba6a71f986d7f2267524b0cfab91e5cb72aaeec",
+        "locator": "#leaderboard-data models[2].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.attempts": {
+        "evidenceId": "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e",
+        "locator": "Section 4.1 (#S4.SS1.SSS0.Px2), Budgets and execution",
+        "method": "DOM"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e",
+        "locator": "Table 10 (#A4.T10), Reasoning row",
+        "method": "DOM"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e",
+        "locator": "Table 10 (#A4.T10), Agent row",
+        "method": "DOM"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:80622da99176522b2d6f69577ba6a71f986d7f2267524b0cfab91e5cb72aaeec",
+        "locator": "#leaderboard-data models[2].overall",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 17.098255676060287,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "websitebench",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://website-bench.com/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "websitebench",
+    "benchmarkVersion": null,
+    "evidenceIds": [
+      "sha256:80622da99176522b2d6f69577ba6a71f986d7f2267524b0cfab91e5cb72aaeec",
+      "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e"
+    ],
+    "exclusionReason": null,
+    "id": "websitebench:websitebench:opus55",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "overall-test-pass-rate",
+      "name": "WebsiteBench Overall hidden-test pass rate",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "anthropic-claude-opus-5-5",
+      "profileId": "anthropic-claude-opus-5-5-max",
+      "rawName": "Claude Opus 5.5"
+    },
+    "normalizedScore": 26.1,
+    "observedAt": "2026-12-26T12:17:12.753Z",
+    "profile": {
+      "attempts": 1,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Harbor 0.25.0 / Claude Code 2.1.268",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:80622da99176522b2d6f69577ba6a71f986d7f2267524b0cfab91e5cb72aaeec",
+        "locator": "#leaderboard-data models[0].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "overallSource": {
+        "evidenceId": "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e",
+        "locator": "Table 2 (#S5.T2), Claude Opus 5.5 Overall",
+        "method": "DOM"
+      },
+      "profile.attempts": {
+        "evidenceId": "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e",
+        "locator": "Section 4.1 (#S4.SS1.SSS0.Px2), Budgets and execution",
+        "method": "DOM"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e",
+        "locator": "Table 10 (#A4.T10), Reasoning row",
+        "method": "DOM"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e",
+        "locator": "Table 10 (#A4.T10), Agent row",
+        "method": "DOM"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:80622da99176522b2d6f69577ba6a71f986d7f2267524b0cfab91e5cb72aaeec",
+        "locator": "#leaderboard-data models[0].overall",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 26.1,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "websitebench",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://website-bench.com/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "websitebench",
+    "benchmarkVersion": null,
+    "evidenceIds": [
+      "sha256:80622da99176522b2d6f69577ba6a71f986d7f2267524b0cfab91e5cb72aaeec",
+      "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e"
+    ],
+    "exclusionReason": null,
+    "id": "websitebench:websitebench:qwen",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "overall-test-pass-rate",
+      "name": "WebsiteBench Overall hidden-test pass rate",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "alibaba-qwen3-8-max",
+      "profileId": "alibaba-qwen3-8-max-max",
+      "rawName": "Qwen 3.8 Max"
+    },
+    "normalizedScore": 7.296174485026831,
+    "observedAt": "2026-12-26T12:17:12.753Z",
+    "profile": {
+      "attempts": 1,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Harbor 0.25.0 / Claude Code 2.1.268",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:80622da99176522b2d6f69577ba6a71f986d7f2267524b0cfab91e5cb72aaeec",
+        "locator": "#leaderboard-data models[7].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.attempts": {
+        "evidenceId": "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e",
+        "locator": "Section 4.1 (#S4.SS1.SSS0.Px2), Budgets and execution",
+        "method": "DOM"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e",
+        "locator": "Table 10 (#A4.T10), Reasoning row",
+        "method": "DOM"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e",
+        "locator": "Table 10 (#A4.T10), Agent row",
+        "method": "DOM"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:80622da99176522b2d6f69577ba6a71f986d7f2267524b0cfab91e5cb72aaeec",
+        "locator": "#leaderboard-data models[7].overall",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 7.296174485026831,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "websitebench",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://website-bench.com/"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "websitebench",
+    "benchmarkVersion": null,
+    "evidenceIds": [
+      "sha256:80622da99176522b2d6f69577ba6a71f986d7f2267524b0cfab91e5cb72aaeec",
+      "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e"
+    ],
+    "exclusionReason": null,
+    "id": "websitebench:websitebench:sol61",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "overall-test-pass-rate",
+      "name": "WebsiteBench Overall hidden-test pass rate",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "openai-gpt-6-1-sol",
+      "profileId": "openai-gpt-6-1-sol-max",
+      "rawName": "GPT 6.1 Sol"
+    },
+    "normalizedScore": 20.17284512167387,
+    "observedAt": "2026-12-26T12:17:12.753Z",
+    "profile": {
+      "attempts": 1,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Harbor 0.25.0 / Codex CLI v0.160.0–v0.162.1",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:80622da99176522b2d6f69577ba6a71f986d7f2267524b0cfab91e5cb72aaeec",
+        "locator": "#leaderboard-data models[1].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.attempts": {
+        "evidenceId": "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e",
+        "locator": "Section 4.1 (#S4.SS1.SSS0.Px2), Budgets and execution",
+        "method": "DOM"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e",
+        "locator": "Table 10 (#A4.T10), Reasoning row",
+        "method": "DOM"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e",
+        "locator": "Table 10 (#A4.T10), Agent row",
+        "method": "DOM"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:80622da99176522b2d6f69577ba6a71f986d7f2267524b0cfab91e5cb72aaeec",
+        "locator": "#leaderboard-data models[1].overall",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 20.17284512167387,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "websitebench",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://website-bench.com/"
+  }
+]

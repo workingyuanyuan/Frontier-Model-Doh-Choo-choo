@@ -62,7 +62,7 @@ This tagged section is generated deterministically for `semianalysis-gdpx`. Raw 
 | MiniMax M3.1 Flash | `semianalysis-gdpx:gdpx:minimax-m3-1-flash` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:minimax-m3-1-flash |
 | Muse Spark Open | `semianalysis-gdpx:gdpx:muse-spark-open` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:meta-muse-spark-open-xhigh:arc-agi-2-v2-semi-private |
 | Muse Wonder | `semianalysis-gdpx:gdpx:muse-wonder` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:muse-wonder |
-| Muse Wonder Full | `semianalysis-gdpx:gdpx:muse-wonder-full` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:muse-wonder-full |
+| Muse Wonder Full | `semianalysis-gdpx:gdpx:muse-wonder-full` | — | `max` | aa-deeprsi | aa-deeprsi:deeprsi-v1-1:muse-wonder-full-max |
 | Qwen 3.8 Max | `semianalysis-gdpx:gdpx:qwen-3-8-max` | — | `xhigh` | artificial-analysis | artificial-analysis:aa-briefcase:qwen3-8-max |
 
 ### Unlabelled rows assigned the outside-the-ladder default

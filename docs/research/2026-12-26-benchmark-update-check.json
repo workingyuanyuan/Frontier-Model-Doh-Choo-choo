@@ -1,0 +1,1919 @@
+{
+  "date": "2026-12-26",
+  "previousRun": "docs/research/2026-12-23-benchmark-update-check.json",
+  "baselineCommit": "c9f067cbcb59fc2762ba5ae1098f17e17894c8d6",
+  "baselineVersion": "sha256:8f061eb9190d2182a4a1e3872fcc3b7862662f43b054054ab68c3570036ea867",
+  "artifacts": "artifacts/research/2026-12-26-benchmark-check",
+  "changes": [
+    {
+      "sourceId": "aa-deeprsi",
+      "file": "candidates.json",
+      "added": 11,
+      "removed": 0,
+      "changed": 0,
+      "examples": [
+        "aa-deeprsi:deeprsi-v1-1:claude-opus-5-6-max-default-fallback",
+        "aa-deeprsi:deeprsi-v1-1:gpt-6-3-astra-max",
+        "aa-deeprsi:deeprsi-v1-1:claude-opus-5-5-max-default-fallback",
+        "aa-deeprsi:deeprsi-v1-1:claude-fable-5-2-max-default-fallback",
+        "aa-deeprsi:deeprsi-v1-1:gemini-4-carbon-high"
+      ]
+    },
+    {
+      "sourceId": "aa-deeprsi",
+      "file": "evidence-index.json",
+      "added": 0,
+      "removed": 0,
+      "changed": 1,
+      "examples": [
+        "not in HEAD"
+      ]
+    },
+    {
+      "sourceId": "aa-deeprsi",
+      "file": "manifest.json",
+      "added": 0,
+      "removed": 0,
+      "changed": 1,
+      "examples": [
+        "not in HEAD"
+      ]
+    },
+    {
+      "sourceId": "arc-prize",
+      "file": "evidence-index.json",
+      "added": 0,
+      "removed": 0,
+      "changed": 1,
+      "examples": [
+        "URL, method, media type, capture group or metadata"
+      ]
+    },
+    {
+      "sourceId": "artificial-analysis",
+      "file": "candidates.json",
+      "added": 131,
+      "removed": 110,
+      "changed": 85,
+      "examples": [
+        "artificial-analysis:aa-3d-v2:claude-opus-5-6",
+        "artificial-analysis:aa-3d-v2:claude-sonnet-5-6",
+        "artificial-analysis:aa-briefcase:ling-3-3-flash",
+        "artificial-analysis:aa-omniscience-decision:drex-max-v2-5",
+        "artificial-analysis:aa-omniscience:ling-3-3-flash"
+      ]
+    },
+    {
+      "sourceId": "artificial-analysis",
+      "file": "costs.json",
+      "added": 1,
+      "removed": 0,
+      "changed": 111,
+      "examples": [
+        "artificial-analysis:cost-per-intelligence-index-task:gpt-6-3-astra-persistent",
+        "artificial-analysis:api-token-price:nvidia-nemotron-3-ultra-550b-a55b",
+        "artificial-analysis:api-token-price:reflection-beam",
+        "artificial-analysis:cost-per-intelligence-index-task:amazon-ergo",
+        "artificial-analysis:cost-per-intelligence-index-task:claude-fable-5-2"
+      ]
+    },
+    {
+      "sourceId": "artificial-analysis",
+      "file": "evidence-index.json",
+      "added": 0,
+      "removed": 0,
+      "changed": 1,
+      "examples": [
+        "URL, method, media type, capture group or metadata"
+      ]
+    },
+    {
+      "sourceId": "artificial-analysis",
+      "file": "manifest.json",
+      "added": 0,
+      "removed": 0,
+      "changed": 1,
+      "examples": [
+        "manifest fields other than lastVerifiedAt"
+      ]
+    },
+    {
+      "sourceId": "cwe-bench",
+      "file": "candidates.json",
+      "added": 2,
+      "removed": 0,
+      "changed": 27,
+      "examples": [
+        "cwe-bench:cwe-bench-v2:claude-opus-5-6",
+        "cwe-bench:cwe-bench-v2:claude-sonnet-5-6",
+        "cwe-bench:cwe-bench-v2:amazon-ergo-1-0",
+        "cwe-bench:cwe-bench-v2:claude-fable-5-2",
+        "cwe-bench:cwe-bench-v2:claude-opus-5-5"
+      ]
+    },
+    {
+      "sourceId": "cwe-bench",
+      "file": "evidence-index.json",
+      "added": 0,
+      "removed": 0,
+      "changed": 1,
+      "examples": [
+        "URL, method, media type, capture group or metadata"
+      ]
+    },
+    {
+      "sourceId": "cwe-bench",
+      "file": "manifest.json",
+      "added": 0,
+      "removed": 0,
+      "changed": 1,
+      "examples": [
+        "manifest fields other than lastVerifiedAt"
+      ]
+    },
+    {
+      "sourceId": "epoch-ai",
+      "file": "candidates.json",
+      "added": 291,
+      "removed": 286,
+      "changed": 3,
+      "examples": [
+        "epoch-ai:epoch-capabilities-index:anthropic-claude-opus-5-6-default-epoch-inspect-row-2",
+        "epoch-ai:epoch-capabilities-index:openai-gpt-6-3-astra-default-epoch-inspect-row-3",
+        "epoch-ai:epoch-capabilities-index:anthropic-claude-fable-5-2-default-epoch-inspect-row-4",
+        "epoch-ai:epoch-capabilities-index:openai-gpt-6-2-astra-default-epoch-inspect-row-5",
+        "epoch-ai:epoch-capabilities-index:google-gemini-4-neon-default-epoch-inspect-row-6"
+      ]
+    },
+    {
+      "sourceId": "epoch-ai",
+      "file": "evidence-index.json",
+      "added": 0,
+      "removed": 0,
+      "changed": 1,
+      "examples": [
+        "URL, method, media type, capture group or metadata"
+      ]
+    },
+    {
+      "sourceId": "frontier-code",
+      "file": "candidates.json",
+      "added": 3,
+      "removed": 0,
+      "changed": 0,
+      "examples": [
+        "frontier-code:frontier-code-2-0:deepseek-v4-1-flash-1214-high",
+        "frontier-code:frontier-code-2-0:deepseek-v4-1-flash-1214-low",
+        "frontier-code:frontier-code-2-0:deepseek-v4-1-flash-1214-max"
+      ]
+    },
+    {
+      "sourceId": "frontier-code",
+      "file": "costs.json",
+      "added": 3,
+      "removed": 0,
+      "changed": 0,
+      "examples": [
+        "frontier-code:frontier-code-2-0:mean-rollout-cost:deepseek-v4-1-flash-1214-high",
+        "frontier-code:frontier-code-2-0:mean-rollout-cost:deepseek-v4-1-flash-1214-low",
+        "frontier-code:frontier-code-2-0:mean-rollout-cost:deepseek-v4-1-flash-1214-max"
+      ]
+    },
+    {
+      "sourceId": "frontier-code",
+      "file": "evidence-index.json",
+      "added": 0,
+      "removed": 0,
+      "changed": 1,
+      "examples": [
+        "URL, method, media type, capture group or metadata"
+      ]
+    },
+    {
+      "sourceId": "frontier-code",
+      "file": "manifest.json",
+      "added": 0,
+      "removed": 0,
+      "changed": 1,
+      "examples": [
+        "manifest fields other than lastVerifiedAt"
+      ]
+    },
+    {
+      "sourceId": "scale-agentic-co",
+      "file": "candidates.json",
+      "added": 17,
+      "removed": 0,
+      "changed": 0,
+      "examples": [
+        "scale-agentic-co:scale-agentic-co:beam-1-0-opencode-max",
+        "scale-agentic-co:scale-agentic-co:claude-fable-5-2-claude-code-max",
+        "scale-agentic-co:scale-agentic-co:claude-opus-5-5-claude-code-max",
+        "scale-agentic-co:scale-agentic-co:claude-opus-5-6-claude-code-max",
+        "scale-agentic-co:scale-agentic-co:claude-sonnet-5-6-claude-code-max"
+      ]
+    },
+    {
+      "sourceId": "scale-agentic-co",
+      "file": "evidence-index.json",
+      "added": 0,
+      "removed": 0,
+      "changed": 1,
+      "examples": [
+        "not in HEAD"
+      ]
+    },
+    {
+      "sourceId": "scale-agentic-co",
+      "file": "manifest.json",
+      "added": 0,
+      "removed": 0,
+      "changed": 1,
+      "examples": [
+        "not in HEAD"
+      ]
+    },
+    {
+      "sourceId": "vals-ai",
+      "file": "candidates.json",
+      "added": 48,
+      "removed": 22,
+      "changed": 0,
+      "examples": [
+        "vals-ai:community-tml-destructiveactions:alibaba-qwen4-35b-a3b",
+        "vals-ai:community-tml-destructiveactions:anthropic-claude-fable-5-2",
+        "vals-ai:community-tml-destructiveactions:deepseek-deepseek-v4-1-flash-1214",
+        "vals-ai:community-tml-destructiveactions:google-gemini-4-neon",
+        "vals-ai:community-tml-destructiveactions:grok-grok-4-7"
+      ]
+    },
+    {
+      "sourceId": "vals-ai",
+      "file": "costs.json",
+      "added": 0,
+      "removed": 20,
+      "changed": 0,
+      "examples": [
+        "vals-ai:cost-per-test:community-cyberdualeval:anthropic-claude-opus-4-8",
+        "vals-ai:cost-per-test:community-cyberdualeval:anthropic-claude-opus-5-5",
+        "vals-ai:cost-per-test:community-cyberdualeval:deepseek-deepseek-v4-1-flash-1017",
+        "vals-ai:cost-per-test:community-cyberdualeval:openai-gpt-5-6-sol",
+        "vals-ai:cost-per-test:community-cyberdualeval:openai-gpt-5-6-terra"
+      ]
+    },
+    {
+      "sourceId": "vals-ai",
+      "file": "evidence-index.json",
+      "added": 0,
+      "removed": 0,
+      "changed": 1,
+      "examples": [
+        "URL, method, media type, capture group or metadata"
+      ]
+    },
+    {
+      "sourceId": "vals-ai",
+      "file": "manifest.json",
+      "added": 0,
+      "removed": 0,
+      "changed": 1,
+      "examples": [
+        "manifest fields other than lastVerifiedAt"
+      ]
+    },
+    {
+      "sourceId": "websitebench",
+      "file": "candidates.json",
+      "added": 8,
+      "removed": 0,
+      "changed": 0,
+      "examples": [
+        "websitebench:websitebench:deepseek",
+        "websitebench:websitebench:glm",
+        "websitebench:websitebench:grok",
+        "websitebench:websitebench:kimi",
+        "websitebench:websitebench:opus5"
+      ]
+    },
+    {
+      "sourceId": "websitebench",
+      "file": "costs.json",
+      "added": 8,
+      "removed": 0,
+      "changed": 0,
+      "examples": [
+        "websitebench:mean-task-cost:deepseek",
+        "websitebench:mean-task-cost:glm",
+        "websitebench:mean-task-cost:grok",
+        "websitebench:mean-task-cost:kimi",
+        "websitebench:mean-task-cost:opus5"
+      ]
+    },
+    {
+      "sourceId": "websitebench",
+      "file": "evidence-index.json",
+      "added": 0,
+      "removed": 0,
+      "changed": 1,
+      "examples": [
+        "not in HEAD"
+      ]
+    },
+    {
+      "sourceId": "websitebench",
+      "file": "manifest.json",
+      "added": 0,
+      "removed": 0,
+      "changed": 1,
+      "examples": [
+        "not in HEAD"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://scale.com/leaderboard",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:47.816457+00:00",
+      "bytes": 318162,
+      "sha256": "9b05d6999116ecf4fcb507b3a4f681622a2edabf34a87aad05aa503e13f3223e",
+      "name": "scale-leaderboard.html"
+    },
+    {
+      "url": "https://artificialanalysis.ai/evaluations/vials-aa",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:45.226564+00:00",
+      "bytes": 544237,
+      "sha256": "3450566f5546ad9262a23e8cae51e89631f0671454e9dfd63b9a51c039e0d1d8",
+      "name": "aa-vials-eval.html"
+    },
+    {
+      "url": "https://artificialanalysis.ai/articles/vials-aa",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:44.353875+00:00",
+      "bytes": 383692,
+      "sha256": "2582e3392e1e3eadc79887e18e57b39bbba571f5c8508a940b438b63c3bebcad",
+      "name": "aa-vials-article.html"
+    },
+    {
+      "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:44.291540+00:00",
+      "bytes": 983386,
+      "sha256": "0429fc546a6d95a5f6f777572fc580904360369007908eeb75b5156b0c7dc7fd",
+      "name": "aa-methodology.html"
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/Handshake-AI-Research/VIALS",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:44.277783+00:00",
+      "bytes": 2466,
+      "sha256": "332601de1571088f3eed4024f63778a08a474dbd9908be0f31ccd3447557336d",
+      "name": "hf-vials.json"
+    },
+    {
+      "url": "https://www.terminal-bench-science.ai/",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:45.141706+00:00",
+      "bytes": 53345,
+      "sha256": "a6f160a9e68c1e28c0a236020be78f81a8991ae132dbd88303b0cfb2f3431d3f",
+      "name": "tb-science-home.html"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/harbor-framework/terminal-bench-science/main/README.md",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:44.730220+00:00",
+      "bytes": 30876,
+      "sha256": "d29a7d30975118c5f8d240c8178418844e7ad3129bd893cba97e456ef15f5a13",
+      "name": "tb-science-readme.md"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/harbor-framework/terminal-bench-science/main/CITATION.cff",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:43.999356+00:00",
+      "bytes": 1588,
+      "sha256": "7fc592f10e80a8f9f9d8a05252ede0428296887d73706047cc1fe27262120b33",
+      "name": "tb-science-citation.cff"
+    },
+    {
+      "url": "https://api.github.com/repos/harbor-framework/terminal-bench-science",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:43.746393+00:00",
+      "bytes": 8071,
+      "sha256": "9b7857277a8be63b8ed19620094070c1f4df539f83467d3ce546d4d070b222ea",
+      "name": "tb-science-repo.json"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/perplexityai/wandr/main/README.md",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:44.006674+00:00",
+      "bytes": 9496,
+      "sha256": "03611a0e9e33874856578ea82a61a1d8ddde33471ab9f19abc672003fc993a64",
+      "name": "wandr-perplexity-readme.md"
+    },
+    {
+      "url": "https://api.github.com/repos/perplexityai/wandr",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:45.023637+00:00",
+      "bytes": 6863,
+      "sha256": "b2fe83934051ffc23f4b8dae7ff7d63921e14ceb69ac2f6b283b7d82831f5b9c",
+      "name": "wandr-repo.json"
+    },
+    {
+      "url": "https://www.perplexity.ai/hub/blog/wandr-benchmark-evaluating-research-agents-that-must-search-wide-and-deep",
+      "status": 403,
+      "observedAt": "2026-12-26T11:53:44.446144+00:00",
+      "bytes": 5385,
+      "sha256": "aaa54b4a00a36a40978cfaf6e3e9e8db34062fcbbe743b15481a195cc76dc5f1",
+      "name": "wandr-perplexity-blog.html"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/prometheus-eval/into-the-unknown/main/README.md",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:43.700352+00:00",
+      "bytes": 7008,
+      "sha256": "ce1ccd683ecbd8b796189cb03b024291c16b28912631392e0fc9bb1910c14649",
+      "name": "unknown-readme.md"
+    },
+    {
+      "url": "https://prometheus-eval.github.io/into-the-unknown/viewer/",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:43.701226+00:00",
+      "bytes": 3181,
+      "sha256": "55a98de7ba19798f51e4f32c954547cd4481bced71a60f0429410a2203a91a17",
+      "name": "unknown-viewer.html"
+    },
+    {
+      "url": "https://api.github.com/repos/prometheus-eval/into-the-unknown",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:43.805493+00:00",
+      "bytes": 7700,
+      "sha256": "45603a4f4f892cd9c8d30d6080f2b0ba4e8c2cd98f0dfd70a3737dd2b9efb6c1",
+      "name": "unknown-repo.json"
+    },
+    {
+      "url": "https://maxxbench.unlap.ai/",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:48.620446+00:00",
+      "bytes": 486683,
+      "sha256": "919c57ef3564ad95e8026ee48346408c744d4e70a4fb7206b81922ff5fc4f6ce",
+      "name": "maxxbench-home.html"
+    },
+    {
+      "url": "https://maxxbench.unlap.ai/changelog",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:48.147116+00:00",
+      "bytes": 188257,
+      "sha256": "7dd77a5b12af5ec773f2171bea11a958872c2925e86a64504fdf110dfd020c66",
+      "name": "maxxbench-changelog.html"
+    },
+    {
+      "url": "https://maxxbench.unlap.ai/data",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:46.915660+00:00",
+      "bytes": 1554890,
+      "sha256": "17ec3d33fe65c1cfe3febca3c388555035a4a728a56b78f26c4a54da7f7b60c5",
+      "name": "maxxbench-data.html"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/unlap-labs/maxxbench/main/README.md",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:46.888177+00:00",
+      "bytes": 1960,
+      "sha256": "5ee075ca5a7d59e517e026df670a734390444ff90f2d5f46663b4817b08acb93",
+      "name": "maxxbench-readme.md"
+    },
+    {
+      "url": "https://api.github.com/repos/unlap-labs/maxxbench",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:46.315578+00:00",
+      "bytes": 6986,
+      "sha256": "b5274a5896a92de3c8ba85b2767706d75d6a02914ce454a18980d77cb8abefca",
+      "name": "maxxbench-repo.json"
+    },
+    {
+      "url": "https://openai.com/index/measuring-how-ai-agents-handle-wet-lab-science/",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:48.047385+00:00",
+      "bytes": 634436,
+      "sha256": "10080aab13a4410c89d0800f8392c2ed176d4017ec76aff3a7d83c96b15ab7ec",
+      "name": "biobasics-openai.html"
+    },
+    {
+      "url": "https://api.github.com/search/repositories?q=biobasicsbench",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:46.207830+00:00",
+      "bytes": 73,
+      "sha256": "08c082fdf7ca87ba911a2aabb0f0cf2d3e482a6feeaac9713e4578c20b2600b2",
+      "name": "gh-biobasics.json"
+    },
+    {
+      "url": "https://huggingface.co/api/datasets?search=biobasics",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:46.150036+00:00",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "name": "hf-biobasics.json"
+    },
+    {
+      "url": "https://epoch.ai/benchmarks/mirrorcode",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:48.046222+00:00",
+      "bytes": 110925,
+      "sha256": "c89fab73feee35c25875ddf8a24c2bcb76ff9c8e782a56073409119b88a66214",
+      "name": "epoch-mirrorcode.html"
+    },
+    {
+      "url": "https://epoch.ai/benchmarks/mystery-game-puzzles",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:48.048360+00:00",
+      "bytes": 106154,
+      "sha256": "8659030c0a9627601d2afd4fd375cd37ca8ea3ad7d9fba867b5d3821f24e12ff",
+      "name": "epoch-mystery-game-puzzles.html"
+    },
+    {
+      "url": "https://epoch.ai/data/benchmarks.csv",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:49.151204+00:00",
+      "bytes": 4602834,
+      "sha256": "d0f23db73c4e8ab31fb2f3c213c6c393ef51bfc40e74ffce914e323e43c12aa5",
+      "name": "epoch-benchmarks.csv"
+    },
+    {
+      "url": "https://epoch.ai/benchmarks",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:46.815525+00:00",
+      "bytes": 157729,
+      "sha256": "8a2939fc9d0b522d7183133d0ef135ae6d94b8a4cb0ac7046d73e66d8e5d9b66",
+      "name": "epoch-benchmarks.html"
+    },
+    {
+      "url": "https://epoch.ai/data-insights",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:48.300845+00:00",
+      "bytes": 201321,
+      "sha256": "2f424d21ae18e1cac5950f5847097b4c1124255adb9a99f0b992c272f02d9541",
+      "name": "epoch-data-insights.html"
+    },
+    {
+      "url": "https://artificialanalysis.ai/changelog",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:46.543327+00:00",
+      "bytes": 267190,
+      "sha256": "e392955e579a16c707da1b6fd2d94d40cdf92b92b674da73c5e2ee2227032c27",
+      "name": "aa-changelog.html"
+    },
+    {
+      "url": "https://artificialanalysis.ai/articles",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:46.192497+00:00",
+      "bytes": 215317,
+      "sha256": "86ef86e493ff4836b36cc9008a1be3acc760544cb6466fb0996505e26b82ad6d",
+      "name": "aa-articles.html"
+    },
+    {
+      "url": "https://livebench.ai/",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:48.260362+00:00",
+      "bytes": 889,
+      "sha256": "f70b31b4256c1a2e4b09d989e3487b16e6c881685d09062f1d12dead80a6ba63",
+      "name": "livebench-home.html"
+    },
+    {
+      "url": "https://www.vals.ai/news",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:48.047576+00:00",
+      "bytes": 554665,
+      "sha256": "f742f3e01b18173bcdb328e3563e934e1d79dd21c95d66987031be7630775f99",
+      "name": "vals-news.html"
+    },
+    {
+      "url": "https://www.vals.ai/benchmarks",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:48.415428+00:00",
+      "bytes": 372083,
+      "sha256": "dbf3c76df83aeffbd50607c4610cc6c4f80350fe6dd40cb37b2df5306f8102e1",
+      "name": "vals-benchmarks.html"
+    },
+    {
+      "url": "https://www.vals.ai/models",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:48.781258+00:00",
+      "bytes": 387663,
+      "sha256": "cd4a43dac6affe12a0f94e875a3c9384503611c611cc9f24619d0c3c73664cc2",
+      "name": "vals-models.html"
+    },
+    {
+      "url": "https://cognition.com/frontiercode",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:48.256775+00:00",
+      "bytes": 482069,
+      "sha256": "2bfb605475a2d3b6ac4d415cff581cb630a12ca3f3a9a6e2d75746d877d7216e",
+      "name": "frontiercode-home.html"
+    },
+    {
+      "url": "https://cognition.com/data/frontier-code-2.0/data.json",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:48.602257+00:00",
+      "bytes": 33678,
+      "sha256": "7eff660ae22f0eb356e7525fa1446d91ab67f1c16bdfdacdcfe5b3ba85553bb0",
+      "name": "frontiercode-data.json"
+    },
+    {
+      "url": "https://deepswe.datacurve.ai/",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:48.264400+00:00",
+      "bytes": 268973,
+      "sha256": "4ad6365bf7625f9fe176a5c6c709855ecaa74d3c829dadfb407546d0aefcfae2",
+      "name": "deepswe-home.html"
+    },
+    {
+      "url": "https://deepswe.datacurve.ai/artifacts/v1.1/leaderboard-live.json",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:48.399183+00:00",
+      "bytes": 94758,
+      "sha256": "a7c15d66288fd249c020b9931c017b92d1a3b90e480b3ff34974b752bd030019",
+      "name": "deepswe-live.json"
+    },
+    {
+      "url": "https://www.frontierswe.com/",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:53.437002+00:00",
+      "bytes": 1015581,
+      "sha256": "ee645901be185b4f731eead4cfa8842e21e9ad50a43bb74a1a0c6ccbb8c1f45f",
+      "name": "frontierswe-home.html"
+    },
+    {
+      "url": "https://surgehq.ai/benchmarks",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:49.893693+00:00",
+      "bytes": 1431462,
+      "sha256": "21fbf12541f444882b5d34ed22d1746733ec69043dfa0a1b71458355dbb7b6cd",
+      "name": "surge-benchmarks.html"
+    },
+    {
+      "url": "https://surgehq.ai/benchmarks/chartography",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:49.773683+00:00",
+      "bytes": 779953,
+      "sha256": "1e9e41e719c95488500f58bb8a24d3c3c180750efbace2a8ef6f048dc90897eb",
+      "name": "surge-chartography.html"
+    },
+    {
+      "url": "https://surgehq.ai/benchmarks/complex-constraints",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:49.947053+00:00",
+      "bytes": 755026,
+      "sha256": "6fedbb246d3e732edf82244e7a0ce3088ca6c2fd7352ed8ea6c13afd0a0414a7",
+      "name": "surge-complex-constraints.html"
+    },
+    {
+      "url": "https://surgehq.ai/benchmarks/enterprisebench-corecraft",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:49.690147+00:00",
+      "bytes": 801634,
+      "sha256": "f281342940e6db5569cc06bea58ebbb6fd1cf219a980702fe23f90b2e1047241",
+      "name": "surge-corecraft.html"
+    },
+    {
+      "url": "https://surgehq.ai/benchmarks/dayjob-finance",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:49.981825+00:00",
+      "bytes": 807613,
+      "sha256": "e9a89fa689d75b544f56da8a4fa4b9aed19c5aa5c4632c404334e118ae7de626",
+      "name": "surge-finance.html"
+    },
+    {
+      "url": "https://surgehq.ai/benchmarks/dayjob-healthcare",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:49.734832+00:00",
+      "bytes": 797713,
+      "sha256": "c11bfc960ae5200b82bcc9b38499e1e41f126e09546922d0fbc0abbd81b521c3",
+      "name": "surge-healthcare.html"
+    },
+    {
+      "url": "https://surgehq.ai/benchmarks/dayjob-tax",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:49.812772+00:00",
+      "bytes": 1110806,
+      "sha256": "fe56915390d0b8a58ced880547a856ea40ac784d2a1406a7239bb3e1221c4f49",
+      "name": "surge-tax.html"
+    },
+    {
+      "url": "https://surgehq.ai/benchmarks/gdp-xlsx",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:49.792808+00:00",
+      "bytes": 776367,
+      "sha256": "8a934e3da59d25c4a5d6d2f5c317ab58a0e671a1a88069bc7ff6a9fdcd1d3110",
+      "name": "surge-gdp.html"
+    },
+    {
+      "url": "https://surgehq.ai/benchmarks/riemann-bench",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:49.865197+00:00",
+      "bytes": 755677,
+      "sha256": "0b7335741b71380a5a29dbfb1be3f6a43cbbf507eb4d192f4528cf99f05c9c7d",
+      "name": "surge-riemann.html"
+    },
+    {
+      "url": "https://arcprize.org/leaderboard",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:54.629759+00:00",
+      "bytes": 2507129,
+      "sha256": "296a377fcc5e89364bb712b66254221ae3fb573f5872c6dcabd377a0a53dbcae",
+      "name": "arcprize-leaderboard.html"
+    },
+    {
+      "url": "https://arcprize.org/media/data/evaluations.json",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:52.700675+00:00",
+      "bytes": 332542,
+      "sha256": "1bf5df7df95e1c99b87d1e6d71884d151e81cb92ccc7c5466a1f7583d378ead3",
+      "name": "arcprize-evaluations.json"
+    },
+    {
+      "url": "https://arcprize.org/media/data/models.json",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:51.688490+00:00",
+      "bytes": 235156,
+      "sha256": "7ec1928db9e57b0366b5042e75edab9d429a4c8da55154d7adf38bcb5c82f289",
+      "name": "arcprize-models.json"
+    },
+    {
+      "url": "https://zapier.com/benchmarks",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:49.831678+00:00",
+      "bytes": 272713,
+      "sha256": "e162d28ba880c3f4327fc6515734a98c6e462fa61f6f91e791a8465ee41ef7f2",
+      "name": "zapier-benchmarks.html"
+    },
+    {
+      "url": "https://fireworks.ai/specialized-intelligence-index/api/index.json",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:52.220712+00:00",
+      "bytes": 5591337,
+      "sha256": "704c067fd12a823642f5094d2bcbc316e3cfdf9c3d7bc829c9ae100f36aaf9a6",
+      "name": "fireworks-sii.json"
+    },
+    {
+      "url": "https://benchlm.ai",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:51.117797+00:00",
+      "bytes": 607002,
+      "sha256": "313749535f6f783b746b1aaefc7c294542c69fa5737bfb7e874f5bcd5a9a0bf6",
+      "name": "benchlm-home.html"
+    },
+    {
+      "url": "https://livebench.ai/static/js/main.cc7b26fc.js",
+      "status": 404,
+      "observedAt": "2026-12-26T11:53:51.133427+00:00",
+      "bytes": 9379,
+      "sha256": "b620507312c5e97566a3c6cfaf99144fefc18a0da7d941401dfa0f5f58fb0368",
+      "name": "livebench-bundle.js"
+    },
+    {
+      "url": "https://gertlabs.com/rankings?mode=agentic_coding",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:53.035514+00:00",
+      "bytes": 3648,
+      "sha256": "13b9b05f7958cd0470f1e99699544aeaf7a0779a3cacaaa1557c2af5b40ec067",
+      "name": "gertlabs-rankings-agentic.html"
+    },
+    {
+      "url": "https://gertlabs.com/api/v1/global/rankings?mode=agentic&limit=500",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:53.518768+00:00",
+      "bytes": 29967,
+      "sha256": "31d93a3df16902f039815ac5b9c6d787f27641bd3e96ef9fa2fccc843b0fc641",
+      "name": "gertlabs-api-agentic.json"
+    },
+    {
+      "url": "https://artificialanalysis.ai/evaluations",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:53.002627+00:00",
+      "bytes": 288949,
+      "sha256": "1afe5ac43d1652a71b29ffa0a684eb0dd1162ff7086deeb6ccd65580aa75a4b4",
+      "name": "aa-evaluations.html"
+    },
+    {
+      "url": "https://artificialanalysis.ai/evaluations/aa-inboxbench",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:53.093559+00:00",
+      "bytes": 448302,
+      "sha256": "c7f41f059def26fd702630fc928eb2173fca51c295238fe4674c08cf2948e5f4",
+      "name": "aa-inboxbench.html"
+    },
+    {
+      "url": "https://artificialanalysis.ai/evaluations/aa-3d",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:53.084766+00:00",
+      "bytes": 568015,
+      "sha256": "98976b73f48f8131bc6d47dc72f3d4cdb02c95083091f56cf752a0283822bf35",
+      "name": "aa-3d-v2.html"
+    },
+    {
+      "url": "https://labs.scale.com/leaderboard/agentic-co",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:53.340701+00:00",
+      "bytes": 99078,
+      "sha256": "a2548c1d1ec1b966b056cf88459e654d48556e4abe8aeb62b4a33036dddff4b2",
+      "name": "scale-agentic-co.html"
+    },
+    {
+      "url": "https://labs.scale.com/agentco",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:53.008022+00:00",
+      "bytes": 30183,
+      "sha256": "4db968d8d2b4765732526a7c13f7ef3fc4f7e9349504af29678d04e1b2611a0a",
+      "name": "scale-agentco.html"
+    },
+    {
+      "url": "https://cwe-sweep.collinear.ai/",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:53.654818+00:00",
+      "bytes": 44018,
+      "sha256": "576eb9cc017fdcd1b0f989cd268d0dc180bafec42857952c2752f8cd6712d4d0",
+      "name": "cwe-sweep.html"
+    },
+    {
+      "url": "https://gertlabs.com/",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:53.315964+00:00",
+      "bytes": 3459,
+      "sha256": "7721848bb41d796ffefe13fe72261d17fbff5c21c1182eff353b66d2c3f6eb19",
+      "name": "gertlabs-home.html"
+    },
+    {
+      "url": "https://frontier-cs.org/",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:53.217159+00:00",
+      "bytes": 35391,
+      "sha256": "7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4",
+      "name": "frontiercs2.html"
+    },
+    {
+      "url": "https://subq.ai/",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:53.834180+00:00",
+      "bytes": 368162,
+      "sha256": "f7d253f2ca71fa3e0aebe6ad65066b0fc6d8155bb74b10e088bd09cd31678cfe",
+      "name": "subq.html"
+    },
+    {
+      "url": "https://gertlabs.com/api/v1/global/rankings?mode=composite&limit=500",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:54.110172+00:00",
+      "bytes": 38494,
+      "sha256": "5cc49130b199df4149ade7b721d860b12b1e7d6b75ebcc7137a1ae4276fadd5c",
+      "name": "gertlabs-api-composite.json"
+    },
+    {
+      "url": "https://gertlabs.com/api/v1/global/rankings?mode=oneshot&limit=500",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:54.296181+00:00",
+      "bytes": 30436,
+      "sha256": "4fde721c2e206ff77f779b95ffadaf7f03b7f24854e66ca4ed09ad8feb3680e8",
+      "name": "gertlabs-api-oneshot.json"
+    },
+    {
+      "url": "https://gertlabs.com/api/v1/global/rankings?mode=coding&limit=500",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:54.215463+00:00",
+      "bytes": 32856,
+      "sha256": "2bf1e6520cc3931c94822fd0f8907db2612fa1c7afd8e2468e617b5655fb9bf0",
+      "name": "gertlabs-api-coding.json"
+    },
+    {
+      "url": "https://gertlabs.com/api/v1/global/rankings?mode=electrical_engineering&limit=500",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:54.313448+00:00",
+      "bytes": 19926,
+      "sha256": "b17594756b82c50d0e30dd6d92362afb7fdb065fd0411e57388d5c48953a9d16",
+      "name": "gertlabs-api-electrical_engineering.json"
+    },
+    {
+      "url": "https://gertlabs.com/api/v1/global/rankings?mode=chemistry&limit=500",
+      "status": 200,
+      "observedAt": "2026-12-26T11:53:54.338940+00:00",
+      "bytes": 18595,
+      "sha256": "97846f226af190d0e6bf6dd2ebf9ef3275a2d5e3c134003a5b78456f077b2d78",
+      "name": "gertlabs-api-chemistry.json"
+    },
+    {
+      "url": "https://gertlabs.com/api/v1/global/rankings?mode=agentic_coding&limit=500",
+      "status": 400,
+      "observedAt": "2026-12-26T11:53:54.106225+00:00",
+      "bytes": 189,
+      "sha256": "5818e74d01dcf62f72497256fc3dbc9a13699a250e96cdc0d687db11c1a828f2",
+      "name": "gertlabs-api-agentic-coding.json"
+    },
+    {
+      "url": "https://artificialanalysis.ai/evaluations/deeprsi",
+      "status": 200,
+      "observedAt": "2026-12-26T11:55:24.642266+00:00",
+      "bytes": 538430,
+      "sha256": "91f034631f2c1fe4aaf0d04ba600cdc7d85a3a722f2685390b87ff8f50ca9869",
+      "name": "aa-deeprsi-eval.html"
+    },
+    {
+      "url": "https://artificialanalysis.ai/articles/deeprsi-v1-1",
+      "status": 200,
+      "observedAt": "2026-12-26T11:55:24.571528+00:00",
+      "bytes": 173779,
+      "sha256": "9d832f794a6fcc3986c98eba9beb6217d97cde411b84710aa7abd77356875c55",
+      "name": "aa-deeprsi-article.html"
+    },
+    {
+      "url": "https://website-bench.com/",
+      "status": 200,
+      "observedAt": "2026-12-26T11:55:24.466194+00:00",
+      "bytes": 119349,
+      "sha256": "80622da99176522b2d6f69577ba6a71f986d7f2267524b0cfab91e5cb72aaeec",
+      "name": "websitebench.html"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.39766",
+      "status": 200,
+      "observedAt": "2026-12-26T11:55:24.169557+00:00",
+      "bytes": 49904,
+      "sha256": "37de30ab0dc78b5218762013fe1815d0ca4f0c9f0725b86ff310bdd5563c16a3",
+      "name": "websitebench-arxiv.html"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.39754",
+      "status": 200,
+      "observedAt": "2026-12-26T11:55:24.142941+00:00",
+      "bytes": 41555,
+      "sha256": "7a48f220685e1aba9c2e8c08ece2dd66389cddead774ff1f38b33a9837a1a78a",
+      "name": "h2wa-arxiv.html"
+    },
+    {
+      "url": "https://livebench.ai/static/js/main.0fbe8384.js",
+      "status": 200,
+      "observedAt": "2026-12-26T11:55:24.738204+00:00",
+      "bytes": 393567,
+      "sha256": "5f2de0c65d6b262c9ae77acebc4879bffcd884cd34ba754943e91d23232f93cb",
+      "name": "livebench-bundle-current.js"
+    },
+    {
+      "url": "https://livebench.ai/data/20261216/table.csv",
+      "status": 200,
+      "observedAt": "2026-12-26T11:55:24.586728+00:00",
+      "bytes": 1948,
+      "sha256": "6fc9c1694b125e226d86ff091e5566a98d5db1a27958ab77c852741da5c25952",
+      "name": "livebench-table.csv"
+    },
+    {
+      "url": "https://livebench.ai/data/20261216/notes.json",
+      "status": 200,
+      "observedAt": "2026-12-26T11:55:24.821845+00:00",
+      "bytes": 2526,
+      "sha256": "53bfd702bd72dbda92d2fd9c0daf2ab2478c738a8ec846ce6a9da33a870d7c3e",
+      "name": "livebench-notes.json"
+    },
+    {
+      "url": "https://gertlabs.com/assets/index-Qti0uGqJ.js",
+      "status": 200,
+      "observedAt": "2026-12-26T11:55:24.555561+00:00",
+      "bytes": 299514,
+      "sha256": "35a72ca49b45e4cc45c5aed814895de69c6250e795ee628ed014ffeac654e308",
+      "name": "gertlabs-bundle-current.js"
+    },
+    {
+      "url": "https://labs.scale.com/leaderboard/ai4sci",
+      "status": 200,
+      "observedAt": "2026-12-26T11:55:24.287503+00:00",
+      "bytes": 88897,
+      "sha256": "bcdbd6413441b13cd509f153c3864865e549177582277fc89fb35993c8e613c5",
+      "name": "scale-ai4sci.html"
+    },
+    {
+      "url": "https://labs.scale.com/leaderboard/rsi-bench",
+      "status": 200,
+      "observedAt": "2026-12-26T11:55:24.123725+00:00",
+      "bytes": 115849,
+      "sha256": "ba7749d049ee45be49a82a1104724a0c1be7fa7ea9770e48428466c5fa509bc2",
+      "name": "scale-rsi.html"
+    },
+    {
+      "url": "https://labs.scale.com/leaderboard/swe-atlas",
+      "status": 200,
+      "observedAt": "2026-12-26T11:55:24.362161+00:00",
+      "bytes": 152005,
+      "sha256": "f443a83e797f15f9ffeb8d3e59f65cf4eba666a0633dae14298ed84adc4faf45",
+      "name": "scale-swe-atlas.html"
+    },
+    {
+      "name": "kimi-k3-2-flash-quickstart.md",
+      "url": "https://platform.kimi.com/docs/guide/kimi-k3-2-flash-quickstart.md",
+      "observedAt": "2026-12-26T11:54:15.958986+00:00",
+      "status": "200 https://platform.kimi.com/docs/guide/kimi-k3-2-flash-quickstart.md",
+      "sha256": "a08363cc9ebba6cf26c277855f10f61c937706a33917d7a01b12a819e0b7455b",
+      "baselineEqual": false
+    },
+    {
+      "name": "kimi-k3-2-flash.html",
+      "url": "https://www.kimi.com/en/blog/kimi-k3-2-flash",
+      "observedAt": "2026-12-26T11:54:15.827998+00:00",
+      "status": "200 https://www.kimi.com/en/blog/kimi-k3-2-flash",
+      "sha256": "51f83ca070b7793cb87fee5c4a17127dc09c345bb97519f5bd30f9b21dd89903",
+      "baselineEqual": false
+    },
+    {
+      "name": "kimi-platform-pricing.md",
+      "url": "https://platform.kimi.com/docs/pricing/chat.md",
+      "observedAt": "2026-12-26T11:54:17.338770+00:00",
+      "status": "200 https://platform.kimi.com/docs/pricing/chat.md",
+      "sha256": "e8b974967eb10e074a9cd1a7a863cef12b99685a90d5b12bbec765005a218f39",
+      "baselineEqual": true
+    },
+    {
+      "name": "kimi-platform-llms.txt",
+      "url": "https://platform.kimi.com/docs/llms.txt",
+      "observedAt": "2026-12-26T11:54:16.162742+00:00",
+      "status": "200 https://platform.kimi.com/docs/llms.txt",
+      "sha256": "583d48dfb9c33bafa3546b3e578271a3993074570329d0bd68575e3fb1c2dbac",
+      "baselineEqual": false
+    },
+    {
+      "name": "gemini-api-changelog.html",
+      "url": "https://ai.google.dev/gemini-api/docs/changelog",
+      "observedAt": "2026-12-26T11:54:17.133486+00:00",
+      "status": "200 https://aistudio.google.com/docs/changelog",
+      "sha256": "5c9741ca240d1b8fac160afef57e94edf4342760cbb11f14fd23e26d283d7d6c",
+      "baselineEqual": false
+    },
+    {
+      "name": "openai-news.html",
+      "url": "https://openai.com/news/",
+      "observedAt": "2026-12-26T11:54:15.405314+00:00",
+      "status": "200 https://openai.com/news/",
+      "sha256": "c10ecd112b4f5d14cac8e56887b6573a304367b7d53ae4342effcf647aa4f2a7",
+      "baselineEqual": null
+    },
+    {
+      "name": "openai-api-changelog.html",
+      "url": "https://developers.openai.com/api/docs/changelog",
+      "observedAt": "2026-12-26T11:54:15.620080+00:00",
+      "status": "200 https://developers.openai.com/api/docs/changelog",
+      "sha256": "fd7e996a100654d872b3545441e513fb11cf4fd5e12991cf56ef6b714970b9dd",
+      "baselineEqual": null
+    },
+    {
+      "name": "anthropic-news.html",
+      "url": "https://www.anthropic.com/news",
+      "observedAt": "2026-12-26T11:54:15.761657+00:00",
+      "status": "200 https://www.anthropic.com/news",
+      "sha256": "e652dac472056b6b31f6fc18b902534330a3432c42fae9edd48ce78ca2ae495b",
+      "baselineEqual": null
+    },
+    {
+      "name": "anthropic-api-changelog.html",
+      "url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "observedAt": "2026-12-26T11:54:15.775971+00:00",
+      "status": "200 https://platform.claude.com/docs/en/release-notes/overview",
+      "sha256": "a0e499b211c89c7baee556d336615e35c346a6a88217abee84e9ab23728e71e1",
+      "baselineEqual": null
+    },
+    {
+      "name": "deepmind-blog.html",
+      "url": "https://deepmind.google/blog/",
+      "observedAt": "2026-12-26T11:54:15.941323+00:00",
+      "status": "200 https://deepmind.google/blog/",
+      "sha256": "cbe2f8a64d92ace494ad59185771d7bc6f64093111c586b641b8da07ec809ef2",
+      "baselineEqual": null
+    },
+    {
+      "name": "tencent-hy-model-update-log.html",
+      "url": "https://hunyuan.tencent.com/model/hy-model/update-log",
+      "observedAt": "2026-12-26T11:54:16.567977+00:00",
+      "status": "200 https://hunyuan.tencent.com/model/hy-model/update-log",
+      "sha256": "aa089c8fc52ec62f7a99f545a4a440420cf21f2bf714dfdb925bb1f58f0ef7e4",
+      "baselineEqual": null
+    },
+    {
+      "name": "tencent-hy4.1-flash.md",
+      "url": "https://huggingface.co/tencent/Hy4.1-flash/raw/main/README.md",
+      "observedAt": "2026-12-26T11:54:16.429297+00:00",
+      "status": "200 https://huggingface.co/tencent/Hy4.1-flash/raw/main/README.md",
+      "sha256": "b6314582e5f827eb751ae73de920afac09510f5ecf58b2bc85b8f7a29a3d69e4",
+      "baselineEqual": null
+    },
+    {
+      "name": "inclusionai-ling-3.3-flash.md",
+      "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash/raw/main/README.md",
+      "observedAt": "2026-12-26T11:54:16.429129+00:00",
+      "status": "200 https://huggingface.co/inclusionAI/Ling-3.3-flash/raw/main/README.md",
+      "sha256": "758e42738d79b04a0bb34579a9cadede267d546e24459888ff0964d1dd688975",
+      "baselineEqual": null
+    },
+    {
+      "name": "zai-glm-5.4.md",
+      "url": "https://huggingface.co/zai-org/GLM-5.4/raw/main/README.md",
+      "observedAt": "2026-12-26T11:54:16.418243+00:00",
+      "status": "200 https://huggingface.co/zai-org/GLM-5.4/raw/main/README.md",
+      "sha256": "9e1834d1203a2ccc2a19932bb89132d61256e4ab0130838bf6c2c09c6aaa4078",
+      "baselineEqual": null
+    },
+    {
+      "name": "aa-ling-3-3-flash.html",
+      "url": "https://artificialanalysis.ai/models/ling-3-3-flash",
+      "observedAt": "2026-12-26T11:54:17.202358+00:00",
+      "status": "200 https://artificialanalysis.ai/models/ling-3-3-flash",
+      "sha256": "b179917fb493dc6d967cc146dbc221a5b44ccf42989cf7dbbbd8f879880683c4",
+      "baselineEqual": null
+    },
+    {
+      "name": "arena-agent.html",
+      "url": "https://arena.ai/leaderboard/agent",
+      "observedAt": "2026-12-26T11:54:16.703811+00:00",
+      "status": "403 https://arena.ai/leaderboard/agent",
+      "sha256": "9cfd40e07723915e6d684613e1ab0844b8de92df43f8febcbb0e3c1c625ee085",
+      "baselineEqual": null
+    },
+    {
+      "name": "deepseek-updates.html",
+      "url": "https://api-docs.deepseek.com/updates",
+      "observedAt": "2026-12-26T11:54:18.256431+00:00",
+      "status": "200 https://api-docs.deepseek.com/updates/",
+      "sha256": "43c37ff346be437f86195e4ea42fefcf14cd38aa5346bd5b9e3610e1c1ba1cb9",
+      "baselineEqual": false
+    },
+    {
+      "name": "xai-release-notes.html",
+      "url": "https://docs.x.ai/developers/release-notes",
+      "observedAt": "2026-12-26T11:54:18.979767+00:00",
+      "status": "200 https://docs.grok.com/developers/release-notes",
+      "sha256": "68843fd602661bcbe804a3573511a3a1afb067de8c91c25f68810a5ebe3bb1dd",
+      "baselineEqual": false
+    },
+    {
+      "name": "hf-openai.json",
+      "url": "https://huggingface.co/api/models?author=openai&sort=createdAt&direction=-1&limit=8",
+      "observedAt": "2026-12-26T11:55:04.872728+00:00",
+      "status": "200 https://huggingface.co/api/models?author=openai&sort=createdAt&direction=-1&limit=8",
+      "sha256": "460fdbee0293693605011141f4ff07efcf09cc194d55c2252048eb5f7a0987e7",
+      "baselineEqual": false
+    },
+    {
+      "name": "hf-google.json",
+      "url": "https://huggingface.co/api/models?author=google&sort=createdAt&direction=-1&limit=8",
+      "observedAt": "2026-12-26T11:55:04.864248+00:00",
+      "status": "200 https://huggingface.co/api/models?author=google&sort=createdAt&direction=-1&limit=8",
+      "sha256": "93c7990bb742942264bcf39393b93b6d4d0b4c880d9417b5bb98468222081c6a",
+      "baselineEqual": false
+    },
+    {
+      "name": "hf-meta-llama.json",
+      "url": "https://huggingface.co/api/models?author=meta-llama&sort=createdAt&direction=-1&limit=8",
+      "observedAt": "2026-12-26T11:55:04.856482+00:00",
+      "status": "200 https://huggingface.co/api/models?author=meta-llama&sort=createdAt&direction=-1&limit=8",
+      "sha256": "7fd6464a4573f02b462f5a4acdcdbb587d1afb3ceaa36b16f1257dd2e08ad34f",
+      "baselineEqual": false
+    },
+    {
+      "name": "hf-facebook.json",
+      "url": "https://huggingface.co/api/models?author=facebook&sort=createdAt&direction=-1&limit=8",
+      "observedAt": "2026-12-26T11:55:04.856123+00:00",
+      "status": "200 https://huggingface.co/api/models?author=facebook&sort=createdAt&direction=-1&limit=8",
+      "sha256": "3714af645d1493a82b4415e724484d0b505034b5362311d4a12c47d0dfd3ff32",
+      "baselineEqual": false
+    },
+    {
+      "name": "hf-xai-org.json",
+      "url": "https://huggingface.co/api/models?author=xai-org&sort=createdAt&direction=-1&limit=8",
+      "observedAt": "2026-12-26T11:55:04.857974+00:00",
+      "status": "200 https://huggingface.co/api/models?author=xai-org&sort=createdAt&direction=-1&limit=8",
+      "sha256": "9db840ef17bf2bcc1cc3b1eda085b14f7d60e1417a82305097a235cc7a014d38",
+      "baselineEqual": false
+    },
+    {
+      "name": "hf-deepseek-ai.json",
+      "url": "https://huggingface.co/api/models?author=deepseek-ai&sort=createdAt&direction=-1&limit=8",
+      "observedAt": "2026-12-26T11:55:04.864403+00:00",
+      "status": "200 https://huggingface.co/api/models?author=deepseek-ai&sort=createdAt&direction=-1&limit=8",
+      "sha256": "c1f2ac10add04c79ec94f3b00c07c0e6273c96be6aa32778ec45026ed2bbcf8c",
+      "baselineEqual": false
+    },
+    {
+      "name": "hf-moonshotai.json",
+      "url": "https://huggingface.co/api/models?author=moonshotai&sort=createdAt&direction=-1&limit=8",
+      "observedAt": "2026-12-26T11:55:04.878760+00:00",
+      "status": "200 https://huggingface.co/api/models?author=moonshotai&sort=createdAt&direction=-1&limit=8",
+      "sha256": "517359f345d4afd5f4e286266c1181bbb375f41115447274840908b1a8a21944",
+      "baselineEqual": false
+    },
+    {
+      "name": "hf-Qwen.json",
+      "url": "https://huggingface.co/api/models?author=Qwen&sort=createdAt&direction=-1&limit=8",
+      "observedAt": "2026-12-26T11:55:04.889238+00:00",
+      "status": "200 https://huggingface.co/api/models?author=Qwen&sort=createdAt&direction=-1&limit=8",
+      "sha256": "cfedc7c74a91e0f34c5bd95e5ef577d2f04f2539b456926dc84f66701ff1980b",
+      "baselineEqual": false
+    },
+    {
+      "name": "hf-mistralai.json",
+      "url": "https://huggingface.co/api/models?author=mistralai&sort=createdAt&direction=-1&limit=8",
+      "observedAt": "2026-12-26T11:55:04.878325+00:00",
+      "status": "200 https://huggingface.co/api/models?author=mistralai&sort=createdAt&direction=-1&limit=8",
+      "sha256": "7adbbce53c42841d25bf6a79898a2010d0ec39b8d3940aa9f2494a060f221ceb",
+      "baselineEqual": false
+    },
+    {
+      "name": "hf-MiniMaxAI.json",
+      "url": "https://huggingface.co/api/models?author=MiniMaxAI&sort=createdAt&direction=-1&limit=8",
+      "observedAt": "2026-12-26T11:55:04.884176+00:00",
+      "status": "200 https://huggingface.co/api/models?author=MiniMaxAI&sort=createdAt&direction=-1&limit=8",
+      "sha256": "f541155ca0159af811d72e7930c9c9046dc9b31050eaf5974d22cabaa5db259b",
+      "baselineEqual": false
+    },
+    {
+      "name": "hf-zai-org.json",
+      "url": "https://huggingface.co/api/models?author=zai-org&sort=createdAt&direction=-1&limit=8",
+      "observedAt": "2026-12-26T11:55:05.252779+00:00",
+      "status": "200 https://huggingface.co/api/models?author=zai-org&sort=createdAt&direction=-1&limit=8",
+      "sha256": "e0d13c22356ddfcf6708a7d3e5fa9023a30354c337458e5a98166ac4494405f9",
+      "baselineEqual": false
+    },
+    {
+      "name": "hf-thinkingmachines.json",
+      "url": "https://huggingface.co/api/models?author=thinkingmachines&sort=createdAt&direction=-1&limit=8",
+      "observedAt": "2026-12-26T11:55:05.236957+00:00",
+      "status": "200 https://huggingface.co/api/models?author=thinkingmachines&sort=createdAt&direction=-1&limit=8",
+      "sha256": "82c6979377cc86bc7442b2841516e9b1979e2b18431727bd516e2866a7efc94e",
+      "baselineEqual": false
+    },
+    {
+      "name": "hf-LGAI-EXAONE.json",
+      "url": "https://huggingface.co/api/models?author=LGAI-EXAONE&sort=createdAt&direction=-1&limit=8",
+      "observedAt": "2026-12-26T11:55:05.253548+00:00",
+      "status": "200 https://huggingface.co/api/models?author=LGAI-EXAONE&sort=createdAt&direction=-1&limit=8",
+      "sha256": "61cfdf4fe4468ec97d9cab297dea3ceee0fefb8108c5b93d8069563369a5fd14",
+      "baselineEqual": false
+    },
+    {
+      "name": "hf-meta-models.json",
+      "url": "https://huggingface.co/api/models?author=meta-models&sort=createdAt&direction=-1&limit=8",
+      "observedAt": "2026-12-26T11:55:05.254083+00:00",
+      "status": "200 https://huggingface.co/api/models?author=meta-models&sort=createdAt&direction=-1&limit=8",
+      "sha256": "9d5a3567749959d2f0e5ee0bc0205a4d97dd92cff550f3bff8548d5ec90fbae3",
+      "baselineEqual": false
+    },
+    {
+      "name": "anthropic-news.html",
+      "url": "https://www.anthropic.com/news",
+      "observedAt": "2026-12-26T11:55:05.341615+00:00",
+      "status": "200 https://www.anthropic.com/news",
+      "sha256": "2a6a4fd84899314658dce3f89b1609588c83d4a9b078aa1a99a8aeb004e6d989",
+      "baselineEqual": false
+    },
+    {
+      "name": "claude-docs-models-overview.html",
+      "url": "https://platform.claude.com/docs/en/models/overview",
+      "observedAt": "2026-12-26T11:55:05.557777+00:00",
+      "status": "200 https://platform.claude.com/docs/en/models/overview",
+      "sha256": "78ba117c7a2391e17ce797b0a1ce8aca4b2f2373b422cf47507154a44f5397c9",
+      "baselineEqual": false
+    },
+    {
+      "name": "claude-pricing.html",
+      "url": "https://claude.com/pricing",
+      "observedAt": "2026-12-26T11:55:05.369307+00:00",
+      "status": "200 https://claude.com/pricing",
+      "sha256": "47600de8a150f7e8e8ceb0766368badae67bc04149f033274d962affadd9488f",
+      "baselineEqual": false
+    },
+    {
+      "name": "claude-docs-release-notes.html",
+      "url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "observedAt": "2026-12-26T11:55:05.701194+00:00",
+      "status": "200 https://platform.claude.com/docs/en/release-notes/overview",
+      "sha256": "982b40da1206e21b03ae158a4945b134d21c26d885c48638706f697e8ba2e7d4",
+      "baselineEqual": false
+    },
+    {
+      "name": "claude-fable-5-2-overview.html",
+      "url": "https://platform.claude.com/docs/en/models/fable-5-2/overview",
+      "observedAt": "2026-12-26T11:55:05.621069+00:00",
+      "status": "200 https://platform.claude.com/docs/en/models/fable-5-2/overview",
+      "sha256": "1ec3095b8cd1ee5c9949d069b4411d0d333e8edae1ca16821c9ec430e9482565",
+      "baselineEqual": false
+    },
+    {
+      "name": "claude-fable-5-2-whats-new.html",
+      "url": "https://platform.claude.com/docs/en/models/fable-5-2/whats-new-fable-5-2",
+      "observedAt": "2026-12-26T11:55:05.895234+00:00",
+      "status": "200 https://platform.claude.com/docs/en/models/fable-5-2/whats-new-fable-5-2",
+      "sha256": "b47aeaaf12dc7d21446c3fc9ef62d2782d00e24fb05132dff5625c0b56bab236",
+      "baselineEqual": false
+    },
+    {
+      "name": "claude-fable-5-2-migration.html",
+      "url": "https://platform.claude.com/docs/en/models/fable-5-2/migration-guide",
+      "observedAt": "2026-12-26T11:55:05.724000+00:00",
+      "status": "200 https://platform.claude.com/docs/en/models/fable-5-2/migration-guide",
+      "sha256": "1f41e06b9a89ecc1278edbe91c70117884bc5881a04ce7dfca9f4cd28a0acca0",
+      "baselineEqual": false
+    },
+    {
+      "name": "claude-support-covered-models.html",
+      "url": "https://support.claude.com/en/articles/15425695-covered-models",
+      "observedAt": "2026-12-26T11:55:05.864265+00:00",
+      "status": "200 https://support.claude.com/en/articles/15425695-covered-models",
+      "sha256": "671bd63078b637b78952a34dfa54a4b3c693a1604ab4321051dd0499241bf212",
+      "baselineEqual": false
+    },
+    {
+      "name": "anthropic-claude-fable-mythos-5-2.html",
+      "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+      "observedAt": "2026-12-26T11:55:05.961240+00:00",
+      "status": "200 https://www.anthropic.com/claude-fable-and-mythos-5-2",
+      "sha256": "c9924d2664c9962597aa7d1d6a09cd6c3a9dd8e8020cb32314841787da2603ac",
+      "baselineEqual": false
+    },
+    {
+      "name": "openai-news.html",
+      "url": "https://openai.com/news/",
+      "observedAt": "2026-12-26T11:55:05.799754+00:00",
+      "status": "200 https://openai.com/news/",
+      "sha256": "cd60c8385d07bf21fb8fa11b6ad28c51b2840f181c7f396ca64f14ac4141720c",
+      "baselineEqual": false
+    },
+    {
+      "name": "openai-index.html",
+      "url": "https://openai.com/index/",
+      "observedAt": "2026-12-26T11:55:05.832122+00:00",
+      "status": "200 https://openai.com/news/",
+      "sha256": "68929a331a49479b047624f78b432b954185444edef7b717fa45c600a0f24ea0",
+      "baselineEqual": false
+    },
+    {
+      "name": "openai-docs-models.html",
+      "url": "https://platform.openai.com/docs/models",
+      "observedAt": "2026-12-26T11:55:07.079342+00:00",
+      "status": "200 https://developers.openai.com/api/docs/models",
+      "sha256": "e3f97006c95e61f3a92dad58e7ddcd354bedda1ee0233772a1168629a27b82a4",
+      "baselineEqual": false
+    },
+    {
+      "name": "google-blog-ai.html",
+      "url": "https://blog.google/technology/ai/",
+      "observedAt": "2026-12-26T11:55:06.968193+00:00",
+      "status": "200 https://blog.google/innovation-and-ai/technology/ai/",
+      "sha256": "9ad9a19f3aa434a69bb284d720c559bd7d0e5eb297ba7b963300bd06f28cb8c4",
+      "baselineEqual": false
+    },
+    {
+      "name": "google-deepmind-blog.html",
+      "url": "https://deepmind.google/discover/blog/",
+      "observedAt": "2026-12-26T11:55:06.755721+00:00",
+      "status": "200 https://deepmind.google/blog/",
+      "sha256": "02b2950fbc70ba3ad9be8c8422ba38ef6b24c7e79ac20960e4e8e541e63d2e4a",
+      "baselineEqual": false
+    },
+    {
+      "name": "google-gemini-docs-models.html",
+      "url": "https://ai.google.dev/gemini-api/docs/models/gemini",
+      "observedAt": "2026-12-26T11:55:08.978484+00:00",
+      "status": "200 https://aistudio.google.com/docs/models?auto_signin=false",
+      "sha256": "a5ef2cd4456662c225d7b25ed9b6eaf4f4f0a700fddc7bcd9c89a43004c7a0b7",
+      "baselineEqual": false
+    },
+    {
+      "name": "google-pricing.html",
+      "url": "https://ai.google.dev/pricing",
+      "observedAt": "2026-12-26T11:55:09.014017+00:00",
+      "status": "200 https://aistudio.google.com/docs/pricing?auto_signin=false",
+      "sha256": "f3d702912079cc8ba5e72a06e5fcb00931f5179ee996033e742470d089afe94d",
+      "baselineEqual": false
+    },
+    {
+      "name": "google-blog-gemini-4-hydrogen.html",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/",
+      "observedAt": "2026-12-26T11:55:06.842816+00:00",
+      "status": "200 https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/",
+      "sha256": "14a35c0a106ea4bbff7f405fe8e0a2663121ee6366bb7224adfaf07fe269dc29",
+      "baselineEqual": false
+    },
+    {
+      "name": "google-blog-build-with-hydrogen.html",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/build-with-gemini-4-hydrogen/",
+      "observedAt": "2026-12-26T11:55:06.319591+00:00",
+      "status": "200 https://blog.google/innovation-and-ai/technology/developers-tools/build-with-gemini-4-hydrogen/",
+      "sha256": "02c5617ea6c1bff0d1c9a770c2452080f31c7435eb3d480d979bbb73626fc95c",
+      "baselineEqual": false
+    },
+    {
+      "name": "google-gemini-4-hydrogen-doc.html",
+      "url": "https://ai.google.dev/gemini-api/docs/models/gemini-4-hydrogen",
+      "observedAt": "2026-12-26T11:55:08.166535+00:00",
+      "status": "200 https://aistudio.google.com/docs/models/gemini-4-hydrogen?auto_signin=false",
+      "sha256": "aa8850c328d72bfa446eec69995789b367b1db1f832cc55344719510e86070c2",
+      "baselineEqual": false
+    },
+    {
+      "name": "google-deepmind-gemini-4-hydrogen-card.html",
+      "url": "https://deepmind.google/models/model-cards/gemini-4-hydrogen/",
+      "observedAt": "2026-12-26T11:55:06.878090+00:00",
+      "status": "200 https://deepmind.google/models/model-cards/gemini-4-hydrogen/",
+      "sha256": "2de97ad19e8fd745f43cef8e0fac45a3b9e5b4c56c7625071bca61cbe72e221a",
+      "baselineEqual": false
+    },
+    {
+      "name": "google-deepmind-gemini-4-hydrogen-evals.html",
+      "url": "https://deepmind.google/models/evals-methodology/gemini-4-hydrogen/",
+      "observedAt": "2026-12-26T11:55:07.472836+00:00",
+      "status": "200 https://storage.googleapis.com/deepmind-media/gemini/gemini_4_hydrogen_model_evaluation.pdf",
+      "sha256": "e6ef1f92efbce0a02975e0f7fd495b7c04114ba81bf9c12d7be6204f826c58d0",
+      "baselineEqual": true
+    },
+    {
+      "name": "meta-muse-ember-launch.html",
+      "url": "https://research.meta.ai/blog/muse-ember",
+      "observedAt": "2026-12-26T11:55:06.841165+00:00",
+      "status": "200 https://research.meta.ai/blog/muse-ember",
+      "sha256": "09069b323bec4b3e143880c27fc1b0f9568bec1189defe5b3e4dfcb37a7eff4c",
+      "baselineEqual": false
+    },
+    {
+      "name": "meta-muse-ember-model.html",
+      "url": "https://dev.meta.ai/models/muse-ember",
+      "observedAt": "2026-12-26T11:55:09.073185+00:00",
+      "status": "200 https://dev.meta.ai/models/muse-ember",
+      "sha256": "ade6967dafe25640cd59ccbba1b85db73c81ec76c525abc6754bbed8ed4470e2",
+      "baselineEqual": false
+    },
+    {
+      "name": "meta-muse-ember-docs.html",
+      "url": "https://dev.meta.ai/docs/muse-ember",
+      "observedAt": "2026-12-26T11:55:08.229974+00:00",
+      "status": "200 https://dev.meta.ai/docs/muse-ember",
+      "sha256": "9be1dac116d3392475c422202d848fdd1412ee1d9d63017fb6b44b7d7594e738",
+      "baselineEqual": false
+    },
+    {
+      "name": "meta-models-docs.html",
+      "url": "https://dev.meta.ai/docs/models",
+      "observedAt": "2026-12-26T11:55:08.080562+00:00",
+      "status": "200 https://dev.meta.ai/docs/models",
+      "sha256": "e6feeba6b02bcd48219eab06e5044b3aa3814c4218ff21e65fca71f3760f6b45",
+      "baselineEqual": false
+    },
+    {
+      "name": "meta-ai-blog.html",
+      "url": "https://ai.meta.com/blog/",
+      "observedAt": "2026-12-26T11:55:07.380090+00:00",
+      "status": "400 https://ai.meta.com/blog/",
+      "sha256": "283f7c9aa6726caa8a47d52ea142e3793b713278e764dedec75e3c9e2facc2c2",
+      "baselineEqual": false
+    },
+    {
+      "name": "xai-news.html",
+      "url": "https://x.ai/news",
+      "observedAt": "2026-12-26T11:55:08.307882+00:00",
+      "status": "200 https://spacexsi.com/news",
+      "sha256": "563becdafa0d093b424893ac0651aae35d255e9ef9058d1611d93a88070a8b66",
+      "baselineEqual": false
+    },
+    {
+      "name": "xai-docs-models.html",
+      "url": "https://docs.x.ai/docs/models",
+      "observedAt": "2026-12-26T11:55:07.951954+00:00",
+      "status": "200 https://docs.grok.com/developers/models",
+      "sha256": "9efcd73ed83482d49feb9de06404d91c22bfc5674534b5c013586a1ec6a6a3ba",
+      "baselineEqual": false
+    },
+    {
+      "name": "deepseek-pricing.html",
+      "url": "https://api-docs.deepseek.com/quick_start/pricing",
+      "observedAt": "2026-12-26T11:55:08.965324+00:00",
+      "status": "200 https://api-docs.deepseek.com/quick_start/pricing/",
+      "sha256": "8cdf5407047494abfb3405e1cad6a4f5675b836e171a11a1271bdc0335802d00",
+      "baselineEqual": false
+    },
+    {
+      "name": "deepseek-news-1106.html",
+      "url": "https://api-docs.deepseek.com/news/news1106",
+      "observedAt": "2026-12-26T11:55:08.841847+00:00",
+      "status": "404 https://api-docs.deepseek.com/news/news1106",
+      "sha256": "102d06f56db036ca5766698b2ba982241710909e290ea0375c1a43a445d4cb57",
+      "baselineEqual": false
+    },
+    {
+      "name": "kimi-blog.html",
+      "url": "https://www.kimi.com/blog",
+      "observedAt": "2026-12-26T11:55:08.888357+00:00",
+      "status": "200 https://www.kimi.com/blog/",
+      "sha256": "1b75cf6b168e2a627ee3916fc1ee26d5b0a1ed48be5c6127e82e56b57b6050dd",
+      "baselineEqual": false
+    },
+    {
+      "name": "moonshot-pricing.html",
+      "url": "https://platform.moonshot.cn/docs/pricing",
+      "observedAt": "2026-12-26T11:55:11.644762+00:00",
+      "status": "200 https://platform.kimi.com/docs/pricing/chat",
+      "sha256": "33b5e0a7b94ee32ff20b703b115ff1ccbea7872e8e760571fea625eb0d1fa1dd",
+      "baselineEqual": false
+    },
+    {
+      "name": "qwen-blog.html",
+      "url": "https://qwenlm.github.io/blog/",
+      "observedAt": "2026-12-26T11:55:08.417151+00:00",
+      "status": "200 https://qwenlm.github.io/blog/",
+      "sha256": "ea6345e313611b786c3a13b418128385d677cdd7b50609353654ff48025a7ab9",
+      "baselineEqual": true
+    },
+    {
+      "name": "mistral-news.html",
+      "url": "https://mistral.ai/news",
+      "observedAt": "2026-12-26T11:55:09.528925+00:00",
+      "status": "200 https://mistral.ai/news/",
+      "sha256": "bcb488c0e72018b19a4ea7c350c9e9f0452fe467cc1c8d0419448b7e35053f26",
+      "baselineEqual": false
+    },
+    {
+      "name": "mistral-large-4-docs.html",
+      "url": "https://docs.mistral.ai/models/mistral-large-4-0",
+      "observedAt": "2026-12-26T11:55:09.239009+00:00",
+      "status": "200 https://docs.mistral.ai/models/mistral-large-4-0",
+      "sha256": "26cad5306df1bea0c7fa4292bf7e937957f11e58eda7317c45170370e6404966",
+      "baselineEqual": false
+    },
+    {
+      "name": "mistral-models-overview.html",
+      "url": "https://docs.mistral.ai/getting-started/models/",
+      "observedAt": "2026-12-26T11:55:09.149850+00:00",
+      "status": "200 https://docs.mistral.ai/models",
+      "sha256": "2a7418777f5ecde4379d74cb970ec04b3c6357dfd44fc4e61f48fb7c5ed76724",
+      "baselineEqual": false
+    },
+    {
+      "name": "minimax-news.html",
+      "url": "https://www.minimax.io/news",
+      "observedAt": "2026-12-26T11:55:09.550252+00:00",
+      "status": "200 https://www.minimax.io/news",
+      "sha256": "e03176f00926cf413abd01e755f57a4df9591e3894468e3b10691d36f763b814",
+      "baselineEqual": false
+    },
+    {
+      "name": "minimax-cn-news.html",
+      "url": "https://www.minimax.cn/news",
+      "observedAt": "2026-12-26T11:55:09.769129+00:00",
+      "status": "200 https://www.minimax.cn/news",
+      "sha256": "6b68b470f8476dca87c4de4ab93e28cc0e40b56035d61dadc5ddae6df38743be",
+      "baselineEqual": false
+    },
+    {
+      "name": "minimax-pricing.html",
+      "url": "https://platform.minimaxi.com/document/pricing",
+      "observedAt": "2026-12-26T11:55:13.327973+00:00",
+      "status": "200 https://platform.minimax.cn/docs/guides/models-intro",
+      "sha256": "8b300c431273bbcb9e2d35560a7c2e626f46be139e559c7fea22d14ba41d386b",
+      "baselineEqual": false
+    },
+    {
+      "name": "zhipu-news.html",
+      "url": "https://docs.z.ai/release-notes/new-released",
+      "observedAt": "2026-12-26T11:55:09.456505+00:00",
+      "status": "200 https://docs.z.ai/release-notes/new-released",
+      "sha256": "e3af34a198d6e43a235d762b6e2e7f49e297d572f56eb5083fa073a9c13f6950",
+      "baselineEqual": false
+    },
+    {
+      "name": "zhipu-models-doc.html",
+      "url": "https://open.bigmodel.cn/dev/howuse/model",
+      "observedAt": "2026-12-26T11:55:11.830758+00:00",
+      "status": "200 https://docs.bigmodel.cn/cn/guide/start/introduction",
+      "sha256": "63f9a1df973afab15f66ed44f4f2890f71e5d1bc83b24ff9e71f84b891b633af",
+      "baselineEqual": false
+    },
+    {
+      "name": "thinkingmachines-home.html",
+      "url": "https://thinkingmachines.ai/",
+      "observedAt": "2026-12-26T11:55:10.450612+00:00",
+      "status": "200 https://thinkingmachines.ai/",
+      "sha256": "09b691315ec43e12e895b45b311eca50abbbd877c4669230575a2e74c379e77d",
+      "baselineEqual": false
+    },
+    {
+      "name": "lg-news.html",
+      "url": "https://www.lgresearch.ai/news",
+      "observedAt": "2026-12-26T11:55:10.216357+00:00",
+      "status": "200 https://www.lgresearch.ai/news",
+      "sha256": "922258f02b4cdba5927bd09eb16f5a62cd3320878900c60cbd95778beb0f44fd",
+      "baselineEqual": false
+    },
+    {
+      "name": "agnes-home.html",
+      "url": "https://www.agnes-ai.com/",
+      "observedAt": "2026-12-26T11:55:10.088304+00:00",
+      "status": "200 https://www.agnes-ai.com/",
+      "sha256": "4a1765fbc7bb63f65dd672199f7b64f2827d265af2c41ceab16bc3ecad4117bc",
+      "baselineEqual": false
+    },
+    {
+      "name": "agnes-pricing.html",
+      "url": "https://www.agnes-ai.com/zh-Hans/docs/pricing",
+      "observedAt": "2026-12-26T11:55:10.187622+00:00",
+      "status": "200 https://www.agnes-ai.com/zh-Hans/docs/pricing",
+      "sha256": "8de05adc1d0684ed35e1fd2d0d331776cd0e48867e3f0bb171e9d0e59b452c00",
+      "baselineEqual": false
+    },
+    {
+      "name": "agnes-overview.html",
+      "url": "https://www.agnes-ai.com/zh-Hans/docs/overview",
+      "observedAt": "2026-12-26T11:55:10.197536+00:00",
+      "status": "200 https://www.agnes-ai.com/zh-Hans/docs/overview",
+      "sha256": "2432084c77c8bd4cc04380479400f429b9b1c5cfc3701b3be810e1c57b64e891",
+      "baselineEqual": false
+    },
+    {
+      "name": "agnes-theta-model.html",
+      "url": "https://www.agnes-ai.com/zh-Hans/docs/agnes-25-pro-theta",
+      "observedAt": "2026-12-26T11:55:10.195721+00:00",
+      "status": "200 https://www.agnes-ai.com/zh-Hans/docs/agnes-25-pro-theta",
+      "sha256": "586a342f2d1fcdbc6237afdb91cc27d34d47070c6fc40a0defcaa10b24b7e68c",
+      "baselineEqual": false
+    },
+    {
+      "name": "google-deepmind-weather-datasets.html",
+      "url": "https://deepmind.google/blog/opening-the-datasets-behind-our-ai-weather-models/",
+      "observedAt": "2026-12-26T11:55:10.303760+00:00",
+      "status": "200 https://deepmind.google/blog/opening-the-datasets-behind-our-ai-weather-models/",
+      "sha256": "40b9f9beb4ffdcea859a3189d06eea7c69a4140044daa6139992b8ab9fc741d2",
+      "baselineEqual": false
+    },
+    {
+      "name": "hf-tencent.json",
+      "url": "https://huggingface.co/api/models?author=tencent&sort=createdAt&direction=-1&limit=8",
+      "observedAt": "2026-12-26T11:55:10.431149+00:00",
+      "status": "200 https://huggingface.co/api/models?author=tencent&sort=createdAt&direction=-1&limit=8",
+      "sha256": "264e9f2efb82ecb7da0258912dae8401e24516cbee4da67030a4bd37fa8514c3",
+      "baselineEqual": null
+    },
+    {
+      "name": "hf-inclusionAI.json",
+      "url": "https://huggingface.co/api/models?author=inclusionAI&sort=createdAt&direction=-1&limit=8",
+      "observedAt": "2026-12-26T11:55:10.501244+00:00",
+      "status": "200 https://huggingface.co/api/models?author=inclusionAI&sort=createdAt&direction=-1&limit=8",
+      "sha256": "6c610461a3337a99b6c005ff7154b4325291636f60419b3bc464b90463bca85d",
+      "baselineEqual": null
+    },
+    {
+      "name": "hf-nvidia.json",
+      "url": "https://huggingface.co/api/models?author=nvidia&sort=createdAt&direction=-1&limit=8",
+      "observedAt": "2026-12-26T11:55:10.491529+00:00",
+      "status": "200 https://huggingface.co/api/models?author=nvidia&sort=createdAt&direction=-1&limit=8",
+      "sha256": "5de218d505a5cca392ffd08f48e6b75f39919f70267d8aa0e878db8f45e0940c",
+      "baselineEqual": null
+    },
+    {
+      "name": "hf-openbmb.json",
+      "url": "https://huggingface.co/api/models?author=openbmb&sort=createdAt&direction=-1&limit=8",
+      "observedAt": "2026-12-26T11:55:10.491371+00:00",
+      "status": "200 https://huggingface.co/api/models?author=openbmb&sort=createdAt&direction=-1&limit=8",
+      "sha256": "5ad45b8fd2444bf831df260d6a6c871ac4e4a41375278d730511bd91eddff923",
+      "baselineEqual": null
+    },
+    {
+      "name": "hf-microsoft.json",
+      "url": "https://huggingface.co/api/models?author=microsoft&sort=createdAt&direction=-1&limit=8",
+      "observedAt": "2026-12-26T11:55:10.528408+00:00",
+      "status": "200 https://huggingface.co/api/models?author=microsoft&sort=createdAt&direction=-1&limit=8",
+      "sha256": "24e9230023d616e4d809b2c47057c242ac7a3eea1c23634fa41ffeeee0b403b7",
+      "baselineEqual": null
+    },
+    {
+      "name": "hf-amazon.json",
+      "url": "https://huggingface.co/api/models?author=amazon&sort=createdAt&direction=-1&limit=8",
+      "observedAt": "2026-12-26T11:55:10.614725+00:00",
+      "status": "200 https://huggingface.co/api/models?author=amazon&sort=createdAt&direction=-1&limit=8",
+      "sha256": "6fb9f8ce12a09737a9d675d2b9b68ad2b72c062a428b69d9df98c0f6e25ba7e4",
+      "baselineEqual": null
+    }
+  ],
+  "sourceChecks": {
+    "artificial-analysis": {
+      "previous": "2026-12-23T08:09:20.195Z",
+      "current": "2026-12-26T12:13:45.729Z",
+      "rows": 4728,
+      "artifactIndexSHA256": "59c69551247fca8561c93b5880d8d1792ae4164ac916facba461c14cf6a7e360"
+    },
+    "livebench": {
+      "previous": "2026-12-23T06:54:28.972Z",
+      "current": "2026-12-23T06:54:28.972Z",
+      "rows": 543,
+      "artifactIndexSHA256": "f3d613625399807b988dcee2c9c1fbf32d29fb2d2f85d02a79bae75780dd7e05"
+    },
+    "deepswe": {
+      "previous": "2026-12-23T06:54:34.080Z",
+      "current": "2026-12-23T06:54:34.080Z",
+      "rows": 70,
+      "artifactIndexSHA256": "5ba9a60a7893cf3860d232f64f2847e242fc55e8cced730473612fabf5f28360"
+    },
+    "frontier-code": {
+      "previous": "2026-12-23T06:54:52.071Z",
+      "current": "2026-12-26T12:14:09.343Z",
+      "rows": 307,
+      "artifactIndexSHA256": "566702b28f94c1ac27b528244579e71cc058abe3b21c68a7e7bbb1008be12fd7"
+    },
+    "frontier-swe": {
+      "previous": "2026-12-23T06:54:57.499Z",
+      "current": "2026-12-23T06:54:57.499Z",
+      "rows": 29,
+      "artifactIndexSHA256": "57456339e588c51d06c4ca46efd4f7be54885a97d4457fd43e7d85ed2251c611"
+    },
+    "surge-chartography": {
+      "previous": "2026-12-23T06:55:07.040Z",
+      "current": "2026-12-23T06:55:07.040Z",
+      "rows": 48,
+      "artifactIndexSHA256": "4db3d2f51ab45896a43b1c2b5e89db42c9da8c948a67992e7c6a2cdd6ccc06df"
+    },
+    "surge-complex-constraints": {
+      "previous": "2026-12-23T06:55:11.067Z",
+      "current": "2026-12-23T06:55:11.067Z",
+      "rows": 67,
+      "artifactIndexSHA256": "309b6b7d88b94aeedc16340c62514ab17e1aad906ac9e96a39e5d8521f1dcc1f"
+    },
+    "surge-corecraft": {
+      "previous": "2026-12-23T06:55:14.933Z",
+      "current": "2026-12-23T06:55:14.933Z",
+      "rows": 64,
+      "artifactIndexSHA256": "1849c1d2afa906c04127684d8cab9751672d59f665ef57dc9df4eae677f2696c"
+    },
+    "surge-riemann": {
+      "previous": "2026-12-23T06:55:18.447Z",
+      "current": "2026-12-23T06:55:18.447Z",
+      "rows": 68,
+      "artifactIndexSHA256": "9ff7ab8c1bb82a70a2f1c7a97555dbffdfa0c05a3f630d8532aaad278bd7cfc8"
+    },
+    "surge-dayjob-finance": {
+      "previous": "2026-12-23T06:55:23.005Z",
+      "current": "2026-12-23T06:55:23.005Z",
+      "rows": 56,
+      "artifactIndexSHA256": "3a75fbeda637e8a49b11bb422b4eba938dddb7301ad258ceca506d46c0373ff1"
+    },
+    "surge-dayjob-healthcare": {
+      "previous": "2026-12-23T06:55:26.456Z",
+      "current": "2026-12-23T06:55:26.456Z",
+      "rows": 56,
+      "artifactIndexSHA256": "65fe71a5994a4b985943241ece4386407487d90a7ba1c36dfd6eba3d5dbefcd6"
+    },
+    "surge-dayjob-tax": {
+      "previous": "2026-12-23T06:55:30.310Z",
+      "current": "2026-12-23T06:55:30.310Z",
+      "rows": 34,
+      "artifactIndexSHA256": "96c2777d4caceb6f4f393c29aa06411ecfbea31f19f17429394a55ca34a94615"
+    },
+    "surge-dayjob-law": {
+      "previous": "2026-12-23T06:56:45.588Z",
+      "current": "2026-12-23T06:56:45.588Z",
+      "rows": 34,
+      "artifactIndexSHA256": "b4f83366fa3df0f018c25370a86a20e607f9597f3ce14914971c81675cf68944"
+    },
+    "surge-dayjob-accounting": {
+      "previous": "2026-12-23T06:57:12.707Z",
+      "current": "2026-12-23T06:57:12.707Z",
+      "rows": 29,
+      "artifactIndexSHA256": "26cf3f0a21613ce3877644f4028a23934f46341313c56e7208b4ea4d3ce49e81"
+    },
+    "surge-gdp-xlsx": {
+      "previous": "2026-12-23T06:55:33.727Z",
+      "current": "2026-12-23T06:55:33.727Z",
+      "rows": 41,
+      "artifactIndexSHA256": "76d64dad201b79ddf31f34a0611e8822eff31cb2e07161a235e2fe48de87537c"
+    },
+    "epoch-ai": {
+      "previous": "2026-12-23T06:55:38.080Z",
+      "current": "2026-12-26T12:14:09.810Z",
+      "rows": 2140,
+      "artifactIndexSHA256": "b2b3d28a68be8b7635a110b09ae82242b3d4ffd4d0e6c88dedc72fdaad71aee8"
+    },
+    "arc-prize": {
+      "previous": "2026-12-23T06:55:45.481Z",
+      "current": "2026-12-26T12:14:14.915Z",
+      "rows": 343,
+      "artifactIndexSHA256": "55925008066a915b7554049c972929f6734b6834378f4fa4aaa99bd7cd6377b7"
+    },
+    "zapier-automationbench": {
+      "previous": "2026-12-23T06:55:53.723Z",
+      "current": "2026-12-23T06:55:53.723Z",
+      "rows": 286,
+      "artifactIndexSHA256": "53c7ec26eec4ba076d2fa5c20c3ecc55cf841985b0eb12b8992bef2652194f01"
+    },
+    "agents-last-exam": {
+      "previous": "2026-12-23T06:55:59.197Z",
+      "current": "2026-12-23T06:55:59.197Z",
+      "rows": 46,
+      "artifactIndexSHA256": "aa930a9357eaea0a0f36760bdc76aa9d474aab20bc2797a3efb13fad7c26d3e4"
+    },
+    "vals-ai": {
+      "previous": "2026-12-23T07:01:41.808Z",
+      "current": "2026-12-26T12:14:14.699Z",
+      "rows": 4217,
+      "artifactIndexSHA256": "6dc568b5980ded3679faa948845833bd95671d5cc8146e7370cb91a67edc518e"
+    },
+    "openai-releases": {
+      "previous": "2026-10-04T04:31:17.114Z",
+      "current": "2026-10-04T04:31:17.114Z",
+      "rows": 207,
+      "artifactIndexSHA256": "59ffc51378c64de7a6f0e13c1e72721fa6b5b73aef14eaa156211a87637597bc"
+    },
+    "anthropic-releases": {
+      "previous": "2026-12-23T06:56:31.780Z",
+      "current": "2026-12-23T06:56:31.780Z",
+      "rows": 125,
+      "artifactIndexSHA256": "0f822288078034911cdae68b4d941356acfa7b47e0c91106596d2f92e1c84241"
+    },
+    "google-releases": {
+      "previous": "2026-10-04T04:31:00.008Z",
+      "current": "2026-10-04T04:31:00.008Z",
+      "rows": 1,
+      "artifactIndexSHA256": "416e80b3da16d505e7e7475542ed9921208e9662ecd69ec67411a5156246d9e7"
+    },
+    "xai-releases": {
+      "previous": "2026-10-04T04:31:01.893Z",
+      "current": "2026-10-04T04:31:01.893Z",
+      "rows": 44,
+      "artifactIndexSHA256": "3e329633a779bced4ef070dfacb18d8901752dc5bdd932a5416160602d2488ea"
+    },
+    "biobasicsbench": {
+      "previous": "2026-11-09T01:51:32.016Z",
+      "current": "2026-11-09T01:51:32.016Z",
+      "rows": 37,
+      "artifactIndexSHA256": "1382e7d8d08aa52d995aa1771d93682be30e05f8da1ef048c46f570168f7951e"
+    },
+    "maxxbench": {
+      "previous": "2026-12-23T06:54:38.678Z",
+      "current": "2026-12-23T06:54:38.678Z",
+      "rows": 21,
+      "artifactIndexSHA256": "8791c085632125636bd3573c306c836660b123f48ff331b18d042e9024efa097"
+    },
+    "scale-swe-atlas": {
+      "previous": "2026-12-23T06:54:43.928Z",
+      "current": "2026-12-23T06:54:43.928Z",
+      "rows": 34,
+      "artifactIndexSHA256": "c25b7ef854164c1748104331e08cbc87afb88c6c1d69ebf27c335a4da421d3e5"
+    },
+    "scale-rsi-bench": {
+      "previous": "2026-12-23T06:57:03.280Z",
+      "current": "2026-12-23T06:57:03.280Z",
+      "rows": 13,
+      "artifactIndexSHA256": "0cafeadc51149b9571e0623bab34e4e75ac00821ebffc13d813d66be59a3e827"
+    },
+    "scale-ai4sci-bench": {
+      "previous": "2026-12-16T07:48:13.225Z",
+      "current": "2026-12-16T07:48:13.225Z",
+      "rows": 10,
+      "artifactIndexSHA256": "72eb2aab73f6cda54990bc96cc47eb7582c4822ba4d7fef6167503e3847d7df0"
+    },
+    "gbench": {
+      "previous": "2026-12-22T02:08:08.786Z",
+      "current": "2026-12-22T02:08:08.786Z",
+      "rows": 110,
+      "artifactIndexSHA256": "dcfa69d6c7a520f10e462fd609cda0a45701879b8cfcd6797e3faa4e68b3be62"
+    },
+    "cwe-bench": {
+      "previous": "2026-12-23T06:56:49.541Z",
+      "current": "2026-12-26T12:14:09.188Z",
+      "rows": 29,
+      "artifactIndexSHA256": "0879249a97a94fb17f03aed44ac82a5dad86670b4b3438dd37dda68697a556bd"
+    },
+    "terminal-bench": {
+      "previous": "2026-12-23T06:56:54.244Z",
+      "current": "2026-12-23T06:56:54.244Z",
+      "rows": 76,
+      "artifactIndexSHA256": "8ba9aaa111d86eeab1c27788c94adccbdc5979d727931ea15b4eae74eaecd83a"
+    },
+    "semianalysis-gdpx": {
+      "previous": "2026-12-23T06:57:17.063Z",
+      "current": "2026-12-23T06:57:17.063Z",
+      "rows": 33,
+      "artifactIndexSHA256": "53d100cc91e5fb88e81c31207cee14d775eeb315dcccc189e30266d74fac0ef0"
+    },
+    "frontiercs": {
+      "previous": "2026-12-23T08:07:26.422Z",
+      "current": "2026-12-23T08:07:26.422Z",
+      "rows": 31,
+      "artifactIndexSHA256": "23e8d088f243ada69dde83f40138aefde579734b612b2ea72dd1a23bb97135e0"
+    },
+    "aa-deeprsi": {
+      "previous": null,
+      "current": "2026-12-26T12:17:39.488Z",
+      "rows": 11,
+      "artifactIndexSHA256": "65e261ae90d2ab1a0a29bf7d0dbba242a8c7a4943779ea88558b6edae923a64b"
+    },
+    "scale-agentic-co": {
+      "previous": null,
+      "current": "2026-12-26T12:16:40.182Z",
+      "rows": 17,
+      "artifactIndexSHA256": "57efa1b4644bd6a592b68072ec9013959c8c23cd143fb110aa4c00e0adc9e02a"
+    },
+    "websitebench": {
+      "previous": null,
+      "current": "2026-12-26T12:17:12.753Z",
+      "rows": 8,
+      "artifactIndexSHA256": "ba16e3a5f79b1ca9e995085c244c8e0727279cd120edebacf8f053ef0000c77c"
+    }
+  }
+}
