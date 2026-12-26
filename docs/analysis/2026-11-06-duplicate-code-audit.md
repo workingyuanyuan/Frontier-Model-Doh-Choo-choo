@@ -59,7 +59,7 @@
 | Chartography／ComplexConstraints configuration | 允許的 named labels 不同；ComplexConstraints 拒絕 Auto reasoning、Fast；Chartography 支援集合更小。                                                                              |
 | 必填／可選舊快照                               | A15 向外傳遞讀檔或解析錯誤；A16 個別回退為空值。兩者各自合併，同時保留不同契約。                                                                                                 |
 | 根目錄搜尋                                     | acquisition 找 `data` 且找不到會拋錯；benchmark-data 找 `data/mappings/sources.json` 且找不到回傳起點。                                                                          |
-| CSV parsers                                    | Epoch 支援 backslash escaping；一般 parser 處理多行；pricing parser 處理單行並總是輸出最後一格。                                                                                 |
+| CSV parsers                                    | Epoch 支援 backslash escaping；一般 parser 處理多行，pricing 也用它。                                                                                                            |
 | HTML entity decoders                           | 支援的 named entities 與無效 Unicode 處理不同。                                                                                                                                  |
 | 物件驗證                                       | FrontierCode asRecord 接受 array；OpenAI object helper 會拋出帶欄位名稱的錯誤；A11 則回傳 null。                                                                                 |
 | UI 分數格式                                    | 表格只將 null 顯示 N/A；detail panel 也處理 undefined／非有限數並顯示破折號；Markdown 接受 null／undefined。                                                                     |
