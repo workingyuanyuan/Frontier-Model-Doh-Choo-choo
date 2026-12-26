@@ -31,7 +31,7 @@ const SOURCE_CATALOG_SIBLING_DIRECTORIES: Readonly<
   'vals-ai': ['https://www.vals.ai/community'],
 };
 
-function decodeEntities(value: string): string {
+export function decodeEntities(value: string): string {
   const named: Record<string, string> = {
     amp: '&',
     quot: '"',
