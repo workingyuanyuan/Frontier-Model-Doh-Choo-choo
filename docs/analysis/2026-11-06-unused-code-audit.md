@@ -43,7 +43,7 @@ git grep -n -w -E 'publishSourceDirectories|ZAPIER_FALLBACK_NOTE|ZAPIER_DEEPSEEK
 | `groupEvidenceByDimension`、`EvidenceGroups`                                          | 函數定義 `table-sort.ts:124`；`table-sort.test.ts:4,105,115,137` 使用；型別支援該函數。                                                 |
 | `commonQualityBenchmarks`                                                             | `packages/benchmark-data/src/generate-frontier-set.ts:30` 的 wrapper 有 5 個測試呼叫；底層 helper 也由 production 使用。                |
 | `materializeArtificialAnalysis` 的 `articleHtml` 參數                                 | TypeScript 指出未讀取，但函數由 acquisition `index.ts` 公開導出；刪除位置參數會改變 API 契約。                                          |
-| 套件 `index.ts` 的公開導出                                                            | 公開 API 不能只以儲存庫內呼叫者數量判定；保留。                                                                                         |
+| 套件 `index.ts` 的公開導出                                                            | 公開 API 不能只以儲存庫內呼叫者數量判定；保留。acquisition 是私有套件，沒有人匯入的 re-export 已於 2026-12-26 移除。                    |
 | `capture-meta-release.ts`、`capture-release-assets.ts`、`capture-release-research.ts` | 無其他追蹤檔案引用，但含可直接執行的頂層擷取流程，屬可能由人手執行的入口。                                                              |
 | `scripts/report-dimension-proposal.py`                                                | 檔名沒有其他追蹤引用，但可直接產出研究附錄；無法證明手動用途已結束。                                                                    |
 | 其他研究／報告 scripts                                                                | 文件存在重現命令或產出來源引用，包括 dimension statistics、frontier cohort、advanced cost、benchmark saturation、duplicate benchmarks。 |
