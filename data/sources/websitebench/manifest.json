@@ -1,0 +1,34 @@
+{
+  "accessMethods": ["EMBEDDED_JSON", "DOM"],
+  "baseUrl": "https://website-bench.com/",
+  "benchmarkIds": ["websitebench"],
+  "completeness": {
+    "expectedCountMethod": "Compare the unfiltered browser table, embedded model list and paper Table 2. Match each Overall score and mean task cost to the displayed precision.",
+    "pagination": null,
+    "visibleComparisonRequired": true
+  },
+  "displayName": "WebsiteBench",
+  "fallbackMethods": ["DOM", "VISUAL"],
+  "fieldMapping": {
+    "#leaderboard-data models[].cost": "CostRecord.cost",
+    "#leaderboard-data models[].name": "model.rawName",
+    "#leaderboard-data models[].overall": "rawScore / normalizedScore",
+    "#leaderboard-data models[].source_id": "model.canonicalModelId lookup",
+    "Paper Section 4.1": "profile.attempts",
+    "Paper Table 10": "profile.effort / profile.harness"
+  },
+  "lastVerifiedAt": "2026-12-26T12:17:12.753Z",
+  "notes": [
+    "Use the Overall hidden-test pass rate. The publisher may use the paper headline when tests in the per-site archive differ.",
+    "The 70-site corpus has 46,916 declared hidden tests. Each model’s denominator reflects its eligible trials and site test revisions.",
+    "No benchmark version is published. The ingestion gate ties the reviewed cohort to the author paper settings.",
+    "Use mean reported USD per task from the organizer for cost. Raw evidence retains the tier-specific scores, token counts and turns."
+  ],
+  "role": "ORGANIZER",
+  "schemaVersion": "source-manifest-v1",
+  "sourceId": "websitebench",
+  "targetUrls": [
+    "https://website-bench.com/",
+    "https://arxiv.org/html/2612.39766v1"
+  ]
+}

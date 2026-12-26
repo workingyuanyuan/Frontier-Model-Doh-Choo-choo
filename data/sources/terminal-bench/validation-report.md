@@ -23,7 +23,7 @@ This tagged section is generated deterministically for `terminal-bench`. Raw `pr
 
 | Model | Target candidate | Raw effort | Product effort | Basis source | Basis candidate |
 |---|---|---|---|---|---|
-| Beam 1.0 | `terminal-bench:terminal-bench-4-1:beam-1-0-mini-swe-agent-none` | — | `max` | frontier-code | frontier-code:frontier-code-2-0:beam-1-0-max |
+| Beam 1.0 | `terminal-bench:terminal-bench-4-1:beam-1-0-mini-swe-agent-none` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:reflection-beam |
 | GLM-5.3-Flash | `terminal-bench:terminal-bench-4-1:glm-5-3-flash-claude-code-none` | — | `max` | arc-prize | arc-prize:arc-agi-2:zai-glm-5-3-flash-max:arc-agi-2-v2-semi-private |
 | Hy4 Flash | `terminal-bench:terminal-bench-4-1:hy4-flash-mini-swe-agent-none` | — | `high` | artificial-analysis | artificial-analysis:aa-briefcase:tencent-hy4-flash |
 | Inkling | `terminal-bench:terminal-bench-4-1:inkling-mini-swe-agent-none` | — | `max` | surge-dayjob-finance | surge-dayjob-finance:dayjob-finance:inkling-max-reasoning |

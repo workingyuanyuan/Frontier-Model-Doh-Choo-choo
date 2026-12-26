@@ -135,14 +135,14 @@ This tagged section is generated deterministically for `gbench`. Raw `profile.ef
 |---|---|---|---|---|---|
 | anthropic/claude-fable-5 | `gbench:gbench-agentic-coding:anthropic-claude-fable-5` | — | `max` | arc-prize | arc-prize:arc-agi-2:anthropic-claude-fable-5-max:arc-agi-2-v2-semi-private |
 | anthropic/claude-fable-5-1 | `gbench:gbench-agentic-coding:anthropic-claude-fable-5-1` | — | `max` | anthropic-releases | anthropic-releases:cursorbench-4:fable51-max |
-| anthropic/claude-fable-5-2 | `gbench:gbench-agentic-coding:anthropic-claude-fable-5-2` | — | `max` | agents-last-exam | agents-last-exam:agents-last-exam:claude-code-claude-fable-5-2-reasoning-max:1-1 |
+| anthropic/claude-fable-5-2 | `gbench:gbench-agentic-coding:anthropic-claude-fable-5-2` | — | `max` | aa-deeprsi | aa-deeprsi:deeprsi-v1-1:claude-fable-5-2-max-default-fallback |
 | anthropic/claude-haiku-5-5 | `gbench:gbench-agentic-coding:anthropic-claude-haiku-5-5` | — | `max` | artificial-analysis | artificial-analysis:aa-3d-v2:claude-haiku-5-5 |
 | anthropic/claude-opus-4-5 | `gbench:gbench-agentic-coding:anthropic-claude-opus-4-5` | — | `max` | surge-riemann | surge-riemann:riemann-bench:claude-opus-4-5-adaptive-max |
 | anthropic/claude-opus-4-6 | `gbench:gbench-agentic-coding:anthropic-claude-opus-4-6` | — | `max` | arc-prize | arc-prize:arc-agi-2:claude-opus-4-6-thinking-120k-max:arc-agi-2-v2-semi-private |
 | anthropic/claude-opus-4-7 | `gbench:gbench-agentic-coding:anthropic-claude-opus-4-7` | — | `max` | arc-prize | arc-prize:arc-agi-2:claude-4-7-max:arc-agi-2-v2-semi-private |
 | anthropic/claude-opus-4-8 | `gbench:gbench-agentic-coding:anthropic-claude-opus-4-8` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:claude-opus-4-8 |
 | anthropic/claude-opus-5 | `gbench:gbench-agentic-coding:anthropic-claude-opus-5` | — | `max` | anthropic-releases | anthropic-releases:cursorbench-4:opus5-max |
-| anthropic/claude-opus-5-5 | `gbench:gbench-agentic-coding:anthropic-claude-opus-5-5` | — | `max` | agents-last-exam | agents-last-exam:agents-last-exam:claude-code-claude-opus-5-5-reasoning-max:1-1 |
+| anthropic/claude-opus-5-5 | `gbench:gbench-agentic-coding:anthropic-claude-opus-5-5` | — | `max` | aa-deeprsi | aa-deeprsi:deeprsi-v1-1:claude-opus-5-5-max-default-fallback |
 | anthropic/claude-sonnet-4-6 | `gbench:gbench-agentic-coding:anthropic-claude-sonnet-4-6` | — | `max` | arc-prize | arc-prize:arc-agi-2:claude-sonnet-4-6-max:arc-agi-2-v2-semi-private |
 | anthropic/claude-sonnet-5 | `gbench:gbench-agentic-coding:anthropic-claude-sonnet-5` | — | `max` | anthropic-releases | anthropic-releases:sonnet-5-5:cursorbench-4:sonnet5-max |
 | anthropic/claude-sonnet-5-5 | `gbench:gbench-agentic-coding:anthropic-claude-sonnet-5-5` | — | `max` | anthropic-releases | anthropic-releases:sonnet-5-5:cursorbench-4:sonnet55-max |
@@ -158,7 +158,7 @@ This tagged section is generated deterministically for `gbench`. Raw `profile.ef
 | google/gemini-3.7-flash | `gbench:gbench-agentic-coding:google-gemini-3-7-flash` | — | `high` | arc-prize | arc-prize:arc-agi-2:google-gemini-3-7-flash-high:arc-agi-2-v2-semi-private |
 | google/gemini-3.8-flash | `gbench:gbench-agentic-coding:google-gemini-3-8-flash` | — | `high` | arc-prize | arc-prize:arc-agi-2:google-gemini-3-8-flash-high:arc-agi-2-v2-semi-private |
 | google/gemini-4-argon | `gbench:gbench-agentic-coding:google-gemini-4-argon` | — | `high` | agents-last-exam | agents-last-exam:agents-last-exam:ale-claw-gemini-4-argon-reasoning-high:1-1 |
-| google/gemini-4-carbon | `gbench:gbench-agentic-coding:google-gemini-4-carbon` | — | `high` | agents-last-exam | agents-last-exam:agents-last-exam:ale-claw-gemini-4-carbon-reasoning-high:1-1 |
+| google/gemini-4-carbon | `gbench:gbench-agentic-coding:google-gemini-4-carbon` | — | `high` | aa-deeprsi | aa-deeprsi:deeprsi-v1-1:gemini-4-carbon-high |
 | google/gemini-4-hydrogen | `gbench:gbench-agentic-coding:google-gemini-4-hydrogen` | — | `xhigh` | agents-last-exam | agents-last-exam:agents-last-exam:antigravity-cli-gemini-4-hydrogen-reasoning-xhigh:1-1 |
 | google/gemini-4-neon | `gbench:gbench-agentic-coding:google-gemini-4-neon` | — | `high` | arc-prize | arc-prize:arc-agi-2:google-gemini-4-neon-high:arc-agi-2-v2-semi-private |
 | meta/muse-ember | `gbench:gbench-agentic-coding:meta-muse-ember` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:muse-ember |
@@ -173,7 +173,7 @@ This tagged section is generated deterministically for `gbench`. Raw `profile.ef
 | mistral/mistral-large-4-0 | `gbench:gbench-agentic-coding:mistral-mistral-large-4-0` | — | `high` | artificial-analysis | artificial-analysis:aa-3d-v2:mistral-large-4 |
 | moonshot/kimi-k2.7-code | `gbench:gbench-agentic-coding:moonshot-kimi-k2-7-code` | — | `max` | surge-chartography | surge-chartography:chartography:kimi-k2-7-code-max-reasoning |
 | moonshot/kimi-k3 | `gbench:gbench-agentic-coding:moonshot-kimi-k3` | — | `max` | agents-last-exam | agents-last-exam:agents-last-exam:kimi-code-kimi-k3-reasoning-max:1-1 |
-| moonshot/kimi-k3.1-pro | `gbench:gbench-agentic-coding:moonshot-kimi-k3-1-pro` | — | `max` | artificial-analysis | artificial-analysis:aa-3d-v2:kimi-k3-1-pro |
+| moonshot/kimi-k3.1-pro | `gbench:gbench-agentic-coding:moonshot-kimi-k3-1-pro` | — | `max` | aa-deeprsi | aa-deeprsi:deeprsi-v1-1:kimi-k3-1-pro-max |
 | nvidia/nemotron-3.5-super-vl | `gbench:gbench-agentic-coding:nvidia-nemotron-3-5-super-vl` | — | `high` | arc-prize | arc-prize:arc-agi-2:nvidia-nemotron-3-5-super-vl-120b-a12b-high:arc-agi-2-v2-semi-private |
 | openai/gpt-5.2-codex | `gbench:gbench-agentic-coding:openai-gpt-5-2-codex` | — | `xhigh` | artificial-analysis | artificial-analysis:aa-lcr:gpt-5-2-codex |
 | openai/gpt-5.3-codex | `gbench:gbench-agentic-coding:openai-gpt-5-3-codex` | — | `xhigh` | artificial-analysis | artificial-analysis:aa-briefcase:gpt-5-3-codex |
@@ -188,7 +188,7 @@ This tagged section is generated deterministically for `gbench`. Raw `profile.ef
 | openai/gpt-6.1-sol | `gbench:gbench-agentic-coding:openai-gpt-6-1-sol` | — | `max` | arc-prize | arc-prize:arc-agi-2:openai-gpt-6-1-sol-max:arc-agi-2-v2-semi-private |
 | openai/gpt-6.1-terra | `gbench:gbench-agentic-coding:openai-gpt-6-1-terra` | — | `max` | agents-last-exam | agents-last-exam:agents-last-exam:codex-gpt-6-1-terra-reasoning-max:1-1 |
 | openai/gpt-6.2-astra | `gbench:gbench-agentic-coding:openai-gpt-6-2-astra` | — | `max` | agents-last-exam | agents-last-exam:agents-last-exam:codex-gpt-6-2-astra-reasoning-max:1-1 |
-| openai/gpt-6.2-sol | `gbench:gbench-agentic-coding:openai-gpt-6-2-sol` | — | `max` | agents-last-exam | agents-last-exam:agents-last-exam:codex-gpt-6-2-sol-reasoning-max:1-1 |
+| openai/gpt-6.2-sol | `gbench:gbench-agentic-coding:openai-gpt-6-2-sol` | — | `max` | aa-deeprsi | aa-deeprsi:deeprsi-v1-1:gpt-6-2-sol-max |
 | qwen/qwen3.8-27b | `gbench:gbench-agentic-coding:qwen-qwen3-8-27b` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:alibaba-qwen3-8-27b-xhigh:arc-agi-2-v2-semi-private |
 | qwen/qwen3.8-max | `gbench:gbench-agentic-coding:qwen-qwen3-8-max` | — | `xhigh` | artificial-analysis | artificial-analysis:aa-briefcase:qwen3-8-max |
 | qwen/qwen4-max | `gbench:gbench-agentic-coding:qwen-qwen4-max` | — | `xhigh` | artificial-analysis | artificial-analysis:aa-briefcase:qwen4-max |

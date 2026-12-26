@@ -1,0 +1,36 @@
+[
+  {
+    "artifactPath": "artifacts/sha256/91/91f034631f2c1fe4aaf0d04ba600cdc7d85a3a722f2685390b87ff8f50ca9869.html",
+    "byteLength": 538430,
+    "finalUrl": "https://artificialanalysis.ai/evaluations/deeprsi",
+    "id": "sha256:91f034631f2c1fe4aaf0d04ba600cdc7d85a3a722f2685390b87ff8f50ca9869",
+    "mediaType": "text/html",
+    "metadata": {
+      "captureScope": "Original HTML with the headline initialModels array"
+    },
+    "method": "NEXT_RSC",
+    "requestUrl": "https://artificialanalysis.ai/evaluations/deeprsi",
+    "retrievedAt": "2026-12-26T12:17:39.488Z",
+    "schemaVersion": "evidence-record-v1",
+    "sha256": "sha256:91f034631f2c1fe4aaf0d04ba600cdc7d85a3a722f2685390b87ff8f50ca9869",
+    "sourceId": "aa-deeprsi"
+  },
+  {
+    "artifactPath": "artifacts/sha256/1e/1ed730072abb25aea17c97f225d433d09a81033c7e6b5281f0bc10a1c7ee49aa.json",
+    "byteLength": 716,
+    "finalUrl": "https://artificialanalysis.ai/evaluations/deeprsi",
+    "id": "sha256:1ed730072abb25aea17c97f225d433d09a81033c7e6b5281f0bc10a1c7ee49aa",
+    "mediaType": "application/json",
+    "metadata": {
+      "captureScope": "Rendered headline SVG bar-chart title, subtitle, selection and row labels",
+      "originalHttpBytes": false,
+      "renderedRows": 11
+    },
+    "method": "DOM",
+    "requestUrl": "https://artificialanalysis.ai/evaluations/deeprsi#deeprsi-leaderboard",
+    "retrievedAt": "2026-12-26T12:16:35.489Z",
+    "schemaVersion": "evidence-record-v1",
+    "sha256": "sha256:1ed730072abb25aea17c97f225d433d09a81033c7e6b5281f0bc10a1c7ee49aa",
+    "sourceId": "aa-deeprsi"
+  }
+]

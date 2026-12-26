@@ -389,6 +389,7 @@ describe('frontier eligibility', () => {
       // m03 keeps one organization; AA, vendor, excluded and comparison-only
       // rows from other sources do not count.
       row('m03', 'agent-b', 'artificial-analysis'),
+      row('m03', 'agent-b', 'aa-deeprsi'),
       row('m03', 'agent-b', 'm03-releases', { sourceRole: 'VENDOR' }),
       row('m03', 'excluded-x', 'org-c'),
       row('m03', 'cmp-only', 'org-d'),
@@ -399,6 +400,15 @@ describe('frontier eligibility', () => {
       row('m05', 'agent-b', 'surge-y'),
     ];
     const result = eligible(candidates);
+    const scale = eligible(
+      candidates.map((r) => ({
+        ...r,
+        sourceId: r.sourceId.replace(/^surge-/u, 'scale-'),
+      })),
+    );
+    expect(
+      scale.skipped.find((r) => r.modelId === 'm05')?.organizations,
+    ).toEqual(['scale']);
     expect(result.leaders).toHaveLength(10);
     // AA ranks are kept, so a skipped model leaves a gap in the sequence.
     expect(

@@ -669,6 +669,21 @@
       "id": "gbench-agentic-coding",
       "primaryDimension": "coding",
       "secondaryDimensions": ["agentic", "reasoning"]
+    },
+    {
+      "id": "deeprsi-v1-1",
+      "primaryDimension": "coding",
+      "secondaryDimensions": ["agentic", "reasoning"]
+    },
+    {
+      "id": "scale-agentic-co",
+      "primaryDimension": "agentic",
+      "secondaryDimensions": ["reasoning", "comprehension"]
+    },
+    {
+      "id": "websitebench",
+      "primaryDimension": "coding",
+      "secondaryDimensions": ["agentic", "comprehension"]
     }
   ]
 }

@@ -95,6 +95,9 @@ const BENCHMARK_DISPLAY_NAMES: Record<string, string> = {
   biobasicsbench: 'BioBasicsBench',
   maxxbench: 'MaxxBench',
   gdpx: 'GDPx',
+  'deeprsi-v1-1': 'DeepRSI v1.1 (site estimate)',
+  'scale-agentic-co': 'Enterprise Atlas: Agentic Co',
+  websitebench: 'WebsiteBench',
   'frontiercs-2': 'FrontierCS 2',
   'mlcr-aa': 'MLCR-AA',
   'code-migration-v1-1': 'Code Migration v1.1',
@@ -138,6 +141,9 @@ const BENCHMARK_DISPLAY_NAMES: Record<string, string> = {
 
 export const getSourceDisplayName = (sourceId: string): string => {
   switch (sourceId) {
+    case 'websitebench':
+      return 'WebsiteBench';
+    case 'aa-deeprsi':
     case 'artificial-analysis':
       return 'AA';
     case 'deepswe':
@@ -177,6 +183,7 @@ export const getSourceDisplayName = (sourceId: string): string => {
       return 'CWE-bench';
     case 'terminal-bench':
       return 'Terminal-Bench';
+    case 'scale-agentic-co':
     case 'scale-ai4sci-bench':
       return 'Scale AI';
     default:
@@ -468,13 +475,15 @@ export function ModelDetailPanel({
                     </span>
                   </dd>
                 </div>
-                {bmId === 'aa-3d-v2' ? (
+                {bmId === 'aa-3d-v2' || bmId === 'deeprsi-v1-1' ? (
                   <div>
                     <dt>Site estimate</dt>
                     <dd>
-                      Estimated preference against GPT-6 Luna (Max), fixed at
-                      1000 Elo. We use 10:1 odds per 400 points. AA publishes
-                      the original Elo rating.
+                      {bmId === 'aa-3d-v2'
+                        ? 'Estimated preference against GPT-6 Luna (Max)'
+                        : 'Estimated win probability against the starter code'}
+                      , fixed at 1000 Elo. We use 10:1 odds per 400 points. AA
+                      publishes the original Elo rating.
                     </dd>
                   </div>
                 ) : null}

@@ -129,6 +129,43 @@ HTML。ESLint 會攔截 adapter 直接使用 fetch 或底層網路／ZIP 套件�
 超過限制會中止操作並回報錯誤。若資料規模需要調整，集中修改共用政策並補上
 邊界測試；不要在個別網站 adapter 內另設不受控的下載或解壓縮路徑。
 
+Agentic Co 請在 [Scale 榜單](https://labs.scale.com/leaderboard/agentic-co) 計算實際顯示的模型列，包含新增模型。[WebsiteBench](https://website-bench.com/) 以 Overall 表格為準，另核對論文表 2 的成本和表 10 的設定。
+
+[DeepRSI v1.1](https://artificialanalysis.ai/evaluations/deeprsi#deeprsi-leaderboard) 請選取全部模型，待主圖顯示後，在 Chromium 開發者工具的 Console 執行以下程式，把剪貼簿內容存成 UTF-8 的 `chart.json`。下方命令會另抓原始網頁，逐一比對模型名稱與四捨五入後的 Elo，並保存兩份證據。
+
+```js
+{
+  const section = document.querySelector('#deeprsi-leaderboard');
+  const heading = section.querySelector('h3');
+  const chart = section.querySelector('.recharts-wrapper');
+  const selection = [...section.querySelectorAll('span')]
+    .find((span) => /^\d+ of \d+ models$/.test(span.textContent.trim()))
+    .textContent.trim();
+  const names = [
+    ...chart.querySelectorAll('.recharts-xAxis-tick-labels title'),
+  ];
+  const labels = [...chart.querySelectorAll('.recharts-label-list text')];
+  if (!names.length || names.length !== labels.length)
+    throw new Error('Headline chart has missing labels');
+  copy(
+    JSON.stringify(
+      {
+        observedAt: new Date().toISOString(),
+        title: heading.textContent.trim(),
+        subtitle: heading.nextElementSibling.textContent.trim(),
+        selection,
+        rows: names.map((model, i) => ({
+          name: model.textContent.trim(),
+          elo: Number(labels[i].textContent.trim()),
+        })),
+      },
+      null,
+      2,
+    ),
+  );
+}
+```
+
 單獨更新 AA-3D v2 可執行 `pnpm --filter @llm-bench/acquisition materialize:artificial-analysis --aa-3d-only`，不呼叫模型 API。核對榜單表格列數、兩組內嵌資料的模型與 Elo，以及固定基準 GPT-6 Luna (Max) 1000。此命令只替換該測試的候選列和證據，沿用上次 AA 整站查核日期，個別擷取時間見證據與驗證報告。完整 AA 刷新也會讀取此榜單。兩種更新都遵循相同的 release 流程。
 
 來源快照與成本使用相同 materializer：
@@ -143,6 +180,9 @@ pnpm --filter @llm-bench/acquisition materialize:scale-rsi-bench -- --visual-row
 pnpm --filter @llm-bench/acquisition materialize:scale-ai4sci-bench -- --visual-row-count=<count>
 pnpm --filter @llm-bench/acquisition materialize:gdpx -- --visual-model-count=<Models「N of M」的 M>
 pnpm --filter @llm-bench/acquisition materialize:frontiercs
+pnpm --filter @llm-bench/acquisition materialize:scale-agentic-co -- --visual-row-count=<count>
+pnpm --filter @llm-bench/acquisition materialize:websitebench -- --visual-row-count=<count>
+pnpm --filter @llm-bench/acquisition materialize:aa-deeprsi -- --rendered-chart=/path/to/chart.json
 pnpm --filter @llm-bench/acquisition materialize:biobasicsbench
 pnpm --filter @llm-bench/acquisition materialize:frontier-code -- --v2-visual-row-count=<Best rows> --v2-visual-all-row-count=<All rows> --v2-visual-top-ten-matched [--v2-hidden-model=<name> ...] [--v1-1-accept-value-changes]
 pnpm --filter @llm-bench/acquisition materialize:frontier-swe

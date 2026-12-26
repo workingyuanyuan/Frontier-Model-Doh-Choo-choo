@@ -180,7 +180,7 @@ function capLimitedBenchmarks(
  */
 export const FRONTIER_ELIGIBILITY_POLICY = {
   minIndependentOrganizations: 2,
-  excludedSourceIds: ['artificial-analysis'],
+  excludedSourceIds: ['artificial-analysis', 'aa-deeprsi'],
   excludedSourceRoles: ['VENDOR'],
 } as const;
 
@@ -192,7 +192,11 @@ export const FRONTIER_ELIGIBILITY_POLICY = {
 export const COVERAGE_WINDOW_MODELS = 20;
 
 export const sourceOrganization = (sourceId: string): string =>
-  sourceId.startsWith('surge-') ? 'surge' : sourceId;
+  sourceId.startsWith('surge-')
+    ? 'surge'
+    : sourceId.startsWith('scale-')
+      ? 'scale'
+      : sourceId;
 
 type AaLeader = ReturnType<typeof rankAaModels>[number];
 

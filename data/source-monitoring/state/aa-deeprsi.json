@@ -1,0 +1,60 @@
+{
+  "catalog": null,
+  "checkedAt": "2026-12-26T12:17:40.109Z",
+  "evidence": null,
+  "schemaVersion": "source-monitor-state-v1",
+  "snapshot": {
+    "benchmarks": [
+      {
+        "id": "deeprsi-v1-1",
+        "includedRetainedRows": 0,
+        "includedRows": 11,
+        "metrics": ["elo-win-probability:Elo:true"],
+        "models": [
+          "anthropic-claude-fable-5-2",
+          "anthropic-claude-opus-5-5",
+          "anthropic-claude-opus-5-6",
+          "deepseek-deepseek-v4-1-flash-1214",
+          "google-gemini-4-carbon",
+          "google-gemini-4-neon",
+          "meta-muse-wonder-full",
+          "minimax-minimax-m4",
+          "moonshot-kimi-k3-1-pro",
+          "openai-gpt-6-2-sol",
+          "openai-gpt-6-3-astra"
+        ],
+        "profiles": [
+          "[\"Claude Fable 5.2 (Max, Default Fallback)\",\"max\",\"reasoning\",\"Stirrup\",null,null,1,null]",
+          "[\"Claude Opus 5.5 (Max, Default Fallback)\",\"max\",\"reasoning\",\"Stirrup\",null,null,1,null]",
+          "[\"Claude Opus 5.6 (Max, Default Fallback)\",\"max\",\"reasoning\",\"Stirrup\",null,null,1,null]",
+          "[\"DeepSeek V4.1 Flash 1214 (Max)\",\"max\",\"reasoning\",\"Stirrup\",null,null,1,null]",
+          "[\"GPT-6.2 Sol (Max)\",\"max\",\"reasoning\",\"Stirrup\",null,null,1,null]",
+          "[\"GPT-6.3 Astra (Max)\",\"max\",\"reasoning\",\"Stirrup\",null,null,1,null]",
+          "[\"Gemini 4 Carbon (High)\",\"high\",\"reasoning\",\"Stirrup\",null,null,1,null]",
+          "[\"Gemini 4 Neon (Xhigh)\",\"xhigh\",\"reasoning\",\"Stirrup\",null,null,1,null]",
+          "[\"Kimi K3.1 Pro (Max)\",\"max\",\"reasoning\",\"Stirrup\",null,null,1,null]",
+          "[\"MiniMax-M4 (Max)\",\"max\",\"reasoning\",\"Stirrup\",null,null,1,null]",
+          "[\"Muse Wonder Full (Max)\",\"max\",\"reasoning\",\"Stirrup\",null,null,1,null]"
+        ],
+        "rawLabels": [
+          "Claude Fable 5.2 (Max, Default Fallback)",
+          "Claude Opus 5.5 (Max, Default Fallback)",
+          "Claude Opus 5.6 (Max, Default Fallback)",
+          "DeepSeek V4.1 Flash 1214 (Max)",
+          "GPT-6.2 Sol (Max)",
+          "GPT-6.3 Astra (Max)",
+          "Gemini 4 Carbon (High)",
+          "Gemini 4 Neon (Xhigh)",
+          "Kimi K3.1 Pro (Max)",
+          "MiniMax-M4 (Max)",
+          "Muse Wonder Full (Max)"
+        ],
+        "rows": 11,
+        "sourceUrls": ["https://artificialanalysis.ai/evaluations/deeprsi"],
+        "versions": ["v1.1"]
+      }
+    ],
+    "observedAt": "2026-12-26T12:17:39.488Z",
+    "sourceId": "aa-deeprsi"
+  }
+}

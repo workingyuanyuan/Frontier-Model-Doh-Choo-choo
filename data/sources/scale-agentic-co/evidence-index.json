@@ -1,0 +1,90 @@
+[
+  {
+    "artifactPath": "artifacts/sha256/03/03e86b98a6a5a7acd08f714d01e29c2d4033918e41817171047c77e3ae3cf61f.html",
+    "byteLength": 99078,
+    "finalUrl": "https://labs.scale.com/leaderboard/agentic-co",
+    "id": "sha256:03e86b98a6a5a7acd08f714d01e29c2d4033918e41817171047c77e3ae3cf61f",
+    "mediaType": "text/html",
+    "metadata": {
+      "captureScope": "complete HTML with Next RSC leaderboard entries",
+      "confidenceIntervals": [
+        {
+          "confidenceInterval_upper": 8.75,
+          "model": "Gemini 4 Neon (Antigravity CLI) xhigh"
+        },
+        {
+          "confidenceInterval_upper": 9.1,
+          "model": "Claude Opus 5.6 (Claude Code) max"
+        },
+        {
+          "confidenceInterval_upper": 6.65,
+          "model": "Claude Fable 5.2 (Claude Code) max"
+        },
+        {
+          "confidenceInterval_upper": 5.15,
+          "model": "Gemini 4 Carbon (Antigravity CLI) high"
+        },
+        {
+          "confidenceInterval_upper": 6.1,
+          "model": "GPT 6.3 Astra (Codex) max"
+        },
+        {
+          "confidenceInterval_upper": 6.1,
+          "model": "Claude Sonnet 5.6 (Claude Code) max"
+        },
+        {
+          "confidenceInterval_upper": 4.55,
+          "model": "GPT 6.2 Astra (Codex) max"
+        },
+        {
+          "confidenceInterval_upper": 2.45,
+          "model": "Kimi K3.1 Pro (OpenCode) max"
+        },
+        {
+          "confidenceInterval_upper": 1.5,
+          "model": "Ergo 1.0 (OpenCode) max"
+        },
+        {
+          "confidenceInterval_upper": 0.9,
+          "model": "Claude Opus 5.5 (Claude Code) max"
+        },
+        {
+          "confidenceInterval_upper": 0.9,
+          "model": "Qwen4 Max (OpenCode) max"
+        },
+        {
+          "confidenceInterval_upper": 0,
+          "model": "Grok 4.7 (Grok Build) max"
+        },
+        {
+          "confidenceInterval_upper": 0,
+          "model": "Inkling 2 Small (OpenCode) max"
+        },
+        {
+          "confidenceInterval_upper": 0,
+          "model": "GLM 5.3 (OpenCode) max"
+        },
+        {
+          "confidenceInterval_upper": 0,
+          "model": "Muse Wonder 1.0 (Muse Code) "
+        },
+        {
+          "confidenceInterval_upper": 0,
+          "model": "Beam 1.0 (OpenCode) max"
+        },
+        {
+          "confidenceInterval_upper": 0,
+          "model": "Nemotron 3.5 Super VL (OpenCode) max"
+        }
+      ],
+      "materializedRows": 17,
+      "renderedRows": 17
+    },
+    "method": "NEXT_RSC",
+    "requestUrl": "https://labs.scale.com/leaderboard/agentic-co",
+    "retrievedAt": "2026-12-26T12:16:40.182Z",
+    "schemaVersion": "evidence-record-v1",
+    "sha256": "sha256:03e86b98a6a5a7acd08f714d01e29c2d4033918e41817171047c77e3ae3cf61f",
+    "sourceId": "scale-agentic-co"
+  }
+]

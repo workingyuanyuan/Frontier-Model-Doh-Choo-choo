@@ -1495,6 +1495,19 @@
       "profilePricing": {}
     },
     {
+      "modelId": "inclusionai-ling-3-3-flash",
+      "providerId": "inclusionai",
+      "displayName": "Ling-3.3-flash",
+      "aliases": [
+        "Ling 3.3 Flash",
+        "inclusionAI/Ling-3.3-flash",
+        "ling-3-3-flash"
+      ],
+      "releaseDate": "2026-12-25",
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
       "modelId": "ibm-granite-4-2-30b",
       "providerId": "ibm",
       "displayName": "Granite 4.2 30B",

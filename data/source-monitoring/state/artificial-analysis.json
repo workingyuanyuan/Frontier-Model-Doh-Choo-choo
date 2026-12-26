@@ -50,9 +50,9 @@
     },
     {
       "id": "artificial-analysis-intelligence-index",
-      "title": "Artificial Analysis Intelligence Index v5.1",
+      "title": "Artificial Analysis Intelligence Index v5.1.1",
       "url": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
-      "version": "v5.1"
+      "version": "v5.1.1"
     },
     {
       "id": "artificial-analysis-long-context-reasoning",
@@ -89,6 +89,12 @@
       "title": "CritPt v2",
       "url": "https://artificialanalysis.ai/evaluations/critpt-v2",
       "version": "v2"
+    },
+    {
+      "id": "deeprsi",
+      "title": "DeepRSI v1.1",
+      "url": "https://artificialanalysis.ai/evaluations/deeprsi",
+      "version": "v1.1"
     },
     {
       "id": "enterprise-ops-gym-aa",
@@ -277,21 +283,21 @@
       "version": "v2"
     }
   ],
-  "checkedAt": "2026-12-23T08:18:39.491Z",
+  "checkedAt": "2026-12-26T12:19:05.362Z",
   "evidence": {
-    "artifactPath": "artifacts/sha256/93/932e9c4d984d6c53ed8cd47653d95b1d38a721bc902059b190c9f13298b9b4a8.html",
-    "byteLength": 283433,
+    "artifactPath": "artifacts/sha256/1a/1afe5ac43d1652a71b29ffa0a684eb0dd1162ff7086deeb6ccd65580aa75a4b4.html",
+    "byteLength": 288949,
     "finalUrl": "https://artificialanalysis.ai/evaluations",
-    "id": "sha256:932e9c4d984d6c53ed8cd47653d95b1d38a721bc902059b190c9f13298b9b4a8",
+    "id": "sha256:1afe5ac43d1652a71b29ffa0a684eb0dd1162ff7086deeb6ccd65580aa75a4b4",
     "mediaType": "text/html",
     "metadata": {
       "captureScope": "benchmark directory change detection"
     },
     "method": "DOM",
     "requestUrl": "https://artificialanalysis.ai/evaluations",
-    "retrievedAt": "2026-12-23T08:18:39.491Z",
+    "retrievedAt": "2026-12-26T12:19:05.362Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:932e9c4d984d6c53ed8cd47653d95b1d38a721bc902059b190c9f13298b9b4a8",
+    "sha256": "sha256:1afe5ac43d1652a71b29ffa0a684eb0dd1162ff7086deeb6ccd65580aa75a4b4",
     "sourceId": "artificial-analysis"
   },
   "schemaVersion": "source-monitor-state-v1",
@@ -300,14 +306,16 @@
       {
         "id": "aa-3d-v2",
         "includedRetainedRows": 0,
-        "includedRows": 20,
+        "includedRows": 22,
         "metrics": ["elo-win-probability:Elo:true"],
         "models": [
           "amazon-ergo-1-0",
           "anthropic-claude-fable-5-2",
           "anthropic-claude-haiku-5-5",
           "anthropic-claude-opus-5-5",
+          "anthropic-claude-opus-5-6",
           "anthropic-claude-sonnet-5-5",
+          "anthropic-claude-sonnet-5-6",
           "google-gemini-4-carbon",
           "google-gemini-4-hydrogen",
           "google-gemini-4-neon",
@@ -329,7 +337,9 @@
           "[\"Claude Fable 5.2 (Max, Default Fallback)\",\"max\",\"reasoning\",\"Stirrup\",null,null,null,null]",
           "[\"Claude Haiku 5.5 (Max)\",\"max\",\"reasoning\",\"Stirrup\",null,null,null,null]",
           "[\"Claude Opus 5.5 (Max, Default Fallback)\",\"max\",\"reasoning\",\"Stirrup\",null,null,null,null]",
+          "[\"Claude Opus 5.6 (Max, Default Fallback)\",\"max\",\"reasoning\",\"Stirrup\",null,null,null,null]",
           "[\"Claude Sonnet 5.5 (Max, Default Fallback)\",\"max\",\"reasoning\",\"Stirrup\",null,null,null,null]",
+          "[\"Claude Sonnet 5.6 (Max, Default Fallback)\",\"max\",\"reasoning\",\"Stirrup\",null,null,null,null]",
           "[\"GLM-5.4 (Max)\",\"max\",\"reasoning\",\"Stirrup\",null,null,null,null]",
           "[\"GPT-6 Luna (Max)\",\"max\",\"reasoning\",\"Stirrup\",null,null,null,null]",
           "[\"GPT-6.2 Sol (Max)\",\"max\",\"reasoning\",\"Stirrup\",null,null,null,null]",
@@ -351,7 +361,9 @@
           "Claude Fable 5.2 (Max, Default Fallback)",
           "Claude Haiku 5.5 (Max)",
           "Claude Opus 5.5 (Max, Default Fallback)",
+          "Claude Opus 5.6 (Max, Default Fallback)",
           "Claude Sonnet 5.5 (Max, Default Fallback)",
+          "Claude Sonnet 5.6 (Max, Default Fallback)",
           "GLM-5.4 (Max)",
           "GPT-6 Luna (Max)",
           "GPT-6.2 Sol (Max)",
@@ -368,14 +380,14 @@
           "Muse Spark 1.3 (Max)",
           "Nemotron 3 Ultra 550B A55B (Reasoning)"
         ],
-        "rows": 20,
+        "rows": 22,
         "sourceUrls": ["https://artificialanalysis.ai/evaluations/aa-3d/"],
         "versions": ["v2"]
       },
       {
         "id": "aa-briefcase",
         "includedRetainedRows": 0,
-        "includedRows": 278,
+        "includedRows": 279,
         "metrics": ["rubric-score:percent:true"],
         "models": [
           "agnes-agnes-2-5-pro-theta",
@@ -433,6 +445,7 @@
           "inclusionai-ling-3-1-flash-1019",
           "inclusionai-ling-3-2-air",
           "inclusionai-ling-3-2-flash",
+          "inclusionai-ling-3-3-flash",
           "meta-muse-ember",
           "meta-muse-ember-1-1",
           "meta-muse-glimmer",
@@ -503,7 +516,7 @@
           "[\"Agnes 2.5 Pro Theta\",null,\"reasoning\",null,null,null,null,null]",
           "[\"Amazon Ergo\",null,\"reasoning\",null,null,null,null,1000000]",
           "[\"Apodex 1.1\",null,\"reasoning\",null,null,null,null,null]",
-          "[\"Beam 1.0\",null,\"reasoning\",null,null,null,null,1048576]",
+          "[\"Beam 1.0\",\"max\",\"reasoning\",null,null,null,null,1048576]",
           "[\"Claude Fable 5 (Max, Opus 4.8 Fallback)\",\"max\",\"reasoning\",null,null,null,null,null]",
           "[\"Claude Fable 5.1 (High, Default Fallback)\",\"high\",\"reasoning\",null,null,null,null,1000000]",
           "[\"Claude Fable 5.1 (Low, Default Fallback)\",\"low\",\"reasoning\",null,null,null,null,1000000]",
@@ -709,6 +722,7 @@
           "[\"Kimi K3.2 Flash (Max)\",\"max\",\"reasoning\",null,null,null,null,null]",
           "[\"Ling 3.1 Flash 1019\",null,\"reasoning\",null,null,null,null,null]",
           "[\"Ling 3.2 Flash\",null,\"reasoning\",null,null,null,null,1048576]",
+          "[\"Ling 3.3 Flash\",null,\"reasoning\",null,null,null,null,1048576]",
           "[\"Ling-3.0-flash-Fin\",null,\"reasoning\",null,null,null,null,null]",
           "[\"Ling-3.0-flash-VL\",null,\"reasoning\",null,null,null,null,262144]",
           "[\"Ling-3.2-air\",null,\"reasoning\",null,null,null,null,1048576]",
@@ -990,6 +1004,7 @@
           "Kimi K3.2 Flash (Max)",
           "Ling 3.1 Flash 1019",
           "Ling 3.2 Flash",
+          "Ling 3.3 Flash",
           "Ling-3.0-flash-Fin",
           "Ling-3.0-flash-VL",
           "Ling-3.2-air",
@@ -1061,7 +1076,7 @@
           "Tencent Hy4",
           "Tencent Hy4 Flash"
         ],
-        "rows": 279,
+        "rows": 280,
         "sourceUrls": [
           "https://artificialanalysis.ai/evaluations/aa-briefcase"
         ],
@@ -1097,7 +1112,7 @@
           "xai-grok-4-7"
         ],
         "profiles": [
-          "[\"Beam 1.0\",null,\"reasoning\",\"Artificial Analysis Stirrup\",true,null,5,1048576]",
+          "[\"Beam 1.0\",\"max\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,5,1048576]",
           "[\"Claude Fable 5.2 (High, Default Fallback)\",\"high\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,5,1000000]",
           "[\"Claude Fable 5.2 (Max, Default Fallback)\",\"max\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,5,1000000]",
           "[\"Claude Haiku 5.5 (High)\",\"high\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,5,1000000]",
@@ -1340,7 +1355,7 @@
           "[\"Agnes 2.5 Pro Theta\",null,\"reasoning\",null,null,null,null,1000000]",
           "[\"Apertus 70B Instruct\",null,\"reasoning\",null,null,null,null,65536]",
           "[\"Apodex 1.1\",null,\"reasoning\",null,null,null,null,256000]",
-          "[\"Beam 1.0\",null,\"reasoning\",null,null,null,null,1048576]",
+          "[\"Beam 1.0\",\"max\",\"reasoning\",null,null,null,null,1048576]",
           "[\"Claude Fable 5 (Max, Opus 4.8 Fallback)\",\"max\",\"reasoning\",null,null,null,null,1000000]",
           "[\"Claude Fable 5.1 (High, Default Fallback)\",\"high\",\"reasoning\",null,null,null,null,1000000]",
           "[\"Claude Fable 5.1 (Low, Default Fallback)\",\"low\",\"reasoning\",null,null,null,null,1000000]",
@@ -2146,7 +2161,7 @@
       {
         "id": "aa-omniscience",
         "includedRetainedRows": 0,
-        "includedRows": 205,
+        "includedRows": 206,
         "metrics": [
           "accuracy:percent:true",
           "omniscience-index:index-points:true"
@@ -2195,6 +2210,7 @@
           "inclusionai-ling-3-1-flash-1019",
           "inclusionai-ling-3-2-air",
           "inclusionai-ling-3-2-flash",
+          "inclusionai-ling-3-3-flash",
           "meta-muse-ember",
           "meta-muse-ember-1-1",
           "meta-muse-glimmer",
@@ -2255,8 +2271,8 @@
           "[\"Amazon Ergo\",null,null,null,null,null,null,null]",
           "[\"Apodex 1.1\",null,\"reasoning\",null,null,null,null,256000]",
           "[\"Apodex 1.1\",null,null,null,null,null,null,null]",
-          "[\"Beam 1.0\",null,\"reasoning\",null,null,null,null,1048576]",
-          "[\"Beam 1.0\",null,null,null,null,null,null,null]",
+          "[\"Beam 1.0\",\"max\",\"reasoning\",null,null,null,null,1048576]",
+          "[\"Beam 1.0\",\"max\",null,null,null,null,null,null]",
           "[\"Claude Fable 5.1 (High, Default Fallback)\",\"high\",\"reasoning\",null,null,null,null,1000000]",
           "[\"Claude Fable 5.1 (High, Default Fallback)\",\"high\",null,null,null,null,null,null]",
           "[\"Claude Fable 5.1 (Low, Default Fallback)\",\"low\",\"reasoning\",null,null,null,null,1000000]",
@@ -2551,6 +2567,8 @@
           "[\"Ling 3.1 Flash 1019\",null,null,null,null,null,null,null]",
           "[\"Ling 3.2 Flash\",null,\"reasoning\",null,null,null,null,1048576]",
           "[\"Ling 3.2 Flash\",null,null,null,null,null,null,null]",
+          "[\"Ling 3.3 Flash\",null,\"reasoning\",null,null,null,null,1048576]",
+          "[\"Ling 3.3 Flash\",null,null,null,null,null,null,null]",
           "[\"Ling-3.2-air\",null,\"reasoning\",null,null,null,null,1048576]",
           "[\"Ling-3.2-air\",null,null,null,null,null,null,null]",
           "[\"MiMo-V2.6-Flash\",null,\"reasoning\",null,null,null,null,1000000]",
@@ -2814,6 +2832,7 @@
           "Kimi K3.2 Flash (Max)",
           "Ling 3.1 Flash 1019",
           "Ling 3.2 Flash",
+          "Ling 3.3 Flash",
           "Ling-3.2-air",
           "MiMo-V2.6-Flash",
           "MiMo-V2.6-Pro",
@@ -2870,7 +2889,7 @@
           "Tencent Hy4",
           "Tencent Hy4 Flash"
         ],
-        "rows": 412,
+        "rows": 414,
         "sourceUrls": [
           "https://artificialanalysis.ai/models/agnes-2-5-pro-theta",
           "https://artificialanalysis.ai/models/amazon-ergo",
@@ -3023,6 +3042,7 @@
           "https://artificialanalysis.ai/models/ling-3-1-flash",
           "https://artificialanalysis.ai/models/ling-3-2-air",
           "https://artificialanalysis.ai/models/ling-3-2-flash",
+          "https://artificialanalysis.ai/models/ling-3-3-flash",
           "https://artificialanalysis.ai/models/mimo-v2-6-flash",
           "https://artificialanalysis.ai/models/mimo-v2-6-pro",
           "https://artificialanalysis.ai/models/minimax-m3",
@@ -3084,7 +3104,7 @@
       {
         "id": "aa-omniscience-decision",
         "includedRetainedRows": 0,
-        "includedRows": 41,
+        "includedRows": 42,
         "metrics": ["decision-score:points:true"],
         "models": [
           "anthropic-claude-haiku-5-5",
@@ -3141,6 +3161,7 @@
           "[\"Drex Max v1.1\",null,null,null,null,null,null,null]",
           "[\"Drex Max v1.2\",null,null,null,null,null,null,null]",
           "[\"Drex Max v2\",null,null,null,null,null,null,null]",
+          "[\"Drex Max v2.5\",null,null,null,null,null,null,null]",
           "[\"Elephant 9B\",null,null,null,null,null,null,null]",
           "[\"GLiDE v1.2\",null,null,null,null,null,null,null]",
           "[\"GLiDE v1.3\",null,null,null,null,null,null,null]",
@@ -3184,6 +3205,7 @@
           "Drex Max v1.1",
           "Drex Max v1.2",
           "Drex Max v2",
+          "Drex Max v2.5",
           "Elephant 9B",
           "GLiDE v1.2",
           "GLiDE v1.3",
@@ -3212,7 +3234,7 @@
           "d1.3",
           "d1.3-ultra"
         ],
-        "rows": 41,
+        "rows": 42,
         "sourceUrls": [
           "https://artificialanalysis.ai/evaluations/aa-omniscience-decision"
         ],
@@ -3221,7 +3243,7 @@
       {
         "id": "aa-paperclip",
         "includedRetainedRows": 0,
-        "includedRows": 41,
+        "includedRows": 42,
         "metrics": ["decision-score:points:true"],
         "models": [
           "anthropic-claude-haiku-5-5",
@@ -3278,6 +3300,7 @@
           "[\"Drex Max v1.1\",null,null,null,null,null,null,null]",
           "[\"Drex Max v1.2\",null,null,null,null,null,null,null]",
           "[\"Drex Max v2\",null,null,null,null,null,null,null]",
+          "[\"Drex Max v2.5\",null,null,null,null,null,null,null]",
           "[\"Elephant 9B\",null,null,null,null,null,null,null]",
           "[\"GLiDE v1.2\",null,null,null,null,null,null,null]",
           "[\"GLiDE v1.3\",null,null,null,null,null,null,null]",
@@ -3321,6 +3344,7 @@
           "Drex Max v1.1",
           "Drex Max v1.2",
           "Drex Max v2",
+          "Drex Max v2.5",
           "Elephant 9B",
           "GLiDE v1.2",
           "GLiDE v1.3",
@@ -3349,7 +3373,7 @@
           "d1.3",
           "d1.3-ultra"
         ],
-        "rows": 41,
+        "rows": 42,
         "sourceUrls": [
           "https://artificialanalysis.ai/evaluations/aa-paperclip"
         ],
@@ -3358,7 +3382,7 @@
       {
         "id": "aa-symmetry",
         "includedRetainedRows": 0,
-        "includedRows": 41,
+        "includedRows": 42,
         "metrics": ["symmetry-score:points:true"],
         "models": [
           "anthropic-claude-haiku-5-5",
@@ -3415,6 +3439,7 @@
           "[\"Drex Max v1.1\",null,null,null,null,null,null,null]",
           "[\"Drex Max v1.2\",null,null,null,null,null,null,null]",
           "[\"Drex Max v2\",null,null,null,null,null,null,null]",
+          "[\"Drex Max v2.5\",null,null,null,null,null,null,null]",
           "[\"Elephant 9B\",null,null,null,null,null,null,null]",
           "[\"GLiDE v1.2\",null,null,null,null,null,null,null]",
           "[\"GLiDE v1.3\",null,null,null,null,null,null,null]",
@@ -3458,6 +3483,7 @@
           "Drex Max v1.1",
           "Drex Max v1.2",
           "Drex Max v2",
+          "Drex Max v2.5",
           "Elephant 9B",
           "GLiDE v1.2",
           "GLiDE v1.3",
@@ -3486,7 +3512,7 @@
           "d1.3",
           "d1.3-ultra"
         ],
-        "rows": 41,
+        "rows": 42,
         "sourceUrls": ["https://artificialanalysis.ai/evaluations/aa-symmetry"],
         "versions": ["v1.1"]
       },
@@ -3676,6 +3702,7 @@
           "[\"Drex Max v1.1\",null,null,null,null,null,null,null]",
           "[\"Drex Max v1.2\",null,null,null,null,null,null,null]",
           "[\"Drex Max v2\",null,null,null,null,null,null,null]",
+          "[\"Drex Max v2.5\",null,null,null,null,null,null,null]",
           "[\"Elephant 9B\",null,null,null,null,null,null,null]",
           "[\"GLiDE v1.2\",null,null,null,null,null,null,null]",
           "[\"GLiDE v1.3\",null,null,null,null,null,null,null]",
@@ -3719,6 +3746,7 @@
           "Drex Max v1.1",
           "Drex Max v1.2",
           "Drex Max v2",
+          "Drex Max v2.5",
           "Elephant 9B",
           "GLiDE v1.2",
           "GLiDE v1.3",
@@ -3747,7 +3775,7 @@
           "d1.3",
           "d1.3-ultra"
         ],
-        "rows": 41,
+        "rows": 42,
         "sourceUrls": [
           "https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index"
         ],
@@ -3778,6 +3806,7 @@
           "google-gemini-4-neon",
           "google-gemini-helium",
           "inclusionai-ling-3-2-flash",
+          "inclusionai-ling-3-3-flash",
           "meta-muse-ember-1-1",
           "meta-muse-glimmer",
           "meta-muse-glimmer-1-5",
@@ -3808,7 +3837,7 @@
         ],
         "profiles": [
           "[\"Amazon Ergo\",null,\"reasoning\",null,null,null,null,null]",
-          "[\"Beam 1.0\",null,\"reasoning\",null,null,null,null,null]",
+          "[\"Beam 1.0\",\"max\",\"reasoning\",null,null,null,null,null]",
           "[\"Claude Fable 5.2 (High, Default Fallback)\",\"high\",\"reasoning\",null,null,null,null,null]",
           "[\"Claude Fable 5.2 (Low, Default Fallback)\",\"low\",\"reasoning\",null,null,null,null,null]",
           "[\"Claude Fable 5.2 (Max, Default Fallback)\",\"max\",\"reasoning\",null,null,null,null,null]",
@@ -3868,6 +3897,7 @@
           "[\"GPT-6.3 Astra (Low)\",\"low\",\"reasoning\",null,null,null,null,null]",
           "[\"GPT-6.3 Astra (Max)\",\"max\",\"reasoning\",null,null,null,null,null]",
           "[\"GPT-6.3 Astra (Medium)\",\"medium\",\"reasoning\",null,null,null,null,null]",
+          "[\"GPT-6.3 Astra (Persistent)\",\"persistent\",\"reasoning\",null,null,null,null,null]",
           "[\"GPT-6.3 Astra (Xhigh)\",\"xhigh\",\"reasoning\",null,null,null,null,null]",
           "[\"Gemini 4 Carbon (High)\",\"high\",\"reasoning\",null,null,null,null,null]",
           "[\"Gemini 4 Carbon (Low)\",\"low\",\"reasoning\",null,null,null,null,null]",
@@ -3893,6 +3923,7 @@
           "[\"Kimi K3.1 Pro (Max)\",\"max\",\"reasoning\",null,null,null,null,null]",
           "[\"Kimi K3.2 Flash (Max)\",\"max\",\"reasoning\",null,null,null,null,null]",
           "[\"Ling 3.2 Flash\",null,\"reasoning\",null,null,null,null,null]",
+          "[\"Ling 3.3 Flash\",null,\"reasoning\",null,null,null,null,null]",
           "[\"MiMo-V2.6-Pro\",null,\"reasoning\",null,null,null,null,null]",
           "[\"MiniMax-M4 (Low)\",\"low\",\"reasoning\",null,null,null,null,null]",
           "[\"MiniMax-M4 (Max)\",\"max\",\"reasoning\",null,null,null,null,null]",
@@ -3980,6 +4011,7 @@
           "GPT-6.3 Astra (Low)",
           "GPT-6.3 Astra (Max)",
           "GPT-6.3 Astra (Medium)",
+          "GPT-6.3 Astra (Persistent)",
           "GPT-6.3 Astra (Xhigh)",
           "Gemini 4 Carbon (High)",
           "Gemini 4 Carbon (Low)",
@@ -4005,6 +4037,7 @@
           "Kimi K3.1 Pro (Max)",
           "Kimi K3.2 Flash (Max)",
           "Ling 3.2 Flash",
+          "Ling 3.3 Flash",
           "MiMo-V2.6-Pro",
           "MiniMax-M4 (Low)",
           "MiniMax-M4 (Max)",
@@ -4030,7 +4063,7 @@
           "Tencent Hy4",
           "Tencent Hy4 Flash"
         ],
-        "rows": 110,
+        "rows": 112,
         "sourceUrls": [
           "https://artificialanalysis.ai/models/amazon-ergo",
           "https://artificialanalysis.ai/models/claude-fable-5-2",
@@ -4102,6 +4135,7 @@
           "https://artificialanalysis.ai/models/gpt-6-3-astra-high",
           "https://artificialanalysis.ai/models/gpt-6-3-astra-low",
           "https://artificialanalysis.ai/models/gpt-6-3-astra-medium",
+          "https://artificialanalysis.ai/models/gpt-6-3-astra-persistent",
           "https://artificialanalysis.ai/models/gpt-6-3-astra-xhigh",
           "https://artificialanalysis.ai/models/gpt-6-luna",
           "https://artificialanalysis.ai/models/gpt-6-luna-high",
@@ -4117,6 +4151,7 @@
           "https://artificialanalysis.ai/models/kimi-k3-1-pro",
           "https://artificialanalysis.ai/models/kimi-k3-2-flash",
           "https://artificialanalysis.ai/models/ling-3-2-flash",
+          "https://artificialanalysis.ai/models/ling-3-3-flash",
           "https://artificialanalysis.ai/models/mimo-v2-6-pro",
           "https://artificialanalysis.ai/models/minimax-m4",
           "https://artificialanalysis.ai/models/minimax-m4-low",
@@ -4143,7 +4178,7 @@
           "https://artificialanalysis.ai/models/tencent-hy4",
           "https://artificialanalysis.ai/models/tencent-hy4-flash"
         ],
-        "versions": ["v5.1"]
+        "versions": ["v5.1.1"]
       },
       {
         "id": "atlas-finance-aa",
@@ -4362,7 +4397,7 @@
           "[\"Agnes 2.5 Pro Theta\",null,\"reasoning\",null,null,null,null,1000000]",
           "[\"Apertus 70B Instruct\",null,\"reasoning\",null,null,null,null,65536]",
           "[\"Apodex 1.1\",null,\"reasoning\",null,null,null,null,256000]",
-          "[\"Beam 1.0\",null,\"reasoning\",null,null,null,null,1048576]",
+          "[\"Beam 1.0\",\"max\",\"reasoning\",null,null,null,null,1048576]",
           "[\"Claude Fable 5 (Max, Opus 4.8 Fallback)\",\"max\",\"reasoning\",null,null,null,null,1000000]",
           "[\"Claude Fable 5.1 (High, Default Fallback)\",\"high\",\"reasoning\",null,null,null,null,1000000]",
           "[\"Claude Fable 5.1 (Low, Default Fallback)\",\"low\",\"reasoning\",null,null,null,null,1000000]",
@@ -5254,7 +5289,7 @@
           "[\"Agnes 2.5 Pro Theta\",null,\"reasoning\",\"Artificial Analysis Stirrup\",true,null,null,null]",
           "[\"Amazon Ergo\",null,\"reasoning\",\"Artificial Analysis Stirrup\",true,null,null,null]",
           "[\"Apodex 1.1\",null,\"reasoning\",\"Artificial Analysis Stirrup\",true,null,null,null]",
-          "[\"Beam 1.0\",null,\"reasoning\",\"Artificial Analysis Stirrup\",true,null,null,null]",
+          "[\"Beam 1.0\",\"max\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,null,null]",
           "[\"Claude Fable 5.1 (Max, Default Fallback)\",\"max\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,null,null]",
           "[\"Claude Fable 5.1 (Xhigh, Default Fallback)\",\"xhigh\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,null,null]",
           "[\"Claude Fable 5.2 (Max, Default Fallback)\",\"max\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,null,null]",
@@ -5523,7 +5558,7 @@
       {
         "id": "evalsafe-onet-aa",
         "includedRetainedRows": 0,
-        "includedRows": 41,
+        "includedRows": 42,
         "metrics": ["decision-score:points:true"],
         "models": [
           "anthropic-claude-haiku-5-5",
@@ -5580,6 +5615,7 @@
           "[\"Drex Max v1.1\",null,null,null,null,null,null,null]",
           "[\"Drex Max v1.2\",null,null,null,null,null,null,null]",
           "[\"Drex Max v2\",null,null,null,null,null,null,null]",
+          "[\"Drex Max v2.5\",null,null,null,null,null,null,null]",
           "[\"Elephant 9B\",null,null,null,null,null,null,null]",
           "[\"GLiDE v1.2\",null,null,null,null,null,null,null]",
           "[\"GLiDE v1.3\",null,null,null,null,null,null,null]",
@@ -5623,6 +5659,7 @@
           "Drex Max v1.1",
           "Drex Max v1.2",
           "Drex Max v2",
+          "Drex Max v2.5",
           "Elephant 9B",
           "GLiDE v1.2",
           "GLiDE v1.3",
@@ -5651,7 +5688,7 @@
           "d1.3",
           "d1.3-ultra"
         ],
-        "rows": 41,
+        "rows": 42,
         "sourceUrls": [
           "https://artificialanalysis.ai/evaluations/evalsafe-onet-aa"
         ],
@@ -5660,7 +5697,7 @@
       {
         "id": "frontier-code-2-0",
         "includedRetainedRows": 0,
-        "includedRows": 196,
+        "includedRows": 197,
         "metrics": ["weighted-rubric-score:percent:true"],
         "models": [
           "agnes-agnes-2-5-pro-theta",
@@ -5705,6 +5742,7 @@
           "inclusionai-ling-3-1-flash-1019",
           "inclusionai-ling-3-2-air",
           "inclusionai-ling-3-2-flash",
+          "inclusionai-ling-3-3-flash",
           "meta-muse-ember",
           "meta-muse-ember-1-1",
           "meta-muse-glimmer",
@@ -5761,7 +5799,7 @@
           "[\"Agnes 2.5 Pro Theta\",null,\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1000000]",
           "[\"Amazon Ergo\",null,\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1000000]",
           "[\"Apodex 1.1\",null,\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,256000]",
-          "[\"Beam 1.0\",null,\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1048576]",
+          "[\"Beam 1.0\",\"max\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1048576]",
           "[\"Claude Fable 5.1 (High, Default Fallback)\",\"high\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1000000]",
           "[\"Claude Fable 5.1 (Low, Default Fallback)\",\"low\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1000000]",
           "[\"Claude Fable 5.1 (Max, Default Fallback)\",\"max\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1000000]",
@@ -5902,6 +5940,7 @@
           "[\"Kimi K3.2 Flash (Max)\",\"max\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1048576]",
           "[\"Ling 3.1 Flash 1019\",null,\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1048576]",
           "[\"Ling 3.2 Flash\",null,\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1048576]",
+          "[\"Ling 3.3 Flash\",null,\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1048576]",
           "[\"Ling-3.2-air\",null,\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1048576]",
           "[\"MiMo-V2.6-Flash\",null,\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1000000]",
           "[\"MiMo-V2.6-Pro\",null,\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1000000]",
@@ -6101,6 +6140,7 @@
           "Kimi K3.2 Flash (Max)",
           "Ling 3.1 Flash 1019",
           "Ling 3.2 Flash",
+          "Ling 3.3 Flash",
           "Ling-3.2-air",
           "MiMo-V2.6-Flash",
           "MiMo-V2.6-Pro",
@@ -6155,7 +6195,7 @@
           "Tencent Hy4",
           "Tencent Hy4 Flash"
         ],
-        "rows": 197,
+        "rows": 198,
         "sourceUrls": [
           "https://artificialanalysis.ai/models/agnes-2-5-pro-theta",
           "https://artificialanalysis.ai/models/amazon-ergo",
@@ -6301,6 +6341,7 @@
           "https://artificialanalysis.ai/models/ling-3-1-flash",
           "https://artificialanalysis.ai/models/ling-3-2-air",
           "https://artificialanalysis.ai/models/ling-3-2-flash",
+          "https://artificialanalysis.ai/models/ling-3-3-flash",
           "https://artificialanalysis.ai/models/mimo-v2-6-flash",
           "https://artificialanalysis.ai/models/mimo-v2-6-pro",
           "https://artificialanalysis.ai/models/minimax-m3",
@@ -6360,7 +6401,7 @@
       {
         "id": "frontierphysics",
         "includedRetainedRows": 0,
-        "includedRows": 118,
+        "includedRows": 120,
         "metrics": ["score:percent:true"],
         "models": [
           "alibaba-qwen4-35b-a3b",
@@ -6382,6 +6423,7 @@
           "google-gemini-4-neon",
           "google-gemini-helium",
           "inclusionai-ling-3-2-flash",
+          "inclusionai-ling-3-3-flash",
           "meta-muse-ember",
           "meta-muse-ember-1-1",
           "meta-muse-glimmer",
@@ -6415,7 +6457,7 @@
         ],
         "profiles": [
           "[\"Amazon Ergo\",null,\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1000000]",
-          "[\"Beam 1.0\",null,\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1048576]",
+          "[\"Beam 1.0\",\"max\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1048576]",
           "[\"Claude Fable 5.2 (High, Default Fallback)\",\"high\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1000000]",
           "[\"Claude Fable 5.2 (Low, Default Fallback)\",\"low\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1000000]",
           "[\"Claude Fable 5.2 (Max, Default Fallback)\",\"max\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1000000]",
@@ -6482,6 +6524,7 @@
           "[\"GPT-6.3 Astra (Low)\",\"low\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1000000]",
           "[\"GPT-6.3 Astra (Max)\",\"max\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1000000]",
           "[\"GPT-6.3 Astra (Medium)\",\"medium\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1000000]",
+          "[\"GPT-6.3 Astra (Persistent)\",\"persistent\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1000000]",
           "[\"GPT-6.3 Astra (Xhigh)\",\"xhigh\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1000000]",
           "[\"Gemini 4 Carbon (High)\",\"high\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1000000]",
           "[\"Gemini 4 Carbon (Low)\",\"low\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1000000]",
@@ -6507,6 +6550,7 @@
           "[\"Kimi K3.1 Pro (Max)\",\"max\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1000000]",
           "[\"Kimi K3.2 Flash (Max)\",\"max\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1048576]",
           "[\"Ling 3.2 Flash\",null,\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1048576]",
+          "[\"Ling 3.3 Flash\",null,\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1048576]",
           "[\"MiMo-V2.6-Pro\",null,\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1000000]",
           "[\"MiniMax-M4 (Low)\",\"low\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1000000]",
           "[\"MiniMax-M4 (Max)\",\"max\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1000000]",
@@ -6603,6 +6647,7 @@
           "GPT-6.3 Astra (Low)",
           "GPT-6.3 Astra (Max)",
           "GPT-6.3 Astra (Medium)",
+          "GPT-6.3 Astra (Persistent)",
           "GPT-6.3 Astra (Xhigh)",
           "Gemini 4 Carbon (High)",
           "Gemini 4 Carbon (Low)",
@@ -6628,6 +6673,7 @@
           "Kimi K3.1 Pro (Max)",
           "Kimi K3.2 Flash (Max)",
           "Ling 3.2 Flash",
+          "Ling 3.3 Flash",
           "MiMo-V2.6-Pro",
           "MiniMax-M4 (Low)",
           "MiniMax-M4 (Max)",
@@ -6655,7 +6701,7 @@
           "Tencent Hy4",
           "Tencent Hy4 Flash"
         ],
-        "rows": 119,
+        "rows": 121,
         "sourceUrls": [
           "https://artificialanalysis.ai/models/amazon-ergo",
           "https://artificialanalysis.ai/models/claude-fable-5-2",
@@ -6734,6 +6780,7 @@
           "https://artificialanalysis.ai/models/gpt-6-3-astra-high",
           "https://artificialanalysis.ai/models/gpt-6-3-astra-low",
           "https://artificialanalysis.ai/models/gpt-6-3-astra-medium",
+          "https://artificialanalysis.ai/models/gpt-6-3-astra-persistent",
           "https://artificialanalysis.ai/models/gpt-6-3-astra-xhigh",
           "https://artificialanalysis.ai/models/gpt-6-luna",
           "https://artificialanalysis.ai/models/gpt-6-luna-high",
@@ -6749,6 +6796,7 @@
           "https://artificialanalysis.ai/models/kimi-k3-1-pro",
           "https://artificialanalysis.ai/models/kimi-k3-2-flash",
           "https://artificialanalysis.ai/models/ling-3-2-flash",
+          "https://artificialanalysis.ai/models/ling-3-3-flash",
           "https://artificialanalysis.ai/models/mimo-v2-6-pro",
           "https://artificialanalysis.ai/models/minimax-m4",
           "https://artificialanalysis.ai/models/minimax-m4-low",
@@ -6782,7 +6830,7 @@
       {
         "id": "gdp-pdf",
         "includedRetainedRows": 0,
-        "includedRows": 115,
+        "includedRows": 116,
         "metrics": ["all-pass:percent:true"],
         "models": [
           "alibaba-qwen4-35b-a3b",
@@ -6805,6 +6853,7 @@
           "google-gemini-helium",
           "ifm-k2-horizon-375b-a23b",
           "inclusionai-ling-3-2-flash",
+          "inclusionai-ling-3-3-flash",
           "meta-muse-ember-1-1",
           "meta-muse-glimmer",
           "meta-muse-glimmer-1-5",
@@ -6837,7 +6886,7 @@
         ],
         "profiles": [
           "[\"Amazon Ergo\",null,\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000]",
-          "[\"Beam 1.0\",null,\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1048576]",
+          "[\"Beam 1.0\",\"max\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1048576]",
           "[\"Claude Fable 5.2 (High, Default Fallback)\",\"high\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000]",
           "[\"Claude Fable 5.2 (Low, Default Fallback)\",\"low\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000]",
           "[\"Claude Fable 5.2 (Max, Default Fallback)\",\"max\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000]",
@@ -6925,6 +6974,7 @@
           "[\"Kimi K3.1 Pro (Max)\",\"max\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000]",
           "[\"Kimi K3.2 Flash (Max)\",\"max\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1048576]",
           "[\"Ling 3.2 Flash\",null,\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1048576]",
+          "[\"Ling 3.3 Flash\",null,\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1048576]",
           "[\"MiMo-V2.6-Pro\",null,\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000]",
           "[\"MiniMax-M4 (Low)\",\"low\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000]",
           "[\"MiniMax-M4 (Max)\",\"max\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000]",
@@ -7043,6 +7093,7 @@
           "Kimi K3.1 Pro (Max)",
           "Kimi K3.2 Flash (Max)",
           "Ling 3.2 Flash",
+          "Ling 3.3 Flash",
           "MiMo-V2.6-Pro",
           "MiniMax-M4 (Low)",
           "MiniMax-M4 (Max)",
@@ -7071,7 +7122,7 @@
           "Tencent Hy4",
           "Tencent Hy4 Flash"
         ],
-        "rows": 116,
+        "rows": 117,
         "sourceUrls": [
           "https://artificialanalysis.ai/models/amazon-ergo",
           "https://artificialanalysis.ai/models/claude-fable-5-2",
@@ -7161,6 +7212,7 @@
           "https://artificialanalysis.ai/models/kimi-k3-1-pro",
           "https://artificialanalysis.ai/models/kimi-k3-2-flash",
           "https://artificialanalysis.ai/models/ling-3-2-flash",
+          "https://artificialanalysis.ai/models/ling-3-3-flash",
           "https://artificialanalysis.ai/models/mimo-v2-6-pro",
           "https://artificialanalysis.ai/models/minimax-m4",
           "https://artificialanalysis.ai/models/minimax-m4-low",
@@ -7296,7 +7348,7 @@
         "profiles": [
           "[\"Agnes 2.5 Pro Theta\",null,\"reasoning\",null,null,null,null,1000000]",
           "[\"Apodex 1.1\",null,\"reasoning\",null,null,null,null,256000]",
-          "[\"Beam 1.0\",null,\"reasoning\",null,null,null,null,1048576]",
+          "[\"Beam 1.0\",\"max\",\"reasoning\",null,null,null,null,1048576]",
           "[\"Claude Fable 5 (Max, Opus 4.8 Fallback)\",\"max\",\"reasoning\",null,null,null,null,1000000]",
           "[\"Claude Fable 5.1 (High, Default Fallback)\",\"high\",\"reasoning\",null,null,null,null,1000000]",
           "[\"Claude Fable 5.1 (Low, Default Fallback)\",\"low\",\"reasoning\",null,null,null,null,1000000]",
@@ -8642,7 +8694,7 @@
       {
         "id": "hle-diamond",
         "includedRetainedRows": 0,
-        "includedRows": 218,
+        "includedRows": 219,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "agnes-agnes-2-5-pro-theta",
@@ -8690,6 +8742,7 @@
           "inclusionai-ling-3-1-flash-1019",
           "inclusionai-ling-3-2-air",
           "inclusionai-ling-3-2-flash",
+          "inclusionai-ling-3-3-flash",
           "meta-muse-ember",
           "meta-muse-ember-1-1",
           "meta-muse-glimmer",
@@ -8747,7 +8800,7 @@
           "[\"Agnes 2.5 Pro Theta\",null,\"reasoning\",null,false,null,1,1000000]",
           "[\"Amazon Ergo\",null,\"reasoning\",null,false,null,1,1000000]",
           "[\"Apodex 1.1\",null,\"reasoning\",null,false,null,1,256000]",
-          "[\"Beam 1.0\",null,\"reasoning\",null,false,null,1,1048576]",
+          "[\"Beam 1.0\",\"max\",\"reasoning\",null,false,null,1,1048576]",
           "[\"Claude Fable 5.1 (High, Default Fallback)\",\"high\",\"reasoning\",null,false,null,1,1000000]",
           "[\"Claude Fable 5.1 (Low, Default Fallback)\",\"low\",\"reasoning\",null,false,null,1,1000000]",
           "[\"Claude Fable 5.1 (Max, Default Fallback)\",\"max\",\"reasoning\",null,false,null,1,1000000]",
@@ -8901,6 +8954,7 @@
           "[\"Kimi K3.2 Flash (Max)\",\"max\",\"reasoning\",null,false,null,1,1048576]",
           "[\"Ling 3.1 Flash 1019\",null,\"reasoning\",null,false,null,1,1048576]",
           "[\"Ling 3.2 Flash\",null,\"reasoning\",null,false,null,1,1048576]",
+          "[\"Ling 3.3 Flash\",null,\"reasoning\",null,false,null,1,1048576]",
           "[\"Ling-3.0-flash-Fin\",null,\"reasoning\",null,false,null,1,262144]",
           "[\"Ling-3.0-flash-VL\",null,\"reasoning\",null,false,null,1,262144]",
           "[\"Ling-3.2-air\",null,\"reasoning\",null,false,null,1,1048576]",
@@ -9122,6 +9176,7 @@
           "Kimi K3.2 Flash (Max)",
           "Ling 3.1 Flash 1019",
           "Ling 3.2 Flash",
+          "Ling 3.3 Flash",
           "Ling-3.0-flash-Fin",
           "Ling-3.0-flash-VL",
           "Ling-3.2-air",
@@ -9185,7 +9240,7 @@
           "Tencent Hy4",
           "Tencent Hy4 Flash"
         ],
-        "rows": 219,
+        "rows": 220,
         "sourceUrls": [
           "https://artificialanalysis.ai/models/agnes-2-5-pro-theta",
           "https://artificialanalysis.ai/models/amazon-ergo",
@@ -9346,6 +9401,7 @@
           "https://artificialanalysis.ai/models/ling-3-1-flash",
           "https://artificialanalysis.ai/models/ling-3-2-air",
           "https://artificialanalysis.ai/models/ling-3-2-flash",
+          "https://artificialanalysis.ai/models/ling-3-3-flash",
           "https://artificialanalysis.ai/models/mimo-v2-6-flash",
           "https://artificialanalysis.ai/models/mimo-v2-6-pro",
           "https://artificialanalysis.ai/models/minimax-m3",
@@ -9412,7 +9468,7 @@
       {
         "id": "hle-multichoice",
         "includedRetainedRows": 0,
-        "includedRows": 41,
+        "includedRows": 42,
         "metrics": ["decision-score:points:true"],
         "models": [
           "anthropic-claude-haiku-5-5",
@@ -9469,6 +9525,7 @@
           "[\"Drex Max v1.1\",null,null,null,null,null,null,null]",
           "[\"Drex Max v1.2\",null,null,null,null,null,null,null]",
           "[\"Drex Max v2\",null,null,null,null,null,null,null]",
+          "[\"Drex Max v2.5\",null,null,null,null,null,null,null]",
           "[\"Elephant 9B\",null,null,null,null,null,null,null]",
           "[\"GLiDE v1.2\",null,null,null,null,null,null,null]",
           "[\"GLiDE v1.3\",null,null,null,null,null,null,null]",
@@ -9512,6 +9569,7 @@
           "Drex Max v1.1",
           "Drex Max v1.2",
           "Drex Max v2",
+          "Drex Max v2.5",
           "Elephant 9B",
           "GLiDE v1.2",
           "GLiDE v1.3",
@@ -9540,7 +9598,7 @@
           "d1.3",
           "d1.3-ultra"
         ],
-        "rows": 41,
+        "rows": 42,
         "sourceUrls": [
           "https://artificialanalysis.ai/evaluations/hle-multichoice"
         ],
@@ -9646,7 +9704,7 @@
           "[\"Agnes 2.5 Pro Theta\",null,\"reasoning\",null,null,null,null,1000000]",
           "[\"Apertus 70B Instruct\",null,\"reasoning\",null,null,null,null,65536]",
           "[\"Apodex 1.1\",null,\"reasoning\",null,null,null,null,256000]",
-          "[\"Beam 1.0\",null,\"reasoning\",null,null,null,null,1048576]",
+          "[\"Beam 1.0\",\"max\",\"reasoning\",null,null,null,null,1048576]",
           "[\"Claude Fable 5 (Max, Opus 4.8 Fallback)\",\"max\",\"reasoning\",null,null,null,null,1000000]",
           "[\"Claude Fable 5.1 (High, Default Fallback)\",\"high\",\"reasoning\",null,null,null,null,1000000]",
           "[\"Claude Fable 5.1 (Low, Default Fallback)\",\"low\",\"reasoning\",null,null,null,null,1000000]",
@@ -11199,7 +11257,7 @@
         ],
         "profiles": [
           "[\"Amazon Ergo\",null,\"reasoning\",null,null,null,3,1000000]",
-          "[\"Beam 1.0\",null,\"reasoning\",null,null,null,3,1048576]",
+          "[\"Beam 1.0\",\"max\",\"reasoning\",null,null,null,3,1048576]",
           "[\"Claude Fable 5 (Max, Opus 4.8 Fallback)\",\"max\",\"reasoning\",null,null,null,3,1000000]",
           "[\"Claude Fable 5.1 (High, Default Fallback)\",\"high\",\"reasoning\",null,null,null,3,1000000]",
           "[\"Claude Fable 5.1 (Low, Default Fallback)\",\"low\",\"reasoning\",null,null,null,3,1000000]",
@@ -11883,7 +11941,7 @@
         "profiles": [
           "[\"Agnes 2.5 Pro Theta\",null,\"reasoning\",null,null,null,null,1000000]",
           "[\"Apodex 1.1\",null,\"reasoning\",null,null,null,null,256000]",
-          "[\"Beam 1.0\",null,\"reasoning\",null,null,null,null,1048576]",
+          "[\"Beam 1.0\",\"max\",\"reasoning\",null,null,null,null,1048576]",
           "[\"Claude Fable 5 (Max, Opus 4.8 Fallback)\",\"max\",\"reasoning\",null,null,null,null,1000000]",
           "[\"Claude Fable 5.1 (High, Default Fallback)\",\"high\",\"reasoning\",null,null,null,null,1000000]",
           "[\"Claude Fable 5.1 (Low, Default Fallback)\",\"low\",\"reasoning\",null,null,null,null,1000000]",
@@ -13533,7 +13591,7 @@
         "profiles": [
           "[\"Agnes 2.5 Pro Theta\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,1000000]",
           "[\"Apodex 1.1\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,256000]",
-          "[\"Beam 1.0\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,1048576]",
+          "[\"Beam 1.0\",\"max\",\"reasoning\",\"mini-swe-agent\",true,null,3,1048576]",
           "[\"Claude Fable 5 (Max, Opus 4.8 Fallback)\",\"max\",\"reasoning\",\"mini-swe-agent\",true,null,3,1000000]",
           "[\"Claude Fable 5.1 (High, Default Fallback)\",\"high\",\"reasoning\",\"mini-swe-agent\",true,null,3,1000000]",
           "[\"Claude Fable 5.1 (Low, Default Fallback)\",\"low\",\"reasoning\",\"mini-swe-agent\",true,null,3,1000000]",
@@ -14220,7 +14278,7 @@
       {
         "id": "terminal-bench-4-1",
         "includedRetainedRows": 0,
-        "includedRows": 271,
+        "includedRows": 272,
         "metrics": ["resolution-rate:percent:true"],
         "models": [
           "agnes-agnes-2-5-pro-theta",
@@ -14277,6 +14335,7 @@
           "inclusionai-ling-3-1-flash-1019",
           "inclusionai-ling-3-2-air",
           "inclusionai-ling-3-2-flash",
+          "inclusionai-ling-3-3-flash",
           "meta-muse-ember",
           "meta-muse-ember-1-1",
           "meta-muse-glimmer",
@@ -14345,7 +14404,7 @@
           "[\"Agnes 2.5 Pro Theta\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,1000000]",
           "[\"Amazon Ergo\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,1000000]",
           "[\"Apodex 1.1\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,256000]",
-          "[\"Beam 1.0\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,1048576]",
+          "[\"Beam 1.0\",\"max\",\"reasoning\",\"mini-swe-agent\",true,null,3,1048576]",
           "[\"Claude Fable 5 (Max, Opus 4.8 Fallback)\",\"max\",\"reasoning\",\"mini-swe-agent\",true,null,3,1000000]",
           "[\"Claude Fable 5.1 (High, Default Fallback)\",\"high\",\"reasoning\",\"mini-swe-agent\",true,null,3,1000000]",
           "[\"Claude Fable 5.1 (Low, Default Fallback)\",\"low\",\"reasoning\",\"mini-swe-agent\",true,null,3,1000000]",
@@ -14546,6 +14605,7 @@
           "[\"Kimi K3.2 Flash (Max)\",\"max\",\"reasoning\",\"mini-swe-agent\",true,null,3,1048576]",
           "[\"Ling 3.1 Flash 1019\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,1048576]",
           "[\"Ling 3.2 Flash\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,1048576]",
+          "[\"Ling 3.3 Flash\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,1048576]",
           "[\"Ling-3.0-flash-Fin\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,262144]",
           "[\"Ling-3.2-air\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,1048576]",
           "[\"MiMo-V2.5-Pro (Reasoning)\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,1000000]",
@@ -14820,6 +14880,7 @@
           "Kimi K3.2 Flash (Max)",
           "Ling 3.1 Flash 1019",
           "Ling 3.2 Flash",
+          "Ling 3.3 Flash",
           "Ling-3.0-flash-Fin",
           "Ling-3.2-air",
           "MiMo-V2.5-Pro (Reasoning)",
@@ -14889,7 +14950,7 @@
           "Tencent Hy4",
           "Tencent Hy4 Flash"
         ],
-        "rows": 272,
+        "rows": 273,
         "sourceUrls": [
           "https://artificialanalysis.ai/models/agnes-2-5-pro-theta",
           "https://artificialanalysis.ai/models/amazon-ergo",
@@ -15096,6 +15157,7 @@
           "https://artificialanalysis.ai/models/ling-3-1-flash",
           "https://artificialanalysis.ai/models/ling-3-2-air",
           "https://artificialanalysis.ai/models/ling-3-2-flash",
+          "https://artificialanalysis.ai/models/ling-3-3-flash",
           "https://artificialanalysis.ai/models/mimo-v2-5-pro",
           "https://artificialanalysis.ai/models/mimo-v2-6-flash",
           "https://artificialanalysis.ai/models/mimo-v2-6-pro",
@@ -15169,7 +15231,7 @@
       {
         "id": "terminal-bench-science",
         "includedRetainedRows": 0,
-        "includedRows": 208,
+        "includedRows": 209,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "agnes-agnes-2-5-pro-theta",
@@ -15215,6 +15277,7 @@
           "inclusionai-ling-3-1-flash-1019",
           "inclusionai-ling-3-2-air",
           "inclusionai-ling-3-2-flash",
+          "inclusionai-ling-3-3-flash",
           "meta-muse-ember",
           "meta-muse-ember-1-1",
           "meta-muse-glimmer",
@@ -15272,7 +15335,7 @@
           "[\"Agnes 2.5 Pro Theta\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,1000000]",
           "[\"Amazon Ergo\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,1000000]",
           "[\"Apodex 1.1\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,256000]",
-          "[\"Beam 1.0\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,1048576]",
+          "[\"Beam 1.0\",\"max\",\"reasoning\",\"mini-swe-agent\",true,null,3,1048576]",
           "[\"Claude Fable 5.1 (High, Default Fallback)\",\"high\",\"reasoning\",\"mini-swe-agent\",true,null,3,1000000]",
           "[\"Claude Fable 5.1 (Low, Default Fallback)\",\"low\",\"reasoning\",\"mini-swe-agent\",true,null,3,1000000]",
           "[\"Claude Fable 5.1 (Max, Default Fallback)\",\"max\",\"reasoning\",\"mini-swe-agent\",true,null,3,1000000]",
@@ -15424,6 +15487,7 @@
           "[\"Kimi K3.2 Flash (Max)\",\"max\",\"reasoning\",\"mini-swe-agent\",true,null,3,1048576]",
           "[\"Ling 3.1 Flash 1019\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,1048576]",
           "[\"Ling 3.2 Flash\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,1048576]",
+          "[\"Ling 3.3 Flash\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,1048576]",
           "[\"Ling-3.2-air\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,1048576]",
           "[\"MiMo-V2.6-Flash\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,1000000]",
           "[\"MiMo-V2.6-Pro\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,1000000]",
@@ -15635,6 +15699,7 @@
           "Kimi K3.2 Flash (Max)",
           "Ling 3.1 Flash 1019",
           "Ling 3.2 Flash",
+          "Ling 3.3 Flash",
           "Ling-3.2-air",
           "MiMo-V2.6-Flash",
           "MiMo-V2.6-Pro",
@@ -15690,7 +15755,7 @@
           "Tencent Hy4",
           "Tencent Hy4 Flash"
         ],
-        "rows": 209,
+        "rows": 210,
         "sourceUrls": [
           "https://artificialanalysis.ai/models/agnes-2-5-pro-theta",
           "https://artificialanalysis.ai/models/amazon-ergo",
@@ -15847,6 +15912,7 @@
           "https://artificialanalysis.ai/models/ling-3-1-flash",
           "https://artificialanalysis.ai/models/ling-3-2-air",
           "https://artificialanalysis.ai/models/ling-3-2-flash",
+          "https://artificialanalysis.ai/models/ling-3-3-flash",
           "https://artificialanalysis.ai/models/mimo-v2-6-flash",
           "https://artificialanalysis.ai/models/mimo-v2-6-pro",
           "https://artificialanalysis.ai/models/minimax-m3",
@@ -15907,7 +15973,7 @@
       {
         "id": "when2call",
         "includedRetainedRows": 0,
-        "includedRows": 41,
+        "includedRows": 42,
         "metrics": ["decision-score:points:true"],
         "models": [
           "anthropic-claude-haiku-5-5",
@@ -15964,6 +16030,7 @@
           "[\"Drex Max v1.1\",null,null,null,null,null,null,null]",
           "[\"Drex Max v1.2\",null,null,null,null,null,null,null]",
           "[\"Drex Max v2\",null,null,null,null,null,null,null]",
+          "[\"Drex Max v2.5\",null,null,null,null,null,null,null]",
           "[\"Elephant 9B\",null,null,null,null,null,null,null]",
           "[\"GLiDE v1.2\",null,null,null,null,null,null,null]",
           "[\"GLiDE v1.3\",null,null,null,null,null,null,null]",
@@ -16007,6 +16074,7 @@
           "Drex Max v1.1",
           "Drex Max v1.2",
           "Drex Max v2",
+          "Drex Max v2.5",
           "Elephant 9B",
           "GLiDE v1.2",
           "GLiDE v1.3",
@@ -16035,12 +16103,12 @@
           "d1.3",
           "d1.3-ultra"
         ],
-        "rows": 41,
+        "rows": 42,
         "sourceUrls": ["https://artificialanalysis.ai/evaluations/when2call"],
         "versions": ["(unknown)"]
       }
     ],
-    "observedAt": "2026-12-23T08:09:20.195Z",
+    "observedAt": "2026-12-26T12:13:45.729Z",
     "sourceId": "artificial-analysis"
   }
 }

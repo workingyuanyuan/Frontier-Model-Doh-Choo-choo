@@ -1,0 +1,50 @@
+{
+  "catalog": null,
+  "checkedAt": "2026-12-26T12:17:14.541Z",
+  "evidence": null,
+  "schemaVersion": "source-monitor-state-v1",
+  "snapshot": {
+    "benchmarks": [
+      {
+        "id": "websitebench",
+        "includedRetainedRows": 0,
+        "includedRows": 8,
+        "metrics": ["overall-test-pass-rate:percent:true"],
+        "models": [
+          "alibaba-qwen3-8-max",
+          "anthropic-claude-opus-5",
+          "anthropic-claude-opus-5-5",
+          "moonshot-kimi-k3",
+          "openai-gpt-6-1-sol",
+          "xai-grok-4-6",
+          "zai-glm-5-3-flash"
+        ],
+        "profiles": [
+          "[\"Claude Opus 5\",\"max\",null,\"Harbor 0.25.0 / Claude Code 2.1.268\",null,null,1,null]",
+          "[\"Claude Opus 5.5\",\"max\",null,\"Harbor 0.25.0 / Claude Code 2.1.268\",null,null,1,null]",
+          "[\"DeepSeek V4.1 Flash\",\"max\",null,\"Harbor 0.25.0 / Claude Code 2.1.268\",null,null,1,null]",
+          "[\"GLM 5.3 Flash\",\"max\",null,\"Harbor 0.25.0 / Claude Code 2.1.268\",null,null,1,null]",
+          "[\"GPT 6.1 Sol\",\"max\",null,\"Harbor 0.25.0 / Codex CLI v0.160.0–v0.162.1\",null,null,1,null]",
+          "[\"Grok 4.6\",\"max\",null,\"Harbor 0.25.0 / Claude Code 2.1.268\",null,null,1,null]",
+          "[\"Kimi K3\",\"max\",null,\"Harbor 0.25.0 / Claude Code 2.1.268\",null,null,1,null]",
+          "[\"Qwen 3.8 Max\",\"max\",null,\"Harbor 0.25.0 / Claude Code 2.1.268\",null,null,1,null]"
+        ],
+        "rawLabels": [
+          "Claude Opus 5",
+          "Claude Opus 5.5",
+          "DeepSeek V4.1 Flash",
+          "GLM 5.3 Flash",
+          "GPT 6.1 Sol",
+          "Grok 4.6",
+          "Kimi K3",
+          "Qwen 3.8 Max"
+        ],
+        "rows": 8,
+        "sourceUrls": ["https://website-bench.com/"],
+        "versions": ["(unknown)"]
+      }
+    ],
+    "observedAt": "2026-12-26T12:17:12.753Z",
+    "sourceId": "websitebench"
+  }
+}
