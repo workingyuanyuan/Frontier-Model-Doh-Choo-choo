@@ -43,6 +43,7 @@ import {
 } from './artificial-analysis-decision.js';
 import { writeContentAddressedArtifact } from './index.js';
 import {
+  captureArtifact,
   readBaselineSnapshot,
   readJson,
   prettyDeterministicJson,
@@ -60,12 +61,6 @@ const METHODOLOGY_URL =
 const SOURCE_ID = 'artificial-analysis';
 const DETAIL_CONCURRENCY = 8;
 
-const responseMediaType = (contentType: string | null, fallback: string) => {
-  if (contentType?.includes('json')) return 'application/json';
-  if (contentType?.includes('html')) return 'text/html';
-  return fallback;
-};
-
 interface CaptureResult {
   record: EvidenceRecord;
   body: string;
@@ -78,40 +73,17 @@ const capture = async (
   method: EvidenceRecord['method'],
   metadata: Record<string, unknown>,
 ): Promise<CaptureResult> => {
-  const response = await acquireEvidenceResponse(
-    { root, sourceId: SOURCE_ID, url, retrievedAt },
-    {
-      headers: { Accept: 'text/html,application/json;q=0.9,*/*;q=0.8' },
-    },
-  );
-  const bytes = response.bytes;
-  const mediaType = responseMediaType(
-    response.headers.get('content-type'),
-    url.endsWith('.json') ? 'application/json' : 'text/html',
-  );
-  const stored = await writeContentAddressedArtifact(
-    join(root, 'artifacts', 'sha256'),
-    bytes,
-    mediaType,
-  );
-  const record = EvidenceRecordSchema.parse({
-    ...stored.record,
+  const { record, text } = await captureArtifact({
+    root,
     sourceId: SOURCE_ID,
+    url,
     retrievedAt,
-    requestUrl: url,
-    finalUrl: response.url || url,
-    artifactPath: `artifacts/sha256/${stored.record.artifactPath}`,
+    mediaType: 'text/html',
     method,
     metadata,
+    headers: { Accept: 'text/html,application/json;q=0.9,*/*;q=0.8' },
   });
-  recordCapturedEvidence(root, record, {
-    status: response.status,
-    headers: Object.fromEntries(response.headers),
-  });
-  return {
-    record,
-    body: new TextDecoder().decode(bytes),
-  };
+  return { record, body: text };
 };
 
 const parseRows = (captureResult: CaptureResult): ArtificialAnalysisRow[] =>
