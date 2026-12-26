@@ -1,8 +1,17 @@
 import { describe, expect, it } from 'vitest';
 
-import { discoverSourceCatalog } from './source-catalog-discovery.js';
+import {
+  decodeEntities,
+  discoverSourceCatalog,
+} from './source-catalog-discovery.js';
 
 describe('source catalog discovery', () => {
+  it('keeps entity names it does not know, such as those of object members', () => {
+    expect(decodeEntities('&constructor;&toString;&unknown;&AMP;')).toBe(
+      '&constructor;&toString;&unknown;&',
+    );
+  });
+
   it('reads Next evaluation cards and isolates the published benchmark title', () => {
     const html = `<!doctype html><main>
       <a class="flex flex-col" href="/evaluations/aa-briefcase">

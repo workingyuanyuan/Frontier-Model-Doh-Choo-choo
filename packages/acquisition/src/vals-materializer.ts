@@ -10,6 +10,7 @@ import {
   resolveCatalogModel,
   slugify,
 } from './materializer-utils.js';
+import { decodeEntities } from './source-catalog-discovery.js';
 
 export const VALS_SOURCE_ID = 'vals-ai';
 export const VALS_INDEX_URL = 'https://www.vals.ai/benchmarks';
@@ -221,26 +222,6 @@ export interface MaterializeValsResult {
   unresolvedModels: string[];
 }
 
-export function decodeHtmlEntities(value: string): string {
-  return value.replace(
-    /&(?:quot|amp|lt|gt|apos|#39|#x[0-9a-f]+|#[0-9]+);/giu,
-    (entity) => {
-      const key = entity.slice(1, -1).toLowerCase();
-      if (key === 'quot') return '"';
-      if (key === 'amp') return '&';
-      if (key === 'lt') return '<';
-      if (key === 'gt') return '>';
-      if (key === 'apos' || key === '#39') return "'";
-      const radix = key.startsWith('#x') ? 16 : 10;
-      const digits = key.slice(radix === 16 ? 2 : 1);
-      const codePoint = Number.parseInt(digits, radix);
-      return Number.isFinite(codePoint)
-        ? String.fromCodePoint(codePoint)
-        : entity;
-    },
-  );
-}
-
 /** Recursively removes Astro's serialized `[type, value]` envelopes. */
 export function unwrapAstroValue(value: unknown): unknown {
   if (Array.isArray(value)) {
@@ -340,7 +321,7 @@ export function parseValsBenchmarkPage(html: string): ParsedValsPage | null {
   }
   const encodedProps = attributeValue(benchmarkTags[0]!, 'props');
   if (!encodedProps) throw new Error('BenchmarkView Astro island has no props');
-  const decoded = decodeHtmlEntities(encodedProps);
+  const decoded = decodeEntities(encodedProps);
   const root = unwrapAstroValue(JSON.parse(decoded)) as Record<string, unknown>;
   const wrappedView = root.benchmarkView;
   if (typeof wrappedView !== 'object' || wrappedView === null) {
@@ -370,9 +351,10 @@ export function extractValsBenchmarkDataUrl(html: string): string | null {
     throw new Error('Expected one BenchmarkViewLoader island');
   const props = attributeValue(tags[0]!, 'props');
   if (!props) throw new Error('BenchmarkViewLoader has no props');
-  const root = unwrapAstroValue(
-    JSON.parse(decodeHtmlEntities(props)),
-  ) as Record<string, unknown>;
+  const root = unwrapAstroValue(JSON.parse(decodeEntities(props))) as Record<
+    string,
+    unknown
+  >;
   if (typeof root.benchmarkViewUrl !== 'string')
     throw new Error('BenchmarkViewLoader has no data URL');
   const url = new URL(root.benchmarkViewUrl, VALS_INDEX_URL);

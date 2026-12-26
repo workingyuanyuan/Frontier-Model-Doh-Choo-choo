@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
+import { decodeEntities } from './source-catalog-discovery.js';
 import {
   APPROVED_VALS_BENCHMARKS,
   EXCLUDED_VALS_ROWS,
-  decodeHtmlEntities,
   decodeValsEffort,
   extractValsBenchmarkSlugs,
   valsSlugsToMaterialize,
@@ -136,9 +136,7 @@ const fixture = (totalModels = 2): string => {
 
 describe('Vals Astro parsing', () => {
   it('decodes HTML entities independently', () => {
-    expect(decodeHtmlEntities('&quot;x&amp;y&#39;&#x21;&quot;')).toBe(
-      '"x&y\'!"',
-    );
+    expect(decodeEntities('&quot;x&amp;y&#39;&#x21;&quot;')).toBe('"x&y\'!"');
   });
 
   it('unwraps nested Astro envelopes independently', () => {

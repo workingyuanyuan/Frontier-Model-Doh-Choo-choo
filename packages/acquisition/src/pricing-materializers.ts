@@ -4,6 +4,7 @@ import { resolveLiveBenchModel } from './livebench-materializer.js';
 import {
   isSupersededBuild,
   normalizeSourceEffort,
+  parseCsv,
 } from './materializer-utils.js';
 
 type Identity = { modelId: string; effort: string | null };
@@ -143,32 +144,11 @@ export function materializeDeepSweCosts(
   });
 }
 
-const parseCsvLine = (line: string): string[] => {
-  const values: string[] = [];
-  let value = '';
-  let quoted = false;
-  for (let index = 0; index < line.length; index++) {
-    const char = line[index]!;
-    if (char === '"') {
-      if (quoted && line[index + 1] === '"') {
-        value += '"';
-        index++;
-      } else quoted = !quoted;
-    } else if (char === ',' && !quoted) {
-      values.push(value);
-      value = '';
-    } else value += char;
-  }
-  values.push(value);
-  return values;
-};
-
 export function materializeLiveBenchCosts(
   csv: string,
   context: Omit<Context, 'sourceId' | 'benchmarkId' | 'benchmarkVersion'>,
 ): CostRecord[] {
-  const lines = csv.trim().split(/\r?\n/u);
-  const headers = parseCsvLine(lines.shift() ?? '');
+  const [headers = [], ...rows] = parseCsv(csv.trim());
   const index = (name: string) => headers.indexOf(name);
   const columns = {
     model: index('model'),
@@ -178,8 +158,7 @@ export function materializeLiveBenchCosts(
   };
   if (Object.values(columns).includes(-1))
     throw new Error('LiveBench cost CSV is missing required columns');
-  return lines.flatMap((line) => {
-    const row = parseCsvLine(line);
+  return rows.flatMap((row) => {
     const rawName = row[columns.model]!;
     if (isSupersededBuild('livebench', rawName)) return [];
     const resolved = resolveLiveBenchModel(rawName);
@@ -240,8 +219,7 @@ export function materializeLiveBench2Costs(
     benchmarkVersion: string;
   },
 ): CostRecord[] {
-  const lines = csv.trim().split(/\r?\n/u);
-  const headers = parseCsvLine(lines.shift() ?? '');
+  const [headers = [], ...rows] = parseCsv(csv.trim());
   const index = (name: string) => headers.indexOf(name);
   const model = index('model');
   const input = index('input_price_per_million');
@@ -256,8 +234,7 @@ export function materializeLiveBench2Costs(
     sourceId: 'livebench',
     benchmarkId: 'livebench',
   };
-  return lines.flatMap((line) => {
-    const row = parseCsvLine(line);
+  return rows.flatMap((row) => {
     const rawName = row[model]!;
     const resolved = resolveLiveBenchModel(rawName);
     if (!resolved.canonicalModelId) return [];

@@ -58,7 +58,6 @@ pnpm evidence raw --hash <sha256:digest> --start 0 --length 4096
 ```bash
 pnpm data:materialize-snapshots
 pnpm data:materialize-snapshots -- --force
-pnpm data:materialize-costs
 ```
 
 離線物化以完整 Evidence 輸入集合、解析程式內容版本與 mappings 設定決定快取。Evidence 的 URL、取得時間及 metadata 也是輸入，避免同 bytes 不同脈絡誤用。共用解析器或設定改變時採保守失效策略。快取命中仍核對輸入檔案雜湊；跨來源比對與衍生 effort 報告重新計算。命令回報命中、失效理由、解析來源數與耗時。

@@ -1,9 +1,5 @@
 import { option as parseOption, repeatedOption } from './cli-options.js';
 import { getWorkspaceRoot } from './workspace-root.js';
-import {
-  acquireEvidenceResponse,
-  recordCapturedEvidence,
-} from './source-processing.js';
 import { readFile, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 
@@ -27,8 +23,8 @@ import {
   materializeFrontierCode11,
   materializeFrontierCode20,
 } from './frontier-code-materializer.js';
-import { writeContentAddressedArtifact } from './index.js';
 import {
+  captureArtifact,
   prettyDeterministicJson,
   previousSnapshotValue,
   snapshotDeltaMarkdown,
@@ -44,36 +40,16 @@ const fetchArtifact = async (
   retrievedAt: string,
   metadata: Record<string, unknown>,
 ): Promise<{ bytes: Uint8Array; evidence: EvidenceRecord }> => {
-  const response = await acquireEvidenceResponse({
+  const { bytes, record } = await captureArtifact({
     root,
     sourceId,
     url,
     retrievedAt,
-  });
-  if (!response.ok) {
-    throw new Error(`${url} returned HTTP ${response.status}`);
-  }
-  const bytes = response.bytes;
-  const stored = await writeContentAddressedArtifact(
-    join(root, 'artifacts', 'sha256'),
-    bytes,
     mediaType,
-  );
-  const evidence = EvidenceRecordSchema.parse({
-    ...stored.record,
-    sourceId,
-    retrievedAt,
-    requestUrl: url,
-    finalUrl: response.url || url,
-    artifactPath: `artifacts/sha256/${stored.record.artifactPath}`,
     method,
     metadata,
   });
-  recordCapturedEvidence(root, evidence, {
-    status: response.status,
-    headers: Object.fromEntries(response.headers),
-  });
-  return { bytes, evidence };
+  return { bytes, evidence: record };
 };
 
 // Accepts both `--name value` and `--name=value`, like the other refresh CLIs.

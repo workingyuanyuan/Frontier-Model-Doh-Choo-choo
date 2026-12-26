@@ -15,8 +15,7 @@ export const refreshRoot = (script: string, args: string[]): string => {
     scriptName === 'refresh-vendor-releases.ts' ||
     scriptName === 'refresh-surge-chartography.ts' ||
     scriptName === 'refresh-surge-leaderboard.ts' ||
-    scriptName === 'refresh-surge-retained-leaderboard.ts' ||
-    scriptName === 'refresh-surge-gdp-xlsx.ts'
+    scriptName === 'refresh-surge-retained-leaderboard.ts'
   ) {
     return resolve(getWorkspaceRoot());
   }

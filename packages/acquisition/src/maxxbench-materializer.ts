@@ -5,7 +5,7 @@ import {
   type CostRecord,
 } from '@llm-bench/benchmark-data';
 import { resolveCatalogModel } from './materializer-utils.js';
-import { decodeHtmlEntities } from './vals-materializer.js';
+import { decodeEntities } from './source-catalog-discovery.js';
 
 export const MAXXBENCH_PAGE_URL = 'https://maxxbench.unlap.ai/';
 
@@ -166,7 +166,7 @@ export function materializeMaxxBench(
     throw new Error('Expected one MaxxBench leaderboard island');
   const encoded = islands[0]![0].match(/\bprops="([^"]+)"/u)?.[1];
   if (!encoded) throw new Error('MaxxBench leaderboard props missing');
-  const data = decodeAstro(JSON.parse(decodeHtmlEntities(encoded))) as {
+  const data = decodeAstro(JSON.parse(decodeEntities(encoded))) as {
     models: Model[];
     trials?: Trial[];
     completionData?: unknown;
@@ -228,7 +228,7 @@ export function materializeMaxxBench(
     ) {
       throw new Error(`Invalid MaxxBench model ${match[1]}`);
     }
-    const body = decodeHtmlEntities(match[2]!);
+    const body = decodeEntities(match[2]!);
     const label =
       body.match(/aria-label="Pin ([^"]+), ([^"]+) effort"/u) ??
       body.match(

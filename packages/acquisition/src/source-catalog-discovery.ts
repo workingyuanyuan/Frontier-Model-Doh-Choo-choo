@@ -31,7 +31,7 @@ const SOURCE_CATALOG_SIBLING_DIRECTORIES: Readonly<
   'vals-ai': ['https://www.vals.ai/community'],
 };
 
-function decodeEntities(value: string): string {
+export function decodeEntities(value: string): string {
   const named: Record<string, string> = {
     amp: '&',
     quot: '"',
@@ -46,7 +46,10 @@ function decodeEntities(value: string): string {
   return value.replace(
     /&(#x[\da-f]+|#\d+|[a-z]+);/giu,
     (whole, entity: string) => {
-      if (!entity.startsWith('#')) return named[entity.toLowerCase()] ?? whole;
+      if (!entity.startsWith('#')) {
+        const name = entity.toLowerCase();
+        return Object.hasOwn(named, name) ? named[name]! : whole;
+      }
       const point =
         entity[1]?.toLowerCase() === 'x'
           ? Number.parseInt(entity.slice(2), 16)
