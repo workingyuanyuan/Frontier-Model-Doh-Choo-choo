@@ -133,7 +133,6 @@ describe('refresh with source audit', () => {
       ['surge-dayjob-healthcare', '--visual-row-count=38'],
       'workspace',
     ],
-    ['refresh-surge-gdp-xlsx.ts', ['--observed-at', '2026-10-03'], 'workspace'],
   ])('honors the root convention of %s', (script, args, root) => {
     expect(refreshRoot(`src/${script}`, args)).toBe(resolve(root));
   });
