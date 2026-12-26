@@ -269,9 +269,8 @@ Frontier Code 來源有兩個不同的 benchmark：FrontierCode 2.0（`frontier-
 不寫入。1.1 成本保留原 ID 與數值但標為 `EXCLUDED`（理由為已由 2.0 取代），步驟 4
 的數值變動核對仍涵蓋這些成本。成本圖的 Frontier Code 群組只配對
 `frontier-code-2-0` 的分數與成本，1.1 成本（含 Anthropic 發布頁的 FrontierCode 1.1
-配對）不進入該群組，兩版不會在同一個中位數裡混合。`materialize:costs` 與
-`materialize:snapshots` 走同一條 `rebuildFrontierCodeFromEvidence` 路徑，結果與線上
-刷新一致。
+配對）不進入該群組，兩版不會在同一個中位數裡混合。`materialize:snapshots`
+走 `rebuildFrontierCodeFromEvidence` 路徑，結果與線上刷新一致。
 
 本次範圍內各站完成後執行 `materialize:effort-reports`；它只替換 validation report 中
 標記過的推測區段，保留每站刷新產生的可見母體核對與前後 delta。
