@@ -30,6 +30,8 @@
 
 ## 歷史與審核紀錄
 
+[解釋排行榜操作與驗證紀錄](history/2026-12-27-leaderboard/README.md)包含桌機與手機的實際翻盤案例、歷史更新審查與重跑方式。
+
 [3D 與 CAD 研究紀錄](research/3d-cad/README.md)涵蓋 AA-3D v2、Arena WebDev 3D 和 BenchCAD 2.1。
 
 | 文件                                                           | 範圍                                     |
