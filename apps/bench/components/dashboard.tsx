@@ -150,8 +150,8 @@ export function Dashboard({
     [rawProduct, benchmarkDimensions],
   );
   const index = useMemo(
-    () => comparisonIndex(product, benchmarkDimensions),
-    [product, benchmarkDimensions],
+    () => comparisonIndex(rawProduct, benchmarkDimensions),
+    [rawProduct, benchmarkDimensions],
   );
   const representativeProfiles = useMemo(
     () =>
