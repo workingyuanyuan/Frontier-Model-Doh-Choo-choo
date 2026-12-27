@@ -1,10 +1,11 @@
-import { readFile } from 'node:fs/promises';
-import { join, resolve } from 'node:path';
+import { readFile, stat } from 'node:fs/promises';
+import { join, relative, resolve } from 'node:path';
 
 import {
   computeFrontierSet,
   frontierAuditPath,
   frontierSetPath,
+  loadFrontierSetInput,
   serializeFrontierJson,
 } from './generate-frontier-set.js';
 import { readCurrentProductVersion } from './index.js';
@@ -19,6 +20,13 @@ export interface FreshnessReport {
 
 const message = (error: unknown) =>
   error instanceof Error ? error.message : String(error);
+
+const inputIdentity = async (path: string) => {
+  const info = await stat(path, { bigint: true, throwIfNoEntry: false });
+  if (!info) return null;
+  const { dev, ino, size, mtimeNs, ctimeNs } = info;
+  return `${dev}:${ino}:${size}:${mtimeNs}:${ctimeNs}`;
+};
 
 /**
  * Recomputes the frontier artifacts and product from the saved sources and
@@ -42,7 +50,11 @@ export const checkWorkspaceFreshness = async (
     };
   }
 
-  const frontier = await computeFrontierSet(root);
+  const inputIdentities = new Map<string, string | null>();
+  const frontierInput = await loadFrontierSetInput(root, async (path) => {
+    inputIdentities.set(path, await inputIdentity(path));
+  });
+  const frontier = await computeFrontierSet(root, frontierInput);
   const expectedFiles =
     frontier.status === 'selected'
       ? [
@@ -66,7 +78,21 @@ export const checkWorkspaceFreshness = async (
 
   let recomputedVersionId: string | null = null;
   try {
-    const product = await buildWorkspaceProduct(root, committed.generatedAt);
+    const product = await buildWorkspaceProduct(root, committed.generatedAt, {
+      input: frontierInput,
+      result: frontier,
+    });
+    // Reusing the parsed frontier inputs must still reject edits made while
+    // comparing the artifacts or building the product.
+    const changedPaths = await Promise.all(
+      Array.from(inputIdentities, async ([path, before]) =>
+        (await inputIdentity(path)) === before ? null : relative(root, path),
+      ),
+    );
+    const changedPath = changedPaths.find((path) => path !== null);
+    if (changedPath) {
+      throw new Error(`${changedPath} changed during freshness verification`);
+    }
     recomputedVersionId = product.versionId;
     if (product.versionId !== committed.versionId) {
       mismatches.push(
