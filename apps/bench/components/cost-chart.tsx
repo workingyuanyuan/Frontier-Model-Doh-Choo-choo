@@ -2,6 +2,7 @@
 
 import {
   memo,
+  useCallback,
   useLayoutEffect,
   useMemo,
   useRef,
@@ -384,6 +385,15 @@ export function CostModelMenu({
   onResetHiddenProfileIds: () => void;
   onUseInLeaderboard?: ((models: ChartShortlist) => void) | undefined;
 }) {
+  const menuScrollTop = useRef(0);
+  const restoreMenuScroll = useCallback((list: HTMLUListElement | null) => {
+    if (!list) return;
+    list.scrollTop = menuScrollTop.current;
+    return () => {
+      menuScrollTop.current = list.scrollTop;
+    };
+  }, []);
+
   const renderContents = () => {
     const seriesById = new Map(series.map((line) => [line.seriesId, line]));
     const orderedOptions = modelOptions.toSorted(
@@ -411,6 +421,7 @@ export function CostModelMenu({
     return (
       <>
         <ul
+          ref={restoreMenuScroll}
           className="cost-model-menu-list"
           aria-label={`Models in ${advanced ? 'advanced' : 'default'} cost chart`}
         >

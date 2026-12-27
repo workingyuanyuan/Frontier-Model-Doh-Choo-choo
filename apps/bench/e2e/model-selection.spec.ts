@@ -267,7 +267,8 @@ test(
   async ({ page }) => {
     await page.goto('/');
     await page.locator('.cost-mode-toggle').click();
-    await page.locator('.cost-model-overflow-trigger').click();
+    const modelsTrigger = page.locator('.cost-model-overflow-trigger');
+    await modelsTrigger.press('Enter');
 
     const actions = page.locator('.cost-model-menu-actions button');
     const checked = page.locator(
@@ -292,6 +293,25 @@ test(
         ({ points }) => points,
       ).length,
     );
+
+    const list = page.getByRole('list', {
+      name: 'Models in advanced cost chart',
+    });
+    const scrollTop = await list.evaluate((node) => {
+      node.scrollTop = 200;
+      return node.scrollTop;
+    });
+    expect(scrollTop).toBeGreaterThan(0);
+    const selectedCount = await checked.count();
+
+    await modelsTrigger.press('Space');
+    await expect(modelsTrigger).toBeFocused();
+    await expect(modelsTrigger).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.locator('.cost-model-menu-list')).toHaveCount(0);
+    await modelsTrigger.press('Enter');
+    await expect(modelsTrigger).toBeFocused();
+    await expect(list).toHaveJSProperty('scrollTop', scrollTop);
+    await expect(checked).toHaveCount(selectedCount);
   },
 );
 
