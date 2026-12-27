@@ -240,16 +240,31 @@ export const getRepresentativeRows = (
     }));
 };
 
-const includedEvidenceForProfile = (
-  product: ProductVersion,
-  profileId: string,
-): ProductEvidence[] =>
-  product.evidence.filter(
-    (result) =>
-      result.inclusion === 'INCLUDED' &&
-      result.model.profileId === profileId &&
-      result.normalizedScore !== null,
-  );
+const hasIncludedScore = (result: ProductEvidence): boolean =>
+  result.inclusion === 'INCLUDED' && result.normalizedScore !== null;
+
+const includedBenchmarksByProfile = (
+  evidence: ProductEvidence[],
+  profileIds?: ReadonlySet<string>,
+): Map<string, Set<string>> => {
+  const byProfile = new Map<string, Set<string>>();
+  for (const result of evidence) {
+    const { profileId } = result.model;
+    if (
+      profileId === null ||
+      (profileIds && !profileIds.has(profileId)) ||
+      !hasIncludedScore(result)
+    )
+      continue;
+    let benchmarks = byProfile.get(profileId);
+    if (!benchmarks) {
+      benchmarks = new Set();
+      byProfile.set(profileId, benchmarks);
+    }
+    benchmarks.add(result.benchmarkId);
+  }
+  return byProfile;
+};
 
 /**
  * Return the display-set cells that are absent for a product profile.
@@ -263,9 +278,12 @@ export const getMissingDisplaySetBenchmarks = (
   displaySet: { benchmarkIds: readonly string[] },
 ): string[] => {
   const available = new Set(
-    includedEvidenceForProfile(product, profileId).map(
-      ({ benchmarkId }) => benchmarkId,
-    ),
+    product.evidence
+      .filter(
+        (result) =>
+          result.model.profileId === profileId && hasIncludedScore(result),
+      )
+      .map(({ benchmarkId }) => benchmarkId),
   );
   return displaySet.benchmarkIds.filter(
     (benchmarkId) => !available.has(benchmarkId),
@@ -299,14 +317,26 @@ export const mainScreenProduct = (
 ): PresetProductVersion => {
   const mainProfileIds = new Set(
     product.leaderboard
-      .filter((row) => isMainEligibleRow(product, row, product.activePreset))
+      .filter(hasCompleteDimensionScores)
       .map(({ profileId }) => profileId),
   );
-  const visibleModelIds = new Set(
-    product.leaderboard
-      .filter((row) => mainProfileIds.has(row.profileId))
-      .map((row) => row.modelId),
+  const { benchmarkIds } = product.activePreset;
+  if (mainProfileIds.size && benchmarkIds.length) {
+    const availableByProfile = includedBenchmarksByProfile(
+      product.evidence,
+      mainProfileIds,
+    );
+    for (const profileId of mainProfileIds) {
+      const available = availableByProfile.get(profileId);
+      if (!benchmarkIds.every((id) => available?.has(id))) {
+        mainProfileIds.delete(profileId);
+      }
+    }
+  }
+  const leaderboard = product.leaderboard.filter(({ profileId }) =>
+    mainProfileIds.has(profileId),
   );
+  const visibleModelIds = new Set(leaderboard.map(({ modelId }) => modelId));
   const profiles = product.profiles.filter(({ id }) => mainProfileIds.has(id));
   const visibleProfileIds = new Set(profiles.map(({ id }) => id));
   return {
@@ -315,9 +345,7 @@ export const mainScreenProduct = (
       visibleModelIds.has(modelId),
     ),
     profiles,
-    leaderboard: product.leaderboard.filter(({ profileId }) =>
-      mainProfileIds.has(profileId),
-    ),
+    leaderboard,
     costs: product.costs.filter(({ profileId }) =>
       visibleProfileIds.has(profileId),
     ),
@@ -346,19 +374,7 @@ export const getDeveloperModelRows = (
   product: PresetProductVersion,
   displaySet: { benchmarkIds: readonly string[] } | null,
 ): DeveloperModelRow[] => {
-  const availableByProfile = new Map<string, Set<string>>();
-  for (const result of product.evidence) {
-    if (
-      result.inclusion !== 'INCLUDED' ||
-      result.normalizedScore === null ||
-      result.model.profileId === null
-    )
-      continue;
-    const available =
-      availableByProfile.get(result.model.profileId) ?? new Set<string>();
-    available.add(result.benchmarkId);
-    availableByProfile.set(result.model.profileId, available);
-  }
+  const availableByProfile = includedBenchmarksByProfile(product.evidence);
   const missingForProfile = (profileId: string) =>
     displaySet?.benchmarkIds.filter(
       (id) => !availableByProfile.get(profileId)?.has(id),
