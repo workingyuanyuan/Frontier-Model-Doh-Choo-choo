@@ -1,7 +1,14 @@
+import '../../test-support/isolated-git.mjs';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import {
+  mkdtempSync,
+  mkdirSync,
+  writeFileSync,
+  rmSync,
+  realpathSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import {
@@ -352,6 +359,10 @@ test('reads only committed blobs, checks their hashes, and ignores working files
     );
   };
   git('init', '-q');
+  assert.equal(
+    realpathSync(git('rev-parse', '--absolute-git-dir').toString().trim()),
+    realpathSync(join(cwd, '.git')),
+  );
   for (const dir of ['product', 'mappings'])
     mkdirSync(join(cwd, 'data', dir), { recursive: true });
   const initial = product(before);
