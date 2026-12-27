@@ -86,6 +86,31 @@ describe('published agent files', () => {
     ).toEqual(expected);
   });
 
+  it('projects the same data when presets share the dashboard conversion', () => {
+    const secondPreset = {
+      ...productFixture.presets[0]!,
+      id: 'smaller-coverage',
+      family: 'coverage' as const,
+      leaderboard: productFixture.presets[0]!.leaderboard.slice(0, 1),
+    };
+    const product = {
+      ...productFixture,
+      presets: [...productFixture.presets, secondPreset],
+    };
+
+    expect(projectPresets(product, benchmarkDimensions)).toEqual(
+      product.presets.map(({ id }) =>
+        projectPreset(product, id, benchmarkDimensions),
+      ),
+    );
+  });
+
+  it('uses the same methodology Markdown with precomputed projections', () => {
+    expect(
+      methodologyMarkdown(productFixture, benchmarkDimensions, presets),
+    ).toBe(methodologyMarkdown(productFixture, benchmarkDimensions));
+  });
+
   it('has no projection for a preset the product does not carry', () => {
     expect(projectPreset(productFixture, 'missing', benchmarkDimensions)).toBe(
       null,

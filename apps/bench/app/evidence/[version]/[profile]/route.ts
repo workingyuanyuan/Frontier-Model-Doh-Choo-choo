@@ -1,4 +1,4 @@
-import { buildProfileEvidencePayload } from '../../../../lib/dashboard-data';
+import { buildIndexedProfileEvidencePayload } from '../../../../lib/evidence-index';
 import { loadProductVersion } from '../../../../lib/load-product-version';
 import { evidenceVersionPath } from '../../../../lib/site-paths';
 
@@ -25,7 +25,10 @@ export async function GET(
   ) {
     return Response.json({ error: 'Evidence not found' }, { status: 404 });
   }
-  const payload = buildProfileEvidencePayload(product, profile.slice(0, -5));
+  const payload = buildIndexedProfileEvidencePayload(
+    product,
+    profile.slice(0, -5),
+  );
   if (!payload) {
     return Response.json({ error: 'Evidence not found' }, { status: 404 });
   }
