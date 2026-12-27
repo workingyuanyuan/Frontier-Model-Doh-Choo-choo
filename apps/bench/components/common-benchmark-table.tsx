@@ -8,6 +8,11 @@ import {
 } from './model-detail-panel';
 
 type Comparison = ReturnType<typeof buildCommonComparison>;
+type Evidence = Comparison['evidence'][number];
+
+const rawScoreFormatter = new Intl.NumberFormat('en', {
+  maximumFractionDigits: 4,
+});
 
 /** The value listed most often; the first such value on a tie. */
 const mostCommon = (values: readonly string[]): string | undefined => {
@@ -23,21 +28,49 @@ const mostCommon = (values: readonly string[]): string | undefined => {
 };
 
 /** One row per benchmark metric, shared by the table and its Markdown copy. */
-function commonBenchmarkRows({ profiles, benchmarkIds, evidence }: Comparison) {
+export function commonBenchmarkRows({
+  profiles,
+  benchmarkIds,
+  evidence,
+}: Pick<Comparison, 'profiles' | 'benchmarkIds' | 'evidence'>) {
+  const firstProfile = profiles[0];
+  if (!firstProfile || !benchmarkIds.length) return [];
+
+  const byBenchmark = new Map<
+    string,
+    {
+      metrics: Evidence[];
+      byMetric: Map<string, Map<string | null, Evidence>>;
+    }
+  >();
+  for (const item of evidence) {
+    const { benchmarkId, metric, model } = item;
+    let benchmark = byBenchmark.get(benchmarkId);
+    if (!benchmark) {
+      benchmark = { metrics: [], byMetric: new Map() };
+      byBenchmark.set(benchmarkId, benchmark);
+    }
+    if (model.profileId === firstProfile.id) {
+      benchmark.metrics.push(item);
+    }
+    let byProfile = benchmark.byMetric.get(metric.id);
+    if (!byProfile) {
+      byProfile = new Map();
+      benchmark.byMetric.set(metric.id, byProfile);
+    }
+    // Match the first evidence entry for each cell, as Array.find did.
+    if (!byProfile.has(model.profileId)) {
+      byProfile.set(model.profileId, item);
+    }
+  }
+
   return benchmarkIds.flatMap((benchmarkId) => {
-    const metrics = evidence.filter(
-      (e) =>
-        e.benchmarkId === benchmarkId && e.model.profileId === profiles[0]?.id,
-    );
+    const benchmark = byBenchmark.get(benchmarkId);
+    if (!benchmark) return [];
+    const { metrics, byMetric } = benchmark;
     return metrics.map((metric) => {
-      const cells = profiles.map((p) =>
-        evidence.find(
-          (e) =>
-            e.benchmarkId === benchmarkId &&
-            e.metric.id === metric.metric.id &&
-            e.model.profileId === p.id,
-        )!,
-      );
+      const byProfile = byMetric.get(metric.metric.id)!;
+      const cells = profiles.map(({ id }) => byProfile.get(id)!);
       return {
         key: `${benchmarkId}:${metric.metric.id}`,
         label: `${getBenchmarkDisplayName(benchmarkId, metric)}${
@@ -142,10 +175,7 @@ export function CommonBenchmarkTable({
                             href={cell.provenance.sourceUrl}
                             target="_blank"
                             rel="noreferrer"
-                            title={`${getSourceDisplayName(cell.sourceId)} · original score ${new Intl.NumberFormat(
-                              'en',
-                              { maximumFractionDigits: 4 },
-                            ).format(cell.rawScore)} ${cell.metric.unit}${
+                            title={`${getSourceDisplayName(cell.sourceId)} · original score ${rawScoreFormatter.format(cell.rawScore)} ${cell.metric.unit}${
                               cell.benchmarkVersion
                                 ? ` · ${cell.benchmarkVersion}`
                                 : ''

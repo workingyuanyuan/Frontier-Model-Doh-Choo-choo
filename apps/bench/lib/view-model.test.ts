@@ -13,6 +13,7 @@ import {
   getPartialCoverageRows,
   getRepresentativeRows,
   isMainEligibleRow,
+  mainScreenProduct,
   buildAdvancedCostModelOptions,
   buildAdvancedCostSeries,
   buildProfileCostCurve,
@@ -301,6 +302,68 @@ describe('leaderboard view model', () => {
     expect(
       isMainEligibleRow(productFixture, incompleteDimension, displaySet),
     ).toBe(false);
+  });
+
+  it('keeps only eligible preset rows and scopes costs by profile and evidence by model', () => {
+    const [complete, incompleteDimension, missingCell, noEvidence] =
+      productFixture.leaderboard;
+    const example = productFixture.evidence.find(
+      ({ benchmarkId }) => benchmarkId === 'frontiermath',
+    )!;
+    const product = {
+      ...productFixture,
+      activePreset: {
+        ...productFixture.activePreset,
+        benchmarkIds: [...displaySet.benchmarkIds],
+      },
+      leaderboard: [noEvidence!, missingCell!, complete!, incompleteDimension!],
+      costs: [
+        ...productFixture.costs,
+        {
+          ...productFixture.costs[0]!,
+          modelId: missingCell!.modelId,
+          profileId: missingCell!.profileId,
+        },
+      ],
+      evidence: [
+        ...productFixture.evidence,
+        {
+          ...example,
+          id: 'excluded-cell',
+          inclusion: 'EXCLUDED' as const,
+          model: { ...example.model, profileId: missingCell!.profileId },
+        },
+        {
+          ...example,
+          id: 'missing-score',
+          normalizedScore: null,
+          model: { ...example.model, profileId: missingCell!.profileId },
+        },
+      ],
+    };
+    const result = mainScreenProduct(product);
+    expect(result.leaderboard).toEqual([complete]);
+    expect(result.profiles.map(({ id }) => id)).toEqual([complete!.profileId]);
+    expect(result.frontier.map(({ modelId }) => modelId)).toEqual([
+      complete!.modelId,
+    ]);
+    expect(result.costs).toEqual(
+      product.costs.filter(
+        ({ profileId }) => profileId === complete!.profileId,
+      ),
+    );
+    expect(result.evidence).toEqual(
+      product.evidence.filter(
+        ({ model }) => model.canonicalModelId === complete!.modelId,
+      ),
+    );
+
+    expect(
+      mainScreenProduct({
+        ...product,
+        activePreset: { ...product.activePreset, benchmarkIds: [] },
+      }).leaderboard,
+    ).toEqual([noEvidence, missingCell, complete]);
   });
 
   it('formats Product Profile identity from effort only', () => {
