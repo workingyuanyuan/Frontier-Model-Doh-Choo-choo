@@ -1,7 +1,8 @@
-import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { format } from 'prettier';
+import { readJson } from './node-utils.js';
 import {
   AA_FRONTIER_POLICY,
   bestAaRowsByModel,
@@ -36,7 +37,6 @@ import {
   type BenchmarkQualityPolicy,
   type CandidateResult,
   type ModelCatalog,
-  type ProfilePolicy,
 } from './index.js';
 
 /** Thrown when a set of profiles shares no scoring-eligible test after the quality rules. */
@@ -562,21 +562,23 @@ export interface FrontierSetInput {
   identityReview: IdentityReview;
 }
 
-const readMapping = async (root: string, name: string): Promise<unknown> =>
-  JSON.parse(await readFile(join(root, 'data/mappings', name), 'utf8'));
-
-/** Whitelisted source candidates with the catalog and profile policy, before any mapping. */
-async function loadWorkspaceSources(repositoryRoot: string): Promise<{
-  sourceCandidates: CandidateResult[];
-  catalog: ModelCatalog;
-  profilePolicy: ProfilePolicy;
-}> {
+/** The saved inputs, plus what the product build needs before profiles are applied. */
+export async function loadFrontierSetInput(
+  repositoryRoot: string,
+  beforeRead?: (path: string) => Promise<void>,
+) {
   const root = resolve(repositoryRoot);
+  const readInput = async (path: string) => {
+    if (beforeRead) await beforeRead(path);
+    return readJson(path);
+  };
+  const readMapping = (name: string) =>
+    readInput(join(root, 'data/mappings', name));
   const whitelist = new Set(
-    SourcesConfigSchema.parse(await readMapping(root, 'sources.json'))
-      .whitelist,
+    SourcesConfigSchema.parse(await readMapping('sources.json')).whitelist,
   );
   const sourceRoot = join(root, 'data/sources');
+  if (beforeRead) await beforeRead(sourceRoot);
   const sourceIds = (await readdir(sourceRoot, { withFileTypes: true }))
     .filter((entry) => entry.isDirectory() && whitelist.has(entry.name))
     .map(({ name }) => name)
@@ -585,35 +587,24 @@ async function loadWorkspaceSources(repositoryRoot: string): Promise<{
   for (const sourceId of sourceIds) {
     sourceCandidates.push(
       ...CandidateResultSchema.array().parse(
-        JSON.parse(
-          await readFile(join(sourceRoot, sourceId, 'candidates.json'), 'utf8'),
-        ),
+        await readInput(join(sourceRoot, sourceId, 'candidates.json')),
       ),
     );
   }
-  return {
-    sourceCandidates,
-    catalog: ModelCatalogSchema.parse(await readMapping(root, 'models.json')),
-    profilePolicy: ProfilePolicySchema.parse(
-      await readMapping(root, 'profile-policy.json'),
-    ),
-  };
-}
-
-/** The saved inputs, plus what the product build needs before profiles are applied. */
-export async function loadFrontierSetInput(root: string) {
-  const { sourceCandidates, catalog, profilePolicy } =
-    await loadWorkspaceSources(root);
+  const catalog = ModelCatalogSchema.parse(await readMapping('models.json'));
+  const profilePolicy = ProfilePolicySchema.parse(
+    await readMapping('profile-policy.json'),
+  );
   const quality = BenchmarkQualityPolicySchema.parse(
-    await readMapping(root, 'benchmark-quality-v2.json'),
+    await readMapping('benchmark-quality-v2.json'),
   );
   const mapping = BenchmarkDimensionMappingSchema.parse(
-    await readMapping(root, 'benchmarks-v2.json'),
+    await readMapping('benchmarks-v2.json'),
   );
   const resolvedCandidates = resolveFrontierIdentities(
     sourceCandidates,
     FrontierIdentitiesSchema.parse(
-      await readMapping(root, 'frontier-identities.json'),
+      await readMapping('frontier-identities.json'),
     ),
   );
   const candidates = applyProductProfilePolicy(
@@ -622,7 +613,7 @@ export async function loadFrontierSetInput(root: string) {
     getComparisonOnlyBenchmarkIds(mapping),
   );
   const identityReview = IdentityReviewSchema.parse(
-    await readMapping(root, 'identity-review.json'),
+    await readMapping('identity-review.json'),
   );
   return {
     candidates,

@@ -24,6 +24,10 @@ import {
 } from './generate-frontier-set.js';
 
 type FrontierSetResult = Awaited<ReturnType<typeof computeFrontierSet>>;
+type PreparedFrontier = {
+  input: Awaited<ReturnType<typeof loadFrontierSetInput>>;
+  result: FrontierSetResult;
+};
 
 /**
  * Computes the frontier set and the product from the saved sources and
@@ -32,6 +36,7 @@ type FrontierSetResult = Awaited<ReturnType<typeof computeFrontierSet>>;
 const computeWorkspace = async (
   repositoryRoot: string,
   generatedAt: string,
+  preparedFrontier?: PreparedFrontier,
 ): Promise<{ frontier: FrontierSetResult; product: ProductVersion | null }> => {
   const dataRoot = join(resolve(repositoryRoot), 'data');
   const sourcesConfig = SourcesConfigSchema.parse(
@@ -77,7 +82,9 @@ const computeWorkspace = async (
     sourceSnapshotIds.push(`${manifest.sourceId}:${manifest.lastVerifiedAt}`);
   }
 
-  const frontierInput = await loadFrontierSetInput(resolve(repositoryRoot));
+  const frontierInput =
+    preparedFrontier?.input ??
+    (await loadFrontierSetInput(resolve(repositoryRoot)));
   const {
     candidates,
     catalog,
@@ -117,9 +124,11 @@ const computeWorkspace = async (
     );
   }
 
-  // Recompute from saved captures on every build. A needs-review audit fails
-  // the build instead of publishing an older successful frontier artifact.
-  const frontier = await computeFrontierSet(repositoryRoot, frontierInput);
+  // Use the frontier computed from these saved inputs. A needs-review audit
+  // fails the build instead of publishing an older successful artifact.
+  const frontier =
+    preparedFrontier?.result ??
+    (await computeFrontierSet(repositoryRoot, frontierInput));
   if (frontier.status !== 'selected') return { frontier, product: null };
   const { artifact } = frontier;
   const displaySet = {
@@ -196,10 +205,12 @@ const computeWorkspace = async (
 export const buildWorkspaceProduct = async (
   repositoryRoot: string,
   generatedAt: string,
+  preparedFrontier?: PreparedFrontier,
 ): Promise<ProductVersion> => {
   const { frontier, product } = await computeWorkspace(
     repositoryRoot,
     generatedAt,
+    preparedFrontier,
   );
   if (frontier.status !== 'selected' || product === null) throw frontier.error;
   return product;
