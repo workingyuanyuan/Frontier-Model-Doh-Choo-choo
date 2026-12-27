@@ -286,15 +286,19 @@ const safeRelative = (path: string): string => {
   }
   return path;
 };
-const inside = (root: string, path: string): string => {
+const inside = (
+  root: string,
+  path: string,
+  canonicalPath: (path: string) => string = realpathSync,
+): string => {
   const target = resolve(root, safeRelative(path));
   if (!target.startsWith(`${resolve(root)}${sep}`))
     throw new Error(`Path escapes root: ${path}`);
   // Existing symlinks must not redirect reads or writes beyond the configured root.
   let ancestor = target;
   while (!existsSync(ancestor)) ancestor = dirname(ancestor);
-  const actual = realpathSync(ancestor);
-  const actualRoot = realpathSync(root);
+  const actual = canonicalPath(ancestor);
+  const actualRoot = canonicalPath(root);
   if (actual !== actualRoot && !actual.startsWith(`${actualRoot}${sep}`))
     throw new Error(`Path escapes root through a symlink: ${path}`);
   return target;
@@ -1240,7 +1244,9 @@ export class EvidenceStore {
       let unknown = 0;
       for (const blob of blobs) {
         try {
-          const path = inside(this.root, blob.path);
+          // Resolve both paths afresh for each blob, using the native resolver
+          // to avoid a JavaScript walk of every path component.
+          const path = inside(this.root, blob.path, realpathSync.native);
           if (!existsSync(path)) {
             unknown++;
             issues.push({

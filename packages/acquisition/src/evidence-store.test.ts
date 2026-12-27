@@ -1,11 +1,13 @@
 import { createHash } from 'node:crypto';
 import {
   copyFileSync,
+  linkSync,
   mkdtempSync,
   mkdirSync,
   readFileSync,
   renameSync,
   rmSync,
+  symlinkSync,
   writeFileSync,
   existsSync,
 } from 'node:fs';
@@ -856,6 +858,61 @@ describe('EvidenceStore', () => {
       expect.objectContaining({ kind: 'corrupt-snapshot' }),
     );
   });
+
+  it.each(['file', 'directory'] as const)(
+    'rechecks a retargeted %s symlink even when the cached blob inode matches',
+    (kind) => {
+      const database = store();
+      const captured = record(database.root);
+      database.recordCapture(captured);
+      const blob = join(database.root, captured.artifactPath);
+      const alias = kind === 'file' ? blob : dirname(blob);
+      const inside = `${alias}.original`;
+      const outsideRoot = root();
+      const outsideBlob = join(outsideRoot, captured.artifactPath);
+      const outside = kind === 'file' ? outsideBlob : dirname(outsideBlob);
+      mkdirSync(dirname(outsideBlob), { recursive: true });
+      // Both targets resolve to the same file signature, even after the swap.
+      linkSync(blob, outsideBlob);
+      renameSync(alias, inside);
+      symlinkSync(inside, alias, kind === 'file' ? 'file' : 'dir');
+      const options = { cache: true };
+      expect(database.verify(options)).toMatchObject({
+        ok: true,
+        mode: 'full',
+      });
+      expect(database.verify(options)).toMatchObject({
+        ok: true,
+        mode: 'incremental',
+      });
+
+      rmSync(alias);
+      symlinkSync(outside, alias, kind === 'file' ? 'file' : 'dir');
+      const invalid = {
+        kind: 'invalid-path',
+        path: captured.artifactPath,
+        message: `Error: Path escapes root through a symlink: ${captured.artifactPath}`,
+      };
+      expect(database.verify(options)).toMatchObject({
+        ok: false,
+        mode: 'incremental',
+        unknown: 0,
+        issues: [invalid],
+      });
+
+      // A missing leaf still requires checking the existing ancestor.
+      rmSync(outsideBlob);
+      expect(database.verify()).toMatchObject(
+        kind === 'directory'
+          ? { ok: false, unknown: 0, issues: [invalid] }
+          : {
+              ok: false,
+              unknown: 1,
+              issues: [{ kind: 'missing-blob', path: captured.artifactPath }],
+            },
+      );
+    },
+  );
 
   it('cached verify cannot be blinded by resetting change counters', () => {
     const database = store();
