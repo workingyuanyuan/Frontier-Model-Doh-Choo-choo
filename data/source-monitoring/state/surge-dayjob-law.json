@@ -97,7 +97,7 @@
       "version": null
     }
   ],
-  "checkedAt": "2026-12-23T06:56:45.929Z",
+  "checkedAt": "2026-12-27T13:38:56.246Z",
   "evidence": {
     "artifactPath": "artifacts/sha256/21/21fbf12541f444882b5d34ed22d1746733ec69043dfa0a1b71458355dbb7b6cd.html",
     "byteLength": 1431462,
@@ -109,7 +109,7 @@
     },
     "method": "DOM",
     "requestUrl": "https://surgehq.ai/benchmarks",
-    "retrievedAt": "2026-12-23T06:56:45.929Z",
+    "retrievedAt": "2026-12-27T13:38:56.246Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:21fbf12541f444882b5d34ed22d1746733ec69043dfa0a1b71458355dbb7b6cd",
     "sourceId": "surge-dayjob-law"
@@ -232,7 +232,7 @@
         "versions": ["(unknown)"]
       }
     ],
-    "observedAt": "2026-12-23T06:56:45.588Z",
+    "observedAt": "2026-12-27T13:38:54.887Z",
     "sourceId": "surge-dayjob-law"
   }
 }

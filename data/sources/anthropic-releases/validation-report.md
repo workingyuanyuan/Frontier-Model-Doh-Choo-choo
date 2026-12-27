@@ -1,7 +1,7 @@
 # Anthropic release-page acquisition validation
 
 - Source: <https://www.anthropic.com/claude-opus-5-5> (published 2026-09-22).
-- Evidence: `sha256:9ffd675ec73e3f4f2589dfb2377331ed39dede695b0ee3473888d6624848e288`
+- Evidence: `sha256:46309d1a810e22fb9a00d0cb52447d62d3cd7b52cb437b08cc6325ac12cee9d1`
 - Selected RSC charts: `tuskchartfrontiercode` (25 rows); `tuskchartcursorbench` (20 rows).
 - Each selected chart has the expected benchmark/version marker and complete Low, Med, High, Xhigh, and Max rows for every extracted series.
 - The plotted y coordinate is retained as a percent score. The x coordinate is materialized as USD per task; the captured xAxis label specifies Cost per task (USD, log scale). Costs retain the score row identity and exclusions.
@@ -13,7 +13,7 @@
 # Anthropic expanded release acquisition
 
 - Source: <https://www.anthropic.com/claude-sonnet-5-5>.
-- Evidence: `sha256:701e54277d04a19aed3bb0b08ad1e5740d6862730f09e1997b6d12032d121e92`.
+- Evidence: `sha256:a70eca88d2651e53ff18351755eadce1b42357dfda244940b2022920437bf6d0`.
 - Selected charts: 5767a19c590d (20 rows); d41fb6b3ae01 (20 rows); 5270a8faea1f (20 rows).
 - Included: 40; excluded: 20.
 - Explicit effort labels, tools configuration, chart score units, task-cost units, and source notes are retained in provenance.
@@ -23,7 +23,7 @@
 # Anthropic expanded release acquisition
 
 - Source: <https://www.anthropic.com/claude-fable-and-mythos-5-1>.
-- Evidence: `sha256:bdf38a379112abc9ef31b41f127827d29f28ac942959daf6113c68f6e009c65a`.
+- Evidence: `sha256:de8d266a9ab36642bd47afe0f4c34142cf02ca7bfe1722faa335a1a43b45ff99`.
 - Selected charts: lc2chart (20 rows).
 - Included: 0; excluded: 20.
 - Explicit effort labels, tools configuration, chart score units, task-cost units, and source notes are retained in provenance.
@@ -33,7 +33,7 @@
 # Claude Opus 5 release review
 
 - Source: <https://www.anthropic.com/news/claude-opus-5>.
-- Evidence: `sha256:0f25e94954dc0e809845d4d1276fd8f8ecc7ac619e6bf92aea37ba490e8c518e`.
+- Evidence: `sha256:6b5dbe84c23ebaa41777d41d10a5815991c1e550724fe6c3716724661c6f8e81`.
 - Benchmark comparisons are raster images without exact embedded chart coordinates; research findings and quarantine are recorded in docs/research/anthropic-release-expansion.md.
 - Frontier-Bench v0.1 uses mini-SWE-agent, GKE, mean reward over five attempts, and Opus 4.8 fallback for Opus 5/Fable 5.
 
@@ -42,7 +42,7 @@
 - Matched: 69
 - Vendor preview rows absent from reference: 15
 - Excluded: 41
-- Cursor's live chart now shows CursorBench 4.1 (sha256:e6beaa9c9aa9404441b2d9e2fcdadaff1248199e0cf0bc181a2a8c89d31b294d, retrieved 2026-12-23T06:56:31.780Z). CursorBench 4.0 rows are cross-checked against the last reviewed 4.0 capture (sha256:b408dbffdabb64f17648ddb4e6b1cae2a0765f8010bd80924a3ae20b853dff8a, retrieved 2026-11-18T04:58:48.889Z).
+- Cursor's live chart now shows CursorBench 4.1 (sha256:5834ba9f6a0cc790be7c166f64ee74d770f251b4914e56fdf8a50ad82fddb960, retrieved 2026-12-27T13:39:02.254Z). CursorBench 4.0 rows are cross-checked against the last reviewed 4.0 capture (sha256:b408dbffdabb64f17648ddb4e6b1cae2a0765f8010bd80924a3ae20b853dff8a, retrieved 2026-11-18T04:58:48.889Z).
 - Per-row references and rounding decisions: [cross-checks.json](cross-checks.json).
 - Research: [vendor release review](../../../docs/refresh/2026-10-02-vendor-releases.md).
 

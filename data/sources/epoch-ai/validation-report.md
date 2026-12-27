@@ -1,6 +1,6 @@
 # Epoch AI acquisition validation
 
-- Retrieved at: 2026-12-26T12:14:09.810Z
+- Retrieved at: 2026-12-27T13:38:23.276Z
 - Export: https://epoch.ai/data/benchmark_data.zip
 - Live comparison channel: https://epoch.ai/data/benchmarks.csv
 - Page: https://epoch.ai/benchmarks/use-this-data
@@ -63,7 +63,7 @@ model versions that disappear are listed below against the previous snapshot.
 
 | Live-only task | Benchmark ID | Previous rows | Rows | Retained | Removed versions |
 |---|---|---:|---:|---:|---:|
-| EBR-bench (before practice) | `ebr-bench-before-practice` | 30 | 32 | 0 | 0 |
+| EBR-bench (before practice) | `ebr-bench-before-practice` | 32 | 32 | 0 | 0 |
 
 - Every previous live-only task row is still published.
 
@@ -97,8 +97,8 @@ benchmark ID or dimension mapping. Adopting one is a user decision
 
 | Check | Previous | Refreshed | Delta |
 |---|---:|---:|---:|
-| CandidateResults | 2135 | 2140 | +5 |
-| Epoch Capabilities Index rows | 289 | 292 | +3 |
+| CandidateResults | 2140 | 2140 | +0 |
+| Epoch Capabilities Index rows | 292 | 292 | +0 |
 | Rows without a canonical identity | 1090 | 1090 | +0 |
 
 Previous content-addressed artifacts remain preserved; this report compares the prior tracked snapshot with the refreshed snapshot.

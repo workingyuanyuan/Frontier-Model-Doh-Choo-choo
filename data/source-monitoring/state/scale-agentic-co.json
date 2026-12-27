@@ -1,6 +1,6 @@
 {
   "catalog": null,
-  "checkedAt": "2026-12-26T12:16:41.058Z",
+  "checkedAt": "2026-12-27T13:38:53.765Z",
   "evidence": null,
   "schemaVersion": "source-monitor-state-v1",
   "snapshot": {
@@ -71,7 +71,7 @@
         "versions": ["(unknown)"]
       }
     ],
-    "observedAt": "2026-12-26T12:16:40.182Z",
+    "observedAt": "2026-12-27T13:38:52.978Z",
     "sourceId": "scale-agentic-co"
   }
 }

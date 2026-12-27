@@ -5,7 +5,7 @@
     "benchmarkVersion": "v1.1",
     "evidenceIds": [
       "sha256:91f034631f2c1fe4aaf0d04ba600cdc7d85a3a722f2685390b87ff8f50ca9869",
-      "sha256:1ed730072abb25aea17c97f225d433d09a81033c7e6b5281f0bc10a1c7ee49aa"
+      "sha256:cf99361ad7c81ac475e448a120a3a52e5b331b61eb00d77f85005f3b3ca974a2"
     ],
     "exclusionReason": null,
     "id": "aa-deeprsi:deeprsi-v1-1:claude-opus-5-6-max-default-fallback",
@@ -22,7 +22,7 @@
       "rawName": "Claude Opus 5.6 (Max, Default Fallback)"
     },
     "normalizedScore": 99.65965226315828,
-    "observedAt": "2026-12-26T12:17:39.488Z",
+    "observedAt": "2026-12-27T13:39:11.552Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -59,7 +59,7 @@
         "method": "NEXT_RSC"
       },
       "visibleElo": {
-        "evidenceId": "sha256:1ed730072abb25aea17c97f225d433d09a81033c7e6b5281f0bc10a1c7ee49aa",
+        "evidenceId": "sha256:cf99361ad7c81ac475e448a120a3a52e5b331b61eb00d77f85005f3b3ca974a2",
         "locator": "#deeprsi-leaderboard headline bar chart rows[0].elo (rounded)",
         "method": "DOM"
       }
@@ -77,7 +77,7 @@
     "benchmarkVersion": "v1.1",
     "evidenceIds": [
       "sha256:91f034631f2c1fe4aaf0d04ba600cdc7d85a3a722f2685390b87ff8f50ca9869",
-      "sha256:1ed730072abb25aea17c97f225d433d09a81033c7e6b5281f0bc10a1c7ee49aa"
+      "sha256:cf99361ad7c81ac475e448a120a3a52e5b331b61eb00d77f85005f3b3ca974a2"
     ],
     "exclusionReason": null,
     "id": "aa-deeprsi:deeprsi-v1-1:gpt-6-3-astra-max",
@@ -94,7 +94,7 @@
       "rawName": "GPT-6.3 Astra (Max)"
     },
     "normalizedScore": 98.97504545251402,
-    "observedAt": "2026-12-26T12:17:39.488Z",
+    "observedAt": "2026-12-27T13:39:11.552Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -131,7 +131,7 @@
         "method": "NEXT_RSC"
       },
       "visibleElo": {
-        "evidenceId": "sha256:1ed730072abb25aea17c97f225d433d09a81033c7e6b5281f0bc10a1c7ee49aa",
+        "evidenceId": "sha256:cf99361ad7c81ac475e448a120a3a52e5b331b61eb00d77f85005f3b3ca974a2",
         "locator": "#deeprsi-leaderboard headline bar chart rows[1].elo (rounded)",
         "method": "DOM"
       }
@@ -149,7 +149,7 @@
     "benchmarkVersion": "v1.1",
     "evidenceIds": [
       "sha256:91f034631f2c1fe4aaf0d04ba600cdc7d85a3a722f2685390b87ff8f50ca9869",
-      "sha256:1ed730072abb25aea17c97f225d433d09a81033c7e6b5281f0bc10a1c7ee49aa"
+      "sha256:cf99361ad7c81ac475e448a120a3a52e5b331b61eb00d77f85005f3b3ca974a2"
     ],
     "exclusionReason": null,
     "id": "aa-deeprsi:deeprsi-v1-1:claude-opus-5-5-max-default-fallback",
@@ -166,7 +166,7 @@
       "rawName": "Claude Opus 5.5 (Max, Default Fallback)"
     },
     "normalizedScore": 98.18820849417502,
-    "observedAt": "2026-12-26T12:17:39.488Z",
+    "observedAt": "2026-12-27T13:39:11.552Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -203,7 +203,7 @@
         "method": "NEXT_RSC"
       },
       "visibleElo": {
-        "evidenceId": "sha256:1ed730072abb25aea17c97f225d433d09a81033c7e6b5281f0bc10a1c7ee49aa",
+        "evidenceId": "sha256:cf99361ad7c81ac475e448a120a3a52e5b331b61eb00d77f85005f3b3ca974a2",
         "locator": "#deeprsi-leaderboard headline bar chart rows[2].elo (rounded)",
         "method": "DOM"
       }
@@ -221,7 +221,7 @@
     "benchmarkVersion": "v1.1",
     "evidenceIds": [
       "sha256:91f034631f2c1fe4aaf0d04ba600cdc7d85a3a722f2685390b87ff8f50ca9869",
-      "sha256:1ed730072abb25aea17c97f225d433d09a81033c7e6b5281f0bc10a1c7ee49aa"
+      "sha256:cf99361ad7c81ac475e448a120a3a52e5b331b61eb00d77f85005f3b3ca974a2"
     ],
     "exclusionReason": null,
     "id": "aa-deeprsi:deeprsi-v1-1:claude-fable-5-2-max-default-fallback",
@@ -238,7 +238,7 @@
       "rawName": "Claude Fable 5.2 (Max, Default Fallback)"
     },
     "normalizedScore": 98.15453295676129,
-    "observedAt": "2026-12-26T12:17:39.488Z",
+    "observedAt": "2026-12-27T13:39:11.552Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -275,7 +275,7 @@
         "method": "NEXT_RSC"
       },
       "visibleElo": {
-        "evidenceId": "sha256:1ed730072abb25aea17c97f225d433d09a81033c7e6b5281f0bc10a1c7ee49aa",
+        "evidenceId": "sha256:cf99361ad7c81ac475e448a120a3a52e5b331b61eb00d77f85005f3b3ca974a2",
         "locator": "#deeprsi-leaderboard headline bar chart rows[3].elo (rounded)",
         "method": "DOM"
       }
@@ -293,7 +293,7 @@
     "benchmarkVersion": "v1.1",
     "evidenceIds": [
       "sha256:91f034631f2c1fe4aaf0d04ba600cdc7d85a3a722f2685390b87ff8f50ca9869",
-      "sha256:1ed730072abb25aea17c97f225d433d09a81033c7e6b5281f0bc10a1c7ee49aa"
+      "sha256:cf99361ad7c81ac475e448a120a3a52e5b331b61eb00d77f85005f3b3ca974a2"
     ],
     "exclusionReason": null,
     "id": "aa-deeprsi:deeprsi-v1-1:gemini-4-carbon-high",
@@ -310,7 +310,7 @@
       "rawName": "Gemini 4 Carbon (High)"
     },
     "normalizedScore": 97.6660801427883,
-    "observedAt": "2026-12-26T12:17:39.488Z",
+    "observedAt": "2026-12-27T13:39:11.552Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -347,7 +347,7 @@
         "method": "NEXT_RSC"
       },
       "visibleElo": {
-        "evidenceId": "sha256:1ed730072abb25aea17c97f225d433d09a81033c7e6b5281f0bc10a1c7ee49aa",
+        "evidenceId": "sha256:cf99361ad7c81ac475e448a120a3a52e5b331b61eb00d77f85005f3b3ca974a2",
         "locator": "#deeprsi-leaderboard headline bar chart rows[4].elo (rounded)",
         "method": "DOM"
       }
@@ -365,7 +365,7 @@
     "benchmarkVersion": "v1.1",
     "evidenceIds": [
       "sha256:91f034631f2c1fe4aaf0d04ba600cdc7d85a3a722f2685390b87ff8f50ca9869",
-      "sha256:1ed730072abb25aea17c97f225d433d09a81033c7e6b5281f0bc10a1c7ee49aa"
+      "sha256:cf99361ad7c81ac475e448a120a3a52e5b331b61eb00d77f85005f3b3ca974a2"
     ],
     "exclusionReason": null,
     "id": "aa-deeprsi:deeprsi-v1-1:gemini-4-neon-xhigh",
@@ -382,7 +382,7 @@
       "rawName": "Gemini 4 Neon (Xhigh)"
     },
     "normalizedScore": 97.58172778925012,
-    "observedAt": "2026-12-26T12:17:39.488Z",
+    "observedAt": "2026-12-27T13:39:11.552Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -419,7 +419,7 @@
         "method": "NEXT_RSC"
       },
       "visibleElo": {
-        "evidenceId": "sha256:1ed730072abb25aea17c97f225d433d09a81033c7e6b5281f0bc10a1c7ee49aa",
+        "evidenceId": "sha256:cf99361ad7c81ac475e448a120a3a52e5b331b61eb00d77f85005f3b3ca974a2",
         "locator": "#deeprsi-leaderboard headline bar chart rows[5].elo (rounded)",
         "method": "DOM"
       }
@@ -437,7 +437,7 @@
     "benchmarkVersion": "v1.1",
     "evidenceIds": [
       "sha256:91f034631f2c1fe4aaf0d04ba600cdc7d85a3a722f2685390b87ff8f50ca9869",
-      "sha256:1ed730072abb25aea17c97f225d433d09a81033c7e6b5281f0bc10a1c7ee49aa"
+      "sha256:cf99361ad7c81ac475e448a120a3a52e5b331b61eb00d77f85005f3b3ca974a2"
     ],
     "exclusionReason": null,
     "id": "aa-deeprsi:deeprsi-v1-1:gpt-6-2-sol-max",
@@ -454,7 +454,7 @@
       "rawName": "GPT-6.2 Sol (Max)"
     },
     "normalizedScore": 96.38659046939256,
-    "observedAt": "2026-12-26T12:17:39.488Z",
+    "observedAt": "2026-12-27T13:39:11.552Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -491,7 +491,7 @@
         "method": "NEXT_RSC"
       },
       "visibleElo": {
-        "evidenceId": "sha256:1ed730072abb25aea17c97f225d433d09a81033c7e6b5281f0bc10a1c7ee49aa",
+        "evidenceId": "sha256:cf99361ad7c81ac475e448a120a3a52e5b331b61eb00d77f85005f3b3ca974a2",
         "locator": "#deeprsi-leaderboard headline bar chart rows[6].elo (rounded)",
         "method": "DOM"
       }
@@ -509,7 +509,7 @@
     "benchmarkVersion": "v1.1",
     "evidenceIds": [
       "sha256:91f034631f2c1fe4aaf0d04ba600cdc7d85a3a722f2685390b87ff8f50ca9869",
-      "sha256:1ed730072abb25aea17c97f225d433d09a81033c7e6b5281f0bc10a1c7ee49aa"
+      "sha256:cf99361ad7c81ac475e448a120a3a52e5b331b61eb00d77f85005f3b3ca974a2"
     ],
     "exclusionReason": null,
     "id": "aa-deeprsi:deeprsi-v1-1:muse-wonder-full-max",
@@ -526,7 +526,7 @@
       "rawName": "Muse Wonder Full (Max)"
     },
     "normalizedScore": 92.98647540917933,
-    "observedAt": "2026-12-26T12:17:39.488Z",
+    "observedAt": "2026-12-27T13:39:11.552Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -563,7 +563,7 @@
         "method": "NEXT_RSC"
       },
       "visibleElo": {
-        "evidenceId": "sha256:1ed730072abb25aea17c97f225d433d09a81033c7e6b5281f0bc10a1c7ee49aa",
+        "evidenceId": "sha256:cf99361ad7c81ac475e448a120a3a52e5b331b61eb00d77f85005f3b3ca974a2",
         "locator": "#deeprsi-leaderboard headline bar chart rows[7].elo (rounded)",
         "method": "DOM"
       }
@@ -581,7 +581,7 @@
     "benchmarkVersion": "v1.1",
     "evidenceIds": [
       "sha256:91f034631f2c1fe4aaf0d04ba600cdc7d85a3a722f2685390b87ff8f50ca9869",
-      "sha256:1ed730072abb25aea17c97f225d433d09a81033c7e6b5281f0bc10a1c7ee49aa"
+      "sha256:cf99361ad7c81ac475e448a120a3a52e5b331b61eb00d77f85005f3b3ca974a2"
     ],
     "exclusionReason": null,
     "id": "aa-deeprsi:deeprsi-v1-1:minimax-m4-max",
@@ -598,7 +598,7 @@
       "rawName": "MiniMax-M4 (Max)"
     },
     "normalizedScore": 91.4531188184472,
-    "observedAt": "2026-12-26T12:17:39.488Z",
+    "observedAt": "2026-12-27T13:39:11.552Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -635,7 +635,7 @@
         "method": "NEXT_RSC"
       },
       "visibleElo": {
-        "evidenceId": "sha256:1ed730072abb25aea17c97f225d433d09a81033c7e6b5281f0bc10a1c7ee49aa",
+        "evidenceId": "sha256:cf99361ad7c81ac475e448a120a3a52e5b331b61eb00d77f85005f3b3ca974a2",
         "locator": "#deeprsi-leaderboard headline bar chart rows[8].elo (rounded)",
         "method": "DOM"
       }
@@ -653,7 +653,7 @@
     "benchmarkVersion": "v1.1",
     "evidenceIds": [
       "sha256:91f034631f2c1fe4aaf0d04ba600cdc7d85a3a722f2685390b87ff8f50ca9869",
-      "sha256:1ed730072abb25aea17c97f225d433d09a81033c7e6b5281f0bc10a1c7ee49aa"
+      "sha256:cf99361ad7c81ac475e448a120a3a52e5b331b61eb00d77f85005f3b3ca974a2"
     ],
     "exclusionReason": null,
     "id": "aa-deeprsi:deeprsi-v1-1:deepseek-v4-1-flash-1214-max",
@@ -670,7 +670,7 @@
       "rawName": "DeepSeek V4.1 Flash 1214 (Max)"
     },
     "normalizedScore": 82.72664732410321,
-    "observedAt": "2026-12-26T12:17:39.488Z",
+    "observedAt": "2026-12-27T13:39:11.552Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -707,7 +707,7 @@
         "method": "NEXT_RSC"
       },
       "visibleElo": {
-        "evidenceId": "sha256:1ed730072abb25aea17c97f225d433d09a81033c7e6b5281f0bc10a1c7ee49aa",
+        "evidenceId": "sha256:cf99361ad7c81ac475e448a120a3a52e5b331b61eb00d77f85005f3b3ca974a2",
         "locator": "#deeprsi-leaderboard headline bar chart rows[9].elo (rounded)",
         "method": "DOM"
       }
@@ -725,7 +725,7 @@
     "benchmarkVersion": "v1.1",
     "evidenceIds": [
       "sha256:91f034631f2c1fe4aaf0d04ba600cdc7d85a3a722f2685390b87ff8f50ca9869",
-      "sha256:1ed730072abb25aea17c97f225d433d09a81033c7e6b5281f0bc10a1c7ee49aa"
+      "sha256:cf99361ad7c81ac475e448a120a3a52e5b331b61eb00d77f85005f3b3ca974a2"
     ],
     "exclusionReason": null,
     "id": "aa-deeprsi:deeprsi-v1-1:kimi-k3-1-pro-max",
@@ -742,7 +742,7 @@
       "rawName": "Kimi K3.1 Pro (Max)"
     },
     "normalizedScore": 80.89088866970009,
-    "observedAt": "2026-12-26T12:17:39.488Z",
+    "observedAt": "2026-12-27T13:39:11.552Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -779,7 +779,7 @@
         "method": "NEXT_RSC"
       },
       "visibleElo": {
-        "evidenceId": "sha256:1ed730072abb25aea17c97f225d433d09a81033c7e6b5281f0bc10a1c7ee49aa",
+        "evidenceId": "sha256:cf99361ad7c81ac475e448a120a3a52e5b331b61eb00d77f85005f3b3ca974a2",
         "locator": "#deeprsi-leaderboard headline bar chart rows[10].elo (rounded)",
         "method": "DOM"
       }

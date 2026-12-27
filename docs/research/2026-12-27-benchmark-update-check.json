@@ -1,0 +1,3169 @@
+{
+  "date": "2026-12-27",
+  "previousRun": "docs/research/2026-12-26-benchmark-update-check.json",
+  "baselineCommit": "8aa03332a7ae587d3a68911c41bc5e228b0487c6",
+  "baselineVersion": "sha256:114f3d795a591e1786cffecef494270885be9028e275d44da7e8cae6864a257a",
+  "artifacts": "artifacts/research/2026-12-27-benchmark-check",
+  "changes": [
+    {
+      "sourceId": "aa-deeprsi",
+      "file": "evidence-index.json",
+      "added": 0,
+      "removed": 0,
+      "changed": 1,
+      "examples": [
+        "URL, method, media type, capture group or metadata"
+      ]
+    },
+    {
+      "sourceId": "artificial-analysis",
+      "file": "evidence-index.json",
+      "added": 0,
+      "removed": 0,
+      "changed": 1,
+      "examples": [
+        "URL, method, media type, capture group or metadata"
+      ]
+    },
+    {
+      "sourceId": "frontier-code",
+      "file": "manifest.json",
+      "added": 0,
+      "removed": 0,
+      "changed": 1,
+      "examples": [
+        "manifest fields other than lastVerifiedAt"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "group": "organizers",
+      "name": "scale-leaderboard.html",
+      "url": "https://scale.com/leaderboard",
+      "observedAt": "2026-12-27T13:41:28.375594+00:00",
+      "status": 200,
+      "finalUrl": "https://labs.scale.com/leaderboard",
+      "bytes": 318162,
+      "sha256": "efd88f19654393a86a1f72975fabdeba44c1dc4e456b33f41b2a7401a00bd924",
+      "priorSha256": "9b05d6999116ecf4fcb507b3a4f681622a2edabf34a87aad05aa503e13f3223e",
+      "byteMatch": false
+    },
+    {
+      "group": "organizers",
+      "name": "aa-vials-eval.html",
+      "url": "https://artificialanalysis.ai/evaluations/vials-aa",
+      "observedAt": "2026-12-27T13:41:28.377947+00:00",
+      "status": 200,
+      "finalUrl": "https://artificialanalysis.ai/evaluations/vials-aa",
+      "bytes": 544237,
+      "sha256": "3450566f5546ad9262a23e8cae51e89631f0671454e9dfd63b9a51c039e0d1d8",
+      "priorSha256": "3450566f5546ad9262a23e8cae51e89631f0671454e9dfd63b9a51c039e0d1d8",
+      "byteMatch": true
+    },
+    {
+      "group": "organizers",
+      "name": "aa-vials-article.html",
+      "url": "https://artificialanalysis.ai/articles/vials-aa",
+      "observedAt": "2026-12-27T13:41:28.378358+00:00",
+      "status": 200,
+      "finalUrl": "https://artificialanalysis.ai/articles/vials-aa",
+      "bytes": 383692,
+      "sha256": "2582e3392e1e3eadc79887e18e57b39bbba571f5c8508a940b438b63c3bebcad",
+      "priorSha256": "2582e3392e1e3eadc79887e18e57b39bbba571f5c8508a940b438b63c3bebcad",
+      "byteMatch": true
+    },
+    {
+      "group": "organizers",
+      "name": "aa-methodology.html",
+      "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+      "observedAt": "2026-12-27T13:41:28.378885+00:00",
+      "status": 200,
+      "finalUrl": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+      "bytes": 983386,
+      "sha256": "0429fc546a6d95a5f6f777572fc580904360369007908eeb75b5156b0c7dc7fd",
+      "priorSha256": "0429fc546a6d95a5f6f777572fc580904360369007908eeb75b5156b0c7dc7fd",
+      "byteMatch": true
+    },
+    {
+      "group": "organizers",
+      "name": "hf-vials.json",
+      "url": "https://huggingface.co/api/datasets/Handshake-AI-Research/VIALS",
+      "observedAt": "2026-12-27T13:41:28.379212+00:00",
+      "status": 200,
+      "finalUrl": "https://huggingface.co/api/datasets/handshake-ai-research/VIALS",
+      "bytes": 2466,
+      "sha256": "6e24ee512a7f69997216e3491ca4232cd6b8b3e9cfbe9c3f02c7a311a3de9433",
+      "priorSha256": "332601de1571088f3eed4024f63778a08a474dbd9908be0f31ccd3447557336d",
+      "byteMatch": false
+    },
+    {
+      "group": "organizers",
+      "name": "tb-science-home.html",
+      "url": "https://www.terminal-bench-science.ai/",
+      "observedAt": "2026-12-27T13:41:28.379572+00:00",
+      "status": 200,
+      "finalUrl": "https://www.terminal-bench-science.ai/",
+      "bytes": 53345,
+      "sha256": "a6f160a9e68c1e28c0a236020be78f81a8991ae132dbd88303b0cfb2f3431d3f",
+      "priorSha256": "a6f160a9e68c1e28c0a236020be78f81a8991ae132dbd88303b0cfb2f3431d3f",
+      "byteMatch": true
+    },
+    {
+      "group": "organizers",
+      "name": "tb-science-readme.md",
+      "url": "https://raw.githubusercontent.com/harbor-framework/terminal-bench-science/main/README.md",
+      "observedAt": "2026-12-27T13:41:28.383635+00:00",
+      "status": 200,
+      "finalUrl": "https://raw.githubusercontent.com/harbor-framework/terminal-bench-science/main/README.md",
+      "bytes": 30876,
+      "sha256": "d29a7d30975118c5f8d240c8178418844e7ad3129bd893cba97e456ef15f5a13",
+      "priorSha256": "d29a7d30975118c5f8d240c8178418844e7ad3129bd893cba97e456ef15f5a13",
+      "byteMatch": true
+    },
+    {
+      "group": "organizers",
+      "name": "tb-science-citation.cff",
+      "url": "https://raw.githubusercontent.com/harbor-framework/terminal-bench-science/main/CITATION.cff",
+      "observedAt": "2026-12-27T13:41:28.384275+00:00",
+      "status": 200,
+      "finalUrl": "https://raw.githubusercontent.com/harbor-framework/terminal-bench-science/main/CITATION.cff",
+      "bytes": 1588,
+      "sha256": "7fc592f10e80a8f9f9d8a05252ede0428296887d73706047cc1fe27262120b33",
+      "priorSha256": "7fc592f10e80a8f9f9d8a05252ede0428296887d73706047cc1fe27262120b33",
+      "byteMatch": true
+    },
+    {
+      "group": "organizers",
+      "name": "tb-science-repo.json",
+      "url": "https://api.github.com/repos/harbor-framework/terminal-bench-science",
+      "observedAt": "2026-12-27T13:41:28.384727+00:00",
+      "status": 200,
+      "finalUrl": "https://api.github.com/repos/harbor-framework/terminal-bench-science",
+      "bytes": 7436,
+      "sha256": "c4d70842ffdaadd2f39304286893a07d8cc8fd4487760d2439f5337a62002dc4",
+      "priorSha256": "9b7857277a8be63b8ed19620094070c1f4df539f83467d3ce546d4d070b222ea",
+      "byteMatch": false
+    },
+    {
+      "group": "organizers",
+      "name": "wandr-perplexity-readme.md",
+      "url": "https://raw.githubusercontent.com/perplexityai/wandr/main/README.md",
+      "observedAt": "2026-12-27T13:41:28.385335+00:00",
+      "status": 200,
+      "finalUrl": "https://raw.githubusercontent.com/perplexityai/wandr/main/README.md",
+      "bytes": 9496,
+      "sha256": "03611a0e9e33874856578ea82a61a1d8ddde33471ab9f19abc672003fc993a64",
+      "priorSha256": "03611a0e9e33874856578ea82a61a1d8ddde33471ab9f19abc672003fc993a64",
+      "byteMatch": true
+    },
+    {
+      "group": "organizers",
+      "name": "wandr-repo.json",
+      "url": "https://api.github.com/repos/perplexityai/wandr",
+      "observedAt": "2026-12-27T13:41:28.387231+00:00",
+      "status": 200,
+      "finalUrl": "https://api.github.com/repos/perplexityai/wandr",
+      "bytes": 6242,
+      "sha256": "57f36131496f5f5ed36d2a2e94c62cb0303716e03bbd1102430710ad80abfb98",
+      "priorSha256": "b2fe83934051ffc23f4b8dae7ff7d63921e14ceb69ac2f6b283b7d82831f5b9c",
+      "byteMatch": false
+    },
+    {
+      "group": "organizers",
+      "name": "wandr-perplexity-blog.html",
+      "url": "https://www.perplexity.ai/hub/blog/wandr-benchmark-evaluating-research-agents-that-must-search-wide-and-deep",
+      "observedAt": "2026-12-27T13:41:28.387538+00:00",
+      "status": 403,
+      "finalUrl": "https://www.perplexity.ai/hub/blog/wandr-benchmark-evaluating-research-agents-that-must-search-wide-and-deep",
+      "bytes": 5347,
+      "sha256": "c93b6f31b960c8bf69b16a0a904198a90218e3ed0ecdfc59156e89214b5f53b6",
+      "priorSha256": "aaa54b4a00a36a40978cfaf6e3e9e8db34062fcbbe743b15481a195cc76dc5f1",
+      "byteMatch": false
+    },
+    {
+      "group": "organizers",
+      "name": "unknown-readme.md",
+      "url": "https://raw.githubusercontent.com/prometheus-eval/into-the-unknown/main/README.md",
+      "observedAt": "2026-12-27T13:41:28.388106+00:00",
+      "status": 200,
+      "finalUrl": "https://raw.githubusercontent.com/prometheus-eval/into-the-unknown/main/README.md",
+      "bytes": 7008,
+      "sha256": "ce1ccd683ecbd8b796189cb03b024291c16b28912631392e0fc9bb1910c14649",
+      "priorSha256": "ce1ccd683ecbd8b796189cb03b024291c16b28912631392e0fc9bb1910c14649",
+      "byteMatch": true
+    },
+    {
+      "group": "organizers",
+      "name": "unknown-viewer.html",
+      "url": "https://prometheus-eval.github.io/into-the-unknown/viewer/",
+      "observedAt": "2026-12-27T13:41:28.389196+00:00",
+      "status": 200,
+      "finalUrl": "https://prometheus-eval.github.io/into-the-unknown/viewer/",
+      "bytes": 3181,
+      "sha256": "55a98de7ba19798f51e4f32c954547cd4481bced71a60f0429410a2203a91a17",
+      "priorSha256": "55a98de7ba19798f51e4f32c954547cd4481bced71a60f0429410a2203a91a17",
+      "byteMatch": true
+    },
+    {
+      "group": "organizers",
+      "name": "unknown-repo.json",
+      "url": "https://api.github.com/repos/prometheus-eval/into-the-unknown",
+      "observedAt": "2026-12-27T13:41:28.389519+00:00",
+      "status": 200,
+      "finalUrl": "https://api.github.com/repos/prometheus-eval/into-the-unknown",
+      "bytes": 7079,
+      "sha256": "df644683ed439502f6b0082bfe8947414d566af6dfb7d647c0d1856e5b97062b",
+      "priorSha256": "45603a4f4f892cd9c8d30d6080f2b0ba4e8c2cd98f0dfd70a3737dd2b9efb6c1",
+      "byteMatch": false
+    },
+    {
+      "group": "organizers",
+      "name": "maxxbench-home.html",
+      "url": "https://maxxbench.unlap.ai/",
+      "observedAt": "2026-12-27T13:41:28.389818+00:00",
+      "status": 200,
+      "finalUrl": "https://unlap.ai/maxxbench/",
+      "bytes": 486683,
+      "sha256": "919c57ef3564ad95e8026ee48346408c744d4e70a4fb7206b81922ff5fc4f6ce",
+      "priorSha256": "919c57ef3564ad95e8026ee48346408c744d4e70a4fb7206b81922ff5fc4f6ce",
+      "byteMatch": true
+    },
+    {
+      "group": "organizers",
+      "name": "maxxbench-changelog.html",
+      "url": "https://maxxbench.unlap.ai/changelog",
+      "observedAt": "2026-12-27T13:41:28.390114+00:00",
+      "status": 200,
+      "finalUrl": "https://unlap.ai/maxxbench/changelog/",
+      "bytes": 188257,
+      "sha256": "7dd77a5b12af5ec773f2171bea11a958872c2925e86a64504fdf110dfd020c66",
+      "priorSha256": "7dd77a5b12af5ec773f2171bea11a958872c2925e86a64504fdf110dfd020c66",
+      "byteMatch": true
+    },
+    {
+      "group": "organizers",
+      "name": "maxxbench-data.html",
+      "url": "https://maxxbench.unlap.ai/data",
+      "observedAt": "2026-12-27T13:41:28.390966+00:00",
+      "status": 200,
+      "finalUrl": "https://maxxbench.unlap.ai/data/",
+      "bytes": 1554890,
+      "sha256": "17ec3d33fe65c1cfe3febca3c388555035a4a728a56b78f26c4a54da7f7b60c5",
+      "priorSha256": "17ec3d33fe65c1cfe3febca3c388555035a4a728a56b78f26c4a54da7f7b60c5",
+      "byteMatch": true
+    },
+    {
+      "group": "organizers",
+      "name": "maxxbench-readme.md",
+      "url": "https://raw.githubusercontent.com/unlap-labs/maxxbench/main/README.md",
+      "observedAt": "2026-12-27T13:41:28.391452+00:00",
+      "status": 200,
+      "finalUrl": "https://raw.githubusercontent.com/unlap-labs/maxxbench/main/README.md",
+      "bytes": 1960,
+      "sha256": "5ee075ca5a7d59e517e026df670a734390444ff90f2d5f46663b4817b08acb93",
+      "priorSha256": "5ee075ca5a7d59e517e026df670a734390444ff90f2d5f46663b4817b08acb93",
+      "byteMatch": true
+    },
+    {
+      "group": "organizers",
+      "name": "maxxbench-repo.json",
+      "url": "https://api.github.com/repos/unlap-labs/maxxbench",
+      "observedAt": "2026-12-27T13:41:28.392360+00:00",
+      "status": 200,
+      "finalUrl": "https://api.github.com/repos/unlap-labs/maxxbench",
+      "bytes": 6365,
+      "sha256": "39aff236e21eb3685167f6d4d331c5cf14ef45c0b6e9ef37dccc31391cb4ee52",
+      "priorSha256": "b5274a5896a92de3c8ba85b2767706d75d6a02914ce454a18980d77cb8abefca",
+      "byteMatch": false
+    },
+    {
+      "group": "organizers",
+      "name": "epoch-mirrorcode.html",
+      "url": "https://epoch.ai/benchmarks/mirrorcode",
+      "observedAt": "2026-12-27T13:41:28.393022+00:00",
+      "status": 200,
+      "finalUrl": "https://epoch.ai/benchmarks/mirrorcode",
+      "bytes": 110924,
+      "sha256": "2ac163fb5c3efee11f8ff8f636a5cc4c30c7750204ec28670e2057a64e72bc71",
+      "priorSha256": "c89fab73feee35c25875ddf8a24c2bcb76ff9c8e782a56073409119b88a66214",
+      "byteMatch": false
+    },
+    {
+      "group": "organizers",
+      "name": "epoch-mystery-game-puzzles.html",
+      "url": "https://epoch.ai/benchmarks/mystery-game-puzzles",
+      "observedAt": "2026-12-27T13:41:28.393447+00:00",
+      "status": 200,
+      "finalUrl": "https://epoch.ai/benchmarks/mystery-game-puzzles",
+      "bytes": 106155,
+      "sha256": "7290fd1acbf20ee4efdbfb4eeaa2678c5eb5e9261ca1fd340a054fdceb0cbd5d",
+      "priorSha256": "8659030c0a9627601d2afd4fd375cd37ca8ea3ad7d9fba867b5d3821f24e12ff",
+      "byteMatch": false
+    },
+    {
+      "group": "organizers",
+      "name": "epoch-benchmarks.csv",
+      "url": "https://epoch.ai/data/benchmarks.csv",
+      "observedAt": "2026-12-27T13:41:28.393800+00:00",
+      "status": 200,
+      "finalUrl": "https://epoch.ai/data/benchmarks.csv",
+      "bytes": 4602834,
+      "sha256": "76daa7f4bd141f420eba3cbfe2f0ccb572f3678cca53387047f250a328c78a5b",
+      "priorSha256": "d0f23db73c4e8ab31fb2f3c213c6c393ef51bfc40e74ffce914e323e43c12aa5",
+      "byteMatch": false
+    },
+    {
+      "group": "organizers",
+      "name": "epoch-benchmarks.html",
+      "url": "https://epoch.ai/benchmarks",
+      "observedAt": "2026-12-27T13:41:28.394112+00:00",
+      "status": 200,
+      "finalUrl": "https://epoch.ai/benchmarks",
+      "bytes": 157729,
+      "sha256": "f647ed13c6e2cac003a996a1d046072847af265077d0a418cad8546dfa145fc3",
+      "priorSha256": "8a2939fc9d0b522d7183133d0ef135ae6d94b8a4cb0ac7046d73e66d8e5d9b66",
+      "byteMatch": false
+    },
+    {
+      "group": "organizers",
+      "name": "epoch-data-insights.html",
+      "url": "https://epoch.ai/data-insights",
+      "observedAt": "2026-12-27T13:41:28.663358+00:00",
+      "status": 200,
+      "finalUrl": "https://epoch.ai/data-insights",
+      "bytes": 201321,
+      "sha256": "2f424d21ae18e1cac5950f5847097b4c1124255adb9a99f0b992c272f02d9541",
+      "priorSha256": "2f424d21ae18e1cac5950f5847097b4c1124255adb9a99f0b992c272f02d9541",
+      "byteMatch": true
+    },
+    {
+      "group": "organizers",
+      "name": "aa-changelog.html",
+      "url": "https://artificialanalysis.ai/changelog",
+      "observedAt": "2026-12-27T13:41:28.663583+00:00",
+      "status": 200,
+      "finalUrl": "https://artificialanalysis.ai/changelog",
+      "bytes": 267015,
+      "sha256": "5b58354e363a23e921d50ea388ea434a94eda9f1b06630b859fff3e5bcf75246",
+      "priorSha256": "e392955e579a16c707da1b6fd2d94d40cdf92b92b674da73c5e2ee2227032c27",
+      "byteMatch": false
+    },
+    {
+      "group": "organizers",
+      "name": "aa-articles.html",
+      "url": "https://artificialanalysis.ai/articles",
+      "observedAt": "2026-12-27T13:41:28.664256+00:00",
+      "status": 200,
+      "finalUrl": "https://artificialanalysis.ai/articles",
+      "bytes": 215317,
+      "sha256": "86ef86e493ff4836b36cc9008a1be3acc760544cb6466fb0996505e26b82ad6d",
+      "priorSha256": "86ef86e493ff4836b36cc9008a1be3acc760544cb6466fb0996505e26b82ad6d",
+      "byteMatch": true
+    },
+    {
+      "group": "organizers",
+      "name": "livebench-home.html",
+      "url": "https://livebench.ai/",
+      "observedAt": "2026-12-27T13:41:28.666191+00:00",
+      "status": 200,
+      "finalUrl": "https://livebench.ai/",
+      "bytes": 889,
+      "sha256": "f70b31b4256c1a2e4b09d989e3487b16e6c881685d09062f1d12dead80a6ba63",
+      "priorSha256": "f70b31b4256c1a2e4b09d989e3487b16e6c881685d09062f1d12dead80a6ba63",
+      "byteMatch": true
+    },
+    {
+      "group": "organizers",
+      "name": "vals-news.html",
+      "url": "https://www.vals.ai/news",
+      "observedAt": "2026-12-27T13:41:28.681074+00:00",
+      "status": 200,
+      "finalUrl": "https://www.vals.ai/news",
+      "bytes": 554665,
+      "sha256": "00ea5365700894d4917915c46538ba120003f2e9c7c6f7201469f01c7b722898",
+      "priorSha256": "f742f3e01b18173bcdb328e3563e934e1d79dd21c95d66987031be7630775f99",
+      "byteMatch": false
+    },
+    {
+      "group": "organizers",
+      "name": "vals-benchmarks.html",
+      "url": "https://www.vals.ai/benchmarks",
+      "observedAt": "2026-12-27T13:41:28.809655+00:00",
+      "status": 200,
+      "finalUrl": "https://www.vals.ai/benchmarks",
+      "bytes": 372083,
+      "sha256": "f7d56a56464984130bbd0d91436293c829a6ce2ff70076a69ebb941ff218e533",
+      "priorSha256": "dbf3c76df83aeffbd50607c4610cc6c4f80350fe6dd40cb37b2df5306f8102e1",
+      "byteMatch": false
+    },
+    {
+      "group": "organizers",
+      "name": "vals-models.html",
+      "url": "https://www.vals.ai/models",
+      "observedAt": "2026-12-27T13:41:28.833795+00:00",
+      "status": 200,
+      "finalUrl": "https://www.vals.ai/models/anthropic_claude-opus-5-6",
+      "bytes": 387663,
+      "sha256": "f1ecdbfcc5f1222bfdeb08d8d97229316af720af9d7d858cf04a8e348c3bdbc8",
+      "priorSha256": "cd4a43dac6affe12a0f94e875a3c9384503611c611cc9f24619d0c3c73664cc2",
+      "byteMatch": false
+    },
+    {
+      "group": "organizers",
+      "name": "frontiercode-home.html",
+      "url": "https://cognition.com/frontiercode",
+      "observedAt": "2026-12-27T13:41:28.855025+00:00",
+      "status": 200,
+      "finalUrl": "https://cognition.com/frontiercode",
+      "bytes": 482069,
+      "sha256": "2bfb605475a2d3b6ac4d415cff581cb630a12ca3f3a9a6e2d75746d877d7216e",
+      "priorSha256": "2bfb605475a2d3b6ac4d415cff581cb630a12ca3f3a9a6e2d75746d877d7216e",
+      "byteMatch": true
+    },
+    {
+      "group": "organizers",
+      "name": "frontiercode-data.json",
+      "url": "https://cognition.com/data/frontier-code-2.0/data.json",
+      "observedAt": "2026-12-27T13:41:28.855385+00:00",
+      "status": 200,
+      "finalUrl": "https://cognition.com/data/frontier-code-2.0/data.json",
+      "bytes": 33678,
+      "sha256": "7eff660ae22f0eb356e7525fa1446d91ab67f1c16bdfdacdcfe5b3ba85553bb0",
+      "priorSha256": "7eff660ae22f0eb356e7525fa1446d91ab67f1c16bdfdacdcfe5b3ba85553bb0",
+      "byteMatch": true
+    },
+    {
+      "group": "organizers",
+      "name": "deepswe-home.html",
+      "url": "https://deepswe.datacurve.ai/",
+      "observedAt": "2026-12-27T13:41:28.861085+00:00",
+      "status": 200,
+      "finalUrl": "https://deepswe.datacurve.ai/",
+      "bytes": 268973,
+      "sha256": "4ad6365bf7625f9fe176a5c6c709855ecaa74d3c829dadfb407546d0aefcfae2",
+      "priorSha256": "4ad6365bf7625f9fe176a5c6c709855ecaa74d3c829dadfb407546d0aefcfae2",
+      "byteMatch": true
+    },
+    {
+      "group": "organizers",
+      "name": "deepswe-live.json",
+      "url": "https://deepswe.datacurve.ai/artifacts/v1.1/leaderboard-live.json",
+      "observedAt": "2026-12-27T13:41:28.983869+00:00",
+      "status": 200,
+      "finalUrl": "https://deepswe.datacurve.ai/artifacts/v1.1/leaderboard-live.json",
+      "bytes": 94758,
+      "sha256": "a7c15d66288fd249c020b9931c017b92d1a3b90e480b3ff34974b752bd030019",
+      "priorSha256": "a7c15d66288fd249c020b9931c017b92d1a3b90e480b3ff34974b752bd030019",
+      "byteMatch": true
+    },
+    {
+      "group": "organizers",
+      "name": "frontierswe-home.html",
+      "url": "https://www.frontierswe.com/",
+      "observedAt": "2026-12-27T13:41:28.992637+00:00",
+      "status": 200,
+      "finalUrl": "https://www.frontierswe.com/",
+      "bytes": 1015581,
+      "sha256": "ee645901be185b4f731eead4cfa8842e21e9ad50a43bb74a1a0c6ccbb8c1f45f",
+      "priorSha256": "ee645901be185b4f731eead4cfa8842e21e9ad50a43bb74a1a0c6ccbb8c1f45f",
+      "byteMatch": true
+    },
+    {
+      "group": "organizers",
+      "name": "surge-benchmarks.html",
+      "url": "https://surgehq.ai/benchmarks",
+      "observedAt": "2026-12-27T13:41:29.280020+00:00",
+      "status": 200,
+      "finalUrl": "https://surgehq.ai/benchmarks",
+      "bytes": 1431462,
+      "sha256": "21fbf12541f444882b5d34ed22d1746733ec69043dfa0a1b71458355dbb7b6cd",
+      "priorSha256": "21fbf12541f444882b5d34ed22d1746733ec69043dfa0a1b71458355dbb7b6cd",
+      "byteMatch": true
+    },
+    {
+      "group": "organizers",
+      "name": "surge-chartography.html",
+      "url": "https://surgehq.ai/benchmarks/chartography",
+      "observedAt": "2026-12-27T13:41:29.324115+00:00",
+      "status": 200,
+      "finalUrl": "https://surgehq.ai/benchmarks/chartography",
+      "bytes": 779953,
+      "sha256": "1e9e41e719c95488500f58bb8a24d3c3c180750efbace2a8ef6f048dc90897eb",
+      "priorSha256": "1e9e41e719c95488500f58bb8a24d3c3c180750efbace2a8ef6f048dc90897eb",
+      "byteMatch": true
+    },
+    {
+      "group": "organizers",
+      "name": "surge-complex-constraints.html",
+      "url": "https://surgehq.ai/benchmarks/complex-constraints",
+      "observedAt": "2026-12-27T13:41:29.369209+00:00",
+      "status": 200,
+      "finalUrl": "https://surgehq.ai/benchmarks/complex-constraints",
+      "bytes": 755026,
+      "sha256": "6fedbb246d3e732edf82244e7a0ce3088ca6c2fd7352ed8ea6c13afd0a0414a7",
+      "priorSha256": "6fedbb246d3e732edf82244e7a0ce3088ca6c2fd7352ed8ea6c13afd0a0414a7",
+      "byteMatch": true
+    },
+    {
+      "group": "organizers",
+      "name": "surge-corecraft.html",
+      "url": "https://surgehq.ai/benchmarks/enterprisebench-corecraft",
+      "observedAt": "2026-12-27T13:41:29.397659+00:00",
+      "status": 200,
+      "finalUrl": "https://surgehq.ai/benchmarks/enterprisebench-corecraft",
+      "bytes": 801634,
+      "sha256": "f281342940e6db5569cc06bea58ebbb6fd1cf219a980702fe23f90b2e1047241",
+      "priorSha256": "f281342940e6db5569cc06bea58ebbb6fd1cf219a980702fe23f90b2e1047241",
+      "byteMatch": true
+    },
+    {
+      "group": "organizers",
+      "name": "surge-finance.html",
+      "url": "https://surgehq.ai/benchmarks/dayjob-finance",
+      "observedAt": "2026-12-27T13:41:29.439167+00:00",
+      "status": 200,
+      "finalUrl": "https://surgehq.ai/benchmarks/dayjob-finance",
+      "bytes": 807613,
+      "sha256": "e9a89fa689d75b544f56da8a4fa4b9aed19c5aa5c4632c404334e118ae7de626",
+      "priorSha256": "e9a89fa689d75b544f56da8a4fa4b9aed19c5aa5c4632c404334e118ae7de626",
+      "byteMatch": true
+    },
+    {
+      "group": "organizers",
+      "name": "surge-healthcare.html",
+      "url": "https://surgehq.ai/benchmarks/dayjob-healthcare",
+      "observedAt": "2026-12-27T13:41:29.445744+00:00",
+      "status": 200,
+      "finalUrl": "https://surgehq.ai/benchmarks/dayjob-healthcare",
+      "bytes": 797713,
+      "sha256": "c11bfc960ae5200b82bcc9b38499e1e41f126e09546922d0fbc0abbd81b521c3",
+      "priorSha256": "c11bfc960ae5200b82bcc9b38499e1e41f126e09546922d0fbc0abbd81b521c3",
+      "byteMatch": true
+    },
+    {
+      "group": "organizers",
+      "name": "surge-tax.html",
+      "url": "https://surgehq.ai/benchmarks/dayjob-tax",
+      "observedAt": "2026-12-27T13:41:29.510360+00:00",
+      "status": 200,
+      "finalUrl": "https://surgehq.ai/benchmarks/dayjob-tax",
+      "bytes": 1110806,
+      "sha256": "fe56915390d0b8a58ced880547a856ea40ac784d2a1406a7239bb3e1221c4f49",
+      "priorSha256": "fe56915390d0b8a58ced880547a856ea40ac784d2a1406a7239bb3e1221c4f49",
+      "byteMatch": true
+    },
+    {
+      "group": "organizers",
+      "name": "surge-gdp.html",
+      "url": "https://surgehq.ai/benchmarks/gdp-xlsx",
+      "observedAt": "2026-12-27T13:41:29.737797+00:00",
+      "status": 200,
+      "finalUrl": "https://surgehq.ai/benchmarks/gdp-xlsx",
+      "bytes": 776367,
+      "sha256": "8a934e3da59d25c4a5d6d2f5c317ab58a0e671a1a88069bc7ff6a9fdcd1d3110",
+      "priorSha256": "8a934e3da59d25c4a5d6d2f5c317ab58a0e671a1a88069bc7ff6a9fdcd1d3110",
+      "byteMatch": true
+    },
+    {
+      "group": "organizers",
+      "name": "surge-riemann.html",
+      "url": "https://surgehq.ai/benchmarks/riemann-bench",
+      "observedAt": "2026-12-27T13:41:29.774947+00:00",
+      "status": 200,
+      "finalUrl": "https://surgehq.ai/benchmarks/riemann-bench",
+      "bytes": 755677,
+      "sha256": "0b7335741b71380a5a29dbfb1be3f6a43cbbf507eb4d192f4528cf99f05c9c7d",
+      "priorSha256": "0b7335741b71380a5a29dbfb1be3f6a43cbbf507eb4d192f4528cf99f05c9c7d",
+      "byteMatch": true
+    },
+    {
+      "group": "organizers",
+      "name": "arcprize-leaderboard.html",
+      "url": "https://arcprize.org/leaderboard",
+      "observedAt": "2026-12-27T13:41:29.961982+00:00",
+      "status": 200,
+      "finalUrl": "https://arcprize.org/leaderboard",
+      "bytes": 2507129,
+      "sha256": "296a377fcc5e89364bb712b66254221ae3fb573f5872c6dcabd377a0a53dbcae",
+      "priorSha256": "296a377fcc5e89364bb712b66254221ae3fb573f5872c6dcabd377a0a53dbcae",
+      "byteMatch": true
+    },
+    {
+      "group": "organizers",
+      "name": "arcprize-evaluations.json",
+      "url": "https://arcprize.org/media/data/evaluations.json",
+      "observedAt": "2026-12-27T13:41:30.085310+00:00",
+      "status": 200,
+      "finalUrl": "https://arcprize.org/media/data/evaluations.json",
+      "bytes": 332542,
+      "sha256": "1bf5df7df95e1c99b87d1e6d71884d151e81cb92ccc7c5466a1f7583d378ead3",
+      "priorSha256": "1bf5df7df95e1c99b87d1e6d71884d151e81cb92ccc7c5466a1f7583d378ead3",
+      "byteMatch": true
+    },
+    {
+      "group": "organizers",
+      "name": "arcprize-models.json",
+      "url": "https://arcprize.org/media/data/models.json",
+      "observedAt": "2026-12-27T13:41:30.104980+00:00",
+      "status": 200,
+      "finalUrl": "https://arcprize.org/media/data/models.json",
+      "bytes": 235156,
+      "sha256": "7ec1928db9e57b0366b5042e75edab9d429a4c8da55154d7adf38bcb5c82f289",
+      "priorSha256": "7ec1928db9e57b0366b5042e75edab9d429a4c8da55154d7adf38bcb5c82f289",
+      "byteMatch": true
+    },
+    {
+      "group": "organizers",
+      "name": "zapier-benchmarks.html",
+      "url": "https://zapier.com/benchmarks",
+      "observedAt": "2026-12-27T13:41:30.175068+00:00",
+      "status": 200,
+      "finalUrl": "https://zapier.com/benchmarks",
+      "bytes": 272713,
+      "sha256": "e162d28ba880c3f4327fc6515734a98c6e462fa61f6f91e791a8465ee41ef7f2",
+      "priorSha256": "e162d28ba880c3f4327fc6515734a98c6e462fa61f6f91e791a8465ee41ef7f2",
+      "byteMatch": true
+    },
+    {
+      "group": "organizers",
+      "name": "fireworks-sii.json",
+      "url": "https://fireworks.ai/specialized-intelligence-index/api/index.json",
+      "observedAt": "2026-12-27T13:41:30.212694+00:00",
+      "status": 200,
+      "finalUrl": "https://fireworks.ai/specialized-intelligence-index/api/index.json",
+      "bytes": 5591337,
+      "sha256": "704c067fd12a823642f5094d2bcbc316e3cfdf9c3d7bc829c9ae100f36aaf9a6",
+      "priorSha256": "704c067fd12a823642f5094d2bcbc316e3cfdf9c3d7bc829c9ae100f36aaf9a6",
+      "byteMatch": true
+    },
+    {
+      "group": "organizers",
+      "name": "benchlm-home.html",
+      "url": "https://benchlm.ai",
+      "observedAt": "2026-12-27T13:41:30.350296+00:00",
+      "status": 200,
+      "finalUrl": "https://benchlm.ai",
+      "bytes": 607006,
+      "sha256": "b043f36ecb48f498fffeb00dcacd526d45c798f8cddfab0f419b5995ff2cf955",
+      "priorSha256": "313749535f6f783b746b1aaefc7c294542c69fa5737bfb7e874f5bcd5a9a0bf6",
+      "byteMatch": false
+    },
+    {
+      "group": "organizers",
+      "name": "livebench-bundle.js",
+      "url": "https://livebench.ai/static/js/main.cc7b26fc.js",
+      "observedAt": "2026-12-27T13:41:30.542721+00:00",
+      "status": 404,
+      "finalUrl": "https://livebench.ai/static/js/main.cc7b26fc.js",
+      "bytes": 9379,
+      "sha256": "b620507312c5e97566a3c6cfaf99144fefc18a0da7d941401dfa0f5f58fb0368",
+      "priorSha256": "5f2de0c65d6b262c9ae77acebc4879bffcd884cd34ba754943e91d23232f93cb",
+      "byteMatch": false
+    },
+    {
+      "group": "organizers",
+      "name": "gertlabs-rankings-agentic.html",
+      "url": "https://gertlabs.com/rankings?mode=agentic_coding",
+      "observedAt": "2026-12-27T13:41:30.641943+00:00",
+      "status": 200,
+      "finalUrl": "https://gertlabs.com/rankings?mode=agentic_coding",
+      "bytes": 3648,
+      "sha256": "13b9b05f7958cd0470f1e99699544aeaf7a0779a3cacaaa1557c2af5b40ec067",
+      "priorSha256": "13b9b05f7958cd0470f1e99699544aeaf7a0779a3cacaaa1557c2af5b40ec067",
+      "byteMatch": true
+    },
+    {
+      "group": "organizers",
+      "name": "gertlabs-api-agentic.json",
+      "url": "https://gertlabs.com/api/v1/global/rankings?mode=agentic&limit=500",
+      "observedAt": "2026-12-27T13:41:30.856944+00:00",
+      "status": 200,
+      "finalUrl": "https://gertlabs.com/api/v1/global/rankings?mode=agentic&limit=500",
+      "bytes": 29967,
+      "sha256": "92c78a0c757adba1cb1000a0f29a207fc1e81c2b38508317d44c1f042ef73d56",
+      "priorSha256": "31d93a3df16902f039815ac5b9c6d787f27641bd3e96ef9fa2fccc843b0fc641",
+      "byteMatch": false
+    },
+    {
+      "group": "organizers",
+      "name": "aa-evaluations.html",
+      "url": "https://artificialanalysis.ai/evaluations",
+      "observedAt": "2026-12-27T13:41:30.886279+00:00",
+      "status": 200,
+      "finalUrl": "https://artificialanalysis.ai/evaluations",
+      "bytes": 288949,
+      "sha256": "1afe5ac43d1652a71b29ffa0a684eb0dd1162ff7086deeb6ccd65580aa75a4b4",
+      "priorSha256": "1afe5ac43d1652a71b29ffa0a684eb0dd1162ff7086deeb6ccd65580aa75a4b4",
+      "byteMatch": true
+    },
+    {
+      "group": "organizers",
+      "name": "aa-inboxbench.html",
+      "url": "https://artificialanalysis.ai/evaluations/aa-inboxbench",
+      "observedAt": "2026-12-27T13:41:31.037817+00:00",
+      "status": 200,
+      "finalUrl": "https://artificialanalysis.ai/evaluations/aa-inboxbench",
+      "bytes": 448302,
+      "sha256": "c7f41f059def26fd702630fc928eb2173fca51c295238fe4674c08cf2948e5f4",
+      "priorSha256": "c7f41f059def26fd702630fc928eb2173fca51c295238fe4674c08cf2948e5f4",
+      "byteMatch": true
+    },
+    {
+      "group": "organizers",
+      "name": "aa-3d-v2.html",
+      "url": "https://artificialanalysis.ai/evaluations/aa-3d",
+      "observedAt": "2026-12-27T13:41:31.282445+00:00",
+      "status": 200,
+      "finalUrl": "https://artificialanalysis.ai/evaluations/aa-3d",
+      "bytes": 568015,
+      "sha256": "98976b73f48f8131bc6d47dc72f3d4cdb02c95083091f56cf752a0283822bf35",
+      "priorSha256": "98976b73f48f8131bc6d47dc72f3d4cdb02c95083091f56cf752a0283822bf35",
+      "byteMatch": true
+    },
+    {
+      "group": "organizers",
+      "name": "scale-agentic-co.html",
+      "url": "https://labs.scale.com/leaderboard/agentic-co",
+      "observedAt": "2026-12-27T13:41:31.306783+00:00",
+      "status": 200,
+      "finalUrl": "https://labs.scale.com/leaderboard/agentic-co",
+      "bytes": 99078,
+      "sha256": "348db01f89a6477c827994b7a74b1d29afe259866767e02b00524ed5374671ad",
+      "priorSha256": "a2548c1d1ec1b966b056cf88459e654d48556e4abe8aeb62b4a33036dddff4b2",
+      "byteMatch": false
+    },
+    {
+      "group": "organizers",
+      "name": "scale-agentco.html",
+      "url": "https://labs.scale.com/agentco",
+      "observedAt": "2026-12-27T13:41:31.314898+00:00",
+      "status": 200,
+      "finalUrl": "https://labs.scale.com/agentco",
+      "bytes": 30183,
+      "sha256": "4db968d8d2b4765732526a7c13f7ef3fc4f7e9349504af29678d04e1b2611a0a",
+      "priorSha256": "4db968d8d2b4765732526a7c13f7ef3fc4f7e9349504af29678d04e1b2611a0a",
+      "byteMatch": true
+    },
+    {
+      "group": "organizers",
+      "name": "cwe-sweep.html",
+      "url": "https://cwe-sweep.collinear.ai/",
+      "observedAt": "2026-12-27T13:41:31.386341+00:00",
+      "status": 200,
+      "finalUrl": "https://cwe-sweep.collinear.ai/",
+      "bytes": 44018,
+      "sha256": "bf6b6d580a5dcbd210a9e1d0c89e83747b479a4e096c34d4ebf659b8dee4cc3f",
+      "priorSha256": "576eb9cc017fdcd1b0f989cd268d0dc180bafec42857952c2752f8cd6712d4d0",
+      "byteMatch": false
+    },
+    {
+      "group": "organizers",
+      "name": "gertlabs-home.html",
+      "url": "https://gertlabs.com/",
+      "observedAt": "2026-12-27T13:41:31.458015+00:00",
+      "status": 200,
+      "finalUrl": "https://gertlabs.com/",
+      "bytes": 3459,
+      "sha256": "7721848bb41d796ffefe13fe72261d17fbff5c21c1182eff353b66d2c3f6eb19",
+      "priorSha256": "7721848bb41d796ffefe13fe72261d17fbff5c21c1182eff353b66d2c3f6eb19",
+      "byteMatch": true
+    },
+    {
+      "group": "organizers",
+      "name": "frontiercs2.html",
+      "url": "https://frontier-cs.org/",
+      "observedAt": "2026-12-27T13:41:31.475873+00:00",
+      "status": 200,
+      "finalUrl": "https://frontier-cs.org/",
+      "bytes": 35391,
+      "sha256": "7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4",
+      "priorSha256": "7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4",
+      "byteMatch": true
+    },
+    {
+      "group": "organizers",
+      "name": "subq.html",
+      "url": "https://subq.ai/",
+      "observedAt": "2026-12-27T13:41:31.570008+00:00",
+      "status": 200,
+      "finalUrl": "https://subq.ai/",
+      "bytes": 368162,
+      "sha256": "f7d253f2ca71fa3e0aebe6ad65066b0fc6d8155bb74b10e088bd09cd31678cfe",
+      "priorSha256": "f7d253f2ca71fa3e0aebe6ad65066b0fc6d8155bb74b10e088bd09cd31678cfe",
+      "byteMatch": true
+    },
+    {
+      "group": "organizers",
+      "name": "gertlabs-api-composite.json",
+      "url": "https://gertlabs.com/api/v1/global/rankings?mode=composite&limit=500",
+      "observedAt": "2026-12-27T13:41:31.647301+00:00",
+      "status": 200,
+      "finalUrl": "https://gertlabs.com/api/v1/global/rankings?mode=composite&limit=500",
+      "bytes": 38494,
+      "sha256": "842f925e8fc29a73a23baf4ae8bd562c894f9e9a59dd43ecf34ccf03c5fd46de",
+      "priorSha256": "5cc49130b199df4149ade7b721d860b12b1e7d6b75ebcc7137a1ae4276fadd5c",
+      "byteMatch": false
+    },
+    {
+      "group": "organizers",
+      "name": "gertlabs-api-oneshot.json",
+      "url": "https://gertlabs.com/api/v1/global/rankings?mode=oneshot&limit=500",
+      "observedAt": "2026-12-27T13:41:31.648269+00:00",
+      "status": 200,
+      "finalUrl": "https://gertlabs.com/api/v1/global/rankings?mode=oneshot&limit=500",
+      "bytes": 30436,
+      "sha256": "d065be514ac4d432880f1156b252e32bd5cb6792029d8d4c6e279c06244f9405",
+      "priorSha256": "4fde721c2e206ff77f779b95ffadaf7f03b7f24854e66ca4ed09ad8feb3680e8",
+      "byteMatch": false
+    },
+    {
+      "group": "organizers",
+      "name": "gertlabs-api-coding.json",
+      "url": "https://gertlabs.com/api/v1/global/rankings?mode=coding&limit=500",
+      "observedAt": "2026-12-27T13:41:31.810288+00:00",
+      "status": 200,
+      "finalUrl": "https://gertlabs.com/api/v1/global/rankings?mode=coding&limit=500",
+      "bytes": 32856,
+      "sha256": "8de254a688bafe497628be1f67103a30bb3835a7a04b034a88a1da059a535e4d",
+      "priorSha256": "2bf1e6520cc3931c94822fd0f8907db2612fa1c7afd8e2468e617b5655fb9bf0",
+      "byteMatch": false
+    },
+    {
+      "group": "organizers",
+      "name": "gertlabs-api-electrical_engineering.json",
+      "url": "https://gertlabs.com/api/v1/global/rankings?mode=electrical_engineering&limit=500",
+      "observedAt": "2026-12-27T13:41:31.833625+00:00",
+      "status": 200,
+      "finalUrl": "https://gertlabs.com/api/v1/global/rankings?mode=electrical_engineering&limit=500",
+      "bytes": 19926,
+      "sha256": "5dbe98d8d62f4e3e3b2d240a2c65b2d1f11f830ccf6427414045185bf857f140",
+      "priorSha256": "b17594756b82c50d0e30dd6d92362afb7fdb065fd0411e57388d5c48953a9d16",
+      "byteMatch": false
+    },
+    {
+      "group": "organizers",
+      "name": "gertlabs-api-chemistry.json",
+      "url": "https://gertlabs.com/api/v1/global/rankings?mode=chemistry&limit=500",
+      "observedAt": "2026-12-27T13:41:31.851373+00:00",
+      "status": 200,
+      "finalUrl": "https://gertlabs.com/api/v1/global/rankings?mode=chemistry&limit=500",
+      "bytes": 18595,
+      "sha256": "0387f78716378aae73845d04b0b1246503fc4a48d028190a43d57eee664ee3f5",
+      "priorSha256": "97846f226af190d0e6bf6dd2ebf9ef3275a2d5e3c134003a5b78456f077b2d78",
+      "byteMatch": false
+    },
+    {
+      "group": "organizers",
+      "name": "gertlabs-api-agentic-coding.json",
+      "url": "https://gertlabs.com/api/v1/global/rankings?mode=agentic_coding&limit=500",
+      "observedAt": "2026-12-27T13:41:31.853396+00:00",
+      "status": 400,
+      "finalUrl": "https://gertlabs.com/api/v1/global/rankings?mode=agentic_coding&limit=500",
+      "bytes": 189,
+      "sha256": "5fd4c7b245212f3f3fb0f770fe280393421e77f6241472f8284c0b27349eacb3",
+      "priorSha256": "5818e74d01dcf62f72497256fc3dbc9a13699a250e96cdc0d687db11c1a828f2",
+      "byteMatch": false
+    },
+    {
+      "group": "organizers",
+      "name": "aa-deeprsi-eval.html",
+      "url": "https://artificialanalysis.ai/evaluations/deeprsi",
+      "observedAt": "2026-12-27T13:41:31.864988+00:00",
+      "status": 200,
+      "finalUrl": "https://artificialanalysis.ai/evaluations/deeprsi",
+      "bytes": 538430,
+      "sha256": "91f034631f2c1fe4aaf0d04ba600cdc7d85a3a722f2685390b87ff8f50ca9869",
+      "priorSha256": "91f034631f2c1fe4aaf0d04ba600cdc7d85a3a722f2685390b87ff8f50ca9869",
+      "byteMatch": true
+    },
+    {
+      "group": "organizers",
+      "name": "aa-deeprsi-article.html",
+      "url": "https://artificialanalysis.ai/articles/deeprsi-v1-1",
+      "observedAt": "2026-12-27T13:41:31.879273+00:00",
+      "status": 200,
+      "finalUrl": "https://artificialanalysis.ai/articles/deeprsi-v1-1",
+      "bytes": 173779,
+      "sha256": "9d832f794a6fcc3986c98eba9beb6217d97cde411b84710aa7abd77356875c55",
+      "priorSha256": "9d832f794a6fcc3986c98eba9beb6217d97cde411b84710aa7abd77356875c55",
+      "byteMatch": true
+    },
+    {
+      "group": "organizers",
+      "name": "websitebench.html",
+      "url": "https://website-bench.com/",
+      "observedAt": "2026-12-27T13:41:31.921038+00:00",
+      "status": 200,
+      "finalUrl": "https://website-bench.com/",
+      "bytes": 119349,
+      "sha256": "80622da99176522b2d6f69577ba6a71f986d7f2267524b0cfab91e5cb72aaeec",
+      "priorSha256": "80622da99176522b2d6f69577ba6a71f986d7f2267524b0cfab91e5cb72aaeec",
+      "byteMatch": true
+    },
+    {
+      "group": "organizers",
+      "name": "websitebench-arxiv.html",
+      "url": "https://arxiv.org/abs/2612.39766",
+      "observedAt": "2026-12-27T13:41:31.921581+00:00",
+      "status": 200,
+      "finalUrl": "https://arxiv.org/abs/2612.39766",
+      "bytes": 49904,
+      "sha256": "37de30ab0dc78b5218762013fe1815d0ca4f0c9f0725b86ff310bdd5563c16a3",
+      "priorSha256": "37de30ab0dc78b5218762013fe1815d0ca4f0c9f0725b86ff310bdd5563c16a3",
+      "byteMatch": true
+    },
+    {
+      "group": "organizers",
+      "name": "h2wa-arxiv.html",
+      "url": "https://arxiv.org/abs/2612.39754",
+      "observedAt": "2026-12-27T13:41:31.922034+00:00",
+      "status": 200,
+      "finalUrl": "https://arxiv.org/abs/2612.39754",
+      "bytes": 41555,
+      "sha256": "7a48f220685e1aba9c2e8c08ece2dd66389cddead774ff1f38b33a9837a1a78a",
+      "priorSha256": "7a48f220685e1aba9c2e8c08ece2dd66389cddead774ff1f38b33a9837a1a78a",
+      "byteMatch": true
+    },
+    {
+      "group": "organizers",
+      "name": "livebench-bundle-current.js",
+      "url": "https://livebench.ai/static/js/main.0fbe8384.js",
+      "observedAt": "2026-12-27T13:41:31.939715+00:00",
+      "status": 200,
+      "finalUrl": "https://livebench.ai/static/js/main.0fbe8384.js",
+      "bytes": 393567,
+      "sha256": "5f2de0c65d6b262c9ae77acebc4879bffcd884cd34ba754943e91d23232f93cb",
+      "priorSha256": "5f2de0c65d6b262c9ae77acebc4879bffcd884cd34ba754943e91d23232f93cb",
+      "byteMatch": true
+    },
+    {
+      "group": "organizers",
+      "name": "livebench-table.csv",
+      "url": "https://livebench.ai/data/20261216/table.csv",
+      "observedAt": "2026-12-27T13:41:32.069597+00:00",
+      "status": 200,
+      "finalUrl": "https://livebench.ai/data/20261216/table.csv",
+      "bytes": 1948,
+      "sha256": "6fc9c1694b125e226d86ff091e5566a98d5db1a27958ab77c852741da5c25952",
+      "priorSha256": "6fc9c1694b125e226d86ff091e5566a98d5db1a27958ab77c852741da5c25952",
+      "byteMatch": true
+    },
+    {
+      "group": "organizers",
+      "name": "livebench-notes.json",
+      "url": "https://livebench.ai/data/20261216/notes.json",
+      "observedAt": "2026-12-27T13:41:32.140541+00:00",
+      "status": 200,
+      "finalUrl": "https://livebench.ai/data/20261216/notes.json",
+      "bytes": 2526,
+      "sha256": "53bfd702bd72dbda92d2fd9c0daf2ab2478c738a8ec846ce6a9da33a870d7c3e",
+      "priorSha256": "53bfd702bd72dbda92d2fd9c0daf2ab2478c738a8ec846ce6a9da33a870d7c3e",
+      "byteMatch": true
+    },
+    {
+      "group": "organizers",
+      "name": "gertlabs-bundle-current.js",
+      "url": "https://gertlabs.com/assets/index-Qti0uGqJ.js",
+      "observedAt": "2026-12-27T13:41:32.259299+00:00",
+      "status": 200,
+      "finalUrl": "https://gertlabs.com/assets/index-Qti0uGqJ.js",
+      "bytes": 299514,
+      "sha256": "35a72ca49b45e4cc45c5aed814895de69c6250e795ee628ed014ffeac654e308",
+      "priorSha256": "35a72ca49b45e4cc45c5aed814895de69c6250e795ee628ed014ffeac654e308",
+      "byteMatch": true
+    },
+    {
+      "group": "organizers",
+      "name": "scale-ai4sci.html",
+      "url": "https://labs.scale.com/leaderboard/ai4sci",
+      "observedAt": "2026-12-27T13:41:32.303407+00:00",
+      "status": 200,
+      "finalUrl": "https://labs.scale.com/leaderboard/ai4sci",
+      "bytes": 88897,
+      "sha256": "b7b984220d04145ec72c733cd65987fb73cdf3588962576e1db5f3a32408c1a4",
+      "priorSha256": "bcdbd6413441b13cd509f153c3864865e549177582277fc89fb35993c8e613c5",
+      "byteMatch": false
+    },
+    {
+      "group": "organizers",
+      "name": "scale-rsi.html",
+      "url": "https://labs.scale.com/leaderboard/rsi-bench",
+      "observedAt": "2026-12-27T13:41:32.303732+00:00",
+      "status": 200,
+      "finalUrl": "https://labs.scale.com/leaderboard/rsi-bench",
+      "bytes": 115849,
+      "sha256": "752543847cfe2e77965353d62e8e7c7a883e0928427d63afce700854fdb4ac20",
+      "priorSha256": "ba7749d049ee45be49a82a1104724a0c1be7fa7ea9770e48428466c5fa509bc2",
+      "byteMatch": false
+    },
+    {
+      "group": "organizers",
+      "name": "scale-swe-atlas.html",
+      "url": "https://labs.scale.com/leaderboard/swe-atlas",
+      "observedAt": "2026-12-27T13:41:32.304998+00:00",
+      "status": 200,
+      "finalUrl": "https://labs.scale.com/leaderboard/swe-atlas",
+      "bytes": 152005,
+      "sha256": "1e685057b2f242d7f93896143032ddf96dac3213eb6ce2fd222f0c46e187258e",
+      "priorSha256": "f443a83e797f15f9ffeb8d3e59f65cf4eba666a0633dae14298ed84adc4faf45",
+      "byteMatch": false
+    },
+    {
+      "group": "organizers",
+      "name": "surge-law.html",
+      "url": "https://surgehq.ai/benchmarks/dayjob-law",
+      "observedAt": "2026-12-27T13:41:32.321999+00:00",
+      "status": 200,
+      "finalUrl": "https://surgehq.ai/benchmarks/dayjob-law",
+      "bytes": 1112090,
+      "sha256": "fef3fa8269277682c8b23013f50e5478e02eeb91c2a45798c13668ccf2ab4b17"
+    },
+    {
+      "group": "organizers",
+      "name": "surge-accounting.html",
+      "url": "https://surgehq.ai/benchmarks/dayjob-accounting",
+      "observedAt": "2026-12-27T13:41:32.426720+00:00",
+      "status": 200,
+      "finalUrl": "https://surgehq.ai/benchmarks/dayjob-accounting",
+      "bytes": 1103249,
+      "sha256": "733a4ff0fdf1631b376af6482159ffc18ca20acf75ed6f68b088471ebfa9bf77"
+    },
+    {
+      "group": "organizers",
+      "name": "cwe-bench.html",
+      "url": "https://cwe-bench.com/",
+      "observedAt": "2026-12-27T13:41:32.484058+00:00",
+      "status": 200,
+      "finalUrl": "https://cwe-bench.collinear.ai/",
+      "bytes": 166445,
+      "sha256": "dc619955bfae3587edb139eb7b6b3ec2da1e4364d29151e1b104abb9f698a700"
+    },
+    {
+      "group": "organizers",
+      "name": "scale-ai4sci-chart.svg",
+      "url": "https://raw.githubusercontent.com/scaleapi/ai4sci-benchmark-public/main/assets/charts/leaderboard_light.svg",
+      "observedAt": "2026-12-27T13:41:32.517219+00:00",
+      "status": 200,
+      "finalUrl": "https://raw.githubusercontent.com/scaleapi/ai4sci-benchmark-public/main/assets/charts/leaderboard_light.svg",
+      "bytes": 21469,
+      "sha256": "d21e5e133f6dbc8a451e371aaa17dfbd6b1373a3be68b791d24370a1718e9901",
+      "priorSha256": "d21e5e133f6dbc8a451e371aaa17dfbd6b1373a3be68b791d24370a1718e9901",
+      "byteMatch": true
+    },
+    {
+      "group": "organizers",
+      "name": "openreview-bench-search.html",
+      "url": "https://openreview.net/search?term=benchmark",
+      "observedAt": "2026-12-27T13:41:32.538729+00:00",
+      "status": 200,
+      "finalUrl": "https://openreview.net/search?term=benchmark",
+      "bytes": 158478,
+      "sha256": "7e4b74c46fa3d11b269c7dd4af12c556b74d545aebcfb032feb46f972b5eb68f"
+    },
+    {
+      "group": "organizers",
+      "name": "arxiv-cs-ai.html",
+      "url": "https://arxiv.org/list/cs.AI/recent",
+      "observedAt": "2026-12-27T13:41:32.542847+00:00",
+      "status": 200,
+      "finalUrl": "https://arxiv.org/list/cs.AI/recent",
+      "bytes": 92214,
+      "sha256": "18876737409c88c28c5dd523a3bb2f9e37ca3932193cf3ccde27e109e821efde"
+    },
+    {
+      "group": "organizers",
+      "name": "arxiv-cs-cl.html",
+      "url": "https://arxiv.org/list/cs.CL/recent",
+      "observedAt": "2026-12-27T13:41:32.587973+00:00",
+      "status": 200,
+      "finalUrl": "https://arxiv.org/list/cs.CL/recent",
+      "bytes": 96433,
+      "sha256": "57da1d5ed461557cec8facc7653c0d4998bc45583d3958a28e1f19406c92a678"
+    },
+    {
+      "group": "organizers",
+      "name": "arxiv-cs-se.html",
+      "url": "https://arxiv.org/list/cs.SE/recent",
+      "observedAt": "2026-12-27T13:41:32.772055+00:00",
+      "status": 200,
+      "finalUrl": "https://arxiv.org/list/cs.SE/recent",
+      "bytes": 101974,
+      "sha256": "d64e4f9dfc7f8c5596400d2e71003ffa0db25569bbc1f9d311910d012b8f7562"
+    },
+    {
+      "group": "organizers",
+      "name": "hf-daily-papers.json",
+      "url": "https://huggingface.co/api/daily_papers?date=2026-12-26",
+      "observedAt": "2026-12-27T13:41:32.795753+00:00",
+      "status": 200,
+      "finalUrl": "https://huggingface.co/api/daily_papers?date=2026-12-26",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "group": "organizers",
+      "name": "jenova.html",
+      "url": "https://www.jenova.ai/llm-leaderboard",
+      "observedAt": "2026-12-27T13:41:32.803161+00:00",
+      "status": 200,
+      "finalUrl": "https://www.jenova.ai/llm-leaderboard",
+      "bytes": 409280,
+      "sha256": "8fa37c274f184fd11f1ff73e1b9ae3267ded7d777f6f2e5c2738dd15a6d0a819"
+    },
+    {
+      "group": "organizers",
+      "name": "open-evals-atlas.html",
+      "url": "https://zqx.lat/model-atlas/",
+      "observedAt": "2026-12-27T13:41:32.803414+00:00",
+      "status": 200,
+      "finalUrl": "https://zqx.lat/model-atlas/",
+      "bytes": 122997,
+      "sha256": "b89c89f8da26f074cf395269ddba5feb4db8ef4123eaf9d1978a09dfa8ef8529"
+    },
+    {
+      "group": "organizers",
+      "name": "levelbench-card.md",
+      "url": "https://huggingface.co/datasets/LevelCFO/levelbench-100/raw/main/README.md",
+      "observedAt": "2026-12-27T13:41:32.837582+00:00",
+      "status": 200,
+      "finalUrl": "https://huggingface.co/datasets/LevelCFO/levelbench-100/raw/main/README.md",
+      "bytes": 12857,
+      "sha256": "9b84c932cc8300b922b861f56f05ef6a06ec0c2e6154c6909f2fc99edebbdd3e"
+    },
+    {
+      "group": "organizers",
+      "name": "levelbench-organizer.html",
+      "url": "https://levelcfo.com/benchmarks/agentic-accounting/",
+      "observedAt": "2026-12-27T13:41:32.877204+00:00",
+      "status": 200,
+      "finalUrl": "https://levelcfo.com/benchmarks/agentic-accounting/",
+      "bytes": 287977,
+      "sha256": "03ec9411262ab107510519bf03e1280b106ab75e603163942d7e4723a46d5815"
+    },
+    {
+      "group": "organizers",
+      "name": "ifc-bench-vg-card.md",
+      "url": "https://huggingface.co/datasets/ifc-bench/ifc-bench-VG/raw/main/README.md",
+      "observedAt": "2026-12-27T13:41:32.954674+00:00",
+      "status": 200,
+      "finalUrl": "https://huggingface.co/datasets/ifc-bench/ifc-bench-VG/raw/main/README.md",
+      "bytes": 9061,
+      "sha256": "3244dd2d764173c2d239ce5201327c32228ecd38da503b62fd23ec672772f50d"
+    },
+    {
+      "group": "organizers",
+      "name": "ifc-bench-vg-changelog.md",
+      "url": "https://huggingface.co/datasets/ifc-bench/ifc-bench-VG/raw/main/CHANGELOG.md",
+      "observedAt": "2026-12-27T13:41:32.994987+00:00",
+      "status": 200,
+      "finalUrl": "https://huggingface.co/datasets/ifc-bench/ifc-bench-VG/raw/main/CHANGELOG.md",
+      "bytes": 526,
+      "sha256": "8ad8e391400bc60b1ba9bd7d9844e4c604018c93bbc643461259fc30dae19365"
+    },
+    {
+      "group": "organizers",
+      "name": "ifc-bench-paper.html",
+      "url": "https://arxiv.org/abs/2612.29801",
+      "observedAt": "2026-12-27T13:41:33.202852+00:00",
+      "status": 200,
+      "finalUrl": "https://arxiv.org/abs/2612.29801",
+      "bytes": 41366,
+      "sha256": "4d620ab80e1df4c0784046cadc8d5878db9e1e3a4d3565742c6ad6879cd98029"
+    },
+    {
+      "group": "organizers",
+      "name": "rsibench-project.html",
+      "url": "https://rsigym.org/",
+      "observedAt": "2026-12-27T13:41:33.290375+00:00",
+      "status": 200,
+      "finalUrl": "https://rsigym.org/",
+      "bytes": 20212,
+      "sha256": "48c12bbdc8594b271b470f670f60b2ac5e8e5d5bfaf7b7607df1a98839af3028"
+    },
+    {
+      "group": "organizers",
+      "name": "3dgameagentbench-repo.html",
+      "url": "https://github.com/suyoumo/3DGameAgentBench",
+      "observedAt": "2026-12-27T13:41:33.306467+00:00",
+      "status": 200,
+      "finalUrl": "https://github.com/suyoumo/3DGameAgentBench",
+      "bytes": 300986,
+      "sha256": "575cb8a1ccda6c8c552c8a9d6b84c0a4ce994c31b092aa1c21859b4ae007f36b"
+    },
+    {
+      "group": "organizers",
+      "name": "rsibench-arxiv.html",
+      "url": "https://arxiv.org/abs/2612.41450",
+      "observedAt": "2026-12-27T13:41:33.390971+00:00",
+      "status": 200,
+      "finalUrl": "https://arxiv.org/abs/2612.41450",
+      "bytes": 51520,
+      "sha256": "4fdb740b8c2cfe58abe672594ce16ac7b8dca4588a7df8209ff320bed54e7ce9"
+    },
+    {
+      "group": "organizers",
+      "name": "rsibench-paper.html",
+      "url": "https://arxiv.org/html/2612.41450v1",
+      "observedAt": "2026-12-27T13:41:33.397654+00:00",
+      "status": 200,
+      "finalUrl": "https://arxiv.org/html/2612.41450v1",
+      "bytes": 780225,
+      "sha256": "8a5c0380879bf9a9898826f69f0f0bc1b8406cc5f821481a8f34163c6516a304"
+    },
+    {
+      "group": "organizers",
+      "name": "3dgameagentbench-arxiv.html",
+      "url": "https://arxiv.org/abs/2612.41291",
+      "observedAt": "2026-12-27T13:41:33.513565+00:00",
+      "status": 200,
+      "finalUrl": "https://arxiv.org/abs/2612.41291",
+      "bytes": 54936,
+      "sha256": "e61cbe18908861c6b1ced7ab10ffe6f5f210f9f594255bfa9ad95fc35dc70749"
+    },
+    {
+      "group": "organizers",
+      "name": "3dgameagentbench-paper.html",
+      "url": "https://arxiv.org/html/2612.41291v1",
+      "observedAt": "2026-12-27T13:41:33.523342+00:00",
+      "status": 200,
+      "finalUrl": "https://arxiv.org/html/2612.41291v1",
+      "bytes": 489543,
+      "sha256": "79aae0a278f01199cb686b32c9d6d0230a17493849d4bfe370938613195b6412"
+    },
+    {
+      "group": "organizers",
+      "name": "3dgameagentbench-project.html",
+      "url": "https://3dgameagentbench.github.io/",
+      "observedAt": "2026-12-27T13:41:33.531380+00:00",
+      "status": 200,
+      "finalUrl": "https://3dgameagentbench.github.io/",
+      "bytes": 48924,
+      "sha256": "786441aaebc478a12574a7da12c21a05717cfdeabdfa104725956b0510a4023b"
+    },
+    {
+      "group": "organizers",
+      "name": "jenova-fable-update.html",
+      "url": "https://www.reddit.com/r/jenova_ai/comments/1yu2tq0/claude_fable_52_debuts_at_4_on_the_llm_roleplay/",
+      "observedAt": "2026-12-27T13:41:33.544765+00:00",
+      "status": 403,
+      "finalUrl": "https://www.reddit.com/r/jenova_ai/comments/1yu2tq0/claude_fable_52_debuts_at_4_on_the_llm_roleplay/",
+      "bytes": 1522,
+      "sha256": "2c145bf85c0cbf1c0d825ba8e4e0b57ce6e654397632cfd9535983dbd99427a3"
+    },
+    {
+      "group": "organizers",
+      "name": "openevals-leaderboard.html",
+      "url": "https://openevals-local-llm-leaderboard.static.hf.space/index.html",
+      "observedAt": "2026-12-27T13:41:33.554266+00:00",
+      "status": 200,
+      "finalUrl": "https://openevals-local-llm-leaderboard.static.hf.space/index.html",
+      "bytes": 350522,
+      "sha256": "3efa00ccdbbf9f82c0aecad0d09bdef9f2c776277f6eb9bdd46dd11843090940"
+    },
+    {
+      "group": "organizers",
+      "name": "openevals-index.json",
+      "url": "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard/resolve/main/index.json",
+      "observedAt": "2026-12-27T13:41:33.576772+00:00",
+      "status": 200,
+      "finalUrl": "https://huggingface.co/api/resolve-cache/spaces/OpenEvals/local-llm-leaderboard/4777ce54506229c80e3739884c2a7e5c77bd8574/index.json?%2Fspaces%2FOpenEvals%2Flocal-llm-leaderboard%2Fresolve%2Fmain%2Findex.json=&etag=%2267976c652b68311c653650dc439c884f3a90d9e4%22",
+      "bytes": 179993,
+      "sha256": "e2ee1cd0f4854e146a7800b8229fb0f103e44e30d5355f58fbdb027d70c88d8f"
+    },
+    {
+      "group": "organizers",
+      "name": "swe-rebench.html",
+      "url": "https://swe-rebench.com/",
+      "observedAt": "2026-12-27T13:41:33.743084+00:00",
+      "status": 200,
+      "finalUrl": "https://swe-rebench.com/",
+      "bytes": 9126634,
+      "sha256": "638359833c469c3d3afc4ef22151b9d2c515057f6417d3e2e72d7d3bb5801279"
+    },
+    {
+      "group": "organizers",
+      "name": "almanac-new.html",
+      "url": "https://www.benchmarkalmanac.com/new/",
+      "observedAt": "2026-12-27T13:41:33.869253+00:00",
+      "status": 200,
+      "finalUrl": "https://www.benchmarkalmanac.com/new/",
+      "bytes": 538523,
+      "sha256": "ffb15d3467219e49edb7ffbf98e6ba9c00248ad2a78aea9f2e2db9808c505c2d"
+    },
+    {
+      "group": "organizers",
+      "name": "hf-weekly-papers.html",
+      "url": "https://huggingface.co/papers/week/2026-W52",
+      "observedAt": "2026-12-27T13:41:33.871728+00:00",
+      "status": 200,
+      "finalUrl": "https://huggingface.co/papers/week/2026-W52",
+      "bytes": 1631898,
+      "sha256": "026b6216fc8e41036dfe5082579759e89fd47d063941b9712a1af9e57814ea17"
+    },
+    {
+      "group": "vendors",
+      "name": "aa-ling-3-3-flash.html",
+      "url": "https://artificialanalysis.ai/models/ling-3-3-flash",
+      "observedAt": "2026-12-27T13:37:41.506511+00:00",
+      "status": "200 https://artificialanalysis.ai/models/ling-3-3-flash",
+      "sha256": "b179917fb493dc6d967cc146dbc221a5b44ccf42989cf7dbbbd8f879880683c4",
+      "baselineEqual": true,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "baidu-ernie.html",
+      "url": "https://ernie.baidu.com/",
+      "observedAt": "2026-12-27T13:37:47.042846+00:00",
+      "status": "200 https://ernie.baidu.com/",
+      "sha256": "f70a2032544cc55dd67e723cfbe28422e1511f2d9e9090bcddd0fa1ceb63c4b7",
+      "baselineEqual": null,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "deepmind-blog.html",
+      "url": "https://deepmind.google/blog/",
+      "observedAt": "2026-12-27T13:37:41.353459+00:00",
+      "status": "200 https://deepmind.google/blog/",
+      "sha256": "cbe2f8a64d92ace494ad59185771d7bc6f64093111c586b641b8da07ec809ef2",
+      "baselineEqual": true,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "deepseek-updates.html",
+      "url": "https://api-docs.deepseek.com/updates",
+      "observedAt": "2026-12-27T13:37:42.208546+00:00",
+      "status": "200 https://api-docs.deepseek.com/updates/",
+      "sha256": "43c37ff346be437f86195e4ea42fefcf14cd38aa5346bd5b9e3610e1c1ba1cb9",
+      "baselineEqual": true,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "doubao-models.html",
+      "url": "https://www.volcengine.com/docs/82379/1330310",
+      "observedAt": "2026-12-27T13:37:53.458474+00:00",
+      "status": "200 https://docs.volcengine.com/docs/ark/model-list?lang=zh",
+      "sha256": "36956693235082a16e68acc04925e61b938a906c5cc3af4729de57737f87a6c0",
+      "baselineEqual": null,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/agnes-home.html",
+      "url": "https://www.agnes-ai.com/",
+      "observedAt": "2026-12-27T13:37:46.187442+00:00",
+      "status": "200 https://www.agnes-ai.com/",
+      "sha256": "35d59f5ce59aad67b9b33fe716ebf9d014aa56fcc51c462877b9505f3deb21cc",
+      "baselineEqual": false,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/agnes-overview.html",
+      "url": "https://www.agnes-ai.com/zh-Hans/docs/overview",
+      "observedAt": "2026-12-27T13:37:45.927055+00:00",
+      "status": "200 https://www.agnes-ai.com/zh-Hans/docs/overview",
+      "sha256": "9b28740815aa385684d1acde4a370becef63ff1467fc11b2741887ce51626c79",
+      "baselineEqual": false,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/agnes-pricing.html",
+      "url": "https://www.agnes-ai.com/zh-Hans/docs/pricing",
+      "observedAt": "2026-12-27T13:37:45.952705+00:00",
+      "status": "200 https://www.agnes-ai.com/zh-Hans/docs/pricing",
+      "sha256": "526836e014bb295b9545678b9452bbd9bf0b48b42baa5e45810da2361cbb57be",
+      "baselineEqual": false,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/agnes-theta-model.html",
+      "url": "https://www.agnes-ai.com/zh-Hans/docs/agnes-25-pro-theta",
+      "observedAt": "2026-12-27T13:37:45.928935+00:00",
+      "status": "200 https://www.agnes-ai.com/zh-Hans/docs/agnes-25-pro-theta",
+      "sha256": "ffa54bd258ef663b1b3ac5982090288ed919581cfaa8d007ef11bf86fbaf0af6",
+      "baselineEqual": false,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/anthropic-claude-fable-mythos-5-2.html",
+      "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+      "observedAt": "2026-12-27T13:37:43.183203+00:00",
+      "status": "200 https://www.anthropic.com/claude-fable-and-mythos-5-2",
+      "sha256": "fdac552de55e277ef10a394779182696d832e24de3f90846b5b446464f4d6df1",
+      "baselineEqual": false,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/anthropic-news.html",
+      "url": "https://www.anthropic.com/news",
+      "observedAt": "2026-12-27T13:37:41.159700+00:00",
+      "status": "200 https://www.anthropic.com/news",
+      "sha256": "3906a6e8a0f535acb2e195919eac8665821253c4e37e2ff2f2e28c126ec4a7e9",
+      "baselineEqual": false,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/claude-docs-models-overview.html",
+      "url": "https://platform.claude.com/docs/en/models/overview",
+      "observedAt": "2026-12-27T13:37:42.752401+00:00",
+      "status": "200 https://platform.claude.com/docs/en/models/overview",
+      "sha256": "74eeb09bc2ff24d69c4cf26a9122008edcbdf3505e065c004e360dd319a6e79a",
+      "baselineEqual": false,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/claude-docs-release-notes.html",
+      "url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "observedAt": "2026-12-27T13:37:41.514486+00:00",
+      "status": "200 https://platform.claude.com/docs/en/release-notes/overview",
+      "sha256": "0fd254971bd9dd9e226f48b4e2e9afba62f3571b1a0aa5dde2f997d0cab9754a",
+      "baselineEqual": false,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/claude-fable-5-2-migration.html",
+      "url": "https://platform.claude.com/docs/en/models/fable-5-2/migration-guide",
+      "observedAt": "2026-12-27T13:37:43.541277+00:00",
+      "status": "200 https://platform.claude.com/docs/en/models/fable-5-2/migration-guide",
+      "sha256": "7ee5811c212e780ae034761fb216bdc1c42f8d34ef256baa4f1bc949966bfc23",
+      "baselineEqual": false,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/claude-fable-5-2-overview.html",
+      "url": "https://platform.claude.com/docs/en/models/fable-5-2/overview",
+      "observedAt": "2026-12-27T13:37:42.942799+00:00",
+      "status": "200 https://platform.claude.com/docs/en/models/fable-5-2/overview",
+      "sha256": "cec5dd6c0f11a09bba78fcf7100b332ec3774081b8be57bb8e58b74a5e227a64",
+      "baselineEqual": false,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/claude-fable-5-2-whats-new.html",
+      "url": "https://platform.claude.com/docs/en/models/fable-5-2/whats-new-fable-5-2",
+      "observedAt": "2026-12-27T13:37:43.018126+00:00",
+      "status": "200 https://platform.claude.com/docs/en/models/fable-5-2/whats-new-fable-5-2",
+      "sha256": "b1a2cda2815e0d6751b40cb8447d62fcd776477d5e466fabfb73d9e84bc43b6f",
+      "baselineEqual": false,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/claude-pricing.html",
+      "url": "https://claude.com/pricing",
+      "observedAt": "2026-12-27T13:37:42.949738+00:00",
+      "status": "200 https://claude.com/pricing",
+      "sha256": "d86b21349db0e60979edc5df829e01aafdeda7e7c86971b1fa0ef06cd9e6cf5d",
+      "baselineEqual": false,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/claude-support-covered-models.html",
+      "url": "https://support.claude.com/en/articles/15425695-covered-models",
+      "observedAt": "2026-12-27T13:37:42.975436+00:00",
+      "status": "200 https://support.claude.com/en/articles/15425695-covered-models",
+      "sha256": "a3485547aa18f69c4e6d6a60ad5650d26eb867715cfb8d5e4445bd25bf6323d1",
+      "baselineEqual": false,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/deepseek-news-1106.html",
+      "url": "https://api-docs.deepseek.com/news/news1106",
+      "observedAt": "2026-12-27T13:37:45.185634+00:00",
+      "status": "404 https://api-docs.deepseek.com/news/news1106",
+      "sha256": "102d06f56db036ca5766698b2ba982241710909e290ea0375c1a43a445d4cb57",
+      "baselineEqual": true,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/deepseek-pricing.html",
+      "url": "https://api-docs.deepseek.com/quick_start/pricing",
+      "observedAt": "2026-12-27T13:37:46.056895+00:00",
+      "status": "200 https://api-docs.deepseek.com/quick_start/pricing/",
+      "sha256": "8cdf5407047494abfb3405e1cad6a4f5675b836e171a11a1271bdc0335802d00",
+      "baselineEqual": true,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/google-blog-ai.html",
+      "url": "https://blog.google/technology/ai/",
+      "observedAt": "2026-12-27T13:37:43.752129+00:00",
+      "status": "200 https://blog.google/innovation-and-ai/technology/ai/",
+      "sha256": "f81918a885f941b4c3a7145dae30b3b823406434dc45932d1893764b6b256613",
+      "baselineEqual": false,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/google-blog-build-with-hydrogen.html",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/build-with-gemini-4-hydrogen/",
+      "observedAt": "2026-12-27T13:37:44.165338+00:00",
+      "status": "200 https://blog.google/innovation-and-ai/technology/developers-tools/build-with-gemini-4-hydrogen/",
+      "sha256": "e371bb4b0d480f440184cf918c679e094c561b759569b958a86512122d2b132b",
+      "baselineEqual": false,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/google-blog-gemini-4-hydrogen.html",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/",
+      "observedAt": "2026-12-27T13:37:43.584830+00:00",
+      "status": "200 https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/",
+      "sha256": "046fac17fcdbd6c42f4ad423e943c0893af9f93a006d0352cb765c42cf74f0f4",
+      "baselineEqual": false,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/google-deepmind-blog.html",
+      "url": "https://deepmind.google/discover/blog/",
+      "observedAt": "2026-12-27T13:37:43.512333+00:00",
+      "status": "200 https://deepmind.google/blog/",
+      "sha256": "cbe2f8a64d92ace494ad59185771d7bc6f64093111c586b641b8da07ec809ef2",
+      "baselineEqual": false,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/google-deepmind-gemini-4-hydrogen-card.html",
+      "url": "https://deepmind.google/models/model-cards/gemini-4-hydrogen/",
+      "observedAt": "2026-12-27T13:37:43.234675+00:00",
+      "status": "200 https://deepmind.google/models/model-cards/gemini-4-hydrogen/",
+      "sha256": "d54fc30950e64588b61825199e68cd3219168a04950c0a0cac2c26d10c52e3b4",
+      "baselineEqual": false,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/google-deepmind-gemini-4-hydrogen-evals.html",
+      "url": "https://deepmind.google/models/evals-methodology/gemini-4-hydrogen/",
+      "observedAt": "2026-12-27T13:37:45.316229+00:00",
+      "status": "200 https://storage.googleapis.com/deepmind-media/gemini/gemini_4_hydrogen_model_evaluation.pdf",
+      "sha256": "e6ef1f92efbce0a02975e0f7fd495b7c04114ba81bf9c12d7be6204f826c58d0",
+      "baselineEqual": true,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/google-deepmind-weather-datasets.html",
+      "url": "https://deepmind.google/blog/opening-the-datasets-behind-our-ai-weather-models/",
+      "observedAt": "2026-12-27T13:37:46.425159+00:00",
+      "status": "200 https://deepmind.google/blog/opening-the-datasets-behind-our-ai-weather-models/",
+      "sha256": "40b9f9beb4ffdcea859a3189d06eea7c69a4140044daa6139992b8ab9fc741d2",
+      "baselineEqual": true,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/google-gemini-4-hydrogen-doc.html",
+      "url": "https://ai.google.dev/gemini-api/docs/models/gemini-4-hydrogen",
+      "observedAt": "2026-12-27T13:37:45.500581+00:00",
+      "status": "200 https://aistudio.google.com/docs/models/gemini-4-hydrogen",
+      "sha256": "a253c775a3cee581ac693b01c4417d6d6f082271ce5a6bc8cec1166db09afa37",
+      "baselineEqual": false,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/google-gemini-docs-models.html",
+      "url": "https://ai.google.dev/gemini-api/docs/models/gemini",
+      "observedAt": "2026-12-27T13:37:45.324280+00:00",
+      "status": "200 https://aistudio.google.com/docs/models",
+      "sha256": "3e775dc00a6f88917416b356a71a3decb0cd1a6daec4ff7a0ea553ebaf33015d",
+      "baselineEqual": false,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/google-pricing.html",
+      "url": "https://ai.google.dev/pricing",
+      "observedAt": "2026-12-27T13:37:45.200946+00:00",
+      "status": "200 https://aistudio.google.com/docs/pricing",
+      "sha256": "7891643b0be922474a262954e1d09eea1a5877abe03d2c0a234c77f482255de3",
+      "baselineEqual": false,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/hf-LGAI-EXAONE.json",
+      "url": "https://huggingface.co/api/models?author=LGAI-EXAONE&sort=createdAt&direction=-1&limit=8",
+      "observedAt": "2026-12-27T13:37:41.868136+00:00",
+      "status": "200 https://huggingface.co/api/models?author=LGAI-EXAONE&sort=createdAt&direction=-1&limit=8",
+      "sha256": "7d432608113331a8b3ce69c2224765eb7ad9e0d5ade6de2e5de35615699a11d9",
+      "baselineEqual": false,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/hf-MiniMaxAI.json",
+      "url": "https://huggingface.co/api/models?author=MiniMaxAI&sort=createdAt&direction=-1&limit=8",
+      "observedAt": "2026-12-27T13:37:41.836184+00:00",
+      "status": "200 https://huggingface.co/api/models?author=MiniMaxAI&sort=createdAt&direction=-1&limit=8",
+      "sha256": "97bd81054a21eeab956c1bdd988ade7dacffbe87b29f27241920ea08942de36e",
+      "baselineEqual": false,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/hf-Qwen.json",
+      "url": "https://huggingface.co/api/models?author=Qwen&sort=createdAt&direction=-1&limit=8",
+      "observedAt": "2026-12-27T13:37:41.815072+00:00",
+      "status": "200 https://huggingface.co/api/models?author=Qwen&sort=createdAt&direction=-1&limit=8",
+      "sha256": "c6a3ccb5912297d8fe73ec4e9ea8fc39f6cd7c968bae7219ac13252e5d029200",
+      "baselineEqual": false,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/hf-amazon.json",
+      "url": "https://huggingface.co/api/models?author=amazon&sort=createdAt&direction=-1&limit=8",
+      "observedAt": "2026-12-27T13:37:46.322306+00:00",
+      "status": "200 https://huggingface.co/api/models?author=amazon&sort=createdAt&direction=-1&limit=8",
+      "sha256": "4df518051de6dc0ce52ce1f1ce39a93719cf4efc7e153b1c2869342fe1d48e9a",
+      "baselineEqual": false,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/hf-deepseek-ai.json",
+      "url": "https://huggingface.co/api/models?author=deepseek-ai&sort=createdAt&direction=-1&limit=8",
+      "observedAt": "2026-12-27T13:37:41.819982+00:00",
+      "status": "200 https://huggingface.co/api/models?author=deepseek-ai&sort=createdAt&direction=-1&limit=8",
+      "sha256": "e5a7b6cef4a66efe55d7e6e29870c78cf14053b8531ba0aea746936940ed0f48",
+      "baselineEqual": false,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/hf-facebook.json",
+      "url": "https://huggingface.co/api/models?author=facebook&sort=createdAt&direction=-1&limit=8",
+      "observedAt": "2026-12-27T13:37:41.803524+00:00",
+      "status": "200 https://huggingface.co/api/models?author=facebook&sort=createdAt&direction=-1&limit=8",
+      "sha256": "6454b86f5b7e88400f68abb70cd6ae4f931832714a64c20f8fb752f7a84eb0d3",
+      "baselineEqual": false,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/hf-google.json",
+      "url": "https://huggingface.co/api/models?author=google&sort=createdAt&direction=-1&limit=8",
+      "observedAt": "2026-12-27T13:37:41.302451+00:00",
+      "status": "200 https://huggingface.co/api/models?author=google&sort=createdAt&direction=-1&limit=8",
+      "sha256": "42ba0b3b1f77be0ed78345195bb4e8a01903333ac74e16d7ac4738c488327caa",
+      "baselineEqual": false,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/hf-inclusionAI.json",
+      "url": "https://huggingface.co/api/models?author=inclusionAI&sort=createdAt&direction=-1&limit=8",
+      "observedAt": "2026-12-27T13:37:46.328204+00:00",
+      "status": "200 https://huggingface.co/api/models?author=inclusionAI&sort=createdAt&direction=-1&limit=8",
+      "sha256": "b8cab635a19c799fe0ca3b55ed46ad9ee1e3dbbe382515b36bb23602384586c5",
+      "baselineEqual": false,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/hf-meta-llama.json",
+      "url": "https://huggingface.co/api/models?author=meta-llama&sort=createdAt&direction=-1&limit=8",
+      "observedAt": "2026-12-27T13:37:41.807034+00:00",
+      "status": "200 https://huggingface.co/api/models?author=meta-llama&sort=createdAt&direction=-1&limit=8",
+      "sha256": "95645ca2245fecdec258c4e376b70e4182bbc1b169cb913eba331d559d9550b2",
+      "baselineEqual": false,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/hf-meta-models.json",
+      "url": "https://huggingface.co/api/models?author=meta-models&sort=createdAt&direction=-1&limit=8",
+      "observedAt": "2026-12-27T13:37:42.184103+00:00",
+      "status": "200 https://huggingface.co/api/models?author=meta-models&sort=createdAt&direction=-1&limit=8",
+      "sha256": "9b025597d23cd2d502854e9dbb72fca4ad31f0f5e2431b705052c1cb5ad17fc4",
+      "baselineEqual": false,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/hf-microsoft.json",
+      "url": "https://huggingface.co/api/models?author=microsoft&sort=createdAt&direction=-1&limit=8",
+      "observedAt": "2026-12-27T13:37:46.321613+00:00",
+      "status": "200 https://huggingface.co/api/models?author=microsoft&sort=createdAt&direction=-1&limit=8",
+      "sha256": "8a5b7b6c58aa16650e705b93637b70eb4d66521fc5b3fbf06c809e19bde0df75",
+      "baselineEqual": false,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/hf-mistralai.json",
+      "url": "https://huggingface.co/api/models?author=mistralai&sort=createdAt&direction=-1&limit=8",
+      "observedAt": "2026-12-27T13:37:41.830395+00:00",
+      "status": "200 https://huggingface.co/api/models?author=mistralai&sort=createdAt&direction=-1&limit=8",
+      "sha256": "6079e2a9f6937510905a32a2e27db5b49fecd1c9176165f83df6d695ff2e21cd",
+      "baselineEqual": false,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/hf-moonshotai.json",
+      "url": "https://huggingface.co/api/models?author=moonshotai&sort=createdAt&direction=-1&limit=8",
+      "observedAt": "2026-12-27T13:37:41.820636+00:00",
+      "status": "200 https://huggingface.co/api/models?author=moonshotai&sort=createdAt&direction=-1&limit=8",
+      "sha256": "3a05dcaa2a69958039906604d2752c121755aa20ab4882e2d91da99801c1e2a5",
+      "baselineEqual": false,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/hf-nvidia.json",
+      "url": "https://huggingface.co/api/models?author=nvidia&sort=createdAt&direction=-1&limit=8",
+      "observedAt": "2026-12-27T13:37:46.327632+00:00",
+      "status": "200 https://huggingface.co/api/models?author=nvidia&sort=createdAt&direction=-1&limit=8",
+      "sha256": "190e8d60f342a5f51401697e7a95fd445b5e78a8f272a3737b9e77d09cd5d298",
+      "baselineEqual": false,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/hf-openai.json",
+      "url": "https://huggingface.co/api/models?author=openai&sort=createdAt&direction=-1&limit=8",
+      "observedAt": "2026-12-27T13:37:41.196480+00:00",
+      "status": "200 https://huggingface.co/api/models?author=openai&sort=createdAt&direction=-1&limit=8",
+      "sha256": "c2a548bf297d6228f14cea25ac82d9d41ab11b1b580f572d86113e4f8398abc1",
+      "baselineEqual": false,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/hf-openbmb.json",
+      "url": "https://huggingface.co/api/models?author=openbmb&sort=createdAt&direction=-1&limit=8",
+      "observedAt": "2026-12-27T13:37:46.317707+00:00",
+      "status": "200 https://huggingface.co/api/models?author=openbmb&sort=createdAt&direction=-1&limit=8",
+      "sha256": "e0be68fc1a20a4feba7f562696eb34ce591c384af8da264fcd786f3b44776541",
+      "baselineEqual": false,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/hf-tencent.json",
+      "url": "https://huggingface.co/api/models?author=tencent&sort=createdAt&direction=-1&limit=8",
+      "observedAt": "2026-12-27T13:37:46.330855+00:00",
+      "status": "200 https://huggingface.co/api/models?author=tencent&sort=createdAt&direction=-1&limit=8",
+      "sha256": "2b5a563217aaa7a40387ebaf8a251e3cc49695b0eaeb6eb81befa5712cd4b4ae",
+      "baselineEqual": false,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/hf-thinkingmachines.json",
+      "url": "https://huggingface.co/api/models?author=thinkingmachines&sort=createdAt&direction=-1&limit=8",
+      "observedAt": "2026-12-27T13:37:41.832739+00:00",
+      "status": "200 https://huggingface.co/api/models?author=thinkingmachines&sort=createdAt&direction=-1&limit=8",
+      "sha256": "8d0e7140eafe4d1abbc0cd9bc2e8e429e97369dfcdfea2873e9b7d53ab986091",
+      "baselineEqual": false,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/hf-xai-org.json",
+      "url": "https://huggingface.co/api/models?author=xai-org&sort=createdAt&direction=-1&limit=8",
+      "observedAt": "2026-12-27T13:37:41.815364+00:00",
+      "status": "200 https://huggingface.co/api/models?author=xai-org&sort=createdAt&direction=-1&limit=8",
+      "sha256": "7b0ded6f799fa183fc67ddbb8ea4549b275acdb6114405b933871827c8fbd8c9",
+      "baselineEqual": false,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/hf-zai-org.json",
+      "url": "https://huggingface.co/api/models?author=zai-org&sort=createdAt&direction=-1&limit=8",
+      "observedAt": "2026-12-27T13:37:41.823836+00:00",
+      "status": "200 https://huggingface.co/api/models?author=zai-org&sort=createdAt&direction=-1&limit=8",
+      "sha256": "bc101c0570e17804ec758f13cf329614d28f3573b9559fd971bf10df0d5fa219",
+      "baselineEqual": false,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/kimi-blog.html",
+      "url": "https://www.kimi.com/blog",
+      "observedAt": "2026-12-27T13:37:45.128791+00:00",
+      "status": "200 https://www.kimi.com/blog/",
+      "sha256": "974f93ae3fdc7d40d8103d30ef0cc473c2e940548f41fe1665c1b190dcd10634",
+      "baselineEqual": false,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/lg-news.html",
+      "url": "https://www.lgresearch.ai/news",
+      "observedAt": "2026-12-27T13:37:47.741652+00:00",
+      "status": "200 https://www.lgresearch.ai/news",
+      "sha256": "012c3a30c1ed60c1c3e28413d099f9bf2d2af317de070b6db50cd71d392ac22c",
+      "baselineEqual": false,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/meta-ai-blog.html",
+      "url": "https://ai.meta.com/blog/",
+      "observedAt": "2026-12-27T13:37:45.466264+00:00",
+      "status": "200 https://ai.meta.com/blog/",
+      "sha256": "bc7ab56b17a287e11a18a4503ef05bba8fef9f220ba9a65891ccc0ffca3da26b",
+      "baselineEqual": false,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/meta-models-docs.html",
+      "url": "https://dev.meta.ai/docs/models",
+      "observedAt": "2026-12-27T13:37:44.996237+00:00",
+      "status": "200 https://dev.meta.ai/docs/models",
+      "sha256": "116d5c1e1a82113d629b0c95a49be93466e7aa92e7448494e5b6f3eadb4b2ca6",
+      "baselineEqual": false,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/meta-muse-ember-docs.html",
+      "url": "https://dev.meta.ai/docs/muse-ember",
+      "observedAt": "2026-12-27T13:37:44.873699+00:00",
+      "status": "200 https://dev.meta.ai/docs/muse-ember",
+      "sha256": "4a90c2458764551b144e99dd6c4c594db554b90416d5ec58c39ecabd1b2200be",
+      "baselineEqual": false,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/meta-muse-ember-launch.html",
+      "url": "https://research.meta.ai/blog/muse-ember",
+      "observedAt": "2026-12-27T13:37:44.950161+00:00",
+      "status": "200 https://research.meta.ai/blog/muse-ember",
+      "sha256": "19c590b875f533a082bf18fa39f544468dcd2ae8d970d3d5a8b8f9d06ceeb40f",
+      "baselineEqual": false,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/meta-muse-ember-model.html",
+      "url": "https://dev.meta.ai/models/muse-ember",
+      "observedAt": "2026-12-27T13:37:44.710040+00:00",
+      "status": "200 https://dev.meta.ai/models/muse-ember",
+      "sha256": "4074fe1773fb8a5d11eb84cf8638e0717dd564a61ac2d4bbe5903a1fabfc05bd",
+      "baselineEqual": false,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/minimax-cn-news.html",
+      "url": "https://www.minimax.cn/news",
+      "observedAt": "2026-12-27T13:37:45.836314+00:00",
+      "status": "200 https://www.minimax.cn/news",
+      "sha256": "0d3ec4e0462968e1c67e40fc11ae93e862e7043a5920c257587b130899c2eb71",
+      "baselineEqual": false,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/minimax-news.html",
+      "url": "https://www.minimax.io/news",
+      "observedAt": "2026-12-27T13:37:45.612766+00:00",
+      "status": "200 https://www.minimax.io/news",
+      "sha256": "42b9f8484bbe9bf046b12981e8a3af3f02962ce1826d68685356bb99c451df54",
+      "baselineEqual": false,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/minimax-pricing.html",
+      "url": "https://platform.minimaxi.com/document/pricing",
+      "observedAt": "2026-12-27T13:37:49.242758+00:00",
+      "status": "200 https://platform.minimax.cn/docs/guides/models-intro",
+      "sha256": "8b300c431273bbcb9e2d35560a7c2e626f46be139e559c7fea22d14ba41d386b",
+      "baselineEqual": true,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/mistral-large-4-docs.html",
+      "url": "https://docs.mistral.ai/models/mistral-large-4-0",
+      "observedAt": "2026-12-27T13:37:45.539241+00:00",
+      "status": "200 https://docs.mistral.ai/models/mistral-large-4-0",
+      "sha256": "26cad5306df1bea0c7fa4292bf7e937957f11e58eda7317c45170370e6404966",
+      "baselineEqual": true,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/mistral-models-overview.html",
+      "url": "https://docs.mistral.ai/getting-started/models/",
+      "observedAt": "2026-12-27T13:37:45.830095+00:00",
+      "status": "200 https://docs.mistral.ai/models",
+      "sha256": "2a7418777f5ecde4379d74cb970ec04b3c6357dfd44fc4e61f48fb7c5ed76724",
+      "baselineEqual": true,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/mistral-news.html",
+      "url": "https://mistral.ai/news",
+      "observedAt": "2026-12-27T13:37:45.366334+00:00",
+      "status": "200 https://mistral.ai/news/",
+      "sha256": "6dab977df01c5b2bdcccdac2f4c86c7be54d292d794add36dc2352414b773e67",
+      "baselineEqual": false,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/moonshot-pricing.html",
+      "url": "https://platform.moonshot.cn/docs/pricing",
+      "observedAt": "2026-12-27T13:37:52.227376+00:00",
+      "status": "200 https://platform.kimi.com/docs/pricing/chat",
+      "sha256": "33b5e0a7b94ee32ff20b703b115ff1ccbea7872e8e760571fea625eb0d1fa1dd",
+      "baselineEqual": true,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/openai-docs-models.html",
+      "url": "https://platform.openai.com/docs/models",
+      "observedAt": "2026-12-27T13:37:43.729896+00:00",
+      "status": "200 https://developers.openai.com/api/docs/models",
+      "sha256": "4bc06104ff7a5cab86b8874a02521a17f1d6a0652e8cab7b3ea04243feb41d17",
+      "baselineEqual": false,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/openai-index.html",
+      "url": "https://openai.com/index/",
+      "observedAt": "2026-12-27T13:37:42.516869+00:00",
+      "status": "200 https://openai.com/news/",
+      "sha256": "ce50e37c4df627a9a82605428db8ddec446920d7b1e0dc0169812baa48ed3b60",
+      "baselineEqual": false,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/openai-news.html",
+      "url": "https://openai.com/news/",
+      "observedAt": "2026-12-27T13:37:40.871266+00:00",
+      "status": "200 https://openai.com/news/",
+      "sha256": "470723d82e60e63416237351e7d7bf385bee6533388bd1a504afcdc06f0b7db8",
+      "baselineEqual": false,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/qwen-blog.html",
+      "url": "https://qwenlm.github.io/blog/",
+      "observedAt": "2026-12-27T13:37:44.743732+00:00",
+      "status": "200 https://qwenlm.github.io/blog/",
+      "sha256": "ea6345e313611b786c3a13b418128385d677cdd7b50609353654ff48025a7ab9",
+      "baselineEqual": true,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/thinkingmachines-home.html",
+      "url": "https://thinkingmachines.ai/",
+      "observedAt": "2026-12-27T13:37:45.760625+00:00",
+      "status": "200 https://thinkingmachines.ai/",
+      "sha256": "4dd344add438ac3aed23ff8b2b8d74c18cfbd297f00e0dee38d2077e7800d247",
+      "baselineEqual": false,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/xai-docs-models.html",
+      "url": "https://docs.x.ai/docs/models",
+      "observedAt": "2026-12-27T13:37:46.223521+00:00",
+      "status": "200 https://docs.grok.com/developers/models",
+      "sha256": "402e680918ec6f4059cc90d844d136b5ebb2e71dbc31b7688610fc7650c3ad6f",
+      "baselineEqual": false,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/xai-news.html",
+      "url": "https://x.ai/news",
+      "observedAt": "2026-12-27T13:37:44.174126+00:00",
+      "status": "403 https://x.ai/news",
+      "sha256": "ea834c515541a5ddb46a490b4b32e17af5e487b2029aa9a0ec5b588506887ae0",
+      "baselineEqual": false,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/zhipu-models-doc.html",
+      "url": "https://open.bigmodel.cn/dev/howuse/model",
+      "observedAt": "2026-12-27T13:37:47.265232+00:00",
+      "status": "200 https://docs.bigmodel.cn/cn/guide/start/introduction",
+      "sha256": "63f9a1df973afab15f66ed44f4f2890f71e5d1bc83b24ff9e71f84b891b633af",
+      "baselineEqual": true,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "fixed-pages/zhipu-news.html",
+      "url": "https://docs.z.ai/release-notes/new-released",
+      "observedAt": "2026-12-27T13:37:45.598749+00:00",
+      "status": "200 https://docs.z.ai/release-notes/new-released",
+      "sha256": "e3af34a198d6e43a235d762b6e2e7f49e297d572f56eb5083fa073a9c13f6950",
+      "baselineEqual": true,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "gemini-api-changelog.html",
+      "url": "https://ai.google.dev/gemini-api/docs/changelog",
+      "observedAt": "2026-12-27T13:37:42.686126+00:00",
+      "status": "200 https://aistudio.google.com/docs/changelog",
+      "sha256": "5c9741ca240d1b8fac160afef57e94edf4342760cbb11f14fd23e26d283d7d6c",
+      "baselineEqual": true,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "gemini-helium-card.html",
+      "url": "https://deepmind.google/models/model-cards/gemini-helium/",
+      "observedAt": "2026-12-27T13:38:29.965037+00:00",
+      "status": "200 https://deepmind.google/models/model-cards/gemini-helium/",
+      "sha256": "283eba9bb3109773420f757a98c54f92206c7114bab5db296d84ffde86ba7ca5",
+      "baselineEqual": null,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "google-deepmind-model-cards.html",
+      "url": "https://deepmind.google/models/model-cards/",
+      "observedAt": "2026-12-27T13:39:38.891525+00:00",
+      "status": "200 https://deepmind.google/models/model-cards/",
+      "sha256": "a8d8142f056892c8ee204bb1e3ed593ba60bf631699cc7bcf031d859fce2c470",
+      "baselineEqual": null,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "hf-ByteDance-Seed.json",
+      "url": "https://huggingface.co/api/models?author=ByteDance-Seed&sort=createdAt&direction=-1&limit=8",
+      "observedAt": "2026-12-27T13:37:47.211710+00:00",
+      "status": "200 https://huggingface.co/api/models?author=ByteDance-Seed&sort=createdAt&direction=-1&limit=8",
+      "sha256": "11a3de75d788383dc85006cedeaa0270d218bc9cd79c604f2fc6fb4b90287d4b",
+      "baselineEqual": null,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "hf-CohereForAI.json",
+      "url": "https://huggingface.co/api/models?author=CohereForAI&sort=createdAt&direction=-1&limit=8",
+      "observedAt": "2026-12-27T13:37:47.211476+00:00",
+      "status": "200 https://huggingface.co/api/models?author=CohereForAI&sort=createdAt&direction=-1&limit=8",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "baselineEqual": null,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "hf-CohereLabs.json",
+      "url": "https://huggingface.co/api/models?author=CohereLabs&sort=createdAt&direction=-1&limit=8",
+      "observedAt": "2026-12-27T13:37:47.219658+00:00",
+      "status": "200 https://huggingface.co/api/models?author=CohereLabs&sort=createdAt&direction=-1&limit=8",
+      "sha256": "bed522e1aa988c4caa93d4a74189f79abe31f4121f3d7aa7c44669a607da1647",
+      "baselineEqual": null,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "hf-ServiceNow.json",
+      "url": "https://huggingface.co/api/models?author=ServiceNow&sort=createdAt&direction=-1&limit=8",
+      "observedAt": "2026-12-27T13:37:47.212865+00:00",
+      "status": "200 https://huggingface.co/api/models?author=ServiceNow&sort=createdAt&direction=-1&limit=8",
+      "sha256": "a910d3378a88cc3e6125347f3b3356f49b857b7fad70d6ea52bfbed8c08a9b26",
+      "baselineEqual": null,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "hf-XiaomiMiMo.json",
+      "url": "https://huggingface.co/api/models?author=XiaomiMiMo&sort=createdAt&direction=-1&limit=8",
+      "observedAt": "2026-12-27T13:37:47.211039+00:00",
+      "status": "200 https://huggingface.co/api/models?author=XiaomiMiMo&sort=createdAt&direction=-1&limit=8",
+      "sha256": "ce4d53980ecb9f8ccf91423cb32546aeddb52b5fd105df8cfad8a1fcabdfbb05",
+      "baselineEqual": null,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "hf-baidu.json",
+      "url": "https://huggingface.co/api/models?author=baidu&sort=createdAt&direction=-1&limit=8",
+      "observedAt": "2026-12-27T13:37:47.205302+00:00",
+      "status": "200 https://huggingface.co/api/models?author=baidu&sort=createdAt&direction=-1&limit=8",
+      "sha256": "5a6c353d360c6b54505cedfbb2f18552c4edafba0d13cca64251a1fad2dd81f2",
+      "baselineEqual": null,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "hf-ext-OpenGVLab.json",
+      "url": "https://huggingface.co/api/models?author=OpenGVLab&sort=createdAt&direction=-1&limit=20",
+      "observedAt": "2026-12-27T13:39:39.436191+00:00",
+      "status": "200 https://huggingface.co/api/models?author=OpenGVLab&sort=createdAt&direction=-1&limit=20",
+      "sha256": "eeaa7d413347476fb50a0264dbf59ab31c08c5daeaefede3888da76401d7aa8f",
+      "baselineEqual": null,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "hf-ext-baichuan-inc.json",
+      "url": "https://huggingface.co/api/models?author=baichuan-inc&sort=createdAt&direction=-1&limit=20",
+      "observedAt": "2026-12-27T13:39:39.450972+00:00",
+      "status": "200 https://huggingface.co/api/models?author=baichuan-inc&sort=createdAt&direction=-1&limit=20",
+      "sha256": "a3b52ca4418450e310f3b42e738b71af82be746e4b9c5427bf57887509dd75dd",
+      "baselineEqual": null,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "hf-ext-inclusionAI.json",
+      "url": "https://huggingface.co/api/models?author=inclusionAI&sort=createdAt&direction=-1&limit=20",
+      "observedAt": "2026-12-27T13:39:39.467549+00:00",
+      "status": "200 https://huggingface.co/api/models?author=inclusionAI&sort=createdAt&direction=-1&limit=20",
+      "sha256": "917428480fc260a59a552fe25f1c6bfc0790a5d84723db3174e485ec9469e4ab",
+      "baselineEqual": null,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "hf-ext-internlm.json",
+      "url": "https://huggingface.co/api/models?author=internlm&sort=createdAt&direction=-1&limit=20",
+      "observedAt": "2026-12-27T13:39:39.437908+00:00",
+      "status": "200 https://huggingface.co/api/models?author=internlm&sort=createdAt&direction=-1&limit=20",
+      "sha256": "ff16d0b7bc909923d8c84c147fff8d415a4fef0de35fb57f1bbb3b5408dea64f",
+      "baselineEqual": null,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "hf-ext-meituan-longcat.json",
+      "url": "https://huggingface.co/api/models?author=meituan-longcat&sort=createdAt&direction=-1&limit=20",
+      "observedAt": "2026-12-27T13:39:39.444178+00:00",
+      "status": "200 https://huggingface.co/api/models?author=meituan-longcat&sort=createdAt&direction=-1&limit=20",
+      "sha256": "80d6fd0573e89463303917d99fd5c479861fc1ac6623daf9d1f1ecb66784ff62",
+      "baselineEqual": null,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "hf-ext-nace-ai.json",
+      "url": "https://huggingface.co/api/models?author=nace-ai&sort=createdAt&direction=-1&limit=20",
+      "observedAt": "2026-12-27T13:39:39.444930+00:00",
+      "status": "200 https://huggingface.co/api/models?author=nace-ai&sort=createdAt&direction=-1&limit=20",
+      "sha256": "33dc6ca3b85ccbcdbbea520ae10b6311aee028cf4c65a7bec14d0764df2c2b8c",
+      "baselineEqual": null,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "hf-stepfun-ai.json",
+      "url": "https://huggingface.co/api/models?author=stepfun-ai&sort=createdAt&direction=-1&limit=8",
+      "observedAt": "2026-12-27T13:37:47.205418+00:00",
+      "status": "200 https://huggingface.co/api/models?author=stepfun-ai&sort=createdAt&direction=-1&limit=8",
+      "sha256": "04c8acaf6a003a53bdc262d73bebb4cff2c87967f0bc0beb5156f5ee8ecace37",
+      "baselineEqual": null,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "inclusionai-Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1-GGUF.json",
+      "url": "https://huggingface.co/api/models/inclusionAI/Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1-GGUF",
+      "observedAt": "2026-12-27T13:38:30.750330+00:00",
+      "status": "401 https://huggingface.co/api/models/inclusionAI/Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1-GGUF",
+      "sha256": "65842e3d84e6b7f62a470c85204e80b953bb8f944e9b69813130a9d7f3eaa1d8",
+      "baselineEqual": null,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "inclusionai-Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1-GGUF.md",
+      "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1-GGUF/raw/main/README.md",
+      "observedAt": "2026-12-27T13:38:30.750184+00:00",
+      "status": "401 https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1-GGUF/raw/main/README.md",
+      "sha256": "45b71fe98efe5f530b825dce6f5049d738e9c16869f10be4370ab81a9912d4a6",
+      "baselineEqual": null,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "inclusionai-Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1.json",
+      "url": "https://huggingface.co/api/models/inclusionAI/Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1",
+      "observedAt": "2026-12-27T13:39:38.604603+00:00",
+      "status": "200 https://huggingface.co/api/models/inclusionAI/Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1",
+      "sha256": "a301d5c84154819cc900bd8cc4db8fcd276bc385ffd24c8d2567802a2169711a",
+      "baselineEqual": null,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "inclusionai-Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1.md",
+      "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1/raw/main/README.md",
+      "observedAt": "2026-12-27T13:39:38.589644+00:00",
+      "status": "200 https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1/raw/main/README.md",
+      "sha256": "cef9e7a9c690a292d87c1c9a7537e858ec570aeb547d35b4a87945ca377cde74",
+      "baselineEqual": null,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "inclusionai-Uni-Merge-Qwen3.5-0.8B-General-10in1-GGUF.json",
+      "url": "https://huggingface.co/api/models/inclusionAI/Uni-Merge-Qwen3.5-0.8B-General-10in1-GGUF",
+      "observedAt": "2026-12-27T13:38:30.748049+00:00",
+      "status": "401 https://huggingface.co/api/models/inclusionAI/Uni-Merge-Qwen3.5-0.8B-General-10in1-GGUF",
+      "sha256": "65842e3d84e6b7f62a470c85204e80b953bb8f944e9b69813130a9d7f3eaa1d8",
+      "baselineEqual": null,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "inclusionai-Uni-Merge-Qwen3.5-0.8B-General-10in1-GGUF.md",
+      "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-0.8B-General-10in1-GGUF/raw/main/README.md",
+      "observedAt": "2026-12-27T13:38:30.750455+00:00",
+      "status": "401 https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-0.8B-General-10in1-GGUF/raw/main/README.md",
+      "sha256": "45b71fe98efe5f530b825dce6f5049d738e9c16869f10be4370ab81a9912d4a6",
+      "baselineEqual": null,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "inclusionai-Uni-Merge-Qwen3.5-0.8B-General-10in1.json",
+      "url": "https://huggingface.co/api/models/inclusionAI/Uni-Merge-Qwen3.5-0.8B-General-10in1",
+      "observedAt": "2026-12-27T13:39:38.606194+00:00",
+      "status": "200 https://huggingface.co/api/models/inclusionAI/Uni-Merge-Qwen3.5-0.8B-General-10in1",
+      "sha256": "00411c6b80432523165233fe66915f2a7908c8895085ce7b828f713a0fec9799",
+      "baselineEqual": null,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "inclusionai-Uni-Merge-Qwen3.5-0.8B-General-10in1.md",
+      "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-0.8B-General-10in1/raw/main/README.md",
+      "observedAt": "2026-12-27T13:39:38.568429+00:00",
+      "status": "200 https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-0.8B-General-10in1/raw/main/README.md",
+      "sha256": "00b73aaa940265e92a280f10803373debe56efd49e4b909ee7fb846be33a2478",
+      "baselineEqual": null,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "inclusionai-Uni-Merge-Qwen3.5-4B-DomainMix-16in1-GGUF.json",
+      "url": "https://huggingface.co/api/models/inclusionAI/Uni-Merge-Qwen3.5-4B-DomainMix-16in1-GGUF",
+      "observedAt": "2026-12-27T13:38:30.239444+00:00",
+      "status": "401 https://huggingface.co/api/models/inclusionAI/Uni-Merge-Qwen3.5-4B-DomainMix-16in1-GGUF",
+      "sha256": "65842e3d84e6b7f62a470c85204e80b953bb8f944e9b69813130a9d7f3eaa1d8",
+      "baselineEqual": null,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "inclusionai-Uni-Merge-Qwen3.5-4B-DomainMix-16in1-GGUF.md",
+      "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-DomainMix-16in1-GGUF/raw/main/README.md",
+      "observedAt": "2026-12-27T13:38:30.246011+00:00",
+      "status": "401 https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-DomainMix-16in1-GGUF/raw/main/README.md",
+      "sha256": "45b71fe98efe5f530b825dce6f5049d738e9c16869f10be4370ab81a9912d4a6",
+      "baselineEqual": null,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "inclusionai-Uni-Merge-Qwen3.5-4B-DomainMix-16in1.json",
+      "url": "https://huggingface.co/api/models/inclusionAI/Uni-Merge-Qwen3.5-4B-DomainMix-16in1",
+      "observedAt": "2026-12-27T13:39:38.606406+00:00",
+      "status": "200 https://huggingface.co/api/models/inclusionAI/Uni-Merge-Qwen3.5-4B-DomainMix-16in1",
+      "sha256": "222a02ffa93a46b3d2af10414a68faea66f2507ee8a3951a43ac0a3cfcbff9b0",
+      "baselineEqual": null,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "inclusionai-Uni-Merge-Qwen3.5-4B-DomainMix-16in1.md",
+      "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-DomainMix-16in1/raw/main/README.md",
+      "observedAt": "2026-12-27T13:39:38.570311+00:00",
+      "status": "200 https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-DomainMix-16in1/raw/main/README.md",
+      "sha256": "dd97435c3dbbeb136799024920afd3cf2f1683859af75595326a6162647f5950",
+      "baselineEqual": null,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "inclusionai-Uni-Merge-Qwen3.5-4B-General-10in1-GGUF.json",
+      "url": "https://huggingface.co/api/models/inclusionAI/Uni-Merge-Qwen3.5-4B-General-10in1-GGUF",
+      "observedAt": "2026-12-27T13:38:30.156980+00:00",
+      "status": "401 https://huggingface.co/api/models/inclusionAI/Uni-Merge-Qwen3.5-4B-General-10in1-GGUF",
+      "sha256": "65842e3d84e6b7f62a470c85204e80b953bb8f944e9b69813130a9d7f3eaa1d8",
+      "baselineEqual": null,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "inclusionai-Uni-Merge-Qwen3.5-4B-General-10in1-GGUF.md",
+      "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-General-10in1-GGUF/raw/main/README.md",
+      "observedAt": "2026-12-27T13:38:30.129113+00:00",
+      "status": "401 https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-General-10in1-GGUF/raw/main/README.md",
+      "sha256": "45b71fe98efe5f530b825dce6f5049d738e9c16869f10be4370ab81a9912d4a6",
+      "baselineEqual": null,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "inclusionai-Uni-Merge-Qwen3.5-4B-General-10in1.json",
+      "url": "https://huggingface.co/api/models/inclusionAI/Uni-Merge-Qwen3.5-4B-General-10in1",
+      "observedAt": "2026-12-27T13:39:38.574758+00:00",
+      "status": "200 https://huggingface.co/api/models/inclusionAI/Uni-Merge-Qwen3.5-4B-General-10in1",
+      "sha256": "2b8492588f704d6b30f3da6cb2a5afdb32c31ba2c810e726a03ac30da16ce702",
+      "baselineEqual": null,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "inclusionai-Uni-Merge-Qwen3.5-4B-General-10in1.md",
+      "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-General-10in1/raw/main/README.md",
+      "observedAt": "2026-12-27T13:39:38.569992+00:00",
+      "status": "200 https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-General-10in1/raw/main/README.md",
+      "sha256": "96c2768e1439c30e5c9185951b2f6b637dee2068192ea0221d3da5adbd3bab8a",
+      "baselineEqual": null,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "inclusionai-Uni-Merge-Qwen4-35B-A3B-General-10in1-GGUF.json",
+      "url": "https://huggingface.co/api/models/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1-GGUF",
+      "observedAt": "2026-12-27T13:38:30.731628+00:00",
+      "status": "401 https://huggingface.co/api/models/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1-GGUF",
+      "sha256": "65842e3d84e6b7f62a470c85204e80b953bb8f944e9b69813130a9d7f3eaa1d8",
+      "baselineEqual": null,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "inclusionai-Uni-Merge-Qwen4-35B-A3B-General-10in1-GGUF.md",
+      "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1-GGUF/raw/main/README.md",
+      "observedAt": "2026-12-27T13:38:30.730635+00:00",
+      "status": "401 https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1-GGUF/raw/main/README.md",
+      "sha256": "45b71fe98efe5f530b825dce6f5049d738e9c16869f10be4370ab81a9912d4a6",
+      "baselineEqual": null,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "inclusionai-Uni-Merge-Qwen4-35B-A3B-General-10in1.json",
+      "url": "https://huggingface.co/api/models/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1",
+      "observedAt": "2026-12-27T13:38:29.848101+00:00",
+      "status": "200 https://huggingface.co/api/models/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1",
+      "sha256": "ff48f9680d18ce8a28fbd1a1e470a0463c066815280a741a8a80bcb6d97b208b",
+      "baselineEqual": null,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "inclusionai-Uni-Merge-Qwen4-35B-A3B-General-10in1.md",
+      "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1/raw/main/README.md",
+      "observedAt": "2026-12-27T13:38:29.866609+00:00",
+      "status": "200 https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1/raw/main/README.md",
+      "sha256": "8ca4956d3d8bb03f8393f77f95f552fd8bf802a247659b51eba262b5bb4838f3",
+      "baselineEqual": null,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "inclusionai-ling-3.3-flash.md",
+      "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash/raw/main/README.md",
+      "observedAt": "2026-12-27T13:37:41.161004+00:00",
+      "status": "200 https://huggingface.co/inclusionAI/Ling-3.3-flash/raw/main/README.md",
+      "sha256": "758e42738d79b04a0bb34579a9cadede267d546e24459888ff0964d1dd688975",
+      "baselineEqual": true,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "inclusionai-uni-merge-arxiv.html",
+      "url": "https://arxiv.org/abs/2612.38977",
+      "observedAt": "2026-12-27T13:39:38.217413+00:00",
+      "status": "200 https://arxiv.org/abs/2612.38977",
+      "sha256": "575c59e0b918b7150c578773bcdf688cc38e8e0f0e910e1b0df77ef91e4c5982",
+      "baselineEqual": null,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "inclusionai-uni-merge-collection.html",
+      "url": "https://huggingface.co/collections/inclusionAI/uni-merge",
+      "observedAt": "2026-12-27T13:38:30.711717+00:00",
+      "status": "200 https://huggingface.co/collections/inclusionAI/uni-merge",
+      "sha256": "b901634a86a0c59530b08ec233f4ed81c4a5e4a27e0fb8f88516a7377ffbcb7d",
+      "baselineEqual": null,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "inclusionai-uni-merge-github.html",
+      "url": "https://github.com/inclusionAI/Uni-merge",
+      "observedAt": "2026-12-27T13:39:38.820386+00:00",
+      "status": "200 https://github.com/inclusionAI/Uni-merge",
+      "sha256": "23fb6337a8d4537c28b475e3a7b4fa682cd7e91f940c0e7b1064b3dd9d1b97b1",
+      "baselineEqual": null,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "inclusionai-uni-merge-project.html",
+      "url": "https://www.inclusion-ai.org/Uni-merge/",
+      "observedAt": "2026-12-27T13:39:39.130701+00:00",
+      "status": "200 https://www.inclusion-ai.org/Uni-merge/",
+      "sha256": "c56695a3bf35f393406ab4b3ff89727c7c73ad0d8e2a61ab86f6d83730e247b0",
+      "baselineEqual": null,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "kimi-k3-2-flash-quickstart.md",
+      "url": "https://platform.kimi.com/docs/guide/kimi-k3-2-flash-quickstart.md",
+      "observedAt": "2026-12-27T13:37:42.866857+00:00",
+      "status": "200 https://platform.kimi.com/docs/guide/kimi-k3-2-flash-quickstart.md",
+      "sha256": "a08363cc9ebba6cf26c277855f10f61c937706a33917d7a01b12a819e0b7455b",
+      "baselineEqual": true,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "kimi-k3-2-flash.html",
+      "url": "https://www.kimi.com/en/blog/kimi-k3-2-flash",
+      "observedAt": "2026-12-27T13:37:41.426211+00:00",
+      "status": "200 https://www.kimi.com/en/blog/kimi-k3-2-flash",
+      "sha256": "51f83ca070b7793cb87fee5c4a17127dc09c345bb97519f5bd30f9b21dd89903",
+      "baselineEqual": true,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "kimi-platform-llms.txt",
+      "url": "https://platform.kimi.com/docs/llms.txt",
+      "observedAt": "2026-12-27T13:38:31.448086+00:00",
+      "status": "200 https://platform.kimi.com/docs/llms.txt",
+      "sha256": "583d48dfb9c33bafa3546b3e578271a3993074570329d0bd68575e3fb1c2dbac",
+      "baselineEqual": true,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "kimi-platform-pricing.md",
+      "url": "https://platform.kimi.com/docs/pricing/chat.md",
+      "observedAt": "2026-12-27T13:37:42.707286+00:00",
+      "status": "200 https://platform.kimi.com/docs/pricing/chat.md",
+      "sha256": "e8b974967eb10e074a9cd1a7a863cef12b99685a90d5b12bbec765005a218f39",
+      "baselineEqual": true,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "meta-research-blog.html",
+      "url": "https://research.meta.ai/blog/",
+      "observedAt": "2026-12-27T13:39:40.022802+00:00",
+      "status": "200 https://research.meta.ai/",
+      "sha256": "33354fa94c25cd8e6a42b732809ae8f08700e40c0548e396ba76f1ef43b76f8c",
+      "baselineEqual": null,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "minimax-cn-home.html",
+      "url": "https://minimax.cn/",
+      "observedAt": "2026-12-27T13:39:38.735332+00:00",
+      "status": "200 https://minimax.cn/",
+      "sha256": "a0c9cb93671b76556ded217c15d2fd38a3f724340e5791bce9819969d0faaafa",
+      "baselineEqual": null,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "nace-drex.html",
+      "url": "https://www.nace.ai/drex",
+      "observedAt": "2026-12-27T13:39:38.242535+00:00",
+      "status": "200 https://www.nace.ai/drex",
+      "sha256": "85a18e2a9fd58f1354e400b6417fdf8ec64146a3006cd1e962af87cabde63f4b",
+      "baselineEqual": null,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "nace-models.html",
+      "url": "https://console.nace.ai/docs/drex/reference/models",
+      "observedAt": "2026-12-27T13:39:38.074820+00:00",
+      "status": "200 https://console.nace.ai/docs/drex/reference/models",
+      "sha256": "5f357f355b64bf88b0683026e518be4bef51e144f7e8c8afecbaf39b4d4992ca",
+      "baselineEqual": null,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "openai-api-changelog.html",
+      "url": "https://developers.openai.com/api/docs/changelog",
+      "observedAt": "2026-12-27T13:37:41.424807+00:00",
+      "status": "200 https://developers.openai.com/api/docs/changelog",
+      "sha256": "8f4e9b6009c79f2c091d939af7c66f2aefb40fb1b4e0c59e669a810df17f11aa",
+      "baselineEqual": false,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "openai-eim1.html",
+      "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/",
+      "observedAt": "2026-12-27T13:38:30.104856+00:00",
+      "status": "200 https://openai.com/index/surprising-agent-behavior-in-eim1/",
+      "sha256": "aeb51bb5851bcf8b7b6101f89fa14404d9b2d295a07cf61b2d8b23edc83aeb76",
+      "baselineEqual": null,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "openai-misalignment-reports.html",
+      "url": "https://openai.com/safety-alignment/misalignment-reports/?sort=report",
+      "observedAt": "2026-12-27T13:38:30.180361+00:00",
+      "status": "200 https://openai.com/safety-alignment/misalignment-reports/?sort=report",
+      "sha256": "485be523790c376556bcde39d4b25fa11215872d8a211f1c0b90abd77f3320f1",
+      "baselineEqual": null,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "perplexity-wandr.html",
+      "url": "https://www.perplexity.ai/hub/blog/introducing-wandr",
+      "observedAt": "2026-12-27T13:37:46.975008+00:00",
+      "status": "403 https://www.perplexity.ai/hub/blog/introducing-wandr",
+      "sha256": "6e20f396a1de38d64c6bf524ae583afa01a14fb0c40820ee9010bd7aff882e80",
+      "baselineEqual": null,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "qwen-cloud-cn-models.html",
+      "url": "https://help.aliyun.com/zh/model-studio/models",
+      "observedAt": "2026-12-27T13:39:39.271768+00:00",
+      "status": "200 https://help.aliyun.com/zh/model-studio/models",
+      "sha256": "8978c360e6cabb6c3c18b2cb87cfcd4b3a82e71eb7a61e2b4161e22a51e9f7e4",
+      "baselineEqual": null,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "qwen-cloud-models.html",
+      "url": "https://www.alibabacloud.com/help/en/model-studio/models",
+      "observedAt": "2026-12-27T13:37:48.814430+00:00",
+      "status": "200 https://www.alibabacloud.com/help/en/model-studio/models",
+      "sha256": "341e8a6d7f011553e1f81e00e6716ba68cd8e583c3d2cb2051331ec3ae4fb93a",
+      "baselineEqual": null,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "stepfun-blog.html",
+      "url": "https://www.stepfun.com/blog",
+      "observedAt": "2026-12-27T13:37:47.469770+00:00",
+      "status": "200 https://www.stepfun.com/blog",
+      "sha256": "c426d1e0f105d290038819ca883cd9c062f337a96d51ceaf01552dc1845e6d1c",
+      "baselineEqual": null,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "tencent-hy-model-update-log.html",
+      "url": "https://hunyuan.tencent.com/model/hy-model/update-log",
+      "observedAt": "2026-12-27T13:37:41.572208+00:00",
+      "status": "200 https://hunyuan.tencent.com/model/hy-model/update-log",
+      "sha256": "aa089c8fc52ec62f7a99f545a4a440420cf21f2bf714dfdb925bb1f58f0ef7e4",
+      "baselineEqual": true,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "tencent-hy4.1-flash.md",
+      "url": "https://huggingface.co/tencent/Hy4.1-flash/raw/main/README.md",
+      "observedAt": "2026-12-27T13:37:41.192376+00:00",
+      "status": "200 https://huggingface.co/tencent/Hy4.1-flash/raw/main/README.md",
+      "sha256": "b6314582e5f827eb751ae73de920afac09510f5ecf58b2bc85b8f7a29a3d69e4",
+      "baselineEqual": true,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "thinkingmachines-taming.html",
+      "url": "https://thinkingmachines.ai/blog/taming-reward-seeking/",
+      "observedAt": "2026-12-27T13:37:46.424393+00:00",
+      "status": "200 https://thinkingmachines.ai/blog/taming-reward-seeking/",
+      "sha256": "8fc5a86800c3c2ce23a7603cd227e8e4aad7befbb42c2975a2e9c04f6525eb69",
+      "baselineEqual": null,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "xai-news-alt.html",
+      "url": "https://spacexsi.com/news",
+      "observedAt": "2026-12-27T13:38:30.548042+00:00",
+      "status": "200 https://spacexsi.com/news",
+      "sha256": "563becdafa0d093b424893ac0651aae35d255e9ef9058d1611d93a88070a8b66",
+      "baselineEqual": null,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "xai-release-notes.html",
+      "url": "https://docs.x.ai/developers/release-notes",
+      "observedAt": "2026-12-27T13:37:42.047250+00:00",
+      "status": "200 https://docs.grok.com/developers/release-notes",
+      "sha256": "acff164b7746b134a63baaadda8b6759b535b15d9416d5830f7d5b467819cdf2",
+      "baselineEqual": false,
+      "stderr": ""
+    },
+    {
+      "group": "vendors",
+      "name": "zai-glm-5.4.md",
+      "url": "https://huggingface.co/zai-org/GLM-5.4/raw/main/README.md",
+      "observedAt": "2026-12-27T13:37:41.201262+00:00",
+      "status": "200 https://huggingface.co/zai-org/GLM-5.4/raw/main/README.md",
+      "sha256": "9e1834d1203a2ccc2a19932bb89132d61256e4ab0130838bf6c2c09c6aaa4078",
+      "baselineEqual": true,
+      "stderr": ""
+    }
+  ],
+  "sourceChecks": {
+    "artificial-analysis": {
+      "previous": "2026-12-26T12:13:45.729Z",
+      "current": "2026-12-27T13:38:23.470Z",
+      "rows": 4728,
+      "artifactIndexSHA256": "83fc747bfb9cb924b562fe048eba1dccf3e348bf9fd4e4b6d27872c45c6c0f6a"
+    },
+    "livebench": {
+      "previous": "2026-12-23T06:54:28.972Z",
+      "current": "2026-12-27T13:38:27.704Z",
+      "rows": 543,
+      "artifactIndexSHA256": "bd44dbb3bad6a08342e2567f8313d63ef20b525327bdb155bde23100debc7007"
+    },
+    "deepswe": {
+      "previous": "2026-12-23T06:54:34.080Z",
+      "current": "2026-12-27T13:38:42.441Z",
+      "rows": 70,
+      "artifactIndexSHA256": "7bc2b52d70da487eb3ee508e34132c0d8813bdd1832ed0852c1c279b92411b80"
+    },
+    "frontier-code": {
+      "previous": "2026-12-26T12:14:09.343Z",
+      "current": "2026-12-27T13:38:37.445Z",
+      "rows": 307,
+      "artifactIndexSHA256": "e23fae68cf628f20d64e1712b460e101852a88cb455d2655c48522661d48c868"
+    },
+    "frontier-swe": {
+      "previous": "2026-12-23T06:54:57.499Z",
+      "current": "2026-12-27T13:38:40.394Z",
+      "rows": 29,
+      "artifactIndexSHA256": "69ce3a55277f32b76c41a44b32b16e8f44516742c1ed52e387c369771808b4fa"
+    },
+    "surge-chartography": {
+      "previous": "2026-12-23T06:55:07.040Z",
+      "current": "2026-12-27T13:38:48.968Z",
+      "rows": 48,
+      "artifactIndexSHA256": "8c233e94976316a685a7b8fb548920bb30bca9c64ba6de9c0f94ed42d9110a6f"
+    },
+    "surge-complex-constraints": {
+      "previous": "2026-12-23T06:55:11.067Z",
+      "current": "2026-12-27T13:38:49.386Z",
+      "rows": 67,
+      "artifactIndexSHA256": "605f89cfe22676049948157f269b2967856ebe613961360158f92d14563a4ca4"
+    },
+    "surge-corecraft": {
+      "previous": "2026-12-23T06:55:14.933Z",
+      "current": "2026-12-27T13:38:50.998Z",
+      "rows": 64,
+      "artifactIndexSHA256": "bd63def7e4a411a02cb58928dab7766435bec065dff1ff0630572c933486cb3a"
+    },
+    "surge-riemann": {
+      "previous": "2026-12-23T06:55:18.447Z",
+      "current": "2026-12-27T13:38:51.400Z",
+      "rows": 68,
+      "artifactIndexSHA256": "8b178ed621a63abf7181dfa5e7676cd4a44923d65846bcc861ab8f697be3bfaf"
+    },
+    "surge-dayjob-finance": {
+      "previous": "2026-12-23T06:55:23.005Z",
+      "current": "2026-12-27T13:38:52.380Z",
+      "rows": 56,
+      "artifactIndexSHA256": "e8563618794893eb782cf1d2020642fe6c07c97ccf3b0272a090beb90d61a16a"
+    },
+    "surge-dayjob-healthcare": {
+      "previous": "2026-12-23T06:55:26.456Z",
+      "current": "2026-12-27T13:38:53.455Z",
+      "rows": 56,
+      "artifactIndexSHA256": "edec92228a8ea18d807a748f1b0851444f4793349b1dcdfa8a8f692ae66df732"
+    },
+    "surge-dayjob-tax": {
+      "previous": "2026-12-23T06:55:30.310Z",
+      "current": "2026-12-27T13:38:54.056Z",
+      "rows": 34,
+      "artifactIndexSHA256": "fe683c0572ad91eff4bbcc5e8ed46357a41ae5d096a1611d0cdb25a409d91342"
+    },
+    "surge-dayjob-law": {
+      "previous": "2026-12-23T06:56:45.588Z",
+      "current": "2026-12-27T13:38:54.887Z",
+      "rows": 34,
+      "artifactIndexSHA256": "fae5ed3fe8adc596aac20d7a03d44ff4755c1f10822d05f49edfdfb640869381"
+    },
+    "surge-dayjob-accounting": {
+      "previous": "2026-12-23T06:57:12.707Z",
+      "current": "2026-12-27T13:38:56.580Z",
+      "rows": 29,
+      "artifactIndexSHA256": "b4f5708e752bac6d469a390e5f932d2e7e725254db9962ae914902b3e7c2da04"
+    },
+    "surge-gdp-xlsx": {
+      "previous": "2026-12-23T06:55:33.727Z",
+      "current": "2026-12-27T13:38:58.052Z",
+      "rows": 41,
+      "artifactIndexSHA256": "c01bc457b9fd2696ec8ff4dadb4137974b68ee27480f9fec669dab88306197ef"
+    },
+    "epoch-ai": {
+      "previous": "2026-12-26T12:14:09.810Z",
+      "current": "2026-12-27T13:38:23.276Z",
+      "rows": 2140,
+      "artifactIndexSHA256": "1b12b7a6e26af0b3c1c2c5df58de918198725523677796cea5df08ec078fdb36"
+    },
+    "arc-prize": {
+      "previous": "2026-12-26T12:14:14.915Z",
+      "current": "2026-12-27T13:38:23.985Z",
+      "rows": 343,
+      "artifactIndexSHA256": "43c7eefd5915a8a9c7445bb29dea3d8c145fe140c687e0503b0c0485f74c45d3"
+    },
+    "zapier-automationbench": {
+      "previous": "2026-12-23T06:55:53.723Z",
+      "current": "2026-12-27T13:38:33.202Z",
+      "rows": 286,
+      "artifactIndexSHA256": "873e1f30f92024a8f8275201ffc4910274cce144e70a889b354651ee56cc7800"
+    },
+    "agents-last-exam": {
+      "previous": "2026-12-23T06:55:59.197Z",
+      "current": "2026-12-27T13:38:32.458Z",
+      "rows": 46,
+      "artifactIndexSHA256": "2fe27a594e7349c90d4d92d22ff9f98292969a3ed53e7995960535dd3d829fb5"
+    },
+    "vals-ai": {
+      "previous": "2026-12-26T12:14:14.699Z",
+      "current": "2026-12-27T13:38:23.812Z",
+      "rows": 4217,
+      "artifactIndexSHA256": "f9461f1e49e242fb6eebb5316ef1c6e54136297879d05d61d02e5b59f3e5d040"
+    },
+    "openai-releases": {
+      "previous": "2026-10-04T04:31:17.114Z",
+      "current": "2026-10-04T04:31:17.114Z",
+      "rows": 207,
+      "artifactIndexSHA256": "59ffc51378c64de7a6f0e13c1e72721fa6b5b73aef14eaa156211a87637597bc"
+    },
+    "anthropic-releases": {
+      "previous": "2026-12-23T06:56:31.780Z",
+      "current": "2026-12-27T13:39:02.254Z",
+      "rows": 125,
+      "artifactIndexSHA256": "6d6a15313f22a1690dec553526091d69c0018444de03094932154420407f93e4"
+    },
+    "google-releases": {
+      "previous": "2026-10-04T04:31:00.008Z",
+      "current": "2026-10-04T04:31:00.008Z",
+      "rows": 1,
+      "artifactIndexSHA256": "416e80b3da16d505e7e7475542ed9921208e9662ecd69ec67411a5156246d9e7"
+    },
+    "xai-releases": {
+      "previous": "2026-10-04T04:31:01.893Z",
+      "current": "2026-10-04T04:31:01.893Z",
+      "rows": 44,
+      "artifactIndexSHA256": "3e329633a779bced4ef070dfacb18d8901752dc5bdd932a5416160602d2488ea"
+    },
+    "biobasicsbench": {
+      "previous": "2026-11-09T01:51:32.016Z",
+      "current": "2026-11-09T01:51:32.016Z",
+      "rows": 37,
+      "artifactIndexSHA256": "1382e7d8d08aa52d995aa1771d93682be30e05f8da1ef048c46f570168f7951e"
+    },
+    "maxxbench": {
+      "previous": "2026-12-23T06:54:38.678Z",
+      "current": "2026-12-27T13:38:44.755Z",
+      "rows": 21,
+      "artifactIndexSHA256": "abf4a42d87df3010c4b8862de9de2702d139a72f87f851c769a1a272118da8e7"
+    },
+    "scale-swe-atlas": {
+      "previous": "2026-12-23T06:54:43.928Z",
+      "current": "2026-12-27T13:38:52.963Z",
+      "rows": 34,
+      "artifactIndexSHA256": "68d880afa5e6120bbc7e26e45a5679cd6a5d730f8c24091d5810e2302b3fd3e3"
+    },
+    "scale-rsi-bench": {
+      "previous": "2026-12-23T06:57:03.280Z",
+      "current": "2026-12-27T13:38:55.388Z",
+      "rows": 13,
+      "artifactIndexSHA256": "99cb1c77740bbbcd887837af4d2234b86385ee7c7640507c55f7c9a688a604bc"
+    },
+    "scale-ai4sci-bench": {
+      "previous": "2026-12-16T07:48:13.225Z",
+      "current": "2026-12-16T07:48:13.225Z",
+      "rows": 10,
+      "artifactIndexSHA256": "72eb2aab73f6cda54990bc96cc47eb7582c4822ba4d7fef6167503e3847d7df0"
+    },
+    "gbench": {
+      "previous": "2026-12-22T02:08:08.786Z",
+      "current": "2026-12-22T02:08:08.786Z",
+      "rows": 110,
+      "artifactIndexSHA256": "dcfa69d6c7a520f10e462fd609cda0a45701879b8cfcd6797e3faa4e68b3be62"
+    },
+    "cwe-bench": {
+      "previous": "2026-12-26T12:14:09.188Z",
+      "current": "2026-12-27T13:38:58.694Z",
+      "rows": 29,
+      "artifactIndexSHA256": "e7d43d2d7849c70b2030b7c41b3783a02b67c27567e3ee7c9c578e525261b34f"
+    },
+    "terminal-bench": {
+      "previous": "2026-12-23T06:56:54.244Z",
+      "current": "2026-12-27T13:38:48.879Z",
+      "rows": 76,
+      "artifactIndexSHA256": "b323c713e45c925fd569156ecb2e4b734d4e6f28c8f19da0470c5617d9684690"
+    },
+    "semianalysis-gdpx": {
+      "previous": "2026-12-23T06:57:17.063Z",
+      "current": "2026-12-27T13:38:58.432Z",
+      "rows": 33,
+      "artifactIndexSHA256": "dcdd7d18ede52a0b286bc0976a6a12a21f709a983a4b7150e22bd8b77035741e"
+    },
+    "frontiercs": {
+      "previous": "2026-12-23T08:07:26.422Z",
+      "current": "2026-12-27T13:38:36.797Z",
+      "rows": 31,
+      "artifactIndexSHA256": "017f9c5c64e89dd831483a77036a09c414f2e703b39a67180a9a4600b2756c92"
+    },
+    "aa-deeprsi": {
+      "previous": "2026-12-26T12:17:39.488Z",
+      "current": "2026-12-27T13:39:11.552Z",
+      "rows": 11,
+      "artifactIndexSHA256": "ee7c75525e8db6f3be30c7f59f3f132899123a01f5b8e8e07ef8c9b0d7064edf"
+    },
+    "scale-agentic-co": {
+      "previous": "2026-12-26T12:16:40.182Z",
+      "current": "2026-12-27T13:38:52.978Z",
+      "rows": 17,
+      "artifactIndexSHA256": "44c937c6c3b6550e20f7025292914c633fe5f9122dfc6a3f81731cd55066ec64"
+    },
+    "websitebench": {
+      "previous": "2026-12-26T12:17:12.753Z",
+      "current": "2026-12-27T13:38:46.207Z",
+      "rows": 8,
+      "artifactIndexSHA256": "f523212946b1dccec20f2593d5525541e1c8300bef6637588cb202664481bfe4"
+    }
+  },
+  "organizers": {
+    "baseline": "2026-12-26",
+    "sourceChecks": {
+      "artificial-analysis": {
+        "evidence": [
+          "aa-changelog.html",
+          "aa-methodology.html",
+          "aa-articles.html",
+          "aa-evaluations.html"
+        ],
+        "change": "Dec 27 changelog adds Modal inference performance for MiniMax-M4 (Max). An older Mistral 5 Nano (Max) 34 Index item drops out of the captured changelog display, which does not establish that the score was withdrawn.",
+        "method": "Compared visible changelog text and hashes of the methodology, articles, and evaluations pages. The latter three hashes match Dec 26."
+      },
+      "scale": {
+        "evidence": [
+          "scale-leaderboard.html",
+          "scale-agentic-co.html",
+          "scale-ai4sci.html",
+          "scale-ai4sci-chart.svg",
+          "scale-rsi.html",
+          "scale-swe-atlas.html"
+        ],
+        "change": "Visible catalog text and embedded leaderboard entry arrays match Dec 26. Agentic Co has 17 entries, RSI has 13 embedded entries, and SWE Atlas has four 34-entry arrays.",
+        "guard": "AI4Sci has 9 embedded entries and the unchanged SVG has 12 arms with no Claude Opus 5.6 label. The mismatch still blocks import."
+      },
+      "surge": {
+        "evidence": [
+          "surge-benchmarks.html",
+          "surge-chartography.html",
+          "surge-complex-constraints.html",
+          "surge-corecraft.html",
+          "surge-finance.html",
+          "surge-healthcare.html",
+          "surge-tax.html",
+          "surge-gdp.html",
+          "surge-riemann.html",
+          "surge-law.html",
+          "surge-accounting.html"
+        ],
+        "change": "Directory and eight comparable boards match Dec 26 byte for byte. Law and Accounting responded successfully and are available for the independent import comparison."
+      },
+      "gbench": {
+        "evidence": [
+          "gertlabs-rankings-agentic.html",
+          "gertlabs-bundle-current.js",
+          "gertlabs-api-agentic-coding.json",
+          "gertlabs-api-agentic.json",
+          "gertlabs-api-composite.json",
+          "gertlabs-api-oneshot.json",
+          "gertlabs-api-coding.json",
+          "gertlabs-api-electrical_engineering.json",
+          "gertlabs-api-chemistry.json"
+        ],
+        "change": "The old agentic_coding API mode still returns HTTP 400 INVALID_MODE. Six valid modes keep the same suite and 35 ranking rows per mode, all at high effort. The page and current JS match the baseline; no newly published methodology surfaced."
+      },
+      "epoch": {
+        "evidence": [
+          "epoch-benchmarks.csv",
+          "epoch-benchmarks.html",
+          "epoch-mirrorcode.html",
+          "epoch-mystery-game-puzzles.html"
+        ],
+        "change": "All 2,223 CSV rows and their order match except country list order for GPQA Diamond run RJm4u2vXF6PUmThJGzAfHE, Eurus-2-7B-PRIME, which changed from China,United States of America to United States of America,China. Benchmark pages show updated access dates only."
+      },
+      "other": {
+        "evidence": [
+          "livebench-table.csv",
+          "livebench-notes.json",
+          "deepswe-live.json",
+          "frontiercode-data.json",
+          "frontierswe-home.html",
+          "arcprize-evaluations.json",
+          "arcprize-models.json",
+          "zapier-benchmarks.html",
+          "aa-deeprsi-eval.html",
+          "aa-3d-v2.html",
+          "websitebench.html",
+          "maxxbench-changelog.html",
+          "vals-news.html",
+          "vals-benchmarks.html",
+          "cwe-sweep.html"
+        ],
+        "change": "The named inputs match Dec 26 by hash, except for Vals news and benchmark directory and CWE-sweep which match on visible text. This check does not compare the linked benchmark result rows on every Vals board."
+      }
+    },
+    "researchCandidates": [
+      {
+        "name": "3DGameAgentBench 1.0 Preview",
+        "evidence": [
+          "3dgameagentbench-project.html",
+          "3dgameagentbench-arxiv.html",
+          "3dgameagentbench-paper.html",
+          "3dgameagentbench-repo.html"
+        ],
+        "finding": "Submitted Dec 24. Public preview shows 25 model/harness configurations over 65 browser games and 529 requests. The benchmark evaluates still-active earlier requirements and changes ranking of the top two configurations. GPT-6.3-Astra with Codex CLI leads at 68.27 on the model-based Overall Module Score. Table 5 supplies the judge-scored results, with an alternative atom-pass metric, and Figure 15 describes mean API cost per game for qualifying configurations. Candidate for user policy review."
+      },
+      {
+        "name": "RSIBench",
+        "evidence": [
+          "rsibench-project.html",
+          "rsibench-arxiv.html",
+          "rsibench-paper.html"
+        ],
+        "finding": "Submitted Dec 24. Seven fixed-weight models iteratively revise the Pi harness. Four domains contain 100 verifier-backed tasks split equally between training and held-out. Headline lift compares the final and initial harness on the held-out tasks. Claude Opus 5 has +8.33 percentage points overall. Candidate for research tracking because the score measures improvement from a model's own baseline and the inputs include tasks from established benchmarks."
+      },
+      {
+        "name": "LevelBench v5.2.0",
+        "evidence": [
+          "levelbench-card.md",
+          "levelbench-organizer.html",
+          "almanac-new.html"
+        ],
+        "finding": "Newly surfaced Dec 25 in the catalog. First-party card confirms 105 private Multi-ERP month-end closes, 1,575 runs across 15 raw models, and Claude Fable 5.2 first at 42.9%. Aggregate results are published, the scored holdout is private, and the dataset licenses commercial use separately. Candidate for user policy review."
+      },
+      {
+        "name": "Jenova LLM Roleplay & World Simulation",
+        "evidence": [
+          "jenova.html"
+        ],
+        "finding": "Previously launched. Dec 27 13:00 UTC first-party board lists Claude Fable 5.2 fourth at 1,132 Elo from 115 counted votes. Uses paired preferences over replies in live first-party conversations, rated with Bradley–Terry. Evidence establishes the current row and method, with no prior local raw capture for measuring the daily difference."
+      },
+      {
+        "name": "OpenEvals Local AI Intelligence Index v0.1",
+        "evidence": [
+          "openevals-leaderboard.html",
+          "openevals-index.json"
+        ],
+        "finding": "Preview dated Dec 20. Equal weight on DeepSWE-113 and 88 Terminal-Bench 2.1 tasks under Pi 1.10.0, with some provisional harness results. It is a new evaluation source for local quantization/hardware configurations using established tests. The captured index contains 99 ranked rows and 4 unranked."
+      },
+      {
+        "name": "Final SWE-rebench",
+        "evidence": [
+          "swe-rebench.html"
+        ],
+        "finding": "First-party changelog dates the final set to Dec 15. It comprises 100 fresh tasks from July–October and three runs per model. Gemini 4 Neon leads at 82.7%. This was newly surfaced during the search, but the version predates the Dec 26 baseline."
+      },
+      {
+        "name": "ifc-bench-VG",
+        "evidence": [
+          "ifc-bench-vg-card.md",
+          "ifc-bench-vg-changelog.md",
+          "ifc-bench-paper.html"
+        ],
+        "finding": "First-party changelog dates the first release Dec 17. Contains 1,000 expressions over 15 building information models; the public example evaluates a specialized ReferBIM system. The version predates the Dec 26 baseline."
+      }
+    ],
+    "limits": [
+      "WANDR organizer blog and Jenova's Reddit announcement returned HTTP 403. WANDR organizer repository README was byte-identical and the first-party Jenova board loaded.",
+      "The previously retired LiveBench bundle returned 404. The current bundle, CSV, and notes were byte-identical.",
+      "The source check compares public HTML, embedded arrays, and the previous raw files available on this machine. No browser rendering was used for Scale AI4Sci in this independent check."
+    ]
+  },
+  "vendors": {
+    "baseline": "docs/research/2026-12-26-benchmark-update-check.md",
+    "index": "index.json",
+    "captureCount": 135,
+    "httpStatusCounts": {
+      "200": 122,
+      "404": 1,
+      "403": 2,
+      "401": 10
+    },
+    "priorHashesAvailable": 82,
+    "byteIdenticalCaptures": 23,
+    "comparableHtmlVisibleTextMatches": {
+      "aa-ling-3-3-flash.html": true,
+      "deepmind-blog.html": true,
+      "deepseek-updates.html": true,
+      "fixed-pages/agnes-overview.html": true,
+      "fixed-pages/agnes-pricing.html": true,
+      "fixed-pages/agnes-theta-model.html": true,
+      "fixed-pages/anthropic-claude-fable-mythos-5-2.html": true,
+      "fixed-pages/anthropic-news.html": false,
+      "fixed-pages/claude-docs-models-overview.html": true,
+      "fixed-pages/claude-docs-release-notes.html": true,
+      "fixed-pages/claude-fable-5-2-migration.html": true,
+      "fixed-pages/claude-fable-5-2-overview.html": true,
+      "fixed-pages/claude-fable-5-2-whats-new.html": true,
+      "fixed-pages/claude-pricing.html": false,
+      "fixed-pages/claude-support-covered-models.html": true,
+      "fixed-pages/deepseek-pricing.html": true,
+      "fixed-pages/google-blog-ai.html": true,
+      "fixed-pages/google-blog-build-with-hydrogen.html": true,
+      "fixed-pages/google-blog-gemini-4-hydrogen.html": true,
+      "fixed-pages/google-deepmind-blog.html": true,
+      "fixed-pages/google-deepmind-gemini-4-hydrogen-card.html": true,
+      "fixed-pages/google-deepmind-weather-datasets.html": true,
+      "fixed-pages/kimi-blog.html": true,
+      "fixed-pages/lg-news.html": true,
+      "fixed-pages/meta-ai-blog.html": false,
+      "fixed-pages/meta-models-docs.html": true,
+      "fixed-pages/meta-muse-ember-docs.html": true,
+      "fixed-pages/meta-muse-ember-launch.html": true,
+      "fixed-pages/meta-muse-ember-model.html": false,
+      "fixed-pages/minimax-cn-news.html": true,
+      "fixed-pages/minimax-news.html": true,
+      "fixed-pages/minimax-pricing.html": true,
+      "fixed-pages/mistral-large-4-docs.html": true,
+      "fixed-pages/mistral-models-overview.html": true,
+      "fixed-pages/mistral-news.html": true,
+      "fixed-pages/moonshot-pricing.html": true,
+      "fixed-pages/openai-docs-models.html": true,
+      "fixed-pages/openai-index.html": true,
+      "fixed-pages/openai-news.html": true,
+      "fixed-pages/qwen-blog.html": true,
+      "fixed-pages/thinkingmachines-home.html": true,
+      "fixed-pages/xai-docs-models.html": true,
+      "fixed-pages/zhipu-models-doc.html": true,
+      "fixed-pages/zhipu-news.html": true,
+      "gemini-api-changelog.html": true,
+      "kimi-k3-2-flash.html": true,
+      "openai-api-changelog.html": true,
+      "xai-release-notes.html": true
+    },
+    "findings": [
+      {
+        "classification": "model-release",
+        "name": "Uni-Merge-Qwen4-35B-A3B-General-10in1",
+        "vendor": "inclusionAI",
+        "repositoryCreatedAt": "2026-12-27T01:32:28.000Z",
+        "weights": "Public ungated checkpoint. BF16 and official GGUF quantizations are listed in the same repository.",
+        "method": "Merge of 10 specialist checkpoints or adapters on Qwen4-35B-A3B.",
+        "vendorResults": [
+          {
+            "benchmark": "All-19 vendor core average",
+            "base": 75.13,
+            "merge": 77.64
+          },
+          {
+            "benchmark": "LiveCodeBench",
+            "base": 48.0,
+            "merge": 50.86
+          },
+          {
+            "benchmark": "IFEval",
+            "base": 76.34,
+            "merge": 81.7
+          }
+        ],
+        "limitations": "The stored raw card has the cited All-19 results. A search cache surfaced a differently formatted All-22 table. Results are self-reported, with no matching independently scored result established in this vendor check.",
+        "evidence": [
+          "inclusionai-Uni-Merge-Qwen4-35B-A3B-General-10in1.json",
+          "inclusionai-Uni-Merge-Qwen4-35B-A3B-General-10in1.md",
+          "inclusionai-uni-merge-collection.html"
+        ]
+      },
+      {
+        "classification": "artifact-format",
+        "vendor": "inclusionAI",
+        "notes": "Existing Uni-Merge Qwen3.5 0.8B and 4B General and DomainMix repositories list official GGUF files. Repository creation dates precede baseline, while API lastModified is December 27 UTC. The alternate standalone GGUF repository names did not resolve.",
+        "evidence": [
+          "inclusionai-Uni-Merge-Qwen3.5-0.8B-General-10in1.json",
+          "inclusionai-Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1.json",
+          "inclusionai-Uni-Merge-Qwen3.5-4B-General-10in1.json",
+          "inclusionai-Uni-Merge-Qwen3.5-4B-DomainMix-16in1.json"
+        ]
+      },
+      {
+        "classification": "catalog-update-unattributed",
+        "vendor": "ByteDance",
+        "notes": "Volcano Engine catalog visible update time 2026.12.27 20:00:43. Current listed IDs include doubao-seed-2-2-turbo-261215 and doubao-seed-evolving. No prior capture of this URL supports an addition or benchmark change.",
+        "evidence": [
+          "doubao-models.html"
+        ]
+      },
+      {
+        "classification": "before-baseline",
+        "vendor": "Nace.AI",
+        "notes": "Drex Max v2.5 API release date December 24, 2026. Vendor reports AA Decision Index v2.1 80.7, tied first among 22 decision models. Already present in the December 26 check JSON; decision benchmark outside the shared scoring selection.",
+        "evidence": [
+          "nace-models.html",
+          "nace-drex.html"
+        ]
+      },
+      {
+        "classification": "before-baseline",
+        "vendor": "OpenAI",
+        "notes": "EIM-1 retrospective published December 23. EIM-1 is an internal research model with no external release.",
+        "evidence": [
+          "openai-eim1.html",
+          "openai-misalignment-reports.html"
+        ]
+      }
+    ],
+    "limits": [
+      "HTTP success does not guarantee usable server-rendered content. Google AI Studio changelog, Tencent’s update log and StepFun’s blog returned sparse visible text. Tencent was additionally checked through its model repository and author feed.",
+      "The legacy DeepSeek November 6 page returned 404. The direct x.ai news URL and Perplexity WANDR page returned 403. SpaceXAI’s current news URL, xAI’s model catalog and the Grok release notes were available. Meta’s blog returned 200 but surfaced older stories; Meta API docs and model launch pages were also checked.",
+      "Hugging Face author search is bounded to 8 or 20 recently created repositories per author. It does not establish full coverage of private, unlisted, rolling aliases or platform-specific model updates."
+    ]
+  }
+}

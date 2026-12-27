@@ -188,17 +188,17 @@ Displayed rows matching the two payload counts: 22.
 - Fresh rendered models page catalog total: 828
 - Unique profiles across the captured models, evaluation, and model-detail payloads: 470
 - Result: scopes differ. The catalog total includes models outside the selected evaluation pages; it is recorded for visual validation but is not used to synthesize missing score rows.
-- Release pages the release list embedded in model pages gives an Intelligence Index while no other captured page lists them: 1 requested, 1 captured (ling-3-3-flash).
+- Release pages the release list embedded in model pages gives an Intelligence Index while no other captured page lists them: 0 requested, 0 captured.
 - Fresh rendered Decision Index decision models (the page's "of N models"): 38; `decisionModel` contestants captured: 38. Result: equal.
 
 ## Snapshot delta
 
 | Check | Previous | Refreshed | Delta |
 |---|---:|---:|---:|
-| Unique source profiles | 443 | 470 | +27 |
-| Active source profiles | 353 | 354 | +1 |
-| Candidate results | 4707 | 4728 | +21 |
-| Materialized costs | 426 | 427 | +1 |
+| Unique source profiles | 470 | 470 | +0 |
+| Active source profiles | 354 | 354 | +0 |
+| Candidate results | 4728 | 4728 | +0 |
+| Materialized costs | 427 | 427 | +0 |
 
 Previous content-addressed artifacts remain preserved; this report compares the prior tracked snapshot with the refreshed snapshot.
 

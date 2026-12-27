@@ -63,10 +63,10 @@ Cognition FrontierCode percentages use the dedicated `frontier-code-1-1` and `fr
 |---|---:|---:|---:|
 | Distinct models | 47 | 47 | +0 |
 | Main configurations | 141 | 141 | +0 |
-| Materialized costs | 304 | 307 | +3 |
-| 2.0 costs | 163 | 166 | +3 |
-| 2.0 models | 40 | 41 | +1 |
-| 2.0 configurations | 163 | 166 | +3 |
+| Materialized costs | 307 | 307 | +0 |
+| 2.0 costs | 166 | 166 | +0 |
+| 2.0 models | 41 | 41 | +0 |
+| 2.0 configurations | 166 | 166 | +0 |
 
 Previous content-addressed artifacts remain preserved; this report compares the prior tracked snapshot with the refreshed snapshot.
 

@@ -1,7 +1,7 @@
 # FrontierCS 2 acquisition validation
 
 - Source https://frontier-cs.org/; results updated December 20, 2026
-- Observed 2026-12-23T08:07:26.422Z
+- Observed 2026-12-27T13:38:36.797Z
 - Evidence `sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d` (results), `sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4` (page)
 - Models 31. Each published pass rate equals the passes counted over its 48 listed runs.
 - Models kept EXCLUDED until their effort is reviewed: none.
