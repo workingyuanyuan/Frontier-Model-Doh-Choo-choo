@@ -17,6 +17,7 @@ afterEach(() => vi.restoreAllMocks());
 describe('dashboard computation boundaries', () => {
   it('uses preset scores without calculating a hidden comparison or diagnostics', () => {
     const compare = vi.spyOn(comparison, 'buildCommonComparison');
+    const index = vi.spyOn(comparison, 'comparisonIndex');
     const developer = vi.spyOn(viewModel, 'getDeveloperModelRows');
     const partial = vi.spyOn(viewModel, 'getPartialCoverageRows');
 
@@ -28,6 +29,8 @@ describe('dashboard computation boundaries', () => {
     );
 
     expect(html).toContain('data-ranked-row');
+    expect(index).toHaveBeenCalledTimes(1);
+    expect(index.mock.calls[0]?.[0]).toBe(productFixture);
     expect(compare).not.toHaveBeenCalled();
     expect(developer).not.toHaveBeenCalled();
     expect(partial).not.toHaveBeenCalled();
