@@ -29,7 +29,7 @@
 | `52172a8a` → `fd50b218` | `aa-top-2`    | LiveBench Reasoning 同 ID 改 metric，剔除後 GPQA Diamond 也受限。兩端 27 與 36 項，固定 25 項。                                            |
 | `0967af52` → `7c62a756` | `decision-4`  | 只在新版出現，只報端點，沒有同條件差額。                                                                                                   |
 | `d112dc20` → `65df440a` | `aa-top-8`    | Helium 的 Terminal-Bench 4.1 從 AA 換成 Terminal-Bench 來源，折合 −0.084 分。版本標示與設定也變動，無法當成純成績修訂。                    |
-| `65df440a` → `2e5493cd` | 全部          | 678 格只換結果 ID。37 組均無固定條件下的量測異動。                                                                                         |
+| `65df440a` → `2e5493cd` | 全部          | 678 格更新結果 ID，證據檔也有更新，分數不變。37 組均無固定條件下的量測異動。                                                               |
 | `31f23925` → `46ebc562` | `coverage-8`  | 前後都是 32 項。Furniture Assembly 取代 ComplexConstraints，Kimi K3.1 Pro 進榜、Amazon Ergo 退出。首頁同時從 `aa-top-10` 換為 `aa-top-8`。 |
 | `31f23925` → `46ebc562` | `coverage-18` | Helium 從第 6 到第 11。縮至共同 −15.712 分、成績差 0、xhigh 換 high −6.096、擴至新版 +3.121。兩名留榜者超過它，另有三個新進模型排在前面。  |
 | `01f43e6d` → `ea53dad5` | `aa-top-8`    | Carbon 固定條件重算 +0.053 分，加入測試並重新配權 −0.241 分，被 Opus 5.5 超過。                                                            |

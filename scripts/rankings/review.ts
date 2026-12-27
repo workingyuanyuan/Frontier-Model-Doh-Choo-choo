@@ -12,6 +12,9 @@ const delta = (from: TraceRow, to: TraceRow) => ({
   rank: to.rank! - from.rank!,
 });
 
+const isMeasurementChange = ({ attribution }: { attribution: string }) =>
+  attribution !== 'id-only' && attribution !== 'provenance-only';
+
 const subset = (board: Board, ids: ReadonlySet<string>) =>
   byModel(
     board.rows
@@ -100,13 +103,17 @@ function comparePreset(a: Snapshot, b: Snapshot, oldId: string, newId = oldId) {
         : null;
     const changes =
       base && updated ? measurementChanges(a, b, base, updated) : null;
-    const revisions =
-      changes?.filter((item) => item.attribution !== 'id-only') ?? null;
+    const revisions = changes?.filter(isMeasurementChange) ?? null;
+    // An ID replacement can also update the underlying artifact or locator.
+    // Count each cell once, while keeping all provenance flags in the JSON.
+    const references = changes?.filter((item) => !isMeasurementChange(item));
     const resultIdChanges =
-      changes?.filter((item) => item.attribution === 'id-only') ?? null;
+      references?.filter((item) => item.flags.includes('result')) ?? null;
+    const provenanceChanges =
+      references?.filter((item) => !item.flags.includes('result')) ?? null;
     const effortChanges =
       updated && final && updated.profileId !== final.profileId
-        ? measurementChanges(b, b, updated, final)
+        ? measurementChanges(b, b, updated, final).filter(isMeasurementChange)
         : [];
     const unresolved = {
       score: steps ? 0 : change.score,
@@ -167,6 +174,7 @@ function comparePreset(a: Snapshot, b: Snapshot, oldId: string, newId = oldId) {
           : null,
       revisions,
       resultIdChanges,
+      provenanceChanges,
       effortChanges,
       unresolved,
     };

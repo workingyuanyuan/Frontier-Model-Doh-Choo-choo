@@ -478,7 +478,7 @@ pnpm --silent report:rankings 31f23925 46ebc562 --preset coverage-18
 pnpm --silent report:rankings 31f23925 46ebc562 --json > ranking-review.json
 ```
 
-總表逐一對照兩版 preset ID 的聯集，列出新增或消失的組合。預設詳表跟隨兩版實際首頁，即使 `defaultPresetId` 改變也會另外比較。`--preset <id>` 只查該 ID。量測異動以「組合、模型、測試」計數，同一筆證據可用於多組。只有結果 ID 改變的格子另計。AA 指數的版本、窗口順序與代表檔位供檢查選模，沒有計入 Overall。Coverage 可用非代表檔位，窗口順序本身無法解釋最佳化選擇。
+總表逐一對照兩版 preset ID 的聯集，列出新增或消失的組合。預設詳表跟隨兩版實際首頁，即使 `defaultPresetId` 改變也會另外比較。`--preset <id>` 只查該 ID。量測異動以「組合、模型、測試」計數，同一筆證據可用於多組。僅更新證據參照的格子另計。AA 指數的版本、窗口順序與代表檔位供檢查選模，沒有計入 Overall。Coverage 可用非代表檔位，窗口順序本身無法解釋最佳化選擇。
 
 **從證據重算。** 先檢查 canonical JSON、內容 hash、schema 與該版品質政策。用 `comparisonEvidenceIds` 找出採用的公開證據，依各組實際 profiles 重建共同合格測試，逐列核對計分結果 ID、維度、測試數、總分與名次。只認相同 canonical model ID。配對時須能在新版找到舊 profile 的相同模型與檔位。固定測試限兩組實際共同計分且在各步都有相同主要維度、metric、單位與方向者。反覆套用兩版品質上限，直到兩邊都合格。
 
@@ -494,6 +494,8 @@ pnpm --silent report:rankings 31f23925 46ebc562 --json > ranking-review.json
 第一與第四步都包括保留測試重新配權。名次另拆為舊榜移除退榜者、留榜者相對移動、新榜加入進榜者。同分依 profile ID 排序，與讀者介面只計算嚴格勝負翻轉有別。進出榜導致的測試改變已反映在測試步驟，不重複計分。
 
 **核對完整精度。** `--json` 的 `presets[]` 與 `defaultTransition` 包含兩個端點和 `comparison.fixed` 下的 `before`、`after`、`afterEffort`。逐項用 `rows[].cells[].resultIds` 查頂層舊版或新版的 `evidence[id]`，同 ID 在兩版可能有不同的數值。後兩步的量測都查新版。將同測試的 normalized score 取平均，再乘 `tests[].share` 得到 `points`，加總即可核對 Overall。證據包含來源、原值、版本、定位與 evidence ID。`continuing[]` 的 `basisEffects`、`revisions`、`effortChanges` 對應四步配分。`passed`、`passedBy` 記錄相對次序改變的對手。`entered`、`exited` 含另一版的檔位與缺格檢查。
+
+**辨別證據更新。** 固定測試與檔位後，若分數及量測條件相同，結果 ID 改變的格子列在 `resultIdChanges`，僅有其他證據參照變化的格子列在 `provenanceChanges`。證據參照包含證據 ID、定位、擷取方法與 LiveBench 成績 CSV 的數字型 `?v=`。擷取時間可查兩版證據。LiveBench 仍以 CSV 路徑區分發布版本，其他 URL 變化會列為量測條件異動。同一格若也有分數或量測條件異動，`revisions[].flags` 同時保留證據參照的變化。
 
 **歸因限制。** 四步是指定順序下的分解，順序改變時各步數值可能不同。若來源、版本、量尺或設定改變，請一併查 `flags`、`attribution` 和 `excludedTests`。換檔可能同時更換量測環境，來源未標版本時也無法確認量測是否同版。原檔位無法配對或無共同測試時不補值。`unresolved` 保留未拆解的分差與留榜名次差，包含配對者與未配對者的相對移動。差額為零僅表示算術閉合。
 

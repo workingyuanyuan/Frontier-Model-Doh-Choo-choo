@@ -50,7 +50,7 @@ function overview(p: PresetReview) {
           comparison.excludedProfiles.length ? '缺原檔位' : '',
           comparison.excludedTests.length ? '口徑或覆蓋不同' : '',
           changes.some((r) => r.attribution === 'conditions-changed')
-            ? '量測條件或證據異動'
+            ? '量測條件異動'
             : '',
           changes.some((r) => r.attribution === 'version-unreported')
             ? '修訂未標版本'
@@ -202,7 +202,7 @@ function details(report: Review, p: PresetReview) {
   );
   if (mixed.length || unknown.length)
     out.push(
-      `- 「成績」包含 ${mixed.length} 格量測條件或證據異動、${unknown.length} 格來源未標版本的變動，無法全數歸為同條件修訂。`,
+      `- 「成績」包含 ${mixed.length} 格量測條件異動、${unknown.length} 格來源未標版本的變動，無法全數歸為同條件修訂。`,
     );
   out.push(
     '',
@@ -267,7 +267,7 @@ function details(report: Review, p: PresetReview) {
       const qualifier = effort
         ? '新版檔位對照'
         : item.attribution === 'conditions-changed'
-          ? `量測條件或證據改變（${item.flags.join('、')}），無法歸為純數值修訂`
+          ? `量測條件改變，無法歸為純數值修訂（異動欄位 ${item.flags.join('、')}）`
           : item.attribution === 'version-unreported'
             ? '數值變更，來源未註明版本'
             : '成績修訂';
@@ -291,16 +291,24 @@ export function markdown(report: Review) {
   const idChanges = presets
     .flatMap((p) => p.continuing)
     .reduce((n, r) => n + (r.resultIdChanges?.length ?? 0), 0);
+  const provenanceChanges = presets
+    .flatMap((p) => p.continuing)
+    .reduce((n, r) => n + (r.provenanceChanges?.length ?? 0), 0);
   const lines = [
     '## 排行榜更新審查',
     '',
     `- 舊版 ${header(before)}`,
     `- 新版 ${header(after)}`,
     `- 選模指數（不計分）。AA Intelligence ${indexVersions(before, 'frontier')} → ${indexVersions(after, 'frontier')}。AA Decision ${indexVersions(before, 'decision')} → ${indexVersions(after, 'decision')}。`,
-    `- 共 ${presets.length} 組。${presets.filter((p) => countChanges(p)).length} 組有固定條件下的量測異動，${presets.filter((p) => p.continuing.some((r) => r.passed.length)).length} 組有留榜模型互換次序。`,
+    `- 共 ${presets.length} 組。固定測試與原檔位後，${presets.filter((p) => countChanges(p)).length} 組有量測異動。${presets.filter((p) => p.continuing.some((r) => r.passed.length)).length} 組有留榜模型互換次序。`,
     ...(idChanges
       ? [
-          `- 另有 ${idChanges} 格僅結果 ID 改變，分數不變。各組分開計數，未計入量測異動。`,
+          `- 另有 ${idChanges} 格更新結果 ID，量測條件及分數相同。各組分開計數，可在 JSON 核對。`,
+        ]
+      : []),
+    ...(provenanceChanges
+      ? [
+          `- 另有 ${provenanceChanges} 格僅證據參照更新。各組分開計數，完整出處可在 JSON 核對。`,
         ]
       : []),
     '',

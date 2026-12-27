@@ -1,4 +1,5 @@
 import { applyQuality, type TraceRow } from '../../apps/bench/lib/score-trace';
+import type { ProductEvidence } from '../../packages/benchmark-data/src/index';
 import type { Board, Snapshot } from './snapshot';
 
 export const byModel = <T extends { modelId: string }>(rows: readonly T[]) =>
@@ -110,8 +111,18 @@ function metricRows(v: Snapshot, ids: string[]) {
     .sort((l, r) => l.metric.id.localeCompare(r.metric.id));
 }
 
-/** Distinguish a change of selected measurement from a like-for-like update.
- * Version labels are evidence metadata, not additional benchmark identities. */
+function measurementUrl(result: ProductEvidence) {
+  const { sourceUrl } = result.provenance;
+  if (result.sourceId !== 'livebench') return sourceUrl;
+  // The release is encoded in the CSV path. LiveBench's JS bundle supplies
+  // the numeric v parameter, which can rotate for the same score export.
+  return sourceUrl.replace(
+    /^(https:\/\/livebench\.ai\/(?:data\/\d{8}\/table\.csv|(?:v1\/)?table_\d{4}_\d{2}_\d{2}\.csv))\?v=\d+(?=#|$)/u,
+    '$1',
+  );
+}
+
+/** Compare the measurement separately from the evidence used to document it. */
 export function measurementChanges(
   a: Snapshot,
   b: Snapshot,
@@ -124,11 +135,15 @@ export function measurementChanges(
     const beforeResults = metricRows(a, cell.resultIds);
     const afterResults = metricRows(b, after.resultIds);
     const flags = new Set<string>();
+    const provenance = new Set<string>();
     for (const [j, l] of beforeResults.entries()) {
       const r = afterResults[j]!;
       if (l.sourceId !== r.sourceId) flags.add('source');
       if (l.model.rawName !== r.model.rawName) flags.add('label');
-      if (l.provenance.sourceUrl !== r.provenance.sourceUrl) flags.add('url');
+      if (l.provenance.sourceUrl !== r.provenance.sourceUrl) {
+        if (measurementUrl(l) !== measurementUrl(r)) flags.add('url');
+        else provenance.add('url');
+      }
       if (
         l.acquisitionStatus !== r.acquisitionStatus ||
         l.sourceRole !== r.sourceRole
@@ -140,21 +155,27 @@ export function measurementChanges(
         JSON.stringify(l.productProfile) !== JSON.stringify(r.productProfile)
       )
         flags.add('configuration');
-      if (l.id !== r.id) flags.add('result');
+      if (l.id !== r.id) provenance.add('result');
+      if (l.provenance.evidenceId !== r.provenance.evidenceId)
+        provenance.add('evidenceId');
+      if (l.provenance.locator !== r.provenance.locator)
+        provenance.add('locator');
+      if (l.provenance.method !== r.provenance.method) provenance.add('method');
       if (l.rawScore !== r.rawScore) flags.add('raw');
       if (l.normalizedScore !== r.normalizedScore) flags.add('normalized');
     }
-    if (!flags.size) return [];
-    const idOnly = flags.size === 1 && flags.has('result');
+    if (!flags.size && !provenance.size) return [];
     const changedConditions = [...flags].some(
       (f) => f !== 'raw' && f !== 'normalized',
     );
     return [
       {
         benchmarkId: cell.benchmarkId,
-        flags: [...flags],
-        attribution: idOnly
-          ? 'id-only'
+        flags: [...new Set([...flags, ...provenance])],
+        attribution: !flags.size
+          ? provenance.size === 1 && provenance.has('result')
+            ? 'id-only'
+            : 'provenance-only'
           : changedConditions
             ? 'conditions-changed'
             : beforeResults.some((r) => !r.benchmarkVersion)

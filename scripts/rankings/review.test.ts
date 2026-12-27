@@ -224,11 +224,15 @@ test('distinguishes result ID churn from an unversioned revision', () => {
   for (const row of next.presets[0]!.leaderboard)
     row.evidenceResultIds = row.evidenceResultIds.map(rewrite);
   renamed.id = 'new-reference';
+  renamed.provenance.locator = '$.b';
   const report = review(old(), snapshot('next', next, mapping));
-  assert.match(markdown(report), /0 組有固定條件/u);
-  assert.match(markdown(report), /1 格僅結果 ID 改變/u);
+  assert.match(markdown(report), /0 組有量測異動/u);
+  assert.match(markdown(report), /1 格更新結果 ID/u);
   const b = report.presets[0]!.continuing.find((row) => row.modelId === 'b')!;
   assert.deepEqual(b.resultIdChanges![0]!.after, ['new-reference']);
+  assert.deepEqual(b.resultIdChanges![0]!.flags, ['result', 'locator']);
+  assert.equal(b.resultIdChanges![0]!.attribution, 'provenance-only');
+  assert.deepEqual(b.provenanceChanges, []);
   const left = product(before),
     right = product({ ...before, 'b-high': [62, 60] });
   for (const version of [left, right])
@@ -243,6 +247,77 @@ test('distinguishes result ID churn from an unversioned revision', () => {
   )!;
   assert.equal(change.revisions![0]!.attribution, 'version-unreported');
   assert.equal(change.revisions![0]!.points, 1);
+});
+
+test('keeps evidence-only updates out of measurements', () => {
+  const next = product(before);
+  const evidence = next.evidence.find((row) => row.id === 'b-high-core')!;
+  evidence.provenance = {
+    ...evidence.provenance,
+    evidenceId: 'sha256:' + 'b'.repeat(64),
+    locator: '$.scores.b',
+    method: 'EXPORT',
+  };
+  next.evidence[0]!.provenance.retrievedAt = '2026-01-02T00:00:00.000Z';
+  const report = review(old(), snapshot('next', next, mapping));
+  const rows = report.presets[0]!.continuing;
+  const b = rows.find((row) => row.modelId === 'b')!;
+  assert.deepEqual(b.revisions, []);
+  assert.deepEqual(b.provenanceChanges, [
+    {
+      benchmarkId: 'core',
+      flags: ['evidenceId', 'locator', 'method'],
+      attribution: 'provenance-only',
+      before: [evidence.id],
+      after: [evidence.id],
+      oldScore: 60,
+      newScore: 60,
+      points: 0,
+    },
+  ]);
+  assert.deepEqual(
+    rows.find((row) => row.modelId === 'a')!.provenanceChanges,
+    [],
+  );
+  assert.match(markdown(report), /0 組有量測異動/u);
+  assert.match(markdown(report), /1 格僅證據參照更新/u);
+});
+
+test('treats only LiveBench score CSV cache rotations as URL provenance', () => {
+  const v2 = 'https://livebench.ai/data/20261106/table.csv';
+  const v1 = 'https://livebench.ai/v1/table_2026_06_25.csv';
+  for (const [sourceId, beforeUrl, afterUrl, expected] of [
+    ['livebench', v1 + '?v=1', v1 + '?v=2', 'like-for-like'],
+    ['livebench', v2 + '?v=1', v2 + '?v=2', 'like-for-like'],
+    [
+      'livebench',
+      v2 + '?v=1',
+      'https://livebench.ai/data/20261216/table.csv?v=2',
+      'conditions-changed',
+    ],
+    ['livebench', v2 + '?v=1', v2 + '?v=2&split=hard', 'conditions-changed'],
+    ['organizer', v2 + '?v=1', v2 + '?v=2', 'conditions-changed'],
+  ] as const) {
+    const left = product(before);
+    const right = product({ ...before, 'b-high': [62, 60] });
+    for (const [version, sourceUrl] of [
+      [left, beforeUrl],
+      [right, afterUrl],
+    ] as const) {
+      const evidence = version.evidence.find(
+        (row) => row.id === 'b-high-core',
+      )!;
+      evidence.sourceId = sourceId;
+      evidence.provenance.sourceUrl = sourceUrl;
+    }
+    const report = review(
+      snapshot('before', left, mapping),
+      snapshot('after', right, mapping),
+    );
+    const b = report.presets[0]!.continuing.find((row) => row.modelId === 'b')!;
+    assert.equal(b.revisions![0]!.attribution, expected, afterUrl);
+    assert.ok(b.revisions![0]!.flags.includes('url'));
+  }
 });
 
 test('keeps evidence for selection windows out of Overall and respects coverage efforts', () => {
@@ -389,7 +464,7 @@ test('reads only committed blobs, checks their hashes, and ignores working files
   const report = JSON.parse(cli('HEAD^', 'HEAD', '--json'));
   assert.equal(report.after.versionId, next.versionId);
   assert.equal(report.before.versionId, initial.versionId);
-  assert.match(cli('HEAD', 'HEAD'), /0 組有固定條件/u);
+  assert.match(cli('HEAD', 'HEAD'), /0 組有量測異動/u);
   commit();
   assert.throws(() => cli('HEAD^', 'HEAD'), /invalid product versionId/u);
   assert.throws(() => cli('--help-me', 'HEAD'), /Unknown option/u);
