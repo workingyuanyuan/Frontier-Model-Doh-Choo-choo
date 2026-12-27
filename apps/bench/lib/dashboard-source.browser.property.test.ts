@@ -3,6 +3,9 @@
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 
+import { productFixture } from '../test/fixture';
+import { toDashboardProduct } from './dashboard-data';
+import { packDashboard } from './dashboard-transport';
 import { isPayloadForPage } from './dashboard-source.browser';
 
 const versionArb = fc.oneof(
@@ -10,16 +13,13 @@ const versionArb = fc.oneof(
   fc.string({ maxLength: 8 }),
 );
 
-/** A payload in the current format, built for one release. */
+const fixture = packDashboard(toDashboardProduct(productFixture));
 const payloadFor = (
   versionId: string,
   extra: Record<string, unknown> = {},
 ) => ({
-  schemaVersion: 'dashboard-payload-v1',
-  product: { versionId, ...extra },
-  strings: [],
-  metrics: [],
-  evidence: [],
+  ...fixture,
+  product: { ...fixture.product, versionId, ...extra },
 });
 
 describe('dashboard payload acceptance properties', () => {
@@ -56,10 +56,10 @@ describe('dashboard payload acceptance properties', () => {
           versionArb.chain((versionId) =>
             fc
               .oneof(
-                fc.constant('dashboard-payload-v1'),
+                fc.constant('dashboard-payload-v2'),
                 fc.constant(undefined),
                 fc.string({ maxLength: 24 }),
-                fc.constant('dashboard-payload-v2'),
+                fc.constant('dashboard-payload-v1'),
               )
               .map((schemaVersion) => ({
                 ...payloadFor(versionId),
@@ -72,7 +72,7 @@ describe('dashboard payload acceptance properties', () => {
           const accepted = isPayloadForPage(payload, pageVersion);
           if (accepted) {
             expect(payload).toMatchObject({
-              schemaVersion: 'dashboard-payload-v1',
+              schemaVersion: 'dashboard-payload-v2',
               product: { versionId: pageVersion },
             });
           }
