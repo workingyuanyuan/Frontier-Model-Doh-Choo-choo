@@ -81,18 +81,29 @@ export async function mapAcquisitionItems<T, R>(
   consume: (item: T) => Promise<R>,
 ): Promise<R[]> {
   budget.checkItems(items.length);
-  const results: R[] = [];
-  for (
-    let offset = 0;
-    offset < items.length;
-    offset += budget.limits.concurrency
-  ) {
-    budget.remainingTime();
-    results.push(
-      ...(await Promise.all(
-        items.slice(offset, offset + budget.limits.concurrency).map(consume),
-      )),
-    );
+  const results = Array.from<R>({ length: items.length });
+  let next = 0;
+  let failure: { error: unknown } | undefined;
+
+  async function work(): Promise<void> {
+    try {
+      while (!failure && next < results.length) {
+        const index = next++;
+        budget.remainingTime();
+        if (index in items) results[index] = await consume(items[index]!);
+      }
+    } catch (error) {
+      failure ??= { error };
+    }
   }
+
+  // Let active callbacks finish before returning the first failure.
+  await Promise.all(
+    Array.from(
+      { length: Math.min(results.length, budget.limits.concurrency) },
+      work,
+    ),
+  );
+  if (failure) throw failure.error;
   return results;
 }
