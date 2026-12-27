@@ -2,6 +2,7 @@ import { use } from 'react';
 
 import type { DashboardPayload } from './dashboard-transport';
 import { dashboardDataUrl } from './site-paths';
+import { UI_DIMENSION_NAMES } from './ui-contract';
 
 /**
  * The browser side of `#dashboard-source`: the payload the page was
@@ -74,6 +75,17 @@ export const isPayloadForPage = (
         preset.leaderboard.every(
           (row) =>
             Array.isArray(row?.dimensions) &&
+            row.dimensions.every(
+              (entry) =>
+                typeof entry?.dimension === 'string' &&
+                Object.hasOwn(UI_DIMENSION_NAMES, entry.dimension) &&
+                (entry.score === null ||
+                  (Number.isFinite(entry.score) &&
+                    entry.score >= 0 &&
+                    entry.score <= 100)) &&
+                Number.isInteger(entry.componentCount) &&
+                entry.componentCount >= 0,
+            ) &&
             Array.isArray(row.evidenceResultIds),
         ) &&
         Array.isArray(preset.benchmarkIds),
@@ -138,6 +150,7 @@ export const fetchPayload = async (url: string): Promise<unknown> => {
         cache: attempt ? 'reload' : 'default',
       });
       if (response.ok) {
+        if (typeof TransformStream !== 'function') return await response.json();
         if (!response.body) throw new Error('Missing dashboard data.');
         const stream = response.body.pipeThrough(
           new TransformStream({

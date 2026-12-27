@@ -124,6 +124,7 @@ for (const failure of [
   'missing',
   'json',
   'incomplete',
+  'dimension',
   'format',
   'version',
 ] as const) {
@@ -157,7 +158,13 @@ for (const failure of [
           });
           return;
         }
-        if (failure === 'format') payload.schemaVersion = 'another-format';
+        if (failure === 'dimension') {
+          const preset = payload.product.presets.find(
+            ({ id }: { id: string }) => id === payload.product.defaultPresetId,
+          );
+          preset.leaderboard[0].dimensions[0] = null;
+        } else if (failure === 'format')
+          payload.schemaVersion = 'another-format';
         else payload.product.versionId = 'sha256:another-release';
         await route.fulfill({ response, json: payload });
       });

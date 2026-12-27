@@ -37,6 +37,34 @@ it('resets the idle timeout on progress and retries a stalled body', async () =>
   expect(vi.getTimerCount()).toBe(0);
 });
 
+it('reads JSON without TransformStream and clears the timeout', async () => {
+  vi.useFakeTimers();
+  vi.stubGlobal('TransformStream', undefined);
+  vi.stubGlobal(
+    'fetch',
+    vi.fn().mockResolvedValue(Response.json({ ok: true })),
+  );
+  await expect(fetchPayload('/dashboard')).resolves.toEqual({ ok: true });
+  expect(vi.getTimerCount()).toBe(0);
+});
+
+it('accepts null scores but rejects malformed dimension entries', () => {
+  const data = packDashboard(
+    structuredClone(toDashboardProduct(productFixture)),
+  );
+  const row = data.product.presets[0]!.leaderboard[0]!;
+  const entry = row.dimensions[0]!;
+  const accepts = (value: unknown) => {
+    Object.assign(row, { dimensions: [value] });
+    return isPayloadForPage(data, data.product.versionId);
+  };
+  expect(accepts({ ...entry, score: null })).toBe(true);
+  expect(accepts(null)).toBe(false);
+  expect(accepts({ ...entry, dimension: 'unknown' })).toBe(false);
+  expect(accepts({ ...entry, score: '0' })).toBe(false);
+  expect(accepts({ ...entry, componentCount: -1 })).toBe(false);
+});
+
 it('rejects missing arrays, uneven columns and out-of-range references', () => {
   const data = packDashboard(toDashboardProduct(productFixture));
   const { evidence, product } = data;
