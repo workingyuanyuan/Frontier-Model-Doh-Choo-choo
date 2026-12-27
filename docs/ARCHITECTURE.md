@@ -44,6 +44,13 @@ packages/benchmark-data
 - 靜態／standalone 建置不讀取 `data/sources` 或 `artifacts`。
 - 同一次建置另外輸出給代理與腳本讀取的純文字檔，內容見下方「代理可讀輸出」。
 
+### 排行榜解釋與離線審查
+
+[score-trace.ts](../apps/bench/lib/score-trace.ts) 從公開產品採用的結果 ID 唯讀重算，供兩條路徑共用。正式產品建置與手動榜單的計分程式均不依賴這份驗算。測試以正式計分結果交叉核對。
+
+- [Explain gap](SPEC.md#explain-gap) 隨對話框載入，用現有看板資料重算。查閱完整來源細節沿用同版靜態證據檔。
+- [離線審查](OPERATIONS.md#離線審查排行榜) 在專案根目錄執行。`scripts/rankings/` 只讀本機 Git 物件，不切換工作樹、不執行歷史版本的程式，也不載入網頁或私有證據庫。命令與報告程式不會打包進網頁。
+
 ### `packages/benchmark-data`
 
 - 版本化 Zod Schema：SourceManifest、EvidenceRecord、CandidateResult、CostRecord、ModelProfile 與 ProductVersion。
