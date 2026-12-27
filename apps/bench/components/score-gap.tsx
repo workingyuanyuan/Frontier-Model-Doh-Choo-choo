@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import type { DashboardEvidence } from '../lib/dashboard-data';
 import {
-  explainGap,
+  prepareGap,
   type GapExplanation,
   type GapTest,
 } from '../lib/score-gap';
@@ -20,6 +20,7 @@ type Props = Pick<LeaderboardProps, 'product' | 'rows' | 'benchmarkDimensions'>;
 // Keep even a sub-display-precision lead distinct from a tie.
 const points = (n: number) =>
   n !== 0 && Math.abs(n) < 0.001 ? n.toExponential(2) : n.toFixed(3);
+const fullPoints = (n: number) => String(n);
 const signed = (n: number) => (n > 0 ? '+' : '') + points(n);
 const testName = (test: Pick<GapTest, 'benchmarkId' | 'leftEvidence'>) =>
   getBenchmarkDisplayName(test.benchmarkId, test.leftEvidence[0]);
@@ -66,12 +67,16 @@ function Evidence({
 function TestDetails({
   test,
   totalWeight,
+  fullPrecision,
 }: {
   test: GapTest;
   totalWeight: number;
+  fullPrecision: boolean;
 }) {
   const { without, dimensionWeight, componentCount } = test;
   const dimension = UI_DIMENSION_NAMES[test.dimension];
+  const format = fullPrecision ? fullPoints : points;
+  const equals = fullPrecision ? '=' : '≈';
   return (
     <>
       <p>
@@ -80,11 +85,11 @@ function TestDetails({
           ? `, shared equally by ${componentCount} tests`
           : ' from one test'}
         .
-        <br />({test.leftScore} − {test.rightScore}) × {dimensionWeight} ÷{' '}
-        {componentCount} ÷ {totalWeight} = <strong>{test.contribution}</strong>{' '}
-        Overall points
-        <br />A earns {points(test.leftScore * test.share)} points and B earns{' '}
-        {points(test.rightScore * test.share)}.
+        <br />({format(test.leftScore)} − {format(test.rightScore)}) × (
+        {dimensionWeight} ÷ ({totalWeight} × {componentCount})) {equals}{' '}
+        <strong>{format(test.contribution)}</strong> Overall points
+        <br />A earns {format(test.leftScore * test.share)} points and B earns{' '}
+        {format(test.rightScore * test.share)}.
       </p>
       <p>
         <strong>Without this test</strong> ·{' '}
@@ -92,8 +97,9 @@ function TestDetails({
           'No eligible tests remain, so neither row has a score or rank.'
         ) : (
           <>
-            A #{without.leftRank} ({without.leftScore}) · B #{without.rightRank}{' '}
-            ({without.rightScore}) · A − B = {without.gap}
+            A #{without.leftRank} ({format(without.leftScore!)}) · B #
+            {without.rightRank} ({format(without.rightScore!)}) · A − B {equals}{' '}
+            {format(without.gap)}
             <br />
             {without.benchmarkCount}{' '}
             {without.benchmarkCount === 1 ? 'test remains' : 'tests remain'}.{' '}
@@ -127,17 +133,133 @@ function TestDetails({
   );
 }
 
+function Benchmark({
+  test,
+  result,
+  names,
+  versionId,
+  largest,
+  fullPrecision,
+}: {
+  test: GapTest;
+  result: GapExplanation;
+  names: Map<string, string>;
+  versionId: string;
+  largest: number;
+  fullPrecision: boolean;
+}) {
+  const [open, setOpen] = useState(false);
+  const { left, right, totalWeight } = result;
+  const format = fullPrecision ? fullPoints : points;
+  const equals = fullPrecision ? '=' : '≈';
+  return (
+    <details
+      data-gap-test={test.benchmarkId}
+      onToggle={(event) => setOpen(event.currentTarget.open)}
+    >
+      <summary>
+        <span className={styles.name}>
+          {testName(test)}
+          <small>
+            {UI_DIMENSION_NAMES[test.dimension]} ·{' '}
+            {(test.share * 100).toFixed(2)}%
+            <span className={styles.ofOverall}> of Overall</span>
+          </small>
+        </span>
+        <span>
+          <span className={styles.label}>A </span>
+          {points(test.leftScore)}
+        </span>
+        <span>
+          <span className={styles.label}>B </span>
+          {points(test.rightScore)}
+        </span>
+        <strong className={styles.value}>
+          <span className="sr-only">Contribution </span>
+          <span aria-hidden="true" className={styles.axis}>
+            <span
+              data-negative={test.contribution < 0}
+              style={{
+                width: `${largest ? (50 * Math.abs(test.contribution)) / largest : 0}%`,
+              }}
+            />
+          </span>
+          {signed(test.contribution)}
+        </strong>
+        <span className={styles.without}>
+          <span
+            className={
+              test.without.flips || !test.without.gap ? 'sr-only' : styles.label
+            }
+          >
+            Without{' '}
+          </span>
+          {test.without.flips && <b>Flip</b>}{' '}
+          {test.without.gap === null
+            ? 'No score'
+            : test.without.gap === 0
+              ? 'Tie'
+              : signed(test.without.gap)}
+        </span>
+      </summary>
+      {open && (
+        <div className={styles.details}>
+          <TestDetails
+            test={test}
+            totalWeight={totalWeight}
+            fullPrecision={fullPrecision}
+          />
+          {[test, ...test.without.added].map((measurement, index) => (
+            <div key={measurement.benchmarkId}>
+              {index > 0 && (
+                <p>
+                  <strong>{testName(measurement)} · replacement</strong>
+                  <br />({format(measurement.leftScore)} −{' '}
+                  {format(measurement.rightScore)}) ×{' '}
+                  {format(measurement.share)} {equals}{' '}
+                  {format(measurement.contribution)} Overall points in this
+                  check
+                </p>
+              )}
+              <div className={styles.evidence}>
+                {[left, right].map(({ profileId }, index) => (
+                  <Evidence
+                    key={profileId}
+                    label={`${index === 0 ? 'A' : 'B'} · ${names.get(profileId)}`}
+                    path={sitePath(profileEvidencePath(versionId, profileId))}
+                    records={
+                      index === 0
+                        ? measurement.leftEvidence
+                        : measurement.rightEvidence
+                    }
+                  />
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </details>
+  );
+}
+
 function Breakdown({
   result,
   names,
   product,
+  fullPrecision,
+  setFullPrecision,
 }: {
   result: GapExplanation;
   names: Map<string, string>;
   product: Props['product'];
+  fullPrecision: boolean;
+  setFullPrecision: (enabled: boolean) => void;
 }) {
   const [onlyFlips, setOnlyFlips] = useState(false);
-  const { left, right, gap, tests, totalWeight } = result;
+  const { left, right, gap, tests } = result;
+  const format = fullPrecision ? fullPoints : points;
+  const equals = fullPrecision ? '=' : '≈';
   const { versionId, benchmarkQuality } = product;
   const byImpact = tests.toSorted(
     (a, b) => Math.abs(b.contribution) - Math.abs(a.contribution),
@@ -205,24 +327,36 @@ function Breakdown({
             </p>
           )}
           <p>
-            Contributions sum to A − B using unrounded scores. The table rounds
-            to three decimals. Only a change of sign counts as a flip. Open a
-            benchmark to check its calculation and evidence.
+            Contributions sum to A − B using unrounded scores. The table shows
+            three decimals and uses scientific notation for very small nonzero
+            values. Only a change of sign counts as a flip. Open a benchmark to
+            check its calculation and evidence.
           </p>
           <strong>
-            {left.overallScore} − {right.overallScore} = {gap}
+            {format(left.overallScore!)} − {format(right.overallScore!)}{' '}
+            {equals} {format(gap)}
           </strong>
         </details>
-        {flips.length > 0 && (
-          <button
-            type="button"
-            aria-pressed={onlyFlips}
-            onClick={() => setOnlyFlips(!onlyFlips)}
-          >
-            {onlyFlips ? 'Show all' : 'Only flips'} (
-            {onlyFlips ? tests.length : flips.length})
-          </button>
-        )}
+        <div className={styles.actions}>
+          <label className={styles.precision}>
+            <input
+              type="checkbox"
+              checked={fullPrecision}
+              onChange={(event) => setFullPrecision(event.target.checked)}
+            />
+            Full precision in calculations
+          </label>
+          {flips.length > 0 && (
+            <button
+              type="button"
+              aria-pressed={onlyFlips}
+              onClick={() => setOnlyFlips(!onlyFlips)}
+            >
+              {onlyFlips ? 'Show all' : 'Only flips'} (
+              {onlyFlips ? tests.length : flips.length})
+            </button>
+          )}
+        </div>
       </div>
       <div className={styles.list}>
         <div className={styles.columns} aria-hidden="true">
@@ -233,100 +367,24 @@ function Breakdown({
           <span>Gap without</span>
         </div>
         {(onlyFlips ? flips : byImpact).map((test) => (
-          <details key={test.benchmarkId} data-gap-test={test.benchmarkId}>
-            <summary>
-              <span className={styles.name}>
-                {testName(test)}
-                <small>
-                  {UI_DIMENSION_NAMES[test.dimension]} ·{' '}
-                  {(test.share * 100).toFixed(2)}%
-                  <span className={styles.ofOverall}> of Overall</span>
-                </small>
-              </span>
-              <span>
-                <span className={styles.label}>A </span>
-                {points(test.leftScore)}
-              </span>
-              <span>
-                <span className={styles.label}>B </span>
-                {points(test.rightScore)}
-              </span>
-              <strong className={styles.value}>
-                <span className="sr-only">Contribution </span>
-                <span aria-hidden="true" className={styles.axis}>
-                  <span
-                    data-negative={test.contribution < 0}
-                    style={{
-                      width: `${largest ? (50 * Math.abs(test.contribution)) / largest : 0}%`,
-                    }}
-                  />
-                </span>
-                {signed(test.contribution)}
-              </strong>
-              <span className={styles.without}>
-                <span
-                  className={
-                    test.without.flips || !test.without.gap
-                      ? 'sr-only'
-                      : styles.label
-                  }
-                >
-                  Without{' '}
-                </span>
-                {test.without.flips && <b>Flip</b>}{' '}
-                {test.without.gap === null
-                  ? 'No score'
-                  : test.without.gap === 0
-                    ? 'Tie'
-                    : signed(test.without.gap)}
-              </span>
-            </summary>
-            <div className={styles.details}>
-              <TestDetails test={test} totalWeight={totalWeight} />
-              {[test, ...test.without.added].map((measurement, index) => (
-                <div key={measurement.benchmarkId}>
-                  {index > 0 && (
-                    <p>
-                      <strong>{testName(measurement)} · replacement</strong>
-                      <br />({measurement.leftScore} − {measurement.rightScore})
-                      × {measurement.share} = {measurement.contribution} Overall
-                      points in this check
-                    </p>
-                  )}
-                  <div className={styles.evidence}>
-                    {[left, right].map(({ profileId }, index) => (
-                      <Evidence
-                        key={profileId}
-                        label={`${index === 0 ? 'A' : 'B'} · ${names.get(profileId)}`}
-                        path={sitePath(
-                          profileEvidencePath(versionId, profileId),
-                        )}
-                        records={
-                          index === 0
-                            ? measurement.leftEvidence
-                            : measurement.rightEvidence
-                        }
-                      />
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </details>
+          <Benchmark
+            key={test.benchmarkId}
+            test={test}
+            result={result}
+            names={names}
+            versionId={versionId}
+            largest={largest}
+            fullPrecision={fullPrecision}
+          />
         ))}
       </div>
     </>
   );
 }
 
-export default function ScoreGap({
-  product,
-  rows,
-  benchmarkDimensions,
-}: Props) {
-  const [left, setLeft] = useState(rows[0]?.profileId);
-  const [right, setRight] = useState(rows[1]?.profileId);
-  if (!left || !right) {
+export default function ScoreGap(props: Props) {
+  const { product, rows } = props;
+  if (rows.length < 2) {
     return (
       <p>Select at least two rows in Search Models to compare their scores.</p>
     );
@@ -337,22 +395,41 @@ export default function ScoreGap({
   ) {
     return <p>No common scores. Try fewer models or another effort.</p>;
   }
+  return <ScoredGap {...props} />;
+}
+
+function ScoredGap({ product, rows, benchmarkDimensions }: Props) {
+  const [left, setLeft] = useState(rows[0]!.profileId);
+  const [right, setRight] = useState(rows[1]!.profileId);
+  const [fullPrecision, setFullPrecision] = useState(false);
+  const getGap = useMemo(() => {
+    try {
+      return prepareGap(product, rows, benchmarkDimensions);
+    } catch {
+      return null;
+    }
+  }, [product, rows, benchmarkDimensions]);
+  const result = useMemo(() => {
+    try {
+      return getGap?.(left, right);
+    } catch {
+      return null;
+    }
+  }, [getGap, left, right]);
+  if (!result) {
+    return (
+      <p role="alert">
+        The published evidence and leaderboard disagree. Include data version{' '}
+        {product.versionId} when reporting the mismatch.
+      </p>
+    );
+  }
   const names = new Map(
     rows.map(({ profileId }) => {
       const profile = profileById(product, profileId);
       return [profileId, profile ? getProfileDisplayName(profile) : profileId];
     }),
   );
-  let result: GapExplanation;
-  try {
-    result = explainGap(product, rows, benchmarkDimensions, left, right);
-  } catch {
-    return (
-      <p role="alert">
-        The evidence does not match this leaderboard. Reload to try again.
-      </p>
-    );
-  }
   const picker = (side: 'A' | 'B') => {
     const chosen = side === 'A' ? result.left : result.right;
     return (
@@ -409,6 +486,8 @@ export default function ScoreGap({
         result={result}
         names={names}
         product={product}
+        fullPrecision={fullPrecision}
+        setFullPrecision={setFullPrecision}
       />
     </div>
   );

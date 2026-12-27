@@ -3,7 +3,7 @@ import type {
   DimensionId,
 } from '@llm-bench/benchmark-data';
 import type { DashboardEvidence, DashboardProduct } from './dashboard-data';
-import type { LeaderboardRow } from './view-model';
+import type { LeaderboardRow, ProductPreset } from './view-model';
 
 export type Dimensions = Readonly<Record<string, DimensionId>>;
 export type Member = Pick<LeaderboardRow, 'modelId' | 'profileId'>;
@@ -100,24 +100,36 @@ export function evidenceGrid(
   return grid;
 }
 
-export function commonTests(
+function commonTests(
   grid: Grid,
   members: readonly Member[],
   dimensions: Dimensions,
   comparisonOnly: ReadonlySet<string>,
+  scoredIds: readonly string[],
 ) {
   const profiles = members.map(({ profileId }) => grid.get(profileId));
   const first = profiles[0];
   if (!first) return [];
   return [...first.keys()]
-    .filter(
-      (id) =>
-        Object.hasOwn(dimensions, id) &&
-        !comparisonOnly.has(id) &&
-        profiles.every(
-          (profile) => profile?.get(id)?.signature === first.get(id)!.signature,
-        ),
-    )
+    .filter((id) => {
+      if (!Object.hasOwn(dimensions, id) || comparisonOnly.has(id))
+        return false;
+      const signature = first.get(id)!.signature;
+      for (const profile of profiles) {
+        const cell = profile?.get(id);
+        if (!cell) return false;
+        if (cell.signature !== signature) {
+          // Preset selection intersects IDs. Never silently drop or replace
+          // a published test when the underlying scales disagree.
+          if (scoredIds.includes(id))
+            throw new Error(
+              `Incompatible metric, unit or direction for ${id}.`,
+            );
+          return false;
+        }
+      }
+      return true;
+    })
     .sort();
 }
 
@@ -199,7 +211,8 @@ export function scoreTrace(
       share: weight / (totalWeight * tests.length),
     })),
   );
-  if (tests.length !== ids.length || new Set(ids).size !== ids.length)
+  const included = new Set(ids);
+  if (tests.length !== ids.length || included.size !== ids.length)
     throw new Error('Unmapped or duplicate benchmark in scoring basis');
   const rows = members.map(({ modelId, profileId }): TraceRow => {
     const evidence = grid.get(profileId);
@@ -219,14 +232,16 @@ export function scoreTrace(
         resultIds: cell.evidence.map((e) => e.id),
       };
     });
+    // Preserve the evidence summation order for ties, in one pass per row.
+    const totals = new Map<DimensionId, number>();
+    for (const [id, cell] of evidence ?? []) {
+      if (!included.has(id)) continue;
+      const dimension = dimensions[id]!;
+      totals.set(dimension, (totals.get(dimension) ?? 0) + cell.score);
+    }
     const scores = groups.map(({ dimension, tests }) => ({
       dimension,
-      score:
-        sum(
-          [...evidence!.keys()]
-            .filter((id) => tests.includes(id))
-            .map((id) => evidence!.get(id)!.score),
-        ) / tests.length,
+      score: totals.get(dimension)! / tests.length,
       componentCount: tests.length,
     }));
     return {
@@ -310,4 +325,32 @@ export function verifyTrace(
       checkScore(score, target.score, `${row.profileId}/${dimension}`);
     }
   }
+}
+
+// Static export, the browser and the offline report must agree on the
+// published basis before explaining scores or changing the test set.
+export function verifyBoard(
+  grid: Grid,
+  rows: readonly LeaderboardRow[],
+  preset: Pick<ProductPreset, 'id' | 'benchmarkIds'>,
+  dimensions: Dimensions,
+  comparisonOnly: ReadonlySet<string>,
+  quality: Quality | undefined,
+  order: readonly DimensionId[],
+) {
+  const pool = commonTests(
+    grid,
+    rows,
+    dimensions,
+    comparisonOnly,
+    preset.benchmarkIds,
+  );
+  const ids = applyQuality(pool, dimensions, quality);
+  if (!ids.length || !sameIds(ids, preset.benchmarkIds))
+    throw new Error(
+      `${preset.id}: selected tests do not match eligible intersection`,
+    );
+  const trace = scoreTrace(grid, rows, ids, dimensions, order);
+  verifyTrace(trace, rows);
+  return { pool, ids, trace };
 }

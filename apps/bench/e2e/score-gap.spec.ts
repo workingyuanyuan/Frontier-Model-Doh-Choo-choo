@@ -71,8 +71,18 @@ test('explains a pair on the full board, with its evidence and removal checks', 
       )
     ).sort(),
   ).toEqual(product.activePreset.benchmarkIds.toSorted());
-  await panel.getByText('How the gap adds up').press('Enter');
-  await expect(panel).toContainText(
+  const method = panel.locator('details').filter({
+    has: page.getByText('How the gap adds up', { exact: true }),
+  });
+  const precision = panel.getByRole('checkbox', {
+    name: 'Full precision in calculations',
+  });
+  await method.locator('summary').press('Enter');
+  await expect(precision).not.toBeChecked();
+  await expect(method.locator('strong')).toContainText('≈');
+  await precision.press('Space');
+  await expect(precision).toBeChecked();
+  await expect(method).toContainText(
     `${left.overallScore} − ${right.overallScore} = ${left.overallScore! - right.overallScore!}`,
   );
   if (flips.length) {
@@ -84,6 +94,10 @@ test('explains a pair on the full board, with its evidence and removal checks', 
   }
 
   const entry = panel.locator(`[data-gap-test="${example.benchmarkId}"]`);
+  await expect(entries.locator('code')).toHaveCount(0);
+  await expect(
+    entry.getByText('Without this test', { exact: true }),
+  ).toHaveCount(0);
   await entry.locator('summary').press('Enter');
   await expect(entry).toContainText(
     String((example.leftScore - example.rightScore) * example.share),
@@ -137,6 +151,12 @@ test('explains a pair on the full board, with its evidence and removal checks', 
   await expect(a).toHaveValue(right.profileId);
   await expect(b).toHaveValue(left.profileId);
   await expect(entries).toHaveCount(tests.length);
+  await expect(entries.locator('code')).toHaveCount(0);
+  await expect(precision).toBeChecked();
+  await method.locator('summary').press('Enter');
+  await expect(method).toContainText(
+    `${right.overallScore} − ${left.overallScore} = ${right.overallScore! - left.overallScore!}`,
+  );
   await page.keyboard.press('Escape');
   await expect(trigger(page)).toBeFocused();
   await expect(page).toHaveURL(url);
@@ -174,7 +194,16 @@ test(
     await trigger(page).tap();
     const panel = dialog(page);
     await expect(panel.getByLabel('Profile A')).toBeVisible();
+    await panel
+      .getByRole('checkbox', { name: 'Full precision in calculations' })
+      .tap();
+    const benchmark = panel.locator('[data-gap-test]').first();
+    await benchmark.locator('summary').tap();
+    await expect(benchmark.locator('code').first()).toBeVisible();
     await expectNoPageOverflow(page);
+    expect(
+      await panel.evaluate((el) => el.scrollWidth - el.clientWidth),
+    ).toBeLessThanOrEqual(1);
     const box = await panel.boundingBox();
     expect(box!.x).toBeGreaterThanOrEqual(0);
     expect(box!.x + box!.width).toBeLessThanOrEqual(320);

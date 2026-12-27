@@ -11,12 +11,9 @@ import {
   type BenchmarkDimensionMapping,
 } from '../../packages/benchmark-data/src/index';
 import {
-  applyQuality,
-  commonTests,
   evidenceGrid,
-  sameIds,
   scoreTrace,
-  verifyTrace,
+  verifyBoard,
   type Member,
 } from '../../apps/bench/lib/score-trace';
 
@@ -137,7 +134,7 @@ export function snapshot(
   function board(id: string) {
     const preset = presets.get(id);
     if (!preset) return null;
-    const { family, targetModelCount, leaderboard, benchmarkIds } = preset;
+    const { family, targetModelCount, leaderboard } = preset;
     const window = family === 'decision' ? windows.decision : windows.frontier;
     const candidates = new Map(
       (family === 'coverage' ? window : window.slice(0, targetModelCount)).map(
@@ -164,14 +161,15 @@ export function snapshot(
       throw new Error(
         `${commit}/${id}: ambiguous or incomplete preset membership`,
       );
-    const pool = commonTests(grid, leaderboard, dimensions, comparisonOnly);
-    const basis = applyQuality(pool, dimensions, quality);
-    if (!basis.length || !sameIds(basis, benchmarkIds))
-      throw new Error(
-        `${commit}/${id}: selected tests do not match eligible intersection`,
-      );
-    const trace = score(leaderboard, basis);
-    verifyTrace(trace, leaderboard);
+    const { ids: basis, trace } = verifyBoard(
+      grid,
+      leaderboard,
+      { id: `${commit}/${id}`, benchmarkIds: preset.benchmarkIds },
+      dimensions,
+      comparisonOnly,
+      quality,
+      order,
+    );
     return { family, targetModelCount, benchmarkIds: basis, ...trace };
   }
   const { versionId, generatedAt, defaultPresetId, sourceSnapshotIds } =

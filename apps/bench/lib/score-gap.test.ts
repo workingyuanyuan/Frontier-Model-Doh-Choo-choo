@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import type { DimensionId } from '@llm-bench/benchmark-data';
 import { productFixture } from '../test/fixture';
 import { buildCommonComparison } from './common-benchmarks';
-import { explainGap } from './score-gap';
+import { explainGap, prepareGap, verifyPublishedBoards } from './score-gap';
 import { loadProductVersion } from './load-product-version';
 import { withActivePreset } from './view-model';
 
@@ -199,6 +199,44 @@ describe('explaining Overall', () => {
           }
         },
       ),
+    );
+  });
+
+  it('rejects an incompatible scored metric before export, including non-default presets', () => {
+    const { product, dimensions } = manual([['core', 'coding', [80, 70, 50]]]);
+    const preset = { ...product.activePreset, id: 'coverage-3' };
+    const first = {
+      ...preset,
+      id: 'coverage-2',
+      targetModelCount: 2,
+      leaderboard: preset.leaderboard.filter((r) => r.profileId !== 'two-high'),
+    };
+    const published = {
+      ...product,
+      defaultPresetId: first.id,
+      presets: [first, preset],
+    };
+    verifyPublishedBoards(published, dimensions);
+    published.evidence.find(
+      (e) => e.model.profileId === 'two-high',
+    )!.metric.unit = 'ratio';
+    expect(() => verifyPublishedBoards(published, dimensions)).toThrow(
+      /Incompatible metric.*core/,
+    );
+  });
+
+  it('reuses the full board for swaps and for a different pair', () => {
+    const { product, dimensions, rows } = manual([
+      ['a', 'coding', [90, 80, 70]],
+      ['b', 'coding', [10, 15, 45]],
+    ]);
+    const read = prepareGap(product, rows, dimensions);
+    const ab = read('one-high', 'one-low');
+    const ba = read('one-low', 'one-high');
+    expect(ba.gap).toBe(-ab.gap);
+    expect(ba.tests[0]!.without.leftRank).toBe(ab.tests[0]!.without.rightRank);
+    expect(read('two-high', 'one-low')).toEqual(
+      explainGap(product, rows, dimensions, 'two-high', 'one-low'),
     );
   });
 
