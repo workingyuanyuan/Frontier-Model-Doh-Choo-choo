@@ -1,3 +1,4 @@
+import { isUtf8 } from 'node:buffer';
 import { createHash, randomUUID } from 'node:crypto';
 import {
   closeSync,
@@ -302,6 +303,12 @@ const inside = (
   if (actual !== actualRoot && !actual.startsWith(`${actualRoot}${sep}`))
     throw new Error(`Path escapes root through a symlink: ${path}`);
   return target;
+};
+const nativeCanonicalPath = (path: string): string => {
+  // Decoding invalid bytes would make distinct Linux paths compare equal.
+  const bytes = realpathSync.native(path, { encoding: 'buffer' });
+  if (!isUtf8(bytes)) throw new Error(`Path is not valid UTF-8: ${path}`);
+  return bytes.toString('utf8');
 };
 const durableWrite = (path: string, bytes: string | Uint8Array): void => {
   mkdirSync(dirname(path), { recursive: true });
@@ -1241,12 +1248,18 @@ export class EvidenceStore {
         : this.db
             .prepare('SELECT * FROM blobs ORDER BY hash,path')
             .all()) as unknown as BlobRow[];
+      // On musl the native resolver requires procfs. Resolve both paths
+      // afresh for every blob, regardless of which resolver is used.
+      const canonicalPath =
+        blobs.length > 0 &&
+        process.platform === 'linux' &&
+        existsSync('/proc/self/fd')
+          ? nativeCanonicalPath
+          : realpathSync;
       let unknown = 0;
       for (const blob of blobs) {
         try {
-          // Resolve both paths afresh for each blob, using the native resolver
-          // to avoid a JavaScript walk of every path component.
-          const path = inside(this.root, blob.path, realpathSync.native);
+          const path = inside(this.root, blob.path, canonicalPath);
           if (!existsSync(path)) {
             unknown++;
             issues.push({
