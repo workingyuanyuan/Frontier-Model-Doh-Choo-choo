@@ -83,27 +83,27 @@ export async function mapAcquisitionItems<T, R>(
   budget.checkItems(items.length);
   const results = Array.from<R>({ length: items.length });
   let next = 0;
-  let failure: { error: unknown } | undefined;
+  let stopped = false;
 
   async function work(): Promise<void> {
     try {
-      while (!failure && next < results.length) {
+      while (!stopped && next < results.length) {
         const index = next++;
         budget.remainingTime();
         if (index in items) results[index] = await consume(items[index]!);
       }
     } catch (error) {
-      failure ??= { error };
+      stopped = true;
+      throw error;
     }
   }
 
-  // Let active callbacks finish before returning the first failure.
+  // Reject promptly and keep rejection handlers attached to every worker.
   await Promise.all(
     Array.from(
       { length: Math.min(results.length, budget.limits.concurrency) },
       work,
     ),
   );
-  if (failure) throw failure.error;
   return results;
 }

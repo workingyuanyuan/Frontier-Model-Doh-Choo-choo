@@ -95,7 +95,7 @@ describe('mapAcquisitionItems', () => {
     expect(consume).toHaveBeenCalledTimes(1);
   });
 
-  it('keeps the first rejection reason even when another active callback rejects', async () => {
+  it('returns the first rejection promptly and handles later worker failures', async () => {
     const slow = deferred<void>();
     const fast = deferred<void>();
     const consume = vi.fn((item: number) =>
@@ -108,13 +108,13 @@ describe('mapAcquisitionItems', () => {
     );
     const rejected = expect(run).rejects.toBeUndefined();
     fast.reject(undefined);
-    await setImmediate();
-    slow.reject(new Error('later failure'));
     await rejected;
+    slow.reject(new Error('later failure'));
+    await setImmediate();
     expect(consume.mock.calls).toEqual([[0], [1]]);
   });
 
-  it('stops dispatch after an interrupted HTTP body and waits for the slow request', async () => {
+  it('stops dispatch after an interrupted HTTP body while a slow request is pending', async () => {
     const slow = deferred<ServerResponse>();
     const interrupted = deferred<ServerResponse>();
     const bodyStarted = deferred<void>();
@@ -149,13 +149,12 @@ describe('mapAcquisitionItems', () => {
           throw error;
         }
       });
-      const onSettled = vi.fn();
       const run = mapAcquisitionItems(
         ['slow', 'interrupted', 'queued'],
         new AcquisitionBudget({ concurrency: 2 }),
         consume,
       );
-      void run.then(onSettled, onSettled);
+      const rejected = expect(run).rejects.toBeInstanceOf(TypeError);
 
       const [slowResponse, interruptedResponse] = await Promise.race([
         Promise.all([slow.promise, interrupted.promise, bodyStarted.promise]),
@@ -165,12 +164,11 @@ describe('mapAcquisitionItems', () => {
       ]);
       interruptedResponse.destroy();
       const failure = await failed.promise;
-      expect(failure).toBeInstanceOf(TypeError);
-      await setImmediate();
-      expect(onSettled).not.toHaveBeenCalled();
+      await rejected;
+      await expect(run).rejects.toBe(failure);
 
       slowResponse.end('ok');
-      await expect(run).rejects.toBe(failure);
+      await expect(consume.mock.results[0]!.value).resolves.toBe('ok');
       expect(consume.mock.calls).toEqual([['slow'], ['interrupted']]);
     } finally {
       const closed = once(server, 'close');
