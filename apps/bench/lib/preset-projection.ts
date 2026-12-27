@@ -12,7 +12,7 @@ import {
   type PresetEffortChange,
   type PresetWindowModel,
 } from './preset-family';
-import { toDashboardProduct } from './dashboard-data';
+import { toDashboardProduct, type DashboardProduct } from './dashboard-data';
 import { profileEvidencePath } from './site-paths';
 import { getActiveDimensionIds } from './ui-contract';
 import {
@@ -126,8 +126,8 @@ export interface PresetCostSource {
 const economyOf = (costIndex: number | undefined): number | null =>
   costIndex === undefined ? null : economyScore(costIndex);
 
-export const projectPreset = (
-  product: ProductVersion,
+const projectDashboardPreset = (
+  product: DashboardProduct,
   presetId: string,
   benchmarkDimensions: Record<string, DimensionId>,
 ): PresetProjection | null => {
@@ -141,9 +141,7 @@ export const projectPreset = (
     };
   const windowRankOf = rankIn(product.frontier);
   const decisionRankOf = rankIn(product.decisionWindow ?? []);
-  const main = mainScreenProduct(
-    withActivePreset(toDashboardProduct(product), presetId),
-  );
+  const main = mainScreenProduct(withActivePreset(product, presetId));
   const rows = getRepresentativeRows(main);
   const dimensionIds = getActiveDimensionIds(rows);
   const points = buildWeightedCostCurve(main);
@@ -230,4 +228,25 @@ export const projectPreset = (
       dimension: benchmarkDimensions[id]!,
     })),
   };
+};
+
+export const projectPreset = (
+  product: ProductVersion,
+  presetId: string,
+  benchmarkDimensions: Record<string, DimensionId>,
+): PresetProjection | null =>
+  projectDashboardPreset(
+    toDashboardProduct(product),
+    presetId,
+    benchmarkDimensions,
+  );
+
+export const projectPresets = (
+  product: ProductVersion,
+  benchmarkDimensions: Record<string, DimensionId>,
+): PresetProjection[] => {
+  const dashboard = toDashboardProduct(product);
+  return dashboard.presets.map(({ id }) =>
+    projectDashboardPreset(dashboard, id, benchmarkDimensions)!,
+  );
 };
