@@ -20,7 +20,7 @@ const retry = (page: Page) =>
 const endpoint = (profileId: string) =>
   `${basePath}/evidence/${encodeURIComponent(evidenceVersionPath(product.versionId))}/${encodeURIComponent(profileId)}.json`;
 
-const dashboardData = /\/data\/dashboard\.json(\?|$)/;
+const dashboardData = /\/data\/dashboard-v2\.json(\?|$)/;
 const loadNotice = (page: Page) => page.locator('.load-notice');
 const developerMode = (page: Page) =>
   page.getByRole('switch', { name: 'Developer mode' });
@@ -38,6 +38,7 @@ test(
   async ({ browser, request }) => {
     const html = await (await request.get(home)).text();
     expect(html).not.toContain('dashboard-payload-v1');
+    expect(html).not.toContain('dashboard-payload-v2');
 
     const context = await browser.newContext({ javaScriptEnabled: false });
     try {
@@ -99,25 +100,78 @@ test(
   },
 );
 
-for (const failure of ['http', 'format', 'version'] as const) {
+test(
+  'recovers interactive controls after a disconnect without reloading',
+  { tag: '@desktop' },
+  async ({ page }) => {
+    let requests = 0;
+    await page.route(dashboardData, async (route) => {
+      requests++;
+      if (requests === 1) await route.abort('internetdisconnected');
+      else await route.continue();
+    });
+    await page.goto(home);
+    await expectDefaultViewVisible(page);
+    await expect(loadNotice(page)).toHaveCount(0);
+    await developerMode(page).click();
+    await expect(developerMode(page)).toHaveAttribute('aria-checked', 'true');
+    expect(requests).toBe(2);
+  },
+);
+
+for (const failure of [
+  'http',
+  'missing',
+  'json',
+  'incomplete',
+  'dimension',
+  'format',
+  'version',
+] as const) {
   test(
-    `stays readable and says so after a ${failure} failure of the data`,
+    `keeps a visible read-only view on dashboard failure (${failure})`,
     { tag: '@desktop' },
     async ({ page }) => {
+      let requests = 0;
       await page.route(dashboardData, async (route) => {
+        requests++;
+        if (failure === 'missing' || failure === 'json') {
+          await route.fulfill({
+            status: failure === 'missing' ? 404 : 200,
+            body: 'invalid',
+          });
+          return;
+        }
         if (failure === 'http') {
           await route.fulfill({ status: 503, body: 'Temporarily unavailable' });
           return;
         }
         const response = await route.fetch();
         const payload = await response.json();
-        if (failure === 'format') payload.schemaVersion = 'another-format';
+        if (failure === 'incomplete') {
+          await route.fulfill({
+            response,
+            json: {
+              schemaVersion: payload.schemaVersion,
+              product: { versionId: payload.product.versionId },
+            },
+          });
+          return;
+        }
+        if (failure === 'dimension') {
+          const preset = payload.product.presets.find(
+            ({ id }: { id: string }) => id === payload.product.defaultPresetId,
+          );
+          preset.leaderboard[0].dimensions[0] = null;
+        } else if (failure === 'format')
+          payload.schemaVersion = 'another-format';
         else payload.product.versionId = 'sha256:another-release';
         await route.fulfill({ response, json: payload });
       });
       await page.goto(home, { waitUntil: 'load' });
       await expect(loadNotice(page)).toContainText('this page is read-only');
       await expect(loadNotice(page)).toHaveAttribute('role', 'alert');
+      expect(requests).toBe(failure === 'http' ? 3 : 1);
       await expectDefaultViewVisible(page);
       await expect(page.locator('html')).not.toHaveAttribute('data-dashboard');
     },

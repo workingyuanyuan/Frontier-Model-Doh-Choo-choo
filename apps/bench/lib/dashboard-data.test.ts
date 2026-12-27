@@ -1,9 +1,11 @@
+import { gzipSync } from 'node:zlib';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {
   GET,
   generateStaticParams,
 } from '../app/evidence/[version]/[profile]/route';
+import { productFixture } from '../test/fixture';
 import { buildCommonComparison } from './common-benchmarks';
 import {
   buildProfileEvidencePayload,
@@ -12,6 +14,7 @@ import {
   unpackDashboardProduct,
   type DashboardProduct,
 } from './dashboard-data';
+import { packDashboard, unpackDashboard } from './dashboard-transport';
 import * as loader from './load-product-version';
 import { evidenceVersionPath } from './site-paths';
 import {
@@ -82,6 +85,47 @@ describe('dashboard data layers', () => {
     expect(JSON.stringify(payload).length).toBeLessThan(
       JSON.stringify(full).length * 0.35,
     );
+  });
+
+  it('round trips every dashboard field and shrinks the gzipped v1 download', () => {
+    const dashboard = toDashboardProduct(full);
+    const json = JSON.stringify(packDashboard(dashboard));
+    expect(unpackDashboard(JSON.parse(json))).toStrictEqual(dashboard);
+    expect(gzipSync(json).length).toBeLessThan(
+      gzipSync(JSON.stringify(packDashboardProduct(dashboard))).length,
+    );
+  });
+
+  it('preserves arbitrary comparison order, missing IDs, nulls and equal scores', () => {
+    const { comparisonEvidenceIds: _ids, ...dashboard } =
+      toDashboardProduct(productFixture);
+    const row = {
+      ...dashboard.evidence[0]!,
+      benchmarkVersion: null,
+      rawScore: 0,
+      normalizedScore: null,
+      model: { profileId: null, canonicalModelId: null },
+      profile: { effort: null },
+    };
+    const evidence = [
+      { ...row, id: 'a' },
+      { ...row, id: 'b', normalizedScore: 0 },
+      { ...row, id: 'c', normalizedScore: 42 },
+      { ...row, id: 'a' },
+    ];
+    for (const product of [
+      { ...dashboard, evidence },
+      { ...dashboard, evidence: [], comparisonEvidenceIds: [] },
+      {
+        ...dashboard,
+        evidence,
+        comparisonEvidenceIds: ['c', 'external', 'b', 'b', 'a'],
+      },
+    ]) {
+      expect(
+        unpackDashboard(JSON.parse(JSON.stringify(packDashboard(product)))),
+      ).toStrictEqual(product);
+    }
   });
 
   it('preserves nullable evidence fields and repeated values through JSON transport', () => {

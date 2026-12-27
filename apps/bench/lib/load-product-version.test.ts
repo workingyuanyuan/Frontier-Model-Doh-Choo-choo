@@ -4,7 +4,11 @@ import { join } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { CATALOG_DIMENSION_IDS } from '@llm-bench/benchmark-data';
+import {
+  CATALOG_DIMENSION_IDS,
+  deterministicJson,
+  sha256,
+} from '@llm-bench/benchmark-data';
 
 import { loadProductVersion } from './load-product-version';
 import { productFixture } from '../test/fixture';
@@ -74,6 +78,17 @@ describe('loadProductVersion', () => {
         (dimension) => dimension === 'comprehension',
       ),
     ).toBe(true);
+  });
+
+  it('rejects a correctly hashed product that violates its schema', () => {
+    const { versionId: _versionId, ...content } = onDisk;
+    const malformed = { ...content, profiles: 'invalid' };
+    writeWorkspace(
+      { ...malformed, versionId: sha256(deterministicJson(malformed)) },
+      presetBenchmarkIds,
+    );
+
+    expect(() => loadProductVersion()).toThrow('profiles');
   });
 
   it('requires the v2 benchmark mapping', () => {

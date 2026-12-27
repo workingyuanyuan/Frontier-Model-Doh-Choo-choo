@@ -3,7 +3,6 @@ import { resolve } from 'node:path';
 
 import {
   BenchmarkDimensionMappingSchema,
-  ProductVersionSchema,
   verifyProductVersion,
   type DimensionId,
   type ProductVersion,
@@ -63,10 +62,9 @@ export const loadProductVersion = (): LoadedProductVersion => {
 };
 
 const readProductVersion = (root: string): LoadedProductVersion => {
+  // verifyProductVersion parses the schema before checking the content hash.
   const product = verifyProductVersion(
-    ProductVersionSchema.parse(
-      JSON.parse(readFileSync(resolve(root, 'current.json'), 'utf8')),
-    ),
+    JSON.parse(readFileSync(resolve(root, 'current.json'), 'utf8')),
   );
 
   const benchmarkDimensions: Record<string, DimensionId> = {};

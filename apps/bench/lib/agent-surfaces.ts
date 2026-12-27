@@ -10,7 +10,7 @@ import {
 import { escapeCell, markdownLine } from './leaderboard-markdown';
 import { PRESET_FAMILY_INFO } from './preset-family';
 import {
-  projectPreset,
+  projectPresets,
   type PresetCostSource,
   type PresetProjection,
 } from './preset-projection';
@@ -127,13 +127,7 @@ export const costSourceCells = (
 ];
 
 /** Every preset's projection, in product order. */
-export const projectPresets = (
-  product: ProductVersion,
-  benchmarkDimensions: Record<string, DimensionId>,
-): PresetProjection[] =>
-  product.presets.map(({ id }) =>
-    projectPreset(product, id, benchmarkDimensions)!,
-  );
+export { projectPresets };
 
 export const presetMarkdown = (
   projection: PresetProjection,
@@ -540,6 +534,10 @@ const sourcesTable = (product: ProductVersion): string =>
 export const methodologyMarkdown = (
   product: ProductVersion,
   benchmarkDimensions: Record<string, DimensionId>,
+  presets: readonly PresetProjection[] = projectPresets(
+    product,
+    benchmarkDimensions,
+  ),
 ): string => {
   const quality = product.benchmarkQuality;
   const scoredIds = [
@@ -557,7 +555,6 @@ export const methodologyMarkdown = (
           .map((id) => `\`${id}\``)
           .join(', ')
       : 'none';
-  const presets = projectPresets(product, benchmarkDimensions);
   const perDimension = UI_DIMENSION_IDS.map(
     (dimension) =>
       [
