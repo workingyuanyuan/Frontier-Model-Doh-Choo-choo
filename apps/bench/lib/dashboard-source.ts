@@ -1,8 +1,5 @@
-import {
-  packDashboardProduct,
-  toDashboardProduct,
-  type DashboardPayload,
-} from './dashboard-data';
+import { toDashboardProduct } from './dashboard-data';
+import { packDashboard, type DashboardPayload } from './dashboard-transport';
 import { loadProductVersion } from './load-product-version';
 
 /**
@@ -14,9 +11,7 @@ import { loadProductVersion } from './load-product-version';
 let payload: DashboardPayload | undefined;
 
 export const dashboardPayload = (): DashboardPayload =>
-  (payload ??= packDashboardProduct(
-    toDashboardProduct(loadProductVersion().product),
-  ));
+  (payload ??= packDashboard(toDashboardProduct(loadProductVersion().product)));
 
 export const useDashboardPayload = (versionId: string): DashboardPayload => {
   const current = dashboardPayload();

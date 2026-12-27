@@ -1,11 +1,11 @@
 import { use } from 'react';
 
-import type { DashboardPayload } from './dashboard-data';
+import type { DashboardPayload } from './dashboard-transport';
 import { dashboardDataUrl } from './site-paths';
 
 /**
  * The browser side of `#dashboard-source`: the payload the page was
- * prerendered from, fetched once from the URL the page preloads.
+ * prerendered from. All renders share the request started by the preload.
  */
 let request: Promise<DashboardPayload> | undefined;
 
@@ -35,8 +35,31 @@ export const isPayloadForPage = (
   versionId: string,
 ): payload is DashboardPayload =>
   (payload as Partial<DashboardPayload> | null | undefined)?.schemaVersion ===
-    'dashboard-payload-v1' &&
+    'dashboard-payload-v2' &&
   (payload as Partial<DashboardPayload>).product?.versionId === versionId;
+
+// A disconnect can reject either fetch or the body read. Invalid JSON
+// (SyntaxError), mismatched releases and permanent HTTP errors are final.
+const fetchPayload = async (url: string): Promise<unknown> => {
+  const delays = [500, 1500];
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const response = await fetch(
+        url,
+        attempt ? { cache: 'reload' } : undefined,
+      );
+      if (response.ok) return await response.json();
+      if (![408, 502, 503, 504].includes(response.status)) {
+        throw new Error('Could not load dashboard data.');
+      }
+    } catch (error) {
+      if (!(error instanceof TypeError)) throw error;
+    }
+    const delay = delays[attempt];
+    if (delay === undefined) throw new Error('Dashboard data unavailable.');
+    await new Promise((resolve) => setTimeout(resolve, delay));
+  }
+};
 
 const load = (versionId: string): Promise<DashboardPayload> => {
   let notice: HTMLElement | undefined;
@@ -48,11 +71,7 @@ const load = (versionId: string): Promise<DashboardPayload> => {
     clearTimeout(pending);
     notice?.remove();
   };
-  return fetch(dashboardDataUrl(versionId))
-    .then((response) => {
-      if (!response.ok) throw new Error('Could not load dashboard data.');
-      return response.json() as Promise<DashboardPayload>;
-    })
+  return fetchPayload(dashboardDataUrl(versionId))
     .then((payload) => {
       if (!isPayloadForPage(payload, versionId)) {
         throw new Error('Dashboard data does not match this page.');

@@ -1,10 +1,10 @@
 'use client';
 
+import type { DashboardProduct as ProductVersion } from '../lib/dashboard-data';
 import {
-  unpackDashboardProduct,
+  unpackDashboard,
   type DashboardPayload,
-  type DashboardProduct as ProductVersion,
-} from '../lib/dashboard-data';
+} from '../lib/dashboard-transport';
 
 import type { DimensionId } from '@llm-bench/benchmark-data';
 import { useCallback, useEffect, useMemo, useReducer, useState } from 'react';
@@ -78,8 +78,8 @@ export function Dashboard({
 }) {
   const rawProduct = useMemo(
     () =>
-      inputProduct.schemaVersion === 'dashboard-payload-v1'
-        ? unpackDashboardProduct(inputProduct)
+      inputProduct.schemaVersion === 'dashboard-payload-v2'
+        ? unpackDashboard(inputProduct)
         : inputProduct,
     [inputProduct],
   );

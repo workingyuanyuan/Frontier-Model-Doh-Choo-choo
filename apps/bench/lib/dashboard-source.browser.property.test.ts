@@ -10,16 +10,13 @@ const versionArb = fc.oneof(
   fc.string({ maxLength: 8 }),
 );
 
-/** A payload in the current format, built for one release. */
+/** The header of a payload in the current format, built for one release. */
 const payloadFor = (
   versionId: string,
   extra: Record<string, unknown> = {},
 ) => ({
-  schemaVersion: 'dashboard-payload-v1',
+  schemaVersion: 'dashboard-payload-v2',
   product: { versionId, ...extra },
-  strings: [],
-  metrics: [],
-  evidence: [],
 });
 
 describe('dashboard payload acceptance properties', () => {
@@ -56,10 +53,10 @@ describe('dashboard payload acceptance properties', () => {
           versionArb.chain((versionId) =>
             fc
               .oneof(
-                fc.constant('dashboard-payload-v1'),
+                fc.constant('dashboard-payload-v2'),
                 fc.constant(undefined),
                 fc.string({ maxLength: 24 }),
-                fc.constant('dashboard-payload-v2'),
+                fc.constant('dashboard-payload-v1'),
               )
               .map((schemaVersion) => ({
                 ...payloadFor(versionId),
@@ -72,7 +69,7 @@ describe('dashboard payload acceptance properties', () => {
           const accepted = isPayloadForPage(payload, pageVersion);
           if (accepted) {
             expect(payload).toMatchObject({
-              schemaVersion: 'dashboard-payload-v1',
+              schemaVersion: 'dashboard-payload-v2',
               product: { versionId: pageVersion },
             });
           }
