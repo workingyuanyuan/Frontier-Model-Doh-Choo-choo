@@ -12,11 +12,7 @@ afterEach(() => vi.restoreAllMocks());
 describe('chart computation', () => {
   it('builds only the visible default cost dataset on initial render', () => {
     const defaultCurve = vi.spyOn(viewModel, 'buildWeightedCostCurve');
-    const advancedSeries = vi.spyOn(viewModel, 'buildAdvancedCostSeries');
-    const advancedOptions = vi.spyOn(
-      viewModel,
-      'buildAdvancedCostModelOptions',
-    );
+    const prepareAdvanced = vi.spyOn(viewModel, 'prepareAdvancedCostChart');
 
     const html = renderToStaticMarkup(
       createElement(CostChart, {
@@ -26,8 +22,7 @@ describe('chart computation', () => {
     );
 
     expect(defaultCurve).toHaveBeenCalledExactlyOnceWith(productFixture);
-    expect(advancedSeries).not.toHaveBeenCalled();
-    expect(advancedOptions).not.toHaveBeenCalled();
+    expect(prepareAdvanced).not.toHaveBeenCalled();
     expect(html).toContain('data-cost-mode="default"');
     expect(html).toContain('Show advanced effort curves');
   });

@@ -1268,23 +1268,16 @@ export const buildAdvancedCostSeries = (
   product: ProductVersion,
   selectedSourceIds: readonly AdvancedCostSourceId[] = ADVANCED_COST_SOURCE_IDS,
 ): AdvancedCostSeries[] =>
-  advancedCostSeries(product, selectedSourceIds, costScoreContext(product));
+  prepareAdvancedCostChart(product).buildSeries(selectedSourceIds);
 
-const advancedCostSeries = (
-  product: ProductVersion,
-  selectedSourceIds: readonly AdvancedCostSourceId[],
-  context: CostScoreContext,
-): AdvancedCostSeries[] => {
-  const activeSourceIds = AVAILABLE_ADVANCED_COST_SOURCE_IDS.filter(
-    (sourceId) => selectedSourceIds.includes(sourceId),
+/** Share the resolved rows and full-population ranges across source selections. */
+export const prepareAdvancedCostChart = (product: ProductVersion) => {
+  const context = costScoreContext(product);
+  const taskCosts = chartCostRows(product, context);
+  const sourceRanges = costSourceLogRanges(
+    taskCosts,
+    AVAILABLE_ADVANCED_COST_SOURCE_IDS,
   );
-  if (activeSourceIds.length === 0) return [];
-
-  const taskCosts = chartCostRows(product, context).filter((point) =>
-    (activeSourceIds as readonly string[]).includes(point.sourceId),
-  );
-  const sourceRanges = costSourceLogRanges(taskCosts, activeSourceIds);
-
   const grouped = new Map<string, CostPoint[]>();
   taskCosts.forEach((point) => {
     const key = `${point.modelId}\u0000${point.profileId}\u0000${point.sourceId}`;
@@ -1292,6 +1285,35 @@ const advancedCostSeries = (
     rows.push(point);
     grouped.set(key, rows);
   });
+
+  const buildSeries = (
+    selectedSourceIds: readonly AdvancedCostSourceId[],
+  ): AdvancedCostSeries[] =>
+    advancedCostSeries(
+      product,
+      selectedSourceIds,
+      context,
+      grouped,
+      sourceRanges,
+    );
+
+  return {
+    buildSeries,
+    buildModelOptions: () => advancedCostModelOptions(product, buildSeries),
+  };
+};
+
+const advancedCostSeries = (
+  product: ProductVersion,
+  selectedSourceIds: readonly AdvancedCostSourceId[],
+  context: CostScoreContext,
+  grouped: ReadonlyMap<string, CostPoint[]>,
+  sourceRanges: ReadonlyMap<AdvancedCostSourceId, { min: number; max: number }>,
+): AdvancedCostSeries[] => {
+  const activeSourceIds = AVAILABLE_ADVANCED_COST_SOURCE_IDS.filter(
+    (sourceId) => selectedSourceIds.includes(sourceId),
+  );
+  if (activeSourceIds.length === 0) return [];
 
   const candidatePoints: AdvancedCostPoint[] = [];
 
@@ -1398,12 +1420,19 @@ const advancedCostSeries = (
  */
 export const buildAdvancedCostModelOptions = (
   product: ProductVersion,
+): AdvancedCostModelOption[] =>
+  prepareAdvancedCostChart(product).buildModelOptions();
+
+const advancedCostModelOptions = (
+  product: ProductVersion,
+  buildSeries: (
+    selectedSourceIds: readonly AdvancedCostSourceId[],
+  ) => AdvancedCostSeries[],
 ): AdvancedCostModelOption[] => {
   const byModel = new Map<string, AdvancedCostModelOption>();
-  const context = costScoreContext(product);
 
   AVAILABLE_ADVANCED_COST_SOURCE_IDS.forEach((sourceId) => {
-    advancedCostSeries(product, [sourceId], context).forEach((line) => {
+    buildSeries([sourceId]).forEach((line) => {
       const existing = byModel.get(line.modelId) ?? {
         seriesId: line.seriesId,
         modelId: line.modelId,
