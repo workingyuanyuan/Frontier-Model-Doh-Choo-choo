@@ -419,23 +419,33 @@ describe('CostChart Dynamic Scaling and Hover Cards (Tasks J3 & K1)', () => {
     });
 
     it('renders the complete effort ladder and disables profiles outside the current source intersection', () => {
-      const html = renderToStaticMarkup(
-        createElement(CostModelMenu, {
-          advanced: true,
-          open: true,
-          menuId: 'test-model-menu',
-          points: [],
-          series: sampleAdvancedSeries,
-          modelOptions: sampleAdvancedModelOptions,
-          selectedProfileId: null,
-          hiddenProfileIds: new Set<string>(),
-          onToggleOpen: () => undefined,
-          onToggleSelect: () => undefined,
-          onUpdateHiddenProfileIds: () => undefined,
-          onResetHiddenProfileIds: () => undefined,
-        }),
+      const renderMenu = (open: boolean) =>
+        renderToStaticMarkup(
+          createElement(CostModelMenu, {
+            advanced: true,
+            open,
+            menuId: 'test-model-menu',
+            points: [],
+            series: sampleAdvancedSeries,
+            modelOptions: sampleAdvancedModelOptions,
+            selectedProfileId: null,
+            hiddenProfileIds: new Set<string>(),
+            onToggleOpen: () => undefined,
+            onToggleSelect: () => undefined,
+            onUpdateHiddenProfileIds: () => undefined,
+            onResetHiddenProfileIds: () => undefined,
+          }),
+        );
+
+      const closed = renderMenu(false);
+      expect(closed).toContain(
+        'aria-expanded="false" aria-controls="test-model-menu"',
+      );
+      expect(closed).toContain(
+        '<div id="test-model-menu" class="cost-model-overflow-menu" hidden=""></div>',
       );
 
+      const html = renderMenu(true);
       expect(html).toContain('2/5');
       expect(html).toContain('for="series-toggle-anthropic-claude-fable-5"');
       expect(html).toContain('aria-label="Claude Fable 5 effort profiles"');

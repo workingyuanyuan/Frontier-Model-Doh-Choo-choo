@@ -2,6 +2,7 @@
 
 import {
   memo,
+  useCallback,
   useLayoutEffect,
   useMemo,
   useRef,
@@ -15,13 +16,12 @@ import {
   ADVANCED_COST_SOURCE_IDS,
   AVAILABLE_ADVANCED_COST_SOURCE_IDS,
   COST_SOURCE_WEIGHTS,
-  buildAdvancedCostModelOptions,
-  buildAdvancedCostSeries,
   buildProfileCostCurve,
   buildWeightedCostCurve,
   getCostParetoFrontier,
   getProfileIdentity,
   missingAdvancedCostSources,
+  prepareAdvancedCostChart,
   profileById,
   type AdvancedCostModelOption,
   type AdvancedCostSeries,
@@ -385,49 +385,43 @@ export function CostModelMenu({
   onResetHiddenProfileIds: () => void;
   onUseInLeaderboard?: ((models: ChartShortlist) => void) | undefined;
 }) {
-  const seriesById = new Map(series.map((line) => [line.seriesId, line]));
-  const orderedOptions = modelOptions.toSorted(
-    (leftModel, rightModel) =>
-      Number(seriesById.has(rightModel.seriesId)) -
-      Number(seriesById.has(leftModel.seriesId)),
-  );
+  const menuScrollTop = useRef(0);
+  const restoreMenuScroll = useCallback((list: HTMLUListElement | null) => {
+    if (!list) return;
+    list.scrollTop = menuScrollTop.current;
+    return () => {
+      menuScrollTop.current = list.scrollTop;
+    };
+  }, []);
 
-  const shortlist: ChartShortlist = series.flatMap((line) => {
-    const profileIds = line.points
-      .map(({ profileId }) => profileId)
-      .filter((profileId) => !hiddenProfileIds.has(profileId));
-    return profileIds.length ? [{ modelId: line.modelId, profileIds }] : [];
-  });
+  const renderContents = () => {
+    const seriesById = new Map(series.map((line) => [line.seriesId, line]));
+    const orderedOptions = modelOptions.toSorted(
+      (leftModel, rightModel) =>
+        Number(seriesById.has(rightModel.seriesId)) -
+        Number(seriesById.has(leftModel.seriesId)),
+    );
 
-  const toggleProfileVisibility = (profileId: string) => {
-    onUpdateHiddenProfileIds((current) => {
-      const next = new Set(current);
-      if (next.has(profileId)) next.delete(profileId);
-      else next.add(profileId);
-      return next;
+    const shortlist: ChartShortlist = series.flatMap((line) => {
+      const profileIds = line.points
+        .map(({ profileId }) => profileId)
+        .filter((profileId) => !hiddenProfileIds.has(profileId));
+      return profileIds.length ? [{ modelId: line.modelId, profileIds }] : [];
     });
-  };
 
-  return (
-    <div className="cost-model-overflow">
-      <button
-        type="button"
-        className="cost-model-overflow-trigger"
-        aria-expanded={open}
-        aria-controls={menuId}
-        onClick={onToggleOpen}
-      >
-        <span>Models</span>
-        <svg
-          className="cost-model-overflow-chevron"
-          viewBox="0 0 12 12"
-          aria-hidden="true"
-        >
-          <path d="M2.5 4.25 6 7.75l3.5-3.5" />
-        </svg>
-      </button>
-      <div id={menuId} className="cost-model-overflow-menu" hidden={!open}>
+    const toggleProfileVisibility = (profileId: string) => {
+      onUpdateHiddenProfileIds((current) => {
+        const next = new Set(current);
+        if (next.has(profileId)) next.delete(profileId);
+        else next.add(profileId);
+        return next;
+      });
+    };
+
+    return (
+      <>
         <ul
+          ref={restoreMenuScroll}
           className="cost-model-menu-list"
           aria-label={`Models in ${advanced ? 'advanced' : 'default'} cost chart`}
         >
@@ -640,6 +634,30 @@ export function CostModelMenu({
             </button>
           </div>
         ) : null}
+      </>
+    );
+  };
+
+  return (
+    <div className="cost-model-overflow">
+      <button
+        type="button"
+        className="cost-model-overflow-trigger"
+        aria-expanded={open}
+        aria-controls={menuId}
+        onClick={onToggleOpen}
+      >
+        <span>Models</span>
+        <svg
+          className="cost-model-overflow-chevron"
+          viewBox="0 0 12 12"
+          aria-hidden="true"
+        >
+          <path d="M2.5 4.25 6 7.75l3.5-3.5" />
+        </svg>
+      </button>
+      <div id={menuId} className="cost-model-overflow-menu" hidden={!open}>
+        {open ? renderContents() : null}
       </div>
     </div>
   );
@@ -1294,16 +1312,17 @@ export const CostChart = memo(function CostChart({
       ),
     [advancedSourceIds],
   );
+  const advancedChart = useMemo(
+    () => (advanced ? prepareAdvancedCostChart(advancedProduct) : null),
+    [advanced, advancedProduct],
+  );
   const series = useMemo(
-    () =>
-      advanced
-        ? buildAdvancedCostSeries(advancedProduct, selectedAdvancedSourceIds)
-        : [],
-    [advanced, advancedProduct, selectedAdvancedSourceIds],
+    () => advancedChart?.buildSeries(selectedAdvancedSourceIds) ?? [],
+    [advancedChart, selectedAdvancedSourceIds],
   );
   const advancedModelOptions = useMemo(
-    () => (advanced ? buildAdvancedCostModelOptions(advancedProduct) : []),
-    [advanced, advancedProduct],
+    () => advancedChart?.buildModelOptions() ?? [],
+    [advancedChart],
   );
   const leaderboardModelKey = modelSetKey(leaderboardModelIds);
   const followedHiddenProfileIds = useMemo(() => {

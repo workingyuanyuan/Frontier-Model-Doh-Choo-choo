@@ -91,10 +91,7 @@ export const toDashboardProduct = (
     })),
 });
 
-export const packDashboardProduct = (
-  dashboard: DashboardProduct,
-): DashboardPayload => {
-  const { evidence, ...product } = dashboard;
+export const evidenceDictionaries = () => {
   const strings: string[] = [];
   const stringIds = new Map<string, number>();
   const intern = (value: string): number => {
@@ -116,6 +113,15 @@ export const packDashboardProduct = (
     metricIds.set(key, index);
     return index;
   };
+  return { strings, metrics, intern, nullableString, internMetric };
+};
+
+export const packDashboardProduct = (
+  dashboard: DashboardProduct,
+): DashboardPayload => {
+  const { evidence, ...product } = dashboard;
+  const { strings, metrics, intern, nullableString, internMetric } =
+    evidenceDictionaries();
   const tuples: EvidenceTuple[] = evidence.map((row) => [
     intern(row.id),
     intern(row.sourceId),
