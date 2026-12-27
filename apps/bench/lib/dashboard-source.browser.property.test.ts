@@ -3,6 +3,9 @@
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 
+import { productFixture } from '../test/fixture';
+import { toDashboardProduct } from './dashboard-data';
+import { packDashboard } from './dashboard-transport';
 import { isPayloadForPage } from './dashboard-source.browser';
 
 const versionArb = fc.oneof(
@@ -10,13 +13,13 @@ const versionArb = fc.oneof(
   fc.string({ maxLength: 8 }),
 );
 
-/** The header of a payload in the current format, built for one release. */
+const fixture = packDashboard(toDashboardProduct(productFixture));
 const payloadFor = (
   versionId: string,
   extra: Record<string, unknown> = {},
 ) => ({
-  schemaVersion: 'dashboard-payload-v2',
-  product: { versionId, ...extra },
+  ...fixture,
+  product: { ...fixture.product, versionId, ...extra },
 });
 
 describe('dashboard payload acceptance properties', () => {

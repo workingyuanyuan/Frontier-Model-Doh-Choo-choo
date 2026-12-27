@@ -33,27 +33,132 @@ const showNotice = (failed: boolean): HTMLElement => {
 export const isPayloadForPage = (
   payload: unknown,
   versionId: string,
-): payload is DashboardPayload =>
-  (payload as Partial<DashboardPayload> | null | undefined)?.schemaVersion ===
-    'dashboard-payload-v2' &&
-  (payload as Partial<DashboardPayload>).product?.versionId === versionId;
+): payload is DashboardPayload => {
+  const data = payload as DashboardPayload | null;
+  if (
+    data?.schemaVersion !== 'dashboard-payload-v2' ||
+    data.product?.versionId !== versionId
+  )
+    return false;
+  const { product, evidence, strings, metrics, comparison } = data;
+  if (
+    product.schemaVersion !== 'product-version-v5' ||
+    typeof product.generatedAt !== 'string' ||
+    !Number.isFinite(Date.parse(product.generatedAt)) ||
+    typeof product.defaultPresetId !== 'string' ||
+    !Array.isArray(product.sourceSnapshotIds) ||
+    !Array.isArray(product.frontier) ||
+    !product.frontier.every((row) => typeof row?.modelId === 'string') ||
+    !Array.isArray(product.profiles) ||
+    !product.profiles.every(
+      (row) =>
+        typeof row?.id === 'string' &&
+        row.attributes &&
+        Array.isArray(row.pricing),
+    ) ||
+    !Array.isArray(product.costs) ||
+    !product.costs.every((row) => typeof row?.profileId === 'string') ||
+    (product.decisionWindow !== undefined &&
+      (!Array.isArray(product.decisionWindow) ||
+        !product.decisionWindow.every(
+          (row) => typeof row?.profileId === 'string',
+        ))) ||
+    (product.benchmarkQuality !== undefined &&
+      (!Array.isArray(product.benchmarkQuality?.excludedBenchmarkIds) ||
+        !Array.isArray(product.benchmarkQuality.limitedBenchmarkIds))) ||
+    !Array.isArray(product.presets) ||
+    !product.presets.some((preset) => preset?.id === product.defaultPresetId) ||
+    !product.presets.every(
+      (preset) =>
+        Array.isArray(preset?.leaderboard) &&
+        preset.leaderboard.every(
+          (row) =>
+            Array.isArray(row?.dimensions) &&
+            Array.isArray(row.evidenceResultIds),
+        ) &&
+        Array.isArray(preset.benchmarkIds),
+    ) ||
+    !Array.isArray(strings) ||
+    !strings.every((value) => typeof value === 'string') ||
+    !Array.isArray(metrics) ||
+    !metrics.every((metric) => typeof metric?.id === 'string') ||
+    !Array.isArray(evidence?.ids)
+  )
+    return false;
+
+  const count = evidence.ids.length;
+  const column = <T>(values: T[], valid: (value: T) => boolean) =>
+    Array.isArray(values) && values.length === count && values.every(valid);
+  const inRange = (value: number, length: number) =>
+    Number.isInteger(value) && value >= 0 && value < length;
+  const ref = (value: number) => inRange(value, strings.length);
+  const optionalRef = (value: number | null) => value === null || ref(value);
+  let index = 0;
+  return (
+    evidence.ids.every((id) => typeof id === 'string') &&
+    column(evidence.source, ref) &&
+    column(evidence.benchmark, ref) &&
+    column(evidence.version, optionalRef) &&
+    column(evidence.raw, Number.isFinite) &&
+    column(
+      evidence.normalized,
+      (value) => value === false || value === null || Number.isFinite(value),
+    ) &&
+    column(evidence.included, (value) => value === 0 || value === 1) &&
+    column(evidence.metric, (value) => inRange(value, metrics.length)) &&
+    column(evidence.profile, optionalRef) &&
+    column(evidence.model, optionalRef) &&
+    column(evidence.effort, optionalRef) &&
+    column(evidence.url, ref) &&
+    (comparison === undefined ||
+      (Array.isArray(comparison) &&
+        comparison.every((delta) => {
+          if (typeof delta === 'string') return true;
+          if (!Number.isInteger(delta)) return false;
+          index += delta;
+          return inRange(index, count);
+        })))
+  );
+};
 
 // A disconnect can reject either fetch or the body read. Invalid JSON
 // (SyntaxError), mismatched releases and permanent HTTP errors are final.
-const fetchPayload = async (url: string): Promise<unknown> => {
+export const fetchPayload = async (url: string): Promise<unknown> => {
   const delays = [500, 1500];
   for (let attempt = 0; ; attempt++) {
+    // Give slow connections a full idle interval between chunks, including
+    // the wait for headers. A stalled body must not suspend hydration forever.
+    const controller = new AbortController();
+    const abort = () => controller.abort();
+    const idleMs = 30_000;
+    let timer = setTimeout(abort, idleMs);
     try {
-      const response = await fetch(
-        url,
-        attempt ? { cache: 'reload' } : undefined,
-      );
-      if (response.ok) return await response.json();
+      const response = await fetch(url, {
+        signal: controller.signal,
+        cache: attempt ? 'reload' : 'default',
+      });
+      if (response.ok) {
+        if (!response.body) throw new Error('Missing dashboard data.');
+        const stream = response.body.pipeThrough(
+          new TransformStream({
+            transform(chunk, output) {
+              clearTimeout(timer);
+              timer = setTimeout(abort, idleMs);
+              output.enqueue(chunk);
+            },
+          }),
+          { signal: controller.signal },
+        );
+        return await new Response(stream).json();
+      }
       if (![408, 502, 503, 504].includes(response.status)) {
         throw new Error('Could not load dashboard data.');
       }
     } catch (error) {
-      if (!(error instanceof TypeError)) throw error;
+      if (!controller.signal.aborted && !(error instanceof TypeError))
+        throw error;
+    } finally {
+      clearTimeout(timer);
     }
     const delay = delays[attempt];
     if (delay === undefined) throw new Error('Dashboard data unavailable.');

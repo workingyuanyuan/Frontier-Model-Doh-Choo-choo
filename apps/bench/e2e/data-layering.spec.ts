@@ -123,6 +123,7 @@ for (const failure of [
   'http',
   'missing',
   'json',
+  'incomplete',
   'format',
   'version',
 ] as const) {
@@ -146,6 +147,16 @@ for (const failure of [
         }
         const response = await route.fetch();
         const payload = await response.json();
+        if (failure === 'incomplete') {
+          await route.fulfill({
+            response,
+            json: {
+              schemaVersion: payload.schemaVersion,
+              product: { versionId: payload.product.versionId },
+            },
+          });
+          return;
+        }
         if (failure === 'format') payload.schemaVersion = 'another-format';
         else payload.product.versionId = 'sha256:another-release';
         await route.fulfill({ response, json: payload });
