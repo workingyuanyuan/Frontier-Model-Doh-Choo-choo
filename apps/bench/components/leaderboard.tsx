@@ -1,6 +1,6 @@
 import { useExpandedModels } from '../lib/use-expanded-models';
 import type { DimensionId } from '@llm-bench/benchmark-data';
-import { useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { leaderboardMarkdown } from '../lib/leaderboard-markdown';
 
 import {
@@ -23,6 +23,20 @@ import { ModelPicker } from './leaderboard-controls';
 import { LeaderboardTable } from './leaderboard-table';
 import { PresetControls } from './preset-controls';
 import { presetScope, presetScopeSentence } from '../lib/preset-family';
+import styles from './score-gap-control.module.css';
+
+// Keep the explanation and its calculations off the initial dashboard path.
+const ScoreGap = lazy(() =>
+  import('./score-gap').catch(() => ({
+    default: () => (
+      <p role="alert">
+        Could not load the analysis. Reload the page to try again.
+      </p>
+    ),
+  })),
+);
+
+const showDialog = (dialog: HTMLDialogElement | null) => dialog?.showModal();
 
 type HeatMap = Record<string, Record<number, number>>;
 
@@ -75,6 +89,7 @@ export function Leaderboard({
   const { expandedModelIds, toggleExpand } = useExpandedModels(
     initialExpandedModelIds,
   );
+  const [explaining, setExplaining] = useState(false);
 
   const [sort, setSort] = useState<{
     key: LeaderboardSortKey;
@@ -146,7 +161,23 @@ export function Leaderboard({
       : null;
 
   return (
-    <div className="dashboard-section">
+    <div className={`dashboard-section ${styles.host}`}>
+      <button
+        className={styles.trigger}
+        type="button"
+        aria-haspopup="dialog"
+        onClick={() => setExplaining(true)}
+      >
+        <svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true">
+          <path
+            d="M9 1v16M9 4h7M9 9H2M9 14h4"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+          />
+        </svg>
+        Explain gap
+      </button>
       <p className="eyebrow section-eyebrow">
         {!commonMode && scope?.effortChanges.length
           ? 'Profiles chosen for coverage'
@@ -156,6 +187,30 @@ export function Leaderboard({
         className="panel leaderboard-panel"
         aria-labelledby="leaderboard-title"
       >
+        {explaining && (
+          <dialog
+            ref={showDialog}
+            className={styles.dialog}
+            aria-labelledby="gap-title"
+            onClose={() => setExplaining(false)}
+          >
+            <form method="dialog">
+              <h2 id="gap-title">Score gap</h2>
+              <button
+                type="submit"
+                aria-label="Close explanation"
+                data-glyph="×"
+              />
+            </form>
+            <Suspense fallback={<p role="status">Loading analysis…</p>}>
+              <ScoreGap
+                product={product}
+                rows={rows}
+                benchmarkDimensions={benchmarkDimensions}
+              />
+            </Suspense>
+          </dialog>
+        )}
         <div className="section-heading">
           <div>
             <h2 id="leaderboard-title">
