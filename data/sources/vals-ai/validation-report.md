@@ -1,7 +1,7 @@
 # Vals AI acquisition validation
 
-- Index evidence: `sha256:dbf3c76df83aeffbd50607c4610cc6c4f80350fe6dd40cb37b2df5306f8102e1`
-- Observed at: 2026-12-26T12:14:14.699Z
+- Index evidence: `sha256:f7d56a56464984130bbd0d91436293c829a6ce2ff70076a69ebb941ff218e533`
+- Observed at: 2026-12-27T13:38:23.812Z
 
 ## Exact counts
 
@@ -582,9 +582,9 @@ The N3a user ruling remains authoritative. The deferred multimodal watchlist inc
 | Check | Previous | Refreshed | Delta |
 |---|---:|---:|---:|
 | Benchmark slugs discovered from index | 77 | 77 | +0 |
-| CandidateResults | 4191 | 4217 | +26 |
-| CostRecords retained | 4033 | 4013 | -20 |
-| Canonically unresolved rows | 1888 | 1892 | +4 |
+| CandidateResults | 4217 | 4217 | +0 |
+| CostRecords retained | 4013 | 4013 | +0 |
+| Canonically unresolved rows | 1892 | 1892 | +0 |
 
 Previous content-addressed artifacts remain preserved; this report compares the prior tracked snapshot with the refreshed snapshot.
 

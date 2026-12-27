@@ -283,7 +283,7 @@
       "version": "v2"
     }
   ],
-  "checkedAt": "2026-12-26T12:19:05.362Z",
+  "checkedAt": "2026-12-27T13:40:07.705Z",
   "evidence": {
     "artifactPath": "artifacts/sha256/1a/1afe5ac43d1652a71b29ffa0a684eb0dd1162ff7086deeb6ccd65580aa75a4b4.html",
     "byteLength": 288949,
@@ -295,7 +295,7 @@
     },
     "method": "DOM",
     "requestUrl": "https://artificialanalysis.ai/evaluations",
-    "retrievedAt": "2026-12-26T12:19:05.362Z",
+    "retrievedAt": "2026-12-27T13:40:07.705Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:1afe5ac43d1652a71b29ffa0a684eb0dd1162ff7086deeb6ccd65580aa75a4b4",
     "sourceId": "artificial-analysis"
@@ -16108,7 +16108,7 @@
         "versions": ["(unknown)"]
       }
     ],
-    "observedAt": "2026-12-26T12:13:45.729Z",
+    "observedAt": "2026-12-27T13:38:23.470Z",
     "sourceId": "artificial-analysis"
   }
 }

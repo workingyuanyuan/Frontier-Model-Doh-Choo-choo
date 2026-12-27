@@ -1,7 +1,7 @@
 # WebsiteBench acquisition validation
 
 - Source <https://website-bench.com/#results> and <https://arxiv.org/html/2612.39766v1>.
-- Observed 2026-12-26T12:17:12.753Z.
+- Observed 2026-12-27T13:38:46.207Z.
 - Evidence page `sha256:80622da99176522b2d6f69577ba6a71f986d7f2267524b0cfab91e5cb72aaeec` and paper `sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e`.
 - Browser, embedded leaderboard and paper Table 2 each show 8 rows. Every displayed Overall score and mean task cost agrees to one decimal place.
 - Unresolved model identities (1) DeepSeek V4.1 Flash.
