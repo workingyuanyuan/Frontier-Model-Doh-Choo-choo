@@ -11,7 +11,7 @@
     },
     "method": "DOM",
     "requestUrl": "https://surgehq.ai/benchmarks/gdp-xlsx",
-    "retrievedAt": "2026-12-27T13:38:58.052Z",
+    "retrievedAt": "2026-12-28T11:16:45.413Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:8a934e3da59d25c4a5d6d2f5c317ab58a0e671a1a88069bc7ff6a9fdcd1d3110",
     "sourceId": "surge-gdp-xlsx"

@@ -463,21 +463,21 @@
       "version": null
     }
   ],
-  "checkedAt": "2026-12-27T13:38:45.240Z",
+  "checkedAt": "2026-12-28T11:16:54.787Z",
   "evidence": {
-    "artifactPath": "artifacts/sha256/f7/f7d56a56464984130bbd0d91436293c829a6ce2ff70076a69ebb941ff218e533.html",
+    "artifactPath": "artifacts/sha256/85/857a29fe8323c1d17647345a7317944fa4834148f0107f6a878220a5c6fef300.html",
     "byteLength": 372083,
     "finalUrl": "https://www.vals.ai/benchmarks",
-    "id": "sha256:f7d56a56464984130bbd0d91436293c829a6ce2ff70076a69ebb941ff218e533",
+    "id": "sha256:857a29fe8323c1d17647345a7317944fa4834148f0107f6a878220a5c6fef300",
     "mediaType": "text/html",
     "metadata": {
       "captureScope": "benchmark directory change detection"
     },
     "method": "DOM",
     "requestUrl": "https://www.vals.ai/benchmarks",
-    "retrievedAt": "2026-12-27T13:38:45.240Z",
+    "retrievedAt": "2026-12-28T11:16:54.787Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:f7d56a56464984130bbd0d91436293c829a6ce2ff70076a69ebb941ff218e533",
+    "sha256": "sha256:857a29fe8323c1d17647345a7317944fa4834148f0107f6a878220a5c6fef300",
     "sourceId": "vals-ai"
   },
   "schemaVersion": "source-monitor-state-v1",
@@ -12280,7 +12280,7 @@
         "versions": ["1"]
       }
     ],
-    "observedAt": "2026-12-27T13:38:23.812Z",
+    "observedAt": "2026-12-28T11:16:26.119Z",
     "sourceId": "vals-ai"
   }
 }

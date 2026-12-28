@@ -16,7 +16,7 @@
     },
     "method": "EXPORT",
     "requestUrl": "https://cognition.com/data/frontier-code-2.0/data.json",
-    "retrievedAt": "2026-12-27T13:38:37.445Z",
+    "retrievedAt": "2026-12-28T11:16:31.032Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:7eff660ae22f0eb356e7525fa1446d91ab67f1c16bdfdacdcfe5b3ba85553bb0",
     "sourceId": "frontier-code"
@@ -123,7 +123,7 @@
     },
     "method": "EMBEDDED_JSON",
     "requestUrl": "https://cognition.com/frontiercode",
-    "retrievedAt": "2026-12-27T13:38:37.445Z",
+    "retrievedAt": "2026-12-28T11:16:31.032Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:2bfb605475a2d3b6ac4d415cff581cb630a12ca3f3a9a6e2d75746d877d7216e",
     "sourceId": "frontier-code"

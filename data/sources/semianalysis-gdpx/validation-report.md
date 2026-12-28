@@ -1,8 +1,8 @@
 # SemiAnalysis GDPx acquisition validation
 
 - Source https://gdpx.semianalysis.com/; version 1.0; results updated 2026-12-22
-- Observed 2026-12-27T13:38:58.432Z
-- Evidence `sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b` (results), `sha256:ec446beb77f4ee050ce27c9e93fe0c7e600fd1570d13d853a3a64a2b25a57f62` (page)
+- Observed 2026-12-28T11:16:49.017Z
+- Evidence `sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b` (results), `sha256:17f962fa9a1a6de7d445759dea1128c1ebf534a5c5d16e1aa3b66b48a00c19fa` (page)
 - Models 33; rendered model count 33; one-domain specialist models omitted 6 (Kimi K3.1 Pro Abliterated, DeepSeek 4.1 Flash 1017 Abliterated, HO1, GPT-6 Cyber, GPT 5.6 Cyber, GPT 6.2 Cyber).
 - Materialized costs 31; models without a public price 2.
 - The GDPx score is recomputed from the published partner scores with the page's stated weights (11 equal domains, equal partners within a domain). It equals the displayed score on all 15 server-rendered leaderboard rows.

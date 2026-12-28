@@ -283,21 +283,21 @@
       "version": "v2"
     }
   ],
-  "checkedAt": "2026-12-27T13:40:07.705Z",
+  "checkedAt": "2026-12-28T11:18:30.915Z",
   "evidence": {
-    "artifactPath": "artifacts/sha256/1a/1afe5ac43d1652a71b29ffa0a684eb0dd1162ff7086deeb6ccd65580aa75a4b4.html",
+    "artifactPath": "artifacts/sha256/31/31cd8a124e460d96e343ec11cfc136f67f1597edc83ceb14e2f74657d2d8a994.html",
     "byteLength": 288949,
     "finalUrl": "https://artificialanalysis.ai/evaluations",
-    "id": "sha256:1afe5ac43d1652a71b29ffa0a684eb0dd1162ff7086deeb6ccd65580aa75a4b4",
+    "id": "sha256:31cd8a124e460d96e343ec11cfc136f67f1597edc83ceb14e2f74657d2d8a994",
     "mediaType": "text/html",
     "metadata": {
       "captureScope": "benchmark directory change detection"
     },
     "method": "DOM",
     "requestUrl": "https://artificialanalysis.ai/evaluations",
-    "retrievedAt": "2026-12-27T13:40:07.705Z",
+    "retrievedAt": "2026-12-28T11:18:30.915Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:1afe5ac43d1652a71b29ffa0a684eb0dd1162ff7086deeb6ccd65580aa75a4b4",
+    "sha256": "sha256:31cd8a124e460d96e343ec11cfc136f67f1597edc83ceb14e2f74657d2d8a994",
     "sourceId": "artificial-analysis"
   },
   "schemaVersion": "source-monitor-state-v1",
@@ -16108,7 +16108,7 @@
         "versions": ["(unknown)"]
       }
     ],
-    "observedAt": "2026-12-27T13:38:23.470Z",
+    "observedAt": "2026-12-28T11:16:25.459Z",
     "sourceId": "artificial-analysis"
   }
 }

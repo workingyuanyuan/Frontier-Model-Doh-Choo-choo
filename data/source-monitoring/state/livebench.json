@@ -1,6 +1,6 @@
 {
   "catalog": null,
-  "checkedAt": "2026-12-27T13:38:31.386Z",
+  "checkedAt": "2026-12-28T11:16:28.554Z",
   "evidence": null,
   "schemaVersion": "source-monitor-state-v1",
   "snapshot": {
@@ -1731,7 +1731,7 @@
         "versions": ["2026-12-16"]
       }
     ],
-    "observedAt": "2026-12-27T13:38:27.704Z",
+    "observedAt": "2026-12-28T11:16:25.499Z",
     "sourceId": "livebench"
   }
 }

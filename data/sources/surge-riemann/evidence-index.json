@@ -11,7 +11,7 @@
     },
     "method": "DOM",
     "requestUrl": "https://surgehq.ai/benchmarks/riemann-bench",
-    "retrievedAt": "2026-12-27T13:38:51.400Z",
+    "retrievedAt": "2026-12-28T11:16:41.421Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:0b7335741b71380a5a29dbfb1be3f6a43cbbf507eb4d192f4528cf99f05c9c7d",
     "sourceId": "surge-riemann"

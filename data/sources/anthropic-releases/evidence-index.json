@@ -10,57 +10,57 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://www.anthropic.com/claude-opus-5-5",
-    "retrievedAt": "2026-12-27T13:39:02.254Z",
+    "retrievedAt": "2026-12-28T11:16:51.242Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:46309d1a810e22fb9a00d0cb52447d62d3cd7b52cb437b08cc6325ac12cee9d1",
     "sourceId": "anthropic-releases"
   },
   {
-    "artifactPath": "artifacts/sha256/a7/a70eca88d2651e53ff18351755eadce1b42357dfda244940b2022920437bf6d0.html",
-    "byteLength": 340227,
+    "artifactPath": "artifacts/sha256/6c/6c8798d3b3a8b701a9a4352bce6c944554e5870a8db2d359381838c76283981c.html",
+    "byteLength": 340270,
     "finalUrl": "https://www.anthropic.com/claude-sonnet-5-5",
-    "id": "sha256:a70eca88d2651e53ff18351755eadce1b42357dfda244940b2022920437bf6d0",
+    "id": "sha256:6c8798d3b3a8b701a9a4352bce6c944554e5870a8db2d359381838c76283981c",
     "mediaType": "text/html",
     "metadata": {
       "scope": "Full official model release HTML; individually reviewed benchmark charts"
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://www.anthropic.com/claude-sonnet-5-5",
-    "retrievedAt": "2026-12-27T13:39:02.254Z",
+    "retrievedAt": "2026-12-28T11:16:51.242Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:a70eca88d2651e53ff18351755eadce1b42357dfda244940b2022920437bf6d0",
+    "sha256": "sha256:6c8798d3b3a8b701a9a4352bce6c944554e5870a8db2d359381838c76283981c",
     "sourceId": "anthropic-releases"
   },
   {
-    "artifactPath": "artifacts/sha256/de/de8d266a9ab36642bd47afe0f4c34142cf02ca7bfe1722faa335a1a43b45ff99.html",
+    "artifactPath": "artifacts/sha256/1f/1fcb2cc11c8399bbbc83066615292043460d7deae1a829e0cb94d51e88f4ead8.html",
     "byteLength": 402904,
     "finalUrl": "https://www.anthropic.com/claude-fable-and-mythos-5-1",
-    "id": "sha256:de8d266a9ab36642bd47afe0f4c34142cf02ca7bfe1722faa335a1a43b45ff99",
+    "id": "sha256:1fcb2cc11c8399bbbc83066615292043460d7deae1a829e0cb94d51e88f4ead8",
     "mediaType": "text/html",
     "metadata": {
       "scope": "Full official model release HTML; individually reviewed benchmark charts"
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://www.anthropic.com/claude-fable-and-mythos-5-1",
-    "retrievedAt": "2026-12-27T13:39:02.254Z",
+    "retrievedAt": "2026-12-28T11:16:51.242Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:de8d266a9ab36642bd47afe0f4c34142cf02ca7bfe1722faa335a1a43b45ff99",
+    "sha256": "sha256:1fcb2cc11c8399bbbc83066615292043460d7deae1a829e0cb94d51e88f4ead8",
     "sourceId": "anthropic-releases"
   },
   {
-    "artifactPath": "artifacts/sha256/6b/6b5dbe84c23ebaa41777d41d10a5815991c1e550724fe6c3716724661c6f8e81.html",
-    "byteLength": 250471,
+    "artifactPath": "artifacts/sha256/31/312835ddc2b4ce0bc337b1513e5f69301a1a0bbf2b134e2164c9fdae6c70a2b2.html",
+    "byteLength": 250398,
     "finalUrl": "https://www.anthropic.com/news/claude-opus-5",
-    "id": "sha256:6b5dbe84c23ebaa41777d41d10a5815991c1e550724fe6c3716724661c6f8e81",
+    "id": "sha256:312835ddc2b4ce0bc337b1513e5f69301a1a0bbf2b134e2164c9fdae6c70a2b2",
     "mediaType": "text/html",
     "metadata": {
       "scope": "Full official model release HTML; individually reviewed benchmark charts"
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://www.anthropic.com/news/claude-opus-5",
-    "retrievedAt": "2026-12-27T13:39:02.254Z",
+    "retrievedAt": "2026-12-28T11:16:51.242Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:6b5dbe84c23ebaa41777d41d10a5815991c1e550724fe6c3716724661c6f8e81",
+    "sha256": "sha256:312835ddc2b4ce0bc337b1513e5f69301a1a0bbf2b134e2164c9fdae6c70a2b2",
     "sourceId": "anthropic-releases"
   },
   {

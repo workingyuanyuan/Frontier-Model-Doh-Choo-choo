@@ -20,7 +20,7 @@
       "profileId": null,
       "rawName": "DeepSeek V4.1 Flash"
     },
-    "observedAt": "2026-12-27T13:38:46.207Z",
+    "observedAt": "2026-12-28T11:16:33.997Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 1,
@@ -85,7 +85,7 @@
       "profileId": "zai-glm-5-3-flash-max",
       "rawName": "GLM 5.3 Flash"
     },
-    "observedAt": "2026-12-27T13:38:46.207Z",
+    "observedAt": "2026-12-28T11:16:33.997Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 1,
@@ -150,7 +150,7 @@
       "profileId": "xai-grok-4-6-max",
       "rawName": "Grok 4.6"
     },
-    "observedAt": "2026-12-27T13:38:46.207Z",
+    "observedAt": "2026-12-28T11:16:33.997Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 1,
@@ -215,7 +215,7 @@
       "profileId": "moonshot-kimi-k3-max",
       "rawName": "Kimi K3"
     },
-    "observedAt": "2026-12-27T13:38:46.207Z",
+    "observedAt": "2026-12-28T11:16:33.997Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 1,
@@ -280,7 +280,7 @@
       "profileId": "anthropic-claude-opus-5-max",
       "rawName": "Claude Opus 5"
     },
-    "observedAt": "2026-12-27T13:38:46.207Z",
+    "observedAt": "2026-12-28T11:16:33.997Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 1,
@@ -345,7 +345,7 @@
       "profileId": "anthropic-claude-opus-5-5-max",
       "rawName": "Claude Opus 5.5"
     },
-    "observedAt": "2026-12-27T13:38:46.207Z",
+    "observedAt": "2026-12-28T11:16:33.997Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 1,
@@ -410,7 +410,7 @@
       "profileId": "alibaba-qwen3-8-max-max",
       "rawName": "Qwen 3.8 Max"
     },
-    "observedAt": "2026-12-27T13:38:46.207Z",
+    "observedAt": "2026-12-28T11:16:33.997Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 1,
@@ -475,7 +475,7 @@
       "profileId": "openai-gpt-6-1-sol-max",
       "rawName": "GPT 6.1 Sol"
     },
-    "observedAt": "2026-12-27T13:38:46.207Z",
+    "observedAt": "2026-12-28T11:16:33.997Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 1,

@@ -2,7 +2,7 @@
 
 - Source https://maxxbench.unlap.ai/
 - Evidence `sha256:2f1eecf08ea42a7f7e71d5fb8d331f40f709ec8771fdfead491ee37ae70360c6`
-- Observed 2026-12-27T13:38:44.755Z
+- Observed 2026-12-28T11:16:33.825Z
 - Visible leaderboard configurations 21
 - Embedded configurations 22
 - Materialized costs 21

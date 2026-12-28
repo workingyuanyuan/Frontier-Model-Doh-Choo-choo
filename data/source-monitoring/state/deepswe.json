@@ -1,6 +1,6 @@
 {
   "catalog": null,
-  "checkedAt": "2026-12-27T13:38:43.218Z",
+  "checkedAt": "2026-12-28T11:16:35.344Z",
   "evidence": null,
   "schemaVersion": "source-monitor-state-v1",
   "snapshot": {
@@ -147,7 +147,7 @@
         "versions": ["1.1"]
       }
     ],
-    "observedAt": "2026-12-27T13:38:42.441Z",
+    "observedAt": "2026-12-28T11:16:33.565Z",
     "sourceId": "deepswe"
   }
 }

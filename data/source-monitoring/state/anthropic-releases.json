@@ -1,6 +1,6 @@
 {
   "catalog": null,
-  "checkedAt": "2026-12-27T13:39:06.526Z",
+  "checkedAt": "2026-12-28T11:16:57.120Z",
   "evidence": null,
   "schemaVersion": "source-monitor-state-v1",
   "snapshot": {
@@ -216,7 +216,7 @@
         "versions": ["(unknown)"]
       }
     ],
-    "observedAt": "2026-12-27T13:39:02.254Z",
+    "observedAt": "2026-12-28T11:16:51.242Z",
     "sourceId": "anthropic-releases"
   }
 }
