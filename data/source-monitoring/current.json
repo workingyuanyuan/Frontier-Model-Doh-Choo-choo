@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-28T11:18:34.221Z",
+  "checkedAt": "2026-12-28T12:07:13.976Z",
   "schemaVersion": "source-change-report-v1",
   "sources": [
     {
@@ -732,12 +732,23 @@
       "sourceId": "scale-agentic-co"
     },
     {
-      "checkedAt": "2026-12-16T07:48:14.267Z",
+      "checkedAt": "2026-12-28T12:07:13.976Z",
       "error": null,
-      "findings": [],
+      "findings": [
+        {
+          "benchmarkId": "ai4sci-bench",
+          "detail": "10 -> 9; missing 10: [\"Fable-5.1\",\"high\",null,\"Claude Code\",null,null,3,null], [\"Fable-5.2\",\"high\",null,\"Claude Code\",null,null,3,null], [\"Fable-5.2\",\"max\",null,\"Claude Code\",null,null,3,null], [\"GPT-6 Astra\",\"high\",null,\"Codex\",null,null,3,null], [\"GPT-6.2 Astra\",\"high\",null,\"Codex\",null,null,3,null], [\"GPT-6.2 Astra\",\"max\",null,\"Codex\",null,null,3,null], [\"Gemini-4 Carbon\",\"high\",null,\"Antigravity CLI\",null,null,3,null], [\"Gemini-4 Neon\",\"high\",null,\"Gemini CLI\",null,null,3,null], [\"Gemini-4 Neon\",\"xhigh\",null,\"Gemini CLI\",null,null,3,null], [\"Opus-5.5\",\"high\",null,\"Claude Code\",null,null,3,null]",
+          "kind": "profiles-lost"
+        },
+        {
+          "benchmarkId": "ai4sci-bench",
+          "detail": "10 -> 9 included rows",
+          "kind": "included-coverage-decreased"
+        }
+      ],
       "inventory": [],
       "scope": "snapshot-only",
-      "snapshotObservedAt": "2026-12-16T07:48:13.225Z",
+      "snapshotObservedAt": "2026-12-28T12:07:13.488Z",
       "sourceId": "scale-ai4sci-bench"
     },
     {

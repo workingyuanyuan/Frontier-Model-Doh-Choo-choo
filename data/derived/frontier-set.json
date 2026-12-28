@@ -183,7 +183,7 @@
         "candidateProfiles": [
           {
             "profileId": "anthropic-claude-opus-5-6-max",
-            "benchmarkCount": 46,
+            "benchmarkCount": 47,
             "organizationCount": 10,
             "aaScore": 65.2297308162856
           },
@@ -224,7 +224,7 @@
           "vals-ai",
           "zapier-automationbench"
         ],
-        "benchmarkCount": 46
+        "benchmarkCount": 47
       },
       {
         "rank": 2,
@@ -247,8 +247,8 @@
           },
           {
             "profileId": "anthropic-claude-fable-5-2-high",
-            "benchmarkCount": 24,
-            "organizationCount": 6,
+            "benchmarkCount": 23,
+            "organizationCount": 5,
             "aaScore": 58.0533971742478
           },
           {
@@ -301,7 +301,7 @@
         "candidateProfiles": [
           {
             "profileId": "openai-gpt-6-3-astra-max",
-            "benchmarkCount": 54,
+            "benchmarkCount": 55,
             "organizationCount": 10,
             "aaScore": 61.4582919833131
           },
@@ -342,7 +342,7 @@
           "vals-ai",
           "zapier-automationbench"
         ],
-        "benchmarkCount": 54
+        "benchmarkCount": 55
       },
       {
         "rank": 4,
@@ -365,8 +365,8 @@
           },
           {
             "profileId": "google-gemini-4-neon-high",
-            "benchmarkCount": 31,
-            "organizationCount": 9,
+            "benchmarkCount": 30,
+            "organizationCount": 8,
             "aaScore": 56.8318463351923
           },
           {
@@ -2398,6 +2398,7 @@
         "aa-3d-v2",
         "aa-briefcase",
         "aa-omniscience",
+        "ai4sci-bench",
         "aime",
         "arc-agi-2",
         "atlas-finance-aa",
@@ -2436,6 +2437,7 @@
         "aa-3d-v2",
         "aa-briefcase",
         "aa-omniscience",
+        "ai4sci-bench",
         "arc-agi-2",
         "atlas-finance-aa",
         "automationbench-1-5",
@@ -2471,6 +2473,7 @@
         {
           "id": "reasoning",
           "benchmarkIds": [
+            "ai4sci-bench",
             "arc-agi-2",
             "chess-puzzles",
             "critpt-v2",
@@ -2553,6 +2556,14 @@
               "resultId": "artificial-analysis:aa-omniscience:claude-opus-5-6",
               "evidenceIds": [
                 "sha256:209210531cd98bf49d525a390a93645fa2ae914b9c220bf8fb752e581b3ebcb0"
+              ]
+            },
+            {
+              "benchmarkId": "ai4sci-bench",
+              "score": 32.7,
+              "resultId": "scale-ai4sci-bench:ai4sci-bench:claude-opus-5-6-claude-code-max",
+              "evidenceIds": [
+                "sha256:541c9664df1377e7050b097c0299bf56a91c4901cb3d4c210657e537987d0e3f"
               ]
             },
             {
@@ -2830,6 +2841,14 @@
               ]
             },
             {
+              "benchmarkId": "ai4sci-bench",
+              "score": 20.3,
+              "resultId": "scale-ai4sci-bench:ai4sci-bench:claude-fable-5-2-claude-code-max",
+              "evidenceIds": [
+                "sha256:541c9664df1377e7050b097c0299bf56a91c4901cb3d4c210657e537987d0e3f"
+              ]
+            },
+            {
               "benchmarkId": "arc-agi-2",
               "score": 92.5,
               "resultId": "arc-prize:arc-agi-2:anthropic-claude-fable-5-2-max:arc-agi-2-v2-semi-private",
@@ -3096,6 +3115,7 @@
         "aa-3d-v2",
         "aa-briefcase",
         "aa-omniscience",
+        "ai4sci-bench",
         "aime",
         "arc-agi-2",
         "atlas-finance-aa",
@@ -3132,6 +3152,7 @@
         "aa-3d-v2",
         "aa-briefcase",
         "aa-omniscience",
+        "ai4sci-bench",
         "arc-agi-2",
         "atlas-finance-aa",
         "automationbench-1-5",
@@ -3165,6 +3186,7 @@
         {
           "id": "reasoning",
           "benchmarkIds": [
+            "ai4sci-bench",
             "arc-agi-2",
             "chess-puzzles",
             "critpt-v2",
@@ -3245,6 +3267,14 @@
               "resultId": "artificial-analysis:aa-omniscience:claude-opus-5-6",
               "evidenceIds": [
                 "sha256:209210531cd98bf49d525a390a93645fa2ae914b9c220bf8fb752e581b3ebcb0"
+              ]
+            },
+            {
+              "benchmarkId": "ai4sci-bench",
+              "score": 32.7,
+              "resultId": "scale-ai4sci-bench:ai4sci-bench:claude-opus-5-6-claude-code-max",
+              "evidenceIds": [
+                "sha256:541c9664df1377e7050b097c0299bf56a91c4901cb3d4c210657e537987d0e3f"
               ]
             },
             {
@@ -3505,6 +3535,14 @@
               ]
             },
             {
+              "benchmarkId": "ai4sci-bench",
+              "score": 20.3,
+              "resultId": "scale-ai4sci-bench:ai4sci-bench:claude-fable-5-2-claude-code-max",
+              "evidenceIds": [
+                "sha256:541c9664df1377e7050b097c0299bf56a91c4901cb3d4c210657e537987d0e3f"
+              ]
+            },
+            {
               "benchmarkId": "arc-agi-2",
               "score": 92.5,
               "resultId": "arc-prize:arc-agi-2:anthropic-claude-fable-5-2-max:arc-agi-2-v2-semi-private",
@@ -3762,6 +3800,14 @@
               ]
             },
             {
+              "benchmarkId": "ai4sci-bench",
+              "score": 34,
+              "resultId": "scale-ai4sci-bench:ai4sci-bench:gpt-6-3-astra-codex-max",
+              "evidenceIds": [
+                "sha256:541c9664df1377e7050b097c0299bf56a91c4901cb3d4c210657e537987d0e3f"
+              ]
+            },
+            {
               "benchmarkId": "arc-agi-2",
               "score": 95.83333333333334,
               "resultId": "arc-prize:arc-agi-2:openai-gpt-6-3-astra-max:arc-agi-2-v2-semi-private",
@@ -4013,6 +4059,7 @@
         "aa-3d-v2",
         "aa-briefcase",
         "aa-omniscience",
+        "ai4sci-bench",
         "aime",
         "arc-agi-2",
         "atlas-finance-aa",
@@ -4040,6 +4087,7 @@
         "aa-3d-v2",
         "aa-briefcase",
         "aa-omniscience",
+        "ai4sci-bench",
         "arc-agi-2",
         "atlas-finance-aa",
         "automationbench-1-5",
@@ -4064,6 +4112,7 @@
         {
           "id": "reasoning",
           "benchmarkIds": [
+            "ai4sci-bench",
             "arc-agi-2",
             "chess-puzzles",
             "critpt-v2",
@@ -4130,6 +4179,14 @@
               "resultId": "artificial-analysis:aa-omniscience:claude-opus-5-6",
               "evidenceIds": [
                 "sha256:209210531cd98bf49d525a390a93645fa2ae914b9c220bf8fb752e581b3ebcb0"
+              ]
+            },
+            {
+              "benchmarkId": "ai4sci-bench",
+              "score": 32.7,
+              "resultId": "scale-ai4sci-bench:ai4sci-bench:claude-opus-5-6-claude-code-max",
+              "evidenceIds": [
+                "sha256:541c9664df1377e7050b097c0299bf56a91c4901cb3d4c210657e537987d0e3f"
               ]
             },
             {
@@ -4318,6 +4375,14 @@
               ]
             },
             {
+              "benchmarkId": "ai4sci-bench",
+              "score": 20.3,
+              "resultId": "scale-ai4sci-bench:ai4sci-bench:claude-fable-5-2-claude-code-max",
+              "evidenceIds": [
+                "sha256:541c9664df1377e7050b097c0299bf56a91c4901cb3d4c210657e537987d0e3f"
+              ]
+            },
+            {
               "benchmarkId": "arc-agi-2",
               "score": 92.5,
               "resultId": "arc-prize:arc-agi-2:anthropic-claude-fable-5-2-max:arc-agi-2-v2-semi-private",
@@ -4503,6 +4568,14 @@
               ]
             },
             {
+              "benchmarkId": "ai4sci-bench",
+              "score": 34,
+              "resultId": "scale-ai4sci-bench:ai4sci-bench:gpt-6-3-astra-codex-max",
+              "evidenceIds": [
+                "sha256:541c9664df1377e7050b097c0299bf56a91c4901cb3d4c210657e537987d0e3f"
+              ]
+            },
+            {
               "benchmarkId": "arc-agi-2",
               "score": 95.83333333333334,
               "resultId": "arc-prize:arc-agi-2:openai-gpt-6-3-astra-max:arc-agi-2-v2-semi-private",
@@ -4685,6 +4758,14 @@
               "resultId": "artificial-analysis:aa-omniscience:gemini-4-neon",
               "evidenceIds": [
                 "sha256:c9281483b4193a39c8e39b14ac43b11fe6078aba88e91631acf192184627472e"
+              ]
+            },
+            {
+              "benchmarkId": "ai4sci-bench",
+              "score": 14.3,
+              "resultId": "scale-ai4sci-bench:ai4sci-bench:gemini-4-neon-gemini-cli-xhigh",
+              "evidenceIds": [
+                "sha256:541c9664df1377e7050b097c0299bf56a91c4901cb3d4c210657e537987d0e3f"
               ]
             },
             {

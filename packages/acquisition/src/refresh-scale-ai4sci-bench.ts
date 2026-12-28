@@ -2,7 +2,6 @@ import { join } from 'node:path';
 import { integerOption, rootArgument } from './cli-options.js';
 import { SourceManifestSchema } from '@llm-bench/benchmark-data';
 import {
-  SCALE_AI4SCI_BENCH_CHART_URL,
   SCALE_AI4SCI_BENCH_PAGE_URL,
   materializeScaleAi4sciBench,
 } from './scale-ai4sci-bench-materializer.js';
@@ -31,24 +30,11 @@ async function main() {
       renderedRows: visualRowCount,
     },
   });
-  const chart = await captureArtifact({
-    root,
-    sourceId: 'scale-ai4sci-bench',
-    url: SCALE_AI4SCI_BENCH_CHART_URL,
-    retrievedAt: observedAt,
-    mediaType: 'image/svg+xml',
-    method: 'DOM',
-    metadata: {
-      captureScope:
-        'organizer repository leaderboard chart naming the effort and harness of each arm',
-    },
-  });
   const catalog = await readJson<{
     models: { modelId: string; displayName: string; aliases?: string[] }[];
   }>(join(root, 'data/mappings/models.json'));
-  const result = materializeScaleAi4sciBench(page.text, chart.text, {
-    pageEvidenceId: page.record.id,
-    chartEvidenceId: chart.record.id,
+  const result = materializeScaleAi4sciBench(page.text, {
+    evidenceId: page.record.id,
     observedAt,
     visualRowCount,
     models: catalog.models,
@@ -64,20 +50,18 @@ async function main() {
     displayName: 'Scale AI4Sci-Bench',
     role: 'ORGANIZER',
     baseUrl: SCALE_AI4SCI_BENCH_PAGE_URL,
-    targetUrls: [SCALE_AI4SCI_BENCH_PAGE_URL, SCALE_AI4SCI_BENCH_CHART_URL],
+    targetUrls: [SCALE_AI4SCI_BENCH_PAGE_URL],
     benchmarkIds: ['ai4sci-bench'],
     accessMethods: ['NEXT_RSC', 'DOM'],
     completeness: {
       expectedCountMethod:
-        'Compare the rendered leaderboard population with the complete Next RSC entry list and with the arms of the organizer repository chart.',
+        'Compare the rendered leaderboard population with the complete Next RSC entry list.',
       pagination: null,
       visibleComparisonRequired: true,
     },
     fieldMapping: {
-      'entries[].model': 'model.rawName',
+      'entries[].model': 'model.rawName / profile.harness / profile.effort',
       'entries[].score': 'normalizedScore',
-      'leaderboard_light.svg agent label effort': 'profile.effort',
-      'leaderboard_light.svg harness line': 'profile.harness',
       'entries[].confidenceInterval_upper':
         'Evidence.metadata.confidenceIntervals; provenance.confidenceIntervalUpper',
     },
@@ -85,8 +69,8 @@ async function main() {
     lastVerifiedAt: observedAt,
     notes: [
       'Headline Pass@1: share of single attempts that pass, over 100 end-to-end scientific analysis tasks with three attempts per task. No benchmark version is published.',
-      "Each model runs in its developer's harness; three models also ran at a higher reasoning effort, so one model name can appear twice on the page.",
-      'The page carries no effort label. Effort and harness come from the organizer repository chart, joined on model name and score to 0.1; arms sharing model and score are paired in listed order.',
+      "Each model runs in its developer's harness. Harness and effort come only from the row label; a label without both stops the refresh.",
+      'The leaderboard page is the only source (user decision 2026-12-28); the organizer repository chart is no longer read.',
       'Exact catalog display names and aliases resolve existing model identities; unresolved identities remain null.',
       'No cost records are materialized.',
     ],
@@ -95,7 +79,7 @@ async function main() {
   await writeSourceSnapshot(
     directory,
     manifest,
-    [page.record, chart.record],
+    [page.record],
     result.candidates,
     () => result.validationReport,
     { costs: [], prettyCandidates: true },
