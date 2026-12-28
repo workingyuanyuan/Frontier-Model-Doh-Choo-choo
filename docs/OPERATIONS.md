@@ -218,7 +218,7 @@ SWE Atlas 刷新先以瀏覽器核對預設 Overall 榜的可見列數，再傳�
 
 RSI Bench 刷新先以瀏覽器核對 [榜單](https://labs.scale.com/leaderboard/rsi-bench) 的可見列數，再傳入 `--visual-row-count`。擷取器以 Next RSC 的唯一 `entries` 清單物化 `rsi-bench`，標籤同樣拆成模型、harness 與檔位，`confidenceInterval_upper` 保存在 Evidence metadata 與 provenance。方法說明的任務數不是 45、頁面出現 variants，或任一平均分數落在 0–100 以外時，擷取器會停止；這些都需要先審核方法或計分口徑。
 
-AI4Sci-Bench 刷新先以瀏覽器核對 [榜單](https://labs.scale.com/leaderboard/ai4sci) 的可見列數，再傳入 `--visual-row-count`。頁面列不標檔位，擷取器同次擷取主辦方 GitHub repository 的 `leaderboard_light.svg`，以模型名稱與分數（取到 0.1）配對每列的 effort 與 harness；同模型同分的組別依列出順序配對，並寫入 validation report。頁面與圖的列數不同、任一列配不到、方法說明的題數不是 100、分數超出 0–100 或頁面出現 variants 時，擷取器會停止：先確認 Scale 是否改版或 repository 圖尚未更新，再審核。
+AI4Sci-Bench 刷新先以瀏覽器核對 [榜單](https://labs.scale.com/leaderboard/ai4sci) 的可見列數，再傳入 `--visual-row-count`。官網榜單是唯一來源（使用者 2026-12-28 決定），標籤同樣拆成模型、harness 與檔位，不再讀取主辦方 GitHub repository 的圖。榜單拿掉的列不保留。標籤缺少 harness 或已知檔位、方法說明的題數不是 100、分數超出 0–100 或頁面出現 variants 時，擷取器會停止：先確認 Scale 是否改版，再審核。
 
 Vals 的 index 也列出 Community 頁（`/community/<slug>`），`materialize:vals` 會一併擷取，鍵為 `community/<slug>`。Vals 會輪換 index 上的連結：已核可、前一份快照有成績的頁面即使 index 不再連到它，仍以頁面網址照常擷取（2026-12-19 index 把 `community/salesbench` 換成 `community/recruiterbench`，SalesBench 頁面仍在），validation report 的「Approved pages no longer linked from the index」列出這些頁面；頁面真的下架時擷取失敗，不會讓成績無聲消失。另有已連結的頁面計分同一個 benchmark（改名或改版的 slug）時，不保留舊頁。核可的 SalesBench（`community/salesbench`）刷新後以瀏覽器核對 [頁面](https://www.vals.ai/community/salesbench) 表格標題「Systems (N)」等於 validation report 的列數；散點圖的「Showing all models (N)」可能較少，不作為核對依據。
 

@@ -75,7 +75,6 @@ import {
   materializeScaleRsiBench,
 } from './scale-rsi-bench-materializer.js';
 import {
-  SCALE_AI4SCI_BENCH_CHART_URL,
   SCALE_AI4SCI_BENCH_PAGE_URL,
   materializeScaleAi4sciBench,
 } from './scale-ai4sci-bench-materializer.js';
@@ -585,18 +584,12 @@ function rebuildSnapshots(
             customReportText = result.validationReport;
           } else if (src.id === 'scale-ai4sci-bench') {
             const page = evidenceFor(SCALE_AI4SCI_BENCH_PAGE_URL);
-            const chart = evidenceFor(SCALE_AI4SCI_BENCH_CHART_URL);
-            const result = materializeScaleAi4sciBench(
-              evidenceText(page),
-              evidenceText(chart),
-              {
-                pageEvidenceId: page.id,
-                chartEvidenceId: chart.id,
-                observedAt: page.retrievedAt,
-                visualRowCount: Number(page.metadata?.renderedRows),
-                models: catalog.models,
-              },
-            );
+            const result = materializeScaleAi4sciBench(evidenceText(page), {
+              evidenceId: page.id,
+              observedAt: page.retrievedAt,
+              visualRowCount: Number(page.metadata?.renderedRows),
+              models: catalog.models,
+            });
             candidates = result.candidates;
             materializedCosts = [];
             customReportText = result.validationReport;

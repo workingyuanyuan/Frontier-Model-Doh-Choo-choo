@@ -1,88 +1,58 @@
 [
   {
-    "artifactPath": "artifacts/sha256/b0/b076d0566aa2ad8241dcf3c086d6d92c474719401cca63d835062203fdcc7825.html",
-    "byteLength": 87189,
+    "artifactPath": "artifacts/sha256/54/541c9664df1377e7050b097c0299bf56a91c4901cb3d4c210657e537987d0e3f.html",
+    "byteLength": 88897,
     "finalUrl": "https://labs.scale.com/leaderboard/ai4sci",
-    "id": "sha256:b076d0566aa2ad8241dcf3c086d6d92c474719401cca63d835062203fdcc7825",
+    "id": "sha256:541c9664df1377e7050b097c0299bf56a91c4901cb3d4c210657e537987d0e3f",
     "mediaType": "text/html",
     "metadata": {
       "captureScope": "complete HTML with Next RSC leaderboard entries",
       "confidenceIntervals": [
         {
-          "confidenceInterval_upper": 7.2,
-          "effort": "high",
-          "model": "GPT-6.2 Astra"
+          "confidenceInterval_upper": 8.1,
+          "model": "GPT 6.3 Astra (Codex) max"
+        },
+        {
+          "confidenceInterval_upper": 7.9,
+          "model": "Claude Opus 5.6 (Claude Code) max"
         },
         {
           "confidenceInterval_upper": 7.5,
-          "effort": "max",
-          "model": "GPT-6.2 Astra"
+          "model": "GPT 6.2 Astra (Codex) max"
         },
         {
           "confidenceInterval_upper": 5.8,
-          "effort": "max",
-          "model": "Fable-5.2"
+          "model": "Claude Fable 5.2 (Claude Code) max"
         },
         {
-          "confidenceInterval_upper": 5.5,
-          "effort": "high",
-          "model": "Fable-5.2"
-        },
-        {
-          "confidenceInterval_upper": 5.8,
-          "effort": "xhigh",
-          "model": "Gemini-4 Neon"
+          "confidenceInterval_upper": 5.7,
+          "model": "Gemini 4 Neon (Gemini CLI) xhigh"
         },
         {
           "confidenceInterval_upper": 4.4,
-          "effort": "high",
-          "model": "Gemini-4 Carbon"
-        },
-        {
-          "confidenceInterval_upper": 4.9,
-          "effort": "high",
-          "model": "Gemini-4 Neon"
+          "model": "Gemini 4 Carbon (Antigravity CLI) high"
         },
         {
           "confidenceInterval_upper": 3.2,
-          "effort": "high",
-          "model": "Opus-5.5"
+          "model": "Claude Opus 5.5 (Claude Code) high"
         },
         {
           "confidenceInterval_upper": 2.5,
-          "effort": "high",
-          "model": "GPT-6 Astra"
+          "model": "GPT 6 Astra (Codex) high"
         },
         {
           "confidenceInterval_upper": 2,
-          "effort": "high",
-          "model": "Fable-5.1"
+          "model": "Claude Fable 5.1 (Claude Code) high"
         }
       ],
-      "materializedRows": 10,
-      "renderedRows": 10
+      "materializedRows": 9,
+      "renderedRows": 9
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://labs.scale.com/leaderboard/ai4sci",
-    "retrievedAt": "2026-12-16T07:48:13.225Z",
+    "retrievedAt": "2026-12-28T12:07:13.488Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:b076d0566aa2ad8241dcf3c086d6d92c474719401cca63d835062203fdcc7825",
-    "sourceId": "scale-ai4sci-bench"
-  },
-  {
-    "artifactPath": "artifacts/sha256/e7/e7e790bb5fca70b4d319ffd63ed4ee03fef6e9ae5033ea30646a5429ffc80969.svg",
-    "byteLength": 18223,
-    "finalUrl": "https://raw.githubusercontent.com/scaleapi/ai4sci-benchmark-public/main/assets/charts/leaderboard_light.svg",
-    "id": "sha256:e7e790bb5fca70b4d319ffd63ed4ee03fef6e9ae5033ea30646a5429ffc80969",
-    "mediaType": "image/svg+xml",
-    "metadata": {
-      "captureScope": "organizer repository leaderboard chart naming the effort and harness of each arm"
-    },
-    "method": "DOM",
-    "requestUrl": "https://raw.githubusercontent.com/scaleapi/ai4sci-benchmark-public/main/assets/charts/leaderboard_light.svg",
-    "retrievedAt": "2026-12-16T07:48:13.225Z",
-    "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:e7e790bb5fca70b4d319ffd63ed4ee03fef6e9ae5033ea30646a5429ffc80969",
+    "sha256": "sha256:541c9664df1377e7050b097c0299bf56a91c4901cb3d4c210657e537987d0e3f",
     "sourceId": "scale-ai4sci-bench"
   }
 ]

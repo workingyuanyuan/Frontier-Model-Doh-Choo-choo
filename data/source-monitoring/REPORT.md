@@ -252,13 +252,14 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 
 ## scale-ai4sci-bench
 
-- Checked: 2026-12-16T07:48:14.267Z
-- Stored score snapshot: 2026-12-16T07:48:13.225Z
+- Checked: 2026-12-28T12:07:13.976Z
+- Stored score snapshot: 2026-12-28T12:07:13.488Z
 - Scope: snapshot-only
 
-| Finding | Benchmark | Detail                                           |
-| ------- | --------- | ------------------------------------------------ |
-| None    | —         | No differences detected within the stated scope. |
+| Finding                     | Benchmark    | Detail                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| --------------------------- | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| profiles-lost               | ai4sci-bench | 10 -\> 9; missing 10: \["Fable-5.1","high",null,"Claude Code",null,null,3,null\], \["Fable-5.2","high",null,"Claude Code",null,null,3,null\], \["Fable-5.2","max",null,"Claude Code",null,null,3,null\], \["GPT-6 Astra","high",null,"Codex",null,null,3,null\], \["GPT-6.2 Astra","high",null,"Codex",null,null,3,null\], \["GPT-6.2 Astra","max",null,"Codex",null,null,3,null\], \["Gemini-4 Carbon","high",null,"Antigravity CLI",null,null,3,null\], \["Gemini-4 Neon","high",null,"Gemini CLI",null,null,3,null\], \["Gemini-4 Neon","xhigh",null,"Gemini CLI",null,null,3,null\], \["Opus-5.5","high",null,"Claude Code",null,null,3,null\] |
+| included-coverage-decreased | ai4sci-bench | 10 -\> 9 included rows                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 
 ## scale-rsi-bench
 
