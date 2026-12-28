@@ -1,25 +1,25 @@
 [
   {
-    "artifactPath": "artifacts/sha256/91/91f034631f2c1fe4aaf0d04ba600cdc7d85a3a722f2685390b87ff8f50ca9869.html",
-    "byteLength": 538430,
+    "artifactPath": "artifacts/sha256/b4/b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526.html",
+    "byteLength": 538428,
     "finalUrl": "https://artificialanalysis.ai/evaluations/deeprsi",
-    "id": "sha256:91f034631f2c1fe4aaf0d04ba600cdc7d85a3a722f2685390b87ff8f50ca9869",
+    "id": "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
     "mediaType": "text/html",
     "metadata": {
       "captureScope": "Original HTML with the headline initialModels array"
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/evaluations/deeprsi",
-    "retrievedAt": "2026-12-27T13:39:11.552Z",
+    "retrievedAt": "2026-12-28T11:18:33.830Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:91f034631f2c1fe4aaf0d04ba600cdc7d85a3a722f2685390b87ff8f50ca9869",
+    "sha256": "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
     "sourceId": "aa-deeprsi"
   },
   {
-    "artifactPath": "artifacts/sha256/cf/cf99361ad7c81ac475e448a120a3a52e5b331b61eb00d77f85005f3b3ca974a2.json",
+    "artifactPath": "artifacts/sha256/bf/bf1ba4f0c0110d57c390c42411855c41b01b3a350d2be47f2cc120eeb49f5efb.json",
     "byteLength": 707,
     "finalUrl": "https://artificialanalysis.ai/evaluations/deeprsi",
-    "id": "sha256:cf99361ad7c81ac475e448a120a3a52e5b331b61eb00d77f85005f3b3ca974a2",
+    "id": "sha256:bf1ba4f0c0110d57c390c42411855c41b01b3a350d2be47f2cc120eeb49f5efb",
     "mediaType": "application/json",
     "metadata": {
       "captureScope": "Rendered headline SVG bar-chart title, subtitle, selection and row labels",
@@ -28,9 +28,9 @@
     },
     "method": "DOM",
     "requestUrl": "https://artificialanalysis.ai/evaluations/deeprsi#deeprsi-leaderboard",
-    "retrievedAt": "2026-12-27T13:38:57.957Z",
+    "retrievedAt": "2026-12-28T11:16:23.807Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:cf99361ad7c81ac475e448a120a3a52e5b331b61eb00d77f85005f3b3ca974a2",
+    "sha256": "sha256:bf1ba4f0c0110d57c390c42411855c41b01b3a350d2be47f2cc120eeb49f5efb",
     "sourceId": "aa-deeprsi"
   }
 ]

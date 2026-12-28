@@ -16,7 +16,7 @@
       "score": 65.2297308162856,
       "resultId": "artificial-analysis:anthropic-claude-opus-5-6-max-aa-index:intelligence-index-v5-1-1",
       "evidenceIds": [
-        "sha256:a4571521b6a8d9ee959d4bd7b807da9f98edc5f1373b28a9faf88a221106cb7e"
+        "sha256:209210531cd98bf49d525a390a93645fa2ae914b9c220bf8fb752e581b3ebcb0"
       ]
     },
     {
@@ -26,7 +26,7 @@
       "score": 61.8857992847575,
       "resultId": "artificial-analysis:anthropic-claude-fable-5-2-max-aa-index:intelligence-index-v5-1-1",
       "evidenceIds": [
-        "sha256:585fc838f14d75b24317da018d458eacc066409154f26b8481d878eeb8686a5f"
+        "sha256:81ebe8d283b4233b2a3b145fcfce0797d082b2413b1df90469215b99f0400db6"
       ]
     },
     {
@@ -36,7 +36,7 @@
       "score": 61.4582919833131,
       "resultId": "artificial-analysis:openai-gpt-6-3-astra-max-aa-index:intelligence-index-v5-1-1",
       "evidenceIds": [
-        "sha256:2f3c9ddd3e67bba84e112a7f9910741a3a44a8243f11fd9c3a4f1669d3d87646"
+        "sha256:285f34e483760e8956316bddebeb89304439755aca873fc5d752e0afa2a214f3"
       ]
     },
     {
@@ -46,7 +46,7 @@
       "score": 59.3904493611637,
       "resultId": "artificial-analysis:google-gemini-4-neon-xhigh-aa-index:intelligence-index-v5-1-1",
       "evidenceIds": [
-        "sha256:0d6ef4b0b3ccb6c9152bf39d3b635b368562702393363f6b762de47bb6454c1d"
+        "sha256:c9281483b4193a39c8e39b14ac43b11fe6078aba88e91631acf192184627472e"
       ]
     },
     {
@@ -56,7 +56,7 @@
       "score": 59.3083817933741,
       "resultId": "artificial-analysis:anthropic-claude-sonnet-5-6-max-aa-index:intelligence-index-v5-1-1",
       "evidenceIds": [
-        "sha256:4b7fc7c824965a401b3757185fab66e5265bb21ed8b2f0e6b58e264a123e7bb6"
+        "sha256:022089981109e37923c4dd210f9b8d7caa5476ec70c27a17f2a731d95befe72a"
       ]
     },
     {
@@ -66,7 +66,7 @@
       "score": 55.3158529821156,
       "resultId": "artificial-analysis:google-gemini-4-carbon-high-aa-index:intelligence-index-v5-1-1",
       "evidenceIds": [
-        "sha256:142e1b61c28d7ef73bee63f6a98beab3f135af12261dcb639395d7f2edda039e"
+        "sha256:d8aa5b841f867708c0487858b6c30c1efdea94e9c8ed4192dd5c5c04dccf157b"
       ]
     },
     {
@@ -76,7 +76,7 @@
       "score": 55.3116012239496,
       "resultId": "artificial-analysis:google-gemini-helium-xhigh-aa-index:intelligence-index-v5-1-1",
       "evidenceIds": [
-        "sha256:ba56209b33d7f969dcf4bee9cc8f3d4320c70df8f1e7f7f87e5949ec8016a305"
+        "sha256:ba6faf102bb022653657d062a6ef0a1258ede578a2f9f052970c716649666ecf"
       ]
     },
     {
@@ -86,7 +86,7 @@
       "score": 55.1326026904028,
       "resultId": "artificial-analysis:anthropic-claude-opus-5-5-max-aa-index:intelligence-index-v5-1-1",
       "evidenceIds": [
-        "sha256:799c9403100dc3b1ed536d24058606de865deaf6eff05f5851f6e3bfcccc4afd"
+        "sha256:0f5de6fd72fc5cb76621547cd1e5e28a2c3b479cc6688a95fdbed5e24ae0c383"
       ]
     },
     {
@@ -96,7 +96,7 @@
       "score": 53.8089402758824,
       "resultId": "artificial-analysis:openai-gpt-6-2-sol-max-aa-index:intelligence-index-v5-1-1",
       "evidenceIds": [
-        "sha256:a96d5f74c20ea5562b70f6504cfc814d31e6e0dffd933bac6245e335e26208b6"
+        "sha256:fa78c7c2ea5999eb7df4e75186d6eb0f64274fe4a1578a47b3e2cabcb54754d7"
       ]
     },
     {
@@ -106,7 +106,7 @@
       "score": 52.2018477095094,
       "resultId": "artificial-analysis:anthropic-claude-sonnet-5-5-max-aa-index:intelligence-index-v5-1-1",
       "evidenceIds": [
-        "sha256:a4f83946001bb5f567b9331fac94ea02190dab412bbe4a1cd32bdc1e7692faa2"
+        "sha256:22f8ce512336dc0eadd2171c3ee38cfbdbbd06bce68dc24f1bd449c241d80851"
       ]
     }
   ],
@@ -172,7 +172,7 @@
         "score": 65.2297308162856,
         "resultId": "artificial-analysis:anthropic-claude-opus-5-6-max-aa-index:intelligence-index-v5-1-1",
         "evidenceIds": [
-          "sha256:a4571521b6a8d9ee959d4bd7b807da9f98edc5f1373b28a9faf88a221106cb7e"
+          "sha256:209210531cd98bf49d525a390a93645fa2ae914b9c220bf8fb752e581b3ebcb0"
         ],
         "aaWinningProfileId": "anthropic-claude-opus-5-6-max",
         "representativeScore": 65.2297308162856,
@@ -230,7 +230,7 @@
         "score": 61.8857992847575,
         "resultId": "artificial-analysis:anthropic-claude-fable-5-2-max-aa-index:intelligence-index-v5-1-1",
         "evidenceIds": [
-          "sha256:585fc838f14d75b24317da018d458eacc066409154f26b8481d878eeb8686a5f"
+          "sha256:81ebe8d283b4233b2a3b145fcfce0797d082b2413b1df90469215b99f0400db6"
         ],
         "aaWinningProfileId": "anthropic-claude-fable-5-2-max",
         "representativeScore": 61.8857992847575,
@@ -290,7 +290,7 @@
         "score": 61.4582919833131,
         "resultId": "artificial-analysis:openai-gpt-6-3-astra-max-aa-index:intelligence-index-v5-1-1",
         "evidenceIds": [
-          "sha256:2f3c9ddd3e67bba84e112a7f9910741a3a44a8243f11fd9c3a4f1669d3d87646"
+          "sha256:285f34e483760e8956316bddebeb89304439755aca873fc5d752e0afa2a214f3"
         ],
         "aaWinningProfileId": "openai-gpt-6-3-astra-max",
         "representativeScore": 61.4582919833131,
@@ -348,7 +348,7 @@
         "score": 59.3904493611637,
         "resultId": "artificial-analysis:google-gemini-4-neon-xhigh-aa-index:intelligence-index-v5-1-1",
         "evidenceIds": [
-          "sha256:0d6ef4b0b3ccb6c9152bf39d3b635b368562702393363f6b762de47bb6454c1d"
+          "sha256:c9281483b4193a39c8e39b14ac43b11fe6078aba88e91631acf192184627472e"
         ],
         "aaWinningProfileId": "google-gemini-4-neon-xhigh",
         "representativeScore": 59.3904493611637,
@@ -399,7 +399,7 @@
         "score": 59.3083817933741,
         "resultId": "artificial-analysis:anthropic-claude-sonnet-5-6-max-aa-index:intelligence-index-v5-1-1",
         "evidenceIds": [
-          "sha256:4b7fc7c824965a401b3757185fab66e5265bb21ed8b2f0e6b58e264a123e7bb6"
+          "sha256:022089981109e37923c4dd210f9b8d7caa5476ec70c27a17f2a731d95befe72a"
         ],
         "aaWinningProfileId": "anthropic-claude-sonnet-5-6-max",
         "representativeScore": 59.3083817933741,
@@ -456,7 +456,7 @@
         "score": 55.3158529821156,
         "resultId": "artificial-analysis:google-gemini-4-carbon-high-aa-index:intelligence-index-v5-1-1",
         "evidenceIds": [
-          "sha256:142e1b61c28d7ef73bee63f6a98beab3f135af12261dcb639395d7f2edda039e"
+          "sha256:d8aa5b841f867708c0487858b6c30c1efdea94e9c8ed4192dd5c5c04dccf157b"
         ],
         "aaWinningProfileId": "google-gemini-4-carbon-high",
         "representativeScore": 55.3158529821156,
@@ -506,7 +506,7 @@
         "score": 55.3116012239496,
         "resultId": "artificial-analysis:google-gemini-helium-xhigh-aa-index:intelligence-index-v5-1-1",
         "evidenceIds": [
-          "sha256:ba56209b33d7f969dcf4bee9cc8f3d4320c70df8f1e7f7f87e5949ec8016a305"
+          "sha256:ba6faf102bb022653657d062a6ef0a1258ede578a2f9f052970c716649666ecf"
         ],
         "aaWinningProfileId": "google-gemini-helium-xhigh",
         "representativeScore": 55.3116012239496,
@@ -542,7 +542,7 @@
         "score": 55.1326026904028,
         "resultId": "artificial-analysis:anthropic-claude-opus-5-5-max-aa-index:intelligence-index-v5-1-1",
         "evidenceIds": [
-          "sha256:799c9403100dc3b1ed536d24058606de865deaf6eff05f5851f6e3bfcccc4afd"
+          "sha256:0f5de6fd72fc5cb76621547cd1e5e28a2c3b479cc6688a95fdbed5e24ae0c383"
         ],
         "aaWinningProfileId": "anthropic-claude-opus-5-5-max",
         "representativeScore": 55.1326026904028,
@@ -605,7 +605,7 @@
         "score": 53.8089402758824,
         "resultId": "artificial-analysis:openai-gpt-6-2-sol-max-aa-index:intelligence-index-v5-1-1",
         "evidenceIds": [
-          "sha256:a96d5f74c20ea5562b70f6504cfc814d31e6e0dffd933bac6245e335e26208b6"
+          "sha256:fa78c7c2ea5999eb7df4e75186d6eb0f64274fe4a1578a47b3e2cabcb54754d7"
         ],
         "aaWinningProfileId": "openai-gpt-6-2-sol-max",
         "representativeScore": 53.8089402758824,
@@ -665,7 +665,7 @@
         "score": 52.2018477095094,
         "resultId": "artificial-analysis:anthropic-claude-sonnet-5-5-max-aa-index:intelligence-index-v5-1-1",
         "evidenceIds": [
-          "sha256:a4f83946001bb5f567b9331fac94ea02190dab412bbe4a1cd32bdc1e7692faa2"
+          "sha256:22f8ce512336dc0eadd2171c3ee38cfbdbbd06bce68dc24f1bd449c241d80851"
         ],
         "aaWinningProfileId": "anthropic-claude-sonnet-5-5-max",
         "representativeScore": 52.2018477095094,
@@ -725,7 +725,7 @@
         "score": 50.8867628376171,
         "resultId": "artificial-analysis:google-gemini-4-hydrogen-xhigh-aa-index:intelligence-index-v5-1-1",
         "evidenceIds": [
-          "sha256:8c01df623dbb063a4231504e79221cd8e52b15d1e5d39546d9a7a8e83941a167"
+          "sha256:6d1b3a34912900f9359162e1104b71524a07a80daa344be30544311181bd0a08"
         ],
         "aaWinningProfileId": "google-gemini-4-hydrogen-xhigh",
         "representativeScore": 50.8867628376171,
@@ -776,7 +776,7 @@
         "score": 47.0572821758839,
         "resultId": "artificial-analysis:openai-gpt-6-1-terra-max-aa-index:intelligence-index-v5-1-1",
         "evidenceIds": [
-          "sha256:bd27d6190f86a0f149339382e595761a3808d667360d9e4320fe4632809563f5"
+          "sha256:f7402180f4276bd3bddc324408c755f24e379c59091c0a2e858d656ed366f50a"
         ],
         "aaWinningProfileId": "openai-gpt-6-1-terra-max",
         "representativeScore": 47.0572821758839,
@@ -840,7 +840,7 @@
         "score": 46.4893123212574,
         "resultId": "artificial-analysis:meta-muse-wonder-full-max-aa-index:intelligence-index-v5-1-1",
         "evidenceIds": [
-          "sha256:9e14e84a6b5b8424437fa4199f9e15c30553cc1a588399295947441a4c9555db"
+          "sha256:2ac65e11e46b4e924e27f728c3412e988651dedfba17f8259637c0b5f3f4a9ca"
         ],
         "aaWinningProfileId": "meta-muse-wonder-full-max",
         "representativeScore": 46.4893123212574,
@@ -863,7 +863,7 @@
         "score": 43.3937687997794,
         "resultId": "artificial-analysis:minimax-minimax-m4-max-aa-index:intelligence-index-v5-1-1",
         "evidenceIds": [
-          "sha256:3a26f370b22af0df19e1e33bc7f10c388336e642996779344c6d70a33342da99"
+          "sha256:511dda739b3515e390f7d7b9c1677b42e417c42271ca98f5c6814a1326587277"
         ],
         "aaWinningProfileId": "minimax-minimax-m4-max",
         "representativeScore": 43.3937687997794,
@@ -891,7 +891,7 @@
         "score": 43.1575362954712,
         "resultId": "artificial-analysis:moonshot-kimi-k3-1-pro-max-aa-index:intelligence-index-v5-1-1",
         "evidenceIds": [
-          "sha256:07d57ab2f954a38772cf1958bb535d01a63270bb1d75bd0ab458d4bfdd53d1c5"
+          "sha256:37af21830f56f75ec02ca945267274e5d145436606254916da3a70b599741238"
         ],
         "aaWinningProfileId": "moonshot-kimi-k3-1-pro-max",
         "representativeScore": 43.1575362954712,
@@ -926,7 +926,7 @@
         "score": 40.3102676643246,
         "resultId": "artificial-analysis:meta-muse-wonder-max-aa-index:intelligence-index-v5-1-1",
         "evidenceIds": [
-          "sha256:487a5515d75873e8bf51d2efb2c0320d7b6aed72ec52ed407e2be55c85e55faf"
+          "sha256:0f405aa003dfe49c06be6fc1e9a8272cbc3c068633188a9d1af2b263687e4324"
         ],
         "aaWinningProfileId": "meta-muse-wonder-max",
         "representativeScore": 40.3102676643246,
@@ -964,7 +964,7 @@
         "score": 39.5650351114304,
         "resultId": "artificial-analysis:deepseek-deepseek-v4-1-flash-1214-max-aa-index:intelligence-index-v5-1-1",
         "evidenceIds": [
-          "sha256:d686a57bb4e30e7b4408eaac036ac6c0295f2176aff43a122452e47aefb087c7"
+          "sha256:a574a604feeffd70612f0c45befc467126d99ef3130fb3cfcfc74c215eb52a4a"
         ],
         "aaWinningProfileId": "deepseek-deepseek-v4-1-flash-1214-max",
         "representativeScore": 39.5650351114304,
@@ -1002,7 +1002,7 @@
         "score": 39.4395314368925,
         "resultId": "artificial-analysis:alibaba-qwen4-max-xhigh-aa-index:intelligence-index-v5-1-1",
         "evidenceIds": [
-          "sha256:7c91682da673f11d90f8a560d852e25aa7e89adbf1362d18dbf3bd88fbc10ec5"
+          "sha256:6520240a81f44fa4b11b52fd0eabc806969fc03548ffa6c39bd908618a399fa0"
         ],
         "aaWinningProfileId": "alibaba-qwen4-max-xhigh",
         "representativeScore": 39.4395314368925,
@@ -1035,7 +1035,7 @@
         "score": 37.3731626783421,
         "resultId": "artificial-analysis:meta-muse-ember-1-1-max-aa-index:intelligence-index-v5-1-1",
         "evidenceIds": [
-          "sha256:3d25a41d227b4d2361d6d067ba64127d2d615c4208f22088f36e56ded7208aa3"
+          "sha256:a19e32fb86d845cfdea0e94deaa657d3decd560acf616ed4b46861fde91eec2d"
         ],
         "aaWinningProfileId": "meta-muse-ember-1-1-max",
         "representativeScore": 37.3731626783421,
@@ -1058,7 +1058,7 @@
         "score": 37.1729820912623,
         "resultId": "artificial-analysis:zai-glm-5-4-max-aa-index:intelligence-index-v5-1-1",
         "evidenceIds": [
-          "sha256:04ddf761b2fe99224452096a68f678009118d5e84878b3499323a3ad0e034840"
+          "sha256:91c98bef6d81012bc9d0ff17e3f6c7e48992d719c807568ef0e4f06d6710536a"
         ],
         "aaWinningProfileId": "zai-glm-5-4-max",
         "representativeScore": 37.1729820912623,
@@ -1089,7 +1089,7 @@
         "score": 43.6525028354744,
         "resultId": "artificial-analysis:moonshot-kimi-k3-2-flash-max-aa-index:intelligence-index-v5-1-1",
         "evidenceIds": [
-          "sha256:e3b889d4f2091e24af207c7f5ab57ccea583aaa8a5eb4e7fa97feed34e19b192"
+          "sha256:e088aa2cc1937bb10e1e5e8c16df8d5077285f8a683aa6ca58881a45d13d2873"
         ],
         "organizations": []
       },
@@ -1100,7 +1100,7 @@
         "score": 41.1036552121003,
         "resultId": "artificial-analysis:inclusionai-ling-3-3-flash-aa-index:intelligence-index-v5-1-1",
         "evidenceIds": [
-          "sha256:b179917fb493dc6d967cc146dbc221a5b44ccf42989cf7dbbbd8f879880683c4"
+          "sha256:c58b7cc4981913989321cf2207b590088c2431bdf6e543a0a0dcfd6b44996bd6"
         ],
         "organizations": []
       },
@@ -1111,7 +1111,7 @@
         "score": 37.5222702669219,
         "resultId": "artificial-analysis:subquadratic-subq-savant-1-5-max-aa-index:intelligence-index-v5-1-1",
         "evidenceIds": [
-          "sha256:fa871b17514a737381da1ed58a2c129a427efec37f00f6ddac1a10a5ca150de8"
+          "sha256:c40fa52160330a7843193e0c5a7e2768dd0812a2115cd0922560ee38591acadb"
         ],
         "organizations": []
       }
@@ -1142,7 +1142,7 @@
         "score": 80.6435738809778,
         "resultId": "artificial-analysis:koa-decisions:decision-index-v2-1",
         "evidenceIds": [
-          "sha256:b19b028f7edd0b57251007a31ea08c94d5618c678070305c257e480b9c1ff0a3"
+          "sha256:84efcd668757d841ab026da51fad476ac1890e416add4350a5241987544e502e"
         ],
         "componentBenchmarkIds": [
           "aa-paperclip",
@@ -1160,7 +1160,7 @@
         "score": 79.13752266889156,
         "resultId": "artificial-analysis:glide-v1-3:decision-index-v2-1",
         "evidenceIds": [
-          "sha256:b19b028f7edd0b57251007a31ea08c94d5618c678070305c257e480b9c1ff0a3"
+          "sha256:84efcd668757d841ab026da51fad476ac1890e416add4350a5241987544e502e"
         ],
         "componentBenchmarkIds": [
           "aa-paperclip",
@@ -1178,7 +1178,7 @@
         "score": 78.62782653271947,
         "resultId": "artificial-analysis:gemini-decision-2:decision-index-v2-1",
         "evidenceIds": [
-          "sha256:b19b028f7edd0b57251007a31ea08c94d5618c678070305c257e480b9c1ff0a3"
+          "sha256:84efcd668757d841ab026da51fad476ac1890e416add4350a5241987544e502e"
         ],
         "componentBenchmarkIds": [
           "aa-paperclip",
@@ -1196,7 +1196,7 @@
         "score": 76.94864049413225,
         "resultId": "artificial-analysis:subq-snap-1-3:decision-index-v2-1",
         "evidenceIds": [
-          "sha256:b19b028f7edd0b57251007a31ea08c94d5618c678070305c257e480b9c1ff0a3"
+          "sha256:84efcd668757d841ab026da51fad476ac1890e416add4350a5241987544e502e"
         ],
         "componentBenchmarkIds": [
           "aa-paperclip",
@@ -1214,7 +1214,7 @@
         "score": 76.8878370188659,
         "resultId": "artificial-analysis:drex-max-v2:decision-index-v2-1",
         "evidenceIds": [
-          "sha256:b19b028f7edd0b57251007a31ea08c94d5618c678070305c257e480b9c1ff0a3"
+          "sha256:84efcd668757d841ab026da51fad476ac1890e416add4350a5241987544e502e"
         ],
         "componentBenchmarkIds": [
           "aa-paperclip",
@@ -1232,7 +1232,7 @@
         "score": 76.49216258405318,
         "resultId": "artificial-analysis:claude-haiku-5-5:decision-index-v2-1",
         "evidenceIds": [
-          "sha256:b19b028f7edd0b57251007a31ea08c94d5618c678070305c257e480b9c1ff0a3"
+          "sha256:84efcd668757d841ab026da51fad476ac1890e416add4350a5241987544e502e"
         ],
         "componentBenchmarkIds": [
           "aa-paperclip",
@@ -1250,7 +1250,7 @@
         "score": 76.4336305255827,
         "resultId": "artificial-analysis:d1-3-ultra:decision-index-v2-1",
         "evidenceIds": [
-          "sha256:b19b028f7edd0b57251007a31ea08c94d5618c678070305c257e480b9c1ff0a3"
+          "sha256:84efcd668757d841ab026da51fad476ac1890e416add4350a5241987544e502e"
         ],
         "componentBenchmarkIds": [
           "aa-paperclip",
@@ -1268,7 +1268,7 @@
         "score": 75.8802821227317,
         "resultId": "artificial-analysis:bison-31b:decision-index-v2-1",
         "evidenceIds": [
-          "sha256:b19b028f7edd0b57251007a31ea08c94d5618c678070305c257e480b9c1ff0a3"
+          "sha256:84efcd668757d841ab026da51fad476ac1890e416add4350a5241987544e502e"
         ],
         "componentBenchmarkIds": [
           "aa-paperclip",
@@ -1286,7 +1286,7 @@
         "score": 75.67452818327847,
         "resultId": "artificial-analysis:gpt-6-luna:decision-index-v2-1",
         "evidenceIds": [
-          "sha256:b19b028f7edd0b57251007a31ea08c94d5618c678070305c257e480b9c1ff0a3"
+          "sha256:84efcd668757d841ab026da51fad476ac1890e416add4350a5241987544e502e"
         ],
         "componentBenchmarkIds": [
           "aa-paperclip",
@@ -1304,7 +1304,7 @@
         "score": 75.11987834822659,
         "resultId": "artificial-analysis:drex-max-v1-2:decision-index-v2-1",
         "evidenceIds": [
-          "sha256:b19b028f7edd0b57251007a31ea08c94d5618c678070305c257e480b9c1ff0a3"
+          "sha256:84efcd668757d841ab026da51fad476ac1890e416add4350a5241987544e502e"
         ],
         "componentBenchmarkIds": [
           "aa-paperclip",

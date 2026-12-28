@@ -1,6 +1,6 @@
 {
   "catalog": null,
-  "checkedAt": "2026-12-27T13:39:01.389Z",
+  "checkedAt": "2026-12-28T11:16:52.483Z",
   "evidence": null,
   "schemaVersion": "source-monitor-state-v1",
   "snapshot": {
@@ -101,7 +101,7 @@
         "versions": ["v2"]
       }
     ],
-    "observedAt": "2026-12-27T13:38:58.694Z",
+    "observedAt": "2026-12-28T11:16:50.226Z",
     "sourceId": "cwe-bench"
   }
 }

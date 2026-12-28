@@ -1,6 +1,6 @@
 {
   "catalog": null,
-  "checkedAt": "2026-12-27T13:39:00.636Z",
+  "checkedAt": "2026-12-28T11:16:52.043Z",
   "evidence": null,
   "schemaVersion": "source-monitor-state-v1",
   "snapshot": {
@@ -119,7 +119,7 @@
         "versions": ["1.0"]
       }
     ],
-    "observedAt": "2026-12-27T13:38:58.432Z",
+    "observedAt": "2026-12-28T11:16:49.017Z",
     "sourceId": "semianalysis-gdpx"
   }
 }

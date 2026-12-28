@@ -22,7 +22,7 @@
       "rawName": "DeepSeek V4.1 Flash"
     },
     "normalizedScore": 13.465212993143757,
-    "observedAt": "2026-12-27T13:38:46.207Z",
+    "observedAt": "2026-12-28T11:16:33.997Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -89,7 +89,7 @@
       "rawName": "GLM 5.3 Flash"
     },
     "normalizedScore": 14.653849433029244,
-    "observedAt": "2026-12-27T13:38:46.207Z",
+    "observedAt": "2026-12-28T11:16:33.997Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -156,7 +156,7 @@
       "rawName": "Grok 4.6"
     },
     "normalizedScore": 12.147241879103078,
-    "observedAt": "2026-12-27T13:38:46.207Z",
+    "observedAt": "2026-12-28T11:16:33.997Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -223,7 +223,7 @@
       "rawName": "Kimi K3"
     },
     "normalizedScore": 10.638438637115447,
-    "observedAt": "2026-12-27T13:38:46.207Z",
+    "observedAt": "2026-12-28T11:16:33.997Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -290,7 +290,7 @@
       "rawName": "Claude Opus 5"
     },
     "normalizedScore": 17.098255676060287,
-    "observedAt": "2026-12-27T13:38:46.207Z",
+    "observedAt": "2026-12-28T11:16:33.997Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -357,7 +357,7 @@
       "rawName": "Claude Opus 5.5"
     },
     "normalizedScore": 26.1,
-    "observedAt": "2026-12-27T13:38:46.207Z",
+    "observedAt": "2026-12-28T11:16:33.997Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -429,7 +429,7 @@
       "rawName": "Qwen 3.8 Max"
     },
     "normalizedScore": 7.296174485026831,
-    "observedAt": "2026-12-27T13:38:46.207Z",
+    "observedAt": "2026-12-28T11:16:33.997Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -496,7 +496,7 @@
       "rawName": "GPT 6.1 Sol"
     },
     "normalizedScore": 20.17284512167387,
-    "observedAt": "2026-12-27T13:38:46.207Z",
+    "observedAt": "2026-12-28T11:16:33.997Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
