@@ -11,7 +11,7 @@
     },
     "method": "EMBEDDED_JSON",
     "requestUrl": "https://agents-last-exam.org/_next/static/chunks/app/leaderboard/page-bcfc02d67ae90067.js",
-    "retrievedAt": "2026-12-28T11:16:25.420Z",
+    "retrievedAt": "2026-12-29T11:55:21.734Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:5049d3860ae2689d75aab9dd25f8b80accf9db37784df709504b020b39fb84f2",
     "sourceId": "agents-last-exam"
@@ -32,7 +32,7 @@
     },
     "method": "API_RESPONSE",
     "requestUrl": "https://agents-last-exam.org/api/demo/leaderboard/v1.1",
-    "retrievedAt": "2026-12-28T11:16:25.420Z",
+    "retrievedAt": "2026-12-29T11:55:21.734Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
     "sourceId": "agents-last-exam"
@@ -49,7 +49,7 @@
     },
     "method": "DOM",
     "requestUrl": "https://agents-last-exam.org/leaderboard",
-    "retrievedAt": "2026-12-28T11:16:25.420Z",
+    "retrievedAt": "2026-12-29T11:55:21.734Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:d12dd115244849a9359ff991acf6c3b2e2da0288083775ca275652a652032c5a",
     "sourceId": "agents-last-exam"

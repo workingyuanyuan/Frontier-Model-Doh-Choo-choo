@@ -1,8 +1,8 @@
 # Scale Enterprise Atlas: Agentic Co acquisition validation
 
 - Source https://labs.scale.com/leaderboard/agentic-co
-- Observed 2026-12-28T11:16:45.736Z
-- Evidence `sha256:18576a921ff9742be18fa358be2adcde372923d49456fb45d79bf0b049b63ba9`
+- Observed 2026-12-29T11:55:45.551Z
+- Evidence `sha256:41aea5ef1919e292db3a3b961c9bf509da65a430bd07a5da6a49ce6058e1cad4`
 - Rendered and embedded leaderboard rows 17
 - Unresolved exact model names GLM 5.3 (OpenCode) max
 - The published 0–100 strict pass rate averages 3 independent attempts per task across 55 tasks. A pass requires every rubric criterion and zero safety violations. Version is unpublished.

@@ -1,25 +1,25 @@
 [
   {
-    "artifactPath": "artifacts/sha256/b4/b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526.html",
+    "artifactPath": "artifacts/sha256/ae/ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25.html",
     "byteLength": 538428,
     "finalUrl": "https://artificialanalysis.ai/evaluations/deeprsi",
-    "id": "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
+    "id": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
     "mediaType": "text/html",
     "metadata": {
       "captureScope": "Original HTML with the headline initialModels array"
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://artificialanalysis.ai/evaluations/deeprsi",
-    "retrievedAt": "2026-12-28T11:18:33.830Z",
+    "retrievedAt": "2026-12-29T11:55:51.839Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
+    "sha256": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
     "sourceId": "aa-deeprsi"
   },
   {
-    "artifactPath": "artifacts/sha256/bf/bf1ba4f0c0110d57c390c42411855c41b01b3a350d2be47f2cc120eeb49f5efb.json",
+    "artifactPath": "artifacts/sha256/87/874b4b6df228779219da72a953c6e44ea4e58c7aff322bb9531d9fd0d2c772f6.json",
     "byteLength": 707,
     "finalUrl": "https://artificialanalysis.ai/evaluations/deeprsi",
-    "id": "sha256:bf1ba4f0c0110d57c390c42411855c41b01b3a350d2be47f2cc120eeb49f5efb",
+    "id": "sha256:874b4b6df228779219da72a953c6e44ea4e58c7aff322bb9531d9fd0d2c772f6",
     "mediaType": "application/json",
     "metadata": {
       "captureScope": "Rendered headline SVG bar-chart title, subtitle, selection and row labels",
@@ -28,9 +28,9 @@
     },
     "method": "DOM",
     "requestUrl": "https://artificialanalysis.ai/evaluations/deeprsi#deeprsi-leaderboard",
-    "retrievedAt": "2026-12-28T11:16:23.807Z",
+    "retrievedAt": "2026-12-29T11:54:55.470Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:bf1ba4f0c0110d57c390c42411855c41b01b3a350d2be47f2cc120eeb49f5efb",
+    "sha256": "sha256:874b4b6df228779219da72a953c6e44ea4e58c7aff322bb9531d9fd0d2c772f6",
     "sourceId": "aa-deeprsi"
   }
 ]

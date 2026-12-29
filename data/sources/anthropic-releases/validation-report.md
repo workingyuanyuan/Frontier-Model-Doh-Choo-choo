@@ -1,7 +1,7 @@
 # Anthropic release-page acquisition validation
 
 - Source: <https://www.anthropic.com/claude-opus-5-5> (published 2026-09-22).
-- Evidence: `sha256:46309d1a810e22fb9a00d0cb52447d62d3cd7b52cb437b08cc6325ac12cee9d1`
+- Evidence: `sha256:e8c820a356b6bddbe90faa9a75663614383375dc9ce219e24819df7a77270e69`
 - Selected RSC charts: `tuskchartfrontiercode` (25 rows); `tuskchartcursorbench` (20 rows).
 - Each selected chart has the expected benchmark/version marker and complete Low, Med, High, Xhigh, and Max rows for every extracted series.
 - The plotted y coordinate is retained as a percent score. The x coordinate is materialized as USD per task; the captured xAxis label specifies Cost per task (USD, log scale). Costs retain the score row identity and exclusions.
@@ -23,7 +23,7 @@
 # Anthropic expanded release acquisition
 
 - Source: <https://www.anthropic.com/claude-fable-and-mythos-5-1>.
-- Evidence: `sha256:1fcb2cc11c8399bbbc83066615292043460d7deae1a829e0cb94d51e88f4ead8`.
+- Evidence: `sha256:de8d266a9ab36642bd47afe0f4c34142cf02ca7bfe1722faa335a1a43b45ff99`.
 - Selected charts: lc2chart (20 rows).
 - Included: 0; excluded: 20.
 - Explicit effort labels, tools configuration, chart score units, task-cost units, and source notes are retained in provenance.
@@ -33,7 +33,7 @@
 # Claude Opus 5 release review
 
 - Source: <https://www.anthropic.com/news/claude-opus-5>.
-- Evidence: `sha256:312835ddc2b4ce0bc337b1513e5f69301a1a0bbf2b134e2164c9fdae6c70a2b2`.
+- Evidence: `sha256:827641ceff09180d239119f520307d7d8a52756929c8418f535660efcde3c295`.
 - Benchmark comparisons are raster images without exact embedded chart coordinates; research findings and quarantine are recorded in docs/research/anthropic-release-expansion.md.
 - Frontier-Bench v0.1 uses mini-SWE-agent, GKE, mean reward over five attempts, and Opus 4.8 fallback for Opus 5/Fable 5.
 
@@ -42,7 +42,7 @@
 - Matched: 69
 - Vendor preview rows absent from reference: 15
 - Excluded: 41
-- Cursor's live chart now shows CursorBench 4.1 (sha256:5834ba9f6a0cc790be7c166f64ee74d770f251b4914e56fdf8a50ad82fddb960, retrieved 2026-12-28T11:16:51.242Z). CursorBench 4.0 rows are cross-checked against the last reviewed 4.0 capture (sha256:b408dbffdabb64f17648ddb4e6b1cae2a0765f8010bd80924a3ae20b853dff8a, retrieved 2026-11-18T04:58:48.889Z).
+- Cursor's live chart now shows CursorBench 4.1 (sha256:5834ba9f6a0cc790be7c166f64ee74d770f251b4914e56fdf8a50ad82fddb960, retrieved 2026-12-29T11:55:50.880Z). CursorBench 4.0 rows are cross-checked against the last reviewed 4.0 capture (sha256:b408dbffdabb64f17648ddb4e6b1cae2a0765f8010bd80924a3ae20b853dff8a, retrieved 2026-11-18T04:58:48.889Z).
 - Per-row references and rounding decisions: [cross-checks.json](cross-checks.json).
 - Research: [vendor release review](../../../docs/refresh/2026-10-02-vendor-releases.md).
 

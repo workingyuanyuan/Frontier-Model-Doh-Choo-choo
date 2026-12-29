@@ -14,7 +14,7 @@
     "MODELS[].name": "model.rawName",
     "PASS[id]": "rawScore = 100 * passed / total"
   },
-  "lastVerifiedAt": "2026-12-28T11:16:30.404Z",
+  "lastVerifiedAt": "2026-12-29T11:55:28.483Z",
   "notes": [
     "Pass rate only (2026-12-23 user decision); FCI, mean score and estimated cost stay in raw evidence.",
     "The page states no reasoning effort. Efforts come from a reviewed list; a model outside it stays EXCLUDED until reviewed."
