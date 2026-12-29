@@ -1,7 +1,7 @@
 # Vals AI acquisition validation
 
-- Index evidence: `sha256:857a29fe8323c1d17647345a7317944fa4834148f0107f6a878220a5c6fef300`
-- Observed at: 2026-12-28T11:16:26.119Z
+- Index evidence: `sha256:10cc9dc5c1fbd027e5fbe95e1ef1d288935343e2d5750325c052d115aaaa0b61`
+- Observed at: 2026-12-29T11:55:13.729Z
 
 ## Exact counts
 

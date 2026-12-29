@@ -4,8 +4,8 @@
     "benchmarkId": "deeprsi-v1-1",
     "benchmarkVersion": "v1.1",
     "evidenceIds": [
-      "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
-      "sha256:bf1ba4f0c0110d57c390c42411855c41b01b3a350d2be47f2cc120eeb49f5efb"
+      "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
+      "sha256:874b4b6df228779219da72a953c6e44ea4e58c7aff322bb9531d9fd0d2c772f6"
     ],
     "exclusionReason": null,
     "id": "aa-deeprsi:deeprsi-v1-1:claude-opus-5-6-max-default-fallback",
@@ -22,7 +22,7 @@
       "rawName": "Claude Opus 5.6 (Max, Default Fallback)"
     },
     "normalizedScore": 99.65965226315828,
-    "observedAt": "2026-12-28T11:18:33.830Z",
+    "observedAt": "2026-12-29T11:55:51.839Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -34,32 +34,32 @@
     },
     "provenance": {
       "model.canonicalModelId": {
-        "evidenceId": "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
+        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
         "locator": "initialModels[0].release.name",
         "method": "NEXT_RSC"
       },
       "model.rawName": {
-        "evidenceId": "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
+        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
         "locator": "initialModels[0].name",
         "method": "NEXT_RSC"
       },
       "profile.effort": {
-        "evidenceId": "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
+        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
         "locator": "initialModels[0].effort.slug",
         "method": "NEXT_RSC"
       },
       "profile.thinking": {
-        "evidenceId": "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
+        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
         "locator": "initialModels[0].isReasoning",
         "method": "NEXT_RSC"
       },
       "rawScore": {
-        "evidenceId": "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
+        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
         "locator": "initialModels[0].score",
         "method": "NEXT_RSC"
       },
       "visibleElo": {
-        "evidenceId": "sha256:bf1ba4f0c0110d57c390c42411855c41b01b3a350d2be47f2cc120eeb49f5efb",
+        "evidenceId": "sha256:874b4b6df228779219da72a953c6e44ea4e58c7aff322bb9531d9fd0d2c772f6",
         "locator": "#deeprsi-leaderboard headline bar chart rows[0].elo (rounded)",
         "method": "DOM"
       }
@@ -76,8 +76,8 @@
     "benchmarkId": "deeprsi-v1-1",
     "benchmarkVersion": "v1.1",
     "evidenceIds": [
-      "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
-      "sha256:bf1ba4f0c0110d57c390c42411855c41b01b3a350d2be47f2cc120eeb49f5efb"
+      "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
+      "sha256:874b4b6df228779219da72a953c6e44ea4e58c7aff322bb9531d9fd0d2c772f6"
     ],
     "exclusionReason": null,
     "id": "aa-deeprsi:deeprsi-v1-1:gpt-6-3-astra-max",
@@ -94,7 +94,7 @@
       "rawName": "GPT-6.3 Astra (Max)"
     },
     "normalizedScore": 98.97504545251402,
-    "observedAt": "2026-12-28T11:18:33.830Z",
+    "observedAt": "2026-12-29T11:55:51.839Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -106,32 +106,32 @@
     },
     "provenance": {
       "model.canonicalModelId": {
-        "evidenceId": "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
+        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
         "locator": "initialModels[1].release.name",
         "method": "NEXT_RSC"
       },
       "model.rawName": {
-        "evidenceId": "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
+        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
         "locator": "initialModels[1].name",
         "method": "NEXT_RSC"
       },
       "profile.effort": {
-        "evidenceId": "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
+        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
         "locator": "initialModels[1].effort.slug",
         "method": "NEXT_RSC"
       },
       "profile.thinking": {
-        "evidenceId": "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
+        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
         "locator": "initialModels[1].isReasoning",
         "method": "NEXT_RSC"
       },
       "rawScore": {
-        "evidenceId": "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
+        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
         "locator": "initialModels[1].score",
         "method": "NEXT_RSC"
       },
       "visibleElo": {
-        "evidenceId": "sha256:bf1ba4f0c0110d57c390c42411855c41b01b3a350d2be47f2cc120eeb49f5efb",
+        "evidenceId": "sha256:874b4b6df228779219da72a953c6e44ea4e58c7aff322bb9531d9fd0d2c772f6",
         "locator": "#deeprsi-leaderboard headline bar chart rows[1].elo (rounded)",
         "method": "DOM"
       }
@@ -148,8 +148,8 @@
     "benchmarkId": "deeprsi-v1-1",
     "benchmarkVersion": "v1.1",
     "evidenceIds": [
-      "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
-      "sha256:bf1ba4f0c0110d57c390c42411855c41b01b3a350d2be47f2cc120eeb49f5efb"
+      "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
+      "sha256:874b4b6df228779219da72a953c6e44ea4e58c7aff322bb9531d9fd0d2c772f6"
     ],
     "exclusionReason": null,
     "id": "aa-deeprsi:deeprsi-v1-1:claude-opus-5-5-max-default-fallback",
@@ -166,7 +166,7 @@
       "rawName": "Claude Opus 5.5 (Max, Default Fallback)"
     },
     "normalizedScore": 98.18820849417502,
-    "observedAt": "2026-12-28T11:18:33.830Z",
+    "observedAt": "2026-12-29T11:55:51.839Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -178,32 +178,32 @@
     },
     "provenance": {
       "model.canonicalModelId": {
-        "evidenceId": "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
+        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
         "locator": "initialModels[2].release.name",
         "method": "NEXT_RSC"
       },
       "model.rawName": {
-        "evidenceId": "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
+        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
         "locator": "initialModels[2].name",
         "method": "NEXT_RSC"
       },
       "profile.effort": {
-        "evidenceId": "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
+        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
         "locator": "initialModels[2].effort.slug",
         "method": "NEXT_RSC"
       },
       "profile.thinking": {
-        "evidenceId": "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
+        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
         "locator": "initialModels[2].isReasoning",
         "method": "NEXT_RSC"
       },
       "rawScore": {
-        "evidenceId": "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
+        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
         "locator": "initialModels[2].score",
         "method": "NEXT_RSC"
       },
       "visibleElo": {
-        "evidenceId": "sha256:bf1ba4f0c0110d57c390c42411855c41b01b3a350d2be47f2cc120eeb49f5efb",
+        "evidenceId": "sha256:874b4b6df228779219da72a953c6e44ea4e58c7aff322bb9531d9fd0d2c772f6",
         "locator": "#deeprsi-leaderboard headline bar chart rows[2].elo (rounded)",
         "method": "DOM"
       }
@@ -220,8 +220,8 @@
     "benchmarkId": "deeprsi-v1-1",
     "benchmarkVersion": "v1.1",
     "evidenceIds": [
-      "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
-      "sha256:bf1ba4f0c0110d57c390c42411855c41b01b3a350d2be47f2cc120eeb49f5efb"
+      "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
+      "sha256:874b4b6df228779219da72a953c6e44ea4e58c7aff322bb9531d9fd0d2c772f6"
     ],
     "exclusionReason": null,
     "id": "aa-deeprsi:deeprsi-v1-1:claude-fable-5-2-max-default-fallback",
@@ -238,7 +238,7 @@
       "rawName": "Claude Fable 5.2 (Max, Default Fallback)"
     },
     "normalizedScore": 98.15453295676129,
-    "observedAt": "2026-12-28T11:18:33.830Z",
+    "observedAt": "2026-12-29T11:55:51.839Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -250,32 +250,32 @@
     },
     "provenance": {
       "model.canonicalModelId": {
-        "evidenceId": "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
+        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
         "locator": "initialModels[3].release.name",
         "method": "NEXT_RSC"
       },
       "model.rawName": {
-        "evidenceId": "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
+        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
         "locator": "initialModels[3].name",
         "method": "NEXT_RSC"
       },
       "profile.effort": {
-        "evidenceId": "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
+        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
         "locator": "initialModels[3].effort.slug",
         "method": "NEXT_RSC"
       },
       "profile.thinking": {
-        "evidenceId": "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
+        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
         "locator": "initialModels[3].isReasoning",
         "method": "NEXT_RSC"
       },
       "rawScore": {
-        "evidenceId": "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
+        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
         "locator": "initialModels[3].score",
         "method": "NEXT_RSC"
       },
       "visibleElo": {
-        "evidenceId": "sha256:bf1ba4f0c0110d57c390c42411855c41b01b3a350d2be47f2cc120eeb49f5efb",
+        "evidenceId": "sha256:874b4b6df228779219da72a953c6e44ea4e58c7aff322bb9531d9fd0d2c772f6",
         "locator": "#deeprsi-leaderboard headline bar chart rows[3].elo (rounded)",
         "method": "DOM"
       }
@@ -292,8 +292,8 @@
     "benchmarkId": "deeprsi-v1-1",
     "benchmarkVersion": "v1.1",
     "evidenceIds": [
-      "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
-      "sha256:bf1ba4f0c0110d57c390c42411855c41b01b3a350d2be47f2cc120eeb49f5efb"
+      "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
+      "sha256:874b4b6df228779219da72a953c6e44ea4e58c7aff322bb9531d9fd0d2c772f6"
     ],
     "exclusionReason": null,
     "id": "aa-deeprsi:deeprsi-v1-1:gemini-4-carbon-high",
@@ -310,7 +310,7 @@
       "rawName": "Gemini 4 Carbon (High)"
     },
     "normalizedScore": 97.6660801427883,
-    "observedAt": "2026-12-28T11:18:33.830Z",
+    "observedAt": "2026-12-29T11:55:51.839Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -322,32 +322,32 @@
     },
     "provenance": {
       "model.canonicalModelId": {
-        "evidenceId": "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
+        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
         "locator": "initialModels[4].release.name",
         "method": "NEXT_RSC"
       },
       "model.rawName": {
-        "evidenceId": "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
+        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
         "locator": "initialModels[4].name",
         "method": "NEXT_RSC"
       },
       "profile.effort": {
-        "evidenceId": "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
+        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
         "locator": "initialModels[4].effort.slug",
         "method": "NEXT_RSC"
       },
       "profile.thinking": {
-        "evidenceId": "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
+        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
         "locator": "initialModels[4].isReasoning",
         "method": "NEXT_RSC"
       },
       "rawScore": {
-        "evidenceId": "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
+        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
         "locator": "initialModels[4].score",
         "method": "NEXT_RSC"
       },
       "visibleElo": {
-        "evidenceId": "sha256:bf1ba4f0c0110d57c390c42411855c41b01b3a350d2be47f2cc120eeb49f5efb",
+        "evidenceId": "sha256:874b4b6df228779219da72a953c6e44ea4e58c7aff322bb9531d9fd0d2c772f6",
         "locator": "#deeprsi-leaderboard headline bar chart rows[4].elo (rounded)",
         "method": "DOM"
       }
@@ -364,8 +364,8 @@
     "benchmarkId": "deeprsi-v1-1",
     "benchmarkVersion": "v1.1",
     "evidenceIds": [
-      "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
-      "sha256:bf1ba4f0c0110d57c390c42411855c41b01b3a350d2be47f2cc120eeb49f5efb"
+      "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
+      "sha256:874b4b6df228779219da72a953c6e44ea4e58c7aff322bb9531d9fd0d2c772f6"
     ],
     "exclusionReason": null,
     "id": "aa-deeprsi:deeprsi-v1-1:gemini-4-neon-xhigh",
@@ -382,7 +382,7 @@
       "rawName": "Gemini 4 Neon (Xhigh)"
     },
     "normalizedScore": 97.58172778925012,
-    "observedAt": "2026-12-28T11:18:33.830Z",
+    "observedAt": "2026-12-29T11:55:51.839Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -394,32 +394,32 @@
     },
     "provenance": {
       "model.canonicalModelId": {
-        "evidenceId": "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
+        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
         "locator": "initialModels[5].release.name",
         "method": "NEXT_RSC"
       },
       "model.rawName": {
-        "evidenceId": "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
+        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
         "locator": "initialModels[5].name",
         "method": "NEXT_RSC"
       },
       "profile.effort": {
-        "evidenceId": "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
+        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
         "locator": "initialModels[5].effort.slug",
         "method": "NEXT_RSC"
       },
       "profile.thinking": {
-        "evidenceId": "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
+        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
         "locator": "initialModels[5].isReasoning",
         "method": "NEXT_RSC"
       },
       "rawScore": {
-        "evidenceId": "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
+        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
         "locator": "initialModels[5].score",
         "method": "NEXT_RSC"
       },
       "visibleElo": {
-        "evidenceId": "sha256:bf1ba4f0c0110d57c390c42411855c41b01b3a350d2be47f2cc120eeb49f5efb",
+        "evidenceId": "sha256:874b4b6df228779219da72a953c6e44ea4e58c7aff322bb9531d9fd0d2c772f6",
         "locator": "#deeprsi-leaderboard headline bar chart rows[5].elo (rounded)",
         "method": "DOM"
       }
@@ -436,8 +436,8 @@
     "benchmarkId": "deeprsi-v1-1",
     "benchmarkVersion": "v1.1",
     "evidenceIds": [
-      "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
-      "sha256:bf1ba4f0c0110d57c390c42411855c41b01b3a350d2be47f2cc120eeb49f5efb"
+      "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
+      "sha256:874b4b6df228779219da72a953c6e44ea4e58c7aff322bb9531d9fd0d2c772f6"
     ],
     "exclusionReason": null,
     "id": "aa-deeprsi:deeprsi-v1-1:gpt-6-2-sol-max",
@@ -454,7 +454,7 @@
       "rawName": "GPT-6.2 Sol (Max)"
     },
     "normalizedScore": 96.38659046939256,
-    "observedAt": "2026-12-28T11:18:33.830Z",
+    "observedAt": "2026-12-29T11:55:51.839Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -466,32 +466,32 @@
     },
     "provenance": {
       "model.canonicalModelId": {
-        "evidenceId": "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
+        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
         "locator": "initialModels[6].release.name",
         "method": "NEXT_RSC"
       },
       "model.rawName": {
-        "evidenceId": "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
+        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
         "locator": "initialModels[6].name",
         "method": "NEXT_RSC"
       },
       "profile.effort": {
-        "evidenceId": "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
+        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
         "locator": "initialModels[6].effort.slug",
         "method": "NEXT_RSC"
       },
       "profile.thinking": {
-        "evidenceId": "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
+        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
         "locator": "initialModels[6].isReasoning",
         "method": "NEXT_RSC"
       },
       "rawScore": {
-        "evidenceId": "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
+        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
         "locator": "initialModels[6].score",
         "method": "NEXT_RSC"
       },
       "visibleElo": {
-        "evidenceId": "sha256:bf1ba4f0c0110d57c390c42411855c41b01b3a350d2be47f2cc120eeb49f5efb",
+        "evidenceId": "sha256:874b4b6df228779219da72a953c6e44ea4e58c7aff322bb9531d9fd0d2c772f6",
         "locator": "#deeprsi-leaderboard headline bar chart rows[6].elo (rounded)",
         "method": "DOM"
       }
@@ -508,8 +508,8 @@
     "benchmarkId": "deeprsi-v1-1",
     "benchmarkVersion": "v1.1",
     "evidenceIds": [
-      "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
-      "sha256:bf1ba4f0c0110d57c390c42411855c41b01b3a350d2be47f2cc120eeb49f5efb"
+      "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
+      "sha256:874b4b6df228779219da72a953c6e44ea4e58c7aff322bb9531d9fd0d2c772f6"
     ],
     "exclusionReason": null,
     "id": "aa-deeprsi:deeprsi-v1-1:muse-wonder-full-max",
@@ -526,7 +526,7 @@
       "rawName": "Muse Wonder Full (Max)"
     },
     "normalizedScore": 92.98647540917933,
-    "observedAt": "2026-12-28T11:18:33.830Z",
+    "observedAt": "2026-12-29T11:55:51.839Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -538,32 +538,32 @@
     },
     "provenance": {
       "model.canonicalModelId": {
-        "evidenceId": "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
+        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
         "locator": "initialModels[7].release.name",
         "method": "NEXT_RSC"
       },
       "model.rawName": {
-        "evidenceId": "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
+        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
         "locator": "initialModels[7].name",
         "method": "NEXT_RSC"
       },
       "profile.effort": {
-        "evidenceId": "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
+        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
         "locator": "initialModels[7].effort.slug",
         "method": "NEXT_RSC"
       },
       "profile.thinking": {
-        "evidenceId": "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
+        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
         "locator": "initialModels[7].isReasoning",
         "method": "NEXT_RSC"
       },
       "rawScore": {
-        "evidenceId": "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
+        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
         "locator": "initialModels[7].score",
         "method": "NEXT_RSC"
       },
       "visibleElo": {
-        "evidenceId": "sha256:bf1ba4f0c0110d57c390c42411855c41b01b3a350d2be47f2cc120eeb49f5efb",
+        "evidenceId": "sha256:874b4b6df228779219da72a953c6e44ea4e58c7aff322bb9531d9fd0d2c772f6",
         "locator": "#deeprsi-leaderboard headline bar chart rows[7].elo (rounded)",
         "method": "DOM"
       }
@@ -580,8 +580,8 @@
     "benchmarkId": "deeprsi-v1-1",
     "benchmarkVersion": "v1.1",
     "evidenceIds": [
-      "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
-      "sha256:bf1ba4f0c0110d57c390c42411855c41b01b3a350d2be47f2cc120eeb49f5efb"
+      "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
+      "sha256:874b4b6df228779219da72a953c6e44ea4e58c7aff322bb9531d9fd0d2c772f6"
     ],
     "exclusionReason": null,
     "id": "aa-deeprsi:deeprsi-v1-1:minimax-m4-max",
@@ -598,7 +598,7 @@
       "rawName": "MiniMax-M4 (Max)"
     },
     "normalizedScore": 91.4531188184472,
-    "observedAt": "2026-12-28T11:18:33.830Z",
+    "observedAt": "2026-12-29T11:55:51.839Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -610,32 +610,32 @@
     },
     "provenance": {
       "model.canonicalModelId": {
-        "evidenceId": "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
+        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
         "locator": "initialModels[8].release.name",
         "method": "NEXT_RSC"
       },
       "model.rawName": {
-        "evidenceId": "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
+        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
         "locator": "initialModels[8].name",
         "method": "NEXT_RSC"
       },
       "profile.effort": {
-        "evidenceId": "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
+        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
         "locator": "initialModels[8].effort.slug",
         "method": "NEXT_RSC"
       },
       "profile.thinking": {
-        "evidenceId": "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
+        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
         "locator": "initialModels[8].isReasoning",
         "method": "NEXT_RSC"
       },
       "rawScore": {
-        "evidenceId": "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
+        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
         "locator": "initialModels[8].score",
         "method": "NEXT_RSC"
       },
       "visibleElo": {
-        "evidenceId": "sha256:bf1ba4f0c0110d57c390c42411855c41b01b3a350d2be47f2cc120eeb49f5efb",
+        "evidenceId": "sha256:874b4b6df228779219da72a953c6e44ea4e58c7aff322bb9531d9fd0d2c772f6",
         "locator": "#deeprsi-leaderboard headline bar chart rows[8].elo (rounded)",
         "method": "DOM"
       }
@@ -652,8 +652,8 @@
     "benchmarkId": "deeprsi-v1-1",
     "benchmarkVersion": "v1.1",
     "evidenceIds": [
-      "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
-      "sha256:bf1ba4f0c0110d57c390c42411855c41b01b3a350d2be47f2cc120eeb49f5efb"
+      "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
+      "sha256:874b4b6df228779219da72a953c6e44ea4e58c7aff322bb9531d9fd0d2c772f6"
     ],
     "exclusionReason": null,
     "id": "aa-deeprsi:deeprsi-v1-1:deepseek-v4-1-flash-1214-max",
@@ -670,7 +670,7 @@
       "rawName": "DeepSeek V4.1 Flash 1214 (Max)"
     },
     "normalizedScore": 82.72664732410321,
-    "observedAt": "2026-12-28T11:18:33.830Z",
+    "observedAt": "2026-12-29T11:55:51.839Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -682,32 +682,32 @@
     },
     "provenance": {
       "model.canonicalModelId": {
-        "evidenceId": "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
+        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
         "locator": "initialModels[9].release.name",
         "method": "NEXT_RSC"
       },
       "model.rawName": {
-        "evidenceId": "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
+        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
         "locator": "initialModels[9].name",
         "method": "NEXT_RSC"
       },
       "profile.effort": {
-        "evidenceId": "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
+        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
         "locator": "initialModels[9].effort.slug",
         "method": "NEXT_RSC"
       },
       "profile.thinking": {
-        "evidenceId": "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
+        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
         "locator": "initialModels[9].isReasoning",
         "method": "NEXT_RSC"
       },
       "rawScore": {
-        "evidenceId": "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
+        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
         "locator": "initialModels[9].score",
         "method": "NEXT_RSC"
       },
       "visibleElo": {
-        "evidenceId": "sha256:bf1ba4f0c0110d57c390c42411855c41b01b3a350d2be47f2cc120eeb49f5efb",
+        "evidenceId": "sha256:874b4b6df228779219da72a953c6e44ea4e58c7aff322bb9531d9fd0d2c772f6",
         "locator": "#deeprsi-leaderboard headline bar chart rows[9].elo (rounded)",
         "method": "DOM"
       }
@@ -724,8 +724,8 @@
     "benchmarkId": "deeprsi-v1-1",
     "benchmarkVersion": "v1.1",
     "evidenceIds": [
-      "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
-      "sha256:bf1ba4f0c0110d57c390c42411855c41b01b3a350d2be47f2cc120eeb49f5efb"
+      "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
+      "sha256:874b4b6df228779219da72a953c6e44ea4e58c7aff322bb9531d9fd0d2c772f6"
     ],
     "exclusionReason": null,
     "id": "aa-deeprsi:deeprsi-v1-1:kimi-k3-1-pro-max",
@@ -742,7 +742,7 @@
       "rawName": "Kimi K3.1 Pro (Max)"
     },
     "normalizedScore": 80.89088866970009,
-    "observedAt": "2026-12-28T11:18:33.830Z",
+    "observedAt": "2026-12-29T11:55:51.839Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -754,32 +754,32 @@
     },
     "provenance": {
       "model.canonicalModelId": {
-        "evidenceId": "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
+        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
         "locator": "initialModels[10].release.name",
         "method": "NEXT_RSC"
       },
       "model.rawName": {
-        "evidenceId": "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
+        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
         "locator": "initialModels[10].name",
         "method": "NEXT_RSC"
       },
       "profile.effort": {
-        "evidenceId": "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
+        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
         "locator": "initialModels[10].effort.slug",
         "method": "NEXT_RSC"
       },
       "profile.thinking": {
-        "evidenceId": "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
+        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
         "locator": "initialModels[10].isReasoning",
         "method": "NEXT_RSC"
       },
       "rawScore": {
-        "evidenceId": "sha256:b48a82e9a8ddc23d29910b46f6fb7940aba013fae6d35031063ce6a27d6be526",
+        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
         "locator": "initialModels[10].score",
         "method": "NEXT_RSC"
       },
       "visibleElo": {
-        "evidenceId": "sha256:bf1ba4f0c0110d57c390c42411855c41b01b3a350d2be47f2cc120eeb49f5efb",
+        "evidenceId": "sha256:874b4b6df228779219da72a953c6e44ea4e58c7aff322bb9531d9fd0d2c772f6",
         "locator": "#deeprsi-leaderboard headline bar chart rows[10].elo (rounded)",
         "method": "DOM"
       }

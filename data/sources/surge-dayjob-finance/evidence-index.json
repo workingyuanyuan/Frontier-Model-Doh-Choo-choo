@@ -11,7 +11,7 @@
     },
     "method": "DOM",
     "requestUrl": "https://surgehq.ai/benchmarks/dayjob-finance",
-    "retrievedAt": "2026-12-28T11:16:42.017Z",
+    "retrievedAt": "2026-12-29T11:55:40.754Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:e9a89fa689d75b544f56da8a4fa4b9aed19c5aa5c4632c404334e118ae7de626",
     "sourceId": "surge-dayjob-finance"

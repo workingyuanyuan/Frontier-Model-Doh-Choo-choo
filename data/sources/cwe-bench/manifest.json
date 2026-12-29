@@ -16,7 +16,7 @@
     "tr[data-model]": "model.rawName",
     "tr[data-p1-all]": "rawScore / normalizedScore"
   },
-  "lastVerifiedAt": "2026-12-28T11:16:50.226Z",
+  "lastVerifiedAt": "2026-12-29T11:55:48.973Z",
   "notes": [
     "29 rows, Combined view (250 tasks: 100 public, 150 held-out). Public and Held-out views are not materialized.",
     "All models run at high reasoning per the organizer; harness is per row.",

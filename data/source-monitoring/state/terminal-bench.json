@@ -1,6 +1,6 @@
 {
   "catalog": null,
-  "checkedAt": "2026-12-28T11:16:39.918Z",
+  "checkedAt": "2026-12-29T11:55:39.644Z",
   "evidence": null,
   "schemaVersion": "source-monitor-state-v1",
   "snapshot": {
@@ -215,7 +215,7 @@
         "versions": ["4.1"]
       }
     ],
-    "observedAt": "2026-12-28T11:16:36.805Z",
+    "observedAt": "2026-12-29T11:55:35.872Z",
     "sourceId": "terminal-bench"
   }
 }
