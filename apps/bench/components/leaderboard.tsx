@@ -161,7 +161,7 @@ export function Leaderboard({
       : null;
 
   return (
-    <div id="leaderboard" className={`dashboard-section ${styles.host}`}>
+    <div className={`dashboard-section ${styles.host}`}>
       <button
         className={styles.trigger}
         type="button"

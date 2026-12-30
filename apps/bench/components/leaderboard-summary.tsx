@@ -57,7 +57,7 @@ export function LeaderboardSummary({
   const models = new Set(rows.map(({ modelId }) => modelId)).size;
 
   return (
-    <section className="intro" aria-labelledby="page-title">
+    <section id="leaderboard" className="intro" aria-labelledby="page-title">
       <div className="intro-heading">
         <h1 id="page-title">Leaderboard</h1>
         <p className="intro-updated">

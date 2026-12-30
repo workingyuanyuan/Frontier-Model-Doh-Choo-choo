@@ -44,7 +44,11 @@ export function SectionNav() {
     schedule();
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule);
+    // Rows that open or a longer table move the sections without a scroll.
+    const layout = new ResizeObserver(schedule);
+    layout.observe(document.body);
     return () => {
+      layout.disconnect();
       cancelAnimationFrame(frame);
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);

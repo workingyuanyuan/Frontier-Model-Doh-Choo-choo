@@ -66,7 +66,7 @@ export function VersionHeader({
   };
 
   return (
-    <header className="site-header">
+    <header className="site-header dashboard-header">
       <div>
         <a className="brand" href="#top">
           <span className="brand-mark" aria-hidden="true" />

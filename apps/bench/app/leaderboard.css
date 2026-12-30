@@ -938,17 +938,15 @@
 .leaderboard-table .model-button strong::before,
 .leaderboard-table tr[data-ranked-row]::before {
   background: var(--provider-color);
-  border: 0.125rem solid var(--chart-point-stroke);
   border-radius: 50%;
-  box-shadow: 0 0 0 0.0625rem var(--provider-outline);
-  box-sizing: border-box;
-  height: 0.65rem;
-  width: 0.65rem;
+  height: 0.5rem;
+  width: 0.5rem;
 }
 
+/* The darkest of these colours need an edge on a dark row. */
 [data-theme='dark'] .leaderboard-table .model-button strong::before,
 [data-theme='dark'] .leaderboard-table tr[data-ranked-row]::before {
-  border-radius: 1px;
+  box-shadow: 0 0 0 0.0625rem var(--provider-outline);
 }
 
 @media (min-width: 48.0625rem) {
