@@ -609,7 +609,8 @@
     border-bottom: 0.0625rem solid var(--line-strong);
     border-top: 0.0625rem solid var(--line);
     position: sticky;
-    top: 0;
+    /* Below the section links, which stay at the top of the window. */
+    top: var(--sticky-offset);
     z-index: 5;
   }
 
@@ -928,5 +929,42 @@
 
   .picker-search-input {
     font-size: 1rem;
+  }
+}
+
+/* The provider's colour, the same one its point has on the cost charts:
+   before the name, or on a phone under the rank, where it takes no room from
+   the name. */
+.leaderboard-table .model-button strong::before,
+.leaderboard-table tr[data-ranked-row]::before {
+  background: var(--provider-color);
+  border-radius: 50%;
+  height: 0.5rem;
+  width: 0.5rem;
+}
+
+/* The darkest of these colours need an edge on a dark row. */
+[data-theme='dark'] .leaderboard-table .model-button strong::before,
+[data-theme='dark'] .leaderboard-table tr[data-ranked-row]::before {
+  box-shadow: 0 0 0 0.0625rem var(--provider-outline);
+}
+
+@media (min-width: 48.0625rem) {
+  .leaderboard-table .model-button strong::before {
+    content: '';
+    display: inline-block;
+    margin: 0 0.4rem 0 0.0625rem;
+    vertical-align: 0.02em;
+  }
+}
+
+@media (max-width: 48rem) {
+  .leaderboard-table tr[data-ranked-row]::before {
+    align-self: center;
+    content: '';
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: start;
+    margin-left: 0.0625rem;
   }
 }

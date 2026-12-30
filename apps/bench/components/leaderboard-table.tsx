@@ -17,6 +17,7 @@ import {
   UI_DIMENSION_ABBREVIATIONS,
   getActiveDimensionIds,
 } from '../lib/ui-contract';
+import { providerColor } from '../lib/provider-colors';
 import { useHydrated } from '../lib/use-hydrated';
 import { SortHeader } from './leaderboard-controls';
 import type { LeaderboardSortKey, SortDirection } from '../lib/table-sort';
@@ -203,6 +204,15 @@ export function LeaderboardTable({
                   data-ranked-row
                   data-profile-id={chosenProfileId}
                   data-pinned={pinned || undefined}
+                  style={
+                    {
+                      // Drawn as a dot by the stylesheet; the provider is
+                      // spelled out for screen readers beside the effort.
+                      '--provider-color': providerColor(
+                        profile?.providerId ?? '',
+                      ),
+                    } as CSSProperties
+                  }
                 >
                   <td className="rank-cell" data-label="Rank">
                     {row.rank ?? '—'}

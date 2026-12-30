@@ -41,26 +41,11 @@ import {
   costChartMarkdown,
   type CostChartMarkdownRow,
 } from '../lib/leaderboard-markdown';
+import { providerColor } from '../lib/provider-colors';
 import { CopyMarkdownButton } from './copy-markdown-button';
 
 /** Models visible on the advanced chart, each with its visible effort profiles. */
 export type ChartShortlist = { modelId: string; profileIds: string[] }[];
-
-const PROVIDER_COLORS: Record<string, string> = {
-  openai: '#2563eb',
-  anthropic: '#c2410c',
-  google: '#7c3aed',
-  xai: '#111827',
-  alibaba: '#0891b2',
-  deepseek: '#059669',
-  zai: '#db2777',
-  minimax: '#ca8a04',
-  meta: '#4f46e5',
-  moonshot: '#0f766e',
-  nvidia: '#65a30d',
-  'thinking-machines': '#9333ea',
-  xiaomi: '#e11d48',
-};
 
 /**
  * The points the chart currently plots as a Markdown table: the default
@@ -108,9 +93,6 @@ function costChartCopy(
     ),
   );
 }
-
-const providerColor = (providerId: string): string =>
-  PROVIDER_COLORS[providerId] ?? '#64748b';
 
 /** Identifies a set of models regardless of the order they are listed in. */
 const modelSetKey = (modelIds: readonly string[] | undefined): string =>
@@ -1350,7 +1332,7 @@ export const CostChart = memo(function CostChart({
   };
 
   return (
-    <div className="dashboard-section">
+    <div id="cost" className="dashboard-section">
       <p className="eyebrow section-eyebrow">Price efficiency</p>
       <section
         className="panel chart-panel cost-panel"

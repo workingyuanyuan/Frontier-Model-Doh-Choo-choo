@@ -2200,3 +2200,248 @@ tbody tr {
   color: var(--ink-faint);
   cursor: not-allowed;
 }
+
+/* Section links and first-screen summary.
+   The dashboard's header stays at the top of the window. On a phone only its
+   row of section links does: the header is two rows of known height and sticks
+   one row above the window's edge. */
+:root {
+  --section-nav-height: 2.5rem;
+  --sticky-offset: 3.75rem;
+}
+
+#leaderboard,
+#dimensions,
+#cost,
+#leaderboard-title {
+  scroll-margin-top: calc(var(--sticky-offset) + 0.75rem);
+}
+
+.dashboard-header {
+  position: sticky;
+  top: 0;
+  z-index: 25;
+}
+
+[data-theme='dark'] .dashboard-header {
+  backdrop-filter: blur(0.75rem);
+}
+
+.section-nav {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.section-nav a {
+  border-radius: var(--radius-md);
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.4rem 0.875rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.section-nav a:hover {
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  color: var(--ink);
+}
+
+.section-nav a[aria-current] {
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  color: var(--accent-strong);
+}
+
+/* Page-level tables keep their column names below the header. */
+.diagnostics-table thead th {
+  top: var(--sticky-offset);
+}
+
+.table-scroll .diagnostics-table thead th {
+  top: 0;
+}
+
+.intro {
+  align-items: end;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 3rem;
+  justify-content: space-between;
+  text-align: left;
+}
+
+.intro-heading {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.intro-updated {
+  color: var(--ink-faint);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  margin: 0;
+  order: -1;
+  text-transform: uppercase;
+}
+
+.intro-facts {
+  display: flex;
+  margin: 0;
+}
+
+.intro-fact {
+  border-left: 0.0625rem solid var(--line-strong);
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  min-width: 0;
+  padding-inline: 1.5rem;
+}
+
+.intro-fact:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+
+.intro-fact:last-child {
+  padding-right: 0;
+}
+
+.intro-fact dd {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.intro-fact dt {
+  color: var(--ink-faint);
+  font-size: 0.75rem;
+  margin-top: 0.3rem;
+}
+
+@media (min-width: 48.0625rem) {
+  .dashboard-header {
+    gap: 1.5rem;
+    min-height: var(--sticky-offset);
+    padding-block: 0.5rem;
+  }
+}
+
+@media (max-width: 48rem) {
+  :root {
+    --header-row: 3.5rem;
+    /* The row of section links and the line under it. */
+    --sticky-offset: calc(var(--section-nav-height) + 0.0625rem);
+  }
+
+  .dashboard-header {
+    align-items: center;
+    display: grid;
+    gap: 0 0.5rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: var(--header-row) var(--section-nav-height);
+    min-height: 0;
+    padding-block: 0;
+    top: calc(-1 * var(--header-row));
+  }
+
+  .dashboard-header > :first-child,
+  .dashboard-header .brand > span:last-child {
+    min-width: 0;
+  }
+
+  .dashboard-header .brand {
+    max-width: 100%;
+  }
+
+  .dashboard-header .brand small {
+    line-height: 1.1;
+  }
+
+  /* Keyboard focus on the row above the window's edge brings it back. */
+  .dashboard-header:has(.brand:focus-visible, .header-controls :focus-visible) {
+    top: 0;
+  }
+
+  /* Rows pass right under the links, so they must not show through. */
+  [data-theme='dark'] .dashboard-header {
+    background: rgb(9 9 9);
+  }
+
+  .header-controls {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .section-nav {
+    align-self: stretch;
+    border-top: 0.0625rem solid var(--line);
+    display: grid;
+    gap: 0;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .section-nav a,
+  .section-nav a[aria-current] {
+    align-items: center;
+    background: none;
+    border-bottom: 0.125rem solid transparent;
+    border-radius: 0;
+    display: flex;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .section-nav a[aria-current] {
+    border-bottom-color: var(--accent);
+  }
+
+  .intro {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  /* The current section link right above already shows this title. */
+  .intro h1 {
+    clip-path: inset(50%);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+  }
+
+  .intro-facts {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+
+  .intro-fact {
+    padding-inline: 0.75rem;
+  }
+
+  .intro-fact dt {
+    white-space: nowrap;
+  }
+
+  .intro-fact dd {
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 30rem) {
+  :root {
+    --header-row: 3.25rem;
+  }
+}
+
+@media print {
+  .dashboard-header {
+    position: static;
+  }
+}
