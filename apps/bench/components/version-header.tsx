@@ -2,6 +2,8 @@
 
 import { useLayoutEffect, useState } from 'react';
 
+import { SectionNav } from './section-nav';
+
 export type ThemeId = 'light' | 'dark';
 
 const THEME_STORAGE_KEY = 'fm-dcc-theme';
@@ -73,6 +75,7 @@ export function VersionHeader({
           </span>
         </a>
       </div>
+      <SectionNav />
       <div className="header-controls">
         <div className="theme-switcher" role="group" aria-label="Theme">
           {THEME_IDS.map((themeId) => (

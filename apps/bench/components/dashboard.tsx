@@ -22,6 +22,7 @@ import { CostChart, type ChartShortlist } from './cost-chart';
 import { DeveloperModelList } from './developer-model-list';
 import { PartialCoverageList } from './partial-coverage-list';
 import { Leaderboard } from './leaderboard';
+import { LeaderboardSummary } from './leaderboard-summary';
 import { RadarChart } from './radar-chart';
 import { VersionHeader } from './version-header';
 import {
@@ -349,9 +350,15 @@ export function Dashboard({
         onDeveloperModeChange={setDeveloperMode}
       />
       <main className="page-shell">
-        <section className="intro" aria-labelledby="page-title">
-          <h1 id="page-title">Leaderboard</h1>
-        </section>
+        <LeaderboardSummary
+          rows={comparison ? comparison.product.leaderboard : representatives}
+          profiles={product.profiles}
+          benchmarkCount={
+            (comparison ? comparison.product.activePreset : activePreset)
+              .benchmarkIds.length
+          }
+          generatedAt={product.generatedAt}
+        />
 
         <Leaderboard
           product={

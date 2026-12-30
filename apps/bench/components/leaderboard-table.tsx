@@ -17,6 +17,7 @@ import {
   UI_DIMENSION_ABBREVIATIONS,
   getActiveDimensionIds,
 } from '../lib/ui-contract';
+import { providerColor } from '../lib/provider-colors';
 import { useHydrated } from '../lib/use-hydrated';
 import { SortHeader } from './leaderboard-controls';
 import type { LeaderboardSortKey, SortDirection } from '../lib/table-sort';
@@ -188,6 +189,11 @@ export function LeaderboardTable({
             const pinned = pinnedProfileIds.includes(row.profileId);
             const chosenProfileId = row.profileId;
             const profile = profileById(product, chosenProfileId);
+            // The dot before the name; the provider is spelled out for
+            // screen readers beside the effort.
+            const providerStyle = {
+              '--provider-color': providerColor(profile?.providerId ?? ''),
+            } as CSSProperties;
             const rowKey = commonMode ? row.profileId : row.modelId;
             const isExpanded = expandedModelIds.includes(rowKey);
             const scoreByDimension = new Map(
@@ -218,7 +224,7 @@ export function LeaderboardTable({
                             onToggleExpand(rowKey);
                           }}
                         >
-                          <strong>
+                          <strong style={providerStyle}>
                             {profile?.baseModelName ?? row.modelId}
                           </strong>
                         </button>{' '}
@@ -327,7 +333,9 @@ export function LeaderboardTable({
                           onToggleExpand(rowKey);
                         }}
                       >
-                        <strong>{profile?.baseModelName ?? row.modelId}</strong>
+                        <strong style={providerStyle}>
+                          {profile?.baseModelName ?? row.modelId}
+                        </strong>
                         <span className="sr-only">
                           {' '}
                           Provider: {profile?.providerId ?? 'unknown'}.

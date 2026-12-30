@@ -196,7 +196,7 @@ export const RadarChart = memo(function RadarChart({
   );
 
   return (
-    <div className="dashboard-section">
+    <div id="dimensions" className="dashboard-section">
       <p className="eyebrow section-eyebrow">Capability profile</p>
       <section className="panel chart-panel" aria-labelledby="profile-title">
         <div className="section-heading compact">
