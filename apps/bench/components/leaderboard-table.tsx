@@ -189,11 +189,6 @@ export function LeaderboardTable({
             const pinned = pinnedProfileIds.includes(row.profileId);
             const chosenProfileId = row.profileId;
             const profile = profileById(product, chosenProfileId);
-            // The dot before the name; the provider is spelled out for
-            // screen readers beside the effort.
-            const providerStyle = {
-              '--provider-color': providerColor(profile?.providerId ?? ''),
-            } as CSSProperties;
             const rowKey = commonMode ? row.profileId : row.modelId;
             const isExpanded = expandedModelIds.includes(rowKey);
             const scoreByDimension = new Map(
@@ -209,6 +204,15 @@ export function LeaderboardTable({
                   data-ranked-row
                   data-profile-id={chosenProfileId}
                   data-pinned={pinned || undefined}
+                  style={
+                    {
+                      // Drawn as a dot by the stylesheet; the provider is
+                      // spelled out for screen readers beside the effort.
+                      '--provider-color': providerColor(
+                        profile?.providerId ?? '',
+                      ),
+                    } as CSSProperties
+                  }
                 >
                   <td className="rank-cell" data-label="Rank">
                     {row.rank ?? '—'}
@@ -224,7 +228,7 @@ export function LeaderboardTable({
                             onToggleExpand(rowKey);
                           }}
                         >
-                          <strong style={providerStyle}>
+                          <strong>
                             {profile?.baseModelName ?? row.modelId}
                           </strong>
                         </button>{' '}
@@ -333,9 +337,7 @@ export function LeaderboardTable({
                           onToggleExpand(rowKey);
                         }}
                       >
-                        <strong style={providerStyle}>
-                          {profile?.baseModelName ?? row.modelId}
-                        </strong>
+                        <strong>{profile?.baseModelName ?? row.modelId}</strong>
                         <span className="sr-only">
                           {' '}
                           Provider: {profile?.providerId ?? 'unknown'}.

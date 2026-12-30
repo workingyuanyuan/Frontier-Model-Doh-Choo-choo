@@ -932,21 +932,41 @@
   }
 }
 
-/* The provider's colour, the same one its point has on the cost charts.
-   Part of the name, so it wraps with it on a narrow phone. */
-.leaderboard-table .model-button strong::before {
+/* The provider's colour, the same one its point has on the cost charts:
+   before the name, or on a phone under the rank, where it takes no room from
+   the name. */
+.leaderboard-table .model-button strong::before,
+.leaderboard-table tr[data-ranked-row]::before {
   background: var(--provider-color);
   border: 0.125rem solid var(--chart-point-stroke);
   border-radius: 50%;
   box-shadow: 0 0 0 0.0625rem var(--provider-outline);
-  content: '';
-  display: inline-block;
+  box-sizing: border-box;
   height: 0.65rem;
-  margin: 0 0.4rem 0 0.0625rem;
-  vertical-align: 0.02em;
   width: 0.65rem;
 }
 
-[data-theme='dark'] .leaderboard-table .model-button strong::before {
+[data-theme='dark'] .leaderboard-table .model-button strong::before,
+[data-theme='dark'] .leaderboard-table tr[data-ranked-row]::before {
   border-radius: 1px;
+}
+
+@media (min-width: 48.0625rem) {
+  .leaderboard-table .model-button strong::before {
+    content: '';
+    display: inline-block;
+    margin: 0 0.4rem 0 0.0625rem;
+    vertical-align: 0.02em;
+  }
+}
+
+@media (max-width: 48rem) {
+  .leaderboard-table tr[data-ranked-row]::before {
+    align-self: center;
+    content: '';
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: start;
+    margin-left: 0.0625rem;
+  }
 }

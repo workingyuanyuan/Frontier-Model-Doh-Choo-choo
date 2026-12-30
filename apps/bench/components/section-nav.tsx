@@ -12,27 +12,43 @@ export const PAGE_SECTIONS = [
 export type PageSectionId = (typeof PAGE_SECTIONS)[number]['id'];
 
 /**
- * Links to the three sections. The one crossing the middle of the window is
- * marked current, so a reader far down the page can tell where they are.
+ * Links to the three sections. The one at the middle of the window is marked
+ * current, so a reader far down the page can tell where they are.
  */
 export function SectionNav() {
   const [current, setCurrent] = useState<PageSectionId>('leaderboard');
 
   useEffect(() => {
-    if (typeof IntersectionObserver === 'undefined') return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const entered = entries.find((entry) => entry.isIntersecting);
-        if (entered) setCurrent(entered.target.id as PageSectionId);
-      },
-      // A line across the middle of the window: one section crosses it at a time.
-      { rootMargin: '-50% 0px -50% 0px' },
-    );
-    for (const { id } of PAGE_SECTIONS) {
-      const section = document.getElementById(id);
-      if (section) observer.observe(section);
-    }
-    return () => observer.disconnect();
+    let frame = 0;
+    // Looked up on every pass: a section is rebuilt when the preset changes,
+    // so an element kept from an earlier pass may have left the page.
+    const update = () => {
+      frame = 0;
+      const { scrollHeight } = document.documentElement;
+      // At the end of the page the last section may still sit below the
+      // middle of a tall window.
+      const line =
+        window.innerHeight + window.scrollY >= scrollHeight - 2 &&
+        window.scrollY > 0
+          ? window.innerHeight
+          : window.innerHeight / 2;
+      const reached = PAGE_SECTIONS.filter(({ id }) => {
+        const section = document.getElementById(id);
+        return section && section.getBoundingClientRect().top <= line;
+      }).at(-1);
+      setCurrent(reached?.id ?? PAGE_SECTIONS[0].id);
+    };
+    const schedule = () => {
+      frame ||= requestAnimationFrame(update);
+    };
+    schedule();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+    };
   }, []);
 
   return (
