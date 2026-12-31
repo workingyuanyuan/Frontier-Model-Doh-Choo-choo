@@ -283,21 +283,21 @@
       "version": "v2"
     }
   ],
-  "checkedAt": "2026-12-29T11:57:16.836Z",
+  "checkedAt": "2026-12-31T14:26:19.760Z",
   "evidence": {
-    "artifactPath": "artifacts/sha256/fa/fad9c3742da163b665f0aa811edcac34b24fb58f47c11097018df07d65f7dc5c.html",
-    "byteLength": 288961,
+    "artifactPath": "artifacts/sha256/41/4188bff430ec97ec5b3851fac702a846e5e238ddb58dd1df1abd08eec2f46f11.html",
+    "byteLength": 289359,
     "finalUrl": "https://artificialanalysis.ai/evaluations",
-    "id": "sha256:fad9c3742da163b665f0aa811edcac34b24fb58f47c11097018df07d65f7dc5c",
+    "id": "sha256:4188bff430ec97ec5b3851fac702a846e5e238ddb58dd1df1abd08eec2f46f11",
     "mediaType": "text/html",
     "metadata": {
       "captureScope": "benchmark directory change detection"
     },
     "method": "DOM",
     "requestUrl": "https://artificialanalysis.ai/evaluations",
-    "retrievedAt": "2026-12-29T11:57:16.836Z",
+    "retrievedAt": "2026-12-31T14:26:19.760Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:fad9c3742da163b665f0aa811edcac34b24fb58f47c11097018df07d65f7dc5c",
+    "sha256": "sha256:4188bff430ec97ec5b3851fac702a846e5e238ddb58dd1df1abd08eec2f46f11",
     "sourceId": "artificial-analysis"
   },
   "schemaVersion": "source-monitor-state-v1",
@@ -387,7 +387,7 @@
       {
         "id": "aa-briefcase",
         "includedRetainedRows": 0,
-        "includedRows": 285,
+        "includedRows": 286,
         "metrics": ["rubric-score:percent:true"],
         "models": [
           "agnes-agnes-2-5-pro-theta",
@@ -414,6 +414,7 @@
           "anthropic-claude-sonnet-5-6",
           "apodex-apodex-1-1",
           "baidu-ernie-5-5-flash-preview",
+          "china-telecom-xing4-1-flash",
           "cohere-command-a-plus",
           "cohere-north-mini-code-1-0",
           "deepseek-deepseek-v4-1-flash-1017",
@@ -798,7 +799,8 @@
           "[\"Step 5\",null,\"reasoning\",null,null,null,null,1000000]",
           "[\"SubQ Savant 1.5\",\"max\",\"reasoning\",null,null,null,null,4194304]",
           "[\"Tencent Hy4 Flash\",\"high\",\"reasoning\",null,null,null,null,1048576]",
-          "[\"Tencent Hy4\",\"high\",\"reasoning\",null,null,null,null,1048576]"
+          "[\"Tencent Hy4\",\"high\",\"reasoning\",null,null,null,null,1048576]",
+          "[\"Xing4.1-flash\",null,\"reasoning\",null,null,null,null,1000000]"
         ],
         "rawLabels": [
           "Agnes 2.5 Pro Theta",
@@ -1086,9 +1088,10 @@
           "Step 5 Preview",
           "SubQ Savant 1.5",
           "Tencent Hy4",
-          "Tencent Hy4 Flash"
+          "Tencent Hy4 Flash",
+          "Xing4.1-flash"
         ],
-        "rows": 286,
+        "rows": 287,
         "sourceUrls": [
           "https://artificialanalysis.ai/evaluations/aa-briefcase"
         ],
@@ -2173,7 +2176,7 @@
       {
         "id": "aa-omniscience",
         "includedRetainedRows": 0,
-        "includedRows": 212,
+        "includedRows": 213,
         "metrics": [
           "accuracy:percent:true",
           "omniscience-index:index-points:true"
@@ -2196,6 +2199,7 @@
           "anthropic-claude-sonnet-5-6",
           "apodex-apodex-1-1",
           "baidu-ernie-5-5-flash-preview",
+          "china-telecom-xing4-1-flash",
           "cohere-command-a-plus",
           "cohere-north-mini-code-1-0",
           "deepseek-deepseek-v4-1-flash-1017",
@@ -2702,7 +2706,9 @@
           "[\"Tencent Hy4 Flash\",\"high\",\"reasoning\",null,null,null,null,1048576]",
           "[\"Tencent Hy4 Flash\",\"high\",null,null,null,null,null,null]",
           "[\"Tencent Hy4\",\"high\",\"reasoning\",null,null,null,null,1048576]",
-          "[\"Tencent Hy4\",\"high\",null,null,null,null,null,null]"
+          "[\"Tencent Hy4\",\"high\",null,null,null,null,null,null]",
+          "[\"Xing4.1-flash\",null,\"reasoning\",null,null,null,null,1000000]",
+          "[\"Xing4.1-flash\",null,null,null,null,null,null,null]"
         ],
         "rawLabels": [
           "Agnes 2.5 Pro Theta",
@@ -2917,9 +2923,10 @@
           "Step 5 Preview",
           "SubQ Savant 1.5",
           "Tencent Hy4",
-          "Tencent Hy4 Flash"
+          "Tencent Hy4 Flash",
+          "Xing4.1-flash"
         ],
-        "rows": 426,
+        "rows": 428,
         "sourceUrls": [
           "https://artificialanalysis.ai/models/agnes-2-5-pro-theta",
           "https://artificialanalysis.ai/models/amazon-ergo",
@@ -3133,7 +3140,8 @@
           "https://artificialanalysis.ai/models/step-5-preview",
           "https://artificialanalysis.ai/models/subq-savant-1-5",
           "https://artificialanalysis.ai/models/tencent-hy4",
-          "https://artificialanalysis.ai/models/tencent-hy4-flash"
+          "https://artificialanalysis.ai/models/tencent-hy4-flash",
+          "https://artificialanalysis.ai/models/xing4-1-flash"
         ],
         "versions": ["(unknown)"]
       },
@@ -3833,6 +3841,7 @@
           "anthropic-claude-sonnet-5-5",
           "anthropic-claude-sonnet-5-6",
           "baidu-ernie-5-5-flash-preview",
+          "china-telecom-xing4-1-flash",
           "cohere-command-a-plus",
           "cohere-north-mini-code-1-0",
           "deepseek-deepseek-v4-1-flash-1017",
@@ -3989,7 +3998,8 @@
           "[\"Step 5\",null,\"reasoning\",null,null,null,null,null]",
           "[\"SubQ Savant 1.5\",\"max\",\"reasoning\",null,null,null,null,null]",
           "[\"Tencent Hy4 Flash\",\"high\",\"reasoning\",null,null,null,null,null]",
-          "[\"Tencent Hy4\",\"high\",\"reasoning\",null,null,null,null,null]"
+          "[\"Tencent Hy4\",\"high\",\"reasoning\",null,null,null,null,null]",
+          "[\"Xing4.1-flash\",null,\"reasoning\",null,null,null,null,null]"
         ],
         "rawLabels": [
           "Amazon Ergo",
@@ -4109,9 +4119,10 @@
           "Step 5",
           "SubQ Savant 1.5",
           "Tencent Hy4",
-          "Tencent Hy4 Flash"
+          "Tencent Hy4 Flash",
+          "Xing4.1-flash"
         ],
-        "rows": 118,
+        "rows": 119,
         "sourceUrls": [
           "https://artificialanalysis.ai/models/amazon-ergo",
           "https://artificialanalysis.ai/models/claude-fable-5-2",
@@ -4148,6 +4159,7 @@
           "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
           "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017",
           "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1214-high",
+          "https://artificialanalysis.ai/models/deepseek-v4-1-flash-low",
           "https://artificialanalysis.ai/models/deepseek-v4-1-flash-non-reasoning",
           "https://artificialanalysis.ai/models/ernie-5-5-flash",
           "https://artificialanalysis.ai/models/gemini-4-carbon",
@@ -4200,6 +4212,9 @@
           "https://artificialanalysis.ai/models/kimi-k3-1-pro",
           "https://artificialanalysis.ai/models/kimi-k3-2-flash",
           "https://artificialanalysis.ai/models/kimi-k3-2-flash-high",
+          "https://artificialanalysis.ai/models/kimi-k3-2-flash-low",
+          "https://artificialanalysis.ai/models/kimi-k3-2-flash-medium",
+          "https://artificialanalysis.ai/models/kimi-k3-2-flash-xhigh",
           "https://artificialanalysis.ai/models/ling-3-2-flash",
           "https://artificialanalysis.ai/models/ling-3-3-flash",
           "https://artificialanalysis.ai/models/mimo-v2-6-pro",
@@ -4226,7 +4241,8 @@
           "https://artificialanalysis.ai/models/step-5",
           "https://artificialanalysis.ai/models/subq-savant-1-5",
           "https://artificialanalysis.ai/models/tencent-hy4",
-          "https://artificialanalysis.ai/models/tencent-hy4-flash"
+          "https://artificialanalysis.ai/models/tencent-hy4-flash",
+          "https://artificialanalysis.ai/models/xing4-1-flash"
         ],
         "versions": ["v5.1.1"]
       },
@@ -5747,7 +5763,7 @@
       {
         "id": "frontier-code-2-0",
         "includedRetainedRows": 0,
-        "includedRows": 203,
+        "includedRows": 204,
         "metrics": ["weighted-rubric-score:percent:true"],
         "models": [
           "agnes-agnes-2-5-pro-theta",
@@ -5768,6 +5784,7 @@
           "anthropic-claude-sonnet-5-6",
           "apodex-apodex-1-1",
           "baidu-ernie-5-5-flash-preview",
+          "china-telecom-xing4-1-flash",
           "cohere-command-a-plus",
           "cohere-north-mini-code-1-0",
           "deepseek-deepseek-v4-1-flash-1017",
@@ -6049,7 +6066,8 @@
           "[\"Step 5\",null,\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1000000]",
           "[\"SubQ Savant 1.5\",\"max\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,4194304]",
           "[\"Tencent Hy4 Flash\",\"high\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1048576]",
-          "[\"Tencent Hy4\",\"high\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1048576]"
+          "[\"Tencent Hy4\",\"high\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1048576]",
+          "[\"Xing4.1-flash\",null,\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1000000]"
         ],
         "rawLabels": [
           "Agnes 2.5 Pro Theta",
@@ -6255,9 +6273,10 @@
           "Step 5 Preview",
           "SubQ Savant 1.5",
           "Tencent Hy4",
-          "Tencent Hy4 Flash"
+          "Tencent Hy4 Flash",
+          "Xing4.1-flash"
         ],
-        "rows": 204,
+        "rows": 205,
         "sourceUrls": [
           "https://artificialanalysis.ai/models/agnes-2-5-pro-theta",
           "https://artificialanalysis.ai/models/amazon-ergo",
@@ -6462,14 +6481,15 @@
           "https://artificialanalysis.ai/models/step-5-preview",
           "https://artificialanalysis.ai/models/subq-savant-1-5",
           "https://artificialanalysis.ai/models/tencent-hy4",
-          "https://artificialanalysis.ai/models/tencent-hy4-flash"
+          "https://artificialanalysis.ai/models/tencent-hy4-flash",
+          "https://artificialanalysis.ai/models/xing4-1-flash"
         ],
         "versions": ["v2.0"]
       },
       {
         "id": "frontierphysics",
         "includedRetainedRows": 0,
-        "includedRows": 126,
+        "includedRows": 127,
         "metrics": ["score:percent:true"],
         "models": [
           "alibaba-qwen4-35b-a3b",
@@ -6482,6 +6502,7 @@
           "anthropic-claude-sonnet-5-5",
           "anthropic-claude-sonnet-5-6",
           "baidu-ernie-5-5-flash-preview",
+          "china-telecom-xing4-1-flash",
           "cohere-command-a-plus",
           "cohere-north-mini-code-1-0",
           "deepseek-deepseek-v4-1-flash-1017",
@@ -6650,7 +6671,8 @@
           "[\"Step 5\",null,\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1000000]",
           "[\"SubQ Savant 1.5\",\"max\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,4194304]",
           "[\"Tencent Hy4 Flash\",\"high\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1048576]",
-          "[\"Tencent Hy4\",\"high\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1048576]"
+          "[\"Tencent Hy4\",\"high\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1048576]",
+          "[\"Xing4.1-flash\",null,\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1000000]"
         ],
         "rawLabels": [
           "Amazon Ergo",
@@ -6779,9 +6801,10 @@
           "Step 5",
           "SubQ Savant 1.5",
           "Tencent Hy4",
-          "Tencent Hy4 Flash"
+          "Tencent Hy4 Flash",
+          "Xing4.1-flash"
         ],
-        "rows": 127,
+        "rows": 128,
         "sourceUrls": [
           "https://artificialanalysis.ai/models/amazon-ergo",
           "https://artificialanalysis.ai/models/claude-fable-5-2",
@@ -6909,14 +6932,15 @@
           "https://artificialanalysis.ai/models/step-5",
           "https://artificialanalysis.ai/models/subq-savant-1-5",
           "https://artificialanalysis.ai/models/tencent-hy4",
-          "https://artificialanalysis.ai/models/tencent-hy4-flash"
+          "https://artificialanalysis.ai/models/tencent-hy4-flash",
+          "https://artificialanalysis.ai/models/xing4-1-flash"
         ],
         "versions": ["(unknown)"]
       },
       {
         "id": "gdp-pdf",
         "includedRetainedRows": 0,
-        "includedRows": 122,
+        "includedRows": 123,
         "metrics": ["all-pass:percent:true"],
         "models": [
           "alibaba-qwen4-35b-a3b",
@@ -6929,6 +6953,7 @@
           "anthropic-claude-sonnet-5-5",
           "anthropic-claude-sonnet-5-6",
           "baidu-ernie-5-5-flash-preview",
+          "china-telecom-xing4-1-flash",
           "cohere-command-a-plus",
           "cohere-north-mini-code-1-0",
           "deepseek-deepseek-v4-1-flash-1017",
@@ -7093,7 +7118,8 @@
           "[\"Step 5\",null,\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000]",
           "[\"SubQ Savant 1.5\",\"max\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,4194304]",
           "[\"Tencent Hy4 Flash\",\"high\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1048576]",
-          "[\"Tencent Hy4\",\"high\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1048576]"
+          "[\"Tencent Hy4\",\"high\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1048576]",
+          "[\"Xing4.1-flash\",null,\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000]"
         ],
         "rawLabels": [
           "Amazon Ergo",
@@ -7218,9 +7244,10 @@
           "Step 5",
           "SubQ Savant 1.5",
           "Tencent Hy4",
-          "Tencent Hy4 Flash"
+          "Tencent Hy4 Flash",
+          "Xing4.1-flash"
         ],
-        "rows": 123,
+        "rows": 124,
         "sourceUrls": [
           "https://artificialanalysis.ai/models/amazon-ergo",
           "https://artificialanalysis.ai/models/claude-fable-5-2",
@@ -7344,7 +7371,8 @@
           "https://artificialanalysis.ai/models/step-5",
           "https://artificialanalysis.ai/models/subq-savant-1-5",
           "https://artificialanalysis.ai/models/tencent-hy4",
-          "https://artificialanalysis.ai/models/tencent-hy4-flash"
+          "https://artificialanalysis.ai/models/tencent-hy4-flash",
+          "https://artificialanalysis.ai/models/xing4-1-flash"
         ],
         "versions": ["v1.1"]
       },
@@ -7962,6 +7990,7 @@
           "https://artificialanalysis.ai/models/command-a-plus",
           "https://artificialanalysis.ai/models/deepseek-v3-2-reasoning",
           "https://artificialanalysis.ai/models/deepseek-v4-1-flash-0910",
+          "https://artificialanalysis.ai/models/deepseek-v4-1-flash-0910-non-reasoning",
           "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017",
           "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017-non-reasoning",
           "https://artificialanalysis.ai/models/deepseek-v4-flash",
@@ -8797,7 +8826,7 @@
       {
         "id": "hle-diamond",
         "includedRetainedRows": 0,
-        "includedRows": 225,
+        "includedRows": 226,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "agnes-agnes-2-5-pro-theta",
@@ -8818,6 +8847,7 @@
           "anthropic-claude-sonnet-5-6",
           "apodex-apodex-1-1",
           "baidu-ernie-5-5-flash-preview",
+          "china-telecom-xing4-1-flash",
           "cohere-command-a-plus",
           "cohere-north-mini-code-1-0",
           "deepseek-deepseek-v4-1-flash-1017",
@@ -9125,7 +9155,8 @@
           "[\"Step 5\",null,\"reasoning\",null,false,null,1,1000000]",
           "[\"SubQ Savant 1.5\",\"max\",\"reasoning\",null,false,null,1,4194304]",
           "[\"Tencent Hy4 Flash\",\"high\",\"reasoning\",null,false,null,1,1048576]",
-          "[\"Tencent Hy4\",\"high\",\"reasoning\",null,false,null,1,1048576]"
+          "[\"Tencent Hy4\",\"high\",\"reasoning\",null,false,null,1,1048576]",
+          "[\"Xing4.1-flash\",null,\"reasoning\",null,false,null,1,1000000]"
         ],
         "rawLabels": [
           "Agnes 2.5 Pro Theta",
@@ -9353,9 +9384,10 @@
           "Step 5 Preview",
           "SubQ Savant 1.5",
           "Tencent Hy4",
-          "Tencent Hy4 Flash"
+          "Tencent Hy4 Flash",
+          "Xing4.1-flash"
         ],
-        "rows": 226,
+        "rows": 227,
         "sourceUrls": [
           "https://artificialanalysis.ai/models/agnes-2-5-pro-theta",
           "https://artificialanalysis.ai/models/amazon-ergo",
@@ -9582,7 +9614,8 @@
           "https://artificialanalysis.ai/models/step-5-preview",
           "https://artificialanalysis.ai/models/subq-savant-1-5",
           "https://artificialanalysis.ai/models/tencent-hy4",
-          "https://artificialanalysis.ai/models/tencent-hy4-flash"
+          "https://artificialanalysis.ai/models/tencent-hy4-flash",
+          "https://artificialanalysis.ai/models/xing4-1-flash"
         ],
         "versions": ["(unknown)"]
       },
@@ -11277,7 +11310,7 @@
       {
         "id": "mlcr-aa",
         "includedRetainedRows": 0,
-        "includedRows": 195,
+        "includedRows": 196,
         "metrics": ["pass-rate:percent:true"],
         "models": [
           "alibaba-qwen3-7-max",
@@ -11320,6 +11353,7 @@
           "ifm-k2-horizon-375b-a23b",
           "inclusionai-ling-3-1-flash-1019",
           "inclusionai-ling-3-2-flash",
+          "inclusionai-ling-3-3-flash",
           "meta-muse-ember",
           "meta-muse-ember-1-1",
           "meta-muse-glimmer-1-5",
@@ -11525,6 +11559,7 @@
           "[\"Kimi K3.2 Flash (Max)\",\"max\",\"reasoning\",null,null,null,3,1048576]",
           "[\"Ling 3.1 Flash 1019\",null,\"reasoning\",null,null,null,3,1048576]",
           "[\"Ling 3.2 Flash\",null,\"reasoning\",null,null,null,3,1048576]",
+          "[\"Ling 3.3 Flash\",null,\"reasoning\",null,null,null,3,1048576]",
           "[\"Ling-3.0-flash-Fin\",null,\"reasoning\",null,null,null,3,262144]",
           "[\"Ling-3.0-flash-VL\",null,\"reasoning\",null,null,null,3,262144]",
           "[\"MiMo-V2.5-Pro (Reasoning)\",null,\"reasoning\",null,null,null,3,1000000]",
@@ -11722,6 +11757,7 @@
           "Kimi K3.2 Flash (Max)",
           "Ling 3.1 Flash 1019",
           "Ling 3.2 Flash",
+          "Ling 3.3 Flash",
           "Ling-3.0-flash-Fin",
           "Ling-3.0-flash-VL",
           "MiMo-V2.5-Pro (Reasoning)",
@@ -11770,7 +11806,7 @@
           "SubQ Savant 1.5",
           "Tencent Hy4"
         ],
-        "rows": 195,
+        "rows": 196,
         "sourceUrls": [
           "https://artificialanalysis.ai/models/amazon-ergo",
           "https://artificialanalysis.ai/models/claude-fable-5",
@@ -11921,6 +11957,7 @@
           "https://artificialanalysis.ai/models/ling-3-0-flash-vl",
           "https://artificialanalysis.ai/models/ling-3-1-flash",
           "https://artificialanalysis.ai/models/ling-3-2-flash",
+          "https://artificialanalysis.ai/models/ling-3-3-flash",
           "https://artificialanalysis.ai/models/mimo-v2-5-pro",
           "https://artificialanalysis.ai/models/mimo-v2-6-flash",
           "https://artificialanalysis.ai/models/mimo-v2-6-pro",
@@ -14399,7 +14436,7 @@
       {
         "id": "terminal-bench-4-1",
         "includedRetainedRows": 0,
-        "includedRows": 278,
+        "includedRows": 279,
         "metrics": ["resolution-rate:percent:true"],
         "models": [
           "agnes-agnes-2-5-pro-theta",
@@ -14425,6 +14462,7 @@
           "anthropic-claude-sonnet-5-6",
           "apodex-apodex-1-1",
           "baidu-ernie-5-5-flash-preview",
+          "china-telecom-xing4-1-flash",
           "cohere-command-a-plus",
           "cohere-north-mini-code-1-0",
           "deepseek-deepseek-v4-1-flash-1017",
@@ -14800,7 +14838,8 @@
           "[\"Step 5\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,1000000]",
           "[\"SubQ Savant 1.5\",\"max\",\"reasoning\",\"mini-swe-agent\",true,null,3,4194304]",
           "[\"Tencent Hy4 Flash\",\"high\",\"reasoning\",\"mini-swe-agent\",true,null,3,1048576]",
-          "[\"Tencent Hy4\",\"high\",\"reasoning\",\"mini-swe-agent\",true,null,3,1048576]"
+          "[\"Tencent Hy4\",\"high\",\"reasoning\",\"mini-swe-agent\",true,null,3,1048576]",
+          "[\"Xing4.1-flash\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,1000000]"
         ],
         "rawLabels": [
           "Agnes 2.5 Pro Theta",
@@ -15081,9 +15120,10 @@
           "Step 5 Preview",
           "SubQ Savant 1.5",
           "Tencent Hy4",
-          "Tencent Hy4 Flash"
+          "Tencent Hy4 Flash",
+          "Xing4.1-flash"
         ],
-        "rows": 279,
+        "rows": 280,
         "sourceUrls": [
           "https://artificialanalysis.ai/models/agnes-2-5-pro-theta",
           "https://artificialanalysis.ai/models/amazon-ergo",
@@ -15363,14 +15403,15 @@
           "https://artificialanalysis.ai/models/step-5-preview",
           "https://artificialanalysis.ai/models/subq-savant-1-5",
           "https://artificialanalysis.ai/models/tencent-hy4",
-          "https://artificialanalysis.ai/models/tencent-hy4-flash"
+          "https://artificialanalysis.ai/models/tencent-hy4-flash",
+          "https://artificialanalysis.ai/models/xing4-1-flash"
         ],
         "versions": ["v4.1"]
       },
       {
         "id": "terminal-bench-science",
         "includedRetainedRows": 0,
-        "includedRows": 215,
+        "includedRows": 216,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "agnes-agnes-2-5-pro-theta",
@@ -15390,6 +15431,7 @@
           "anthropic-claude-sonnet-5-6",
           "apodex-apodex-1-1",
           "baidu-ernie-5-5-flash-preview",
+          "china-telecom-xing4-1-flash",
           "cohere-command-a-plus",
           "cohere-north-mini-code-1-0",
           "deepseek-deepseek-v4-1-flash-1017",
@@ -15686,7 +15728,8 @@
           "[\"Step 5\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,1000000]",
           "[\"SubQ Savant 1.5\",\"max\",\"reasoning\",\"mini-swe-agent\",true,null,3,4194304]",
           "[\"Tencent Hy4 Flash\",\"high\",\"reasoning\",\"mini-swe-agent\",true,null,3,1048576]",
-          "[\"Tencent Hy4\",\"high\",\"reasoning\",\"mini-swe-agent\",true,null,3,1048576]"
+          "[\"Tencent Hy4\",\"high\",\"reasoning\",\"mini-swe-agent\",true,null,3,1048576]",
+          "[\"Xing4.1-flash\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,1000000]"
         ],
         "rawLabels": [
           "Agnes 2.5 Pro Theta",
@@ -15904,9 +15947,10 @@
           "Step 5 Preview",
           "SubQ Savant 1.5",
           "Tencent Hy4",
-          "Tencent Hy4 Flash"
+          "Tencent Hy4 Flash",
+          "Xing4.1-flash"
         ],
-        "rows": 216,
+        "rows": 217,
         "sourceUrls": [
           "https://artificialanalysis.ai/models/agnes-2-5-pro-theta",
           "https://artificialanalysis.ai/models/amazon-ergo",
@@ -16123,7 +16167,8 @@
           "https://artificialanalysis.ai/models/step-5-preview",
           "https://artificialanalysis.ai/models/subq-savant-1-5",
           "https://artificialanalysis.ai/models/tencent-hy4",
-          "https://artificialanalysis.ai/models/tencent-hy4-flash"
+          "https://artificialanalysis.ai/models/tencent-hy4-flash",
+          "https://artificialanalysis.ai/models/xing4-1-flash"
         ],
         "versions": ["v0.1"]
       },
@@ -16265,7 +16310,7 @@
         "versions": ["(unknown)"]
       }
     ],
-    "observedAt": "2026-12-29T11:55:14.061Z",
+    "observedAt": "2026-12-31T14:23:58.923Z",
     "sourceId": "artificial-analysis"
   }
 }

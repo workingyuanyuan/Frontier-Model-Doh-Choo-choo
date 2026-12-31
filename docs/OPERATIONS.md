@@ -210,6 +210,8 @@ ComplexConstraints／Riemann-bench 刷新會保留當期榜單移除的既有列
 
 Zapier（`materialize:zapier`，無畫面列數旗標）自 2026-12-08 從同一路由模組匯入兩個榜：預設「1.5」分頁的 AutomationBench 1.5（`automationbench-1-5`，pass^5）與「1.0 archive」分頁的 1.0.6（`automationbench`）。各榜以最大 rank 等於解析列數核對，兩榜列數各自不得減少；模組沒有 1.5 榜、1.5 版本不是 `1.5.x` 或試跑數不是 5 時刷新失敗。執行後以瀏覽器核對 1.5 分頁「All」的設定數等於 validation report 的 1.5 列數，archive 分頁註記的結果數等於 1.0 列數。方法見 [SPEC §9.7](SPEC.md#97-zapier-automationbench期三2026-08-22-實測)。
 
+Agents' Last Exam（`materialize:ale`，無畫面列數旗標）自 2026-12-31 匯入兩個榜：主榜 v1.5（`agents-last-exam-1-5`，成績內嵌在頁面 bundle）與舊榜 v1.1（`agents-last-exam`，`/leaderboard/v1.1`）。主榜改成其他版本、題數改變，或 bundle 與渲染表格不符時刷新失敗，審核後再改 `ale-v15-materializer.ts`。方法見 [SPEC §9.7](SPEC.md#97-zapier-automationbench期三2026-08-22-實測) 末段。
+
 CWE-bench 以瀏覽器核對 Combined 檢視的列數後傳入 `--visual-row-count`。Terminal-Bench 的表格每個模型只顯示最佳一列，擷取器讀取 flight data 內完整的榜單查詢（含所有 effort），所以傳入的是畫面列數 `--visual-model-count`，與不重複模型數比對。
 
 MaxxBench 先以瀏覽器核對預設榜單可見列數，再傳入 `--visual-row-count`；擷取器會核對可見列、嵌入資料及每次試跑。2026-11-14 起頁面以 `completionData`（cost、output tokens、agent steps 三條通過試跑累積曲線）取代 `trials`：每條曲線須涵蓋恰好 `passed` 次通過試跑、題數等於 `taskCount`、解題數以 1／重複次數遞增；失敗試跑的成本與題目 ID 不再公開，平均成本只能以「通過試跑成本總和 ≤ 平均成本 × attempts」作下界核對，並須與畫面上的兩位小數成本一致。舊 artifact 含 `trials` 時仍使用完整的逐次核對。BioBasicsBench 使用已審閱的官方頁面瀏覽器 DOM／RSC 圖表摘錄，命令只離線物化該摘錄；更新前需重新擷取並審核完整圖表及官方文字表格，保留實際擷取時間，不能把摘錄當成原始 HTTP bytes。

@@ -1108,7 +1108,11 @@
       "modelId": "meta-muse-wonder-full",
       "providerId": "meta",
       "displayName": "Muse Wonder Full",
-      "aliases": ["muse-wonder-full", "meta/muse_wonder_full"],
+      "aliases": [
+        "Muse Wonder Full 1.0",
+        "muse-wonder-full",
+        "meta/muse_wonder_full"
+      ],
       "releaseDate": "2026-10-12",
       "pricing": [],
       "profilePricing": {}
@@ -1540,6 +1544,15 @@
       "displayName": "Apodex 1.1",
       "aliases": ["apodex-1.1"],
       "releaseDate": "2026-08-24",
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
+      "modelId": "china-telecom-xing4-1-flash",
+      "providerId": "china-telecom",
+      "displayName": "Xing4.1-Flash",
+      "aliases": ["Xing4.1-flash", "XingChen-AGI/Xing4.1-Flash"],
+      "releaseDate": "2026-12-30",
       "pricing": [],
       "profilePricing": {}
     },

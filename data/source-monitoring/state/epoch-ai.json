@@ -1,6 +1,6 @@
 {
   "catalog": null,
-  "checkedAt": "2026-12-29T11:55:19.331Z",
+  "checkedAt": "2026-12-31T14:13:09.022Z",
   "evidence": null,
   "schemaVersion": "source-monitor-state-v1",
   "snapshot": {
@@ -772,7 +772,7 @@
       {
         "id": "chess-puzzles",
         "includedRetainedRows": 0,
-        "includedRows": 188,
+        "includedRows": 189,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "alibaba-qwen3-7-max",
@@ -825,6 +825,7 @@
           "moonshot-kimi-k2-7-code",
           "moonshot-kimi-k3",
           "moonshot-kimi-k3-1-pro",
+          "moonshot-kimi-k3-2-flash",
           "openai-gpt-5-2",
           "openai-gpt-5-2-pro",
           "openai-gpt-5-4",
@@ -1005,6 +1006,7 @@
           "[\"Kimi K3 (low)\",\"low\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Kimi K3 (max)\",\"max\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Kimi K3.1 Pro (Together, max)\",\"max\",\"pro\",\"Epoch AI Inspect\",null,null,1,null]",
+          "[\"Kimi K3.2 Flash (max)\",\"max\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"MiniMax-M3\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"MiniMax-M3_none\",\"non-reasoning\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Mistral Large 4 (high)\",\"high\",null,\"Epoch AI Inspect\",null,null,1,null]",
@@ -1187,6 +1189,7 @@
           "Kimi K3 (low)",
           "Kimi K3 (max)",
           "Kimi K3.1 Pro (Together, max)",
+          "Kimi K3.2 Flash (max)",
           "MiniMax-M3",
           "MiniMax-M3_none",
           "Mistral Large 4 (high)",
@@ -1230,7 +1233,7 @@
           "o4-mini (low)",
           "o4-mini (medium)"
         ],
-        "rows": 190,
+        "rows": 191,
         "sourceUrls": ["https://epoch.ai/data/benchmark_data.zip"],
         "versions": ["(unknown)"]
       },
@@ -1374,6 +1377,7 @@
           "anthropic-claude-sonnet-5-5",
           "anthropic-claude-sonnet-5-6",
           "deepseek-deepseek-v4-1-flash-1017",
+          "deepseek-deepseek-v4-1-flash-1214",
           "deepseek-deepseek-v4-flash",
           "deepseek-deepseek-v4-pro",
           "google-gemini-3-1-flash-lite",
@@ -1486,6 +1490,7 @@
           "[\"DeepSeek V4 Flash 0731\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"DeepSeek V4 Pro 0813\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"DeepSeek V4.1 Flash 1017\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
+          "[\"DeepSeek V4.1 Flash 1214\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"DeepSeek V4.1 Flash\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"DeepSeek-Coder-V2-Lite-Base\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"DeepSeek-R1 (May 2025)\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
@@ -1563,7 +1568,6 @@
           "[\"Gemini 2.5 Flash (Apr 2025)\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Gemini 2.5 Flash (Jun 2025)\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Gemini 2.5 Flash (May 2025)\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
-          "[\"Gemini 2.5 Flash (Sep 2025)\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Gemini 2.5 Flash-Lite (Jun 2025)\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Gemini 2.5 Pro (Jun 2025)\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Gemini 2.5 Pro (Mar 2025)\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
@@ -1632,6 +1636,7 @@
           "[\"Llama 4 Scout\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"MPT-30B\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"MPT-7B\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
+          "[\"MiMo-V2.6 Pro\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"MiniMax-M2.5\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"MiniMax-M3\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Mistral 5 Flash Preview\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
@@ -1780,6 +1785,7 @@
           "DeepSeek V4 Pro 0813",
           "DeepSeek V4.1 Flash",
           "DeepSeek V4.1 Flash 1017",
+          "DeepSeek V4.1 Flash 1214",
           "DeepSeek-Coder-V2-Lite-Base",
           "DeepSeek-R1",
           "DeepSeek-R1 (May 2025)",
@@ -1856,7 +1862,6 @@
           "Gemini 2.5 Flash (Apr 2025)",
           "Gemini 2.5 Flash (Jun 2025)",
           "Gemini 2.5 Flash (May 2025)",
-          "Gemini 2.5 Flash (Sep 2025)",
           "Gemini 2.5 Flash-Lite (Jun 2025)",
           "Gemini 2.5 Pro (Jun 2025)",
           "Gemini 2.5 Pro (Mar 2025)",
@@ -1925,6 +1930,7 @@
           "Llama 4 Scout",
           "MPT-30B",
           "MPT-7B",
+          "MiMo-V2.6 Pro",
           "MiniMax-M2.5",
           "MiniMax-M3",
           "Mistral 5 Flash Preview",
@@ -2029,7 +2035,7 @@
           "phi-3-small 7.4B",
           "vicuna-13b-v1.1"
         ],
-        "rows": 291,
+        "rows": 292,
         "sourceUrls": ["https://epoch.ai/data/benchmark_data.zip"],
         "versions": ["(unknown)"]
       },
@@ -3301,7 +3307,7 @@
       {
         "id": "gpqa-diamond",
         "includedRetainedRows": 0,
-        "includedRows": 363,
+        "includedRows": 364,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "alibaba-qwen3-6-27b",
@@ -3355,6 +3361,7 @@
           "moonshot-kimi-k2-7-code",
           "moonshot-kimi-k3",
           "moonshot-kimi-k3-1-pro",
+          "moonshot-kimi-k3-2-flash",
           "nvidia-nemotron-3-ultra",
           "openai-gpt-5-2",
           "openai-gpt-5-4",
@@ -3581,6 +3588,7 @@
           "[\"Kimi K3 (low)\",\"low\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Kimi K3 (max)\",\"max\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Kimi K3.1 Pro (Together, max)\",\"max\",\"pro\",\"Epoch AI Inspect\",null,null,1,null]",
+          "[\"Kimi K3.2 Flash (max)\",\"max\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Llama 4 Maverick (FP8)\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Llama-2-70b-chat-hf\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Llama-3.1-405B-Instruct\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
@@ -3930,6 +3938,7 @@
           "Kimi K3 (low)",
           "Kimi K3 (max)",
           "Kimi K3.1 Pro (Together, max)",
+          "Kimi K3.2 Flash (max)",
           "Llama 4 Maverick (FP8)",
           "Llama-2-70b-chat-hf",
           "Llama-3.1-405B-Instruct",
@@ -4093,7 +4102,7 @@
           "qwq-plus",
           "seed-oss-36b-instruct"
         ],
-        "rows": 363,
+        "rows": 364,
         "sourceUrls": ["https://epoch.ai/data/benchmark_data.zip"],
         "versions": ["(unknown)"]
       },
@@ -4746,7 +4755,7 @@
       {
         "id": "simpleqa-verified",
         "includedRetainedRows": 0,
-        "includedRows": 127,
+        "includedRows": 128,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "alibaba-qwen3-7-max",
@@ -4797,6 +4806,7 @@
           "moonshot-kimi-k2-7-code",
           "moonshot-kimi-k3",
           "moonshot-kimi-k3-1-pro",
+          "moonshot-kimi-k3-2-flash",
           "openai-gpt-5-2",
           "openai-gpt-5-4",
           "openai-gpt-5-4-mini",
@@ -4920,6 +4930,7 @@
           "[\"Kimi K2.7 Code\",null,null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Kimi K3 (max)\",\"max\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Kimi K3.1 Pro (Together, max)\",\"max\",\"pro\",\"Epoch AI Inspect\",null,null,1,null]",
+          "[\"Kimi K3.2 Flash (max)\",\"max\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Mistral 5 Flash Preview (max)\",\"max\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Mistral 5 Nano Preview (max)\",\"max\",null,\"Epoch AI Inspect\",null,null,1,null]",
           "[\"Mistral Large 4 (high)\",\"high\",null,\"Epoch AI Inspect\",null,null,1,null]",
@@ -5049,6 +5060,7 @@
           "Kimi K2.7 Code",
           "Kimi K3 (max)",
           "Kimi K3.1 Pro (Together, max)",
+          "Kimi K3.2 Flash (max)",
           "Mistral 5 Flash Preview (max)",
           "Mistral 5 Nano Preview (max)",
           "Mistral Large 4 (high)",
@@ -5084,7 +5096,7 @@
           "o4-mini (high)",
           "o4-mini (low)"
         ],
-        "rows": 127,
+        "rows": 128,
         "sourceUrls": ["https://epoch.ai/data/benchmark_data.zip"],
         "versions": ["(unknown)"]
       },
@@ -5186,7 +5198,7 @@
         "versions": ["(unknown)"]
       }
     ],
-    "observedAt": "2026-12-29T11:55:14.261Z",
+    "observedAt": "2026-12-31T14:13:04.492Z",
     "sourceId": "epoch-ai"
   }
 }

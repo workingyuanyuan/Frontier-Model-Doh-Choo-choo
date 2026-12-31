@@ -1,9 +1,9 @@
 [
   {
-    "artifactPath": "artifacts/sha256/41/41aea5ef1919e292db3a3b961c9bf509da65a430bd07a5da6a49ce6058e1cad4.html",
+    "artifactPath": "artifacts/sha256/19/19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079.html",
     "byteLength": 99078,
     "finalUrl": "https://labs.scale.com/leaderboard/agentic-co",
-    "id": "sha256:41aea5ef1919e292db3a3b961c9bf509da65a430bd07a5da6a49ce6058e1cad4",
+    "id": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
     "mediaType": "text/html",
     "metadata": {
       "captureScope": "complete HTML with Next RSC leaderboard entries",
@@ -82,9 +82,9 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://labs.scale.com/leaderboard/agentic-co",
-    "retrievedAt": "2026-12-29T11:55:45.551Z",
+    "retrievedAt": "2026-12-31T14:13:35.548Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:41aea5ef1919e292db3a3b961c9bf509da65a430bd07a5da6a49ce6058e1cad4",
+    "sha256": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
     "sourceId": "scale-agentic-co"
   }
 ]

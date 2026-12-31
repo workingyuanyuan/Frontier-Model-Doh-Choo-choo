@@ -10,7 +10,7 @@
     },
     "method": "DOM",
     "requestUrl": "https://arcprize.org/leaderboard",
-    "retrievedAt": "2026-12-29T11:55:13.383Z",
+    "retrievedAt": "2026-12-31T14:23:09.515Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:296a377fcc5e89364bb712b66254221ae3fb573f5872c6dcabd377a0a53dbcae",
     "sourceId": "arc-prize"
@@ -27,7 +27,7 @@
     },
     "method": "API_RESPONSE",
     "requestUrl": "https://arcprize.org/media/data/datasets.json",
-    "retrievedAt": "2026-12-29T11:55:13.383Z",
+    "retrievedAt": "2026-12-31T14:23:09.515Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:3f546dc48e753018129ec500496c275f480a100cc6c2eb72986e30b6dd872ad6",
     "sourceId": "arc-prize"
@@ -47,7 +47,7 @@
     },
     "method": "API_RESPONSE",
     "requestUrl": "https://arcprize.org/media/data/evaluations.json",
-    "retrievedAt": "2026-12-29T11:55:13.383Z",
+    "retrievedAt": "2026-12-31T14:23:09.515Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:1bf5df7df95e1c99b87d1e6d71884d151e81cb92ccc7c5466a1f7583d378ead3",
     "sourceId": "arc-prize"
@@ -65,7 +65,7 @@
     },
     "method": "API_RESPONSE",
     "requestUrl": "https://arcprize.org/media/data/models.json",
-    "retrievedAt": "2026-12-29T11:55:13.383Z",
+    "retrievedAt": "2026-12-31T14:23:09.515Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:7ec1928db9e57b0366b5042e75edab9d429a4c8da55154d7adf38bcb5c82f289",
     "sourceId": "arc-prize"

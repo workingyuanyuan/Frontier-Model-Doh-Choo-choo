@@ -136,7 +136,8 @@ const BENCHMARK_DISPLAY_NAMES: Record<string, string> = {
   ifbench: 'IFBench',
   automationbench: 'AutomationBench 1.0',
   'automationbench-1-5': 'AutomationBench 1.5',
-  'agents-last-exam': "Agents' Last Exam",
+  'agents-last-exam': "Agents' Last Exam 1.1",
+  'agents-last-exam-1-5': "Agents' Last Exam 1.5",
 };
 
 export const getSourceDisplayName = (sourceId: string): string => {

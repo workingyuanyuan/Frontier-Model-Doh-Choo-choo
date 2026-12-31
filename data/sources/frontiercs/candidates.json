@@ -5,7 +5,7 @@
     "benchmarkVersion": "2",
     "evidenceIds": [
       "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
-      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+      "sha256:8388f3c419c5b7b82ffc731dac466ad5a7d736ad27149fb94aa054782017fe01"
     ],
     "exclusionReason": null,
     "id": "frontiercs:frontiercs-2:astra",
@@ -22,7 +22,7 @@
       "rawName": "GPT-6 Astra"
     },
     "normalizedScore": 45.833333333333336,
-    "observedAt": "2026-12-29T11:55:28.483Z",
+    "observedAt": "2026-12-31T14:13:11.535Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -62,7 +62,7 @@
     "benchmarkVersion": "2",
     "evidenceIds": [
       "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
-      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+      "sha256:8388f3c419c5b7b82ffc731dac466ad5a7d736ad27149fb94aa054782017fe01"
     ],
     "exclusionReason": null,
     "id": "frontiercs:frontiercs-2:astra62",
@@ -79,7 +79,7 @@
       "rawName": "GPT-6.2 Astra"
     },
     "normalizedScore": 66.66666666666667,
-    "observedAt": "2026-12-29T11:55:28.483Z",
+    "observedAt": "2026-12-31T14:13:11.535Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -119,7 +119,7 @@
     "benchmarkVersion": "2",
     "evidenceIds": [
       "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
-      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+      "sha256:8388f3c419c5b7b82ffc731dac466ad5a7d736ad27149fb94aa054782017fe01"
     ],
     "exclusionReason": null,
     "id": "frontiercs:frontiercs-2:astra63",
@@ -136,7 +136,7 @@
       "rawName": "GPT-6.3 Astra"
     },
     "normalizedScore": 70.83333333333333,
-    "observedAt": "2026-12-29T11:55:28.483Z",
+    "observedAt": "2026-12-31T14:13:11.535Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -176,7 +176,7 @@
     "benchmarkVersion": "2",
     "evidenceIds": [
       "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
-      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+      "sha256:8388f3c419c5b7b82ffc731dac466ad5a7d736ad27149fb94aa054782017fe01"
     ],
     "exclusionReason": null,
     "id": "frontiercs:frontiercs-2:carbon",
@@ -193,7 +193,7 @@
       "rawName": "Gemini 4 Carbon"
     },
     "normalizedScore": 54.166666666666664,
-    "observedAt": "2026-12-29T11:55:28.483Z",
+    "observedAt": "2026-12-31T14:13:11.535Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -233,7 +233,7 @@
     "benchmarkVersion": "2",
     "evidenceIds": [
       "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
-      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+      "sha256:8388f3c419c5b7b82ffc731dac466ad5a7d736ad27149fb94aa054782017fe01"
     ],
     "exclusionReason": null,
     "id": "frontiercs:frontiercs-2:ds",
@@ -250,7 +250,7 @@
       "rawName": "DeepSeek V4.1 Flash"
     },
     "normalizedScore": 12.5,
-    "observedAt": "2026-12-29T11:55:28.483Z",
+    "observedAt": "2026-12-31T14:13:11.535Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -290,7 +290,7 @@
     "benchmarkVersion": "2",
     "evidenceIds": [
       "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
-      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+      "sha256:8388f3c419c5b7b82ffc731dac466ad5a7d736ad27149fb94aa054782017fe01"
     ],
     "exclusionReason": null,
     "id": "frontiercs:frontiercs-2:ds1017",
@@ -307,7 +307,7 @@
       "rawName": "DeepSeek V4.1 Flash 1017"
     },
     "normalizedScore": 14.583333333333334,
-    "observedAt": "2026-12-29T11:55:28.483Z",
+    "observedAt": "2026-12-31T14:13:11.535Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -347,7 +347,7 @@
     "benchmarkVersion": "2",
     "evidenceIds": [
       "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
-      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+      "sha256:8388f3c419c5b7b82ffc731dac466ad5a7d736ad27149fb94aa054782017fe01"
     ],
     "exclusionReason": null,
     "id": "frontiercs:frontiercs-2:ds1214",
@@ -364,7 +364,7 @@
       "rawName": "DeepSeek V4.1 Flash 1214"
     },
     "normalizedScore": 45.833333333333336,
-    "observedAt": "2026-12-29T11:55:28.483Z",
+    "observedAt": "2026-12-31T14:13:11.535Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -404,7 +404,7 @@
     "benchmarkVersion": "2",
     "evidenceIds": [
       "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
-      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+      "sha256:8388f3c419c5b7b82ffc731dac466ad5a7d736ad27149fb94aa054782017fe01"
     ],
     "exclusionReason": null,
     "id": "frontiercs:frontiercs-2:fable",
@@ -421,7 +421,7 @@
       "rawName": "Claude Fable 5.1"
     },
     "normalizedScore": 35.416666666666664,
-    "observedAt": "2026-12-29T11:55:28.483Z",
+    "observedAt": "2026-12-31T14:13:11.535Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -461,7 +461,7 @@
     "benchmarkVersion": "2",
     "evidenceIds": [
       "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
-      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+      "sha256:8388f3c419c5b7b82ffc731dac466ad5a7d736ad27149fb94aa054782017fe01"
     ],
     "exclusionReason": null,
     "id": "frontiercs:frontiercs-2:fable52",
@@ -478,7 +478,7 @@
       "rawName": "Claude Fable 5.2"
     },
     "normalizedScore": 66.66666666666667,
-    "observedAt": "2026-12-29T11:55:28.483Z",
+    "observedAt": "2026-12-31T14:13:11.535Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -518,7 +518,7 @@
     "benchmarkVersion": "2",
     "evidenceIds": [
       "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
-      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+      "sha256:8388f3c419c5b7b82ffc731dac466ad5a7d736ad27149fb94aa054782017fe01"
     ],
     "exclusionReason": null,
     "id": "frontiercs:frontiercs-2:gemini-agy",
@@ -535,7 +535,7 @@
       "rawName": "Gemini 4 Argon"
     },
     "normalizedScore": 54.166666666666664,
-    "observedAt": "2026-12-29T11:55:28.483Z",
+    "observedAt": "2026-12-31T14:13:11.535Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -575,7 +575,7 @@
     "benchmarkVersion": "2",
     "evidenceIds": [
       "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
-      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+      "sha256:8388f3c419c5b7b82ffc731dac466ad5a7d736ad27149fb94aa054782017fe01"
     ],
     "exclusionReason": null,
     "id": "frontiercs:frontiercs-2:glm",
@@ -592,7 +592,7 @@
       "rawName": "GLM 5.3"
     },
     "normalizedScore": 22.916666666666668,
-    "observedAt": "2026-12-29T11:55:28.483Z",
+    "observedAt": "2026-12-31T14:13:11.535Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -632,7 +632,7 @@
     "benchmarkVersion": "2",
     "evidenceIds": [
       "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
-      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+      "sha256:8388f3c419c5b7b82ffc731dac466ad5a7d736ad27149fb94aa054782017fe01"
     ],
     "exclusionReason": null,
     "id": "frontiercs:frontiercs-2:glmf",
@@ -649,7 +649,7 @@
       "rawName": "GLM 5.3 Flash"
     },
     "normalizedScore": 12.5,
-    "observedAt": "2026-12-29T11:55:28.483Z",
+    "observedAt": "2026-12-31T14:13:11.535Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -689,7 +689,7 @@
     "benchmarkVersion": "2",
     "evidenceIds": [
       "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
-      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+      "sha256:8388f3c419c5b7b82ffc731dac466ad5a7d736ad27149fb94aa054782017fe01"
     ],
     "exclusionReason": null,
     "id": "frontiercs:frontiercs-2:happy-llama",
@@ -706,7 +706,7 @@
       "rawName": "MiniMax M4"
     },
     "normalizedScore": 50,
-    "observedAt": "2026-12-29T11:55:28.483Z",
+    "observedAt": "2026-12-31T14:13:11.535Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -746,7 +746,7 @@
     "benchmarkVersion": "2",
     "evidenceIds": [
       "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
-      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+      "sha256:8388f3c419c5b7b82ffc731dac466ad5a7d736ad27149fb94aa054782017fe01"
     ],
     "exclusionReason": null,
     "id": "frontiercs:frontiercs-2:helium-agy",
@@ -763,7 +763,7 @@
       "rawName": "Gemini Helium"
     },
     "normalizedScore": 47.916666666666664,
-    "observedAt": "2026-12-29T11:55:28.483Z",
+    "observedAt": "2026-12-31T14:13:11.535Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -803,7 +803,7 @@
     "benchmarkVersion": "2",
     "evidenceIds": [
       "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
-      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+      "sha256:8388f3c419c5b7b82ffc731dac466ad5a7d736ad27149fb94aa054782017fe01"
     ],
     "exclusionReason": null,
     "id": "frontiercs:frontiercs-2:hydrogen",
@@ -820,7 +820,7 @@
       "rawName": "Gemini 4 Hydrogen"
     },
     "normalizedScore": 37.5,
-    "observedAt": "2026-12-29T11:55:28.483Z",
+    "observedAt": "2026-12-31T14:13:11.535Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -860,7 +860,7 @@
     "benchmarkVersion": "2",
     "evidenceIds": [
       "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
-      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+      "sha256:8388f3c419c5b7b82ffc731dac466ad5a7d736ad27149fb94aa054782017fe01"
     ],
     "exclusionReason": null,
     "id": "frontiercs:frontiercs-2:inkling",
@@ -877,7 +877,7 @@
       "rawName": "Inkling 2 Small"
     },
     "normalizedScore": 8.333333333333334,
-    "observedAt": "2026-12-29T11:55:28.483Z",
+    "observedAt": "2026-12-31T14:13:11.535Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -917,7 +917,7 @@
     "benchmarkVersion": "2",
     "evidenceIds": [
       "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
-      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+      "sha256:8388f3c419c5b7b82ffc731dac466ad5a7d736ad27149fb94aa054782017fe01"
     ],
     "exclusionReason": null,
     "id": "frontiercs:frontiercs-2:k3",
@@ -934,7 +934,7 @@
       "rawName": "Kimi K3"
     },
     "normalizedScore": 20.833333333333332,
-    "observedAt": "2026-12-29T11:55:28.483Z",
+    "observedAt": "2026-12-31T14:13:11.535Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -974,7 +974,7 @@
     "benchmarkVersion": "2",
     "evidenceIds": [
       "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
-      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+      "sha256:8388f3c419c5b7b82ffc731dac466ad5a7d736ad27149fb94aa054782017fe01"
     ],
     "exclusionReason": null,
     "id": "frontiercs:frontiercs-2:k31",
@@ -991,7 +991,7 @@
       "rawName": "Kimi K3.1 Pro"
     },
     "normalizedScore": 20.833333333333332,
-    "observedAt": "2026-12-29T11:55:28.483Z",
+    "observedAt": "2026-12-31T14:13:11.535Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -1031,7 +1031,7 @@
     "benchmarkVersion": "2",
     "evidenceIds": [
       "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
-      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+      "sha256:8388f3c419c5b7b82ffc731dac466ad5a7d736ad27149fb94aa054782017fe01"
     ],
     "exclusionReason": null,
     "id": "frontiercs:frontiercs-2:minimax",
@@ -1048,7 +1048,7 @@
       "rawName": "MiniMax-M3.1-Flash"
     },
     "normalizedScore": 8.333333333333334,
-    "observedAt": "2026-12-29T11:55:28.483Z",
+    "observedAt": "2026-12-31T14:13:11.535Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -1088,7 +1088,7 @@
     "benchmarkVersion": "2",
     "evidenceIds": [
       "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
-      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+      "sha256:8388f3c419c5b7b82ffc731dac466ad5a7d736ad27149fb94aa054782017fe01"
     ],
     "exclusionReason": null,
     "id": "frontiercs:frontiercs-2:muse",
@@ -1105,7 +1105,7 @@
       "rawName": "Muse Spark 1.3"
     },
     "normalizedScore": 12.5,
-    "observedAt": "2026-12-29T11:55:28.483Z",
+    "observedAt": "2026-12-31T14:13:11.535Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -1145,7 +1145,7 @@
     "benchmarkVersion": "2",
     "evidenceIds": [
       "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
-      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+      "sha256:8388f3c419c5b7b82ffc731dac466ad5a7d736ad27149fb94aa054782017fe01"
     ],
     "exclusionReason": null,
     "id": "frontiercs:frontiercs-2:neon-agy",
@@ -1162,7 +1162,7 @@
       "rawName": "Gemini 4 Neon"
     },
     "normalizedScore": 56.25,
-    "observedAt": "2026-12-29T11:55:28.483Z",
+    "observedAt": "2026-12-31T14:13:11.535Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -1202,7 +1202,7 @@
     "benchmarkVersion": "2",
     "evidenceIds": [
       "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
-      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+      "sha256:8388f3c419c5b7b82ffc731dac466ad5a7d736ad27149fb94aa054782017fe01"
     ],
     "exclusionReason": null,
     "id": "frontiercs:frontiercs-2:opus",
@@ -1219,7 +1219,7 @@
       "rawName": "Claude Opus 5.5"
     },
     "normalizedScore": 58.333333333333336,
-    "observedAt": "2026-12-29T11:55:28.483Z",
+    "observedAt": "2026-12-31T14:13:11.535Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -1259,7 +1259,7 @@
     "benchmarkVersion": "2",
     "evidenceIds": [
       "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
-      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+      "sha256:8388f3c419c5b7b82ffc731dac466ad5a7d736ad27149fb94aa054782017fe01"
     ],
     "exclusionReason": null,
     "id": "frontiercs:frontiercs-2:qwen",
@@ -1276,7 +1276,7 @@
       "rawName": "Qwen 3.8 Max"
     },
     "normalizedScore": 10.416666666666666,
-    "observedAt": "2026-12-29T11:55:28.483Z",
+    "observedAt": "2026-12-31T14:13:11.535Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -1316,7 +1316,7 @@
     "benchmarkVersion": "2",
     "evidenceIds": [
       "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
-      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+      "sha256:8388f3c419c5b7b82ffc731dac466ad5a7d736ad27149fb94aa054782017fe01"
     ],
     "exclusionReason": null,
     "id": "frontiercs:frontiercs-2:qwen4-max",
@@ -1333,7 +1333,7 @@
       "rawName": "Qwen4-max"
     },
     "normalizedScore": 45.833333333333336,
-    "observedAt": "2026-12-29T11:55:28.483Z",
+    "observedAt": "2026-12-31T14:13:11.535Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -1373,7 +1373,7 @@
     "benchmarkVersion": "2",
     "evidenceIds": [
       "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
-      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+      "sha256:8388f3c419c5b7b82ffc731dac466ad5a7d736ad27149fb94aa054782017fe01"
     ],
     "exclusionReason": null,
     "id": "frontiercs:frontiercs-2:sol",
@@ -1390,7 +1390,7 @@
       "rawName": "GPT-6.1 Sol"
     },
     "normalizedScore": 37.5,
-    "observedAt": "2026-12-29T11:55:28.483Z",
+    "observedAt": "2026-12-31T14:13:11.535Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -1430,7 +1430,7 @@
     "benchmarkVersion": "2",
     "evidenceIds": [
       "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
-      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+      "sha256:8388f3c419c5b7b82ffc731dac466ad5a7d736ad27149fb94aa054782017fe01"
     ],
     "exclusionReason": null,
     "id": "frontiercs:frontiercs-2:sol62",
@@ -1447,7 +1447,7 @@
       "rawName": "GPT-6.2 Sol"
     },
     "normalizedScore": 54.166666666666664,
-    "observedAt": "2026-12-29T11:55:28.483Z",
+    "observedAt": "2026-12-31T14:13:11.535Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -1487,7 +1487,7 @@
     "benchmarkVersion": "2",
     "evidenceIds": [
       "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
-      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+      "sha256:8388f3c419c5b7b82ffc731dac466ad5a7d736ad27149fb94aa054782017fe01"
     ],
     "exclusionReason": null,
     "id": "frontiercs:frontiercs-2:sonnet55",
@@ -1504,7 +1504,7 @@
       "rawName": "Claude Sonnet 5.5"
     },
     "normalizedScore": 50,
-    "observedAt": "2026-12-29T11:55:28.483Z",
+    "observedAt": "2026-12-31T14:13:11.535Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -1544,7 +1544,7 @@
     "benchmarkVersion": "2",
     "evidenceIds": [
       "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
-      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+      "sha256:8388f3c419c5b7b82ffc731dac466ad5a7d736ad27149fb94aa054782017fe01"
     ],
     "exclusionReason": null,
     "id": "frontiercs:frontiercs-2:step",
@@ -1561,7 +1561,7 @@
       "rawName": "Step 5 Preview"
     },
     "normalizedScore": 10.416666666666666,
-    "observedAt": "2026-12-29T11:55:28.483Z",
+    "observedAt": "2026-12-31T14:13:11.535Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -1601,7 +1601,7 @@
     "benchmarkVersion": "2",
     "evidenceIds": [
       "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
-      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+      "sha256:8388f3c419c5b7b82ffc731dac466ad5a7d736ad27149fb94aa054782017fe01"
     ],
     "exclusionReason": null,
     "id": "frontiercs:frontiercs-2:step5",
@@ -1618,7 +1618,7 @@
       "rawName": "Step 5"
     },
     "normalizedScore": 25,
-    "observedAt": "2026-12-29T11:55:28.483Z",
+    "observedAt": "2026-12-31T14:13:11.535Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -1658,7 +1658,7 @@
     "benchmarkVersion": "2",
     "evidenceIds": [
       "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
-      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+      "sha256:8388f3c419c5b7b82ffc731dac466ad5a7d736ad27149fb94aa054782017fe01"
     ],
     "exclusionReason": null,
     "id": "frontiercs:frontiercs-2:terra",
@@ -1675,7 +1675,7 @@
       "rawName": "GPT-6.1 Terra"
     },
     "normalizedScore": 39.583333333333336,
-    "observedAt": "2026-12-29T11:55:28.483Z",
+    "observedAt": "2026-12-31T14:13:11.535Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -1715,7 +1715,7 @@
     "benchmarkVersion": "2",
     "evidenceIds": [
       "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
-      "sha256:7de9873666548c94c24586613770d28cbc596ff61d01ad4da806c703a5edf3b4"
+      "sha256:8388f3c419c5b7b82ffc731dac466ad5a7d736ad27149fb94aa054782017fe01"
     ],
     "exclusionReason": null,
     "id": "frontiercs:frontiercs-2:wonder",
@@ -1732,7 +1732,7 @@
       "rawName": "Muse Wonder 1.0"
     },
     "normalizedScore": 22.916666666666668,
-    "observedAt": "2026-12-29T11:55:28.483Z",
+    "observedAt": "2026-12-31T14:13:11.535Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,

@@ -11,7 +11,7 @@
     },
     "method": "EMBEDDED_JSON",
     "requestUrl": "https://website-bench.com/",
-    "retrievedAt": "2026-12-29T11:55:41.321Z",
+    "retrievedAt": "2026-12-31T14:13:18.961Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:80622da99176522b2d6f69577ba6a71f986d7f2267524b0cfab91e5cb72aaeec",
     "sourceId": "websitebench"
@@ -27,7 +27,7 @@
     },
     "method": "DOM",
     "requestUrl": "https://arxiv.org/html/2612.39766v1",
-    "retrievedAt": "2026-12-29T11:55:41.321Z",
+    "retrievedAt": "2026-12-31T14:13:18.961Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:188a6f2c6b2983f4064fd62423a1cae0d934987f73cec27907e4cd28be74af8e",
     "sourceId": "websitebench"

@@ -620,11 +620,14 @@ export const COST_SOURCE_SCORE_BASES: Readonly<
     field: 'normalized',
     inclusion: 'INCLUDED',
   },
+  // The snapshot holds ALE 1.1 and 1.5 costs. The chart pairs 1.1 only until the
+  // user decides to switch, as for FrontierCode 2.0 and AutomationBench 1.5.
   'agents-last-exam': {
     benchmarkId: 'agents-last-exam',
     basis: 'AGENTS_LAST_EXAM',
     field: 'normalized',
     inclusion: 'INCLUDED',
+    costBenchmarkId: 'agents-last-exam',
   },
   // LiveBench has no pairable score, and this null is the disclosure rather
   // than an omission (spec 6.3). Its cost is `cost_per_successful_task`, filed

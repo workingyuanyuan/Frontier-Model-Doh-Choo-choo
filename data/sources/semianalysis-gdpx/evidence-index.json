@@ -1,9 +1,9 @@
 [
   {
-    "artifactPath": "artifacts/sha256/c3/c376b02a1329004f4e23068989ce82dffe6dc43c86cc4b142487459f86c2caab.html",
+    "artifactPath": "artifacts/sha256/a9/a9e0b610374558a9e41a5b0b716ca87da79cf8313a07fc6cd8bf6ad29e261f58.html",
     "byteLength": 243722,
     "finalUrl": "https://gdpx.semianalysis.com/",
-    "id": "sha256:c376b02a1329004f4e23068989ce82dffe6dc43c86cc4b142487459f86c2caab",
+    "id": "sha256:a9e0b610374558a9e41a5b0b716ca87da79cf8313a07fc6cd8bf6ad29e261f58",
     "mediaType": "text/html",
     "metadata": {
       "captureScope": "complete server-rendered GDPx leaderboard page",
@@ -11,9 +11,9 @@
     },
     "method": "DOM",
     "requestUrl": "https://gdpx.semianalysis.com/",
-    "retrievedAt": "2026-12-29T11:55:48.599Z",
+    "retrievedAt": "2026-12-31T14:13:41.932Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:c376b02a1329004f4e23068989ce82dffe6dc43c86cc4b142487459f86c2caab",
+    "sha256": "sha256:a9e0b610374558a9e41a5b0b716ca87da79cf8313a07fc6cd8bf6ad29e261f58",
     "sourceId": "semianalysis-gdpx"
   },
   {
@@ -27,7 +27,7 @@
     },
     "method": "EMBEDDED_JSON",
     "requestUrl": "https://gdpx.semianalysis.com/_next/static/immutable/chunks/18g40s42788vk.js",
-    "retrievedAt": "2026-12-29T11:55:48.599Z",
+    "retrievedAt": "2026-12-31T14:13:41.932Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b",
     "sourceId": "semianalysis-gdpx"

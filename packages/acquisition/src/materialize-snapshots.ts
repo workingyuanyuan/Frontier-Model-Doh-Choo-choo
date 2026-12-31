@@ -128,10 +128,13 @@ import { materializeZapier, ZAPIER_PAGE_URL } from './zapier-materializer.js';
 import {
   ALE_API_FEATURE,
   ALE_PAGE_URL,
+  ALE_V11_PAGE_URL,
   aleApiUrl,
+  extractAleLeaderboardBundleUrls,
   materializeAle,
-  parseAlePageVersion,
+  parseAleV11Page,
 } from './ale-materializer.js';
+import { materializeAleV15 } from './ale-v15-materializer.js';
 import { rebuildFrontierCodeFromEvidence } from './frontier-code-materializer.js';
 import {
   CandidateResultSchema,
@@ -793,8 +796,8 @@ function rebuildSnapshots(
             materializedCosts = result.costs;
             customReportText = result.validationReport;
           } else if (src.id === 'agents-last-exam') {
-            const page = evidenceFor(ALE_PAGE_URL);
-            const version = parseAlePageVersion(evidenceText(page));
+            const page = evidenceFor(ALE_V11_PAGE_URL);
+            const version = parseAleV11Page(evidenceText(page));
             // Same evidence the online refresh requires: the official API URL
             // and a captured page bundle that confirms the endpoint.
             const api = evidenceList.find(
@@ -804,9 +807,14 @@ function rebuildSnapshots(
             );
             if (!api)
               throw new Error(`Missing ALE v${version} leaderboard evidence`);
+            const legacyBundleUrls = extractAleLeaderboardBundleUrls(
+              evidenceText(page),
+              ALE_V11_PAGE_URL,
+            );
             const bundle = evidenceList.find(
               (record) =>
                 record.mediaType === 'text/javascript' &&
+                legacyBundleUrls.includes(record.requestUrl) &&
                 evidenceText(record).includes(ALE_API_FEATURE),
             );
             if (!bundle)
@@ -818,9 +826,26 @@ function rebuildSnapshots(
               observedAt: api.retrievedAt,
               version,
             });
-            candidates = result.candidates;
-            materializedCosts = result.costs;
-            customReportText = result.validationReport;
+            const currentPage = evidenceFor(ALE_PAGE_URL);
+            const currentHtml = evidenceText(currentPage);
+            const currentBundleUrls = extractAleLeaderboardBundleUrls(
+              currentHtml,
+              ALE_PAGE_URL,
+            );
+            if (currentBundleUrls.length !== 1)
+              throw new Error(
+                `Expected one ALE v1.5 page bundle; found ${currentBundleUrls.length}`,
+              );
+            const currentBundle = evidenceFor(currentBundleUrls[0]!);
+            const current = materializeAleV15(evidenceText(currentBundle), {
+              pageHtml: currentHtml,
+              pageEvidenceId: currentPage.id,
+              bundleEvidenceId: currentBundle.id,
+              observedAt: currentPage.retrievedAt,
+            });
+            candidates = [...result.candidates, ...current.candidates];
+            materializedCosts = [...result.costs, ...current.costs];
+            customReportText = `${result.validationReport.trimEnd()}\n\n${current.validationReport}`;
           } else if (src.id === 'artificial-analysis') {
             // Same carry-forward as the online refresh, against the saved
             // snapshot: rows this capture observed always win.

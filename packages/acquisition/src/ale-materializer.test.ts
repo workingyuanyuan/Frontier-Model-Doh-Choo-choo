@@ -2,10 +2,13 @@ import { describe, expect, it } from 'vitest';
 
 import {
   ALE_MULTIPLE_HARNESS_REASON,
+  ALE_PAGE_URL,
+  ALE_V11_PAGE_URL,
   aleApiUrl,
   extractAleLeaderboardBundleUrls,
   materializeAle,
   parseAlePageVersion,
+  parseAleV11Page,
 } from './ale-materializer.js';
 
 // Synthetic board: names resolve through the catalog, numbers are invented.
@@ -138,15 +141,22 @@ describe("Agents' Last Exam page contract", () => {
       parseAlePageVersion(html.replace('\\"v9.9\\"', '\\"v9.8\\"')),
     ).toThrow(/several versions/);
     expect(() => parseAlePageVersion('<p>Leaderboard</p>')).toThrow();
+    expect(
+      parseAlePageVersion(html.replace('ALE v9.9', 'ALE v9.9 · Legacy')),
+    ).toBe('9.9');
+    expect(() => parseAleV11Page(html)).toThrow(/found 9\.9/);
+    expect(parseAleV11Page(html.replaceAll('9.9', '1.1'))).toBe('1.1');
   });
 
-  it('discovers the leaderboard bundle from the HTML', () => {
-    expect(
-      extractAleLeaderboardBundleUrls(
-        '<script src="/_next/static/chunks/app/leaderboard/page-x1.js"></script><script src="/_next/static/chunks/main-y.js"></script>',
-      ),
-    ).toEqual([
-      'https://agents-last-exam.org/_next/static/chunks/app/leaderboard/page-x1.js',
+  it("discovers only the page's own bundle from the HTML", () => {
+    const html =
+      '<script src="/_next/static/chunks/app/leaderboard/page-x1.js"></script><script src="/_next/static/chunks/app/leaderboard/v1.1/page-x2.js"></script><script src="/_next/static/chunks/main-y.js"></script>';
+    const chunks = 'https://agents-last-exam.org/_next/static/chunks/app';
+    expect(extractAleLeaderboardBundleUrls(html, ALE_PAGE_URL)).toEqual([
+      `${chunks}/leaderboard/page-x1.js`,
+    ]);
+    expect(extractAleLeaderboardBundleUrls(html, ALE_V11_PAGE_URL)).toEqual([
+      `${chunks}/leaderboard/v1.1/page-x2.js`,
     ]);
   });
 });

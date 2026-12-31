@@ -4,224 +4,8 @@
     "benchmarkId": "deeprsi-v1-1",
     "benchmarkVersion": "v1.1",
     "evidenceIds": [
-      "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
-      "sha256:874b4b6df228779219da72a953c6e44ea4e58c7aff322bb9531d9fd0d2c772f6"
-    ],
-    "exclusionReason": null,
-    "id": "aa-deeprsi:deeprsi-v1-1:claude-opus-5-6-max-default-fallback",
-    "inclusion": "INCLUDED",
-    "metric": {
-      "higherIsBetter": true,
-      "id": "elo-win-probability",
-      "name": "Elo（本站估算對起始程式碼的預期勝率）",
-      "unit": "Elo"
-    },
-    "model": {
-      "canonicalModelId": "anthropic-claude-opus-5-6",
-      "profileId": "anthropic-claude-opus-5-6-max-aa-deeprsi",
-      "rawName": "Claude Opus 5.6 (Max, Default Fallback)"
-    },
-    "normalizedScore": 99.65965226315828,
-    "observedAt": "2026-12-29T11:55:51.839Z",
-    "profile": {
-      "attempts": 1,
-      "contextWindowTokens": null,
-      "effort": "max",
-      "harness": "Stirrup",
-      "quantization": null,
-      "thinking": "reasoning",
-      "tools": null
-    },
-    "provenance": {
-      "model.canonicalModelId": {
-        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
-        "locator": "initialModels[0].release.name",
-        "method": "NEXT_RSC"
-      },
-      "model.rawName": {
-        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
-        "locator": "initialModels[0].name",
-        "method": "NEXT_RSC"
-      },
-      "profile.effort": {
-        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
-        "locator": "initialModels[0].effort.slug",
-        "method": "NEXT_RSC"
-      },
-      "profile.thinking": {
-        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
-        "locator": "initialModels[0].isReasoning",
-        "method": "NEXT_RSC"
-      },
-      "rawScore": {
-        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
-        "locator": "initialModels[0].score",
-        "method": "NEXT_RSC"
-      },
-      "visibleElo": {
-        "evidenceId": "sha256:874b4b6df228779219da72a953c6e44ea4e58c7aff322bb9531d9fd0d2c772f6",
-        "locator": "#deeprsi-leaderboard headline bar chart rows[0].elo (rounded)",
-        "method": "DOM"
-      }
-    },
-    "rawScore": 1986.63860015586,
-    "schemaVersion": "candidate-result-v1",
-    "sourceId": "aa-deeprsi",
-    "sourcePublishedAt": null,
-    "sourceRole": "INDEPENDENT",
-    "sourceUrl": "https://artificialanalysis.ai/evaluations/deeprsi"
-  },
-  {
-    "acquisitionStatus": "PARTIAL_SOURCE",
-    "benchmarkId": "deeprsi-v1-1",
-    "benchmarkVersion": "v1.1",
-    "evidenceIds": [
-      "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
-      "sha256:874b4b6df228779219da72a953c6e44ea4e58c7aff322bb9531d9fd0d2c772f6"
-    ],
-    "exclusionReason": null,
-    "id": "aa-deeprsi:deeprsi-v1-1:gpt-6-3-astra-max",
-    "inclusion": "INCLUDED",
-    "metric": {
-      "higherIsBetter": true,
-      "id": "elo-win-probability",
-      "name": "Elo（本站估算對起始程式碼的預期勝率）",
-      "unit": "Elo"
-    },
-    "model": {
-      "canonicalModelId": "openai-gpt-6-3-astra",
-      "profileId": "openai-gpt-6-3-astra-max-aa-deeprsi",
-      "rawName": "GPT-6.3 Astra (Max)"
-    },
-    "normalizedScore": 98.97504545251402,
-    "observedAt": "2026-12-29T11:55:51.839Z",
-    "profile": {
-      "attempts": 1,
-      "contextWindowTokens": null,
-      "effort": "max",
-      "harness": "Stirrup",
-      "quantization": null,
-      "thinking": "reasoning",
-      "tools": null
-    },
-    "provenance": {
-      "model.canonicalModelId": {
-        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
-        "locator": "initialModels[1].release.name",
-        "method": "NEXT_RSC"
-      },
-      "model.rawName": {
-        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
-        "locator": "initialModels[1].name",
-        "method": "NEXT_RSC"
-      },
-      "profile.effort": {
-        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
-        "locator": "initialModels[1].effort.slug",
-        "method": "NEXT_RSC"
-      },
-      "profile.thinking": {
-        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
-        "locator": "initialModels[1].isReasoning",
-        "method": "NEXT_RSC"
-      },
-      "rawScore": {
-        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
-        "locator": "initialModels[1].score",
-        "method": "NEXT_RSC"
-      },
-      "visibleElo": {
-        "evidenceId": "sha256:874b4b6df228779219da72a953c6e44ea4e58c7aff322bb9531d9fd0d2c772f6",
-        "locator": "#deeprsi-leaderboard headline bar chart rows[1].elo (rounded)",
-        "method": "DOM"
-      }
-    },
-    "rawScore": 1793.92844128782,
-    "schemaVersion": "candidate-result-v1",
-    "sourceId": "aa-deeprsi",
-    "sourcePublishedAt": null,
-    "sourceRole": "INDEPENDENT",
-    "sourceUrl": "https://artificialanalysis.ai/evaluations/deeprsi"
-  },
-  {
-    "acquisitionStatus": "PARTIAL_SOURCE",
-    "benchmarkId": "deeprsi-v1-1",
-    "benchmarkVersion": "v1.1",
-    "evidenceIds": [
-      "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
-      "sha256:874b4b6df228779219da72a953c6e44ea4e58c7aff322bb9531d9fd0d2c772f6"
-    ],
-    "exclusionReason": null,
-    "id": "aa-deeprsi:deeprsi-v1-1:claude-opus-5-5-max-default-fallback",
-    "inclusion": "INCLUDED",
-    "metric": {
-      "higherIsBetter": true,
-      "id": "elo-win-probability",
-      "name": "Elo（本站估算對起始程式碼的預期勝率）",
-      "unit": "Elo"
-    },
-    "model": {
-      "canonicalModelId": "anthropic-claude-opus-5-5",
-      "profileId": "anthropic-claude-opus-5-5-max-aa-deeprsi",
-      "rawName": "Claude Opus 5.5 (Max, Default Fallback)"
-    },
-    "normalizedScore": 98.18820849417502,
-    "observedAt": "2026-12-29T11:55:51.839Z",
-    "profile": {
-      "attempts": 1,
-      "contextWindowTokens": null,
-      "effort": "max",
-      "harness": "Stirrup",
-      "quantization": null,
-      "thinking": "reasoning",
-      "tools": null
-    },
-    "provenance": {
-      "model.canonicalModelId": {
-        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
-        "locator": "initialModels[2].release.name",
-        "method": "NEXT_RSC"
-      },
-      "model.rawName": {
-        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
-        "locator": "initialModels[2].name",
-        "method": "NEXT_RSC"
-      },
-      "profile.effort": {
-        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
-        "locator": "initialModels[2].effort.slug",
-        "method": "NEXT_RSC"
-      },
-      "profile.thinking": {
-        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
-        "locator": "initialModels[2].isReasoning",
-        "method": "NEXT_RSC"
-      },
-      "rawScore": {
-        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
-        "locator": "initialModels[2].score",
-        "method": "NEXT_RSC"
-      },
-      "visibleElo": {
-        "evidenceId": "sha256:874b4b6df228779219da72a953c6e44ea4e58c7aff322bb9531d9fd0d2c772f6",
-        "locator": "#deeprsi-leaderboard headline bar chart rows[2].elo (rounded)",
-        "method": "DOM"
-      }
-    },
-    "rawScore": 1693.58044675518,
-    "schemaVersion": "candidate-result-v1",
-    "sourceId": "aa-deeprsi",
-    "sourcePublishedAt": null,
-    "sourceRole": "INDEPENDENT",
-    "sourceUrl": "https://artificialanalysis.ai/evaluations/deeprsi"
-  },
-  {
-    "acquisitionStatus": "PARTIAL_SOURCE",
-    "benchmarkId": "deeprsi-v1-1",
-    "benchmarkVersion": "v1.1",
-    "evidenceIds": [
-      "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
-      "sha256:874b4b6df228779219da72a953c6e44ea4e58c7aff322bb9531d9fd0d2c772f6"
+      "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
+      "sha256:d83f6f30996da7c4d9b4b4e58ef0a5e19e9e1b3e5bac1c4d39aef12ed6774fe2"
     ],
     "exclusionReason": null,
     "id": "aa-deeprsi:deeprsi-v1-1:claude-fable-5-2-max-default-fallback",
@@ -238,7 +22,7 @@
       "rawName": "Claude Fable 5.2 (Max, Default Fallback)"
     },
     "normalizedScore": 98.15453295676129,
-    "observedAt": "2026-12-29T11:55:51.839Z",
+    "observedAt": "2026-12-31T14:13:45.324Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -250,32 +34,32 @@
     },
     "provenance": {
       "model.canonicalModelId": {
-        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
+        "evidenceId": "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
         "locator": "initialModels[3].release.name",
         "method": "NEXT_RSC"
       },
       "model.rawName": {
-        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
+        "evidenceId": "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
         "locator": "initialModels[3].name",
         "method": "NEXT_RSC"
       },
       "profile.effort": {
-        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
+        "evidenceId": "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
         "locator": "initialModels[3].effort.slug",
         "method": "NEXT_RSC"
       },
       "profile.thinking": {
-        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
+        "evidenceId": "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
         "locator": "initialModels[3].isReasoning",
         "method": "NEXT_RSC"
       },
       "rawScore": {
-        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
+        "evidenceId": "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
         "locator": "initialModels[3].score",
         "method": "NEXT_RSC"
       },
       "visibleElo": {
-        "evidenceId": "sha256:874b4b6df228779219da72a953c6e44ea4e58c7aff322bb9531d9fd0d2c772f6",
+        "evidenceId": "sha256:d83f6f30996da7c4d9b4b4e58ef0a5e19e9e1b3e5bac1c4d39aef12ed6774fe2",
         "locator": "#deeprsi-leaderboard headline bar chart rows[3].elo (rounded)",
         "method": "DOM"
       }
@@ -292,11 +76,11 @@
     "benchmarkId": "deeprsi-v1-1",
     "benchmarkVersion": "v1.1",
     "evidenceIds": [
-      "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
-      "sha256:874b4b6df228779219da72a953c6e44ea4e58c7aff322bb9531d9fd0d2c772f6"
+      "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
+      "sha256:d83f6f30996da7c4d9b4b4e58ef0a5e19e9e1b3e5bac1c4d39aef12ed6774fe2"
     ],
     "exclusionReason": null,
-    "id": "aa-deeprsi:deeprsi-v1-1:gemini-4-carbon-high",
+    "id": "aa-deeprsi:deeprsi-v1-1:claude-opus-5-5-max-default-fallback",
     "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
@@ -305,156 +89,12 @@
       "unit": "Elo"
     },
     "model": {
-      "canonicalModelId": "google-gemini-4-carbon",
-      "profileId": "google-gemini-4-carbon-high-aa-deeprsi",
-      "rawName": "Gemini 4 Carbon (High)"
+      "canonicalModelId": "anthropic-claude-opus-5-5",
+      "profileId": "anthropic-claude-opus-5-5-max-aa-deeprsi",
+      "rawName": "Claude Opus 5.5 (Max, Default Fallback)"
     },
-    "normalizedScore": 97.6660801427883,
-    "observedAt": "2026-12-29T11:55:51.839Z",
-    "profile": {
-      "attempts": 1,
-      "contextWindowTokens": null,
-      "effort": "high",
-      "harness": "Stirrup",
-      "quantization": null,
-      "thinking": "reasoning",
-      "tools": null
-    },
-    "provenance": {
-      "model.canonicalModelId": {
-        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
-        "locator": "initialModels[4].release.name",
-        "method": "NEXT_RSC"
-      },
-      "model.rawName": {
-        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
-        "locator": "initialModels[4].name",
-        "method": "NEXT_RSC"
-      },
-      "profile.effort": {
-        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
-        "locator": "initialModels[4].effort.slug",
-        "method": "NEXT_RSC"
-      },
-      "profile.thinking": {
-        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
-        "locator": "initialModels[4].isReasoning",
-        "method": "NEXT_RSC"
-      },
-      "rawScore": {
-        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
-        "locator": "initialModels[4].score",
-        "method": "NEXT_RSC"
-      },
-      "visibleElo": {
-        "evidenceId": "sha256:874b4b6df228779219da72a953c6e44ea4e58c7aff322bb9531d9fd0d2c772f6",
-        "locator": "#deeprsi-leaderboard headline bar chart rows[4].elo (rounded)",
-        "method": "DOM"
-      }
-    },
-    "rawScore": 1648.66312739574,
-    "schemaVersion": "candidate-result-v1",
-    "sourceId": "aa-deeprsi",
-    "sourcePublishedAt": null,
-    "sourceRole": "INDEPENDENT",
-    "sourceUrl": "https://artificialanalysis.ai/evaluations/deeprsi"
-  },
-  {
-    "acquisitionStatus": "PARTIAL_SOURCE",
-    "benchmarkId": "deeprsi-v1-1",
-    "benchmarkVersion": "v1.1",
-    "evidenceIds": [
-      "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
-      "sha256:874b4b6df228779219da72a953c6e44ea4e58c7aff322bb9531d9fd0d2c772f6"
-    ],
-    "exclusionReason": null,
-    "id": "aa-deeprsi:deeprsi-v1-1:gemini-4-neon-xhigh",
-    "inclusion": "INCLUDED",
-    "metric": {
-      "higherIsBetter": true,
-      "id": "elo-win-probability",
-      "name": "Elo（本站估算對起始程式碼的預期勝率）",
-      "unit": "Elo"
-    },
-    "model": {
-      "canonicalModelId": "google-gemini-4-neon",
-      "profileId": "google-gemini-4-neon-xhigh-aa-deeprsi",
-      "rawName": "Gemini 4 Neon (Xhigh)"
-    },
-    "normalizedScore": 97.58172778925012,
-    "observedAt": "2026-12-29T11:55:51.839Z",
-    "profile": {
-      "attempts": 1,
-      "contextWindowTokens": null,
-      "effort": "xhigh",
-      "harness": "Stirrup",
-      "quantization": null,
-      "thinking": "reasoning",
-      "tools": null
-    },
-    "provenance": {
-      "model.canonicalModelId": {
-        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
-        "locator": "initialModels[5].release.name",
-        "method": "NEXT_RSC"
-      },
-      "model.rawName": {
-        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
-        "locator": "initialModels[5].name",
-        "method": "NEXT_RSC"
-      },
-      "profile.effort": {
-        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
-        "locator": "initialModels[5].effort.slug",
-        "method": "NEXT_RSC"
-      },
-      "profile.thinking": {
-        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
-        "locator": "initialModels[5].isReasoning",
-        "method": "NEXT_RSC"
-      },
-      "rawScore": {
-        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
-        "locator": "initialModels[5].score",
-        "method": "NEXT_RSC"
-      },
-      "visibleElo": {
-        "evidenceId": "sha256:874b4b6df228779219da72a953c6e44ea4e58c7aff322bb9531d9fd0d2c772f6",
-        "locator": "#deeprsi-leaderboard headline bar chart rows[5].elo (rounded)",
-        "method": "DOM"
-      }
-    },
-    "rawScore": 1642.34532729195,
-    "schemaVersion": "candidate-result-v1",
-    "sourceId": "aa-deeprsi",
-    "sourcePublishedAt": null,
-    "sourceRole": "INDEPENDENT",
-    "sourceUrl": "https://artificialanalysis.ai/evaluations/deeprsi"
-  },
-  {
-    "acquisitionStatus": "PARTIAL_SOURCE",
-    "benchmarkId": "deeprsi-v1-1",
-    "benchmarkVersion": "v1.1",
-    "evidenceIds": [
-      "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
-      "sha256:874b4b6df228779219da72a953c6e44ea4e58c7aff322bb9531d9fd0d2c772f6"
-    ],
-    "exclusionReason": null,
-    "id": "aa-deeprsi:deeprsi-v1-1:gpt-6-2-sol-max",
-    "inclusion": "INCLUDED",
-    "metric": {
-      "higherIsBetter": true,
-      "id": "elo-win-probability",
-      "name": "Elo（本站估算對起始程式碼的預期勝率）",
-      "unit": "Elo"
-    },
-    "model": {
-      "canonicalModelId": "openai-gpt-6-2-sol",
-      "profileId": "openai-gpt-6-2-sol-max-aa-deeprsi",
-      "rawName": "GPT-6.2 Sol (Max)"
-    },
-    "normalizedScore": 96.38659046939256,
-    "observedAt": "2026-12-29T11:55:51.839Z",
+    "normalizedScore": 98.18820849417502,
+    "observedAt": "2026-12-31T14:13:45.324Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -466,37 +106,37 @@
     },
     "provenance": {
       "model.canonicalModelId": {
-        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
-        "locator": "initialModels[6].release.name",
+        "evidenceId": "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
+        "locator": "initialModels[2].release.name",
         "method": "NEXT_RSC"
       },
       "model.rawName": {
-        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
-        "locator": "initialModels[6].name",
+        "evidenceId": "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
+        "locator": "initialModels[2].name",
         "method": "NEXT_RSC"
       },
       "profile.effort": {
-        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
-        "locator": "initialModels[6].effort.slug",
+        "evidenceId": "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
+        "locator": "initialModels[2].effort.slug",
         "method": "NEXT_RSC"
       },
       "profile.thinking": {
-        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
-        "locator": "initialModels[6].isReasoning",
+        "evidenceId": "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
+        "locator": "initialModels[2].isReasoning",
         "method": "NEXT_RSC"
       },
       "rawScore": {
-        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
-        "locator": "initialModels[6].score",
+        "evidenceId": "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
+        "locator": "initialModels[2].score",
         "method": "NEXT_RSC"
       },
       "visibleElo": {
-        "evidenceId": "sha256:874b4b6df228779219da72a953c6e44ea4e58c7aff322bb9531d9fd0d2c772f6",
-        "locator": "#deeprsi-leaderboard headline bar chart rows[6].elo (rounded)",
+        "evidenceId": "sha256:d83f6f30996da7c4d9b4b4e58ef0a5e19e9e1b3e5bac1c4d39aef12ed6774fe2",
+        "locator": "#deeprsi-leaderboard headline bar chart rows[2].elo (rounded)",
         "method": "DOM"
       }
     },
-    "rawScore": 1570.43977292997,
+    "rawScore": 1693.58044675518,
     "schemaVersion": "candidate-result-v1",
     "sourceId": "aa-deeprsi",
     "sourcePublishedAt": null,
@@ -508,11 +148,11 @@
     "benchmarkId": "deeprsi-v1-1",
     "benchmarkVersion": "v1.1",
     "evidenceIds": [
-      "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
-      "sha256:874b4b6df228779219da72a953c6e44ea4e58c7aff322bb9531d9fd0d2c772f6"
+      "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
+      "sha256:d83f6f30996da7c4d9b4b4e58ef0a5e19e9e1b3e5bac1c4d39aef12ed6774fe2"
     ],
     "exclusionReason": null,
-    "id": "aa-deeprsi:deeprsi-v1-1:muse-wonder-full-max",
+    "id": "aa-deeprsi:deeprsi-v1-1:claude-opus-5-6-max-default-fallback",
     "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
@@ -521,12 +161,12 @@
       "unit": "Elo"
     },
     "model": {
-      "canonicalModelId": "meta-muse-wonder-full",
-      "profileId": "meta-muse-wonder-full-max-aa-deeprsi",
-      "rawName": "Muse Wonder Full (Max)"
+      "canonicalModelId": "anthropic-claude-opus-5-6",
+      "profileId": "anthropic-claude-opus-5-6-max-aa-deeprsi",
+      "rawName": "Claude Opus 5.6 (Max, Default Fallback)"
     },
-    "normalizedScore": 92.98647540917933,
-    "observedAt": "2026-12-29T11:55:51.839Z",
+    "normalizedScore": 99.65965226315828,
+    "observedAt": "2026-12-31T14:13:45.324Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -538,37 +178,37 @@
     },
     "provenance": {
       "model.canonicalModelId": {
-        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
-        "locator": "initialModels[7].release.name",
+        "evidenceId": "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
+        "locator": "initialModels[0].release.name",
         "method": "NEXT_RSC"
       },
       "model.rawName": {
-        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
-        "locator": "initialModels[7].name",
+        "evidenceId": "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
+        "locator": "initialModels[0].name",
         "method": "NEXT_RSC"
       },
       "profile.effort": {
-        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
-        "locator": "initialModels[7].effort.slug",
+        "evidenceId": "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
+        "locator": "initialModels[0].effort.slug",
         "method": "NEXT_RSC"
       },
       "profile.thinking": {
-        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
-        "locator": "initialModels[7].isReasoning",
+        "evidenceId": "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
+        "locator": "initialModels[0].isReasoning",
         "method": "NEXT_RSC"
       },
       "rawScore": {
-        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
-        "locator": "initialModels[7].score",
+        "evidenceId": "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
+        "locator": "initialModels[0].score",
         "method": "NEXT_RSC"
       },
       "visibleElo": {
-        "evidenceId": "sha256:874b4b6df228779219da72a953c6e44ea4e58c7aff322bb9531d9fd0d2c772f6",
-        "locator": "#deeprsi-leaderboard headline bar chart rows[7].elo (rounded)",
+        "evidenceId": "sha256:d83f6f30996da7c4d9b4b4e58ef0a5e19e9e1b3e5bac1c4d39aef12ed6774fe2",
+        "locator": "#deeprsi-leaderboard headline bar chart rows[0].elo (rounded)",
         "method": "DOM"
       }
     },
-    "rawScore": 1448.99338493077,
+    "rawScore": 1986.63860015586,
     "schemaVersion": "candidate-result-v1",
     "sourceId": "aa-deeprsi",
     "sourcePublishedAt": null,
@@ -580,80 +220,8 @@
     "benchmarkId": "deeprsi-v1-1",
     "benchmarkVersion": "v1.1",
     "evidenceIds": [
-      "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
-      "sha256:874b4b6df228779219da72a953c6e44ea4e58c7aff322bb9531d9fd0d2c772f6"
-    ],
-    "exclusionReason": null,
-    "id": "aa-deeprsi:deeprsi-v1-1:minimax-m4-max",
-    "inclusion": "INCLUDED",
-    "metric": {
-      "higherIsBetter": true,
-      "id": "elo-win-probability",
-      "name": "Elo（本站估算對起始程式碼的預期勝率）",
-      "unit": "Elo"
-    },
-    "model": {
-      "canonicalModelId": "minimax-minimax-m4",
-      "profileId": "minimax-minimax-m4-max-aa-deeprsi",
-      "rawName": "MiniMax-M4 (Max)"
-    },
-    "normalizedScore": 91.4531188184472,
-    "observedAt": "2026-12-29T11:55:51.839Z",
-    "profile": {
-      "attempts": 1,
-      "contextWindowTokens": null,
-      "effort": "max",
-      "harness": "Stirrup",
-      "quantization": null,
-      "thinking": "reasoning",
-      "tools": null
-    },
-    "provenance": {
-      "model.canonicalModelId": {
-        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
-        "locator": "initialModels[8].release.name",
-        "method": "NEXT_RSC"
-      },
-      "model.rawName": {
-        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
-        "locator": "initialModels[8].name",
-        "method": "NEXT_RSC"
-      },
-      "profile.effort": {
-        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
-        "locator": "initialModels[8].effort.slug",
-        "method": "NEXT_RSC"
-      },
-      "profile.thinking": {
-        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
-        "locator": "initialModels[8].isReasoning",
-        "method": "NEXT_RSC"
-      },
-      "rawScore": {
-        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
-        "locator": "initialModels[8].score",
-        "method": "NEXT_RSC"
-      },
-      "visibleElo": {
-        "evidenceId": "sha256:874b4b6df228779219da72a953c6e44ea4e58c7aff322bb9531d9fd0d2c772f6",
-        "locator": "#deeprsi-leaderboard headline bar chart rows[8].elo (rounded)",
-        "method": "DOM"
-      }
-    },
-    "rawScore": 1411.7563417284,
-    "schemaVersion": "candidate-result-v1",
-    "sourceId": "aa-deeprsi",
-    "sourcePublishedAt": null,
-    "sourceRole": "INDEPENDENT",
-    "sourceUrl": "https://artificialanalysis.ai/evaluations/deeprsi"
-  },
-  {
-    "acquisitionStatus": "PARTIAL_SOURCE",
-    "benchmarkId": "deeprsi-v1-1",
-    "benchmarkVersion": "v1.1",
-    "evidenceIds": [
-      "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
-      "sha256:874b4b6df228779219da72a953c6e44ea4e58c7aff322bb9531d9fd0d2c772f6"
+      "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
+      "sha256:d83f6f30996da7c4d9b4b4e58ef0a5e19e9e1b3e5bac1c4d39aef12ed6774fe2"
     ],
     "exclusionReason": null,
     "id": "aa-deeprsi:deeprsi-v1-1:deepseek-v4-1-flash-1214-max",
@@ -670,7 +238,7 @@
       "rawName": "DeepSeek V4.1 Flash 1214 (Max)"
     },
     "normalizedScore": 82.72664732410321,
-    "observedAt": "2026-12-29T11:55:51.839Z",
+    "observedAt": "2026-12-31T14:13:45.324Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -682,32 +250,32 @@
     },
     "provenance": {
       "model.canonicalModelId": {
-        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
+        "evidenceId": "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
         "locator": "initialModels[9].release.name",
         "method": "NEXT_RSC"
       },
       "model.rawName": {
-        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
+        "evidenceId": "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
         "locator": "initialModels[9].name",
         "method": "NEXT_RSC"
       },
       "profile.effort": {
-        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
+        "evidenceId": "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
         "locator": "initialModels[9].effort.slug",
         "method": "NEXT_RSC"
       },
       "profile.thinking": {
-        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
+        "evidenceId": "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
         "locator": "initialModels[9].isReasoning",
         "method": "NEXT_RSC"
       },
       "rawScore": {
-        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
+        "evidenceId": "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
         "locator": "initialModels[9].score",
         "method": "NEXT_RSC"
       },
       "visibleElo": {
-        "evidenceId": "sha256:874b4b6df228779219da72a953c6e44ea4e58c7aff322bb9531d9fd0d2c772f6",
+        "evidenceId": "sha256:d83f6f30996da7c4d9b4b4e58ef0a5e19e9e1b3e5bac1c4d39aef12ed6774fe2",
         "locator": "#deeprsi-leaderboard headline bar chart rows[9].elo (rounded)",
         "method": "DOM"
       }
@@ -724,8 +292,296 @@
     "benchmarkId": "deeprsi-v1-1",
     "benchmarkVersion": "v1.1",
     "evidenceIds": [
-      "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
-      "sha256:874b4b6df228779219da72a953c6e44ea4e58c7aff322bb9531d9fd0d2c772f6"
+      "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
+      "sha256:d83f6f30996da7c4d9b4b4e58ef0a5e19e9e1b3e5bac1c4d39aef12ed6774fe2"
+    ],
+    "exclusionReason": null,
+    "id": "aa-deeprsi:deeprsi-v1-1:gemini-4-carbon-high",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "elo-win-probability",
+      "name": "Elo（本站估算對起始程式碼的預期勝率）",
+      "unit": "Elo"
+    },
+    "model": {
+      "canonicalModelId": "google-gemini-4-carbon",
+      "profileId": "google-gemini-4-carbon-high-aa-deeprsi",
+      "rawName": "Gemini 4 Carbon (High)"
+    },
+    "normalizedScore": 97.6660801427883,
+    "observedAt": "2026-12-31T14:13:45.324Z",
+    "profile": {
+      "attempts": 1,
+      "contextWindowTokens": null,
+      "effort": "high",
+      "harness": "Stirrup",
+      "quantization": null,
+      "thinking": "reasoning",
+      "tools": null
+    },
+    "provenance": {
+      "model.canonicalModelId": {
+        "evidenceId": "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
+        "locator": "initialModels[4].release.name",
+        "method": "NEXT_RSC"
+      },
+      "model.rawName": {
+        "evidenceId": "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
+        "locator": "initialModels[4].name",
+        "method": "NEXT_RSC"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
+        "locator": "initialModels[4].effort.slug",
+        "method": "NEXT_RSC"
+      },
+      "profile.thinking": {
+        "evidenceId": "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
+        "locator": "initialModels[4].isReasoning",
+        "method": "NEXT_RSC"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
+        "locator": "initialModels[4].score",
+        "method": "NEXT_RSC"
+      },
+      "visibleElo": {
+        "evidenceId": "sha256:d83f6f30996da7c4d9b4b4e58ef0a5e19e9e1b3e5bac1c4d39aef12ed6774fe2",
+        "locator": "#deeprsi-leaderboard headline bar chart rows[4].elo (rounded)",
+        "method": "DOM"
+      }
+    },
+    "rawScore": 1648.66312739574,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "aa-deeprsi",
+    "sourcePublishedAt": null,
+    "sourceRole": "INDEPENDENT",
+    "sourceUrl": "https://artificialanalysis.ai/evaluations/deeprsi"
+  },
+  {
+    "acquisitionStatus": "PARTIAL_SOURCE",
+    "benchmarkId": "deeprsi-v1-1",
+    "benchmarkVersion": "v1.1",
+    "evidenceIds": [
+      "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
+      "sha256:d83f6f30996da7c4d9b4b4e58ef0a5e19e9e1b3e5bac1c4d39aef12ed6774fe2"
+    ],
+    "exclusionReason": null,
+    "id": "aa-deeprsi:deeprsi-v1-1:gemini-4-neon-xhigh",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "elo-win-probability",
+      "name": "Elo（本站估算對起始程式碼的預期勝率）",
+      "unit": "Elo"
+    },
+    "model": {
+      "canonicalModelId": "google-gemini-4-neon",
+      "profileId": "google-gemini-4-neon-xhigh-aa-deeprsi",
+      "rawName": "Gemini 4 Neon (Xhigh)"
+    },
+    "normalizedScore": 97.58172778925012,
+    "observedAt": "2026-12-31T14:13:45.324Z",
+    "profile": {
+      "attempts": 1,
+      "contextWindowTokens": null,
+      "effort": "xhigh",
+      "harness": "Stirrup",
+      "quantization": null,
+      "thinking": "reasoning",
+      "tools": null
+    },
+    "provenance": {
+      "model.canonicalModelId": {
+        "evidenceId": "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
+        "locator": "initialModels[5].release.name",
+        "method": "NEXT_RSC"
+      },
+      "model.rawName": {
+        "evidenceId": "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
+        "locator": "initialModels[5].name",
+        "method": "NEXT_RSC"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
+        "locator": "initialModels[5].effort.slug",
+        "method": "NEXT_RSC"
+      },
+      "profile.thinking": {
+        "evidenceId": "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
+        "locator": "initialModels[5].isReasoning",
+        "method": "NEXT_RSC"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
+        "locator": "initialModels[5].score",
+        "method": "NEXT_RSC"
+      },
+      "visibleElo": {
+        "evidenceId": "sha256:d83f6f30996da7c4d9b4b4e58ef0a5e19e9e1b3e5bac1c4d39aef12ed6774fe2",
+        "locator": "#deeprsi-leaderboard headline bar chart rows[5].elo (rounded)",
+        "method": "DOM"
+      }
+    },
+    "rawScore": 1642.34532729195,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "aa-deeprsi",
+    "sourcePublishedAt": null,
+    "sourceRole": "INDEPENDENT",
+    "sourceUrl": "https://artificialanalysis.ai/evaluations/deeprsi"
+  },
+  {
+    "acquisitionStatus": "PARTIAL_SOURCE",
+    "benchmarkId": "deeprsi-v1-1",
+    "benchmarkVersion": "v1.1",
+    "evidenceIds": [
+      "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
+      "sha256:d83f6f30996da7c4d9b4b4e58ef0a5e19e9e1b3e5bac1c4d39aef12ed6774fe2"
+    ],
+    "exclusionReason": null,
+    "id": "aa-deeprsi:deeprsi-v1-1:gpt-6-2-sol-max",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "elo-win-probability",
+      "name": "Elo（本站估算對起始程式碼的預期勝率）",
+      "unit": "Elo"
+    },
+    "model": {
+      "canonicalModelId": "openai-gpt-6-2-sol",
+      "profileId": "openai-gpt-6-2-sol-max-aa-deeprsi",
+      "rawName": "GPT-6.2 Sol (Max)"
+    },
+    "normalizedScore": 96.38659046939256,
+    "observedAt": "2026-12-31T14:13:45.324Z",
+    "profile": {
+      "attempts": 1,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Stirrup",
+      "quantization": null,
+      "thinking": "reasoning",
+      "tools": null
+    },
+    "provenance": {
+      "model.canonicalModelId": {
+        "evidenceId": "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
+        "locator": "initialModels[6].release.name",
+        "method": "NEXT_RSC"
+      },
+      "model.rawName": {
+        "evidenceId": "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
+        "locator": "initialModels[6].name",
+        "method": "NEXT_RSC"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
+        "locator": "initialModels[6].effort.slug",
+        "method": "NEXT_RSC"
+      },
+      "profile.thinking": {
+        "evidenceId": "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
+        "locator": "initialModels[6].isReasoning",
+        "method": "NEXT_RSC"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
+        "locator": "initialModels[6].score",
+        "method": "NEXT_RSC"
+      },
+      "visibleElo": {
+        "evidenceId": "sha256:d83f6f30996da7c4d9b4b4e58ef0a5e19e9e1b3e5bac1c4d39aef12ed6774fe2",
+        "locator": "#deeprsi-leaderboard headline bar chart rows[6].elo (rounded)",
+        "method": "DOM"
+      }
+    },
+    "rawScore": 1570.43977292997,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "aa-deeprsi",
+    "sourcePublishedAt": null,
+    "sourceRole": "INDEPENDENT",
+    "sourceUrl": "https://artificialanalysis.ai/evaluations/deeprsi"
+  },
+  {
+    "acquisitionStatus": "PARTIAL_SOURCE",
+    "benchmarkId": "deeprsi-v1-1",
+    "benchmarkVersion": "v1.1",
+    "evidenceIds": [
+      "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
+      "sha256:d83f6f30996da7c4d9b4b4e58ef0a5e19e9e1b3e5bac1c4d39aef12ed6774fe2"
+    ],
+    "exclusionReason": null,
+    "id": "aa-deeprsi:deeprsi-v1-1:gpt-6-3-astra-max",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "elo-win-probability",
+      "name": "Elo（本站估算對起始程式碼的預期勝率）",
+      "unit": "Elo"
+    },
+    "model": {
+      "canonicalModelId": "openai-gpt-6-3-astra",
+      "profileId": "openai-gpt-6-3-astra-max-aa-deeprsi",
+      "rawName": "GPT-6.3 Astra (Max)"
+    },
+    "normalizedScore": 98.97504545251402,
+    "observedAt": "2026-12-31T14:13:45.324Z",
+    "profile": {
+      "attempts": 1,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Stirrup",
+      "quantization": null,
+      "thinking": "reasoning",
+      "tools": null
+    },
+    "provenance": {
+      "model.canonicalModelId": {
+        "evidenceId": "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
+        "locator": "initialModels[1].release.name",
+        "method": "NEXT_RSC"
+      },
+      "model.rawName": {
+        "evidenceId": "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
+        "locator": "initialModels[1].name",
+        "method": "NEXT_RSC"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
+        "locator": "initialModels[1].effort.slug",
+        "method": "NEXT_RSC"
+      },
+      "profile.thinking": {
+        "evidenceId": "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
+        "locator": "initialModels[1].isReasoning",
+        "method": "NEXT_RSC"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
+        "locator": "initialModels[1].score",
+        "method": "NEXT_RSC"
+      },
+      "visibleElo": {
+        "evidenceId": "sha256:d83f6f30996da7c4d9b4b4e58ef0a5e19e9e1b3e5bac1c4d39aef12ed6774fe2",
+        "locator": "#deeprsi-leaderboard headline bar chart rows[1].elo (rounded)",
+        "method": "DOM"
+      }
+    },
+    "rawScore": 1793.92844128782,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "aa-deeprsi",
+    "sourcePublishedAt": null,
+    "sourceRole": "INDEPENDENT",
+    "sourceUrl": "https://artificialanalysis.ai/evaluations/deeprsi"
+  },
+  {
+    "acquisitionStatus": "PARTIAL_SOURCE",
+    "benchmarkId": "deeprsi-v1-1",
+    "benchmarkVersion": "v1.1",
+    "evidenceIds": [
+      "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
+      "sha256:d83f6f30996da7c4d9b4b4e58ef0a5e19e9e1b3e5bac1c4d39aef12ed6774fe2"
     ],
     "exclusionReason": null,
     "id": "aa-deeprsi:deeprsi-v1-1:kimi-k3-1-pro-max",
@@ -742,7 +598,7 @@
       "rawName": "Kimi K3.1 Pro (Max)"
     },
     "normalizedScore": 80.89088866970009,
-    "observedAt": "2026-12-29T11:55:51.839Z",
+    "observedAt": "2026-12-31T14:13:45.324Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -754,37 +610,181 @@
     },
     "provenance": {
       "model.canonicalModelId": {
-        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
+        "evidenceId": "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
         "locator": "initialModels[10].release.name",
         "method": "NEXT_RSC"
       },
       "model.rawName": {
-        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
+        "evidenceId": "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
         "locator": "initialModels[10].name",
         "method": "NEXT_RSC"
       },
       "profile.effort": {
-        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
+        "evidenceId": "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
         "locator": "initialModels[10].effort.slug",
         "method": "NEXT_RSC"
       },
       "profile.thinking": {
-        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
+        "evidenceId": "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
         "locator": "initialModels[10].isReasoning",
         "method": "NEXT_RSC"
       },
       "rawScore": {
-        "evidenceId": "sha256:ae0617b57afe67c62d6eb31482d1e4a4d774d1c4d260475b6b350ef730bdfa25",
+        "evidenceId": "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
         "locator": "initialModels[10].score",
         "method": "NEXT_RSC"
       },
       "visibleElo": {
-        "evidenceId": "sha256:874b4b6df228779219da72a953c6e44ea4e58c7aff322bb9531d9fd0d2c772f6",
+        "evidenceId": "sha256:d83f6f30996da7c4d9b4b4e58ef0a5e19e9e1b3e5bac1c4d39aef12ed6774fe2",
         "locator": "#deeprsi-leaderboard headline bar chart rows[10].elo (rounded)",
         "method": "DOM"
       }
     },
     "rawScore": 1250.66364638626,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "aa-deeprsi",
+    "sourcePublishedAt": null,
+    "sourceRole": "INDEPENDENT",
+    "sourceUrl": "https://artificialanalysis.ai/evaluations/deeprsi"
+  },
+  {
+    "acquisitionStatus": "PARTIAL_SOURCE",
+    "benchmarkId": "deeprsi-v1-1",
+    "benchmarkVersion": "v1.1",
+    "evidenceIds": [
+      "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
+      "sha256:d83f6f30996da7c4d9b4b4e58ef0a5e19e9e1b3e5bac1c4d39aef12ed6774fe2"
+    ],
+    "exclusionReason": null,
+    "id": "aa-deeprsi:deeprsi-v1-1:minimax-m4-max",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "elo-win-probability",
+      "name": "Elo（本站估算對起始程式碼的預期勝率）",
+      "unit": "Elo"
+    },
+    "model": {
+      "canonicalModelId": "minimax-minimax-m4",
+      "profileId": "minimax-minimax-m4-max-aa-deeprsi",
+      "rawName": "MiniMax-M4 (Max)"
+    },
+    "normalizedScore": 91.4531188184472,
+    "observedAt": "2026-12-31T14:13:45.324Z",
+    "profile": {
+      "attempts": 1,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Stirrup",
+      "quantization": null,
+      "thinking": "reasoning",
+      "tools": null
+    },
+    "provenance": {
+      "model.canonicalModelId": {
+        "evidenceId": "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
+        "locator": "initialModels[8].release.name",
+        "method": "NEXT_RSC"
+      },
+      "model.rawName": {
+        "evidenceId": "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
+        "locator": "initialModels[8].name",
+        "method": "NEXT_RSC"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
+        "locator": "initialModels[8].effort.slug",
+        "method": "NEXT_RSC"
+      },
+      "profile.thinking": {
+        "evidenceId": "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
+        "locator": "initialModels[8].isReasoning",
+        "method": "NEXT_RSC"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
+        "locator": "initialModels[8].score",
+        "method": "NEXT_RSC"
+      },
+      "visibleElo": {
+        "evidenceId": "sha256:d83f6f30996da7c4d9b4b4e58ef0a5e19e9e1b3e5bac1c4d39aef12ed6774fe2",
+        "locator": "#deeprsi-leaderboard headline bar chart rows[8].elo (rounded)",
+        "method": "DOM"
+      }
+    },
+    "rawScore": 1411.7563417284,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "aa-deeprsi",
+    "sourcePublishedAt": null,
+    "sourceRole": "INDEPENDENT",
+    "sourceUrl": "https://artificialanalysis.ai/evaluations/deeprsi"
+  },
+  {
+    "acquisitionStatus": "PARTIAL_SOURCE",
+    "benchmarkId": "deeprsi-v1-1",
+    "benchmarkVersion": "v1.1",
+    "evidenceIds": [
+      "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
+      "sha256:d83f6f30996da7c4d9b4b4e58ef0a5e19e9e1b3e5bac1c4d39aef12ed6774fe2"
+    ],
+    "exclusionReason": null,
+    "id": "aa-deeprsi:deeprsi-v1-1:muse-wonder-full-max",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "elo-win-probability",
+      "name": "Elo（本站估算對起始程式碼的預期勝率）",
+      "unit": "Elo"
+    },
+    "model": {
+      "canonicalModelId": "meta-muse-wonder-full",
+      "profileId": "meta-muse-wonder-full-max-aa-deeprsi",
+      "rawName": "Muse Wonder Full (Max)"
+    },
+    "normalizedScore": 92.98647540917933,
+    "observedAt": "2026-12-31T14:13:45.324Z",
+    "profile": {
+      "attempts": 1,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Stirrup",
+      "quantization": null,
+      "thinking": "reasoning",
+      "tools": null
+    },
+    "provenance": {
+      "model.canonicalModelId": {
+        "evidenceId": "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
+        "locator": "initialModels[7].release.name",
+        "method": "NEXT_RSC"
+      },
+      "model.rawName": {
+        "evidenceId": "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
+        "locator": "initialModels[7].name",
+        "method": "NEXT_RSC"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
+        "locator": "initialModels[7].effort.slug",
+        "method": "NEXT_RSC"
+      },
+      "profile.thinking": {
+        "evidenceId": "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
+        "locator": "initialModels[7].isReasoning",
+        "method": "NEXT_RSC"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e",
+        "locator": "initialModels[7].score",
+        "method": "NEXT_RSC"
+      },
+      "visibleElo": {
+        "evidenceId": "sha256:d83f6f30996da7c4d9b4b4e58ef0a5e19e9e1b3e5bac1c4d39aef12ed6774fe2",
+        "locator": "#deeprsi-leaderboard headline bar chart rows[7].elo (rounded)",
+        "method": "DOM"
+      }
+    },
+    "rawScore": 1448.99338493077,
     "schemaVersion": "candidate-result-v1",
     "sourceId": "aa-deeprsi",
     "sourcePublishedAt": null,

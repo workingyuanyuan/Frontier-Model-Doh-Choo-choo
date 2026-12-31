@@ -1,6 +1,6 @@
 {
   "catalog": null,
-  "checkedAt": "2026-12-29T11:55:25.787Z",
+  "checkedAt": "2026-12-31T14:30:48.880Z",
   "evidence": null,
   "schemaVersion": "source-monitor-state-v1",
   "snapshot": {
@@ -100,11 +100,58 @@
           "qwen-4"
         ],
         "rows": 46,
-        "sourceUrls": ["https://agents-last-exam.org/leaderboard"],
+        "sourceUrls": ["https://agents-last-exam.org/leaderboard/v1.1"],
         "versions": ["1.1"]
+      },
+      {
+        "id": "agents-last-exam-1-5",
+        "includedRetainedRows": 0,
+        "includedRows": 17,
+        "metrics": ["average-score:percent:true"],
+        "models": [
+          "anthropic-claude-opus-5-6",
+          "deepseek-deepseek-v4-1-flash-1214",
+          "meta-muse-wonder-full",
+          "minimax-minimax-m4",
+          "moonshot-kimi-k3-1-pro",
+          "openai-gpt-6-2-sol",
+          "openai-gpt-6-3-astra"
+        ],
+        "profiles": [
+          "[\"Claude Opus 5.6\",\"high\",null,\"claude_code\",true,null,null,null]",
+          "[\"Claude Opus 5.6\",\"max\",null,\"claude_code\",true,null,null,null]",
+          "[\"DeepSeek V4.1 Flash (1214)\",\"high\",null,\"codex\",true,null,null,null]",
+          "[\"GLM-5.3\",\"high\",null,\"codex\",true,null,null,null]",
+          "[\"GPT-6.2 Sol\",\"high\",null,\"codex\",true,null,null,null]",
+          "[\"GPT-6.2 Sol\",\"low\",null,\"codex\",true,null,null,null]",
+          "[\"GPT-6.2 Sol\",\"max\",null,\"codex\",true,null,null,null]",
+          "[\"GPT-6.2 Sol\",\"medium\",null,\"codex\",true,null,null,null]",
+          "[\"GPT-6.2 Sol\",\"xhigh\",null,\"codex\",true,null,null,null]",
+          "[\"GPT-6.3 Astra\",\"high\",null,\"codex\",true,null,null,null]",
+          "[\"GPT-6.3 Astra\",\"low\",null,\"codex\",true,null,null,null]",
+          "[\"GPT-6.3 Astra\",\"max\",null,\"codex\",true,null,null,null]",
+          "[\"GPT-6.3 Astra\",\"medium\",null,\"codex\",true,null,null,null]",
+          "[\"GPT-6.3 Astra\",\"xhigh\",null,\"codex\",true,null,null,null]",
+          "[\"Kimi K3.1 Pro\",\"high\",null,\"kimi_code\",true,null,null,null]",
+          "[\"MiniMax M4\",\"max\",null,\"claude_code\",true,null,null,null]",
+          "[\"Muse Wonder Full 1.0\",\"high\",null,\"muse_code\",true,null,null,null]"
+        ],
+        "rawLabels": [
+          "Claude Opus 5.6",
+          "DeepSeek V4.1 Flash (1214)",
+          "GLM-5.3",
+          "GPT-6.2 Sol",
+          "GPT-6.3 Astra",
+          "Kimi K3.1 Pro",
+          "MiniMax M4",
+          "Muse Wonder Full 1.0"
+        ],
+        "rows": 17,
+        "sourceUrls": ["https://agents-last-exam.org/leaderboard"],
+        "versions": ["1.5"]
       }
     ],
-    "observedAt": "2026-12-29T11:55:21.734Z",
+    "observedAt": "2026-12-31T14:30:47.649Z",
     "sourceId": "agents-last-exam"
   }
 }

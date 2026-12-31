@@ -1,39 +1,45 @@
 {
   "accessMethods": ["API_RESPONSE", "DOM", "EMBEDDED_JSON"],
   "baseUrl": "https://agents-last-exam.org",
-  "benchmarkIds": ["agents-last-exam"],
+  "benchmarkIds": ["agents-last-exam", "agents-last-exam-1-5"],
   "completeness": {
-    "expectedCountMethod": "Read the version from the page header and leaderboard version prop, confirm the page bundle fetches the versioned endpoint, then parse every overall row and require the linux and windows platform rows of each configuration to add up to its passes and tasks.",
+    "expectedCountMethod": "v1.5: parse every row of the JSON literal in the current page bundle and match each server-rendered row. v1.1: read the version from the page header and leaderboard version prop, confirm the page bundle fetches the versioned endpoint, then parse every overall row and require the linux and windows platform rows of each configuration to add up to its passes and tasks.",
     "pagination": null,
     "visibleComparisonRequired": false
   },
   "displayName": "Agents' Last Exam official leaderboard",
   "fallbackMethods": ["DOM", "VISUAL"],
   "fieldMapping": {
-    "resultsUpdatedAt": "sourcePublishedAt",
+    "resultsUpdatedAt": "sourcePublishedAt (v1.1)",
     "rows[].avgScore": "rawScore and normalizedScore (× 100)",
     "rows[].harness": "profile.harness",
     "rows[].harnessVariant": "profile.effort (reasoning-<effort>)",
     "rows[].model": "model.rawName",
     "rows[].passRate": "provenance only (diagnostic)",
-    "rows[].totalCostUsd / rows[].tasks": "CostRecord.cost (USD per task)"
+    "rows[].totalCostUsd / rows[].tasks": "CostRecord.cost (USD per task)",
+    "v1.5 avgCostUsd": "CostRecord.cost (USD per task)",
+    "v1.5 pass90": "provenance only (diagnostic)",
+    "v1.5 score": "rawScore and normalizedScore (× 100)"
   },
-  "lastVerifiedAt": "2026-12-29T11:55:21.734Z",
+  "lastVerifiedAt": "2026-12-31T14:30:47.649Z",
   "notes": [
+    "ALE v1.5, the current board since 2026-12-30: 17 scored rows. The organizer states v1.1 and v1.5 scores are not comparable, so v1.5 is agents-last-exam-1-5 and the archived v1.1 board keeps agents-last-exam.",
     "ALE v1.1; 46 rows; results updated 2026-12-17T01:14:34.563091Z; list cost rates as of 2026-11-17; task definitions commit 2e91edd3cd26baa35a38127c90c8e5241dfbe62f.",
     "Organizer: UC Berkeley RDI. Who executes each run (organizer or vendor submission) is not stated by the board or the repository README: unknown.",
     "The page is a client shell; its leaderboard bundle is discovered from the HTML and must fetch the versioned endpoint. Deployment hashes are never hard-coded.",
     "Score is avgScore × 100; passRate is diagnostic only. Cost is totalCostUsd / tasks at list prices.",
     "Rows that cover fewer tasks than the split are included and disclosed: claude-fable-5-2 / claude_code / reasoning-max: 113 of 122 tasks; gpt-5.6-sol / codex / reasoning-max: 121 of 122 tasks.",
     "A canonical model and effort published under more than one harness is excluded until reviewed.",
-    "Exact catalog identities only; 3 rows remain unresolved."
+    "Exact catalog identities only; 3 v1.1 and 1 v1.5 rows remain unresolved."
   ],
   "role": "ORGANIZER",
   "schemaVersion": "source-manifest-v1",
   "sourceId": "agents-last-exam",
   "targetUrls": [
     "https://agents-last-exam.org/leaderboard",
-    "https://agents-last-exam.org/_next/static/chunks/app/leaderboard/page-bcfc02d67ae90067.js",
+    "https://agents-last-exam.org/_next/static/chunks/app/leaderboard/page-2729d206b08131fb.js",
+    "https://agents-last-exam.org/leaderboard/v1.1",
+    "https://agents-last-exam.org/_next/static/chunks/app/leaderboard/v1.1/page-3d50b971f864b9d1.js",
     "https://agents-last-exam.org/api/demo/leaderboard/v1.1"
   ]
 }
