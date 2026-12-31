@@ -15,26 +15,31 @@ import {
 export const ALE_SOURCE_ID = 'agents-last-exam';
 export const ALE_BENCHMARK_ID = 'agents-last-exam';
 export const ALE_ORIGIN = 'https://agents-last-exam.org';
+/** The current board. Since 2026-12-30 it shows ALE v1.5 (ale-v15-materializer). */
 export const ALE_PAGE_URL = `${ALE_ORIGIN}/leaderboard`;
-/** The leaderboard page bundle fetches `${ALE_API_PATH}${version}`. */
+/** The archived v1.1 board, still served from the versioned data endpoint. */
+export const ALE_V11_PAGE_URL = `${ALE_PAGE_URL}/v1.1`;
+/** The v1.1 page bundle fetches `${ALE_API_PATH}${version}`. */
 const ALE_API_PATH = '/api/demo/leaderboard/';
 export const ALE_API_FEATURE = '/api/demo/leaderboard/${';
 export const ALE_MULTIPLE_HARNESS_REASON =
   'multiple harnesses publish this profile; not reviewed';
-const ALE_UNRECOGNISED_VARIANT_PREFIX = 'Unrecognised harness variant';
+export const ALE_UNRECOGNISED_VARIANT_PREFIX = 'Unrecognised harness variant';
 
 export const aleApiUrl = (version: string): string =>
   `${ALE_ORIGIN}${ALE_API_PATH}v${version}`;
 
 /**
  * The board version is read from the server-rendered page, never assumed: the
- * header eyebrow (`ALE v1.1`) and the version prop handed to the client
+ * header eyebrow (`ALE v1.1 · Legacy`) and the version prop handed to the client
  * leaderboard component must name exactly one version between them.
  */
 export function parseAlePageVersion(html: string): string {
   const eyebrow = [
-    ...html.matchAll(/>\s*ALE v(\d+(?:\.\d+)*)\s*</gu),
-    ...html.matchAll(/\\?"children\\?":\\?"ALE v(\d+(?:\.\d+)*)\\?"/gu),
+    ...html.matchAll(/>\s*ALE v(\d+(?:\.\d+)*)(?: · Legacy)?\s*</gu),
+    ...html.matchAll(
+      /\\?"children\\?":\\?"ALE v(\d+(?:\.\d+)*)(?: · Legacy)?\\?"/gu,
+    ),
   ].map((match) => match[1]!);
   const prop = [
     ...html.matchAll(/\\?"version\\?":\\?"v(\d+(?:\.\d+)*)\\?"/gu),
@@ -56,13 +61,27 @@ export function parseAlePageVersion(html: string): string {
   return [...versions][0]!;
 }
 
-/** Leaderboard page chunks, discovered from the HTML; hashes are never hard-coded. */
-export function extractAleLeaderboardBundleUrls(html: string): string[] {
+/** The archived page must stay v1.1: another version there needs review. */
+export function parseAleV11Page(html: string): string {
+  const version = parseAlePageVersion(html);
+  if (version !== '1.1') {
+    throw new Error(`Expected the archived ALE board v1.1; found ${version}`);
+  }
+  return version;
+}
+
+/** One page's own chunks, discovered from its HTML; hashes are never hard-coded. */
+export function extractAleLeaderboardBundleUrls(
+  html: string,
+  pageUrl: string,
+): string[] {
+  const prefix = `/app${new URL(pageUrl).pathname}/page-`;
   const urls = new Set<string>();
   for (const match of html.matchAll(/src="([^"]+)"/gu)) {
-    const raw = match[1]!;
-    if (!/\/app\/leaderboard\/page-[^/]*\.js$/u.test(raw)) continue;
-    urls.add(new URL(raw, ALE_PAGE_URL).href);
+    const url = new URL(match[1]!, pageUrl);
+    const chunk = url.pathname.split(prefix)[1];
+    if (chunk === undefined || !/^[^/]*\.js$/u.test(chunk)) continue;
+    urls.add(url.href);
   }
   return [...urls].toSorted((left, right) => left.localeCompare(right));
 }
@@ -346,14 +365,19 @@ export interface MaterializeAleResult {
   benchmarkCommit: string;
 }
 
-interface Entry {
-  row: AleRow;
+export interface AleEntry {
+  row: Pick<AleRow, 'harness' | 'harnessVariant'>;
   candidate: CandidateResult;
+  cost: CostRecord | null;
+}
+
+interface Entry extends AleEntry {
+  row: AleRow;
   cost: CostRecord;
 }
 
-const effortFor = (
-  row: AleRow,
+export const aleEffort = (
+  row: Pick<AleRow, 'harnessVariant'>,
 ): { effort: string | null; recognized: boolean } => {
   const match = /^reasoning-([a-z0-9_-]+)$/u.exec(row.harnessVariant);
   if (!match) return { effort: null, recognized: false };
@@ -368,14 +392,51 @@ const effortFor = (
     : { effort: null, recognized: false };
 };
 
-const exclude = (entry: Entry, reason: string): void => {
+const exclude = (entry: AleEntry, reason: string): void => {
   for (const record of [entry.candidate, entry.cost]) {
+    if (record === null) continue;
     record.inclusion = 'EXCLUDED';
     record.exclusionReason = record.exclusionReason
       ? `${record.exclusionReason} ${reason}`
       : reason;
   }
 };
+
+/**
+ * A canonical profile run under several harnesses has no reviewed choice
+ * between them, so none of those rows is used.
+ */
+export function excludeAleMultipleHarnesses(
+  entries: readonly AleEntry[],
+): void {
+  const byProfile = new Map<string, AleEntry[]>();
+  for (const entry of entries) {
+    const { canonicalModelId } = entry.candidate.model;
+    if (canonicalModelId === null) continue;
+    const key = JSON.stringify([
+      canonicalModelId,
+      entry.candidate.profile.effort ?? `raw:${entry.row.harnessVariant}`,
+    ]);
+    byProfile.set(key, [...(byProfile.get(key) ?? []), entry]);
+  }
+  for (const group of byProfile.values()) {
+    if (new Set(group.map(({ row }) => row.harness)).size > 1) {
+      for (const entry of group) exclude(entry, ALE_MULTIPLE_HARNESS_REASON);
+    }
+  }
+}
+
+/**
+ * Slugs can collide (e.g. `claude_code` and `claude-code`); replay rejects
+ * duplicate ids, so the refresh must fail first.
+ */
+export function assertUniqueAleIds(records: readonly { id: string }[]): void {
+  const ids = new Set<string>();
+  for (const { id } of records) {
+    if (ids.has(id)) throw new Error(`ALE duplicate record id ${id}`);
+    ids.add(id);
+  }
+}
 
 export function materializeAle(
   jsonText: string,
@@ -387,7 +448,7 @@ export function materializeAle(
 
   const entries: Entry[] = payload.rows.map((row) => {
     const canonicalModelId = resolveCatalogModel(row.model).canonicalModelId;
-    const { effort, recognized } = effortFor(row);
+    const { effort, recognized } = aleEffort(row);
     const profileId =
       canonicalModelId && effort
         ? `${canonicalModelId}-${slugify(effort)}`
@@ -437,7 +498,7 @@ export function materializeAle(
       acquisitionStatus: 'FULL',
       inclusion,
       exclusionReason: reason,
-      sourceUrl: ALE_PAGE_URL,
+      sourceUrl: ALE_V11_PAGE_URL,
       observedAt: context.observedAt,
       sourcePublishedAt,
       evidenceIds,
@@ -482,7 +543,7 @@ export function materializeAle(
       benchmarkVersion: context.version,
       inclusion,
       exclusionReason: reason,
-      sourceUrl: ALE_PAGE_URL,
+      sourceUrl: ALE_V11_PAGE_URL,
       observedAt: context.observedAt,
       sourcePublishedAt,
       evidenceIds,
@@ -497,23 +558,7 @@ export function materializeAle(
     return { row, candidate, cost };
   });
 
-  // A canonical profile run under several harnesses has no reviewed choice
-  // between them, so none of those rows is used.
-  const byProfile = new Map<string, Entry[]>();
-  for (const entry of entries) {
-    const { canonicalModelId } = entry.candidate.model;
-    if (canonicalModelId === null) continue;
-    const key = JSON.stringify([
-      canonicalModelId,
-      entry.candidate.profile.effort ?? `raw:${entry.row.harnessVariant}`,
-    ]);
-    byProfile.set(key, [...(byProfile.get(key) ?? []), entry]);
-  }
-  for (const group of byProfile.values()) {
-    if (new Set(group.map(({ row }) => row.harness)).size > 1) {
-      for (const entry of group) exclude(entry, ALE_MULTIPLE_HARNESS_REASON);
-    }
-  }
+  excludeAleMultipleHarnesses(entries);
 
   const candidates = entries
     .map(({ candidate }) => candidate)
@@ -521,15 +566,8 @@ export function materializeAle(
   const costs = entries
     .map(({ cost }) => cost)
     .toSorted((left, right) => left.id.localeCompare(right.id));
-  // Slugs can collide (e.g. `claude_code` and `claude-code`); replay rejects
-  // duplicate ids, so the refresh must fail first.
-  for (const records of [candidates, costs]) {
-    const ids = new Set<string>();
-    for (const { id } of records) {
-      if (ids.has(id)) throw new Error(`ALE duplicate record id ${id}`);
-      ids.add(id);
-    }
-  }
+  assertUniqueAleIds(candidates);
+  assertUniqueAleIds(costs);
   const unresolvedModels = [
     ...new Set(
       entries
@@ -560,7 +598,7 @@ export function materializeAle(
   const validationReport = [
     "# Agents' Last Exam acquisition validation",
     '',
-    `- Page: <${ALE_PAGE_URL}>`,
+    `- Page: <${ALE_V11_PAGE_URL}>`,
     `- Data endpoint: <${context.apiUrl}>`,
     `- API evidence: \`${context.apiEvidenceId}\``,
     `- Page evidence: \`${context.pageEvidenceId}\``,

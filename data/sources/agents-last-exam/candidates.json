@@ -5,7 +5,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:d12dd115244849a9359ff991acf6c3b2e2da0288083775ca275652a652032c5a"
+      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:ale-claw-gemini-4-argon-reasoning-high:1-1",
@@ -22,7 +22,7 @@
       "rawName": "gemini-4-argon"
     },
     "normalizedScore": 69.00151863477728,
-    "observedAt": "2026-12-29T11:55:21.734Z",
+    "observedAt": "2026-12-31T14:30:47.649Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -59,7 +59,7 @@
     "sourceId": "agents-last-exam",
     "sourcePublishedAt": "2026-12-17T01:14:34.563Z",
     "sourceRole": "ORGANIZER",
-    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+    "sourceUrl": "https://agents-last-exam.org/leaderboard/v1.1"
   },
   {
     "acquisitionStatus": "FULL",
@@ -67,7 +67,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:d12dd115244849a9359ff991acf6c3b2e2da0288083775ca275652a652032c5a"
+      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:ale-claw-gemini-4-carbon-reasoning-high:1-1",
@@ -84,7 +84,7 @@
       "rawName": "gemini-4-carbon"
     },
     "normalizedScore": 77.41437508307806,
-    "observedAt": "2026-12-29T11:55:21.734Z",
+    "observedAt": "2026-12-31T14:30:47.649Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -121,7 +121,7 @@
     "sourceId": "agents-last-exam",
     "sourcePublishedAt": "2026-12-17T01:14:34.563Z",
     "sourceRole": "ORGANIZER",
-    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+    "sourceUrl": "https://agents-last-exam.org/leaderboard/v1.1"
   },
   {
     "acquisitionStatus": "FULL",
@@ -129,7 +129,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:d12dd115244849a9359ff991acf6c3b2e2da0288083775ca275652a652032c5a"
+      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:antigravity-cli-gemini-4-hydrogen-reasoning-high:1-1",
@@ -146,7 +146,7 @@
       "rawName": "gemini-4-hydrogen"
     },
     "normalizedScore": 68.89364107336895,
-    "observedAt": "2026-12-29T11:55:21.734Z",
+    "observedAt": "2026-12-31T14:30:47.649Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -183,7 +183,7 @@
     "sourceId": "agents-last-exam",
     "sourcePublishedAt": "2026-12-17T01:14:34.563Z",
     "sourceRole": "ORGANIZER",
-    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+    "sourceUrl": "https://agents-last-exam.org/leaderboard/v1.1"
   },
   {
     "acquisitionStatus": "FULL",
@@ -191,7 +191,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:d12dd115244849a9359ff991acf6c3b2e2da0288083775ca275652a652032c5a"
+      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:antigravity-cli-gemini-4-hydrogen-reasoning-low:1-1",
@@ -208,7 +208,7 @@
       "rawName": "gemini-4-hydrogen"
     },
     "normalizedScore": 51.67867613360113,
-    "observedAt": "2026-12-29T11:55:21.734Z",
+    "observedAt": "2026-12-31T14:30:47.649Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -245,7 +245,7 @@
     "sourceId": "agents-last-exam",
     "sourcePublishedAt": "2026-12-17T01:14:34.563Z",
     "sourceRole": "ORGANIZER",
-    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+    "sourceUrl": "https://agents-last-exam.org/leaderboard/v1.1"
   },
   {
     "acquisitionStatus": "FULL",
@@ -253,7 +253,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:d12dd115244849a9359ff991acf6c3b2e2da0288083775ca275652a652032c5a"
+      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:antigravity-cli-gemini-4-hydrogen-reasoning-medium:1-1",
@@ -270,7 +270,7 @@
       "rawName": "gemini-4-hydrogen"
     },
     "normalizedScore": 63.74545932038325,
-    "observedAt": "2026-12-29T11:55:21.734Z",
+    "observedAt": "2026-12-31T14:30:47.649Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -307,7 +307,7 @@
     "sourceId": "agents-last-exam",
     "sourcePublishedAt": "2026-12-17T01:14:34.563Z",
     "sourceRole": "ORGANIZER",
-    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+    "sourceUrl": "https://agents-last-exam.org/leaderboard/v1.1"
   },
   {
     "acquisitionStatus": "FULL",
@@ -315,7 +315,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:d12dd115244849a9359ff991acf6c3b2e2da0288083775ca275652a652032c5a"
+      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:antigravity-cli-gemini-4-hydrogen-reasoning-xhigh:1-1",
@@ -332,7 +332,7 @@
       "rawName": "gemini-4-hydrogen"
     },
     "normalizedScore": 71.39577546844394,
-    "observedAt": "2026-12-29T11:55:21.734Z",
+    "observedAt": "2026-12-31T14:30:47.649Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -369,7 +369,7 @@
     "sourceId": "agents-last-exam",
     "sourcePublishedAt": "2026-12-17T01:14:34.563Z",
     "sourceRole": "ORGANIZER",
-    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+    "sourceUrl": "https://agents-last-exam.org/leaderboard/v1.1"
   },
   {
     "acquisitionStatus": "FULL",
@@ -377,7 +377,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:d12dd115244849a9359ff991acf6c3b2e2da0288083775ca275652a652032c5a"
+      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:claude-code-claude-fable-5-2-reasoning-max:1-1",
@@ -394,7 +394,7 @@
       "rawName": "claude-fable-5-2"
     },
     "normalizedScore": 72.78966065035036,
-    "observedAt": "2026-12-29T11:55:21.734Z",
+    "observedAt": "2026-12-31T14:30:47.649Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -431,7 +431,7 @@
     "sourceId": "agents-last-exam",
     "sourcePublishedAt": "2026-12-17T01:14:34.563Z",
     "sourceRole": "ORGANIZER",
-    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+    "sourceUrl": "https://agents-last-exam.org/leaderboard/v1.1"
   },
   {
     "acquisitionStatus": "FULL",
@@ -439,7 +439,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:d12dd115244849a9359ff991acf6c3b2e2da0288083775ca275652a652032c5a"
+      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:claude-code-claude-opus-5-5-reasoning-max:1-1",
@@ -456,7 +456,7 @@
       "rawName": "claude-opus-5-5"
     },
     "normalizedScore": 71.6020487743225,
-    "observedAt": "2026-12-29T11:55:21.734Z",
+    "observedAt": "2026-12-31T14:30:47.649Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -493,7 +493,7 @@
     "sourceId": "agents-last-exam",
     "sourcePublishedAt": "2026-12-17T01:14:34.563Z",
     "sourceRole": "ORGANIZER",
-    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+    "sourceUrl": "https://agents-last-exam.org/leaderboard/v1.1"
   },
   {
     "acquisitionStatus": "FULL",
@@ -501,7 +501,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:d12dd115244849a9359ff991acf6c3b2e2da0288083775ca275652a652032c5a"
+      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:claude-code-hy4-reasoning-high:1-1",
@@ -518,7 +518,7 @@
       "rawName": "Hy4"
     },
     "normalizedScore": 70.30960503928412,
-    "observedAt": "2026-12-29T11:55:21.734Z",
+    "observedAt": "2026-12-31T14:30:47.649Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -555,7 +555,7 @@
     "sourceId": "agents-last-exam",
     "sourcePublishedAt": "2026-12-17T01:14:34.563Z",
     "sourceRole": "ORGANIZER",
-    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+    "sourceUrl": "https://agents-last-exam.org/leaderboard/v1.1"
   },
   {
     "acquisitionStatus": "FULL",
@@ -563,7 +563,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:d12dd115244849a9359ff991acf6c3b2e2da0288083775ca275652a652032c5a"
+      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
     ],
     "exclusionReason": "multiple harnesses publish this profile; not reviewed",
     "id": "agents-last-exam:agents-last-exam:claude-code-minimax-m3-1-flash-reasoning-max:1-1",
@@ -580,7 +580,7 @@
       "rawName": "minimax-m3-1-flash"
     },
     "normalizedScore": 57.9203281572014,
-    "observedAt": "2026-12-29T11:55:21.734Z",
+    "observedAt": "2026-12-31T14:30:47.649Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -617,7 +617,7 @@
     "sourceId": "agents-last-exam",
     "sourcePublishedAt": "2026-12-17T01:14:34.563Z",
     "sourceRole": "ORGANIZER",
-    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+    "sourceUrl": "https://agents-last-exam.org/leaderboard/v1.1"
   },
   {
     "acquisitionStatus": "FULL",
@@ -625,7 +625,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:d12dd115244849a9359ff991acf6c3b2e2da0288083775ca275652a652032c5a"
+      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:codex-gpt-5-6-luna-reasoning-none:1-1",
@@ -642,7 +642,7 @@
       "rawName": "gpt-5.6-luna"
     },
     "normalizedScore": 26.485945380560427,
-    "observedAt": "2026-12-29T11:55:21.734Z",
+    "observedAt": "2026-12-31T14:30:47.649Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -679,7 +679,7 @@
     "sourceId": "agents-last-exam",
     "sourcePublishedAt": "2026-12-17T01:14:34.563Z",
     "sourceRole": "ORGANIZER",
-    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+    "sourceUrl": "https://agents-last-exam.org/leaderboard/v1.1"
   },
   {
     "acquisitionStatus": "FULL",
@@ -687,7 +687,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:d12dd115244849a9359ff991acf6c3b2e2da0288083775ca275652a652032c5a"
+      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:codex-gpt-5-6-sol-reasoning-max:1-1",
@@ -704,7 +704,7 @@
       "rawName": "gpt-5.6-sol"
     },
     "normalizedScore": 50.20958789550425,
-    "observedAt": "2026-12-29T11:55:21.734Z",
+    "observedAt": "2026-12-31T14:30:47.649Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -741,7 +741,7 @@
     "sourceId": "agents-last-exam",
     "sourcePublishedAt": "2026-12-17T01:14:34.563Z",
     "sourceRole": "ORGANIZER",
-    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+    "sourceUrl": "https://agents-last-exam.org/leaderboard/v1.1"
   },
   {
     "acquisitionStatus": "FULL",
@@ -749,7 +749,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:d12dd115244849a9359ff991acf6c3b2e2da0288083775ca275652a652032c5a"
+      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:codex-gpt-6-1-terra-reasoning-high:1-1",
@@ -766,7 +766,7 @@
       "rawName": "gpt-6.1-terra"
     },
     "normalizedScore": 64.55196236140132,
-    "observedAt": "2026-12-29T11:55:21.734Z",
+    "observedAt": "2026-12-31T14:30:47.649Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -803,7 +803,7 @@
     "sourceId": "agents-last-exam",
     "sourcePublishedAt": "2026-12-17T01:14:34.563Z",
     "sourceRole": "ORGANIZER",
-    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+    "sourceUrl": "https://agents-last-exam.org/leaderboard/v1.1"
   },
   {
     "acquisitionStatus": "FULL",
@@ -811,7 +811,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:d12dd115244849a9359ff991acf6c3b2e2da0288083775ca275652a652032c5a"
+      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:codex-gpt-6-1-terra-reasoning-low:1-1",
@@ -828,7 +828,7 @@
       "rawName": "gpt-6.1-terra"
     },
     "normalizedScore": 66.39686667831648,
-    "observedAt": "2026-12-29T11:55:21.734Z",
+    "observedAt": "2026-12-31T14:30:47.649Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -865,7 +865,7 @@
     "sourceId": "agents-last-exam",
     "sourcePublishedAt": "2026-12-17T01:14:34.563Z",
     "sourceRole": "ORGANIZER",
-    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+    "sourceUrl": "https://agents-last-exam.org/leaderboard/v1.1"
   },
   {
     "acquisitionStatus": "FULL",
@@ -873,7 +873,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:d12dd115244849a9359ff991acf6c3b2e2da0288083775ca275652a652032c5a"
+      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:codex-gpt-6-1-terra-reasoning-max:1-1",
@@ -890,7 +890,7 @@
       "rawName": "gpt-6.1-terra"
     },
     "normalizedScore": 69.78073386766798,
-    "observedAt": "2026-12-29T11:55:21.734Z",
+    "observedAt": "2026-12-31T14:30:47.649Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -927,7 +927,7 @@
     "sourceId": "agents-last-exam",
     "sourcePublishedAt": "2026-12-17T01:14:34.563Z",
     "sourceRole": "ORGANIZER",
-    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+    "sourceUrl": "https://agents-last-exam.org/leaderboard/v1.1"
   },
   {
     "acquisitionStatus": "FULL",
@@ -935,7 +935,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:d12dd115244849a9359ff991acf6c3b2e2da0288083775ca275652a652032c5a"
+      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:codex-gpt-6-1-terra-reasoning-medium:1-1",
@@ -952,7 +952,7 @@
       "rawName": "gpt-6.1-terra"
     },
     "normalizedScore": 64.92203268418957,
-    "observedAt": "2026-12-29T11:55:21.734Z",
+    "observedAt": "2026-12-31T14:30:47.649Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -989,7 +989,7 @@
     "sourceId": "agents-last-exam",
     "sourcePublishedAt": "2026-12-17T01:14:34.563Z",
     "sourceRole": "ORGANIZER",
-    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+    "sourceUrl": "https://agents-last-exam.org/leaderboard/v1.1"
   },
   {
     "acquisitionStatus": "FULL",
@@ -997,7 +997,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:d12dd115244849a9359ff991acf6c3b2e2da0288083775ca275652a652032c5a"
+      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:codex-gpt-6-1-terra-reasoning-none:1-1",
@@ -1014,7 +1014,7 @@
       "rawName": "gpt-6.1-terra"
     },
     "normalizedScore": 64.21414878786305,
-    "observedAt": "2026-12-29T11:55:21.734Z",
+    "observedAt": "2026-12-31T14:30:47.649Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -1051,7 +1051,7 @@
     "sourceId": "agents-last-exam",
     "sourcePublishedAt": "2026-12-17T01:14:34.563Z",
     "sourceRole": "ORGANIZER",
-    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+    "sourceUrl": "https://agents-last-exam.org/leaderboard/v1.1"
   },
   {
     "acquisitionStatus": "FULL",
@@ -1059,7 +1059,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:d12dd115244849a9359ff991acf6c3b2e2da0288083775ca275652a652032c5a"
+      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:codex-gpt-6-1-terra-reasoning-xhigh:1-1",
@@ -1076,7 +1076,7 @@
       "rawName": "gpt-6.1-terra"
     },
     "normalizedScore": 70.368886837223,
-    "observedAt": "2026-12-29T11:55:21.734Z",
+    "observedAt": "2026-12-31T14:30:47.649Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -1113,7 +1113,7 @@
     "sourceId": "agents-last-exam",
     "sourcePublishedAt": "2026-12-17T01:14:34.563Z",
     "sourceRole": "ORGANIZER",
-    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+    "sourceUrl": "https://agents-last-exam.org/leaderboard/v1.1"
   },
   {
     "acquisitionStatus": "FULL",
@@ -1121,7 +1121,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:d12dd115244849a9359ff991acf6c3b2e2da0288083775ca275652a652032c5a"
+      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:codex-gpt-6-2-astra-reasoning-high:1-1",
@@ -1138,7 +1138,7 @@
       "rawName": "gpt-6.2-astra"
     },
     "normalizedScore": 75.96382128009247,
-    "observedAt": "2026-12-29T11:55:21.734Z",
+    "observedAt": "2026-12-31T14:30:47.649Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -1175,7 +1175,7 @@
     "sourceId": "agents-last-exam",
     "sourcePublishedAt": "2026-12-17T01:14:34.563Z",
     "sourceRole": "ORGANIZER",
-    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+    "sourceUrl": "https://agents-last-exam.org/leaderboard/v1.1"
   },
   {
     "acquisitionStatus": "FULL",
@@ -1183,7 +1183,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:d12dd115244849a9359ff991acf6c3b2e2da0288083775ca275652a652032c5a"
+      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:codex-gpt-6-2-astra-reasoning-low:1-1",
@@ -1200,7 +1200,7 @@
       "rawName": "gpt-6.2-astra"
     },
     "normalizedScore": 65.76912195967535,
-    "observedAt": "2026-12-29T11:55:21.734Z",
+    "observedAt": "2026-12-31T14:30:47.649Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -1237,7 +1237,7 @@
     "sourceId": "agents-last-exam",
     "sourcePublishedAt": "2026-12-17T01:14:34.563Z",
     "sourceRole": "ORGANIZER",
-    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+    "sourceUrl": "https://agents-last-exam.org/leaderboard/v1.1"
   },
   {
     "acquisitionStatus": "FULL",
@@ -1245,7 +1245,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:d12dd115244849a9359ff991acf6c3b2e2da0288083775ca275652a652032c5a"
+      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:codex-gpt-6-2-astra-reasoning-max:1-1",
@@ -1262,7 +1262,7 @@
       "rawName": "gpt-6.2-astra"
     },
     "normalizedScore": 77.60714844257191,
-    "observedAt": "2026-12-29T11:55:21.734Z",
+    "observedAt": "2026-12-31T14:30:47.649Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -1299,7 +1299,7 @@
     "sourceId": "agents-last-exam",
     "sourcePublishedAt": "2026-12-17T01:14:34.563Z",
     "sourceRole": "ORGANIZER",
-    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+    "sourceUrl": "https://agents-last-exam.org/leaderboard/v1.1"
   },
   {
     "acquisitionStatus": "FULL",
@@ -1307,7 +1307,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:d12dd115244849a9359ff991acf6c3b2e2da0288083775ca275652a652032c5a"
+      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:codex-gpt-6-2-astra-reasoning-medium:1-1",
@@ -1324,7 +1324,7 @@
       "rawName": "gpt-6.2-astra"
     },
     "normalizedScore": 72.06460188560668,
-    "observedAt": "2026-12-29T11:55:21.734Z",
+    "observedAt": "2026-12-31T14:30:47.649Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -1361,7 +1361,7 @@
     "sourceId": "agents-last-exam",
     "sourcePublishedAt": "2026-12-17T01:14:34.563Z",
     "sourceRole": "ORGANIZER",
-    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+    "sourceUrl": "https://agents-last-exam.org/leaderboard/v1.1"
   },
   {
     "acquisitionStatus": "FULL",
@@ -1369,7 +1369,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:d12dd115244849a9359ff991acf6c3b2e2da0288083775ca275652a652032c5a"
+      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:codex-gpt-6-2-astra-reasoning-xhigh:1-1",
@@ -1386,7 +1386,7 @@
       "rawName": "gpt-6.2-astra"
     },
     "normalizedScore": 78.33238426868974,
-    "observedAt": "2026-12-29T11:55:21.734Z",
+    "observedAt": "2026-12-31T14:30:47.649Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -1423,7 +1423,7 @@
     "sourceId": "agents-last-exam",
     "sourcePublishedAt": "2026-12-17T01:14:34.563Z",
     "sourceRole": "ORGANIZER",
-    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+    "sourceUrl": "https://agents-last-exam.org/leaderboard/v1.1"
   },
   {
     "acquisitionStatus": "FULL",
@@ -1431,7 +1431,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:d12dd115244849a9359ff991acf6c3b2e2da0288083775ca275652a652032c5a"
+      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:codex-gpt-6-2-sol-reasoning-high:1-1",
@@ -1448,7 +1448,7 @@
       "rawName": "gpt-6.2-sol"
     },
     "normalizedScore": 72.03595245098597,
-    "observedAt": "2026-12-29T11:55:21.734Z",
+    "observedAt": "2026-12-31T14:30:47.649Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -1485,7 +1485,7 @@
     "sourceId": "agents-last-exam",
     "sourcePublishedAt": "2026-12-17T01:14:34.563Z",
     "sourceRole": "ORGANIZER",
-    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+    "sourceUrl": "https://agents-last-exam.org/leaderboard/v1.1"
   },
   {
     "acquisitionStatus": "FULL",
@@ -1493,7 +1493,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:d12dd115244849a9359ff991acf6c3b2e2da0288083775ca275652a652032c5a"
+      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:codex-gpt-6-2-sol-reasoning-low:1-1",
@@ -1510,7 +1510,7 @@
       "rawName": "gpt-6.2-sol"
     },
     "normalizedScore": 66.6509910606572,
-    "observedAt": "2026-12-29T11:55:21.734Z",
+    "observedAt": "2026-12-31T14:30:47.649Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -1547,7 +1547,7 @@
     "sourceId": "agents-last-exam",
     "sourcePublishedAt": "2026-12-17T01:14:34.563Z",
     "sourceRole": "ORGANIZER",
-    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+    "sourceUrl": "https://agents-last-exam.org/leaderboard/v1.1"
   },
   {
     "acquisitionStatus": "FULL",
@@ -1555,7 +1555,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:d12dd115244849a9359ff991acf6c3b2e2da0288083775ca275652a652032c5a"
+      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:codex-gpt-6-2-sol-reasoning-max:1-1",
@@ -1572,7 +1572,7 @@
       "rawName": "gpt-6.2-sol"
     },
     "normalizedScore": 73.04398616455707,
-    "observedAt": "2026-12-29T11:55:21.734Z",
+    "observedAt": "2026-12-31T14:30:47.649Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -1609,7 +1609,7 @@
     "sourceId": "agents-last-exam",
     "sourcePublishedAt": "2026-12-17T01:14:34.563Z",
     "sourceRole": "ORGANIZER",
-    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+    "sourceUrl": "https://agents-last-exam.org/leaderboard/v1.1"
   },
   {
     "acquisitionStatus": "FULL",
@@ -1617,7 +1617,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:d12dd115244849a9359ff991acf6c3b2e2da0288083775ca275652a652032c5a"
+      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:codex-gpt-6-2-sol-reasoning-medium:1-1",
@@ -1634,7 +1634,7 @@
       "rawName": "gpt-6.2-sol"
     },
     "normalizedScore": 70.25776982820281,
-    "observedAt": "2026-12-29T11:55:21.734Z",
+    "observedAt": "2026-12-31T14:30:47.649Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -1671,7 +1671,7 @@
     "sourceId": "agents-last-exam",
     "sourcePublishedAt": "2026-12-17T01:14:34.563Z",
     "sourceRole": "ORGANIZER",
-    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+    "sourceUrl": "https://agents-last-exam.org/leaderboard/v1.1"
   },
   {
     "acquisitionStatus": "FULL",
@@ -1679,7 +1679,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:d12dd115244849a9359ff991acf6c3b2e2da0288083775ca275652a652032c5a"
+      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:codex-gpt-6-2-sol-reasoning-xhigh:1-1",
@@ -1696,7 +1696,7 @@
       "rawName": "gpt-6.2-sol"
     },
     "normalizedScore": 72.48200922037955,
-    "observedAt": "2026-12-29T11:55:21.734Z",
+    "observedAt": "2026-12-31T14:30:47.649Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -1733,7 +1733,7 @@
     "sourceId": "agents-last-exam",
     "sourcePublishedAt": "2026-12-17T01:14:34.563Z",
     "sourceRole": "ORGANIZER",
-    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+    "sourceUrl": "https://agents-last-exam.org/leaderboard/v1.1"
   },
   {
     "acquisitionStatus": "FULL",
@@ -1741,7 +1741,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:d12dd115244849a9359ff991acf6c3b2e2da0288083775ca275652a652032c5a"
+      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:codex-gpt-6-3-astra-reasoning-high:1-1",
@@ -1758,7 +1758,7 @@
       "rawName": "gpt-6.3-astra"
     },
     "normalizedScore": 77.85787340934841,
-    "observedAt": "2026-12-29T11:55:21.734Z",
+    "observedAt": "2026-12-31T14:30:47.649Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -1795,7 +1795,7 @@
     "sourceId": "agents-last-exam",
     "sourcePublishedAt": "2026-12-17T01:14:34.563Z",
     "sourceRole": "ORGANIZER",
-    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+    "sourceUrl": "https://agents-last-exam.org/leaderboard/v1.1"
   },
   {
     "acquisitionStatus": "FULL",
@@ -1803,7 +1803,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:d12dd115244849a9359ff991acf6c3b2e2da0288083775ca275652a652032c5a"
+      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:codex-gpt-6-3-astra-reasoning-low:1-1",
@@ -1820,7 +1820,7 @@
       "rawName": "gpt-6.3-astra"
     },
     "normalizedScore": 71.3669633759735,
-    "observedAt": "2026-12-29T11:55:21.734Z",
+    "observedAt": "2026-12-31T14:30:47.649Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -1857,7 +1857,7 @@
     "sourceId": "agents-last-exam",
     "sourcePublishedAt": "2026-12-17T01:14:34.563Z",
     "sourceRole": "ORGANIZER",
-    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+    "sourceUrl": "https://agents-last-exam.org/leaderboard/v1.1"
   },
   {
     "acquisitionStatus": "FULL",
@@ -1865,7 +1865,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:d12dd115244849a9359ff991acf6c3b2e2da0288083775ca275652a652032c5a"
+      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:codex-gpt-6-3-astra-reasoning-max:1-1",
@@ -1882,7 +1882,7 @@
       "rawName": "gpt-6.3-astra"
     },
     "normalizedScore": 79.94752285442758,
-    "observedAt": "2026-12-29T11:55:21.734Z",
+    "observedAt": "2026-12-31T14:30:47.649Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -1919,7 +1919,7 @@
     "sourceId": "agents-last-exam",
     "sourcePublishedAt": "2026-12-17T01:14:34.563Z",
     "sourceRole": "ORGANIZER",
-    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+    "sourceUrl": "https://agents-last-exam.org/leaderboard/v1.1"
   },
   {
     "acquisitionStatus": "FULL",
@@ -1927,7 +1927,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:d12dd115244849a9359ff991acf6c3b2e2da0288083775ca275652a652032c5a"
+      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:codex-gpt-6-3-astra-reasoning-medium:1-1",
@@ -1944,7 +1944,7 @@
       "rawName": "gpt-6.3-astra"
     },
     "normalizedScore": 73.97990816693721,
-    "observedAt": "2026-12-29T11:55:21.734Z",
+    "observedAt": "2026-12-31T14:30:47.649Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -1981,7 +1981,7 @@
     "sourceId": "agents-last-exam",
     "sourcePublishedAt": "2026-12-17T01:14:34.563Z",
     "sourceRole": "ORGANIZER",
-    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+    "sourceUrl": "https://agents-last-exam.org/leaderboard/v1.1"
   },
   {
     "acquisitionStatus": "FULL",
@@ -1989,7 +1989,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:d12dd115244849a9359ff991acf6c3b2e2da0288083775ca275652a652032c5a"
+      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:codex-gpt-6-3-astra-reasoning-xhigh:1-1",
@@ -2006,7 +2006,7 @@
       "rawName": "gpt-6.3-astra"
     },
     "normalizedScore": 79.06916671194418,
-    "observedAt": "2026-12-29T11:55:21.734Z",
+    "observedAt": "2026-12-31T14:30:47.649Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -2043,7 +2043,7 @@
     "sourceId": "agents-last-exam",
     "sourcePublishedAt": "2026-12-17T01:14:34.563Z",
     "sourceRole": "ORGANIZER",
-    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+    "sourceUrl": "https://agents-last-exam.org/leaderboard/v1.1"
   },
   {
     "acquisitionStatus": "FULL",
@@ -2051,7 +2051,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:d12dd115244849a9359ff991acf6c3b2e2da0288083775ca275652a652032c5a"
+      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:codex-gpt-6-astra-reasoning-high:1-1",
@@ -2068,7 +2068,7 @@
       "rawName": "gpt-6-astra"
     },
     "normalizedScore": 71.0408133332075,
-    "observedAt": "2026-12-29T11:55:21.734Z",
+    "observedAt": "2026-12-31T14:30:47.649Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -2105,7 +2105,7 @@
     "sourceId": "agents-last-exam",
     "sourcePublishedAt": "2026-12-17T01:14:34.563Z",
     "sourceRole": "ORGANIZER",
-    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+    "sourceUrl": "https://agents-last-exam.org/leaderboard/v1.1"
   },
   {
     "acquisitionStatus": "FULL",
@@ -2113,7 +2113,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:d12dd115244849a9359ff991acf6c3b2e2da0288083775ca275652a652032c5a"
+      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:codex-gpt-6-astra-reasoning-low:1-1",
@@ -2130,7 +2130,7 @@
       "rawName": "gpt-6-astra"
     },
     "normalizedScore": 67.87307783671909,
-    "observedAt": "2026-12-29T11:55:21.734Z",
+    "observedAt": "2026-12-31T14:30:47.649Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -2167,7 +2167,7 @@
     "sourceId": "agents-last-exam",
     "sourcePublishedAt": "2026-12-17T01:14:34.563Z",
     "sourceRole": "ORGANIZER",
-    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+    "sourceUrl": "https://agents-last-exam.org/leaderboard/v1.1"
   },
   {
     "acquisitionStatus": "FULL",
@@ -2175,7 +2175,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:d12dd115244849a9359ff991acf6c3b2e2da0288083775ca275652a652032c5a"
+      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:codex-gpt-6-astra-reasoning-max:1-1",
@@ -2192,7 +2192,7 @@
       "rawName": "gpt-6-astra"
     },
     "normalizedScore": 73.14293819265755,
-    "observedAt": "2026-12-29T11:55:21.734Z",
+    "observedAt": "2026-12-31T14:30:47.649Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -2229,7 +2229,7 @@
     "sourceId": "agents-last-exam",
     "sourcePublishedAt": "2026-12-17T01:14:34.563Z",
     "sourceRole": "ORGANIZER",
-    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+    "sourceUrl": "https://agents-last-exam.org/leaderboard/v1.1"
   },
   {
     "acquisitionStatus": "FULL",
@@ -2237,7 +2237,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:d12dd115244849a9359ff991acf6c3b2e2da0288083775ca275652a652032c5a"
+      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:codex-gpt-6-astra-reasoning-medium:1-1",
@@ -2254,7 +2254,7 @@
       "rawName": "gpt-6-astra"
     },
     "normalizedScore": 71.15833255088161,
-    "observedAt": "2026-12-29T11:55:21.734Z",
+    "observedAt": "2026-12-31T14:30:47.649Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -2291,7 +2291,7 @@
     "sourceId": "agents-last-exam",
     "sourcePublishedAt": "2026-12-17T01:14:34.563Z",
     "sourceRole": "ORGANIZER",
-    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+    "sourceUrl": "https://agents-last-exam.org/leaderboard/v1.1"
   },
   {
     "acquisitionStatus": "FULL",
@@ -2299,7 +2299,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:d12dd115244849a9359ff991acf6c3b2e2da0288083775ca275652a652032c5a"
+      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:codex-gpt-6-astra-reasoning-xhigh:1-1",
@@ -2316,7 +2316,7 @@
       "rawName": "gpt-6-astra"
     },
     "normalizedScore": 71.67674912501735,
-    "observedAt": "2026-12-29T11:55:21.734Z",
+    "observedAt": "2026-12-31T14:30:47.649Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -2353,7 +2353,7 @@
     "sourceId": "agents-last-exam",
     "sourcePublishedAt": "2026-12-17T01:14:34.563Z",
     "sourceRole": "ORGANIZER",
-    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+    "sourceUrl": "https://agents-last-exam.org/leaderboard/v1.1"
   },
   {
     "acquisitionStatus": "FULL",
@@ -2361,7 +2361,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:d12dd115244849a9359ff991acf6c3b2e2da0288083775ca275652a652032c5a"
+      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
     ],
     "exclusionReason": "multiple harnesses publish this profile; not reviewed",
     "id": "agents-last-exam:agents-last-exam:codex-minimax-m3-1-flash-reasoning-max:1-1",
@@ -2378,7 +2378,7 @@
       "rawName": "minimax-m3-1-flash"
     },
     "normalizedScore": 58.9412130288703,
-    "observedAt": "2026-12-29T11:55:21.734Z",
+    "observedAt": "2026-12-31T14:30:47.649Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -2415,7 +2415,7 @@
     "sourceId": "agents-last-exam",
     "sourcePublishedAt": "2026-12-17T01:14:34.563Z",
     "sourceRole": "ORGANIZER",
-    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+    "sourceUrl": "https://agents-last-exam.org/leaderboard/v1.1"
   },
   {
     "acquisitionStatus": "FULL",
@@ -2423,7 +2423,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:d12dd115244849a9359ff991acf6c3b2e2da0288083775ca275652a652032c5a"
+      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:codex-qwen-4-reasoning-xhigh:1-1",
@@ -2440,7 +2440,7 @@
       "rawName": "qwen-4"
     },
     "normalizedScore": 74.38607388326207,
-    "observedAt": "2026-12-29T11:55:21.734Z",
+    "observedAt": "2026-12-31T14:30:47.649Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -2477,7 +2477,7 @@
     "sourceId": "agents-last-exam",
     "sourcePublishedAt": "2026-12-17T01:14:34.563Z",
     "sourceRole": "ORGANIZER",
-    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+    "sourceUrl": "https://agents-last-exam.org/leaderboard/v1.1"
   },
   {
     "acquisitionStatus": "FULL",
@@ -2485,7 +2485,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:d12dd115244849a9359ff991acf6c3b2e2da0288083775ca275652a652032c5a"
+      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:kimi-code-kimi-3-1-pro-reasoning-max:1-1",
@@ -2502,7 +2502,7 @@
       "rawName": "kimi-3.1-pro"
     },
     "normalizedScore": 74.43622682503343,
-    "observedAt": "2026-12-29T11:55:21.734Z",
+    "observedAt": "2026-12-31T14:30:47.649Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -2539,7 +2539,7 @@
     "sourceId": "agents-last-exam",
     "sourcePublishedAt": "2026-12-17T01:14:34.563Z",
     "sourceRole": "ORGANIZER",
-    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+    "sourceUrl": "https://agents-last-exam.org/leaderboard/v1.1"
   },
   {
     "acquisitionStatus": "FULL",
@@ -2547,7 +2547,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:d12dd115244849a9359ff991acf6c3b2e2da0288083775ca275652a652032c5a"
+      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:kimi-code-kimi-k3-reasoning-max:1-1",
@@ -2564,7 +2564,7 @@
       "rawName": "kimi-k3"
     },
     "normalizedScore": 63.0206820867545,
-    "observedAt": "2026-12-29T11:55:21.734Z",
+    "observedAt": "2026-12-31T14:30:47.649Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -2601,7 +2601,7 @@
     "sourceId": "agents-last-exam",
     "sourcePublishedAt": "2026-12-17T01:14:34.563Z",
     "sourceRole": "ORGANIZER",
-    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+    "sourceUrl": "https://agents-last-exam.org/leaderboard/v1.1"
   },
   {
     "acquisitionStatus": "FULL",
@@ -2609,7 +2609,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:d12dd115244849a9359ff991acf6c3b2e2da0288083775ca275652a652032c5a"
+      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:muse-code-muse-wonder-1-0-reasoning-high:1-1",
@@ -2626,7 +2626,7 @@
       "rawName": "muse-wonder-1.0"
     },
     "normalizedScore": 68.37223234342581,
-    "observedAt": "2026-12-29T11:55:21.734Z",
+    "observedAt": "2026-12-31T14:30:47.649Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -2663,7 +2663,7 @@
     "sourceId": "agents-last-exam",
     "sourcePublishedAt": "2026-12-17T01:14:34.563Z",
     "sourceRole": "ORGANIZER",
-    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+    "sourceUrl": "https://agents-last-exam.org/leaderboard/v1.1"
   },
   {
     "acquisitionStatus": "FULL",
@@ -2671,7 +2671,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:d12dd115244849a9359ff991acf6c3b2e2da0288083775ca275652a652032c5a"
+      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:openclaw-cli-deepseek-deepseek-v4-1-flash-1017-reasoning-high:1-1",
@@ -2688,7 +2688,7 @@
       "rawName": "deepseek-deepseek-v4-1-flash-1017"
     },
     "normalizedScore": 65.403921553791,
-    "observedAt": "2026-12-29T11:55:21.734Z",
+    "observedAt": "2026-12-31T14:30:47.649Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -2725,7 +2725,7 @@
     "sourceId": "agents-last-exam",
     "sourcePublishedAt": "2026-12-17T01:14:34.563Z",
     "sourceRole": "ORGANIZER",
-    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+    "sourceUrl": "https://agents-last-exam.org/leaderboard/v1.1"
   },
   {
     "acquisitionStatus": "FULL",
@@ -2733,7 +2733,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:d12dd115244849a9359ff991acf6c3b2e2da0288083775ca275652a652032c5a"
+      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:openclaw-cli-deepseek-deepseek-v4-1-flash-1017-reasoning-max:1-1",
@@ -2750,7 +2750,7 @@
       "rawName": "deepseek-deepseek-v4-1-flash-1017"
     },
     "normalizedScore": 66.64284229854064,
-    "observedAt": "2026-12-29T11:55:21.734Z",
+    "observedAt": "2026-12-31T14:30:47.649Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -2787,7 +2787,7 @@
     "sourceId": "agents-last-exam",
     "sourcePublishedAt": "2026-12-17T01:14:34.563Z",
     "sourceRole": "ORGANIZER",
-    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+    "sourceUrl": "https://agents-last-exam.org/leaderboard/v1.1"
   },
   {
     "acquisitionStatus": "FULL",
@@ -2795,7 +2795,7 @@
     "benchmarkVersion": "1.1",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:d12dd115244849a9359ff991acf6c3b2e2da0288083775ca275652a652032c5a"
+      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:agents-last-exam:zcode-glm-5-3-reasoning-max:1-1",
@@ -2812,7 +2812,7 @@
       "rawName": "glm-5.3"
     },
     "normalizedScore": 54.38646538936561,
-    "observedAt": "2026-12-29T11:55:21.734Z",
+    "observedAt": "2026-12-31T14:30:47.649Z",
     "profile": {
       "attempts": 1,
       "contextWindowTokens": null,
@@ -2848,6 +2848,975 @@
     "schemaVersion": "candidate-result-v1",
     "sourceId": "agents-last-exam",
     "sourcePublishedAt": "2026-12-17T01:14:34.563Z",
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://agents-last-exam.org/leaderboard/v1.1"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "agents-last-exam-1-5",
+    "benchmarkVersion": "1.5",
+    "evidenceIds": [
+      "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+      "sha256:fc82d63debf5bcf1c45348e88fd7015b622c49e93b93d3ca74a52aca76ae0f83"
+    ],
+    "exclusionReason": null,
+    "id": "agents-last-exam:agents-last-exam-1-5:claude-code-claude-opus-5-6-reasoning-high:1-5",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "average-score",
+      "name": "Average score",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "anthropic-claude-opus-5-6",
+      "profileId": "anthropic-claude-opus-5-6-high",
+      "rawName": "Claude Opus 5.6"
+    },
+    "normalizedScore": 59.1947,
+    "observedAt": "2026-12-31T14:30:47.649Z",
+    "profile": {
+      "attempts": null,
+      "contextWindowTokens": null,
+      "effort": "high",
+      "harness": "claude_code",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "passRate": {
+        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "locator": "$[harness=\"claude_code\",model=\"Claude Opus 5.6\",harnessVariant=\"reasoning-high\"].pass90=0.212389 (tasks scored at least 0.9); diagnostic only, not scored",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile": {
+        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "locator": "$[harness=\"claude_code\",model=\"Claude Opus 5.6\",harnessVariant=\"reasoning-high\"].{model,harness,harnessVariant}",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "locator": "$[harness=\"claude_code\",model=\"Claude Opus 5.6\",harnessVariant=\"reasoning-high\"].score=0.591947 (× 100)",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 59.1947,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "agents-last-exam",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "agents-last-exam-1-5",
+    "benchmarkVersion": "1.5",
+    "evidenceIds": [
+      "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+      "sha256:fc82d63debf5bcf1c45348e88fd7015b622c49e93b93d3ca74a52aca76ae0f83"
+    ],
+    "exclusionReason": null,
+    "id": "agents-last-exam:agents-last-exam-1-5:claude-code-claude-opus-5-6-reasoning-max:1-5",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "average-score",
+      "name": "Average score",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "anthropic-claude-opus-5-6",
+      "profileId": "anthropic-claude-opus-5-6-max",
+      "rawName": "Claude Opus 5.6"
+    },
+    "normalizedScore": 61.805299999999995,
+    "observedAt": "2026-12-31T14:30:47.649Z",
+    "profile": {
+      "attempts": null,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "claude_code",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "passRate": {
+        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "locator": "$[harness=\"claude_code\",model=\"Claude Opus 5.6\",harnessVariant=\"reasoning-max\"].pass90=0.318584 (tasks scored at least 0.9); diagnostic only, not scored",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile": {
+        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "locator": "$[harness=\"claude_code\",model=\"Claude Opus 5.6\",harnessVariant=\"reasoning-max\"].{model,harness,harnessVariant}",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "locator": "$[harness=\"claude_code\",model=\"Claude Opus 5.6\",harnessVariant=\"reasoning-max\"].score=0.618053 (× 100)",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 61.805299999999995,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "agents-last-exam",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "agents-last-exam-1-5",
+    "benchmarkVersion": "1.5",
+    "evidenceIds": [
+      "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+      "sha256:fc82d63debf5bcf1c45348e88fd7015b622c49e93b93d3ca74a52aca76ae0f83"
+    ],
+    "exclusionReason": null,
+    "id": "agents-last-exam:agents-last-exam-1-5:claude-code-minimax-m4-reasoning-max:1-5",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "average-score",
+      "name": "Average score",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "minimax-minimax-m4",
+      "profileId": "minimax-minimax-m4-max",
+      "rawName": "MiniMax M4"
+    },
+    "normalizedScore": 25.068099999999998,
+    "observedAt": "2026-12-31T14:30:47.649Z",
+    "profile": {
+      "attempts": null,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "claude_code",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "passRate": {
+        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "locator": "$[harness=\"claude_code\",model=\"MiniMax M4\",harnessVariant=\"reasoning-max\"].pass90=0.044248 (tasks scored at least 0.9); diagnostic only, not scored",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile": {
+        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "locator": "$[harness=\"claude_code\",model=\"MiniMax M4\",harnessVariant=\"reasoning-max\"].{model,harness,harnessVariant}",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "locator": "$[harness=\"claude_code\",model=\"MiniMax M4\",harnessVariant=\"reasoning-max\"].score=0.250681 (× 100)",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 25.068099999999998,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "agents-last-exam",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "agents-last-exam-1-5",
+    "benchmarkVersion": "1.5",
+    "evidenceIds": [
+      "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+      "sha256:fc82d63debf5bcf1c45348e88fd7015b622c49e93b93d3ca74a52aca76ae0f83"
+    ],
+    "exclusionReason": null,
+    "id": "agents-last-exam:agents-last-exam-1-5:codex-deepseek-v4-1-flash-1214-reasoning-high:1-5",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "average-score",
+      "name": "Average score",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "deepseek-deepseek-v4-1-flash-1214",
+      "profileId": "deepseek-deepseek-v4-1-flash-1214-high",
+      "rawName": "DeepSeek V4.1 Flash (1214)"
+    },
+    "normalizedScore": 19.849600000000002,
+    "observedAt": "2026-12-31T14:30:47.649Z",
+    "profile": {
+      "attempts": null,
+      "contextWindowTokens": null,
+      "effort": "high",
+      "harness": "codex",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "passRate": {
+        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "locator": "$[harness=\"codex\",model=\"DeepSeek V4.1 Flash (1214)\",harnessVariant=\"reasoning-high\"].pass90=0.035398 (tasks scored at least 0.9); diagnostic only, not scored",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile": {
+        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "locator": "$[harness=\"codex\",model=\"DeepSeek V4.1 Flash (1214)\",harnessVariant=\"reasoning-high\"].{model,harness,harnessVariant}",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "locator": "$[harness=\"codex\",model=\"DeepSeek V4.1 Flash (1214)\",harnessVariant=\"reasoning-high\"].score=0.198496 (× 100)",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 19.849600000000002,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "agents-last-exam",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "agents-last-exam-1-5",
+    "benchmarkVersion": "1.5",
+    "evidenceIds": [
+      "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+      "sha256:fc82d63debf5bcf1c45348e88fd7015b622c49e93b93d3ca74a52aca76ae0f83"
+    ],
+    "exclusionReason": null,
+    "id": "agents-last-exam:agents-last-exam-1-5:codex-glm-5-3-reasoning-high:1-5",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "average-score",
+      "name": "Average score",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": null,
+      "profileId": null,
+      "rawName": "GLM-5.3"
+    },
+    "normalizedScore": 19.9912,
+    "observedAt": "2026-12-31T14:30:47.649Z",
+    "profile": {
+      "attempts": null,
+      "contextWindowTokens": null,
+      "effort": "high",
+      "harness": "codex",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "passRate": {
+        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "locator": "$[harness=\"codex\",model=\"GLM-5.3\",harnessVariant=\"reasoning-high\"].pass90=0.017699 (tasks scored at least 0.9); diagnostic only, not scored",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile": {
+        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "locator": "$[harness=\"codex\",model=\"GLM-5.3\",harnessVariant=\"reasoning-high\"].{model,harness,harnessVariant}",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "locator": "$[harness=\"codex\",model=\"GLM-5.3\",harnessVariant=\"reasoning-high\"].score=0.199912 (× 100)",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 19.9912,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "agents-last-exam",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "agents-last-exam-1-5",
+    "benchmarkVersion": "1.5",
+    "evidenceIds": [
+      "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+      "sha256:fc82d63debf5bcf1c45348e88fd7015b622c49e93b93d3ca74a52aca76ae0f83"
+    ],
+    "exclusionReason": null,
+    "id": "agents-last-exam:agents-last-exam-1-5:codex-gpt-6-2-sol-reasoning-high:1-5",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "average-score",
+      "name": "Average score",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "openai-gpt-6-2-sol",
+      "profileId": "openai-gpt-6-2-sol-high",
+      "rawName": "GPT-6.2 Sol"
+    },
+    "normalizedScore": 45.708,
+    "observedAt": "2026-12-31T14:30:47.649Z",
+    "profile": {
+      "attempts": null,
+      "contextWindowTokens": null,
+      "effort": "high",
+      "harness": "codex",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "passRate": {
+        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "locator": "$[harness=\"codex\",model=\"GPT-6.2 Sol\",harnessVariant=\"reasoning-high\"].pass90=0.097345 (tasks scored at least 0.9); diagnostic only, not scored",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile": {
+        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "locator": "$[harness=\"codex\",model=\"GPT-6.2 Sol\",harnessVariant=\"reasoning-high\"].{model,harness,harnessVariant}",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "locator": "$[harness=\"codex\",model=\"GPT-6.2 Sol\",harnessVariant=\"reasoning-high\"].score=0.45708 (× 100)",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 45.708,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "agents-last-exam",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "agents-last-exam-1-5",
+    "benchmarkVersion": "1.5",
+    "evidenceIds": [
+      "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+      "sha256:fc82d63debf5bcf1c45348e88fd7015b622c49e93b93d3ca74a52aca76ae0f83"
+    ],
+    "exclusionReason": null,
+    "id": "agents-last-exam:agents-last-exam-1-5:codex-gpt-6-2-sol-reasoning-low:1-5",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "average-score",
+      "name": "Average score",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "openai-gpt-6-2-sol",
+      "profileId": "openai-gpt-6-2-sol-low",
+      "rawName": "GPT-6.2 Sol"
+    },
+    "normalizedScore": 33.1062,
+    "observedAt": "2026-12-31T14:30:47.649Z",
+    "profile": {
+      "attempts": null,
+      "contextWindowTokens": null,
+      "effort": "low",
+      "harness": "codex",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "passRate": {
+        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "locator": "$[harness=\"codex\",model=\"GPT-6.2 Sol\",harnessVariant=\"reasoning-low\"].pass90=0.035398 (tasks scored at least 0.9); diagnostic only, not scored",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile": {
+        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "locator": "$[harness=\"codex\",model=\"GPT-6.2 Sol\",harnessVariant=\"reasoning-low\"].{model,harness,harnessVariant}",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "locator": "$[harness=\"codex\",model=\"GPT-6.2 Sol\",harnessVariant=\"reasoning-low\"].score=0.331062 (× 100)",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 33.1062,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "agents-last-exam",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "agents-last-exam-1-5",
+    "benchmarkVersion": "1.5",
+    "evidenceIds": [
+      "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+      "sha256:fc82d63debf5bcf1c45348e88fd7015b622c49e93b93d3ca74a52aca76ae0f83"
+    ],
+    "exclusionReason": null,
+    "id": "agents-last-exam:agents-last-exam-1-5:codex-gpt-6-2-sol-reasoning-max:1-5",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "average-score",
+      "name": "Average score",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "openai-gpt-6-2-sol",
+      "profileId": "openai-gpt-6-2-sol-max",
+      "rawName": "GPT-6.2 Sol"
+    },
+    "normalizedScore": 49.4071,
+    "observedAt": "2026-12-31T14:30:47.649Z",
+    "profile": {
+      "attempts": null,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "codex",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "passRate": {
+        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "locator": "$[harness=\"codex\",model=\"GPT-6.2 Sol\",harnessVariant=\"reasoning-max\"].pass90=0.132743 (tasks scored at least 0.9); diagnostic only, not scored",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile": {
+        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "locator": "$[harness=\"codex\",model=\"GPT-6.2 Sol\",harnessVariant=\"reasoning-max\"].{model,harness,harnessVariant}",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "locator": "$[harness=\"codex\",model=\"GPT-6.2 Sol\",harnessVariant=\"reasoning-max\"].score=0.494071 (× 100)",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 49.4071,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "agents-last-exam",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "agents-last-exam-1-5",
+    "benchmarkVersion": "1.5",
+    "evidenceIds": [
+      "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+      "sha256:fc82d63debf5bcf1c45348e88fd7015b622c49e93b93d3ca74a52aca76ae0f83"
+    ],
+    "exclusionReason": null,
+    "id": "agents-last-exam:agents-last-exam-1-5:codex-gpt-6-2-sol-reasoning-medium:1-5",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "average-score",
+      "name": "Average score",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "openai-gpt-6-2-sol",
+      "profileId": "openai-gpt-6-2-sol-medium",
+      "rawName": "GPT-6.2 Sol"
+    },
+    "normalizedScore": 42.354,
+    "observedAt": "2026-12-31T14:30:47.649Z",
+    "profile": {
+      "attempts": null,
+      "contextWindowTokens": null,
+      "effort": "medium",
+      "harness": "codex",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "passRate": {
+        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "locator": "$[harness=\"codex\",model=\"GPT-6.2 Sol\",harnessVariant=\"reasoning-medium\"].pass90=0.088496 (tasks scored at least 0.9); diagnostic only, not scored",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile": {
+        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "locator": "$[harness=\"codex\",model=\"GPT-6.2 Sol\",harnessVariant=\"reasoning-medium\"].{model,harness,harnessVariant}",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "locator": "$[harness=\"codex\",model=\"GPT-6.2 Sol\",harnessVariant=\"reasoning-medium\"].score=0.42354 (× 100)",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 42.354,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "agents-last-exam",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "agents-last-exam-1-5",
+    "benchmarkVersion": "1.5",
+    "evidenceIds": [
+      "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+      "sha256:fc82d63debf5bcf1c45348e88fd7015b622c49e93b93d3ca74a52aca76ae0f83"
+    ],
+    "exclusionReason": null,
+    "id": "agents-last-exam:agents-last-exam-1-5:codex-gpt-6-2-sol-reasoning-xhigh:1-5",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "average-score",
+      "name": "Average score",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "openai-gpt-6-2-sol",
+      "profileId": "openai-gpt-6-2-sol-xhigh",
+      "rawName": "GPT-6.2 Sol"
+    },
+    "normalizedScore": 43.938100000000006,
+    "observedAt": "2026-12-31T14:30:47.649Z",
+    "profile": {
+      "attempts": null,
+      "contextWindowTokens": null,
+      "effort": "xhigh",
+      "harness": "codex",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "passRate": {
+        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "locator": "$[harness=\"codex\",model=\"GPT-6.2 Sol\",harnessVariant=\"reasoning-xhigh\"].pass90=0.079646 (tasks scored at least 0.9); diagnostic only, not scored",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile": {
+        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "locator": "$[harness=\"codex\",model=\"GPT-6.2 Sol\",harnessVariant=\"reasoning-xhigh\"].{model,harness,harnessVariant}",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "locator": "$[harness=\"codex\",model=\"GPT-6.2 Sol\",harnessVariant=\"reasoning-xhigh\"].score=0.439381 (× 100)",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 43.938100000000006,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "agents-last-exam",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "agents-last-exam-1-5",
+    "benchmarkVersion": "1.5",
+    "evidenceIds": [
+      "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+      "sha256:fc82d63debf5bcf1c45348e88fd7015b622c49e93b93d3ca74a52aca76ae0f83"
+    ],
+    "exclusionReason": null,
+    "id": "agents-last-exam:agents-last-exam-1-5:codex-gpt-6-3-astra-reasoning-high:1-5",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "average-score",
+      "name": "Average score",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "openai-gpt-6-3-astra",
+      "profileId": "openai-gpt-6-3-astra-high",
+      "rawName": "GPT-6.3 Astra"
+    },
+    "normalizedScore": 59.36280000000001,
+    "observedAt": "2026-12-31T14:30:47.649Z",
+    "profile": {
+      "attempts": null,
+      "contextWindowTokens": null,
+      "effort": "high",
+      "harness": "codex",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "passRate": {
+        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "locator": "$[harness=\"codex\",model=\"GPT-6.3 Astra\",harnessVariant=\"reasoning-high\"].pass90=0.247788 (tasks scored at least 0.9); diagnostic only, not scored",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile": {
+        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "locator": "$[harness=\"codex\",model=\"GPT-6.3 Astra\",harnessVariant=\"reasoning-high\"].{model,harness,harnessVariant}",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "locator": "$[harness=\"codex\",model=\"GPT-6.3 Astra\",harnessVariant=\"reasoning-high\"].score=0.593628 (× 100)",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 59.36280000000001,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "agents-last-exam",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "agents-last-exam-1-5",
+    "benchmarkVersion": "1.5",
+    "evidenceIds": [
+      "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+      "sha256:fc82d63debf5bcf1c45348e88fd7015b622c49e93b93d3ca74a52aca76ae0f83"
+    ],
+    "exclusionReason": null,
+    "id": "agents-last-exam:agents-last-exam-1-5:codex-gpt-6-3-astra-reasoning-low:1-5",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "average-score",
+      "name": "Average score",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "openai-gpt-6-3-astra",
+      "profileId": "openai-gpt-6-3-astra-low",
+      "rawName": "GPT-6.3 Astra"
+    },
+    "normalizedScore": 34.4336,
+    "observedAt": "2026-12-31T14:30:47.649Z",
+    "profile": {
+      "attempts": null,
+      "contextWindowTokens": null,
+      "effort": "low",
+      "harness": "codex",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "passRate": {
+        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "locator": "$[harness=\"codex\",model=\"GPT-6.3 Astra\",harnessVariant=\"reasoning-low\"].pass90=0.061947 (tasks scored at least 0.9); diagnostic only, not scored",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile": {
+        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "locator": "$[harness=\"codex\",model=\"GPT-6.3 Astra\",harnessVariant=\"reasoning-low\"].{model,harness,harnessVariant}",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "locator": "$[harness=\"codex\",model=\"GPT-6.3 Astra\",harnessVariant=\"reasoning-low\"].score=0.344336 (× 100)",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 34.4336,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "agents-last-exam",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "agents-last-exam-1-5",
+    "benchmarkVersion": "1.5",
+    "evidenceIds": [
+      "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+      "sha256:fc82d63debf5bcf1c45348e88fd7015b622c49e93b93d3ca74a52aca76ae0f83"
+    ],
+    "exclusionReason": null,
+    "id": "agents-last-exam:agents-last-exam-1-5:codex-gpt-6-3-astra-reasoning-max:1-5",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "average-score",
+      "name": "Average score",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "openai-gpt-6-3-astra",
+      "profileId": "openai-gpt-6-3-astra-max",
+      "rawName": "GPT-6.3 Astra"
+    },
+    "normalizedScore": 63.778800000000004,
+    "observedAt": "2026-12-31T14:30:47.649Z",
+    "profile": {
+      "attempts": null,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "codex",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "passRate": {
+        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "locator": "$[harness=\"codex\",model=\"GPT-6.3 Astra\",harnessVariant=\"reasoning-max\"].pass90=0.300885 (tasks scored at least 0.9); diagnostic only, not scored",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile": {
+        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "locator": "$[harness=\"codex\",model=\"GPT-6.3 Astra\",harnessVariant=\"reasoning-max\"].{model,harness,harnessVariant}",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "locator": "$[harness=\"codex\",model=\"GPT-6.3 Astra\",harnessVariant=\"reasoning-max\"].score=0.637788 (× 100)",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 63.778800000000004,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "agents-last-exam",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "agents-last-exam-1-5",
+    "benchmarkVersion": "1.5",
+    "evidenceIds": [
+      "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+      "sha256:fc82d63debf5bcf1c45348e88fd7015b622c49e93b93d3ca74a52aca76ae0f83"
+    ],
+    "exclusionReason": null,
+    "id": "agents-last-exam:agents-last-exam-1-5:codex-gpt-6-3-astra-reasoning-medium:1-5",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "average-score",
+      "name": "Average score",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "openai-gpt-6-3-astra",
+      "profileId": "openai-gpt-6-3-astra-medium",
+      "rawName": "GPT-6.3 Astra"
+    },
+    "normalizedScore": 53.5841,
+    "observedAt": "2026-12-31T14:30:47.649Z",
+    "profile": {
+      "attempts": null,
+      "contextWindowTokens": null,
+      "effort": "medium",
+      "harness": "codex",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "passRate": {
+        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "locator": "$[harness=\"codex\",model=\"GPT-6.3 Astra\",harnessVariant=\"reasoning-medium\"].pass90=0.212389 (tasks scored at least 0.9); diagnostic only, not scored",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile": {
+        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "locator": "$[harness=\"codex\",model=\"GPT-6.3 Astra\",harnessVariant=\"reasoning-medium\"].{model,harness,harnessVariant}",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "locator": "$[harness=\"codex\",model=\"GPT-6.3 Astra\",harnessVariant=\"reasoning-medium\"].score=0.535841 (× 100)",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 53.5841,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "agents-last-exam",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "agents-last-exam-1-5",
+    "benchmarkVersion": "1.5",
+    "evidenceIds": [
+      "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+      "sha256:fc82d63debf5bcf1c45348e88fd7015b622c49e93b93d3ca74a52aca76ae0f83"
+    ],
+    "exclusionReason": null,
+    "id": "agents-last-exam:agents-last-exam-1-5:codex-gpt-6-3-astra-reasoning-xhigh:1-5",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "average-score",
+      "name": "Average score",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "openai-gpt-6-3-astra",
+      "profileId": "openai-gpt-6-3-astra-xhigh",
+      "rawName": "GPT-6.3 Astra"
+    },
+    "normalizedScore": 58.088499999999996,
+    "observedAt": "2026-12-31T14:30:47.649Z",
+    "profile": {
+      "attempts": null,
+      "contextWindowTokens": null,
+      "effort": "xhigh",
+      "harness": "codex",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "passRate": {
+        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "locator": "$[harness=\"codex\",model=\"GPT-6.3 Astra\",harnessVariant=\"reasoning-xhigh\"].pass90=0.19469 (tasks scored at least 0.9); diagnostic only, not scored",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile": {
+        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "locator": "$[harness=\"codex\",model=\"GPT-6.3 Astra\",harnessVariant=\"reasoning-xhigh\"].{model,harness,harnessVariant}",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "locator": "$[harness=\"codex\",model=\"GPT-6.3 Astra\",harnessVariant=\"reasoning-xhigh\"].score=0.580885 (× 100)",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 58.088499999999996,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "agents-last-exam",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "agents-last-exam-1-5",
+    "benchmarkVersion": "1.5",
+    "evidenceIds": [
+      "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+      "sha256:fc82d63debf5bcf1c45348e88fd7015b622c49e93b93d3ca74a52aca76ae0f83"
+    ],
+    "exclusionReason": null,
+    "id": "agents-last-exam:agents-last-exam-1-5:kimi-code-kimi-k3-1-pro-reasoning-high:1-5",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "average-score",
+      "name": "Average score",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "moonshot-kimi-k3-1-pro",
+      "profileId": "moonshot-kimi-k3-1-pro-high",
+      "rawName": "Kimi K3.1 Pro"
+    },
+    "normalizedScore": 28.365499999999997,
+    "observedAt": "2026-12-31T14:30:47.649Z",
+    "profile": {
+      "attempts": null,
+      "contextWindowTokens": null,
+      "effort": "high",
+      "harness": "kimi_code",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "passRate": {
+        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "locator": "$[harness=\"kimi_code\",model=\"Kimi K3.1 Pro\",harnessVariant=\"reasoning-high\"].pass90=0.044248 (tasks scored at least 0.9); diagnostic only, not scored",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile": {
+        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "locator": "$[harness=\"kimi_code\",model=\"Kimi K3.1 Pro\",harnessVariant=\"reasoning-high\"].{model,harness,harnessVariant}",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "locator": "$[harness=\"kimi_code\",model=\"Kimi K3.1 Pro\",harnessVariant=\"reasoning-high\"].score=0.283655 (× 100)",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 28.365499999999997,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "agents-last-exam",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://agents-last-exam.org/leaderboard"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "agents-last-exam-1-5",
+    "benchmarkVersion": "1.5",
+    "evidenceIds": [
+      "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+      "sha256:fc82d63debf5bcf1c45348e88fd7015b622c49e93b93d3ca74a52aca76ae0f83"
+    ],
+    "exclusionReason": null,
+    "id": "agents-last-exam:agents-last-exam-1-5:muse-code-muse-wonder-full-1-0-reasoning-high:1-5",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "average-score",
+      "name": "Average score",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "meta-muse-wonder-full",
+      "profileId": "meta-muse-wonder-full-high",
+      "rawName": "Muse Wonder Full 1.0"
+    },
+    "normalizedScore": 28.7788,
+    "observedAt": "2026-12-31T14:30:47.649Z",
+    "profile": {
+      "attempts": null,
+      "contextWindowTokens": null,
+      "effort": "high",
+      "harness": "muse_code",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "passRate": {
+        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "locator": "$[harness=\"muse_code\",model=\"Muse Wonder Full 1.0\",harnessVariant=\"reasoning-high\"].pass90=0.035398 (tasks scored at least 0.9); diagnostic only, not scored",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile": {
+        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "locator": "$[harness=\"muse_code\",model=\"Muse Wonder Full 1.0\",harnessVariant=\"reasoning-high\"].{model,harness,harnessVariant}",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "locator": "$[harness=\"muse_code\",model=\"Muse Wonder Full 1.0\",harnessVariant=\"reasoning-high\"].score=0.287788 (× 100)",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 28.7788,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "agents-last-exam",
+    "sourcePublishedAt": null,
     "sourceRole": "ORGANIZER",
     "sourceUrl": "https://agents-last-exam.org/leaderboard"
   }

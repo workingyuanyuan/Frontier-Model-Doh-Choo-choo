@@ -1,10 +1,10 @@
 # Agents' Last Exam acquisition validation
 
-- Page: <https://agents-last-exam.org/leaderboard>
+- Page: <https://agents-last-exam.org/leaderboard/v1.1>
 - Data endpoint: <https://agents-last-exam.org/api/demo/leaderboard/v1.1>
 - API evidence: `sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0`
-- Page evidence: `sha256:d12dd115244849a9359ff991acf6c3b2e2da0288083775ca275652a652032c5a`
-- Observed at: 2026-12-29T11:55:21.734Z
+- Page evidence: `sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038`
+- Observed at: 2026-12-31T14:30:47.649Z
 - Results updated at (source): 2026-12-17T01:14:34.563091Z
 - Cost rates as of (source): 2026-11-17
 - Task definitions: https://github.com/rdi-berkeley/agents-last-exam @ `2e91edd3cd26baa35a38127c90c8e5241dfbe62f` (2026-10-27T01:22:44Z)
@@ -49,11 +49,46 @@
 - kimi-3.1-pro
 - qwen-4
 
+## ALE v1.5 (current board)
+
+- Page: <https://agents-last-exam.org/leaderboard>
+- Page evidence: `sha256:fc82d63debf5bcf1c45348e88fd7015b622c49e93b93d3ca74a52aca76ae0f83`
+- Bundle evidence: `sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb`
+- Observed at: 2026-12-31T14:30:47.649Z
+
+| Check | Count |
+|---|---:|
+| v1.5 scored rows parsed | 17 |
+| v1.5 rendered rows matched (best row per harness and model) | 8 |
+| v1.5 cost records emitted | 16 |
+| v1.5 canonically unresolved rows | 1 |
+| v1.5 excluded candidate rows | 0 |
+| v1.5 models listed without results (TBD) | 4 |
+
+- Score: `score × 100`, the average score over all tasks, the same metric as v1.1. `pass90` (tasks scored at least 0.9) stays in provenance and must be a whole number of 113 tasks.
+- Cost: `avgCostUsd`, the estimated cost per task shown on the board. Rows without it get no cost record.
+- Runs per task, price date and who executes the runs are not stated: unknown.
+
+### v1.5 models without results
+
+- Gemini 4 Neon / antigravity_cli
+- Claude Sonnet 5.6 / claude_code
+- Qwen4-Max / codex
+- Hy4.1 flash / codex
+
+### v1.5 excluded rows
+
+- None
+
+### v1.5 unresolved model names
+
+- GLM-5.3
+
 ## Snapshot delta
 
 | Check | Previous | Refreshed | Delta |
 |---|---:|---:|---:|
-| Candidate rows | 46 | 46 | +0 |
+| v1.1 candidate rows | 46 | 46 | +0 |
 | Cost records | 46 | 46 | +0 |
 | Canonically unresolved rows | 3 | 3 | +0 |
 

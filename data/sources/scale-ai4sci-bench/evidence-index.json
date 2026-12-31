@@ -1,9 +1,9 @@
 [
   {
-    "artifactPath": "artifacts/sha256/34/34fd9eb3e789269fb37d8e4bd558b51fac364ece89740987bf51114105c0ba2d.html",
+    "artifactPath": "artifacts/sha256/14/148b59755bb4d71c0ba163e3163d0a8f63a147083a386594afc3c280e5df83d0.html",
     "byteLength": 88897,
     "finalUrl": "https://labs.scale.com/leaderboard/ai4sci",
-    "id": "sha256:34fd9eb3e789269fb37d8e4bd558b51fac364ece89740987bf51114105c0ba2d",
+    "id": "sha256:148b59755bb4d71c0ba163e3163d0a8f63a147083a386594afc3c280e5df83d0",
     "mediaType": "text/html",
     "metadata": {
       "captureScope": "complete HTML with Next RSC leaderboard entries",
@@ -50,9 +50,9 @@
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://labs.scale.com/leaderboard/ai4sci",
-    "retrievedAt": "2026-12-29T11:55:48.652Z",
+    "retrievedAt": "2026-12-31T14:13:40.920Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:34fd9eb3e789269fb37d8e4bd558b51fac364ece89740987bf51114105c0ba2d",
+    "sha256": "sha256:148b59755bb4d71c0ba163e3163d0a8f63a147083a386594afc3c280e5df83d0",
     "sourceId": "scale-ai4sci-bench"
   }
 ]

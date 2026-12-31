@@ -97,7 +97,7 @@
       "version": null
     }
   ],
-  "checkedAt": "2026-12-29T11:55:41.741Z",
+  "checkedAt": "2026-12-31T14:13:29.116Z",
   "evidence": {
     "artifactPath": "artifacts/sha256/21/21fbf12541f444882b5d34ed22d1746733ec69043dfa0a1b71458355dbb7b6cd.html",
     "byteLength": 1431462,
@@ -109,7 +109,7 @@
     },
     "method": "DOM",
     "requestUrl": "https://surgehq.ai/benchmarks",
-    "retrievedAt": "2026-12-29T11:55:41.741Z",
+    "retrievedAt": "2026-12-31T14:13:29.116Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:21fbf12541f444882b5d34ed22d1746733ec69043dfa0a1b71458355dbb7b6cd",
     "sourceId": "surge-dayjob-tax"
@@ -232,7 +232,7 @@
         "versions": ["(unknown)"]
       }
     ],
-    "observedAt": "2026-12-29T11:55:41.395Z",
+    "observedAt": "2026-12-31T14:13:28.725Z",
     "sourceId": "surge-dayjob-tax"
   }
 }

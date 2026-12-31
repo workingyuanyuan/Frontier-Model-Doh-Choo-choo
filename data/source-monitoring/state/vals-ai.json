@@ -302,8 +302,14 @@
     },
     {
       "id": "rctbench",
-      "title": "RollerCoasterTycoonBench",
+      "title": "RollerCoasterTycoonBench v1.1",
       "url": "https://www.vals.ai/benchmarks/rctbench",
+      "version": "v1.1"
+    },
+    {
+      "id": "rctbench-v1",
+      "title": "RollerCoasterTycoonBench",
+      "url": "https://www.vals.ai/benchmarks/rctbench-v1",
       "version": null
     },
     {
@@ -463,21 +469,21 @@
       "version": null
     }
   ],
-  "checkedAt": "2026-12-29T11:55:46.433Z",
+  "checkedAt": "2026-12-31T14:13:28.669Z",
   "evidence": {
-    "artifactPath": "artifacts/sha256/10/10cc9dc5c1fbd027e5fbe95e1ef1d288935343e2d5750325c052d115aaaa0b61.html",
-    "byteLength": 372083,
+    "artifactPath": "artifacts/sha256/32/32838630f6b5d6458b28a32b116fe001a20b00a98f0de785607ea509705b2087.html",
+    "byteLength": 374194,
     "finalUrl": "https://www.vals.ai/benchmarks",
-    "id": "sha256:10cc9dc5c1fbd027e5fbe95e1ef1d288935343e2d5750325c052d115aaaa0b61",
+    "id": "sha256:32838630f6b5d6458b28a32b116fe001a20b00a98f0de785607ea509705b2087",
     "mediaType": "text/html",
     "metadata": {
       "captureScope": "benchmark directory change detection"
     },
     "method": "DOM",
     "requestUrl": "https://www.vals.ai/benchmarks",
-    "retrievedAt": "2026-12-29T11:55:46.433Z",
+    "retrievedAt": "2026-12-31T14:13:28.669Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:10cc9dc5c1fbd027e5fbe95e1ef1d288935343e2d5750325c052d115aaaa0b61",
+    "sha256": "sha256:32838630f6b5d6458b28a32b116fe001a20b00a98f0de785607ea509705b2087",
     "sourceId": "vals-ai"
   },
   "schemaVersion": "source-monitor-state-v1",
@@ -1116,7 +1122,7 @@
       {
         "id": "claimbench",
         "includedRetainedRows": 0,
-        "includedRows": 41,
+        "includedRows": 47,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "anthropic-claude-haiku-5-5",
@@ -1136,6 +1142,7 @@
           "liquid-d1",
           "liquid-d1-2",
           "liquid-d1-2-ultra",
+          "liquid-d1-3",
           "liquid-d1-3-ultra",
           "liquid-d1-ultra",
           "microsoft-microsoft-decision-1",
@@ -1151,6 +1158,7 @@
           "scaledown-classify-1",
           "typesafe-jev-1-13",
           "typesafe-jev-1-14",
+          "typesafe-jev-1-16",
           "upstage-solar-decide",
           "upstage-solar-decide-flash"
         ],
@@ -1168,6 +1176,7 @@
           "[\"decision/d1-ultra\",null,null,null,null,null,null,null]",
           "[\"decision/d1.2\",null,null,null,null,null,null,null]",
           "[\"decision/d1.2-ultra\",null,null,null,null,null,null,null]",
+          "[\"decision/d1.3\",null,null,null,null,null,null,null]",
           "[\"decision/d1.3-ultra\",null,null,null,null,null,null,null]",
           "[\"decision/decider-flash-v1.2\",null,null,null,null,null,null,null]",
           "[\"decision/decider-flash-v1.3\",null,null,null,null,null,null,null]",
@@ -1180,10 +1189,13 @@
           "[\"decision/drex-v2.0\",null,null,null,null,null,null,null]",
           "[\"decision/elephant-1\",null,null,null,null,null,null,null]",
           "[\"decision/gemini-decision-1\",null,null,null,null,null,null,null]",
+          "[\"decision/gemini-decision-2\",null,null,null,null,null,null,null]",
           "[\"decision/gpt-6-luna\",null,null,null,null,null,null,null]",
           "[\"decision/groundhog-1\",null,null,null,null,null,null,null]",
+          "[\"decision/guardian-1-decider\",null,null,null,null,null,null,null]",
           "[\"decision/jev-1.13.0\",null,null,null,null,null,null,null]",
           "[\"decision/jev-1.14\",null,null,null,null,null,null,null]",
+          "[\"decision/jev-1.16\",null,null,null,null,null,null,null]",
           "[\"decision/joey-1\",null,null,null,null,null,null,null]",
           "[\"decision/mammoth-1\",null,null,null,null,null,null,null]",
           "[\"decision/mercury-decide\",null,null,null,null,null,null,null]",
@@ -1191,6 +1203,8 @@
           "[\"decision/microsoft-decision-1.1\",null,null,null,null,null,null,null]",
           "[\"decision/nemotron-3.5-decision-8b\",null,null,null,null,null,null,null]",
           "[\"decision/qwen-decision-model\",null,null,null,null,null,null,null]",
+          "[\"decision/reflex\",null,null,null,null,null,null,null]",
+          "[\"decision/sage2\",null,null,null,null,null,null,null]",
           "[\"decision/solar-decide\",null,null,null,null,null,null,null]",
           "[\"decision/solar-decide-flash\",null,null,null,null,null,null,null]",
           "[\"decision/tev1-4b-experimental\",null,null,null,null,null,null,null]",
@@ -1211,6 +1225,7 @@
           "decision/d1-ultra",
           "decision/d1.2",
           "decision/d1.2-ultra",
+          "decision/d1.3",
           "decision/d1.3-ultra",
           "decision/decider-flash-v1.2",
           "decision/decider-flash-v1.3",
@@ -1223,10 +1238,13 @@
           "decision/drex-v2.0",
           "decision/elephant-1",
           "decision/gemini-decision-1",
+          "decision/gemini-decision-2",
           "decision/gpt-6-luna",
           "decision/groundhog-1",
+          "decision/guardian-1-decider",
           "decision/jev-1.13.0",
           "decision/jev-1.14",
+          "decision/jev-1.16",
           "decision/joey-1",
           "decision/mammoth-1",
           "decision/mercury-decide",
@@ -1234,13 +1252,15 @@
           "decision/microsoft-decision-1.1",
           "decision/nemotron-3.5-decision-8b",
           "decision/qwen-decision-model",
+          "decision/reflex",
+          "decision/sage2",
           "decision/solar-decide",
           "decision/solar-decide-flash",
           "decision/tev1-4b-experimental",
           "openai/gpt-6-luna",
           "openai/gpt-6.1-sol"
         ],
-        "rows": 41,
+        "rows": 47,
         "sourceUrls": ["https://www.vals.ai/benchmarks/claimbench"],
         "versions": ["1"]
       },
@@ -4829,6 +4849,7 @@
         "includedRows": 0,
         "metrics": ["accuracy:percent:true"],
         "models": [
+          "alibaba-qwen4-max",
           "amazon-ergo-1-0",
           "anthropic-claude-fable-5-2",
           "anthropic-claude-haiku-5-5",
@@ -4874,6 +4895,7 @@
           "zai-glm-5-4"
         ],
         "profiles": [
+          "[\"alibaba/qwen4-max\",\"xhigh\",null,null,null,null,null,null]",
           "[\"amazon/ergo-1.0\",\"max\",null,null,null,null,null,null]",
           "[\"amazon/ergo-1.0-2026-12-11\",null,null,null,null,null,null,null]",
           "[\"anthropic/claude-fable-5-2\",\"high\",null,null,null,null,null,null]",
@@ -4927,6 +4949,7 @@
           "[\"zai/glm-5.4\",\"max\",null,null,null,null,null,null]"
         ],
         "rawLabels": [
+          "alibaba/qwen4-max",
           "amazon/ergo-1.0",
           "amazon/ergo-1.0-2026-12-11",
           "anthropic/claude-fable-5-2",
@@ -4979,16 +5002,17 @@
           "zai/glm-5.3-flash",
           "zai/glm-5.4"
         ],
-        "rows": 51,
+        "rows": 52,
         "sourceUrls": ["https://www.vals.ai/benchmarks/legal_index"],
         "versions": ["1"]
       },
       {
         "id": "legal-research",
         "includedRetainedRows": 0,
-        "includedRows": 54,
+        "includedRows": 55,
         "metrics": ["accuracy:percent:true"],
         "models": [
+          "alibaba-qwen4-max",
           "amazon-ergo-1-0",
           "anthropic-claude-fable-5-2",
           "anthropic-claude-haiku-5-5",
@@ -5036,6 +5060,7 @@
           "zai-glm-5-4"
         ],
         "profiles": [
+          "[\"alibaba/qwen4-max\",\"xhigh\",null,null,null,null,null,null]",
           "[\"amazon/ergo-1.0\",\"max\",null,null,null,null,null,null]",
           "[\"amazon/ergo-1.0-2026-12-11\",null,null,null,null,null,null,null]",
           "[\"anthropic/claude-fable-5-2\",\"high\",null,null,null,null,null,null]",
@@ -5092,6 +5117,7 @@
           "[\"zai/glm-5.4\",\"max\",null,null,null,null,null,null]"
         ],
         "rawLabels": [
+          "alibaba/qwen4-max",
           "amazon/ergo-1.0",
           "amazon/ergo-1.0-2026-12-11",
           "anthropic/claude-fable-5-2",
@@ -5147,7 +5173,7 @@
           "zai/glm-5.3-flash",
           "zai/glm-5.4"
         ],
-        "rows": 54,
+        "rows": 55,
         "sourceUrls": ["https://www.vals.ai/benchmarks/legal_research"],
         "versions": ["2"]
       },
@@ -8532,7 +8558,77 @@
       {
         "id": "rctbench",
         "includedRetainedRows": 0,
-        "includedRows": 20,
+        "includedRows": 19,
+        "metrics": ["accuracy:percent:true"],
+        "models": [
+          "baselabs-bison-1",
+          "baselabs-groundhog-1",
+          "cloudflare-clef",
+          "cloudflare-clef-2",
+          "cloudflare-clef-omni",
+          "google-gemini-decision-1",
+          "liquid-d1-2",
+          "liquid-d1-3-ultra",
+          "nace-drex-max-v2",
+          "nvidia-nemotron-3-5-decision",
+          "perplexity-decider-flash-v1-2",
+          "perplexity-decider-flash-v1-3",
+          "perplexity-decider-v1-2",
+          "perplexity-decider-v1-3",
+          "scaledown-classify-1",
+          "typesafe-jev-1-13",
+          "typesafe-jev-1-14"
+        ],
+        "profiles": [
+          "[\"decision/bison-1\",null,null,\"rctbench_v1_1\",null,null,null,null]",
+          "[\"decision/classify-1\",null,null,\"rctbench_v1_1\",null,null,null,null]",
+          "[\"decision/clef\",null,null,\"rctbench_v1_1\",null,null,null,null]",
+          "[\"decision/clef-2\",null,null,\"rctbench_v1_1\",null,null,null,null]",
+          "[\"decision/clef-omni\",null,null,\"rctbench_v1_1\",null,null,null,null]",
+          "[\"decision/d1.2\",null,null,\"rctbench_v1_1\",null,null,null,null]",
+          "[\"decision/d1.3-ultra\",null,null,\"rctbench_v1_1\",null,null,null,null]",
+          "[\"decision/decider-flash-v1.2\",null,null,\"rctbench_v1_1\",null,null,null,null]",
+          "[\"decision/decider-flash-v1.3\",null,null,\"rctbench_v1_1\",null,null,null,null]",
+          "[\"decision/decider-v1.2\",null,null,\"rctbench_v1_1\",null,null,null,null]",
+          "[\"decision/decider-v1.3\",null,null,\"rctbench_v1_1\",null,null,null,null]",
+          "[\"decision/drex-max-v2\",null,null,\"rctbench_v1_1\",null,null,null,null]",
+          "[\"decision/gemini-decision-1\",null,null,\"rctbench_v1_1\",null,null,null,null]",
+          "[\"decision/gpt-6-luna\",null,null,\"rctbench_v1_1\",null,null,null,null]",
+          "[\"decision/groundhog-1\",null,null,\"rctbench_v1_1\",null,null,null,null]",
+          "[\"decision/jev-1.13.0\",null,null,\"rctbench_v1_1\",null,null,null,null]",
+          "[\"decision/jev-1.14\",null,null,\"rctbench_v1_1\",null,null,null,null]",
+          "[\"decision/nemotron-3.5-decision-8b\",null,null,\"rctbench_v1_1\",null,null,null,null]",
+          "[\"decision/qwen-decision-model\",null,null,\"rctbench_v1_1\",null,null,null,null]"
+        ],
+        "rawLabels": [
+          "decision/bison-1",
+          "decision/classify-1",
+          "decision/clef",
+          "decision/clef-2",
+          "decision/clef-omni",
+          "decision/d1.2",
+          "decision/d1.3-ultra",
+          "decision/decider-flash-v1.2",
+          "decision/decider-flash-v1.3",
+          "decision/decider-v1.2",
+          "decision/decider-v1.3",
+          "decision/drex-max-v2",
+          "decision/gemini-decision-1",
+          "decision/gpt-6-luna",
+          "decision/groundhog-1",
+          "decision/jev-1.13.0",
+          "decision/jev-1.14",
+          "decision/nemotron-3.5-decision-8b",
+          "decision/qwen-decision-model"
+        ],
+        "rows": 19,
+        "sourceUrls": ["https://www.vals.ai/benchmarks/rctbench"],
+        "versions": ["1.1"]
+      },
+      {
+        "id": "rctbench-v1",
+        "includedRetainedRows": 0,
+        "includedRows": 0,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "baselabs-bison-1",
@@ -8596,7 +8692,7 @@
           "decision/qwen-decision-model"
         ],
         "rows": 20,
-        "sourceUrls": ["https://www.vals.ai/benchmarks/rctbench"],
+        "sourceUrls": ["https://www.vals.ai/benchmarks/rctbench-v1"],
         "versions": ["1"]
       },
       {
@@ -11221,6 +11317,7 @@
         "includedRows": 0,
         "metrics": ["accuracy:percent:true"],
         "models": [
+          "alibaba-qwen4-max",
           "amazon-ergo-1-0",
           "anthropic-claude-fable-5-2",
           "anthropic-claude-haiku-5-5",
@@ -11259,6 +11356,7 @@
           "zai-glm-5-4"
         ],
         "profiles": [
+          "[\"alibaba/qwen4-max\",\"xhigh\",null,null,null,null,null,null]",
           "[\"amazon/ergo-1.0\",\"max\",null,null,null,null,null,null]",
           "[\"amazon/ergo-1.0-2026-12-11\",\"max\",null,null,null,null,null,null]",
           "[\"anthropic/claude-fable-5-2\",\"high\",null,null,null,null,null,null]",
@@ -11302,6 +11400,7 @@
           "[\"zai/glm-5.4\",\"max\",null,null,null,null,null,null]"
         ],
         "rawLabels": [
+          "alibaba/qwen4-max",
           "amazon/ergo-1.0",
           "amazon/ergo-1.0-2026-12-11",
           "anthropic/claude-fable-5-2",
@@ -11344,7 +11443,7 @@
           "zai/glm-5.3-flash",
           "zai/glm-5.4"
         ],
-        "rows": 41,
+        "rows": 42,
         "sourceUrls": ["https://www.vals.ai/benchmarks/vals_index"],
         "versions": ["2.3"]
       },
@@ -12280,7 +12379,7 @@
         "versions": ["1"]
       }
     ],
-    "observedAt": "2026-12-29T11:55:13.729Z",
+    "observedAt": "2026-12-31T14:13:03.361Z",
     "sourceId": "vals-ai"
   }
 }

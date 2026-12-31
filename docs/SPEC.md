@@ -729,17 +729,17 @@ OpenAI、Anthropic 發布頁的任務成本依 benchmark 歸入上述群組。�
 同一個欄位在不同列代表不同的東西。改為**每個群組各自宣告一個基準**，宣告表在
 `apps/bench/lib/view-model.ts` 的 `COST_SOURCE_SCORE_BASES`：
 
-| 來源                | 基準 benchmark                           | 取值              | 理由                                         |
-| ------------------- | ---------------------------------------- | ----------------- | -------------------------------------------- |
-| Artificial Analysis | `artificial-analysis-intelligence-index` | `rawScore`        | 與 `cost-per-intelligence-index-task` 同源   |
-| Vals AI             | `vals-index`                             | `rawScore`        | 與 `cost-per-test` 同源，結構與 AA 相同      |
-| DeepSWE             | `deepswe-1-1`                            | `normalizedScore` | 該來源唯一 benchmark                         |
-| Frontier Code       | `frontier-code-2-0`                      | `normalizedScore` | 2026-10-28 起取代 1.1；只收 2.0 成本         |
-| ARC Prize           | `arc-agi-2`                              | `normalizedScore` | 該來源唯一 benchmark                         |
-| Zapier              | `automationbench-1-5`                    | `normalizedScore` | 2026-12-09 起取代 1.0.6；只收 1.5 成本       |
-| CursorBench         | `cursorbench-4`                          | `normalizedScore` | Anthropic 發布頁的同列分數與美元任務成本     |
-| Agents' Last Exam   | `agents-last-exam`                       | `normalizedScore` | 該來源唯一 benchmark（`avgScore × 100`）     |
-| LiveBench           | **無**                                   | `null`            | 見上方「LiveBench 的成本為何不能與分數配對」 |
+| 來源                | 基準 benchmark                           | 取值              | 理由                                              |
+| ------------------- | ---------------------------------------- | ----------------- | ------------------------------------------------- |
+| Artificial Analysis | `artificial-analysis-intelligence-index` | `rawScore`        | 與 `cost-per-intelligence-index-task` 同源        |
+| Vals AI             | `vals-index`                             | `rawScore`        | 與 `cost-per-test` 同源，結構與 AA 相同           |
+| DeepSWE             | `deepswe-1-1`                            | `normalizedScore` | 該來源唯一 benchmark                              |
+| Frontier Code       | `frontier-code-2-0`                      | `normalizedScore` | 2026-10-28 起取代 1.1；只收 2.0 成本              |
+| ARC Prize           | `arc-agi-2`                              | `normalizedScore` | 該來源唯一 benchmark                              |
+| Zapier              | `automationbench-1-5`                    | `normalizedScore` | 2026-12-09 起取代 1.0.6；只收 1.5 成本            |
+| CursorBench         | `cursorbench-4`                          | `normalizedScore` | Anthropic 發布頁的同列分數與美元任務成本          |
+| Agents' Last Exam   | `agents-last-exam`                       | `normalizedScore` | 只配 v1.1（`avgScore × 100`）；1.5 成本不進成本圖 |
+| LiveBench           | **無**                                   | `null`            | 見上方「LiveBench 的成本為何不能與分數配對」      |
 
 - 兩個 composite index（AA、Vals）都是 `EXCLUDED`，值只在 `rawScore`，因此**不會**進入維度分數
   或雷達圖；這正是 `REFACTOR_DISCARD_LIST.md`「composite index 只供選模與展示」的用法。
@@ -1295,6 +1295,19 @@ Overall Score、排行榜資格／名次或成本圖。原因是 AutomationBench
   都計分，比照 `frontier-code-1-1`／`frontier-code-2-0`。
 - 註腳擷取改為逐段：同一字串內以標記開頭的每一段各算一則註腳；同一標記可有多則（1.5 與
   1.0 各一則），每則都要通過語意檢查。
+
+**2026-12-31 Agents' Last Exam 1.5（代理依 AGENTS.md「benchmark 改版時跟隨新版」決定）**：
+主辦方 2026-12-30 將主榜換成 v1.5，v1.1 移到 `/leaderboard/v1.1`。v1.5 有 113 題，94 題全新、
+19 題由 v1.1 重建環境與評分器，主辦方明示兩版分數不可比較，因此另設 `agents-last-exam-1-5`：
+
+- 資料形狀：主榜沒有資料端點，成績是頁面 bundle 內的 JSON 字串。擷取器核對每個 harness 與模型
+  的最佳列和伺服器渲染的表格一致；版本不是 1.5、或 `pass90` 不是 113 題的整數倍時停止。
+- 指標：沿用 v1.1 的平均分數（`score × 100`，metric id `average-score`）。頁面預設排序的
+  Pass（≥0.9）只寫入 locator。標為 TBD 的模型不建立列。
+- 成本：頁面的 Avg. Est. Cost 寫入 CostRecord；成本圖的 Agents' Last Exam 群組以
+  `costBenchmarkId` 限定只配 v1.1，改配 1.5 屬使用者決定。
+- `agents-last-exam` 不被取代，兩個 ID 都計分，比照 `automationbench`／`automationbench-1-5`。
+  v1.1 照常從舊榜頁與 `/api/demo/leaderboard/v1.1` 刷新。
 
 ### 9.8 Vals AI（期三，2026-08-22 實測）
 
