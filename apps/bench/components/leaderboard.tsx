@@ -218,11 +218,6 @@ export function Leaderboard({
                 ? 'Compare reasoning efforts.'
                 : 'One row per base model.'}
             </h2>
-            {scopeSentence ? (
-              <p className="preset-scope" data-testid="preset-scope">
-                {scopeSentence}
-              </p>
-            ) : null}
           </div>
           <div className="leaderboard-toolbar">
             <PresetControls
@@ -253,6 +248,13 @@ export function Leaderboard({
             </div>
           </div>
         </div>
+        {/* Below the heading row: beside the controls, it would push them onto
+            a second line. */}
+        {scopeSentence ? (
+          <p className="preset-scope" data-testid="preset-scope">
+            {scopeSentence}
+          </p>
+        ) : null}
 
         <LeaderboardTable
           developerMode={developerMode}
@@ -279,12 +281,7 @@ export function Leaderboard({
             <strong>No matching models</strong>
             <span>Try a provider, base model, or effort level.</span>
           </div>
-        ) : (
-          <p className="economy-note">
-            ECO is relative cost, not part of Overall: higher is cheaper, 0 is
-            the most expensive.
-          </p>
-        )}
+        ) : null}
       </section>
     </div>
   );

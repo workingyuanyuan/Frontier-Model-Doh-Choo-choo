@@ -51,7 +51,7 @@ describe('Dashboard Redesign', () => {
     );
   });
 
-  it('renders an icon-only two-theme control before Developer mode', () => {
+  it('renders an icon-only theme control before Developer mode', () => {
     const html = renderToStaticMarkup(dashboard());
     const header = html.slice(
       html.indexOf('<header'),
@@ -61,6 +61,7 @@ describe('Dashboard Redesign', () => {
     expect(header).toContain('role="group" aria-label="Theme"');
     expect(header).toContain('aria-label="Light theme"');
     expect(header).toContain('aria-label="Dark theme"');
+    expect(header).toContain('aria-label="Auto theme"');
     expect(header).toContain('aria-label="Light theme" aria-pressed="true"');
     expect(header.indexOf('aria-label="Theme"')).toBeLessThan(
       header.indexOf('aria-label="Developer mode"'),

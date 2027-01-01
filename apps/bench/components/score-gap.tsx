@@ -265,13 +265,7 @@ function Breakdown({
     (a, b) => Math.abs(b.contribution) - Math.abs(a.contribution),
   );
   const flips = byImpact.filter((test) => test.without.flips);
-  const strongest = byImpact.find((t) => t.contribution * gap > 0);
   const largest = Math.abs(byImpact[0]!.contribution);
-  const advantages = (direction: 1 | -1) => {
-    const wins = tests.filter((t) => direction * t.contribution > 0);
-    const gain = wins.reduce((sum, t) => sum + t.contribution, 0);
-    return `${signed(gain)} from ${wins.length} ${wins.length === 1 ? 'test' : 'tests'}`;
-  };
   const leader = gap > 0 ? left : right;
   return (
     <>
@@ -286,29 +280,7 @@ function Breakdown({
             </>
           )}
         </h3>
-        {gap !== 0 &&
-          (flips.length ? (
-            <>
-              {flips.length > 1 &&
-                `${flips.length} of ${tests.length} removals flip the lead. `}
-              Without {testName(flips[0]!)}, {gap > 0 ? 'B' : 'A'} leads by{' '}
-              {points(Math.abs(flips[0]!.without.gap!))} points.
-            </>
-          ) : (
-            <>
-              {strongest &&
-                `${testName(strongest)} gives ${gap > 0 ? 'A' : 'B'} its biggest advantage (${points(Math.abs(strongest.contribution))} points). `}
-              {tests.length === 1
-                ? 'Removing it leaves no score.'
-                : 'No single removal flips the lead.'}
-            </>
-          ))}
       </div>
-      <p>
-        Positive points favor A ({advantages(1)}). Negative points favor B (
-        {advantages(-1)}). Each check removes one test and recalculates scores
-        for the same models and efforts.
-      </p>
       <div className={styles.tools}>
         <details>
           <summary>How the gap adds up</summary>
