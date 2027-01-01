@@ -36,7 +36,7 @@ test(
 
     await expect(themeGroup).toBeVisible();
     await expect(lightTheme).toHaveAttribute('aria-pressed', 'true');
-    await expect(themeGroup.getByRole('button')).toHaveCount(2);
+    await expect(themeGroup.getByRole('button')).toHaveCount(3);
     await expect(lightTheme).toHaveText('');
     await expect(darkTheme).toHaveText('');
 
@@ -67,6 +67,34 @@ test(
     // Going back to light must replace the stored dark choice.
     await page.reload();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  },
+);
+
+test(
+  'the auto theme follows the device and survives a reload',
+  { tag: '@desktop' },
+  async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.goto('/');
+    const html = page.locator('html');
+    const autoTheme = page.getByRole('button', { name: 'Auto theme' });
+    await expect(html).toHaveAttribute('data-theme', 'light');
+
+    await autoTheme.click();
+    await expect(autoTheme).toHaveAttribute('aria-pressed', 'true');
+    await expect(html).toHaveAttribute('data-theme', 'dark');
+    await page.emulateMedia({ colorScheme: 'light' });
+    await expect(html).toHaveAttribute('data-theme', 'light');
+
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.reload();
+    await expect(autoTheme).toHaveAttribute('aria-pressed', 'true');
+    await expect(html).toHaveAttribute('data-theme', 'dark');
+
+    // An explicit choice stops following the device.
+    await page.getByRole('button', { name: 'Dark theme' }).click();
+    await page.emulateMedia({ colorScheme: 'light' });
+    await expect(html).toHaveAttribute('data-theme', 'dark');
   },
 );
 
@@ -667,12 +695,28 @@ test('switches between the AA frontier and max-coverage model sets', async ({
   await page.goto('/');
   // The sentence describing the model set is a developer-mode detail.
   await expect(page.getByTestId('preset-scope')).toHaveCount(0);
+  // Where each control sits inside the leaderboard panel.
+  const controlPositions = () =>
+    page.locator('.leaderboard-panel').evaluate((panel) => {
+      const origin = panel.getBoundingClientRect();
+      return [
+        ...panel.querySelectorAll(
+          '.preset-family-switch, .preset-slider, .picker-trigger-btn, .copy-markdown-button',
+        ),
+      ].map((control) => {
+        const { x, y } = control.getBoundingClientRect();
+        return [Math.round(x - origin.x), Math.round(y - origin.y)];
+      });
+    });
+  const positions = await controlPositions();
+  expect(positions).toHaveLength(4);
   await page.getByRole('switch', { name: 'Developer mode' }).click();
   const switcher = page.getByRole('group', { name: 'How models are chosen' });
   await expect(
     switcher.getByRole('button', { name: 'Frontier' }),
   ).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByTestId('preset-scope')).toContainText('AA frontier');
+  expect(await controlPositions()).toEqual(positions);
 
   // The switch keeps the model count and records the preset in the URL.
   await switcher.getByRole('button', { name: 'Coverage' }).click();

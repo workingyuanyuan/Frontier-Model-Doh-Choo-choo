@@ -105,13 +105,6 @@
   background: var(--surface-selected);
 }
 
-.economy-note {
-  color: var(--ink-faint);
-  font-size: 0.75rem;
-  margin: 0;
-  padding: 0.75rem 1rem;
-}
-
 .leaderboard-expansion-row {
   background: var(--surface-subtle);
 }
@@ -587,8 +580,8 @@
 .preset-scope {
   color: var(--ink-faint);
   font-size: 0.875rem;
-  margin: 0.25rem 0 0;
-  max-width: 60ch;
+  margin: 0;
+  padding: 0 1.25rem 1.25rem;
 }
 
 /* Phone: each model is one name line and one line of scores. The column names
@@ -850,6 +843,10 @@
   .leaderboard-panel .section-heading {
     gap: 0;
     padding: 0.75rem;
+  }
+
+  .preset-scope {
+    padding: 0 0.75rem 0.75rem;
   }
 
   /* Two rows of controls: how models are chosen, then how many and which. */
