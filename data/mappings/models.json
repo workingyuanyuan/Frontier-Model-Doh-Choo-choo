@@ -138,6 +138,15 @@
       "profilePricing": {}
     },
     {
+      "modelId": "tencent-hy4-1-flash",
+      "providerId": "tencent",
+      "displayName": "Hy4.1 Flash",
+      "aliases": ["Hy4.1 flash", "Hy4.1-flash", "tencent/Hy4.1-flash"],
+      "releaseDate": "2026-12-24",
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
       "modelId": "tencent-hy4-flash",
       "providerId": "tencent",
       "displayName": "Hy4 Flash",
@@ -421,6 +430,22 @@
       "displayName": "GPT-6 Luna",
       "aliases": ["GPT 6 Luna", "gpt-6-luna", "openai/gpt-6-luna"],
       "releaseDate": "2026-09-22",
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
+      "modelId": "xai-grok-5-beta",
+      "providerId": "xai",
+      "displayName": "Grok 5 Beta",
+      "aliases": [
+        "Grok 5",
+        "grok-5",
+        "grok-5-beta",
+        "xai/grok-5-beta",
+        "grok/grok-5-beta",
+        "x.ai/grok-5-beta"
+      ],
+      "releaseDate": "2026-12-31",
       "pricing": [],
       "profilePricing": {}
     },
@@ -823,7 +848,7 @@
       "modelId": "moonshot-kimi-k3-2-flash",
       "providerId": "moonshot",
       "displayName": "Kimi K3.2 Flash",
-      "aliases": ["kimi-k3-2-flash", "kimi-k3.2-flash"],
+      "aliases": ["kimi-k3-2-flash", "kimi-k3.2-flash", "kimi/kimi-k3.2-flash"],
       "releaseDate": "2026-12-22",
       "pricing": [],
       "profilePricing": {}
@@ -1526,6 +1551,15 @@
       "displayName": "Solar Pro 4",
       "aliases": ["solar-pro4", "solar-pro-4-260806"],
       "releaseDate": "2026-08-06",
+      "pricing": [],
+      "profilePricing": {}
+    },
+    {
+      "modelId": "upstage-solar-mini-4",
+      "providerId": "upstage",
+      "displayName": "Solar Mini 4",
+      "aliases": ["Solar Mini 4", "solar-mini-4-260922"],
+      "releaseDate": "2026-09-22",
       "pricing": [],
       "profilePricing": {}
     },

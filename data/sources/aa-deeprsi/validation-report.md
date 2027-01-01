@@ -1,9 +1,9 @@
 # DeepRSI v1.1 acquisition validation
 
 - [Artificial Analysis evaluation](https://artificialanalysis.ai/evaluations/deeprsi)
-- Observed 2026-12-31T14:13:45.324Z.
-- Original response evidence `sha256:c1372d92a8a71908b0893a27d8160a3e002fcf1cf61272f4d82e6ad6f565433e`.
-- Rendered headline chart evidence `sha256:d83f6f30996da7c4d9b4b4e58ef0a5e19e9e1b3e5bac1c4d39aef12ed6774fe2`.
+- Observed 2027-01-01T02:57:38.275Z.
+- Original response evidence `sha256:e2a3704b03af163a3d072bab0c8b0b50c934fa31cd81b615a585f0dbac097349`.
+- Rendered headline chart evidence `sha256:73af658678c65be35fde92a393ef2eeb72a826e43d96d6875b4f881344a828ca`.
 - All 11 embedded model labels and rounded ratings match the rendered chart.
 - Unresolved catalog identities (0) none.
 - Artificial Analysis runs each model once on each of 13 Hillclimb tasks in Stirrup, for up to 48 hours or 3,500 turns per task. The benchmark fits Elo from head-to-head comparisons of improvements over the starter code on private tests and credits zero improvement for reward hacking.

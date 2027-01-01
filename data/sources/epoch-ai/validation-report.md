@@ -1,6 +1,6 @@
 # Epoch AI acquisition validation
 
-- Retrieved at: 2026-12-31T14:13:04.492Z
+- Retrieved at: 2027-01-01T02:55:48.742Z
 - Export: https://epoch.ai/data/benchmark_data.zip
 - Live comparison channel: https://epoch.ai/data/benchmarks.csv
 - Page: https://epoch.ai/benchmarks/use-this-data
@@ -97,8 +97,8 @@ benchmark ID or dimension mapping. Adopting one is a user decision
 
 | Check | Previous | Refreshed | Delta |
 |---|---:|---:|---:|
-| CandidateResults | 2139 | 2143 | +4 |
-| Epoch Capabilities Index rows | 291 | 292 | +1 |
+| CandidateResults | 2143 | 2143 | +0 |
+| Epoch Capabilities Index rows | 292 | 292 | +0 |
 | Rows without a canonical identity | 1089 | 1089 | +0 |
 
 Previous content-addressed artifacts remain preserved; this report compares the prior tracked snapshot with the refreshed snapshot.
@@ -165,7 +165,7 @@ This tagged section is generated deterministically for `epoch-ai`. Raw `profile.
 | Claude Sonnet 4.6 (32k thinking) | `epoch-ai:gpqa-diamond:anthropic-claude-sonnet-4-6-default-epoch-inspect-row-216` | — | `max` | arc-prize | arc-prize:arc-agi-2:claude-sonnet-4-6-max:arc-agi-2-v2-semi-private |
 | Claude Sonnet 5 | `epoch-ai:epoch-capabilities-index:anthropic-claude-sonnet-5-default-epoch-inspect-row-53` | — | `max` | anthropic-releases | anthropic-releases:sonnet-5-5:cursorbench-4:sonnet5-max |
 | Claude Sonnet 5.5 | `epoch-ai:epoch-capabilities-index:anthropic-claude-sonnet-5-5-default-epoch-inspect-row-17` | — | `max` | anthropic-releases | anthropic-releases:sonnet-5-5:cursorbench-4:sonnet55-max |
-| Claude Sonnet 5.6 | `epoch-ai:epoch-capabilities-index:anthropic-claude-sonnet-5-6-default-epoch-inspect-row-9` | — | `max` | arc-prize | arc-prize:arc-agi-2:anthropic-claude-sonnet-5-6-max:arc-agi-2-v2-semi-private |
+| Claude Sonnet 5.6 | `epoch-ai:epoch-capabilities-index:anthropic-claude-sonnet-5-6-default-epoch-inspect-row-9` | — | `max` | agents-last-exam | agents-last-exam:agents-last-exam-1-5:claude-code-claude-sonnet-5-6-reasoning-max:1-5 |
 | DeepSeek V4 Flash 0731 | `epoch-ai:epoch-capabilities-index:deepseek-deepseek-v4-flash-epoch-inspect-row-72` | — | `max` | arc-prize | arc-prize:arc-agi-2:deepseek-v4-flash-0731-max:arc-agi-2-v2-semi-private |
 | DeepSeek V4 Pro 0813 | `epoch-ai:epoch-capabilities-index:deepseek-deepseek-v4-pro-epoch-inspect-row-60` | — | `max` | arc-prize | arc-prize:arc-agi-2:deepseek-v4-pro-0813-max:arc-agi-2-v2-semi-private |
 | DeepSeek V4.1 Flash 1017 | `epoch-ai:epoch-capabilities-index:deepseek-deepseek-v4-1-flash-1017-default-epoch-inspect-row-36` | — | `max` | agents-last-exam | agents-last-exam:agents-last-exam:openclaw-cli-deepseek-deepseek-v4-1-flash-1017-reasoning-max:1-1 |

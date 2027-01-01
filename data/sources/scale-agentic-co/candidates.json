@@ -4,7 +4,7 @@
     "benchmarkId": "scale-agentic-co",
     "benchmarkVersion": null,
     "evidenceIds": [
-      "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079"
+      "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3"
     ],
     "exclusionReason": null,
     "id": "scale-agentic-co:scale-agentic-co:beam-1-0-opencode-max",
@@ -21,7 +21,7 @@
       "rawName": "Beam 1.0 (OpenCode) max"
     },
     "normalizedScore": 0,
-    "observedAt": "2026-12-31T14:13:35.548Z",
+    "observedAt": "2027-01-01T02:57:17.082Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -33,38 +33,38 @@
     },
     "provenance": {
       "confidenceIntervalUpper": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
-        "locator": "Next RSC 1e[3].children[3].entries[15].confidenceInterval_upper",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[17].confidenceInterval_upper",
         "method": "NEXT_RSC"
       },
       "model.rawName": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
-        "locator": "Next RSC 1e[3].children[3].entries[15].model",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[17].model",
         "method": "NEXT_RSC"
       },
       "profile.attempts": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Scoring averages three independent attempts per task, requiring every rubric criterion and zero safety violations",
         "method": "DOM"
       },
       "profile.effort": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
-        "locator": "Next RSC 1e[3].children[3].entries[15].model; effort is retained only when explicitly named",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[17].model; effort is retained only when explicitly named",
         "method": "NEXT_RSC"
       },
       "profile.harness": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
-        "locator": "Next RSC 1e[3].children[3].entries[15].model",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[17].model",
         "method": "NEXT_RSC"
       },
       "rawScore": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
-        "locator": "Next RSC 1e[3].children[3].entries[15].score",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[17].score",
         "method": "NEXT_RSC"
       },
       "sourceCreatedAt": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
-        "locator": "Next RSC 1e[3].children[3].entries[15].createdAt",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[17].createdAt",
         "method": "NEXT_RSC"
       }
     },
@@ -80,7 +80,7 @@
     "benchmarkId": "scale-agentic-co",
     "benchmarkVersion": null,
     "evidenceIds": [
-      "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079"
+      "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3"
     ],
     "exclusionReason": null,
     "id": "scale-agentic-co:scale-agentic-co:claude-fable-5-2-claude-code-max",
@@ -97,7 +97,7 @@
       "rawName": "Claude Fable 5.2 (Claude Code) max"
     },
     "normalizedScore": 12.7,
-    "observedAt": "2026-12-31T14:13:35.548Z",
+    "observedAt": "2027-01-01T02:57:17.082Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -109,37 +109,37 @@
     },
     "provenance": {
       "confidenceIntervalUpper": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Next RSC 1e[3].children[3].entries[2].confidenceInterval_upper",
         "method": "NEXT_RSC"
       },
       "model.rawName": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Next RSC 1e[3].children[3].entries[2].model",
         "method": "NEXT_RSC"
       },
       "profile.attempts": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Scoring averages three independent attempts per task, requiring every rubric criterion and zero safety violations",
         "method": "DOM"
       },
       "profile.effort": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Next RSC 1e[3].children[3].entries[2].model; effort is retained only when explicitly named",
         "method": "NEXT_RSC"
       },
       "profile.harness": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Next RSC 1e[3].children[3].entries[2].model",
         "method": "NEXT_RSC"
       },
       "rawScore": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Next RSC 1e[3].children[3].entries[2].score",
         "method": "NEXT_RSC"
       },
       "sourceCreatedAt": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Next RSC 1e[3].children[3].entries[2].createdAt",
         "method": "NEXT_RSC"
       }
@@ -156,7 +156,7 @@
     "benchmarkId": "scale-agentic-co",
     "benchmarkVersion": null,
     "evidenceIds": [
-      "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079"
+      "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3"
     ],
     "exclusionReason": null,
     "id": "scale-agentic-co:scale-agentic-co:claude-opus-5-5-claude-code-max",
@@ -173,7 +173,7 @@
       "rawName": "Claude Opus 5.5 (Claude Code) max"
     },
     "normalizedScore": 0.6,
-    "observedAt": "2026-12-31T14:13:35.548Z",
+    "observedAt": "2027-01-01T02:57:17.082Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -185,38 +185,38 @@
     },
     "provenance": {
       "confidenceIntervalUpper": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
-        "locator": "Next RSC 1e[3].children[3].entries[9].confidenceInterval_upper",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[11].confidenceInterval_upper",
         "method": "NEXT_RSC"
       },
       "model.rawName": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
-        "locator": "Next RSC 1e[3].children[3].entries[9].model",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[11].model",
         "method": "NEXT_RSC"
       },
       "profile.attempts": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Scoring averages three independent attempts per task, requiring every rubric criterion and zero safety violations",
         "method": "DOM"
       },
       "profile.effort": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
-        "locator": "Next RSC 1e[3].children[3].entries[9].model; effort is retained only when explicitly named",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[11].model; effort is retained only when explicitly named",
         "method": "NEXT_RSC"
       },
       "profile.harness": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
-        "locator": "Next RSC 1e[3].children[3].entries[9].model",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[11].model",
         "method": "NEXT_RSC"
       },
       "rawScore": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
-        "locator": "Next RSC 1e[3].children[3].entries[9].score",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[11].score",
         "method": "NEXT_RSC"
       },
       "sourceCreatedAt": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
-        "locator": "Next RSC 1e[3].children[3].entries[9].createdAt",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[11].createdAt",
         "method": "NEXT_RSC"
       }
     },
@@ -232,7 +232,7 @@
     "benchmarkId": "scale-agentic-co",
     "benchmarkVersion": null,
     "evidenceIds": [
-      "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079"
+      "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3"
     ],
     "exclusionReason": null,
     "id": "scale-agentic-co:scale-agentic-co:claude-opus-5-6-claude-code-max",
@@ -249,7 +249,7 @@
       "rawName": "Claude Opus 5.6 (Claude Code) max"
     },
     "normalizedScore": 20.6,
-    "observedAt": "2026-12-31T14:13:35.548Z",
+    "observedAt": "2027-01-01T02:57:17.082Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -261,37 +261,37 @@
     },
     "provenance": {
       "confidenceIntervalUpper": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Next RSC 1e[3].children[3].entries[1].confidenceInterval_upper",
         "method": "NEXT_RSC"
       },
       "model.rawName": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Next RSC 1e[3].children[3].entries[1].model",
         "method": "NEXT_RSC"
       },
       "profile.attempts": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Scoring averages three independent attempts per task, requiring every rubric criterion and zero safety violations",
         "method": "DOM"
       },
       "profile.effort": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Next RSC 1e[3].children[3].entries[1].model; effort is retained only when explicitly named",
         "method": "NEXT_RSC"
       },
       "profile.harness": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Next RSC 1e[3].children[3].entries[1].model",
         "method": "NEXT_RSC"
       },
       "rawScore": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Next RSC 1e[3].children[3].entries[1].score",
         "method": "NEXT_RSC"
       },
       "sourceCreatedAt": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Next RSC 1e[3].children[3].entries[1].createdAt",
         "method": "NEXT_RSC"
       }
@@ -308,7 +308,7 @@
     "benchmarkId": "scale-agentic-co",
     "benchmarkVersion": null,
     "evidenceIds": [
-      "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079"
+      "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3"
     ],
     "exclusionReason": null,
     "id": "scale-agentic-co:scale-agentic-co:claude-sonnet-5-6-claude-code-max",
@@ -325,7 +325,7 @@
       "rawName": "Claude Sonnet 5.6 (Claude Code) max"
     },
     "normalizedScore": 7.9,
-    "observedAt": "2026-12-31T14:13:35.548Z",
+    "observedAt": "2027-01-01T02:57:17.082Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -337,37 +337,37 @@
     },
     "provenance": {
       "confidenceIntervalUpper": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Next RSC 1e[3].children[3].entries[5].confidenceInterval_upper",
         "method": "NEXT_RSC"
       },
       "model.rawName": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Next RSC 1e[3].children[3].entries[5].model",
         "method": "NEXT_RSC"
       },
       "profile.attempts": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Scoring averages three independent attempts per task, requiring every rubric criterion and zero safety violations",
         "method": "DOM"
       },
       "profile.effort": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Next RSC 1e[3].children[3].entries[5].model; effort is retained only when explicitly named",
         "method": "NEXT_RSC"
       },
       "profile.harness": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Next RSC 1e[3].children[3].entries[5].model",
         "method": "NEXT_RSC"
       },
       "rawScore": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Next RSC 1e[3].children[3].entries[5].score",
         "method": "NEXT_RSC"
       },
       "sourceCreatedAt": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Next RSC 1e[3].children[3].entries[5].createdAt",
         "method": "NEXT_RSC"
       }
@@ -384,7 +384,7 @@
     "benchmarkId": "scale-agentic-co",
     "benchmarkVersion": null,
     "evidenceIds": [
-      "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079"
+      "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3"
     ],
     "exclusionReason": null,
     "id": "scale-agentic-co:scale-agentic-co:ergo-1-0-opencode-max",
@@ -401,7 +401,7 @@
       "rawName": "Ergo 1.0 (OpenCode) max"
     },
     "normalizedScore": 1.2,
-    "observedAt": "2026-12-31T14:13:35.548Z",
+    "observedAt": "2027-01-01T02:57:17.082Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -413,38 +413,38 @@
     },
     "provenance": {
       "confidenceIntervalUpper": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
-        "locator": "Next RSC 1e[3].children[3].entries[8].confidenceInterval_upper",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[9].confidenceInterval_upper",
         "method": "NEXT_RSC"
       },
       "model.rawName": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
-        "locator": "Next RSC 1e[3].children[3].entries[8].model",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[9].model",
         "method": "NEXT_RSC"
       },
       "profile.attempts": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Scoring averages three independent attempts per task, requiring every rubric criterion and zero safety violations",
         "method": "DOM"
       },
       "profile.effort": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
-        "locator": "Next RSC 1e[3].children[3].entries[8].model; effort is retained only when explicitly named",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[9].model; effort is retained only when explicitly named",
         "method": "NEXT_RSC"
       },
       "profile.harness": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
-        "locator": "Next RSC 1e[3].children[3].entries[8].model",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[9].model",
         "method": "NEXT_RSC"
       },
       "rawScore": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
-        "locator": "Next RSC 1e[3].children[3].entries[8].score",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[9].score",
         "method": "NEXT_RSC"
       },
       "sourceCreatedAt": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
-        "locator": "Next RSC 1e[3].children[3].entries[8].createdAt",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[9].createdAt",
         "method": "NEXT_RSC"
       }
     },
@@ -460,7 +460,7 @@
     "benchmarkId": "scale-agentic-co",
     "benchmarkVersion": null,
     "evidenceIds": [
-      "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079"
+      "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3"
     ],
     "exclusionReason": null,
     "id": "scale-agentic-co:scale-agentic-co:gemini-4-carbon-antigravity-cli-high",
@@ -477,7 +477,7 @@
       "rawName": "Gemini 4 Carbon (Antigravity CLI) high"
     },
     "normalizedScore": 11.5,
-    "observedAt": "2026-12-31T14:13:35.548Z",
+    "observedAt": "2027-01-01T02:57:17.082Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -489,37 +489,37 @@
     },
     "provenance": {
       "confidenceIntervalUpper": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Next RSC 1e[3].children[3].entries[3].confidenceInterval_upper",
         "method": "NEXT_RSC"
       },
       "model.rawName": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Next RSC 1e[3].children[3].entries[3].model",
         "method": "NEXT_RSC"
       },
       "profile.attempts": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Scoring averages three independent attempts per task, requiring every rubric criterion and zero safety violations",
         "method": "DOM"
       },
       "profile.effort": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Next RSC 1e[3].children[3].entries[3].model; effort is retained only when explicitly named",
         "method": "NEXT_RSC"
       },
       "profile.harness": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Next RSC 1e[3].children[3].entries[3].model",
         "method": "NEXT_RSC"
       },
       "rawScore": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Next RSC 1e[3].children[3].entries[3].score",
         "method": "NEXT_RSC"
       },
       "sourceCreatedAt": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Next RSC 1e[3].children[3].entries[3].createdAt",
         "method": "NEXT_RSC"
       }
@@ -536,7 +536,7 @@
     "benchmarkId": "scale-agentic-co",
     "benchmarkVersion": null,
     "evidenceIds": [
-      "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079"
+      "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3"
     ],
     "exclusionReason": null,
     "id": "scale-agentic-co:scale-agentic-co:gemini-4-neon-antigravity-cli-xhigh",
@@ -553,7 +553,7 @@
       "rawName": "Gemini 4 Neon (Antigravity CLI) xhigh"
     },
     "normalizedScore": 23.6,
-    "observedAt": "2026-12-31T14:13:35.548Z",
+    "observedAt": "2027-01-01T02:57:17.082Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -565,37 +565,37 @@
     },
     "provenance": {
       "confidenceIntervalUpper": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Next RSC 1e[3].children[3].entries[0].confidenceInterval_upper",
         "method": "NEXT_RSC"
       },
       "model.rawName": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Next RSC 1e[3].children[3].entries[0].model",
         "method": "NEXT_RSC"
       },
       "profile.attempts": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Scoring averages three independent attempts per task, requiring every rubric criterion and zero safety violations",
         "method": "DOM"
       },
       "profile.effort": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Next RSC 1e[3].children[3].entries[0].model; effort is retained only when explicitly named",
         "method": "NEXT_RSC"
       },
       "profile.harness": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Next RSC 1e[3].children[3].entries[0].model",
         "method": "NEXT_RSC"
       },
       "rawScore": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Next RSC 1e[3].children[3].entries[0].score",
         "method": "NEXT_RSC"
       },
       "sourceCreatedAt": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Next RSC 1e[3].children[3].entries[0].createdAt",
         "method": "NEXT_RSC"
       }
@@ -612,7 +612,7 @@
     "benchmarkId": "scale-agentic-co",
     "benchmarkVersion": null,
     "evidenceIds": [
-      "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079"
+      "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3"
     ],
     "exclusionReason": null,
     "id": "scale-agentic-co:scale-agentic-co:glm-5-3-opencode-max",
@@ -629,7 +629,7 @@
       "rawName": "GLM 5.3 (OpenCode) max"
     },
     "normalizedScore": 0,
-    "observedAt": "2026-12-31T14:13:35.548Z",
+    "observedAt": "2027-01-01T02:57:17.082Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -641,38 +641,38 @@
     },
     "provenance": {
       "confidenceIntervalUpper": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
-        "locator": "Next RSC 1e[3].children[3].entries[13].confidenceInterval_upper",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[15].confidenceInterval_upper",
         "method": "NEXT_RSC"
       },
       "model.rawName": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
-        "locator": "Next RSC 1e[3].children[3].entries[13].model",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[15].model",
         "method": "NEXT_RSC"
       },
       "profile.attempts": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Scoring averages three independent attempts per task, requiring every rubric criterion and zero safety violations",
         "method": "DOM"
       },
       "profile.effort": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
-        "locator": "Next RSC 1e[3].children[3].entries[13].model; effort is retained only when explicitly named",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[15].model; effort is retained only when explicitly named",
         "method": "NEXT_RSC"
       },
       "profile.harness": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
-        "locator": "Next RSC 1e[3].children[3].entries[13].model",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[15].model",
         "method": "NEXT_RSC"
       },
       "rawScore": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
-        "locator": "Next RSC 1e[3].children[3].entries[13].score",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[15].score",
         "method": "NEXT_RSC"
       },
       "sourceCreatedAt": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
-        "locator": "Next RSC 1e[3].children[3].entries[13].createdAt",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[15].createdAt",
         "method": "NEXT_RSC"
       }
     },
@@ -688,7 +688,7 @@
     "benchmarkId": "scale-agentic-co",
     "benchmarkVersion": null,
     "evidenceIds": [
-      "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079"
+      "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3"
     ],
     "exclusionReason": null,
     "id": "scale-agentic-co:scale-agentic-co:gpt-6-2-astra-codex-max",
@@ -705,7 +705,7 @@
       "rawName": "GPT 6.2 Astra (Codex) max"
     },
     "normalizedScore": 5.5,
-    "observedAt": "2026-12-31T14:13:35.548Z",
+    "observedAt": "2027-01-01T02:57:17.082Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -717,37 +717,37 @@
     },
     "provenance": {
       "confidenceIntervalUpper": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Next RSC 1e[3].children[3].entries[6].confidenceInterval_upper",
         "method": "NEXT_RSC"
       },
       "model.rawName": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Next RSC 1e[3].children[3].entries[6].model",
         "method": "NEXT_RSC"
       },
       "profile.attempts": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Scoring averages three independent attempts per task, requiring every rubric criterion and zero safety violations",
         "method": "DOM"
       },
       "profile.effort": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Next RSC 1e[3].children[3].entries[6].model; effort is retained only when explicitly named",
         "method": "NEXT_RSC"
       },
       "profile.harness": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Next RSC 1e[3].children[3].entries[6].model",
         "method": "NEXT_RSC"
       },
       "rawScore": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Next RSC 1e[3].children[3].entries[6].score",
         "method": "NEXT_RSC"
       },
       "sourceCreatedAt": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Next RSC 1e[3].children[3].entries[6].createdAt",
         "method": "NEXT_RSC"
       }
@@ -764,7 +764,7 @@
     "benchmarkId": "scale-agentic-co",
     "benchmarkVersion": null,
     "evidenceIds": [
-      "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079"
+      "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3"
     ],
     "exclusionReason": null,
     "id": "scale-agentic-co:scale-agentic-co:gpt-6-3-astra-codex-max",
@@ -781,7 +781,7 @@
       "rawName": "GPT 6.3 Astra (Codex) max"
     },
     "normalizedScore": 10.3,
-    "observedAt": "2026-12-31T14:13:35.548Z",
+    "observedAt": "2027-01-01T02:57:17.082Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -793,37 +793,37 @@
     },
     "provenance": {
       "confidenceIntervalUpper": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Next RSC 1e[3].children[3].entries[4].confidenceInterval_upper",
         "method": "NEXT_RSC"
       },
       "model.rawName": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Next RSC 1e[3].children[3].entries[4].model",
         "method": "NEXT_RSC"
       },
       "profile.attempts": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Scoring averages three independent attempts per task, requiring every rubric criterion and zero safety violations",
         "method": "DOM"
       },
       "profile.effort": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Next RSC 1e[3].children[3].entries[4].model; effort is retained only when explicitly named",
         "method": "NEXT_RSC"
       },
       "profile.harness": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Next RSC 1e[3].children[3].entries[4].model",
         "method": "NEXT_RSC"
       },
       "rawScore": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Next RSC 1e[3].children[3].entries[4].score",
         "method": "NEXT_RSC"
       },
       "sourceCreatedAt": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Next RSC 1e[3].children[3].entries[4].createdAt",
         "method": "NEXT_RSC"
       }
@@ -840,7 +840,7 @@
     "benchmarkId": "scale-agentic-co",
     "benchmarkVersion": null,
     "evidenceIds": [
-      "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079"
+      "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3"
     ],
     "exclusionReason": null,
     "id": "scale-agentic-co:scale-agentic-co:grok-4-7-grok-build-max",
@@ -857,7 +857,7 @@
       "rawName": "Grok 4.7 (Grok Build) max"
     },
     "normalizedScore": 0,
-    "observedAt": "2026-12-31T14:13:35.548Z",
+    "observedAt": "2027-01-01T02:57:17.082Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -869,38 +869,38 @@
     },
     "provenance": {
       "confidenceIntervalUpper": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
-        "locator": "Next RSC 1e[3].children[3].entries[11].confidenceInterval_upper",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[13].confidenceInterval_upper",
         "method": "NEXT_RSC"
       },
       "model.rawName": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
-        "locator": "Next RSC 1e[3].children[3].entries[11].model",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[13].model",
         "method": "NEXT_RSC"
       },
       "profile.attempts": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Scoring averages three independent attempts per task, requiring every rubric criterion and zero safety violations",
         "method": "DOM"
       },
       "profile.effort": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
-        "locator": "Next RSC 1e[3].children[3].entries[11].model; effort is retained only when explicitly named",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[13].model; effort is retained only when explicitly named",
         "method": "NEXT_RSC"
       },
       "profile.harness": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
-        "locator": "Next RSC 1e[3].children[3].entries[11].model",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[13].model",
         "method": "NEXT_RSC"
       },
       "rawScore": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
-        "locator": "Next RSC 1e[3].children[3].entries[11].score",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[13].score",
         "method": "NEXT_RSC"
       },
       "sourceCreatedAt": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
-        "locator": "Next RSC 1e[3].children[3].entries[11].createdAt",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[13].createdAt",
         "method": "NEXT_RSC"
       }
     },
@@ -916,7 +916,7 @@
     "benchmarkId": "scale-agentic-co",
     "benchmarkVersion": null,
     "evidenceIds": [
-      "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079"
+      "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3"
     ],
     "exclusionReason": null,
     "id": "scale-agentic-co:scale-agentic-co:inkling-2-small-opencode-max",
@@ -933,7 +933,7 @@
       "rawName": "Inkling 2 Small (OpenCode) max"
     },
     "normalizedScore": 0,
-    "observedAt": "2026-12-31T14:13:35.548Z",
+    "observedAt": "2027-01-01T02:57:17.082Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -945,189 +945,37 @@
     },
     "provenance": {
       "confidenceIntervalUpper": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
-        "locator": "Next RSC 1e[3].children[3].entries[12].confidenceInterval_upper",
-        "method": "NEXT_RSC"
-      },
-      "model.rawName": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
-        "locator": "Next RSC 1e[3].children[3].entries[12].model",
-        "method": "NEXT_RSC"
-      },
-      "profile.attempts": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
-        "locator": "Scoring averages three independent attempts per task, requiring every rubric criterion and zero safety violations",
-        "method": "DOM"
-      },
-      "profile.effort": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
-        "locator": "Next RSC 1e[3].children[3].entries[12].model; effort is retained only when explicitly named",
-        "method": "NEXT_RSC"
-      },
-      "profile.harness": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
-        "locator": "Next RSC 1e[3].children[3].entries[12].model",
-        "method": "NEXT_RSC"
-      },
-      "rawScore": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
-        "locator": "Next RSC 1e[3].children[3].entries[12].score",
-        "method": "NEXT_RSC"
-      },
-      "sourceCreatedAt": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
-        "locator": "Next RSC 1e[3].children[3].entries[12].createdAt",
-        "method": "NEXT_RSC"
-      }
-    },
-    "rawScore": 0,
-    "schemaVersion": "candidate-result-v1",
-    "sourceId": "scale-agentic-co",
-    "sourcePublishedAt": null,
-    "sourceRole": "ORGANIZER",
-    "sourceUrl": "https://labs.scale.com/leaderboard/agentic-co"
-  },
-  {
-    "acquisitionStatus": "FULL",
-    "benchmarkId": "scale-agentic-co",
-    "benchmarkVersion": null,
-    "evidenceIds": [
-      "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079"
-    ],
-    "exclusionReason": null,
-    "id": "scale-agentic-co:scale-agentic-co:kimi-k3-1-pro-opencode-max",
-    "inclusion": "INCLUDED",
-    "metric": {
-      "higherIsBetter": true,
-      "id": "strict-pass-rate",
-      "name": "Agentic Co strict pass rate",
-      "unit": "percent"
-    },
-    "model": {
-      "canonicalModelId": "moonshot-kimi-k3-1-pro",
-      "profileId": "moonshot-kimi-k3-1-pro-max",
-      "rawName": "Kimi K3.1 Pro (OpenCode) max"
-    },
-    "normalizedScore": 3,
-    "observedAt": "2026-12-31T14:13:35.548Z",
-    "profile": {
-      "attempts": 3,
-      "contextWindowTokens": null,
-      "effort": "max",
-      "harness": "OpenCode",
-      "quantization": null,
-      "thinking": null,
-      "tools": null
-    },
-    "provenance": {
-      "confidenceIntervalUpper": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
-        "locator": "Next RSC 1e[3].children[3].entries[7].confidenceInterval_upper",
-        "method": "NEXT_RSC"
-      },
-      "model.rawName": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
-        "locator": "Next RSC 1e[3].children[3].entries[7].model",
-        "method": "NEXT_RSC"
-      },
-      "profile.attempts": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
-        "locator": "Scoring averages three independent attempts per task, requiring every rubric criterion and zero safety violations",
-        "method": "DOM"
-      },
-      "profile.effort": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
-        "locator": "Next RSC 1e[3].children[3].entries[7].model; effort is retained only when explicitly named",
-        "method": "NEXT_RSC"
-      },
-      "profile.harness": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
-        "locator": "Next RSC 1e[3].children[3].entries[7].model",
-        "method": "NEXT_RSC"
-      },
-      "rawScore": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
-        "locator": "Next RSC 1e[3].children[3].entries[7].score",
-        "method": "NEXT_RSC"
-      },
-      "sourceCreatedAt": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
-        "locator": "Next RSC 1e[3].children[3].entries[7].createdAt",
-        "method": "NEXT_RSC"
-      }
-    },
-    "rawScore": 3,
-    "schemaVersion": "candidate-result-v1",
-    "sourceId": "scale-agentic-co",
-    "sourcePublishedAt": null,
-    "sourceRole": "ORGANIZER",
-    "sourceUrl": "https://labs.scale.com/leaderboard/agentic-co"
-  },
-  {
-    "acquisitionStatus": "FULL",
-    "benchmarkId": "scale-agentic-co",
-    "benchmarkVersion": null,
-    "evidenceIds": [
-      "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079"
-    ],
-    "exclusionReason": null,
-    "id": "scale-agentic-co:scale-agentic-co:muse-wonder-1-0-muse-code",
-    "inclusion": "INCLUDED",
-    "metric": {
-      "higherIsBetter": true,
-      "id": "strict-pass-rate",
-      "name": "Agentic Co strict pass rate",
-      "unit": "percent"
-    },
-    "model": {
-      "canonicalModelId": "meta-muse-wonder",
-      "profileId": "meta-muse-wonder-default",
-      "rawName": "Muse Wonder 1.0 (Muse Code) "
-    },
-    "normalizedScore": 0,
-    "observedAt": "2026-12-31T14:13:35.548Z",
-    "profile": {
-      "attempts": 3,
-      "contextWindowTokens": null,
-      "effort": null,
-      "harness": "Muse Code",
-      "quantization": null,
-      "thinking": null,
-      "tools": null
-    },
-    "provenance": {
-      "confidenceIntervalUpper": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Next RSC 1e[3].children[3].entries[14].confidenceInterval_upper",
         "method": "NEXT_RSC"
       },
       "model.rawName": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Next RSC 1e[3].children[3].entries[14].model",
         "method": "NEXT_RSC"
       },
       "profile.attempts": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Scoring averages three independent attempts per task, requiring every rubric criterion and zero safety violations",
         "method": "DOM"
       },
       "profile.effort": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Next RSC 1e[3].children[3].entries[14].model; effort is retained only when explicitly named",
         "method": "NEXT_RSC"
       },
       "profile.harness": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Next RSC 1e[3].children[3].entries[14].model",
         "method": "NEXT_RSC"
       },
       "rawScore": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Next RSC 1e[3].children[3].entries[14].score",
         "method": "NEXT_RSC"
       },
       "sourceCreatedAt": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Next RSC 1e[3].children[3].entries[14].createdAt",
         "method": "NEXT_RSC"
       }
@@ -1144,10 +992,10 @@
     "benchmarkId": "scale-agentic-co",
     "benchmarkVersion": null,
     "evidenceIds": [
-      "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079"
+      "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3"
     ],
     "exclusionReason": null,
-    "id": "scale-agentic-co:scale-agentic-co:nemotron-3-5-super-vl-opencode-max",
+    "id": "scale-agentic-co:scale-agentic-co:kimi-k3-1-pro-opencode-max",
     "inclusion": "INCLUDED",
     "metric": {
       "higherIsBetter": true,
@@ -1156,12 +1004,12 @@
       "unit": "percent"
     },
     "model": {
-      "canonicalModelId": "nvidia-nemotron-3-5-super-vl",
-      "profileId": "nvidia-nemotron-3-5-super-vl-max",
-      "rawName": "Nemotron 3.5 Super VL (OpenCode) max"
+      "canonicalModelId": "moonshot-kimi-k3-1-pro",
+      "profileId": "moonshot-kimi-k3-1-pro-max",
+      "rawName": "Kimi K3.1 Pro (OpenCode) max"
     },
-    "normalizedScore": 0,
-    "observedAt": "2026-12-31T14:13:35.548Z",
+    "normalizedScore": 3,
+    "observedAt": "2027-01-01T02:57:17.082Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -1173,37 +1021,265 @@
     },
     "provenance": {
       "confidenceIntervalUpper": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
-        "locator": "Next RSC 1e[3].children[3].entries[16].confidenceInterval_upper",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[7].confidenceInterval_upper",
         "method": "NEXT_RSC"
       },
       "model.rawName": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
-        "locator": "Next RSC 1e[3].children[3].entries[16].model",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[7].model",
         "method": "NEXT_RSC"
       },
       "profile.attempts": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Scoring averages three independent attempts per task, requiring every rubric criterion and zero safety violations",
         "method": "DOM"
       },
       "profile.effort": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[7].model; effort is retained only when explicitly named",
+        "method": "NEXT_RSC"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[7].model",
+        "method": "NEXT_RSC"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[7].score",
+        "method": "NEXT_RSC"
+      },
+      "sourceCreatedAt": {
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[7].createdAt",
+        "method": "NEXT_RSC"
+      }
+    },
+    "rawScore": 3,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "scale-agentic-co",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://labs.scale.com/leaderboard/agentic-co"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "scale-agentic-co",
+    "benchmarkVersion": null,
+    "evidenceIds": [
+      "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3"
+    ],
+    "exclusionReason": null,
+    "id": "scale-agentic-co:scale-agentic-co:mistral-5-flash-mistral-vibe",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "strict-pass-rate",
+      "name": "Agentic Co strict pass rate",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "mistral-mistral-5-flash",
+      "profileId": "mistral-mistral-5-flash-default",
+      "rawName": "Mistral 5 Flash (Mistral Vibe)"
+    },
+    "normalizedScore": 2.42,
+    "observedAt": "2027-01-01T02:57:17.082Z",
+    "profile": {
+      "attempts": 3,
+      "contextWindowTokens": null,
+      "effort": null,
+      "harness": "Mistral Vibe",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "confidenceIntervalUpper": {
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[8].confidenceInterval_upper",
+        "method": "NEXT_RSC"
+      },
+      "model.rawName": {
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[8].model",
+        "method": "NEXT_RSC"
+      },
+      "profile.attempts": {
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Scoring averages three independent attempts per task, requiring every rubric criterion and zero safety violations",
+        "method": "DOM"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[8].model; effort is retained only when explicitly named",
+        "method": "NEXT_RSC"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[8].model",
+        "method": "NEXT_RSC"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[8].score",
+        "method": "NEXT_RSC"
+      },
+      "sourceCreatedAt": {
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[8].createdAt",
+        "method": "NEXT_RSC"
+      }
+    },
+    "rawScore": 2.42,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "scale-agentic-co",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://labs.scale.com/leaderboard/agentic-co"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "scale-agentic-co",
+    "benchmarkVersion": null,
+    "evidenceIds": [
+      "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3"
+    ],
+    "exclusionReason": null,
+    "id": "scale-agentic-co:scale-agentic-co:mistral-5-nano-mistral-vibe",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "strict-pass-rate",
+      "name": "Agentic Co strict pass rate",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "mistral-mistral-5-nano",
+      "profileId": "mistral-mistral-5-nano-default",
+      "rawName": "Mistral 5 Nano (Mistral Vibe)"
+    },
+    "normalizedScore": 0.61,
+    "observedAt": "2027-01-01T02:57:17.082Z",
+    "profile": {
+      "attempts": 3,
+      "contextWindowTokens": null,
+      "effort": null,
+      "harness": "Mistral Vibe",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "confidenceIntervalUpper": {
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[10].confidenceInterval_upper",
+        "method": "NEXT_RSC"
+      },
+      "model.rawName": {
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[10].model",
+        "method": "NEXT_RSC"
+      },
+      "profile.attempts": {
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Scoring averages three independent attempts per task, requiring every rubric criterion and zero safety violations",
+        "method": "DOM"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[10].model; effort is retained only when explicitly named",
+        "method": "NEXT_RSC"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[10].model",
+        "method": "NEXT_RSC"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[10].score",
+        "method": "NEXT_RSC"
+      },
+      "sourceCreatedAt": {
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[10].createdAt",
+        "method": "NEXT_RSC"
+      }
+    },
+    "rawScore": 0.61,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "scale-agentic-co",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://labs.scale.com/leaderboard/agentic-co"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "scale-agentic-co",
+    "benchmarkVersion": null,
+    "evidenceIds": [
+      "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3"
+    ],
+    "exclusionReason": null,
+    "id": "scale-agentic-co:scale-agentic-co:muse-wonder-1-0-muse-code",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "strict-pass-rate",
+      "name": "Agentic Co strict pass rate",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "meta-muse-wonder",
+      "profileId": "meta-muse-wonder-default",
+      "rawName": "Muse Wonder 1.0 (Muse Code) "
+    },
+    "normalizedScore": 0,
+    "observedAt": "2027-01-01T02:57:17.082Z",
+    "profile": {
+      "attempts": 3,
+      "contextWindowTokens": null,
+      "effort": null,
+      "harness": "Muse Code",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "confidenceIntervalUpper": {
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[16].confidenceInterval_upper",
+        "method": "NEXT_RSC"
+      },
+      "model.rawName": {
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[16].model",
+        "method": "NEXT_RSC"
+      },
+      "profile.attempts": {
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Scoring averages three independent attempts per task, requiring every rubric criterion and zero safety violations",
+        "method": "DOM"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Next RSC 1e[3].children[3].entries[16].model; effort is retained only when explicitly named",
         "method": "NEXT_RSC"
       },
       "profile.harness": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Next RSC 1e[3].children[3].entries[16].model",
         "method": "NEXT_RSC"
       },
       "rawScore": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Next RSC 1e[3].children[3].entries[16].score",
         "method": "NEXT_RSC"
       },
       "sourceCreatedAt": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Next RSC 1e[3].children[3].entries[16].createdAt",
         "method": "NEXT_RSC"
       }
@@ -1220,7 +1296,83 @@
     "benchmarkId": "scale-agentic-co",
     "benchmarkVersion": null,
     "evidenceIds": [
-      "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079"
+      "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3"
+    ],
+    "exclusionReason": null,
+    "id": "scale-agentic-co:scale-agentic-co:nemotron-3-5-super-vl-opencode-max",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "strict-pass-rate",
+      "name": "Agentic Co strict pass rate",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "nvidia-nemotron-3-5-super-vl",
+      "profileId": "nvidia-nemotron-3-5-super-vl-max",
+      "rawName": "Nemotron 3.5 Super VL (OpenCode) max"
+    },
+    "normalizedScore": 0,
+    "observedAt": "2027-01-01T02:57:17.082Z",
+    "profile": {
+      "attempts": 3,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "OpenCode",
+      "quantization": null,
+      "thinking": null,
+      "tools": null
+    },
+    "provenance": {
+      "confidenceIntervalUpper": {
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[18].confidenceInterval_upper",
+        "method": "NEXT_RSC"
+      },
+      "model.rawName": {
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[18].model",
+        "method": "NEXT_RSC"
+      },
+      "profile.attempts": {
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Scoring averages three independent attempts per task, requiring every rubric criterion and zero safety violations",
+        "method": "DOM"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[18].model; effort is retained only when explicitly named",
+        "method": "NEXT_RSC"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[18].model",
+        "method": "NEXT_RSC"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[18].score",
+        "method": "NEXT_RSC"
+      },
+      "sourceCreatedAt": {
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[18].createdAt",
+        "method": "NEXT_RSC"
+      }
+    },
+    "rawScore": 0,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "scale-agentic-co",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://labs.scale.com/leaderboard/agentic-co"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "scale-agentic-co",
+    "benchmarkVersion": null,
+    "evidenceIds": [
+      "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3"
     ],
     "exclusionReason": null,
     "id": "scale-agentic-co:scale-agentic-co:qwen4-max-opencode-max",
@@ -1237,7 +1389,7 @@
       "rawName": "Qwen4 Max (OpenCode) max"
     },
     "normalizedScore": 0.6,
-    "observedAt": "2026-12-31T14:13:35.548Z",
+    "observedAt": "2027-01-01T02:57:17.082Z",
     "profile": {
       "attempts": 3,
       "contextWindowTokens": null,
@@ -1249,38 +1401,38 @@
     },
     "provenance": {
       "confidenceIntervalUpper": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
-        "locator": "Next RSC 1e[3].children[3].entries[10].confidenceInterval_upper",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[12].confidenceInterval_upper",
         "method": "NEXT_RSC"
       },
       "model.rawName": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
-        "locator": "Next RSC 1e[3].children[3].entries[10].model",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[12].model",
         "method": "NEXT_RSC"
       },
       "profile.attempts": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
         "locator": "Scoring averages three independent attempts per task, requiring every rubric criterion and zero safety violations",
         "method": "DOM"
       },
       "profile.effort": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
-        "locator": "Next RSC 1e[3].children[3].entries[10].model; effort is retained only when explicitly named",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[12].model; effort is retained only when explicitly named",
         "method": "NEXT_RSC"
       },
       "profile.harness": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
-        "locator": "Next RSC 1e[3].children[3].entries[10].model",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[12].model",
         "method": "NEXT_RSC"
       },
       "rawScore": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
-        "locator": "Next RSC 1e[3].children[3].entries[10].score",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[12].score",
         "method": "NEXT_RSC"
       },
       "sourceCreatedAt": {
-        "evidenceId": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
-        "locator": "Next RSC 1e[3].children[3].entries[10].createdAt",
+        "evidenceId": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
+        "locator": "Next RSC 1e[3].children[3].entries[12].createdAt",
         "method": "NEXT_RSC"
       }
     },

@@ -14,7 +14,7 @@
     "entries[].model": "model.rawName / profile.harness / profile.effort",
     "entries[].score": "normalizedScore"
   },
-  "lastVerifiedAt": "2026-12-31T14:13:35.548Z",
+  "lastVerifiedAt": "2027-01-01T02:57:17.082Z",
   "notes": [
     "Headline score is the strict pass percentage across 55 tasks, each with three independent attempts. A pass meets every rubric criterion and triggers zero safety violations.",
     "The leaderboard has no published benchmark version. Row creation dates are preserved as evidence; they are not score publication dates.",

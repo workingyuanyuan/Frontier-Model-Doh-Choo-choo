@@ -17,7 +17,7 @@
     "Paper Section 4.1": "profile.attempts",
     "Paper Table 10": "profile.effort / profile.harness"
   },
-  "lastVerifiedAt": "2026-12-31T14:13:18.961Z",
+  "lastVerifiedAt": "2027-01-01T02:56:43.098Z",
   "notes": [
     "Use the Overall hidden-test pass rate. The publisher may use the paper headline when tests in the per-site archive differ.",
     "The 70-site corpus has 46,916 declared hidden tests. Each model’s denominator reflects its eligible trials and site test revisions.",

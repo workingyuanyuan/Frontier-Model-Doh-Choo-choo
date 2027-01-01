@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
   auditVendorReleases,
+  cursorBenchActiveVersion,
   REVIEWED_CURSORBENCH_CAPTURE_ID,
   verifyReviewedCursorCapture,
 } from './vendor-release-audit.js';
@@ -225,6 +226,14 @@ describe('vendor release organizer audit', () => {
       '<ul><li>CursorBench 4.0<ul><li>Introduced new problems.</li></ul></li></ul>';
     expect(() =>
       auditVendorReleases([candidate()], [reference()], newer),
+    ).toThrow('Cursor reference shows CursorBench 4.1');
+  });
+
+  it('reads the release of a chart under its later name, CodeBench', () => {
+    const renamed = cursorHtml.replaceAll('CursorBench 4.0', 'CodeBench 4.1');
+    expect(cursorBenchActiveVersion(renamed)).toBe('4.1');
+    expect(() =>
+      auditVendorReleases([candidate()], [reference()], renamed),
     ).toThrow('Cursor reference shows CursorBench 4.1');
   });
 

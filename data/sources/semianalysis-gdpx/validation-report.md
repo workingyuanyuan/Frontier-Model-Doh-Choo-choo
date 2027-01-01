@@ -1,11 +1,11 @@
 # SemiAnalysis GDPx acquisition validation
 
-- Source https://gdpx.semianalysis.com/; version 1.0; results updated 2026-12-22
-- Observed 2026-12-31T14:13:41.932Z
-- Evidence `sha256:11af43e437e5a80e9e0af28e19e7f65691e1f42b6b7988660344830eda7c428b` (results), `sha256:a9e0b610374558a9e41a5b0b716ca87da79cf8313a07fc6cd8bf6ad29e261f58` (page)
-- Models 33; rendered model count 33; one-domain specialist models omitted 6 (Kimi K3.1 Pro Abliterated, DeepSeek 4.1 Flash 1017 Abliterated, HO1, GPT-6 Cyber, GPT 5.6 Cyber, GPT 6.2 Cyber).
-- Materialized costs 31; models without a public price 2.
-- The GDPx score is recomputed from the published partner scores with the page's stated weights (11 equal domains, equal partners within a domain). It equals the displayed score on all 15 server-rendered leaderboard rows.
+- Source https://gdpx.semianalysis.com/; version 1.0; results updated 2026-12-31
+- Observed 2027-01-01T02:57:29.535Z
+- Evidence `sha256:34c013f4c01d89cd977c01b18b4f3aa19bd8e167125ca481c42e9944e9056344` (results), `sha256:e67eccf7cea54ceda7d8c894f2ba9809aad085570c51ed1efa47209fbabda990` (page)
+- Models 34; rendered model count 34; one-domain specialist models omitted 6 (Kimi K3.1 Pro Abliterated, DeepSeek 4.1 Flash 1017 Abliterated, HO1, GPT-6 Cyber, GPT 5.6 Cyber, GPT 6.2 Cyber).
+- Materialized costs 32; models without a public price 2.
+- The GDPx score is recomputed from the published partner scores with the page's stated weights (11 equal domains, equal partners within a domain). It equals the displayed score on all 16 server-rendered leaderboard rows.
 - `Persistent` is the effort tier above `max` (user decision 2026-12-22).
 - `Highest` names no effort tier, so those rows carry no effort and use the cross-source vote. The source label stays in provenance.
 
@@ -46,6 +46,7 @@
 | GPT-Ada | openai-gpt-ada | Codex | Persistent | persistent | 33.56 | — | — |
 | Claude Opus 5.6 | anthropic-claude-opus-5-6 | Claude Code | Max | max | 33.70 | 48.36 | — |
 | Claude Sonnet 5.6 | anthropic-claude-sonnet-5-6 | Claude Code | Max | max | 22.08 | 28.27 | — |
+| Grok 5 | xai-grok-5-beta | Grok Build | Max | max | 29.93 | 51.28 | fleet 17/18; beautiful-machines 20/21 |
 
 <!-- C6-EFFORT-INFERENCE:START -->
 ## C6 effort inference — PENDING USER REVIEW

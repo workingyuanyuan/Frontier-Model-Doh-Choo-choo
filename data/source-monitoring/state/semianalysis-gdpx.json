@@ -1,6 +1,6 @@
 {
   "catalog": null,
-  "checkedAt": "2026-12-31T14:13:44.953Z",
+  "checkedAt": "2027-01-01T02:57:31.275Z",
   "evidence": null,
   "schemaVersion": "source-monitor-state-v1",
   "snapshot": {
@@ -8,7 +8,7 @@
       {
         "id": "gdpx",
         "includedRetainedRows": 0,
-        "includedRows": 33,
+        "includedRows": 34,
         "metrics": ["gdpx-score:percent:true"],
         "models": [
           "alibaba-qwen3-8-max",
@@ -42,7 +42,8 @@
           "openai-gpt-6-luna",
           "openai-gpt-ada",
           "thinking-machines-inkling",
-          "xai-grok-4-7"
+          "xai-grok-4-7",
+          "xai-grok-5-beta"
         ],
         "profiles": [
           "[\"Amazon Ergo\",\"max\",null,\"Claude Code\",null,null,3,null]",
@@ -68,6 +69,7 @@
           "[\"Gemini 4 Carbon\",\"high\",null,\"Antigravity\",null,null,3,null]",
           "[\"Gemini 4 Neon\",\"xhigh\",null,\"Antigravity\",null,null,3,null]",
           "[\"Grok 4.7\",\"xhigh\",null,\"Grok Build\",null,null,3,null]",
+          "[\"Grok 5\",\"max\",null,\"Grok Build\",null,null,3,null]",
           "[\"Inkling\",null,null,\"OpenCode\",null,null,3,null]",
           "[\"Kimi K3\",null,null,\"Kimi Code\",null,null,3,null]",
           "[\"Kimi K3.1 Pro\",\"max\",null,\"Kimi Code\",null,null,3,null]",
@@ -103,6 +105,7 @@
           "Gemini 4 Carbon",
           "Gemini 4 Neon",
           "Grok 4.7",
+          "Grok 5",
           "Inkling",
           "Kimi K3",
           "Kimi K3.1 Pro",
@@ -114,12 +117,12 @@
           "Qwen 3.8 Max",
           "Qwen 4 Max"
         ],
-        "rows": 33,
+        "rows": 34,
         "sourceUrls": ["https://gdpx.semianalysis.com/"],
         "versions": ["1.0"]
       }
     ],
-    "observedAt": "2026-12-31T14:13:41.932Z",
+    "observedAt": "2027-01-01T02:57:29.535Z",
     "sourceId": "semianalysis-gdpx"
   }
 }

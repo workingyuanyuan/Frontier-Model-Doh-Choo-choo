@@ -1,8 +1,8 @@
 # FrontierSWE V2 acquisition validation
 
 - Source: <https://www.frontierswe.com/>
-- Evidence: `sha256:9e58858d5ab5fb2e16999987e618eb4e0b556399e3591e5a83b2c5946e62e3c4`
-- Complete mean@5 configurations: 29; coverage matrix identities matched.
+- Evidence: `sha256:d7a67ea22683d046d5c85d83dbaf2f8f81d3b64c4f8b07011e27b8c5566e8549`
+- Complete mean@5 configurations: 30; coverage matrix identities matched.
 - Server-rendered leaderboard rows cross-checked at displayed precision: 10.
 - Methodology: Scores across all 34 tasks. Each model runs 5 trials per task with a 20-hour budget.
 - Unresolved catalog names: DeepSeek V4 Flash Vision Exp, GLM-5.3, Qwen3.8-Max-0902.
@@ -37,6 +37,7 @@ This tagged section is generated deterministically for `frontier-swe`. Raw `prof
 | GPT-6 Astra | `frontier-swe:frontier-swe-v2:gpt-6-astra-proximus` | — | `max` | agents-last-exam | agents-last-exam:agents-last-exam:codex-gpt-6-astra-reasoning-max:1-1 |
 | Grok 4.6 | `frontier-swe:frontier-swe-v2:grok-4-6-proximus` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:xai-grok-4-6-xhigh:arc-agi-2-v2-semi-private |
 | Grok 4.7 | `frontier-swe:frontier-swe-v2:grok-4-7-proximus` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:xai-grok-4-7-xhigh:arc-agi-2-v2-semi-private |
+| Grok 5 | `frontier-swe:frontier-swe-v2:grok-5-proximus` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:grok-5 |
 | Inkling | `frontier-swe:frontier-swe-v2:inkling-proximus` | — | `max` | surge-dayjob-finance | surge-dayjob-finance:dayjob-finance:inkling-max-reasoning |
 | Inkling 2 Small | `frontier-swe:frontier-swe-v2:inkling-2-small-proximus` | — | `xhigh` | arc-prize | arc-prize:arc-agi-2:thinky-inkling-2-small-xhigh:arc-agi-2-v2-semi-private |
 | Kimi K3 | `frontier-swe:frontier-swe-v2:kimi-k3-proximus` | — | `max` | agents-last-exam | agents-last-exam:agents-last-exam:kimi-code-kimi-k3-reasoning-max:1-1 |

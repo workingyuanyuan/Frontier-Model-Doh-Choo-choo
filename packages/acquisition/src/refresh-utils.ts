@@ -111,6 +111,67 @@ export const captureArtifact = async (input: {
   return { bytes, text: new TextDecoder().decode(bytes), record };
 };
 
+const isMissingPage = (reason: unknown): boolean =>
+  / returned HTTP (?:404|410)$/u.test(
+    reason instanceof Error ? reason.message : '',
+  );
+
+/**
+ * Runs `capture` for every item in batches and retries the failed ones, so a
+ * short network fault cannot drop a page. Pages the site answers with 404 or
+ * 410 are returned in `missing`. Any other failure left after the retries
+ * throws: skipping the page would silently remove its scores.
+ */
+export async function captureAllPages<T>(
+  items: readonly string[],
+  options: {
+    concurrency: number;
+    /** Errors that must stop the refresh at once instead of being retried. */
+    isFatal: (reason: unknown) => boolean;
+    retryDelayMs?: number;
+    onBatch?: (done: number, total: number) => void;
+  },
+  capture: (item: string) => Promise<T>,
+): Promise<{ values: T[]; missing: { item: string; reason: string }[] }> {
+  const values = new Map<string, T>();
+  const missing: { item: string; reason: string }[] = [];
+  let pending = [...items];
+  let failures: { item: string; reason: string }[] = [];
+  for (let attempt = 0; attempt < 3 && pending.length > 0; attempt += 1) {
+    if (attempt > 0)
+      await new Promise((resolve) =>
+        setTimeout(resolve, (options.retryDelayMs ?? 5_000) * attempt),
+      );
+    failures = [];
+    for (let index = 0; index < pending.length; index += options.concurrency) {
+      const batch = pending.slice(index, index + options.concurrency);
+      const results = await Promise.allSettled(batch.map(capture));
+      for (const [offset, result] of results.entries()) {
+        const item = batch[offset]!;
+        if (result.status === 'fulfilled') {
+          values.set(item, result.value);
+          continue;
+        }
+        if (options.isFatal(result.reason)) throw result.reason;
+        const failure = { item, reason: String(result.reason) };
+        (isMissingPage(result.reason) ? missing : failures).push(failure);
+      }
+      options.onBatch?.(index + batch.length, pending.length);
+    }
+    pending = failures.map(({ item }) => item);
+  }
+  if (failures.length > 0)
+    throw new Error(
+      `${failures.length} page(s) still failed after retries: ${failures.map(({ item, reason }) => `${item} (${reason})`).join('; ')}`,
+    );
+  return {
+    values: items.flatMap((item) =>
+      values.has(item) ? [values.get(item)!] : [],
+    ),
+    missing,
+  };
+}
+
 export const snapshotDeltaMarkdown = (
   rows: ReadonlyArray<{
     label: string;

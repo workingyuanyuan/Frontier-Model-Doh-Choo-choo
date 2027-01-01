@@ -1,8 +1,8 @@
 # Scale AI4Sci-Bench acquisition validation
 
 - Source https://labs.scale.com/leaderboard/ai4sci
-- Observed 2026-12-31T14:13:40.920Z
-- Evidence `sha256:148b59755bb4d71c0ba163e3163d0a8f63a147083a386594afc3c280e5df83d0`
+- Observed 2027-01-01T02:57:26.631Z
+- Evidence `sha256:d34b49071457a6a7263298ed352d234cbc65480647543b1b0215139ad8a1285a`
 - Rendered rows 9; embedded rows 9; candidates 9.
 - Unresolved catalog identities (0): none.
 - Methodology: Pass@1, the share of single attempts that pass, over 100 end-to-end scientific analysis tasks with three attempts per task. Each model runs in its developer's harness. No benchmark version is published, so it remains null.

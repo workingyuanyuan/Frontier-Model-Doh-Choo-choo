@@ -283,21 +283,21 @@
       "version": "v2"
     }
   ],
-  "checkedAt": "2026-12-31T14:26:19.760Z",
+  "checkedAt": "2027-01-01T03:03:46.453Z",
   "evidence": {
-    "artifactPath": "artifacts/sha256/41/4188bff430ec97ec5b3851fac702a846e5e238ddb58dd1df1abd08eec2f46f11.html",
+    "artifactPath": "artifacts/sha256/05/051761fab9baa58b2bdcbcf569f3d0acd213586008595c5c5bbd2a9ec3e13678.html",
     "byteLength": 289359,
     "finalUrl": "https://artificialanalysis.ai/evaluations",
-    "id": "sha256:4188bff430ec97ec5b3851fac702a846e5e238ddb58dd1df1abd08eec2f46f11",
+    "id": "sha256:051761fab9baa58b2bdcbcf569f3d0acd213586008595c5c5bbd2a9ec3e13678",
     "mediaType": "text/html",
     "metadata": {
       "captureScope": "benchmark directory change detection"
     },
     "method": "DOM",
     "requestUrl": "https://artificialanalysis.ai/evaluations",
-    "retrievedAt": "2026-12-31T14:26:19.760Z",
+    "retrievedAt": "2027-01-01T03:03:46.453Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:4188bff430ec97ec5b3851fac702a846e5e238ddb58dd1df1abd08eec2f46f11",
+    "sha256": "sha256:051761fab9baa58b2bdcbcf569f3d0acd213586008595c5c5bbd2a9ec3e13678",
     "sourceId": "artificial-analysis"
   },
   "schemaVersion": "source-monitor-state-v1",
@@ -387,7 +387,7 @@
       {
         "id": "aa-briefcase",
         "includedRetainedRows": 0,
-        "includedRows": 286,
+        "includedRows": 291,
         "metrics": ["rubric-score:percent:true"],
         "models": [
           "agnes-agnes-2-5-pro-theta",
@@ -500,12 +500,14 @@
           "thinking-machines-inkling-2-mini",
           "thinking-machines-inkling-2-small",
           "thinking-machines-inkling-small",
+          "upstage-solar-mini-4",
           "upstage-solar-mini-4-5",
           "upstage-solar-pro-4",
           "xai-grok-4-3",
           "xai-grok-4-5",
           "xai-grok-4-6",
           "xai-grok-4-7",
+          "xai-grok-5-beta",
           "xiaomi-mimo-v2-5-pro",
           "xiaomi-mimo-v2-6-flash",
           "zai-glm-5-1",
@@ -681,7 +683,7 @@
           "[\"Gemini 4 Hydrogen (High)\",\"high\",\"reasoning\",null,null,null,null,null]",
           "[\"Gemini 4 Hydrogen (Low)\",\"low\",\"reasoning\",null,null,null,null,1000000]",
           "[\"Gemini 4 Hydrogen (Medium)\",\"medium\",\"reasoning\",null,null,null,null,1000000]",
-          "[\"Gemini 4 Hydrogen (Xhigh)\",\"xhigh\",\"reasoning\",null,null,null,null,null]",
+          "[\"Gemini 4 Hydrogen (Xhigh)\",\"xhigh\",\"reasoning\",null,null,null,null,1000000]",
           "[\"Gemini 4 Neon (High)\",\"high\",\"reasoning\",null,null,null,null,1000000]",
           "[\"Gemini 4 Neon (Low)\",\"low\",\"reasoning\",null,null,null,null,1000000]",
           "[\"Gemini 4 Neon (Medium)\",\"medium\",\"reasoning\",null,null,null,null,1000000]",
@@ -704,9 +706,13 @@
           "[\"Grok 4.6 (Low)\",\"low\",\"reasoning\",null,null,null,null,500000]",
           "[\"Grok 4.6 (Medium)\",\"medium\",\"reasoning\",null,null,null,null,500000]",
           "[\"Grok 4.6 (Xhigh)\",\"xhigh\",\"reasoning\",null,null,null,null,500000]",
-          "[\"Grok 4.7 (High)\",\"high\",\"reasoning\",null,null,null,null,500000]",
+          "[\"Grok 4.7 (High)\",\"high\",\"reasoning\",null,null,null,null,null]",
           "[\"Grok 4.7 (Low)\",\"low\",\"reasoning\",null,null,null,null,500000]",
-          "[\"Grok 4.7 (Xhigh)\",\"xhigh\",\"reasoning\",null,null,null,null,500000]",
+          "[\"Grok 4.7 (Xhigh)\",\"xhigh\",\"reasoning\",null,null,null,null,null]",
+          "[\"Grok 5 (High)\",\"high\",\"reasoning\",null,null,null,null,500000]",
+          "[\"Grok 5 (Low)\",\"low\",\"reasoning\",null,null,null,null,500000]",
+          "[\"Grok 5 (Max)\",\"max\",\"reasoning\",null,null,null,null,500000]",
+          "[\"Grok 5 (Medium)\",\"medium\",\"reasoning\",null,null,null,null,500000]",
           "[\"HyperNova 60B 2605 (High, Based on gpt-oss-120b)\",\"high\",\"reasoning\",null,null,null,null,131072]",
           "[\"Inkling (High)\",\"high\",\"reasoning\",null,null,null,null,1000000]",
           "[\"Inkling (Xhigh)\",\"xhigh\",\"reasoning\",null,null,null,null,1000000]",
@@ -793,6 +799,7 @@
           "[\"Qwen4 35B A3B (Non-reasoning)\",\"non-reasoning\",\"reasoning\",null,null,null,null,983616]",
           "[\"Qwen4 35B A3B (Xhigh)\",\"xhigh\",\"reasoning\",null,null,null,null,983616]",
           "[\"Qwen4 Max\",\"xhigh\",\"reasoning\",null,null,null,null,983616]",
+          "[\"Solar Mini 4\",null,\"reasoning\",null,null,null,null,null]",
           "[\"Solar Mini 4.5\",\"max\",\"reasoning\",null,null,null,null,524288]",
           "[\"Solar Pro 4\",null,\"reasoning\",null,null,null,null,512000]",
           "[\"Step 5 Preview\",null,\"reasoning\",null,null,null,null,null]",
@@ -800,7 +807,7 @@
           "[\"SubQ Savant 1.5\",\"max\",\"reasoning\",null,null,null,null,4194304]",
           "[\"Tencent Hy4 Flash\",\"high\",\"reasoning\",null,null,null,null,1048576]",
           "[\"Tencent Hy4\",\"high\",\"reasoning\",null,null,null,null,1048576]",
-          "[\"Xing4.1-flash\",null,\"reasoning\",null,null,null,null,1000000]"
+          "[\"Xing4.1-Flash\",null,\"reasoning\",null,null,null,null,1000000]"
         ],
         "rawLabels": [
           "Agnes 2.5 Pro Theta",
@@ -996,6 +1003,10 @@
           "Grok 4.7 (High)",
           "Grok 4.7 (Low)",
           "Grok 4.7 (Xhigh)",
+          "Grok 5 (High)",
+          "Grok 5 (Low)",
+          "Grok 5 (Max)",
+          "Grok 5 (Medium)",
           "HyperNova 60B 2605 (High, Based on gpt-oss-120b)",
           "Inkling (High)",
           "Inkling (Xhigh)",
@@ -1082,6 +1093,7 @@
           "Qwen4 35B A3B (Non-reasoning)",
           "Qwen4 35B A3B (Xhigh)",
           "Qwen4 Max",
+          "Solar Mini 4",
           "Solar Mini 4.5",
           "Solar Pro 4",
           "Step 5",
@@ -1089,9 +1101,9 @@
           "SubQ Savant 1.5",
           "Tencent Hy4",
           "Tencent Hy4 Flash",
-          "Xing4.1-flash"
+          "Xing4.1-Flash"
         ],
-        "rows": 287,
+        "rows": 292,
         "sourceUrls": [
           "https://artificialanalysis.ai/evaluations/aa-briefcase"
         ],
@@ -1273,7 +1285,7 @@
       {
         "id": "aa-lcr",
         "includedRetainedRows": 0,
-        "includedRows": 266,
+        "includedRows": 267,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "agnes-agnes-2-5-pro-theta",
@@ -1355,6 +1367,7 @@
           "thinking-machines-inkling",
           "thinking-machines-inkling-2-small",
           "thinking-machines-inkling-small",
+          "upstage-solar-mini-4",
           "upstage-solar-pro-4",
           "xai-grok-4-3",
           "xai-grok-4-5",
@@ -1629,6 +1642,7 @@
           "[\"Qwen3.8-Flash-Next\",null,\"reasoning\",null,null,null,null,256000]",
           "[\"Ring-flash-2.0\",null,\"reasoning\",null,null,null,null,128000]",
           "[\"Sarvam 105B (High)\",\"high\",\"reasoning\",null,null,null,null,128000]",
+          "[\"Solar Mini 4\",null,\"reasoning\",null,null,null,null,1048576]",
           "[\"Solar Open 100B (Reasoning)\",\"high\",\"reasoning\",null,null,null,null,128000]",
           "[\"Solar Pro 4\",null,\"reasoning\",null,null,null,null,512000]",
           "[\"Step 3.7 Flash\",\"high\",\"reasoning\",null,null,null,null,262144]",
@@ -1897,12 +1911,13 @@
           "Qwen3.8-Flash-Next",
           "Ring-flash-2.0",
           "Sarvam 105B (High)",
+          "Solar Mini 4",
           "Solar Open 100B (Reasoning)",
           "Solar Pro 4",
           "Step 3.7 Flash",
           "Step 5 Preview"
         ],
-        "rows": 266,
+        "rows": 267,
         "sourceUrls": [
           "https://artificialanalysis.ai/models/agnes-2-5-pro-theta",
           "https://artificialanalysis.ai/models/apertus-70b-instruct",
@@ -2166,6 +2181,7 @@
           "https://artificialanalysis.ai/models/reflection-beam",
           "https://artificialanalysis.ai/models/ring-flash-2-0",
           "https://artificialanalysis.ai/models/sarvam-105b",
+          "https://artificialanalysis.ai/models/solar-mini4",
           "https://artificialanalysis.ai/models/solar-open-100b-reasoning",
           "https://artificialanalysis.ai/models/solar-pro4",
           "https://artificialanalysis.ai/models/step-3-7-flash",
@@ -2176,7 +2192,7 @@
       {
         "id": "aa-omniscience",
         "includedRetainedRows": 0,
-        "includedRows": 213,
+        "includedRows": 218,
         "metrics": [
           "accuracy:percent:true",
           "omniscience-index:index-points:true"
@@ -2271,10 +2287,12 @@
           "thinking-machines-inkling-2-mini",
           "thinking-machines-inkling-2-small",
           "thinking-machines-inkling-small",
+          "upstage-solar-mini-4",
           "upstage-solar-mini-4-5",
           "upstage-solar-pro-4",
           "xai-grok-4-6",
           "xai-grok-4-7",
+          "xai-grok-5-beta",
           "xiaomi-mimo-v2-6-flash",
           "zai-glm-5-2",
           "zai-glm-5-3-flash",
@@ -2557,6 +2575,14 @@
           "[\"Grok 4.7 (Low)\",\"low\",null,null,null,null,null,null]",
           "[\"Grok 4.7 (Xhigh)\",\"xhigh\",\"reasoning\",null,null,null,null,500000]",
           "[\"Grok 4.7 (Xhigh)\",\"xhigh\",null,null,null,null,null,null]",
+          "[\"Grok 5 (High)\",\"high\",\"reasoning\",null,null,null,null,500000]",
+          "[\"Grok 5 (High)\",\"high\",null,null,null,null,null,null]",
+          "[\"Grok 5 (Low)\",\"low\",\"reasoning\",null,null,null,null,500000]",
+          "[\"Grok 5 (Low)\",\"low\",null,null,null,null,null,null]",
+          "[\"Grok 5 (Max)\",\"max\",\"reasoning\",null,null,null,null,500000]",
+          "[\"Grok 5 (Max)\",\"max\",null,null,null,null,null,null]",
+          "[\"Grok 5 (Medium)\",\"medium\",\"reasoning\",null,null,null,null,500000]",
+          "[\"Grok 5 (Medium)\",\"medium\",null,null,null,null,null,null]",
           "[\"Inkling (High)\",\"high\",\"reasoning\",null,null,null,null,1000000]",
           "[\"Inkling (High)\",\"high\",null,null,null,null,null,null]",
           "[\"Inkling (Xhigh)\",\"xhigh\",\"reasoning\",null,null,null,null,1000000]",
@@ -2693,6 +2719,8 @@
           "[\"Qwen4 35B A3B (Xhigh)\",\"xhigh\",null,null,null,null,null,null]",
           "[\"Qwen4 Max\",\"xhigh\",\"reasoning\",null,null,null,null,983616]",
           "[\"Qwen4 Max\",\"xhigh\",null,null,null,null,null,null]",
+          "[\"Solar Mini 4\",null,\"reasoning\",null,null,null,null,1048576]",
+          "[\"Solar Mini 4\",null,null,null,null,null,null,null]",
           "[\"Solar Mini 4.5\",\"max\",\"reasoning\",null,null,null,null,524288]",
           "[\"Solar Mini 4.5\",\"max\",null,null,null,null,null,null]",
           "[\"Solar Pro 4\",null,\"reasoning\",null,null,null,null,512000]",
@@ -2707,8 +2735,8 @@
           "[\"Tencent Hy4 Flash\",\"high\",null,null,null,null,null,null]",
           "[\"Tencent Hy4\",\"high\",\"reasoning\",null,null,null,null,1048576]",
           "[\"Tencent Hy4\",\"high\",null,null,null,null,null,null]",
-          "[\"Xing4.1-flash\",null,\"reasoning\",null,null,null,null,1000000]",
-          "[\"Xing4.1-flash\",null,null,null,null,null,null,null]"
+          "[\"Xing4.1-Flash\",null,\"reasoning\",null,null,null,null,1000000]",
+          "[\"Xing4.1-Flash\",null,null,null,null,null,null,null]"
         ],
         "rawLabels": [
           "Agnes 2.5 Pro Theta",
@@ -2849,6 +2877,10 @@
           "Grok 4.7 (High)",
           "Grok 4.7 (Low)",
           "Grok 4.7 (Xhigh)",
+          "Grok 5 (High)",
+          "Grok 5 (Low)",
+          "Grok 5 (Max)",
+          "Grok 5 (Medium)",
           "Inkling (High)",
           "Inkling (Xhigh)",
           "Inkling 2 Mini",
@@ -2917,6 +2949,7 @@
           "Qwen4 35B A3B (Non-reasoning)",
           "Qwen4 35B A3B (Xhigh)",
           "Qwen4 Max",
+          "Solar Mini 4",
           "Solar Mini 4.5",
           "Solar Pro 4",
           "Step 5",
@@ -2924,9 +2957,9 @@
           "SubQ Savant 1.5",
           "Tencent Hy4",
           "Tencent Hy4 Flash",
-          "Xing4.1-flash"
+          "Xing4.1-Flash"
         ],
-        "rows": 428,
+        "rows": 438,
         "sourceUrls": [
           "https://artificialanalysis.ai/models/agnes-2-5-pro-theta",
           "https://artificialanalysis.ai/models/amazon-ergo",
@@ -3065,6 +3098,10 @@
           "https://artificialanalysis.ai/models/grok-4-7",
           "https://artificialanalysis.ai/models/grok-4-7-high",
           "https://artificialanalysis.ai/models/grok-4-7-low",
+          "https://artificialanalysis.ai/models/grok-5",
+          "https://artificialanalysis.ai/models/grok-5-high",
+          "https://artificialanalysis.ai/models/grok-5-low",
+          "https://artificialanalysis.ai/models/grok-5-medium",
           "https://artificialanalysis.ai/models/inkling",
           "https://artificialanalysis.ai/models/inkling-2-mini",
           "https://artificialanalysis.ai/models/inkling-2-small",
@@ -3135,6 +3172,7 @@
           "https://artificialanalysis.ai/models/qwen4-max",
           "https://artificialanalysis.ai/models/reflection-beam",
           "https://artificialanalysis.ai/models/solar-mini-4-5",
+          "https://artificialanalysis.ai/models/solar-mini4",
           "https://artificialanalysis.ai/models/solar-pro4",
           "https://artificialanalysis.ai/models/step-5",
           "https://artificialanalysis.ai/models/step-5-preview",
@@ -3877,6 +3915,7 @@
           "thinking-machines-inkling-2-small",
           "upstage-solar-mini-4-5",
           "xai-grok-4-7",
+          "xai-grok-5-beta",
           "zai-glm-5-3-flash",
           "zai-glm-5-4"
         ],
@@ -3965,6 +4004,10 @@
           "[\"Grok 4.7 (High)\",\"high\",\"reasoning\",null,null,null,null,null]",
           "[\"Grok 4.7 (Low)\",\"low\",\"reasoning\",null,null,null,null,null]",
           "[\"Grok 4.7 (Xhigh)\",\"xhigh\",\"reasoning\",null,null,null,null,null]",
+          "[\"Grok 5 (High)\",\"high\",\"reasoning\",null,null,null,null,null]",
+          "[\"Grok 5 (Low)\",\"low\",\"reasoning\",null,null,null,null,null]",
+          "[\"Grok 5 (Max)\",\"max\",\"reasoning\",null,null,null,null,null]",
+          "[\"Grok 5 (Medium)\",\"medium\",\"reasoning\",null,null,null,null,null]",
           "[\"Inkling 2 Mini\",null,\"reasoning\",null,null,null,null,null]",
           "[\"Inkling 2 Small\",\"xhigh\",\"reasoning\",null,null,null,null,null]",
           "[\"Kimi K3.1 Pro (Max)\",\"max\",\"reasoning\",null,null,null,null,null]",
@@ -3999,7 +4042,7 @@
           "[\"SubQ Savant 1.5\",\"max\",\"reasoning\",null,null,null,null,null]",
           "[\"Tencent Hy4 Flash\",\"high\",\"reasoning\",null,null,null,null,null]",
           "[\"Tencent Hy4\",\"high\",\"reasoning\",null,null,null,null,null]",
-          "[\"Xing4.1-flash\",null,\"reasoning\",null,null,null,null,null]"
+          "[\"Xing4.1-Flash\",null,\"reasoning\",null,null,null,null,null]"
         ],
         "rawLabels": [
           "Amazon Ergo",
@@ -4086,6 +4129,10 @@
           "Grok 4.7 (High)",
           "Grok 4.7 (Low)",
           "Grok 4.7 (Xhigh)",
+          "Grok 5 (High)",
+          "Grok 5 (Low)",
+          "Grok 5 (Max)",
+          "Grok 5 (Medium)",
           "Inkling 2 Mini",
           "Inkling 2 Small",
           "Kimi K3.1 Pro (Max)",
@@ -4120,9 +4167,9 @@
           "SubQ Savant 1.5",
           "Tencent Hy4",
           "Tencent Hy4 Flash",
-          "Xing4.1-flash"
+          "Xing4.1-Flash"
         ],
-        "rows": 119,
+        "rows": 123,
         "sourceUrls": [
           "https://artificialanalysis.ai/models/amazon-ergo",
           "https://artificialanalysis.ai/models/claude-fable-5-2",
@@ -4207,6 +4254,7 @@
           "https://artificialanalysis.ai/models/grok-4-7",
           "https://artificialanalysis.ai/models/grok-4-7-high",
           "https://artificialanalysis.ai/models/grok-4-7-low",
+          "https://artificialanalysis.ai/models/grok-5",
           "https://artificialanalysis.ai/models/inkling-2-mini",
           "https://artificialanalysis.ai/models/inkling-2-small",
           "https://artificialanalysis.ai/models/kimi-k3-1-pro",
@@ -4364,7 +4412,7 @@
       {
         "id": "critpt",
         "includedRetainedRows": 0,
-        "includedRows": 268,
+        "includedRows": 269,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "agnes-agnes-2-5-pro-theta",
@@ -4448,6 +4496,7 @@
           "reflection-beam-1-0",
           "thinking-machines-inkling",
           "thinking-machines-inkling-small",
+          "upstage-solar-mini-4",
           "upstage-solar-pro-4",
           "xai-grok-4-3",
           "xai-grok-4-5",
@@ -4724,6 +4773,7 @@
           "[\"Qwen3.8-Flash-Next\",null,\"reasoning\",null,null,null,null,256000]",
           "[\"Ring-flash-2.0\",null,\"reasoning\",null,null,null,null,128000]",
           "[\"Sarvam 105B (High)\",\"high\",\"reasoning\",null,null,null,null,128000]",
+          "[\"Solar Mini 4\",null,\"reasoning\",null,null,null,null,1048576]",
           "[\"Solar Open 100B (Reasoning)\",\"high\",\"reasoning\",null,null,null,null,128000]",
           "[\"Solar Pro 4\",null,\"reasoning\",null,null,null,null,512000]",
           "[\"Step 3.7 Flash\",\"high\",\"reasoning\",null,null,null,null,262144]",
@@ -4994,12 +5044,13 @@
           "Qwen3.8-Flash-Next",
           "Ring-flash-2.0",
           "Sarvam 105B (High)",
+          "Solar Mini 4",
           "Solar Open 100B (Reasoning)",
           "Solar Pro 4",
           "Step 3.7 Flash",
           "Step 5 Preview"
         ],
-        "rows": 268,
+        "rows": 269,
         "sourceUrls": [
           "https://artificialanalysis.ai/models/agnes-2-5-pro-theta",
           "https://artificialanalysis.ai/models/apertus-70b-instruct",
@@ -5265,6 +5316,7 @@
           "https://artificialanalysis.ai/models/reflection-beam",
           "https://artificialanalysis.ai/models/ring-flash-2-0",
           "https://artificialanalysis.ai/models/sarvam-105b",
+          "https://artificialanalysis.ai/models/solar-mini4",
           "https://artificialanalysis.ai/models/solar-open-100b-reasoning",
           "https://artificialanalysis.ai/models/solar-pro4",
           "https://artificialanalysis.ai/models/step-3-7-flash",
@@ -5274,7 +5326,7 @@
       },
       {
         "id": "critpt-v2",
-        "includedRetainedRows": 58,
+        "includedRetainedRows": 59,
         "includedRows": 87,
         "metrics": ["accuracy:percent:true"],
         "models": [
@@ -5763,7 +5815,7 @@
       {
         "id": "frontier-code-2-0",
         "includedRetainedRows": 0,
-        "includedRows": 204,
+        "includedRows": 208,
         "metrics": ["weighted-rubric-score:percent:true"],
         "models": [
           "agnes-agnes-2-5-pro-theta",
@@ -5858,6 +5910,7 @@
           "upstage-solar-pro-4",
           "xai-grok-4-6",
           "xai-grok-4-7",
+          "xai-grok-5-beta",
           "xiaomi-mimo-v2-6-flash",
           "zai-glm-5-3-flash",
           "zai-glm-5-4"
@@ -5994,6 +6047,10 @@
           "[\"Grok 4.7 (High)\",\"high\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,500000]",
           "[\"Grok 4.7 (Low)\",\"low\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,500000]",
           "[\"Grok 4.7 (Xhigh)\",\"xhigh\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,500000]",
+          "[\"Grok 5 (High)\",\"high\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,500000]",
+          "[\"Grok 5 (Low)\",\"low\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,500000]",
+          "[\"Grok 5 (Max)\",\"max\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,500000]",
+          "[\"Grok 5 (Medium)\",\"medium\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,500000]",
           "[\"Inkling (High)\",\"high\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1000000]",
           "[\"Inkling (Xhigh)\",\"xhigh\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1000000]",
           "[\"Inkling 2 Mini\",null,\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1024000]",
@@ -6067,7 +6124,7 @@
           "[\"SubQ Savant 1.5\",\"max\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,4194304]",
           "[\"Tencent Hy4 Flash\",\"high\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1048576]",
           "[\"Tencent Hy4\",\"high\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1048576]",
-          "[\"Xing4.1-flash\",null,\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1000000]"
+          "[\"Xing4.1-Flash\",null,\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1000000]"
         ],
         "rawLabels": [
           "Agnes 2.5 Pro Theta",
@@ -6201,6 +6258,10 @@
           "Grok 4.7 (High)",
           "Grok 4.7 (Low)",
           "Grok 4.7 (Xhigh)",
+          "Grok 5 (High)",
+          "Grok 5 (Low)",
+          "Grok 5 (Max)",
+          "Grok 5 (Medium)",
           "Inkling (High)",
           "Inkling (Xhigh)",
           "Inkling 2 Mini",
@@ -6274,9 +6335,9 @@
           "SubQ Savant 1.5",
           "Tencent Hy4",
           "Tencent Hy4 Flash",
-          "Xing4.1-flash"
+          "Xing4.1-Flash"
         ],
-        "rows": 205,
+        "rows": 209,
         "sourceUrls": [
           "https://artificialanalysis.ai/models/agnes-2-5-pro-theta",
           "https://artificialanalysis.ai/models/amazon-ergo",
@@ -6408,6 +6469,10 @@
           "https://artificialanalysis.ai/models/grok-4-7",
           "https://artificialanalysis.ai/models/grok-4-7-high",
           "https://artificialanalysis.ai/models/grok-4-7-low",
+          "https://artificialanalysis.ai/models/grok-5",
+          "https://artificialanalysis.ai/models/grok-5-high",
+          "https://artificialanalysis.ai/models/grok-5-low",
+          "https://artificialanalysis.ai/models/grok-5-medium",
           "https://artificialanalysis.ai/models/inkling",
           "https://artificialanalysis.ai/models/inkling-2-mini",
           "https://artificialanalysis.ai/models/inkling-2-small",
@@ -6489,7 +6554,7 @@
       {
         "id": "frontierphysics",
         "includedRetainedRows": 0,
-        "includedRows": 127,
+        "includedRows": 131,
         "metrics": ["score:percent:true"],
         "models": [
           "alibaba-qwen4-35b-a3b",
@@ -6541,6 +6606,7 @@
           "thinking-machines-inkling-2-small",
           "upstage-solar-mini-4-5",
           "xai-grok-4-7",
+          "xai-grok-5-beta",
           "zai-glm-5-3-flash",
           "zai-glm-5-4"
         ],
@@ -6636,6 +6702,10 @@
           "[\"Grok 4.7 (High)\",\"high\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,500000]",
           "[\"Grok 4.7 (Low)\",\"low\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,500000]",
           "[\"Grok 4.7 (Xhigh)\",\"xhigh\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,500000]",
+          "[\"Grok 5 (High)\",\"high\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,500000]",
+          "[\"Grok 5 (Low)\",\"low\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,500000]",
+          "[\"Grok 5 (Max)\",\"max\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,500000]",
+          "[\"Grok 5 (Medium)\",\"medium\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,500000]",
           "[\"Inkling 2 Mini\",null,\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1024000]",
           "[\"Inkling 2 Small\",\"xhigh\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1024000]",
           "[\"Kimi K3.1 Pro (Max)\",\"max\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1000000]",
@@ -6672,7 +6742,7 @@
           "[\"SubQ Savant 1.5\",\"max\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,4194304]",
           "[\"Tencent Hy4 Flash\",\"high\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1048576]",
           "[\"Tencent Hy4\",\"high\",\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1048576]",
-          "[\"Xing4.1-flash\",null,\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1000000]"
+          "[\"Xing4.1-Flash\",null,\"reasoning\",\"Artificial Analysis Stirrup\",true,null,3,1000000]"
         ],
         "rawLabels": [
           "Amazon Ergo",
@@ -6766,6 +6836,10 @@
           "Grok 4.7 (High)",
           "Grok 4.7 (Low)",
           "Grok 4.7 (Xhigh)",
+          "Grok 5 (High)",
+          "Grok 5 (Low)",
+          "Grok 5 (Max)",
+          "Grok 5 (Medium)",
           "Inkling 2 Mini",
           "Inkling 2 Small",
           "Kimi K3.1 Pro (Max)",
@@ -6802,9 +6876,9 @@
           "SubQ Savant 1.5",
           "Tencent Hy4",
           "Tencent Hy4 Flash",
-          "Xing4.1-flash"
+          "Xing4.1-Flash"
         ],
-        "rows": 128,
+        "rows": 132,
         "sourceUrls": [
           "https://artificialanalysis.ai/models/amazon-ergo",
           "https://artificialanalysis.ai/models/claude-fable-5-2",
@@ -6896,6 +6970,10 @@
           "https://artificialanalysis.ai/models/grok-4-7",
           "https://artificialanalysis.ai/models/grok-4-7-high",
           "https://artificialanalysis.ai/models/grok-4-7-low",
+          "https://artificialanalysis.ai/models/grok-5",
+          "https://artificialanalysis.ai/models/grok-5-high",
+          "https://artificialanalysis.ai/models/grok-5-low",
+          "https://artificialanalysis.ai/models/grok-5-medium",
           "https://artificialanalysis.ai/models/inkling-2-mini",
           "https://artificialanalysis.ai/models/inkling-2-small",
           "https://artificialanalysis.ai/models/kimi-k3-1-pro",
@@ -6940,7 +7018,7 @@
       {
         "id": "gdp-pdf",
         "includedRetainedRows": 0,
-        "includedRows": 123,
+        "includedRows": 127,
         "metrics": ["all-pass:percent:true"],
         "models": [
           "alibaba-qwen4-35b-a3b",
@@ -6992,6 +7070,7 @@
           "thinking-machines-inkling-2-small",
           "upstage-solar-mini-4-5",
           "xai-grok-4-7",
+          "xai-grok-5-beta",
           "zai-glm-5-3-flash",
           "zai-glm-5-4"
         ],
@@ -7081,6 +7160,10 @@
           "[\"Grok 4.7 (High)\",\"high\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,500000]",
           "[\"Grok 4.7 (Low)\",\"low\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,500000]",
           "[\"Grok 4.7 (Xhigh)\",\"xhigh\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,500000]",
+          "[\"Grok 5 (High)\",\"high\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,500000]",
+          "[\"Grok 5 (Low)\",\"low\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,500000]",
+          "[\"Grok 5 (Max)\",\"max\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,500000]",
+          "[\"Grok 5 (Medium)\",\"medium\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,500000]",
           "[\"Inkling 2 Mini\",null,\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1024000]",
           "[\"Inkling 2 Small\",\"xhigh\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1024000]",
           "[\"K2 Horizon 375B A23B\",\"high\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,524288]",
@@ -7119,7 +7202,7 @@
           "[\"SubQ Savant 1.5\",\"max\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,4194304]",
           "[\"Tencent Hy4 Flash\",\"high\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1048576]",
           "[\"Tencent Hy4\",\"high\",\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1048576]",
-          "[\"Xing4.1-flash\",null,\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000]"
+          "[\"Xing4.1-Flash\",null,\"reasoning\",\"Artificial Analysis GDP.pdf\",null,null,5,1000000]"
         ],
         "rawLabels": [
           "Amazon Ergo",
@@ -7207,6 +7290,10 @@
           "Grok 4.7 (High)",
           "Grok 4.7 (Low)",
           "Grok 4.7 (Xhigh)",
+          "Grok 5 (High)",
+          "Grok 5 (Low)",
+          "Grok 5 (Max)",
+          "Grok 5 (Medium)",
           "Inkling 2 Mini",
           "Inkling 2 Small",
           "K2 Horizon 375B A23B",
@@ -7245,9 +7332,9 @@
           "SubQ Savant 1.5",
           "Tencent Hy4",
           "Tencent Hy4 Flash",
-          "Xing4.1-flash"
+          "Xing4.1-Flash"
         ],
-        "rows": 124,
+        "rows": 128,
         "sourceUrls": [
           "https://artificialanalysis.ai/models/amazon-ergo",
           "https://artificialanalysis.ai/models/claude-fable-5-2",
@@ -7333,6 +7420,10 @@
           "https://artificialanalysis.ai/models/grok-4-7",
           "https://artificialanalysis.ai/models/grok-4-7-high",
           "https://artificialanalysis.ai/models/grok-4-7-low",
+          "https://artificialanalysis.ai/models/grok-5",
+          "https://artificialanalysis.ai/models/grok-5-high",
+          "https://artificialanalysis.ai/models/grok-5-low",
+          "https://artificialanalysis.ai/models/grok-5-medium",
           "https://artificialanalysis.ai/models/inkling-2-mini",
           "https://artificialanalysis.ai/models/inkling-2-small",
           "https://artificialanalysis.ai/models/k2-horizon-375b-a23b",
@@ -7379,7 +7470,7 @@
       {
         "id": "gdpval-aa",
         "includedRetainedRows": 0,
-        "includedRows": 226,
+        "includedRows": 227,
         "metrics": ["normalized-score:percent:true"],
         "models": [
           "agnes-agnes-2-5-pro-theta",
@@ -7466,6 +7557,7 @@
           "thinking-machines-inkling-2-mini",
           "thinking-machines-inkling-2-small",
           "thinking-machines-inkling-small",
+          "upstage-solar-mini-4",
           "upstage-solar-pro-4",
           "xai-grok-4-3",
           "xai-grok-4-5",
@@ -7701,6 +7793,7 @@
           "[\"Qwen3.8 Max\",null,\"reasoning\",null,null,null,null,1000000]",
           "[\"Qwen3.8-Flash-Next\",null,\"reasoning\",null,null,null,null,256000]",
           "[\"Qwen4 Max\",\"xhigh\",\"reasoning\",null,null,null,null,983616]",
+          "[\"Solar Mini 4\",null,\"reasoning\",null,null,null,null,1048576]",
           "[\"Solar Pro 4\",null,\"reasoning\",null,null,null,null,512000]",
           "[\"Step 3.7 Flash\",\"high\",\"reasoning\",null,null,null,null,262144]",
           "[\"Step 5 Preview\",null,\"reasoning\",null,null,null,null,1000000]"
@@ -7929,11 +8022,12 @@
           "Qwen3.8 Max (0902)",
           "Qwen3.8-Flash-Next",
           "Qwen4 Max",
+          "Solar Mini 4",
           "Solar Pro 4",
           "Step 3.7 Flash",
           "Step 5 Preview"
         ],
-        "rows": 226,
+        "rows": 227,
         "sourceUrls": [
           "https://artificialanalysis.ai/models/agnes-2-5-pro-theta",
           "https://artificialanalysis.ai/models/apodex-1-1",
@@ -8158,6 +8252,7 @@
           "https://artificialanalysis.ai/models/qwen3-next-80b-a3b-reasoning",
           "https://artificialanalysis.ai/models/qwen4-max",
           "https://artificialanalysis.ai/models/reflection-beam",
+          "https://artificialanalysis.ai/models/solar-mini4",
           "https://artificialanalysis.ai/models/solar-pro4",
           "https://artificialanalysis.ai/models/step-3-7-flash",
           "https://artificialanalysis.ai/models/step-5-preview"
@@ -8826,7 +8921,7 @@
       {
         "id": "hle-diamond",
         "includedRetainedRows": 0,
-        "includedRows": 226,
+        "includedRows": 230,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "agnes-agnes-2-5-pro-theta",
@@ -8924,6 +9019,7 @@
           "upstage-solar-pro-4",
           "xai-grok-4-6",
           "xai-grok-4-7",
+          "xai-grok-5-beta",
           "xiaomi-mimo-v2-6-flash",
           "zai-glm-5-2",
           "zai-glm-5-3-flash",
@@ -9073,6 +9169,10 @@
           "[\"Grok 4.7 (High)\",\"high\",\"reasoning\",null,false,null,1,500000]",
           "[\"Grok 4.7 (Low)\",\"low\",\"reasoning\",null,false,null,1,500000]",
           "[\"Grok 4.7 (Xhigh)\",\"xhigh\",\"reasoning\",null,false,null,1,500000]",
+          "[\"Grok 5 (High)\",\"high\",\"reasoning\",null,false,null,1,500000]",
+          "[\"Grok 5 (Low)\",\"low\",\"reasoning\",null,false,null,1,500000]",
+          "[\"Grok 5 (Max)\",\"max\",\"reasoning\",null,false,null,1,500000]",
+          "[\"Grok 5 (Medium)\",\"medium\",\"reasoning\",null,false,null,1,500000]",
           "[\"Inkling (High)\",\"high\",\"reasoning\",null,false,null,1,1000000]",
           "[\"Inkling (Xhigh)\",\"xhigh\",\"reasoning\",null,false,null,1,1000000]",
           "[\"Inkling 2 Mini\",null,\"reasoning\",null,false,null,1,1024000]",
@@ -9156,7 +9256,7 @@
           "[\"SubQ Savant 1.5\",\"max\",\"reasoning\",null,false,null,1,4194304]",
           "[\"Tencent Hy4 Flash\",\"high\",\"reasoning\",null,false,null,1,1048576]",
           "[\"Tencent Hy4\",\"high\",\"reasoning\",null,false,null,1,1048576]",
-          "[\"Xing4.1-flash\",null,\"reasoning\",null,false,null,1,1000000]"
+          "[\"Xing4.1-Flash\",null,\"reasoning\",null,false,null,1,1000000]"
         ],
         "rawLabels": [
           "Agnes 2.5 Pro Theta",
@@ -9302,6 +9402,10 @@
           "Grok 4.7 (High)",
           "Grok 4.7 (Low)",
           "Grok 4.7 (Xhigh)",
+          "Grok 5 (High)",
+          "Grok 5 (Low)",
+          "Grok 5 (Max)",
+          "Grok 5 (Medium)",
           "Inkling (High)",
           "Inkling (Xhigh)",
           "Inkling 2 Mini",
@@ -9385,9 +9489,9 @@
           "SubQ Savant 1.5",
           "Tencent Hy4",
           "Tencent Hy4 Flash",
-          "Xing4.1-flash"
+          "Xing4.1-Flash"
         ],
-        "rows": 227,
+        "rows": 231,
         "sourceUrls": [
           "https://artificialanalysis.ai/models/agnes-2-5-pro-theta",
           "https://artificialanalysis.ai/models/amazon-ergo",
@@ -9531,6 +9635,10 @@
           "https://artificialanalysis.ai/models/grok-4-7",
           "https://artificialanalysis.ai/models/grok-4-7-high",
           "https://artificialanalysis.ai/models/grok-4-7-low",
+          "https://artificialanalysis.ai/models/grok-5",
+          "https://artificialanalysis.ai/models/grok-5-high",
+          "https://artificialanalysis.ai/models/grok-5-low",
+          "https://artificialanalysis.ai/models/grok-5-medium",
           "https://artificialanalysis.ai/models/inkling",
           "https://artificialanalysis.ai/models/inkling-2-mini",
           "https://artificialanalysis.ai/models/inkling-2-small",
@@ -9761,7 +9869,7 @@
       {
         "id": "humanitys-last-exam",
         "includedRetainedRows": 0,
-        "includedRows": 266,
+        "includedRows": 267,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "agnes-agnes-2-5-pro-theta",
@@ -9843,6 +9951,7 @@
           "thinking-machines-inkling",
           "thinking-machines-inkling-2-small",
           "thinking-machines-inkling-small",
+          "upstage-solar-mini-4",
           "upstage-solar-pro-4",
           "xai-grok-4-3",
           "xai-grok-4-5",
@@ -10117,6 +10226,7 @@
           "[\"Qwen3.8-Flash-Next\",null,\"reasoning\",null,null,null,null,256000]",
           "[\"Ring-flash-2.0\",null,\"reasoning\",null,null,null,null,128000]",
           "[\"Sarvam 105B (High)\",\"high\",\"reasoning\",null,null,null,null,128000]",
+          "[\"Solar Mini 4\",null,\"reasoning\",null,null,null,null,1048576]",
           "[\"Solar Open 100B (Reasoning)\",\"high\",\"reasoning\",null,null,null,null,128000]",
           "[\"Solar Pro 4\",null,\"reasoning\",null,null,null,null,512000]",
           "[\"Step 3.7 Flash\",\"high\",\"reasoning\",null,null,null,null,262144]",
@@ -10385,12 +10495,13 @@
           "Qwen3.8-Flash-Next",
           "Ring-flash-2.0",
           "Sarvam 105B (High)",
+          "Solar Mini 4",
           "Solar Open 100B (Reasoning)",
           "Solar Pro 4",
           "Step 3.7 Flash",
           "Step 5 Preview"
         ],
-        "rows": 266,
+        "rows": 267,
         "sourceUrls": [
           "https://artificialanalysis.ai/models/agnes-2-5-pro-theta",
           "https://artificialanalysis.ai/models/apertus-70b-instruct",
@@ -10654,6 +10765,7 @@
           "https://artificialanalysis.ai/models/reflection-beam",
           "https://artificialanalysis.ai/models/ring-flash-2-0",
           "https://artificialanalysis.ai/models/sarvam-105b",
+          "https://artificialanalysis.ai/models/solar-mini4",
           "https://artificialanalysis.ai/models/solar-open-100b-reasoning",
           "https://artificialanalysis.ai/models/solar-pro4",
           "https://artificialanalysis.ai/models/step-3-7-flash",
@@ -11310,7 +11422,7 @@
       {
         "id": "mlcr-aa",
         "includedRetainedRows": 0,
-        "includedRows": 196,
+        "includedRows": 198,
         "metrics": ["pass-rate:percent:true"],
         "models": [
           "alibaba-qwen3-7-max",
@@ -11399,11 +11511,13 @@
           "thinking-machines-inkling",
           "thinking-machines-inkling-2-small",
           "thinking-machines-inkling-small",
+          "upstage-solar-mini-4",
           "upstage-solar-mini-4-5",
           "xai-grok-4-3",
           "xai-grok-4-5",
           "xai-grok-4-6",
           "xai-grok-4-7",
+          "xai-grok-5-beta",
           "xiaomi-mimo-v2-5-pro",
           "xiaomi-mimo-v2-6-flash",
           "zai-glm-5-2",
@@ -11548,6 +11662,7 @@
           "[\"Grok 4.7 (High)\",\"high\",\"reasoning\",null,null,null,3,500000]",
           "[\"Grok 4.7 (Low)\",\"low\",\"reasoning\",null,null,null,3,500000]",
           "[\"Grok 4.7 (Xhigh)\",\"xhigh\",\"reasoning\",null,null,null,3,500000]",
+          "[\"Grok 5 (Max)\",\"max\",\"reasoning\",null,null,null,3,500000]",
           "[\"Inkling (Xhigh)\",\"xhigh\",\"reasoning\",null,null,null,3,1000000]",
           "[\"Inkling 2 Small\",\"xhigh\",\"reasoning\",null,null,null,3,1024000]",
           "[\"Inkling Small\",null,\"reasoning\",null,null,null,3,1000000]",
@@ -11602,6 +11717,7 @@
           "[\"Qwen3.8-Flash-Next\",null,\"reasoning\",null,null,null,3,256000]",
           "[\"Qwen4 35B A3B (Xhigh)\",\"xhigh\",\"reasoning\",null,null,null,3,983616]",
           "[\"Qwen4 Max\",\"xhigh\",\"reasoning\",null,null,null,3,983616]",
+          "[\"Solar Mini 4\",null,\"reasoning\",null,null,null,3,1048576]",
           "[\"Solar Mini 4.5\",\"max\",\"reasoning\",null,null,null,3,524288]",
           "[\"Step 5 Preview\",null,\"reasoning\",null,null,null,3,1000000]",
           "[\"Step 5\",null,\"reasoning\",null,null,null,3,1000000]",
@@ -11746,6 +11862,7 @@
           "Grok 4.7 (High)",
           "Grok 4.7 (Low)",
           "Grok 4.7 (Xhigh)",
+          "Grok 5 (Max)",
           "Inkling (Xhigh)",
           "Inkling 2 Small",
           "Inkling Small",
@@ -11800,13 +11917,14 @@
           "Qwen3.8-Flash-Next",
           "Qwen4 35B A3B (Xhigh)",
           "Qwen4 Max",
+          "Solar Mini 4",
           "Solar Mini 4.5",
           "Step 5",
           "Step 5 Preview",
           "SubQ Savant 1.5",
           "Tencent Hy4"
         ],
-        "rows": 196,
+        "rows": 198,
         "sourceUrls": [
           "https://artificialanalysis.ai/models/amazon-ergo",
           "https://artificialanalysis.ai/models/claude-fable-5",
@@ -11944,6 +12062,7 @@
           "https://artificialanalysis.ai/models/grok-4-7",
           "https://artificialanalysis.ai/models/grok-4-7-high",
           "https://artificialanalysis.ai/models/grok-4-7-low",
+          "https://artificialanalysis.ai/models/grok-5",
           "https://artificialanalysis.ai/models/inkling",
           "https://artificialanalysis.ai/models/inkling-2-small",
           "https://artificialanalysis.ai/models/inkling-small",
@@ -12000,6 +12119,7 @@
           "https://artificialanalysis.ai/models/qwen4-max",
           "https://artificialanalysis.ai/models/reflection-beam",
           "https://artificialanalysis.ai/models/solar-mini-4-5",
+          "https://artificialanalysis.ai/models/solar-mini4",
           "https://artificialanalysis.ai/models/step-5",
           "https://artificialanalysis.ai/models/step-5-preview",
           "https://artificialanalysis.ai/models/subq-savant-1-5",
@@ -12010,7 +12130,7 @@
       {
         "id": "scicode",
         "includedRetainedRows": 0,
-        "includedRows": 190,
+        "includedRows": 191,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "agnes-agnes-2-5-pro-theta",
@@ -12085,6 +12205,7 @@
           "thinking-machines-inkling",
           "thinking-machines-inkling-2-small",
           "thinking-machines-inkling-small",
+          "upstage-solar-mini-4",
           "upstage-solar-pro-4",
           "xai-grok-4-3",
           "xai-grok-4-5",
@@ -12284,6 +12405,7 @@
           "[\"Qwen3.8 Max (0902)\",\"xhigh\",\"reasoning\",null,null,null,null,983616]",
           "[\"Qwen3.8 Max\",null,\"reasoning\",null,null,null,null,1000000]",
           "[\"Qwen3.8-Flash-Next\",null,\"reasoning\",null,null,null,null,256000]",
+          "[\"Solar Mini 4\",null,\"reasoning\",null,null,null,null,1048576]",
           "[\"Solar Pro 4\",null,\"reasoning\",null,null,null,null,512000]",
           "[\"Step 3.7 Flash\",\"high\",\"reasoning\",null,null,null,null,262144]",
           "[\"Step 5 Preview\",null,\"reasoning\",null,null,null,null,1000000]"
@@ -12476,11 +12598,12 @@
           "Qwen3.8 Max",
           "Qwen3.8 Max (0902)",
           "Qwen3.8-Flash-Next",
+          "Solar Mini 4",
           "Solar Pro 4",
           "Step 3.7 Flash",
           "Step 5 Preview"
         ],
-        "rows": 190,
+        "rows": 191,
         "sourceUrls": [
           "https://artificialanalysis.ai/models/agnes-2-5-pro-theta",
           "https://artificialanalysis.ai/models/apodex-1-1",
@@ -12669,6 +12792,7 @@
           "https://artificialanalysis.ai/models/qwen3-8-max",
           "https://artificialanalysis.ai/models/qwen3-8-max-0803",
           "https://artificialanalysis.ai/models/reflection-beam",
+          "https://artificialanalysis.ai/models/solar-mini4",
           "https://artificialanalysis.ai/models/solar-pro4",
           "https://artificialanalysis.ai/models/step-3-7-flash",
           "https://artificialanalysis.ai/models/step-5-preview"
@@ -13643,7 +13767,7 @@
       {
         "id": "terminal-bench-4-0",
         "includedRetainedRows": 0,
-        "includedRows": 226,
+        "includedRows": 227,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "agnes-agnes-2-5-pro-theta",
@@ -13735,6 +13859,7 @@
           "thinking-machines-inkling-2-mini",
           "thinking-machines-inkling-2-small",
           "thinking-machines-inkling-small",
+          "upstage-solar-mini-4",
           "upstage-solar-pro-4",
           "xai-grok-4-3",
           "xai-grok-4-5",
@@ -13969,6 +14094,7 @@
           "[\"Qwen3.8 Max\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,1000000]",
           "[\"Qwen3.8-Flash-Next\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,256000]",
           "[\"Qwen4 Max\",\"xhigh\",\"reasoning\",\"mini-swe-agent\",true,null,3,983616]",
+          "[\"Solar Mini 4\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,1048576]",
           "[\"Solar Pro 4\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,512000]",
           "[\"Step 5 Preview\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,1000000]",
           "[\"Tencent Hy4 Flash\",\"high\",\"reasoning\",\"mini-swe-agent\",true,null,3,1048576]",
@@ -14197,12 +14323,13 @@
           "Qwen3.8 Max (0902)",
           "Qwen3.8-Flash-Next",
           "Qwen4 Max",
+          "Solar Mini 4",
           "Solar Pro 4",
           "Step 5 Preview",
           "Tencent Hy4",
           "Tencent Hy4 Flash"
         ],
-        "rows": 226,
+        "rows": 227,
         "sourceUrls": [
           "https://artificialanalysis.ai/models/agnes-2-5-pro-theta",
           "https://artificialanalysis.ai/models/apodex-1-1",
@@ -14426,6 +14553,7 @@
           "https://artificialanalysis.ai/models/qwen3-8-max-0803",
           "https://artificialanalysis.ai/models/qwen4-max",
           "https://artificialanalysis.ai/models/reflection-beam",
+          "https://artificialanalysis.ai/models/solar-mini4",
           "https://artificialanalysis.ai/models/solar-pro4",
           "https://artificialanalysis.ai/models/step-5-preview",
           "https://artificialanalysis.ai/models/tencent-hy4",
@@ -14436,7 +14564,7 @@
       {
         "id": "terminal-bench-4-1",
         "includedRetainedRows": 0,
-        "includedRows": 279,
+        "includedRows": 284,
         "metrics": ["resolution-rate:percent:true"],
         "models": [
           "agnes-agnes-2-5-pro-theta",
@@ -14546,12 +14674,14 @@
           "thinking-machines-inkling-2-mini",
           "thinking-machines-inkling-2-small",
           "thinking-machines-inkling-small",
+          "upstage-solar-mini-4",
           "upstage-solar-mini-4-5",
           "upstage-solar-pro-4",
           "xai-grok-4-3",
           "xai-grok-4-5",
           "xai-grok-4-6",
           "xai-grok-4-7",
+          "xai-grok-5-beta",
           "xiaomi-mimo-v2-5-pro",
           "xiaomi-mimo-v2-6-flash",
           "zai-glm-5-1",
@@ -14748,6 +14878,10 @@
           "[\"Grok 4.7 (High)\",\"high\",\"reasoning\",\"mini-swe-agent\",true,null,3,500000]",
           "[\"Grok 4.7 (Low)\",\"low\",\"reasoning\",\"mini-swe-agent\",true,null,3,500000]",
           "[\"Grok 4.7 (Xhigh)\",\"xhigh\",\"reasoning\",\"mini-swe-agent\",true,null,3,500000]",
+          "[\"Grok 5 (High)\",\"high\",\"reasoning\",\"mini-swe-agent\",true,null,3,500000]",
+          "[\"Grok 5 (Low)\",\"low\",\"reasoning\",\"mini-swe-agent\",true,null,3,500000]",
+          "[\"Grok 5 (Max)\",\"max\",\"reasoning\",\"mini-swe-agent\",true,null,3,500000]",
+          "[\"Grok 5 (Medium)\",\"medium\",\"reasoning\",\"mini-swe-agent\",true,null,3,500000]",
           "[\"HyperNova 60B 2605 (High, Based on gpt-oss-120b)\",\"high\",\"reasoning\",\"mini-swe-agent\",true,null,3,131072]",
           "[\"Inkling (High)\",\"high\",\"reasoning\",\"mini-swe-agent\",true,null,3,1000000]",
           "[\"Inkling (Xhigh)\",\"xhigh\",\"reasoning\",\"mini-swe-agent\",true,null,3,1000000]",
@@ -14832,6 +14966,7 @@
           "[\"Qwen4 35B A3B (Non-reasoning)\",\"non-reasoning\",\"reasoning\",\"mini-swe-agent\",true,null,3,983616]",
           "[\"Qwen4 35B A3B (Xhigh)\",\"xhigh\",\"reasoning\",\"mini-swe-agent\",true,null,3,983616]",
           "[\"Qwen4 Max\",\"xhigh\",\"reasoning\",\"mini-swe-agent\",true,null,3,983616]",
+          "[\"Solar Mini 4\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,1048576]",
           "[\"Solar Mini 4.5\",\"max\",\"reasoning\",\"mini-swe-agent\",true,null,3,524288]",
           "[\"Solar Pro 4\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,512000]",
           "[\"Step 5 Preview\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,1000000]",
@@ -14839,7 +14974,7 @@
           "[\"SubQ Savant 1.5\",\"max\",\"reasoning\",\"mini-swe-agent\",true,null,3,4194304]",
           "[\"Tencent Hy4 Flash\",\"high\",\"reasoning\",\"mini-swe-agent\",true,null,3,1048576]",
           "[\"Tencent Hy4\",\"high\",\"reasoning\",\"mini-swe-agent\",true,null,3,1048576]",
-          "[\"Xing4.1-flash\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,1000000]"
+          "[\"Xing4.1-Flash\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,1000000]"
         ],
         "rawLabels": [
           "Agnes 2.5 Pro Theta",
@@ -15030,6 +15165,10 @@
           "Grok 4.7 (High)",
           "Grok 4.7 (Low)",
           "Grok 4.7 (Xhigh)",
+          "Grok 5 (High)",
+          "Grok 5 (Low)",
+          "Grok 5 (Max)",
+          "Grok 5 (Medium)",
           "HyperNova 60B 2605 (High, Based on gpt-oss-120b)",
           "Inkling (High)",
           "Inkling (Xhigh)",
@@ -15114,6 +15253,7 @@
           "Qwen4 35B A3B (Non-reasoning)",
           "Qwen4 35B A3B (Xhigh)",
           "Qwen4 Max",
+          "Solar Mini 4",
           "Solar Mini 4.5",
           "Solar Pro 4",
           "Step 5",
@@ -15121,9 +15261,9 @@
           "SubQ Savant 1.5",
           "Tencent Hy4",
           "Tencent Hy4 Flash",
-          "Xing4.1-flash"
+          "Xing4.1-Flash"
         ],
-        "rows": 280,
+        "rows": 285,
         "sourceUrls": [
           "https://artificialanalysis.ai/models/agnes-2-5-pro-theta",
           "https://artificialanalysis.ai/models/amazon-ergo",
@@ -15312,6 +15452,10 @@
           "https://artificialanalysis.ai/models/grok-4-7",
           "https://artificialanalysis.ai/models/grok-4-7-high",
           "https://artificialanalysis.ai/models/grok-4-7-low",
+          "https://artificialanalysis.ai/models/grok-5",
+          "https://artificialanalysis.ai/models/grok-5-high",
+          "https://artificialanalysis.ai/models/grok-5-low",
+          "https://artificialanalysis.ai/models/grok-5-medium",
           "https://artificialanalysis.ai/models/hypernova-60b",
           "https://artificialanalysis.ai/models/inkling",
           "https://artificialanalysis.ai/models/inkling-2-mini",
@@ -15398,6 +15542,7 @@
           "https://artificialanalysis.ai/models/qwen4-max",
           "https://artificialanalysis.ai/models/reflection-beam",
           "https://artificialanalysis.ai/models/solar-mini-4-5",
+          "https://artificialanalysis.ai/models/solar-mini4",
           "https://artificialanalysis.ai/models/solar-pro4",
           "https://artificialanalysis.ai/models/step-5",
           "https://artificialanalysis.ai/models/step-5-preview",
@@ -15411,7 +15556,7 @@
       {
         "id": "terminal-bench-science",
         "includedRetainedRows": 0,
-        "includedRows": 216,
+        "includedRows": 220,
         "metrics": ["accuracy:percent:true"],
         "models": [
           "agnes-agnes-2-5-pro-theta",
@@ -15508,6 +15653,7 @@
           "upstage-solar-pro-4",
           "xai-grok-4-6",
           "xai-grok-4-7",
+          "xai-grok-5-beta",
           "xiaomi-mimo-v2-6-flash",
           "zai-glm-5-3-flash",
           "zai-glm-5-4"
@@ -15654,6 +15800,10 @@
           "[\"Grok 4.7 (High)\",\"high\",\"reasoning\",\"mini-swe-agent\",true,null,3,500000]",
           "[\"Grok 4.7 (Low)\",\"low\",\"reasoning\",\"mini-swe-agent\",true,null,3,500000]",
           "[\"Grok 4.7 (Xhigh)\",\"xhigh\",\"reasoning\",\"mini-swe-agent\",true,null,3,500000]",
+          "[\"Grok 5 (High)\",\"high\",\"reasoning\",\"mini-swe-agent\",true,null,3,500000]",
+          "[\"Grok 5 (Low)\",\"low\",\"reasoning\",\"mini-swe-agent\",true,null,3,500000]",
+          "[\"Grok 5 (Max)\",\"max\",\"reasoning\",\"mini-swe-agent\",true,null,3,500000]",
+          "[\"Grok 5 (Medium)\",\"medium\",\"reasoning\",\"mini-swe-agent\",true,null,3,500000]",
           "[\"Inkling (High)\",\"high\",\"reasoning\",\"mini-swe-agent\",true,null,3,1000000]",
           "[\"Inkling (Xhigh)\",\"xhigh\",\"reasoning\",\"mini-swe-agent\",true,null,3,1000000]",
           "[\"Inkling 2 Mini\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,1024000]",
@@ -15729,7 +15879,7 @@
           "[\"SubQ Savant 1.5\",\"max\",\"reasoning\",\"mini-swe-agent\",true,null,3,4194304]",
           "[\"Tencent Hy4 Flash\",\"high\",\"reasoning\",\"mini-swe-agent\",true,null,3,1048576]",
           "[\"Tencent Hy4\",\"high\",\"reasoning\",\"mini-swe-agent\",true,null,3,1048576]",
-          "[\"Xing4.1-flash\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,1000000]"
+          "[\"Xing4.1-Flash\",null,\"reasoning\",\"mini-swe-agent\",true,null,3,1000000]"
         ],
         "rawLabels": [
           "Agnes 2.5 Pro Theta",
@@ -15873,6 +16023,10 @@
           "Grok 4.7 (High)",
           "Grok 4.7 (Low)",
           "Grok 4.7 (Xhigh)",
+          "Grok 5 (High)",
+          "Grok 5 (Low)",
+          "Grok 5 (Max)",
+          "Grok 5 (Medium)",
           "Inkling (High)",
           "Inkling (Xhigh)",
           "Inkling 2 Mini",
@@ -15948,9 +16102,9 @@
           "SubQ Savant 1.5",
           "Tencent Hy4",
           "Tencent Hy4 Flash",
-          "Xing4.1-flash"
+          "Xing4.1-Flash"
         ],
-        "rows": 217,
+        "rows": 221,
         "sourceUrls": [
           "https://artificialanalysis.ai/models/agnes-2-5-pro-theta",
           "https://artificialanalysis.ai/models/amazon-ergo",
@@ -16092,6 +16246,10 @@
           "https://artificialanalysis.ai/models/grok-4-7",
           "https://artificialanalysis.ai/models/grok-4-7-high",
           "https://artificialanalysis.ai/models/grok-4-7-low",
+          "https://artificialanalysis.ai/models/grok-5",
+          "https://artificialanalysis.ai/models/grok-5-high",
+          "https://artificialanalysis.ai/models/grok-5-low",
+          "https://artificialanalysis.ai/models/grok-5-medium",
           "https://artificialanalysis.ai/models/inkling",
           "https://artificialanalysis.ai/models/inkling-2-mini",
           "https://artificialanalysis.ai/models/inkling-2-small",
@@ -16310,7 +16468,7 @@
         "versions": ["(unknown)"]
       }
     ],
-    "observedAt": "2026-12-31T14:23:58.923Z",
+    "observedAt": "2027-01-01T03:00:11.523Z",
     "sourceId": "artificial-analysis"
   }
 }

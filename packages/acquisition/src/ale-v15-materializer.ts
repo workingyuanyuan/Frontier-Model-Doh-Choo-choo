@@ -1,6 +1,7 @@
 /**
- * ALE v1.5 (released 2026-12-30): 113 tasks, 94 of them new and 19 rebuilt from
- * v1.1. The organizer states that scores of the two versions are not
+ * ALE v1.5 (released 2026-12-30): 112 tasks, 94 of them new and 18 rebuilt from
+ * v1.1. It started with 113; the organizer removed one rebuilt task on
+ * 2027-01-01 and rescored the board under the same version. The organizer states that scores of the two versions are not
  * comparable, so v1.5 has its own benchmark id beside `agents-last-exam` (1.1).
  *
  * The board has no data endpoint: its rows are a JSON literal in the page's own
@@ -28,7 +29,7 @@ import { resolveCatalogModel, slugify } from './materializer-utils.js';
 export const ALE_V15_BENCHMARK_ID = 'agents-last-exam-1-5';
 const VERSION = '1.5';
 /** Stated in the repository README, not on the board. */
-export const ALE_V15_TASKS = 113;
+export const ALE_V15_TASKS = 112;
 
 interface AleV15Row {
   harness: string;
@@ -109,7 +110,7 @@ export function parseAleV15Bundle(bundle: string): {
       throw new Error(`ALE v1.5 ${where} has no harnessVariant`);
     }
     const passes = fraction(pass90, `${where} pass90`) * ALE_V15_TASKS;
-    // Published to six decimals, so one run over 113 tasks gives a whole count.
+    // Published to six decimals, so one run over all tasks gives a whole count.
     if (Math.abs(passes - Math.round(passes)) > 1e-3) {
       throw new Error(
         `ALE v1.5 ${where} pass90 is not a whole number of ${ALE_V15_TASKS} tasks`,
