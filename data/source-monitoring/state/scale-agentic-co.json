@@ -1,6 +1,6 @@
 {
   "catalog": null,
-  "checkedAt": "2026-12-31T14:13:36.789Z",
+  "checkedAt": "2027-01-01T02:57:17.925Z",
   "evidence": null,
   "schemaVersion": "source-monitor-state-v1",
   "snapshot": {
@@ -8,7 +8,7 @@
       {
         "id": "scale-agentic-co",
         "includedRetainedRows": 0,
-        "includedRows": 17,
+        "includedRows": 19,
         "metrics": ["strict-pass-rate:percent:true"],
         "models": [
           "alibaba-qwen4-max",
@@ -20,6 +20,8 @@
           "google-gemini-4-carbon",
           "google-gemini-4-neon",
           "meta-muse-wonder",
+          "mistral-mistral-5-flash",
+          "mistral-mistral-5-nano",
           "moonshot-kimi-k3-1-pro",
           "nvidia-nemotron-3-5-super-vl",
           "openai-gpt-6-2-astra",
@@ -43,6 +45,8 @@
           "[\"Grok 4.7 (Grok Build) max\",\"max\",null,\"Grok Build\",null,null,3,null]",
           "[\"Inkling 2 Small (OpenCode) max\",\"max\",null,\"OpenCode\",null,null,3,null]",
           "[\"Kimi K3.1 Pro (OpenCode) max\",\"max\",null,\"OpenCode\",null,null,3,null]",
+          "[\"Mistral 5 Flash (Mistral Vibe)\",null,null,\"Mistral Vibe\",null,null,3,null]",
+          "[\"Mistral 5 Nano (Mistral Vibe)\",null,null,\"Mistral Vibe\",null,null,3,null]",
           "[\"Muse Wonder 1.0 (Muse Code) \",null,null,\"Muse Code\",null,null,3,null]",
           "[\"Nemotron 3.5 Super VL (OpenCode) max\",\"max\",null,\"OpenCode\",null,null,3,null]",
           "[\"Qwen4 Max (OpenCode) max\",\"max\",null,\"OpenCode\",null,null,3,null]"
@@ -62,16 +66,18 @@
           "Grok 4.7 (Grok Build) max",
           "Inkling 2 Small (OpenCode) max",
           "Kimi K3.1 Pro (OpenCode) max",
+          "Mistral 5 Flash (Mistral Vibe)",
+          "Mistral 5 Nano (Mistral Vibe)",
           "Muse Wonder 1.0 (Muse Code) ",
           "Nemotron 3.5 Super VL (OpenCode) max",
           "Qwen4 Max (OpenCode) max"
         ],
-        "rows": 17,
+        "rows": 19,
         "sourceUrls": ["https://labs.scale.com/leaderboard/agentic-co"],
         "versions": ["(unknown)"]
       }
     ],
-    "observedAt": "2026-12-31T14:13:35.548Z",
+    "observedAt": "2027-01-01T02:57:17.082Z",
     "sourceId": "scale-agentic-co"
   }
 }

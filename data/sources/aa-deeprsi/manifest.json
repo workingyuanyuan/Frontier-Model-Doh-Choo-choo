@@ -16,7 +16,7 @@
     "initialModels[].release.name": "model.canonicalModelId",
     "initialModels[].score": "rawScore; normalizedScore derived from Elo"
   },
-  "lastVerifiedAt": "2026-12-31T14:13:45.324Z",
+  "lastVerifiedAt": "2027-01-01T02:57:38.275Z",
   "notes": [
     "Artificial Analysis runs each model once on each of 13 Hillclimb tasks in Stirrup, for up to 48 hours or 3,500 turns per task. The benchmark fits Elo from head-to-head comparisons of improvements over the starter code on private tests and credits zero improvement for reward hacking.",
     "The headline raw score is an Elo rating with starter code fixed at 1000. The product estimates expected win probability against the starter code using an assumed Elo scale constant of 400.",

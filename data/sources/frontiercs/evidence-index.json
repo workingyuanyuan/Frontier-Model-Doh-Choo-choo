@@ -10,7 +10,7 @@
     },
     "method": "DOM",
     "requestUrl": "https://frontier-cs.org/",
-    "retrievedAt": "2026-12-31T14:13:11.535Z",
+    "retrievedAt": "2027-01-01T02:55:55.134Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:8388f3c419c5b7b82ffc731dac466ad5a7d736ad27149fb94aa054782017fe01",
     "sourceId": "frontiercs"
@@ -26,7 +26,7 @@
     },
     "method": "EMBEDDED_JSON",
     "requestUrl": "https://frontier-cs.org/assets/js/fcs2-data.js?v=1798672662",
-    "retrievedAt": "2026-12-31T14:13:11.535Z",
+    "retrievedAt": "2027-01-01T02:55:55.134Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:413104d44f788b4363b5f316a7a10f1047648eeb243d7192c53e7adf8fa3754d",
     "sourceId": "frontiercs"

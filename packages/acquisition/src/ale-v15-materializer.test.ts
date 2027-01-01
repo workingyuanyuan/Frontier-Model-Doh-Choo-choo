@@ -111,9 +111,9 @@ describe("Agents' Last Exam 1.5 materializer", () => {
 
   it('fails closed on a new version, a changed task count or a partial row', () => {
     expect(() => run([row()], pageFor([row()], '1.6'))).toThrow(/found 1\.6/);
-    expect(() => parseAleV15Bundle(bundleFor([row({ pass90: 0.5 })]))).toThrow(
-      /whole number/,
-    );
+    expect(() =>
+      parseAleV15Bundle(bundleFor([row({ pass90: 0.5 / ALE_V15_TASKS })])),
+    ).toThrow(/whole number/);
     expect(() => parseAleV15Bundle(bundleFor([row({ score: null })]))).toThrow(
       /score is not a number/,
     );

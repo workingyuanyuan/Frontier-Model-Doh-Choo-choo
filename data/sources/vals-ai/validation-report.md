@@ -1,7 +1,7 @@
 # Vals AI acquisition validation
 
-- Index evidence: `sha256:32838630f6b5d6458b28a32b116fe001a20b00a98f0de785607ea509705b2087`
-- Observed at: 2026-12-31T14:13:03.361Z
+- Index evidence: `sha256:e69b09931f0f80dbe06b00c9b98d27e1cd73d9a68221f8718088d2f4065498e2`
+- Observed at: 2027-01-01T03:04:24.209Z
 
 ## Exact counts
 
@@ -10,12 +10,12 @@
 | Benchmark slugs discovered from index | 78 |
 | Approved pages captured without an index link | 1 |
 | Benchmark pages with BenchmarkView data | 73 |
-| CandidateResults | 4245 |
-| Included CandidateResults | 2551 |
-| Excluded CandidateResults | 1694 |
+| CandidateResults | 4262 |
+| Included CandidateResults | 2559 |
+| Excluded CandidateResults | 1703 |
 | Non-percent raw scores retained without normalization | 17 |
-| CostRecords retained | 4041 |
-| Included vals_index CostRecords | 41 |
+| CostRecords retained | 4056 |
+| Included vals_index CostRecords | 42 |
 | Canonically unresolved rows | 1898 |
 | Distinct canonically unresolved models | 287 |
 
@@ -25,8 +25,8 @@
 |---|---:|---|
 | `a2j` | 27 | APPROVED |
 | `aime` | 96 | EXCLUDED |
-| `autoform_hard` | 13 | APPROVED |
-| `biomysterybench` | 41 | EXCLUDED |
+| `autoform_hard` | 14 | APPROVED |
+| `biomysterybench` | 42 | EXCLUDED |
 | `case_law_v2` | 54 | EXCLUDED |
 | `claimbench` | 47 | APPROVED |
 | `code-migration` | 79 | APPROVED |
@@ -41,22 +41,22 @@
 | `cyber` | 50 | APPROVED |
 | `cyber_offense` | 0 | EXCLUDED |
 | `emb` | 77 | APPROVED |
-| `emb-v1-1` | 61 | APPROVED |
+| `emb-v1-1` | 62 | APPROVED |
 | `fabv2` | 81 | APPROVED |
-| `fabv2-1` | 60 | APPROVED |
-| `finance_index` | 59 | EXCLUDED |
+| `fabv2-1` | 61 | APPROVED |
+| `finance_index` | 60 | EXCLUDED |
 | `financial-coaching-bench` | 28 | EXCLUDED |
 | `gpqa` | 138 | APPROVED |
 | `harness-benchmark` | 9 | EXCLUDED |
-| `hlab` | 58 | APPROVED |
+| `hlab` | 59 | APPROVED |
 | `hlab-v1` | 81 | EXCLUDED |
 | `immigration` | 29 | EXCLUDED |
 | `inference_provider` | 0 | EXCLUDED |
 | `ioi` | 52 | APPROVED |
 | `lcb` | 143 | APPROVED |
 | `legal_bench` | 154 | APPROVED |
-| `legal_index` | 52 | EXCLUDED |
-| `legal_research` | 55 | APPROVED |
+| `legal_index` | 53 | EXCLUDED |
+| `legal_research` | 56 | APPROVED |
 | `legal_research_v1` | 108 | EXCLUDED |
 | `math500` | 60 | EXCLUDED |
 | `medcode` | 110 | APPROVED |
@@ -68,7 +68,7 @@
 | `mmmu` | 93 | EXCLUDED |
 | `mortgage_tax` | 98 | EXCLUDED |
 | `multilingual-healthcare-tts` | 18 | EXCLUDED |
-| `mysterymechanism` | 42 | EXCLUDED |
+| `mysterymechanism` | 43 | EXCLUDED |
 | `poker_agent` | 17 | EXCLUDED |
 | `programbench` | 71 | APPROVED |
 | `proof_bench` | 57 | APPROVED |
@@ -79,27 +79,27 @@
 | `robo_bench` | 35 | EXCLUDED |
 | `rsi_index` | 0 | EXCLUDED |
 | `sage` | 32 | EXCLUDED |
-| `science_index` | 35 | EXCLUDED |
+| `science_index` | 36 | EXCLUDED |
 | `skillsbench` | 39 | APPROVED |
 | `srebench` | 40 | EXCLUDED |
 | `swarm_speed` | 0 | EXCLUDED |
 | `swebench` | 88 | APPROVED |
-| `swebench-multimodal` | 27 | EXCLUDED |
-| `tax_agent_bench` | 105 | EXCLUDED |
+| `swebench-multimodal` | 28 | EXCLUDED |
+| `tax_agent_bench` | 106 | EXCLUDED |
 | `tax_eval_v2` | 145 | APPROVED |
 | `terminal-bench-2` | 67 | EXCLUDED |
 | `terminal-bench-2-1` | 76 | APPROVED |
 | `terminal-bench-4` | 75 | APPROVED |
-| `terminal-bench-4-1` | 50 | APPROVED |
-| `terminal-bench-science` | 54 | EXCLUDED |
+| `terminal-bench-4-1` | 51 | APPROVED |
+| `terminal-bench-science` | 55 | EXCLUDED |
 | `time_horizon_index` | 13 | EXCLUDED |
-| `vals_index` | 42 | EXCLUDED |
+| `vals_index` | 43 | EXCLUDED |
 | `vals_multimodal_index` | 33 | EXCLUDED |
 | `vals_router_index` | 0 | EXCLUDED |
 | `vcb-1-100` | 26 | EXCLUDED |
-| `vcb-1-100-v1-1` | 17 | APPROVED |
+| `vcb-1-100-v1-1` | 18 | APPROVED |
 | `vibe-code-v1-1` | 134 | APPROVED |
-| `vibe-code-v1-1-1` | 64 | APPROVED |
+| `vibe-code-v1-1-1` | 65 | APPROVED |
 | `voice-code-bench` | 20 | EXCLUDED |
 | `web_search` | 19 | EXCLUDED |
 
@@ -589,8 +589,8 @@ The N3a user ruling remains authoritative. The deferred multimodal watchlist inc
 | Check | Previous | Refreshed | Delta |
 |---|---:|---:|---:|
 | Benchmark slugs discovered from index | 78 | 78 | +0 |
-| CandidateResults | 4245 | 4245 | +0 |
-| CostRecords retained | 4041 | 4041 | +0 |
+| CandidateResults | 4245 | 4262 | +17 |
+| CostRecords retained | 4041 | 4056 | +15 |
 | Canonically unresolved rows | 1898 | 1898 | +0 |
 
 Previous content-addressed artifacts remain preserved; this report compares the prior tracked snapshot with the refreshed snapshot.
@@ -694,6 +694,23 @@ This tagged section is generated deterministically for `vals-ai`. Raw `profile.e
 | google/gemini-4-carbon | `vals-ai:cua-bench-work:google-gemini-4-carbon` | — | `high` | aa-deeprsi | aa-deeprsi:deeprsi-v1-1:gemini-4-carbon-high |
 | google/gemini-4-neon | `vals-ai:cua-bench-work:google-gemini-4-neon` | — | `high` | arc-prize | arc-prize:arc-agi-2:google-gemini-4-neon-high:arc-agi-2-v2-semi-private |
 | kimi/kimi-k3.1-pro | `vals-ai:cua-bench-work:kimi-kimi-k3-1-pro` | — | `max` | aa-deeprsi | aa-deeprsi:deeprsi-v1-1:kimi-k3-1-pro-max |
+| kimi/kimi-k3.2-flash | `vals-ai:autoform-hard:kimi-kimi-k3-2-flash` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:kimi-k3-2-flash |
+| kimi/kimi-k3.2-flash | `vals-ai:biomysterybench:kimi-kimi-k3-2-flash` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:kimi-k3-2-flash |
+| kimi/kimi-k3.2-flash | `vals-ai:emb-v1-1:kimi-kimi-k3-2-flash` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:kimi-k3-2-flash |
+| kimi/kimi-k3.2-flash | `vals-ai:finance-agent-v2-1:kimi-kimi-k3-2-flash` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:kimi-k3-2-flash |
+| kimi/kimi-k3.2-flash | `vals-ai:finance-index:kimi-kimi-k3-2-flash` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:kimi-k3-2-flash |
+| kimi/kimi-k3.2-flash | `vals-ai:hlab:kimi-kimi-k3-2-flash` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:kimi-k3-2-flash |
+| kimi/kimi-k3.2-flash | `vals-ai:legal-index:kimi-kimi-k3-2-flash` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:kimi-k3-2-flash |
+| kimi/kimi-k3.2-flash | `vals-ai:legal-research:kimi-kimi-k3-2-flash` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:kimi-k3-2-flash |
+| kimi/kimi-k3.2-flash | `vals-ai:mysterymechanism:kimi-kimi-k3-2-flash` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:kimi-k3-2-flash |
+| kimi/kimi-k3.2-flash | `vals-ai:science-index:kimi-kimi-k3-2-flash` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:kimi-k3-2-flash |
+| kimi/kimi-k3.2-flash | `vals-ai:swebench-multimodal:kimi-kimi-k3-2-flash` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:kimi-k3-2-flash |
+| kimi/kimi-k3.2-flash | `vals-ai:tax-agent-bench:kimi-kimi-k3-2-flash` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:kimi-k3-2-flash |
+| kimi/kimi-k3.2-flash | `vals-ai:terminal-bench-4-1:kimi-kimi-k3-2-flash` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:kimi-k3-2-flash |
+| kimi/kimi-k3.2-flash | `vals-ai:terminal-bench-science:kimi-kimi-k3-2-flash` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:kimi-k3-2-flash |
+| kimi/kimi-k3.2-flash | `vals-ai:vals-index:kimi-kimi-k3-2-flash` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:kimi-k3-2-flash |
+| kimi/kimi-k3.2-flash | `vals-ai:vibe-code-bench-1-100-v1-1:kimi-kimi-k3-2-flash` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:kimi-k3-2-flash |
+| kimi/kimi-k3.2-flash | `vals-ai:vibe-code-bench-v1-1-1:kimi-kimi-k3-2-flash` | — | `max` | artificial-analysis | artificial-analysis:aa-briefcase:kimi-k3-2-flash |
 | meta/muse_spark_1_2 | `vals-ai:vals-multimodal-index:meta-muse-spark-1-2` | — | `xhigh` | artificial-analysis | artificial-analysis:aa-briefcase:muse-spark-1-2 |
 | minimax/MiniMax-M3 | `vals-ai:a2j:minimax-minimax-m3` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:minimax-m3-mini-swe-agent-max |
 | minimax/MiniMax-M3 | `vals-ai:code-migration-v1-1:minimax-minimax-m3` | — | `max` | scale-swe-atlas | scale-swe-atlas:swe-atlas:minimax-m3-mini-swe-agent-max |

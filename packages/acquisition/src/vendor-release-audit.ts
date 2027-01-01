@@ -28,7 +28,8 @@ export const REVIEWED_CURSORBENCH_CAPTURE_ID =
 /**
  * The CursorBench results sections of a Cursor evals page. Older releases
  * also appear in the page's changelog, so the release is read from the results
- * section label, and scores are read only from inside those sections.
+ * section label, and scores are read only from inside those sections. Cursor
+ * renamed the benchmark CodeBench on 2027-01-01 and kept its release number.
  */
 function cursorBenchResults(html: string): {
   version: string;
@@ -38,7 +39,7 @@ function cursorBenchResults(html: string): {
     ...html
       .replace(/<!--[\s\S]*?-->/gu, '')
       .matchAll(
-        /<section\b[^>]*\baria-label="CursorBench (\d+(?:\.\d+)+) results"[^>]*>([\s\S]*?)<\/section>/gu,
+        /<section\b[^>]*\baria-label="(?:CursorBench|CodeBench) (\d+(?:\.\d+)+) results"[^>]*>([\s\S]*?)<\/section>/gu,
       ),
   ];
   const versions = new Set(sections.map((match) => match[1]!));

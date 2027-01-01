@@ -7,7 +7,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
+      "sha256:c7cfe226c8b3614e88a2ae01eff3103e4229147a83c3d4e0e6b64f85e5bb4ab1"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:cost-per-task:ale-claw-gemini-4-argon-reasoning-high:1-1",
@@ -20,7 +20,7 @@
       "profileId": "google-gemini-4-argon-high",
       "rawName": "gemini-4-argon"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 1,
@@ -52,7 +52,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
+      "sha256:c7cfe226c8b3614e88a2ae01eff3103e4229147a83c3d4e0e6b64f85e5bb4ab1"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:cost-per-task:ale-claw-gemini-4-carbon-reasoning-high:1-1",
@@ -65,7 +65,7 @@
       "profileId": "google-gemini-4-carbon-high",
       "rawName": "gemini-4-carbon"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 1,
@@ -97,7 +97,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
+      "sha256:c7cfe226c8b3614e88a2ae01eff3103e4229147a83c3d4e0e6b64f85e5bb4ab1"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:cost-per-task:antigravity-cli-gemini-4-hydrogen-reasoning-high:1-1",
@@ -110,7 +110,7 @@
       "profileId": "google-gemini-4-hydrogen-high",
       "rawName": "gemini-4-hydrogen"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 1,
@@ -142,7 +142,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
+      "sha256:c7cfe226c8b3614e88a2ae01eff3103e4229147a83c3d4e0e6b64f85e5bb4ab1"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:cost-per-task:antigravity-cli-gemini-4-hydrogen-reasoning-low:1-1",
@@ -155,7 +155,7 @@
       "profileId": "google-gemini-4-hydrogen-low",
       "rawName": "gemini-4-hydrogen"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 1,
@@ -187,7 +187,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
+      "sha256:c7cfe226c8b3614e88a2ae01eff3103e4229147a83c3d4e0e6b64f85e5bb4ab1"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:cost-per-task:antigravity-cli-gemini-4-hydrogen-reasoning-medium:1-1",
@@ -200,7 +200,7 @@
       "profileId": "google-gemini-4-hydrogen-medium",
       "rawName": "gemini-4-hydrogen"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 1,
@@ -232,7 +232,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
+      "sha256:c7cfe226c8b3614e88a2ae01eff3103e4229147a83c3d4e0e6b64f85e5bb4ab1"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:cost-per-task:antigravity-cli-gemini-4-hydrogen-reasoning-xhigh:1-1",
@@ -245,7 +245,7 @@
       "profileId": "google-gemini-4-hydrogen-xhigh",
       "rawName": "gemini-4-hydrogen"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 1,
@@ -277,7 +277,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
+      "sha256:c7cfe226c8b3614e88a2ae01eff3103e4229147a83c3d4e0e6b64f85e5bb4ab1"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:cost-per-task:claude-code-claude-fable-5-2-reasoning-max:1-1",
@@ -290,7 +290,7 @@
       "profileId": "anthropic-claude-fable-5-2-max",
       "rawName": "claude-fable-5-2"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 1,
@@ -322,7 +322,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
+      "sha256:c7cfe226c8b3614e88a2ae01eff3103e4229147a83c3d4e0e6b64f85e5bb4ab1"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:cost-per-task:claude-code-claude-opus-5-5-reasoning-max:1-1",
@@ -335,7 +335,7 @@
       "profileId": "anthropic-claude-opus-5-5-max",
       "rawName": "claude-opus-5-5"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 1,
@@ -367,7 +367,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
+      "sha256:c7cfe226c8b3614e88a2ae01eff3103e4229147a83c3d4e0e6b64f85e5bb4ab1"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:cost-per-task:claude-code-hy4-reasoning-high:1-1",
@@ -380,7 +380,7 @@
       "profileId": "tencent-hy4-high",
       "rawName": "Hy4"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 1,
@@ -412,7 +412,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
+      "sha256:c7cfe226c8b3614e88a2ae01eff3103e4229147a83c3d4e0e6b64f85e5bb4ab1"
     ],
     "exclusionReason": "multiple harnesses publish this profile; not reviewed",
     "id": "agents-last-exam:cost-per-task:claude-code-minimax-m3-1-flash-reasoning-max:1-1",
@@ -425,7 +425,7 @@
       "profileId": "minimax-minimax-m3-1-flash-max",
       "rawName": "minimax-m3-1-flash"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 1,
@@ -457,7 +457,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
+      "sha256:c7cfe226c8b3614e88a2ae01eff3103e4229147a83c3d4e0e6b64f85e5bb4ab1"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:cost-per-task:codex-gpt-5-6-luna-reasoning-none:1-1",
@@ -470,7 +470,7 @@
       "profileId": "openai-gpt-5-6-luna-non-reasoning",
       "rawName": "gpt-5.6-luna"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 1,
@@ -502,7 +502,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
+      "sha256:c7cfe226c8b3614e88a2ae01eff3103e4229147a83c3d4e0e6b64f85e5bb4ab1"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:cost-per-task:codex-gpt-5-6-sol-reasoning-max:1-1",
@@ -515,7 +515,7 @@
       "profileId": "openai-gpt-5-6-sol-max",
       "rawName": "gpt-5.6-sol"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 1,
@@ -547,7 +547,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
+      "sha256:c7cfe226c8b3614e88a2ae01eff3103e4229147a83c3d4e0e6b64f85e5bb4ab1"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:cost-per-task:codex-gpt-6-1-terra-reasoning-high:1-1",
@@ -560,7 +560,7 @@
       "profileId": "openai-gpt-6-1-terra-high",
       "rawName": "gpt-6.1-terra"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 1,
@@ -592,7 +592,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
+      "sha256:c7cfe226c8b3614e88a2ae01eff3103e4229147a83c3d4e0e6b64f85e5bb4ab1"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:cost-per-task:codex-gpt-6-1-terra-reasoning-low:1-1",
@@ -605,7 +605,7 @@
       "profileId": "openai-gpt-6-1-terra-low",
       "rawName": "gpt-6.1-terra"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 1,
@@ -637,7 +637,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
+      "sha256:c7cfe226c8b3614e88a2ae01eff3103e4229147a83c3d4e0e6b64f85e5bb4ab1"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:cost-per-task:codex-gpt-6-1-terra-reasoning-max:1-1",
@@ -650,7 +650,7 @@
       "profileId": "openai-gpt-6-1-terra-max",
       "rawName": "gpt-6.1-terra"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 1,
@@ -682,7 +682,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
+      "sha256:c7cfe226c8b3614e88a2ae01eff3103e4229147a83c3d4e0e6b64f85e5bb4ab1"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:cost-per-task:codex-gpt-6-1-terra-reasoning-medium:1-1",
@@ -695,7 +695,7 @@
       "profileId": "openai-gpt-6-1-terra-medium",
       "rawName": "gpt-6.1-terra"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 1,
@@ -727,7 +727,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
+      "sha256:c7cfe226c8b3614e88a2ae01eff3103e4229147a83c3d4e0e6b64f85e5bb4ab1"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:cost-per-task:codex-gpt-6-1-terra-reasoning-none:1-1",
@@ -740,7 +740,7 @@
       "profileId": "openai-gpt-6-1-terra-non-reasoning",
       "rawName": "gpt-6.1-terra"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 1,
@@ -772,7 +772,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
+      "sha256:c7cfe226c8b3614e88a2ae01eff3103e4229147a83c3d4e0e6b64f85e5bb4ab1"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:cost-per-task:codex-gpt-6-1-terra-reasoning-xhigh:1-1",
@@ -785,7 +785,7 @@
       "profileId": "openai-gpt-6-1-terra-xhigh",
       "rawName": "gpt-6.1-terra"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 1,
@@ -817,7 +817,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
+      "sha256:c7cfe226c8b3614e88a2ae01eff3103e4229147a83c3d4e0e6b64f85e5bb4ab1"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:cost-per-task:codex-gpt-6-2-astra-reasoning-high:1-1",
@@ -830,7 +830,7 @@
       "profileId": "openai-gpt-6-2-astra-high",
       "rawName": "gpt-6.2-astra"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 1,
@@ -862,7 +862,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
+      "sha256:c7cfe226c8b3614e88a2ae01eff3103e4229147a83c3d4e0e6b64f85e5bb4ab1"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:cost-per-task:codex-gpt-6-2-astra-reasoning-low:1-1",
@@ -875,7 +875,7 @@
       "profileId": "openai-gpt-6-2-astra-low",
       "rawName": "gpt-6.2-astra"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 1,
@@ -907,7 +907,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
+      "sha256:c7cfe226c8b3614e88a2ae01eff3103e4229147a83c3d4e0e6b64f85e5bb4ab1"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:cost-per-task:codex-gpt-6-2-astra-reasoning-max:1-1",
@@ -920,7 +920,7 @@
       "profileId": "openai-gpt-6-2-astra-max",
       "rawName": "gpt-6.2-astra"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 1,
@@ -952,7 +952,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
+      "sha256:c7cfe226c8b3614e88a2ae01eff3103e4229147a83c3d4e0e6b64f85e5bb4ab1"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:cost-per-task:codex-gpt-6-2-astra-reasoning-medium:1-1",
@@ -965,7 +965,7 @@
       "profileId": "openai-gpt-6-2-astra-medium",
       "rawName": "gpt-6.2-astra"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 1,
@@ -997,7 +997,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
+      "sha256:c7cfe226c8b3614e88a2ae01eff3103e4229147a83c3d4e0e6b64f85e5bb4ab1"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:cost-per-task:codex-gpt-6-2-astra-reasoning-xhigh:1-1",
@@ -1010,7 +1010,7 @@
       "profileId": "openai-gpt-6-2-astra-xhigh",
       "rawName": "gpt-6.2-astra"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 1,
@@ -1042,7 +1042,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
+      "sha256:c7cfe226c8b3614e88a2ae01eff3103e4229147a83c3d4e0e6b64f85e5bb4ab1"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:cost-per-task:codex-gpt-6-2-sol-reasoning-high:1-1",
@@ -1055,7 +1055,7 @@
       "profileId": "openai-gpt-6-2-sol-high",
       "rawName": "gpt-6.2-sol"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 1,
@@ -1087,7 +1087,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
+      "sha256:c7cfe226c8b3614e88a2ae01eff3103e4229147a83c3d4e0e6b64f85e5bb4ab1"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:cost-per-task:codex-gpt-6-2-sol-reasoning-low:1-1",
@@ -1100,7 +1100,7 @@
       "profileId": "openai-gpt-6-2-sol-low",
       "rawName": "gpt-6.2-sol"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 1,
@@ -1132,7 +1132,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
+      "sha256:c7cfe226c8b3614e88a2ae01eff3103e4229147a83c3d4e0e6b64f85e5bb4ab1"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:cost-per-task:codex-gpt-6-2-sol-reasoning-max:1-1",
@@ -1145,7 +1145,7 @@
       "profileId": "openai-gpt-6-2-sol-max",
       "rawName": "gpt-6.2-sol"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 1,
@@ -1177,7 +1177,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
+      "sha256:c7cfe226c8b3614e88a2ae01eff3103e4229147a83c3d4e0e6b64f85e5bb4ab1"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:cost-per-task:codex-gpt-6-2-sol-reasoning-medium:1-1",
@@ -1190,7 +1190,7 @@
       "profileId": "openai-gpt-6-2-sol-medium",
       "rawName": "gpt-6.2-sol"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 1,
@@ -1222,7 +1222,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
+      "sha256:c7cfe226c8b3614e88a2ae01eff3103e4229147a83c3d4e0e6b64f85e5bb4ab1"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:cost-per-task:codex-gpt-6-2-sol-reasoning-xhigh:1-1",
@@ -1235,7 +1235,7 @@
       "profileId": "openai-gpt-6-2-sol-xhigh",
       "rawName": "gpt-6.2-sol"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 1,
@@ -1267,7 +1267,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
+      "sha256:c7cfe226c8b3614e88a2ae01eff3103e4229147a83c3d4e0e6b64f85e5bb4ab1"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:cost-per-task:codex-gpt-6-3-astra-reasoning-high:1-1",
@@ -1280,7 +1280,7 @@
       "profileId": "openai-gpt-6-3-astra-high",
       "rawName": "gpt-6.3-astra"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 1,
@@ -1312,7 +1312,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
+      "sha256:c7cfe226c8b3614e88a2ae01eff3103e4229147a83c3d4e0e6b64f85e5bb4ab1"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:cost-per-task:codex-gpt-6-3-astra-reasoning-low:1-1",
@@ -1325,7 +1325,7 @@
       "profileId": "openai-gpt-6-3-astra-low",
       "rawName": "gpt-6.3-astra"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 1,
@@ -1357,7 +1357,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
+      "sha256:c7cfe226c8b3614e88a2ae01eff3103e4229147a83c3d4e0e6b64f85e5bb4ab1"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:cost-per-task:codex-gpt-6-3-astra-reasoning-max:1-1",
@@ -1370,7 +1370,7 @@
       "profileId": "openai-gpt-6-3-astra-max",
       "rawName": "gpt-6.3-astra"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 1,
@@ -1402,7 +1402,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
+      "sha256:c7cfe226c8b3614e88a2ae01eff3103e4229147a83c3d4e0e6b64f85e5bb4ab1"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:cost-per-task:codex-gpt-6-3-astra-reasoning-medium:1-1",
@@ -1415,7 +1415,7 @@
       "profileId": "openai-gpt-6-3-astra-medium",
       "rawName": "gpt-6.3-astra"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 1,
@@ -1447,7 +1447,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
+      "sha256:c7cfe226c8b3614e88a2ae01eff3103e4229147a83c3d4e0e6b64f85e5bb4ab1"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:cost-per-task:codex-gpt-6-3-astra-reasoning-xhigh:1-1",
@@ -1460,7 +1460,7 @@
       "profileId": "openai-gpt-6-3-astra-xhigh",
       "rawName": "gpt-6.3-astra"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 1,
@@ -1492,7 +1492,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
+      "sha256:c7cfe226c8b3614e88a2ae01eff3103e4229147a83c3d4e0e6b64f85e5bb4ab1"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:cost-per-task:codex-gpt-6-astra-reasoning-high:1-1",
@@ -1505,7 +1505,7 @@
       "profileId": "openai-gpt-6-astra-high",
       "rawName": "gpt-6-astra"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 1,
@@ -1537,7 +1537,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
+      "sha256:c7cfe226c8b3614e88a2ae01eff3103e4229147a83c3d4e0e6b64f85e5bb4ab1"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:cost-per-task:codex-gpt-6-astra-reasoning-low:1-1",
@@ -1550,7 +1550,7 @@
       "profileId": "openai-gpt-6-astra-low",
       "rawName": "gpt-6-astra"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 1,
@@ -1582,7 +1582,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
+      "sha256:c7cfe226c8b3614e88a2ae01eff3103e4229147a83c3d4e0e6b64f85e5bb4ab1"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:cost-per-task:codex-gpt-6-astra-reasoning-max:1-1",
@@ -1595,7 +1595,7 @@
       "profileId": "openai-gpt-6-astra-max",
       "rawName": "gpt-6-astra"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 1,
@@ -1627,7 +1627,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
+      "sha256:c7cfe226c8b3614e88a2ae01eff3103e4229147a83c3d4e0e6b64f85e5bb4ab1"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:cost-per-task:codex-gpt-6-astra-reasoning-medium:1-1",
@@ -1640,7 +1640,7 @@
       "profileId": "openai-gpt-6-astra-medium",
       "rawName": "gpt-6-astra"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 1,
@@ -1672,7 +1672,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
+      "sha256:c7cfe226c8b3614e88a2ae01eff3103e4229147a83c3d4e0e6b64f85e5bb4ab1"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:cost-per-task:codex-gpt-6-astra-reasoning-xhigh:1-1",
@@ -1685,7 +1685,7 @@
       "profileId": "openai-gpt-6-astra-xhigh",
       "rawName": "gpt-6-astra"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 1,
@@ -1717,7 +1717,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
+      "sha256:c7cfe226c8b3614e88a2ae01eff3103e4229147a83c3d4e0e6b64f85e5bb4ab1"
     ],
     "exclusionReason": "multiple harnesses publish this profile; not reviewed",
     "id": "agents-last-exam:cost-per-task:codex-minimax-m3-1-flash-reasoning-max:1-1",
@@ -1730,7 +1730,7 @@
       "profileId": "minimax-minimax-m3-1-flash-max",
       "rawName": "minimax-m3-1-flash"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 1,
@@ -1762,7 +1762,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
+      "sha256:c7cfe226c8b3614e88a2ae01eff3103e4229147a83c3d4e0e6b64f85e5bb4ab1"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:cost-per-task:codex-qwen-4-reasoning-xhigh:1-1",
@@ -1775,7 +1775,7 @@
       "profileId": null,
       "rawName": "qwen-4"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 1,
@@ -1807,7 +1807,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
+      "sha256:c7cfe226c8b3614e88a2ae01eff3103e4229147a83c3d4e0e6b64f85e5bb4ab1"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:cost-per-task:kimi-code-kimi-3-1-pro-reasoning-max:1-1",
@@ -1820,7 +1820,7 @@
       "profileId": null,
       "rawName": "kimi-3.1-pro"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 1,
@@ -1852,7 +1852,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
+      "sha256:c7cfe226c8b3614e88a2ae01eff3103e4229147a83c3d4e0e6b64f85e5bb4ab1"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:cost-per-task:kimi-code-kimi-k3-reasoning-max:1-1",
@@ -1865,7 +1865,7 @@
       "profileId": "moonshot-kimi-k3-max",
       "rawName": "kimi-k3"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 1,
@@ -1897,7 +1897,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
+      "sha256:c7cfe226c8b3614e88a2ae01eff3103e4229147a83c3d4e0e6b64f85e5bb4ab1"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:cost-per-task:muse-code-muse-wonder-1-0-reasoning-high:1-1",
@@ -1910,7 +1910,7 @@
       "profileId": "meta-muse-wonder-high",
       "rawName": "muse-wonder-1.0"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 1,
@@ -1942,7 +1942,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
+      "sha256:c7cfe226c8b3614e88a2ae01eff3103e4229147a83c3d4e0e6b64f85e5bb4ab1"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:cost-per-task:openclaw-cli-deepseek-deepseek-v4-1-flash-1017-reasoning-high:1-1",
@@ -1955,7 +1955,7 @@
       "profileId": "deepseek-deepseek-v4-1-flash-1017-high",
       "rawName": "deepseek-deepseek-v4-1-flash-1017"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 1,
@@ -1987,7 +1987,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
+      "sha256:c7cfe226c8b3614e88a2ae01eff3103e4229147a83c3d4e0e6b64f85e5bb4ab1"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:cost-per-task:openclaw-cli-deepseek-deepseek-v4-1-flash-1017-reasoning-max:1-1",
@@ -2000,7 +2000,7 @@
       "profileId": "deepseek-deepseek-v4-1-flash-1017-max",
       "rawName": "deepseek-deepseek-v4-1-flash-1017"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 1,
@@ -2032,7 +2032,7 @@
     "costType": "AGENT_TASK",
     "evidenceIds": [
       "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
-      "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038"
+      "sha256:c7cfe226c8b3614e88a2ae01eff3103e4229147a83c3d4e0e6b64f85e5bb4ab1"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:cost-per-task:zcode-glm-5-3-reasoning-max:1-1",
@@ -2045,7 +2045,7 @@
       "profileId": null,
       "rawName": "glm-5.3"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": 1,
@@ -2076,8 +2076,8 @@
     "cost": 9.4,
     "costType": "AGENT_TASK",
     "evidenceIds": [
-      "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
-      "sha256:fc82d63debf5bcf1c45348e88fd7015b622c49e93b93d3ca74a52aca76ae0f83"
+      "sha256:a5fb9749ded4c7c8ecfb2fc2bafb8876f422da08a1369e53dee53db4cc49cc2a",
+      "sha256:53c62a2e8442ae7004327fa824c27882b24dc4ab990792b73f8995d493816703"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:cost-per-task:claude-code-claude-opus-5-6-reasoning-high:1-5",
@@ -2090,7 +2090,7 @@
       "profileId": "anthropic-claude-opus-5-6-high",
       "rawName": "Claude Opus 5.6"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -2103,7 +2103,7 @@
     },
     "provenance": {
       "cost": {
-        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "evidenceId": "sha256:a5fb9749ded4c7c8ecfb2fc2bafb8876f422da08a1369e53dee53db4cc49cc2a",
         "locator": "$[harness=\"claude_code\",model=\"Claude Opus 5.6\",harnessVariant=\"reasoning-high\"].avgCostUsd=9.4",
         "method": "EMBEDDED_JSON"
       }
@@ -2121,8 +2121,8 @@
     "cost": 28.66,
     "costType": "AGENT_TASK",
     "evidenceIds": [
-      "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
-      "sha256:fc82d63debf5bcf1c45348e88fd7015b622c49e93b93d3ca74a52aca76ae0f83"
+      "sha256:a5fb9749ded4c7c8ecfb2fc2bafb8876f422da08a1369e53dee53db4cc49cc2a",
+      "sha256:53c62a2e8442ae7004327fa824c27882b24dc4ab990792b73f8995d493816703"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:cost-per-task:claude-code-claude-opus-5-6-reasoning-max:1-5",
@@ -2135,7 +2135,7 @@
       "profileId": "anthropic-claude-opus-5-6-max",
       "rawName": "Claude Opus 5.6"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -2148,7 +2148,7 @@
     },
     "provenance": {
       "cost": {
-        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "evidenceId": "sha256:a5fb9749ded4c7c8ecfb2fc2bafb8876f422da08a1369e53dee53db4cc49cc2a",
         "locator": "$[harness=\"claude_code\",model=\"Claude Opus 5.6\",harnessVariant=\"reasoning-max\"].avgCostUsd=28.66",
         "method": "EMBEDDED_JSON"
       }
@@ -2163,24 +2163,69 @@
     "assumptionId": null,
     "benchmarkId": "agents-last-exam-1-5",
     "benchmarkVersion": "1.5",
-    "cost": 3.57,
+    "cost": 7.05,
     "costType": "AGENT_TASK",
     "evidenceIds": [
-      "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
-      "sha256:fc82d63debf5bcf1c45348e88fd7015b622c49e93b93d3ca74a52aca76ae0f83"
+      "sha256:a5fb9749ded4c7c8ecfb2fc2bafb8876f422da08a1369e53dee53db4cc49cc2a",
+      "sha256:53c62a2e8442ae7004327fa824c27882b24dc4ab990792b73f8995d493816703"
     ],
     "exclusionReason": null,
-    "id": "agents-last-exam:cost-per-task:claude-code-minimax-m4-reasoning-max:1-5",
+    "id": "agents-last-exam:cost-per-task:claude-code-claude-sonnet-5-6-reasoning-high:1-5",
     "inclusion": "INCLUDED",
     "inputPerMillionTokens": null,
     "metricId": "cost-per-task",
     "metricName": "Agents' Last Exam 1.5 cost per task",
     "model": {
-      "canonicalModelId": "minimax-minimax-m4",
-      "profileId": "minimax-minimax-m4-max",
-      "rawName": "MiniMax M4"
+      "canonicalModelId": "anthropic-claude-sonnet-5-6",
+      "profileId": "anthropic-claude-sonnet-5-6-high",
+      "rawName": "Claude Sonnet 5.6"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
+    "outputPerMillionTokens": null,
+    "profile": {
+      "attempts": null,
+      "contextWindowTokens": null,
+      "effort": "high",
+      "harness": "claude_code",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "cost": {
+        "evidenceId": "sha256:a5fb9749ded4c7c8ecfb2fc2bafb8876f422da08a1369e53dee53db4cc49cc2a",
+        "locator": "$[harness=\"claude_code\",model=\"Claude Sonnet 5.6\",harnessVariant=\"reasoning-high\"].avgCostUsd=7.05",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "schemaVersion": "cost-record-v1",
+    "sourceId": "agents-last-exam",
+    "sourcePublishedAt": null,
+    "sourceUrl": "https://agents-last-exam.org/leaderboard",
+    "unit": "USD_PER_TASK"
+  },
+  {
+    "assumptionId": null,
+    "benchmarkId": "agents-last-exam-1-5",
+    "benchmarkVersion": "1.5",
+    "cost": 18.36,
+    "costType": "AGENT_TASK",
+    "evidenceIds": [
+      "sha256:a5fb9749ded4c7c8ecfb2fc2bafb8876f422da08a1369e53dee53db4cc49cc2a",
+      "sha256:53c62a2e8442ae7004327fa824c27882b24dc4ab990792b73f8995d493816703"
+    ],
+    "exclusionReason": null,
+    "id": "agents-last-exam:cost-per-task:claude-code-claude-sonnet-5-6-reasoning-max:1-5",
+    "inclusion": "INCLUDED",
+    "inputPerMillionTokens": null,
+    "metricId": "cost-per-task",
+    "metricName": "Agents' Last Exam 1.5 cost per task",
+    "model": {
+      "canonicalModelId": "anthropic-claude-sonnet-5-6",
+      "profileId": "anthropic-claude-sonnet-5-6-max",
+      "rawName": "Claude Sonnet 5.6"
+    },
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -2193,8 +2238,53 @@
     },
     "provenance": {
       "cost": {
-        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
-        "locator": "$[harness=\"claude_code\",model=\"MiniMax M4\",harnessVariant=\"reasoning-max\"].avgCostUsd=3.57",
+        "evidenceId": "sha256:a5fb9749ded4c7c8ecfb2fc2bafb8876f422da08a1369e53dee53db4cc49cc2a",
+        "locator": "$[harness=\"claude_code\",model=\"Claude Sonnet 5.6\",harnessVariant=\"reasoning-max\"].avgCostUsd=18.36",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "schemaVersion": "cost-record-v1",
+    "sourceId": "agents-last-exam",
+    "sourcePublishedAt": null,
+    "sourceUrl": "https://agents-last-exam.org/leaderboard",
+    "unit": "USD_PER_TASK"
+  },
+  {
+    "assumptionId": null,
+    "benchmarkId": "agents-last-exam-1-5",
+    "benchmarkVersion": "1.5",
+    "cost": 3.91,
+    "costType": "AGENT_TASK",
+    "evidenceIds": [
+      "sha256:a5fb9749ded4c7c8ecfb2fc2bafb8876f422da08a1369e53dee53db4cc49cc2a",
+      "sha256:53c62a2e8442ae7004327fa824c27882b24dc4ab990792b73f8995d493816703"
+    ],
+    "exclusionReason": null,
+    "id": "agents-last-exam:cost-per-task:claude-code-minimax-m4-reasoning-max:1-5",
+    "inclusion": "INCLUDED",
+    "inputPerMillionTokens": null,
+    "metricId": "cost-per-task",
+    "metricName": "Agents' Last Exam 1.5 cost per task",
+    "model": {
+      "canonicalModelId": "minimax-minimax-m4",
+      "profileId": "minimax-minimax-m4-max",
+      "rawName": "MiniMax M4"
+    },
+    "observedAt": "2027-01-01T03:04:08.723Z",
+    "outputPerMillionTokens": null,
+    "profile": {
+      "attempts": null,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "claude_code",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "cost": {
+        "evidenceId": "sha256:a5fb9749ded4c7c8ecfb2fc2bafb8876f422da08a1369e53dee53db4cc49cc2a",
+        "locator": "$[harness=\"claude_code\",model=\"MiniMax M4\",harnessVariant=\"reasoning-max\"].avgCostUsd=3.91",
         "method": "EMBEDDED_JSON"
       }
     },
@@ -2211,8 +2301,8 @@
     "cost": 0.86,
     "costType": "AGENT_TASK",
     "evidenceIds": [
-      "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
-      "sha256:fc82d63debf5bcf1c45348e88fd7015b622c49e93b93d3ca74a52aca76ae0f83"
+      "sha256:a5fb9749ded4c7c8ecfb2fc2bafb8876f422da08a1369e53dee53db4cc49cc2a",
+      "sha256:53c62a2e8442ae7004327fa824c27882b24dc4ab990792b73f8995d493816703"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:cost-per-task:codex-deepseek-v4-1-flash-1214-reasoning-high:1-5",
@@ -2225,7 +2315,7 @@
       "profileId": "deepseek-deepseek-v4-1-flash-1214-high",
       "rawName": "DeepSeek V4.1 Flash (1214)"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -2238,7 +2328,7 @@
     },
     "provenance": {
       "cost": {
-        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "evidenceId": "sha256:a5fb9749ded4c7c8ecfb2fc2bafb8876f422da08a1369e53dee53db4cc49cc2a",
         "locator": "$[harness=\"codex\",model=\"DeepSeek V4.1 Flash (1214)\",harnessVariant=\"reasoning-high\"].avgCostUsd=0.86",
         "method": "EMBEDDED_JSON"
       }
@@ -2256,8 +2346,8 @@
     "cost": 5.46,
     "costType": "AGENT_TASK",
     "evidenceIds": [
-      "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
-      "sha256:fc82d63debf5bcf1c45348e88fd7015b622c49e93b93d3ca74a52aca76ae0f83"
+      "sha256:a5fb9749ded4c7c8ecfb2fc2bafb8876f422da08a1369e53dee53db4cc49cc2a",
+      "sha256:53c62a2e8442ae7004327fa824c27882b24dc4ab990792b73f8995d493816703"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:cost-per-task:codex-glm-5-3-reasoning-high:1-5",
@@ -2270,7 +2360,7 @@
       "profileId": null,
       "rawName": "GLM-5.3"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -2283,7 +2373,7 @@
     },
     "provenance": {
       "cost": {
-        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "evidenceId": "sha256:a5fb9749ded4c7c8ecfb2fc2bafb8876f422da08a1369e53dee53db4cc49cc2a",
         "locator": "$[harness=\"codex\",model=\"GLM-5.3\",harnessVariant=\"reasoning-high\"].avgCostUsd=5.46",
         "method": "EMBEDDED_JSON"
       }
@@ -2301,8 +2391,8 @@
     "cost": 3.28,
     "costType": "AGENT_TASK",
     "evidenceIds": [
-      "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
-      "sha256:fc82d63debf5bcf1c45348e88fd7015b622c49e93b93d3ca74a52aca76ae0f83"
+      "sha256:a5fb9749ded4c7c8ecfb2fc2bafb8876f422da08a1369e53dee53db4cc49cc2a",
+      "sha256:53c62a2e8442ae7004327fa824c27882b24dc4ab990792b73f8995d493816703"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:cost-per-task:codex-gpt-6-2-sol-reasoning-high:1-5",
@@ -2315,7 +2405,7 @@
       "profileId": "openai-gpt-6-2-sol-high",
       "rawName": "GPT-6.2 Sol"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -2328,7 +2418,7 @@
     },
     "provenance": {
       "cost": {
-        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "evidenceId": "sha256:a5fb9749ded4c7c8ecfb2fc2bafb8876f422da08a1369e53dee53db4cc49cc2a",
         "locator": "$[harness=\"codex\",model=\"GPT-6.2 Sol\",harnessVariant=\"reasoning-high\"].avgCostUsd=3.28",
         "method": "EMBEDDED_JSON"
       }
@@ -2346,8 +2436,8 @@
     "cost": 0.7,
     "costType": "AGENT_TASK",
     "evidenceIds": [
-      "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
-      "sha256:fc82d63debf5bcf1c45348e88fd7015b622c49e93b93d3ca74a52aca76ae0f83"
+      "sha256:a5fb9749ded4c7c8ecfb2fc2bafb8876f422da08a1369e53dee53db4cc49cc2a",
+      "sha256:53c62a2e8442ae7004327fa824c27882b24dc4ab990792b73f8995d493816703"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:cost-per-task:codex-gpt-6-2-sol-reasoning-low:1-5",
@@ -2360,7 +2450,7 @@
       "profileId": "openai-gpt-6-2-sol-low",
       "rawName": "GPT-6.2 Sol"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -2373,7 +2463,7 @@
     },
     "provenance": {
       "cost": {
-        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "evidenceId": "sha256:a5fb9749ded4c7c8ecfb2fc2bafb8876f422da08a1369e53dee53db4cc49cc2a",
         "locator": "$[harness=\"codex\",model=\"GPT-6.2 Sol\",harnessVariant=\"reasoning-low\"].avgCostUsd=0.7",
         "method": "EMBEDDED_JSON"
       }
@@ -2391,8 +2481,8 @@
     "cost": 5.29,
     "costType": "AGENT_TASK",
     "evidenceIds": [
-      "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
-      "sha256:fc82d63debf5bcf1c45348e88fd7015b622c49e93b93d3ca74a52aca76ae0f83"
+      "sha256:a5fb9749ded4c7c8ecfb2fc2bafb8876f422da08a1369e53dee53db4cc49cc2a",
+      "sha256:53c62a2e8442ae7004327fa824c27882b24dc4ab990792b73f8995d493816703"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:cost-per-task:codex-gpt-6-2-sol-reasoning-max:1-5",
@@ -2405,7 +2495,7 @@
       "profileId": "openai-gpt-6-2-sol-max",
       "rawName": "GPT-6.2 Sol"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -2418,7 +2508,7 @@
     },
     "provenance": {
       "cost": {
-        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "evidenceId": "sha256:a5fb9749ded4c7c8ecfb2fc2bafb8876f422da08a1369e53dee53db4cc49cc2a",
         "locator": "$[harness=\"codex\",model=\"GPT-6.2 Sol\",harnessVariant=\"reasoning-max\"].avgCostUsd=5.29",
         "method": "EMBEDDED_JSON"
       }
@@ -2436,8 +2526,8 @@
     "cost": 2.45,
     "costType": "AGENT_TASK",
     "evidenceIds": [
-      "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
-      "sha256:fc82d63debf5bcf1c45348e88fd7015b622c49e93b93d3ca74a52aca76ae0f83"
+      "sha256:a5fb9749ded4c7c8ecfb2fc2bafb8876f422da08a1369e53dee53db4cc49cc2a",
+      "sha256:53c62a2e8442ae7004327fa824c27882b24dc4ab990792b73f8995d493816703"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:cost-per-task:codex-gpt-6-2-sol-reasoning-medium:1-5",
@@ -2450,7 +2540,7 @@
       "profileId": "openai-gpt-6-2-sol-medium",
       "rawName": "GPT-6.2 Sol"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -2463,7 +2553,7 @@
     },
     "provenance": {
       "cost": {
-        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "evidenceId": "sha256:a5fb9749ded4c7c8ecfb2fc2bafb8876f422da08a1369e53dee53db4cc49cc2a",
         "locator": "$[harness=\"codex\",model=\"GPT-6.2 Sol\",harnessVariant=\"reasoning-medium\"].avgCostUsd=2.45",
         "method": "EMBEDDED_JSON"
       }
@@ -2481,8 +2571,8 @@
     "cost": 3.8,
     "costType": "AGENT_TASK",
     "evidenceIds": [
-      "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
-      "sha256:fc82d63debf5bcf1c45348e88fd7015b622c49e93b93d3ca74a52aca76ae0f83"
+      "sha256:a5fb9749ded4c7c8ecfb2fc2bafb8876f422da08a1369e53dee53db4cc49cc2a",
+      "sha256:53c62a2e8442ae7004327fa824c27882b24dc4ab990792b73f8995d493816703"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:cost-per-task:codex-gpt-6-2-sol-reasoning-xhigh:1-5",
@@ -2495,7 +2585,7 @@
       "profileId": "openai-gpt-6-2-sol-xhigh",
       "rawName": "GPT-6.2 Sol"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -2508,7 +2598,7 @@
     },
     "provenance": {
       "cost": {
-        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "evidenceId": "sha256:a5fb9749ded4c7c8ecfb2fc2bafb8876f422da08a1369e53dee53db4cc49cc2a",
         "locator": "$[harness=\"codex\",model=\"GPT-6.2 Sol\",harnessVariant=\"reasoning-xhigh\"].avgCostUsd=3.8",
         "method": "EMBEDDED_JSON"
       }
@@ -2526,8 +2616,8 @@
     "cost": 8.98,
     "costType": "AGENT_TASK",
     "evidenceIds": [
-      "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
-      "sha256:fc82d63debf5bcf1c45348e88fd7015b622c49e93b93d3ca74a52aca76ae0f83"
+      "sha256:a5fb9749ded4c7c8ecfb2fc2bafb8876f422da08a1369e53dee53db4cc49cc2a",
+      "sha256:53c62a2e8442ae7004327fa824c27882b24dc4ab990792b73f8995d493816703"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:cost-per-task:codex-gpt-6-3-astra-reasoning-high:1-5",
@@ -2540,7 +2630,7 @@
       "profileId": "openai-gpt-6-3-astra-high",
       "rawName": "GPT-6.3 Astra"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -2553,7 +2643,7 @@
     },
     "provenance": {
       "cost": {
-        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "evidenceId": "sha256:a5fb9749ded4c7c8ecfb2fc2bafb8876f422da08a1369e53dee53db4cc49cc2a",
         "locator": "$[harness=\"codex\",model=\"GPT-6.3 Astra\",harnessVariant=\"reasoning-high\"].avgCostUsd=8.98",
         "method": "EMBEDDED_JSON"
       }
@@ -2571,8 +2661,8 @@
     "cost": 1.13,
     "costType": "AGENT_TASK",
     "evidenceIds": [
-      "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
-      "sha256:fc82d63debf5bcf1c45348e88fd7015b622c49e93b93d3ca74a52aca76ae0f83"
+      "sha256:a5fb9749ded4c7c8ecfb2fc2bafb8876f422da08a1369e53dee53db4cc49cc2a",
+      "sha256:53c62a2e8442ae7004327fa824c27882b24dc4ab990792b73f8995d493816703"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:cost-per-task:codex-gpt-6-3-astra-reasoning-low:1-5",
@@ -2585,7 +2675,7 @@
       "profileId": "openai-gpt-6-3-astra-low",
       "rawName": "GPT-6.3 Astra"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -2598,7 +2688,7 @@
     },
     "provenance": {
       "cost": {
-        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "evidenceId": "sha256:a5fb9749ded4c7c8ecfb2fc2bafb8876f422da08a1369e53dee53db4cc49cc2a",
         "locator": "$[harness=\"codex\",model=\"GPT-6.3 Astra\",harnessVariant=\"reasoning-low\"].avgCostUsd=1.13",
         "method": "EMBEDDED_JSON"
       }
@@ -2616,8 +2706,8 @@
     "cost": 16.29,
     "costType": "AGENT_TASK",
     "evidenceIds": [
-      "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
-      "sha256:fc82d63debf5bcf1c45348e88fd7015b622c49e93b93d3ca74a52aca76ae0f83"
+      "sha256:a5fb9749ded4c7c8ecfb2fc2bafb8876f422da08a1369e53dee53db4cc49cc2a",
+      "sha256:53c62a2e8442ae7004327fa824c27882b24dc4ab990792b73f8995d493816703"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:cost-per-task:codex-gpt-6-3-astra-reasoning-max:1-5",
@@ -2630,7 +2720,7 @@
       "profileId": "openai-gpt-6-3-astra-max",
       "rawName": "GPT-6.3 Astra"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -2643,7 +2733,7 @@
     },
     "provenance": {
       "cost": {
-        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "evidenceId": "sha256:a5fb9749ded4c7c8ecfb2fc2bafb8876f422da08a1369e53dee53db4cc49cc2a",
         "locator": "$[harness=\"codex\",model=\"GPT-6.3 Astra\",harnessVariant=\"reasoning-max\"].avgCostUsd=16.29",
         "method": "EMBEDDED_JSON"
       }
@@ -2661,8 +2751,8 @@
     "cost": 5.8,
     "costType": "AGENT_TASK",
     "evidenceIds": [
-      "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
-      "sha256:fc82d63debf5bcf1c45348e88fd7015b622c49e93b93d3ca74a52aca76ae0f83"
+      "sha256:a5fb9749ded4c7c8ecfb2fc2bafb8876f422da08a1369e53dee53db4cc49cc2a",
+      "sha256:53c62a2e8442ae7004327fa824c27882b24dc4ab990792b73f8995d493816703"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:cost-per-task:codex-gpt-6-3-astra-reasoning-medium:1-5",
@@ -2675,7 +2765,7 @@
       "profileId": "openai-gpt-6-3-astra-medium",
       "rawName": "GPT-6.3 Astra"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -2688,7 +2778,7 @@
     },
     "provenance": {
       "cost": {
-        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "evidenceId": "sha256:a5fb9749ded4c7c8ecfb2fc2bafb8876f422da08a1369e53dee53db4cc49cc2a",
         "locator": "$[harness=\"codex\",model=\"GPT-6.3 Astra\",harnessVariant=\"reasoning-medium\"].avgCostUsd=5.8",
         "method": "EMBEDDED_JSON"
       }
@@ -2706,8 +2796,8 @@
     "cost": 10.91,
     "costType": "AGENT_TASK",
     "evidenceIds": [
-      "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
-      "sha256:fc82d63debf5bcf1c45348e88fd7015b622c49e93b93d3ca74a52aca76ae0f83"
+      "sha256:a5fb9749ded4c7c8ecfb2fc2bafb8876f422da08a1369e53dee53db4cc49cc2a",
+      "sha256:53c62a2e8442ae7004327fa824c27882b24dc4ab990792b73f8995d493816703"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:cost-per-task:codex-gpt-6-3-astra-reasoning-xhigh:1-5",
@@ -2720,7 +2810,7 @@
       "profileId": "openai-gpt-6-3-astra-xhigh",
       "rawName": "GPT-6.3 Astra"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -2733,8 +2823,53 @@
     },
     "provenance": {
       "cost": {
-        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "evidenceId": "sha256:a5fb9749ded4c7c8ecfb2fc2bafb8876f422da08a1369e53dee53db4cc49cc2a",
         "locator": "$[harness=\"codex\",model=\"GPT-6.3 Astra\",harnessVariant=\"reasoning-xhigh\"].avgCostUsd=10.91",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "schemaVersion": "cost-record-v1",
+    "sourceId": "agents-last-exam",
+    "sourcePublishedAt": null,
+    "sourceUrl": "https://agents-last-exam.org/leaderboard",
+    "unit": "USD_PER_TASK"
+  },
+  {
+    "assumptionId": null,
+    "benchmarkId": "agents-last-exam-1-5",
+    "benchmarkVersion": "1.5",
+    "cost": 0.22,
+    "costType": "AGENT_TASK",
+    "evidenceIds": [
+      "sha256:a5fb9749ded4c7c8ecfb2fc2bafb8876f422da08a1369e53dee53db4cc49cc2a",
+      "sha256:53c62a2e8442ae7004327fa824c27882b24dc4ab990792b73f8995d493816703"
+    ],
+    "exclusionReason": null,
+    "id": "agents-last-exam:cost-per-task:codex-hy4-1-flash-reasoning-high:1-5",
+    "inclusion": "INCLUDED",
+    "inputPerMillionTokens": null,
+    "metricId": "cost-per-task",
+    "metricName": "Agents' Last Exam 1.5 cost per task",
+    "model": {
+      "canonicalModelId": "tencent-hy4-1-flash",
+      "profileId": "tencent-hy4-1-flash-high",
+      "rawName": "Hy4.1 flash"
+    },
+    "observedAt": "2027-01-01T03:04:08.723Z",
+    "outputPerMillionTokens": null,
+    "profile": {
+      "attempts": null,
+      "contextWindowTokens": null,
+      "effort": "high",
+      "harness": "codex",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "cost": {
+        "evidenceId": "sha256:a5fb9749ded4c7c8ecfb2fc2bafb8876f422da08a1369e53dee53db4cc49cc2a",
+        "locator": "$[harness=\"codex\",model=\"Hy4.1 flash\",harnessVariant=\"reasoning-high\"].avgCostUsd=0.22",
         "method": "EMBEDDED_JSON"
       }
     },
@@ -2751,8 +2886,8 @@
     "cost": 9.23,
     "costType": "AGENT_TASK",
     "evidenceIds": [
-      "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
-      "sha256:fc82d63debf5bcf1c45348e88fd7015b622c49e93b93d3ca74a52aca76ae0f83"
+      "sha256:a5fb9749ded4c7c8ecfb2fc2bafb8876f422da08a1369e53dee53db4cc49cc2a",
+      "sha256:53c62a2e8442ae7004327fa824c27882b24dc4ab990792b73f8995d493816703"
     ],
     "exclusionReason": null,
     "id": "agents-last-exam:cost-per-task:kimi-code-kimi-k3-1-pro-reasoning-high:1-5",
@@ -2765,7 +2900,7 @@
       "profileId": "moonshot-kimi-k3-1-pro-high",
       "rawName": "Kimi K3.1 Pro"
     },
-    "observedAt": "2026-12-31T14:30:47.649Z",
+    "observedAt": "2027-01-01T03:04:08.723Z",
     "outputPerMillionTokens": null,
     "profile": {
       "attempts": null,
@@ -2778,7 +2913,7 @@
     },
     "provenance": {
       "cost": {
-        "evidenceId": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+        "evidenceId": "sha256:a5fb9749ded4c7c8ecfb2fc2bafb8876f422da08a1369e53dee53db4cc49cc2a",
         "locator": "$[harness=\"kimi_code\",model=\"Kimi K3.1 Pro\",harnessVariant=\"reasoning-high\"].avgCostUsd=9.23",
         "method": "EMBEDDED_JSON"
       }

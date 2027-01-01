@@ -21,9 +21,9 @@
     "v1.5 pass90": "provenance only (diagnostic)",
     "v1.5 score": "rawScore and normalizedScore (× 100)"
   },
-  "lastVerifiedAt": "2026-12-31T14:30:47.649Z",
+  "lastVerifiedAt": "2027-01-01T03:04:08.723Z",
   "notes": [
-    "ALE v1.5, the current board since 2026-12-30: 17 scored rows. The organizer states v1.1 and v1.5 scores are not comparable, so v1.5 is agents-last-exam-1-5 and the archived v1.1 board keeps agents-last-exam.",
+    "ALE v1.5, the current board since 2026-12-30: 20 scored rows. The organizer states v1.1 and v1.5 scores are not comparable, so v1.5 is agents-last-exam-1-5 and the archived v1.1 board keeps agents-last-exam.",
     "ALE v1.1; 46 rows; results updated 2026-12-17T01:14:34.563091Z; list cost rates as of 2026-11-17; task definitions commit 2e91edd3cd26baa35a38127c90c8e5241dfbe62f.",
     "Organizer: UC Berkeley RDI. Who executes each run (organizer or vendor submission) is not stated by the board or the repository README: unknown.",
     "The page is a client shell; its leaderboard bundle is discovered from the HTML and must fetch the versioned endpoint. Deployment hashes are never hard-coded.",
@@ -37,7 +37,7 @@
   "sourceId": "agents-last-exam",
   "targetUrls": [
     "https://agents-last-exam.org/leaderboard",
-    "https://agents-last-exam.org/_next/static/chunks/app/leaderboard/page-2729d206b08131fb.js",
+    "https://agents-last-exam.org/_next/static/chunks/app/leaderboard/page-97f4d184967e694a.js",
     "https://agents-last-exam.org/leaderboard/v1.1",
     "https://agents-last-exam.org/_next/static/chunks/app/leaderboard/v1.1/page-3d50b971f864b9d1.js",
     "https://agents-last-exam.org/api/demo/leaderboard/v1.1"

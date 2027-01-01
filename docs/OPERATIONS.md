@@ -277,7 +277,7 @@ pnpm --filter @llm-bench/acquisition materialize:vendor-releases -- --openai-cap
 
 上述 AA、LiveBench、DeepSWE、Frontier Code 四個命令必須先核對渲染後頁面的可見母體數，並把實測值傳入。Artificial Analysis 的命令會組合 evaluation RSC、`/models` 與現役 profile 的
 `/models/<slug>` detail payload；`ARTIFICIAL_ANALYSIS_API_KEY` 僅從 gitignored
-`.env.local` 讀取，官方 API 失效時記錄 warning，不阻斷頁面管道。現役 profile 原本只從圖表選單與 evaluation 清單找出；2026-12-19 發現有些模型只出現在每個 `/models/<slug>` 頁內嵌的 `releases` 清單（例如 Command A+、Mistral 5 Nano、Tencent Hy4 Flash，都有 Intelligence Index 卻一列都沒抓到），因此 `releases` 中有數值 Intelligence Index、未刪除且發布日不早於 2025-08-17 的模型，也會抓取其 detail 頁與各檔位頁。沒有 Index 的模型不抓。
+`.env.local` 讀取，官方 API 失效時記錄 warning，不阻斷頁面管道。現役 profile 原本只從圖表選單與 evaluation 清單找出；2026-12-19 發現有些模型只出現在每個 `/models/<slug>` 頁內嵌的 `releases` 清單（例如 Command A+、Mistral 5 Nano、Tencent Hy4 Flash，都有 Intelligence Index 卻一列都沒抓到），因此 `releases` 中有數值 Intelligence Index、未刪除且發布日不早於 2025-08-17 的模型，也會抓取其 detail 頁與各檔位頁。沒有 Index 的模型不抓。模型頁連線失敗時自動重試兩次；網站回 404 或 410 只在 validation report 記警告，其他失敗會中止刷新，避免該模型的成績無聲消失（2027-01-01 曾因逾時漏掉 Claude Opus 4.8 全部 13 列）。
 
 AA Decision Index（2026-12-16 起）：同一命令另擷取 `/evaluations/artificial-analysis-decision-index` 與六個組成評測頁，讀取頁面 payload 的 `contestants` 陣列。`--visual-decision-model-count` 是渲染後 Decision Index 頁 Models 選單「N of M models」中的 M（decision model 總數，語言模型不計入）；腳本比對 index 頁 `kind` 為 `decisionModel` 的 contestants 數，不符即停止。每項組成成績取自該評測自己的頁面，並與 index 頁同一欄位逐值核對，結果寫入 validation report 的「Decision Index and decision evaluations」一節（含未解析身分的名稱）。語言模型依名稱與 effort 後綴解析；decision model 只做名稱完全相同的對應，不帶 effort，例如「GPT-6 Luna (Decisions)」不會對到 GPT-6 Luna。未解析的名稱由使用者以官方證據登記，不阻斷匯入。
 

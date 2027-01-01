@@ -1,6 +1,6 @@
 {
   "catalog": null,
-  "checkedAt": "2026-12-31T14:13:46.448Z",
+  "checkedAt": "2027-01-01T02:57:38.910Z",
   "evidence": null,
   "schemaVersion": "source-monitor-state-v1",
   "snapshot": {
@@ -54,7 +54,7 @@
         "versions": ["v1.1"]
       }
     ],
-    "observedAt": "2026-12-31T14:13:45.324Z",
+    "observedAt": "2027-01-01T02:57:38.275Z",
     "sourceId": "aa-deeprsi"
   }
 }

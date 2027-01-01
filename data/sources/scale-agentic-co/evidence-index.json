@@ -1,9 +1,9 @@
 [
   {
-    "artifactPath": "artifacts/sha256/19/19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079.html",
-    "byteLength": 99078,
+    "artifactPath": "artifacts/sha256/7e/7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3.html",
+    "byteLength": 103030,
     "finalUrl": "https://labs.scale.com/leaderboard/agentic-co",
-    "id": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+    "id": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
     "mediaType": "text/html",
     "metadata": {
       "captureScope": "complete HTML with Next RSC leaderboard entries",
@@ -41,8 +41,16 @@
           "model": "Kimi K3.1 Pro (OpenCode) max"
         },
         {
+          "confidenceInterval_upper": 2.43,
+          "model": "Mistral 5 Flash (Mistral Vibe)"
+        },
+        {
           "confidenceInterval_upper": 1.5,
           "model": "Ergo 1.0 (OpenCode) max"
+        },
+        {
+          "confidenceInterval_upper": 1.21,
+          "model": "Mistral 5 Nano (Mistral Vibe)"
         },
         {
           "confidenceInterval_upper": 0.9,
@@ -77,14 +85,14 @@
           "model": "Nemotron 3.5 Super VL (OpenCode) max"
         }
       ],
-      "materializedRows": 17,
-      "renderedRows": 17
+      "materializedRows": 19,
+      "renderedRows": 19
     },
     "method": "NEXT_RSC",
     "requestUrl": "https://labs.scale.com/leaderboard/agentic-co",
-    "retrievedAt": "2026-12-31T14:13:35.548Z",
+    "retrievedAt": "2027-01-01T02:57:17.082Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:19ec29f94a65dfb6e9129f993781a9a9a5560a11d82181ab9325f29a4bf8b079",
+    "sha256": "sha256:7ebb346113a07b96e9cc31ada7869d5d4c014665a386427f9b4fd45b8db849f3",
     "sourceId": "scale-agentic-co"
   }
 ]

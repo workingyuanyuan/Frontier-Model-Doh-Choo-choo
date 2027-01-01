@@ -43,6 +43,7 @@ import {
 } from './artificial-analysis-decision.js';
 import { writeContentAddressedArtifact } from './index.js';
 import {
+  captureAllPages,
   captureArtifact,
   readBaselineSnapshot,
   readJson,
@@ -120,56 +121,47 @@ const captureDetailPages = async (
   const warnings: string[] = [];
   const variantSlugs = new Set<string>();
   const releaseSlugs = new Set<string>();
-  for (let index = 0; index < slugs.length; index += DETAIL_CONCURRENCY) {
-    const batch = slugs.slice(index, index + DETAIL_CONCURRENCY);
-    const results = await Promise.allSettled(
-      batch.map(async (slug) => {
-        const sourceUrl = `${MODELS_URL}/${encodeURIComponent(slug)}`;
-        const result = await capture(root, sourceUrl, retrievedAt, 'NEXT_RSC', {
-          captureScope: 'complete model detail response',
-          kind: 'model-detail',
-          slug,
-        });
-        return {
-          record: result.record,
-          rows: parseRows(result),
-          variantSlugs: extractArtificialAnalysisVariantSlugs(result.body),
-          releaseSlugs: extractArtificialAnalysisIndexedReleaseSlugs(
-            result.body,
-          ),
-          sourceUrl,
-          slug,
-        };
-      }),
-    );
-    for (const [offset, result] of results.entries()) {
-      const slug = batch[offset]!;
-      if (result.status === 'rejected') {
-        if (
-          result.reason instanceof AcquisitionLimitError ||
-          result.reason instanceof EvidencePersistenceError
-        )
-          throw result.reason;
-        warnings.push(`Model detail ${slug} failed: ${String(result.reason)}`);
-        continue;
-      }
-      records.push(result.value.record);
-      for (const variant of result.value.variantSlugs)
-        variantSlugs.add(variant);
-      for (const release of result.value.releaseSlugs)
-        releaseSlugs.add(release);
-      pages.push({
+  const { values, missing } = await captureAllPages(
+    slugs,
+    {
+      concurrency: DETAIL_CONCURRENCY,
+      isFatal: (reason) =>
+        reason instanceof AcquisitionLimitError ||
+        reason instanceof EvidencePersistenceError,
+      onBatch: (done, total) =>
+        console.log(`Captured model details ${done}/${total}`),
+    },
+    async (slug) => {
+      const sourceUrl = `${MODELS_URL}/${encodeURIComponent(slug)}`;
+      const result = await capture(root, sourceUrl, retrievedAt, 'NEXT_RSC', {
+        captureScope: 'complete model detail response',
         kind: 'model-detail',
-        slug: result.value.slug,
-        sourceUrl: result.value.sourceUrl,
-        evidenceId: result.value.record.id,
-        retrievedAt,
-        rows: result.value.rows,
+        slug,
       });
-    }
-    console.log(
-      `Captured model details ${Math.min(index + DETAIL_CONCURRENCY, slugs.length)}/${slugs.length}`,
-    );
+      return {
+        record: result.record,
+        rows: parseRows(result),
+        variantSlugs: extractArtificialAnalysisVariantSlugs(result.body),
+        releaseSlugs: extractArtificialAnalysisIndexedReleaseSlugs(result.body),
+        sourceUrl,
+        slug,
+      };
+    },
+  );
+  for (const { item, reason } of missing)
+    warnings.push(`Model detail ${item} failed: ${reason}`);
+  for (const value of values) {
+    records.push(value.record);
+    for (const variant of value.variantSlugs) variantSlugs.add(variant);
+    for (const release of value.releaseSlugs) releaseSlugs.add(release);
+    pages.push({
+      kind: 'model-detail',
+      slug: value.slug,
+      sourceUrl: value.sourceUrl,
+      evidenceId: value.record.id,
+      retrievedAt,
+      rows: value.rows,
+    });
   }
   return {
     pages,

@@ -1,6 +1,6 @@
 {
   "catalog": null,
-  "checkedAt": "2026-12-31T14:13:17.505Z",
+  "checkedAt": "2027-01-01T02:56:11.707Z",
   "evidence": null,
   "schemaVersion": "source-monitor-state-v1",
   "snapshot": {
@@ -8,7 +8,7 @@
       {
         "id": "frontier-swe-v2",
         "includedRetainedRows": 0,
-        "includedRows": 29,
+        "includedRows": 30,
         "metrics": ["mean-at-5:percent:true"],
         "models": [
           "alibaba-qwen3-8-max",
@@ -36,6 +36,7 @@
           "thinking-machines-inkling-2-small",
           "xai-grok-4-6",
           "xai-grok-4-7",
+          "xai-grok-5-beta",
           "zai-glm-5-3-flash"
         ],
         "profiles": [
@@ -60,6 +61,7 @@
           "[\"Gemini Helium\",null,null,\"proximus\",null,null,5,null]",
           "[\"Grok 4.6\",null,null,\"proximus\",null,null,5,null]",
           "[\"Grok 4.7\",null,null,\"proximus\",null,null,5,null]",
+          "[\"Grok 5\",null,null,\"proximus\",null,null,5,null]",
           "[\"Inkling 2 Small\",null,null,\"proximus\",null,null,5,null]",
           "[\"Inkling\",null,null,\"proximus\",null,null,5,null]",
           "[\"Kimi K3\",null,null,\"proximus\",null,null,5,null]",
@@ -91,6 +93,7 @@
           "Gemini Helium",
           "Grok 4.6",
           "Grok 4.7",
+          "Grok 5",
           "Inkling",
           "Inkling 2 Small",
           "Kimi K3",
@@ -100,12 +103,12 @@
           "Qwen3.8-Max",
           "Qwen3.8-Max-0902"
         ],
-        "rows": 29,
+        "rows": 30,
         "sourceUrls": ["https://www.frontierswe.com/"],
         "versions": ["2"]
       }
     ],
-    "observedAt": "2026-12-31T14:13:13.771Z",
+    "observedAt": "2027-01-01T02:56:03.520Z",
     "sourceId": "frontier-swe"
   }
 }

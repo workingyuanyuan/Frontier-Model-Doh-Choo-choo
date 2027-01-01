@@ -15,7 +15,7 @@
     },
     "method": "DOM",
     "requestUrl": "https://livebench.ai/",
-    "retrievedAt": "2026-12-31T14:22:45.406Z",
+    "retrievedAt": "2027-01-01T02:55:33.320Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:d370a476ffd1606b247d6d8ea13ced69b1a7785f4621b5e2a50f12fd4c2a297e",
     "sourceId": "livebench"
@@ -31,7 +31,7 @@
     },
     "method": "EXPORT",
     "requestUrl": "https://livebench.ai/data/20261216/categories.json?v=1798604896",
-    "retrievedAt": "2026-12-31T14:22:45.406Z",
+    "retrievedAt": "2027-01-01T02:55:33.320Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:b5366a69719445fa91e970de6f248c666115bbc5d8b8d134f33bb5fcc399a7ce",
     "sourceId": "livebench"
@@ -48,7 +48,7 @@
     },
     "method": "EXPORT",
     "requestUrl": "https://livebench.ai/data/20261216/cost.csv?v=1798604896",
-    "retrievedAt": "2026-12-31T14:22:45.406Z",
+    "retrievedAt": "2027-01-01T02:55:33.320Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:f098c57fda28cddb0d185448e8a81e4b7748b468e2fda17277ff3d8ba0f40e0b",
     "sourceId": "livebench"
@@ -65,7 +65,7 @@
     },
     "method": "EXPORT",
     "requestUrl": "https://livebench.ai/data/20261216/table.csv?v=1798604896",
-    "retrievedAt": "2026-12-31T14:22:45.406Z",
+    "retrievedAt": "2027-01-01T02:55:33.320Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:6bcfcb0b18b2a483e0d251be9cde38a3bed56a2236487eca8d43f0b47cfb8e93",
     "sourceId": "livebench"
@@ -83,7 +83,7 @@
     },
     "method": "API_RESPONSE",
     "requestUrl": "https://livebench.ai/static/js/main.588c6e20.js",
-    "retrievedAt": "2026-12-31T14:22:45.406Z",
+    "retrievedAt": "2027-01-01T02:55:33.320Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:2049c2604ac6f7e162e97800550ffcc788eb24ba43dcf241074efd5561af41ca",
     "sourceId": "livebench"
@@ -99,7 +99,7 @@
     },
     "method": "EXPORT",
     "requestUrl": "https://livebench.ai/v1/categories_2026_06_25.json?v=1798604896",
-    "retrievedAt": "2026-12-31T14:22:45.406Z",
+    "retrievedAt": "2027-01-01T02:55:33.320Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:dad300ad18655b69db720e1b88fc5a5eac06c5b2f0e52c2bf50f10ff057674f3",
     "sourceId": "livebench"
@@ -116,7 +116,7 @@
     },
     "method": "EXPORT",
     "requestUrl": "https://livebench.ai/v1/cost_2026_06_25.csv?v=1798604896",
-    "retrievedAt": "2026-12-31T14:22:45.406Z",
+    "retrievedAt": "2027-01-01T02:55:33.320Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:c4227b553186ade582022ea19d04b91b75b577cccadb88f6e00857a27eeb84b8",
     "sourceId": "livebench"
@@ -139,7 +139,7 @@
     },
     "method": "EXPORT",
     "requestUrl": "https://livebench.ai/v1/table_2026_06_25.csv?v=1798604896",
-    "retrievedAt": "2026-12-31T14:22:45.406Z",
+    "retrievedAt": "2027-01-01T02:55:33.320Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:09d810986777c92b75b40a58a1829e0318e34cb5693ecae970b3145852271ba7",
     "sourceId": "livebench"

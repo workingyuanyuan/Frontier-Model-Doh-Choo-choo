@@ -58,9 +58,9 @@ LiveBench now publishes two generations. Release 2026-12-16 (LiveBench 2.0) supp
 
 | Check | Previous | Refreshed | Delta |
 |---|---:|---:|---:|
-| Raw model profiles | 107 | 108 | +1 |
-| Candidate results | 543 | 550 | +7 |
-| Materialized costs | 188 | 190 | +2 |
+| Raw model profiles | 108 | 108 | +0 |
+| Candidate results | 550 | 550 | +0 |
+| Materialized costs | 190 | 190 | +0 |
 
 Previous content-addressed artifacts remain preserved; this report compares the prior tracked snapshot with the refreshed snapshot.
 

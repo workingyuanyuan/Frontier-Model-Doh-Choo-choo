@@ -1,18 +1,18 @@
 [
   {
-    "artifactPath": "artifacts/sha256/db/db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb.js",
-    "byteLength": 9986,
-    "finalUrl": "https://agents-last-exam.org/_next/static/chunks/app/leaderboard/page-2729d206b08131fb.js",
-    "id": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+    "artifactPath": "artifacts/sha256/a5/a5fb9749ded4c7c8ecfb2fc2bafb8876f422da08a1369e53dee53db4cc49cc2a.js",
+    "byteLength": 10237,
+    "finalUrl": "https://agents-last-exam.org/_next/static/chunks/app/leaderboard/page-97f4d184967e694a.js",
+    "id": "sha256:a5fb9749ded4c7c8ecfb2fc2bafb8876f422da08a1369e53dee53db4cc49cc2a",
     "mediaType": "text/javascript",
     "metadata": {
       "captureScope": "v1.5 leaderboard rows"
     },
     "method": "EMBEDDED_JSON",
-    "requestUrl": "https://agents-last-exam.org/_next/static/chunks/app/leaderboard/page-2729d206b08131fb.js",
-    "retrievedAt": "2026-12-31T14:30:47.649Z",
+    "requestUrl": "https://agents-last-exam.org/_next/static/chunks/app/leaderboard/page-97f4d184967e694a.js",
+    "retrievedAt": "2027-01-01T03:04:08.723Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:db072d6d296fa6f345028f36f816b460e7ca63971b4970d55e7b36da945dd9bb",
+    "sha256": "sha256:a5fb9749ded4c7c8ecfb2fc2bafb8876f422da08a1369e53dee53db4cc49cc2a",
     "sourceId": "agents-last-exam"
   },
   {
@@ -27,7 +27,7 @@
     },
     "method": "EMBEDDED_JSON",
     "requestUrl": "https://agents-last-exam.org/_next/static/chunks/app/leaderboard/v1.1/page-3d50b971f864b9d1.js",
-    "retrievedAt": "2026-12-31T14:30:47.649Z",
+    "retrievedAt": "2027-01-01T03:04:08.723Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:0101d49c179124492e695c3f55f485d77346ca99a181028ee25c707dc22bdfb9",
     "sourceId": "agents-last-exam"
@@ -48,32 +48,32 @@
     },
     "method": "API_RESPONSE",
     "requestUrl": "https://agents-last-exam.org/api/demo/leaderboard/v1.1",
-    "retrievedAt": "2026-12-31T14:30:47.649Z",
+    "retrievedAt": "2027-01-01T03:04:08.723Z",
     "schemaVersion": "evidence-record-v1",
     "sha256": "sha256:b562e4cb4ad77002b4be4171a9304352648415446eb0d3bfa65850f12ad106a0",
     "sourceId": "agents-last-exam"
   },
   {
-    "artifactPath": "artifacts/sha256/fc/fc82d63debf5bcf1c45348e88fd7015b622c49e93b93d3ca74a52aca76ae0f83.html",
-    "byteLength": 38338,
+    "artifactPath": "artifacts/sha256/53/53c62a2e8442ae7004327fa824c27882b24dc4ab990792b73f8995d493816703.html",
+    "byteLength": 39105,
     "finalUrl": "https://agents-last-exam.org/leaderboard",
-    "id": "sha256:fc82d63debf5bcf1c45348e88fd7015b622c49e93b93d3ca74a52aca76ae0f83",
+    "id": "sha256:53c62a2e8442ae7004327fa824c27882b24dc4ab990792b73f8995d493816703",
     "mediaType": "text/html",
     "metadata": {
       "captureScope": "current leaderboard page (v1.5)"
     },
     "method": "DOM",
     "requestUrl": "https://agents-last-exam.org/leaderboard",
-    "retrievedAt": "2026-12-31T14:30:47.649Z",
+    "retrievedAt": "2027-01-01T03:04:08.723Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:fc82d63debf5bcf1c45348e88fd7015b622c49e93b93d3ca74a52aca76ae0f83",
+    "sha256": "sha256:53c62a2e8442ae7004327fa824c27882b24dc4ab990792b73f8995d493816703",
     "sourceId": "agents-last-exam"
   },
   {
-    "artifactPath": "artifacts/sha256/4e/4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038.html",
+    "artifactPath": "artifacts/sha256/c7/c7cfe226c8b3614e88a2ae01eff3103e4229147a83c3d4e0e6b64f85e5bb4ab1.html",
     "byteLength": 23239,
     "finalUrl": "https://agents-last-exam.org/leaderboard/v1.1",
-    "id": "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038",
+    "id": "sha256:c7cfe226c8b3614e88a2ae01eff3103e4229147a83c3d4e0e6b64f85e5bb4ab1",
     "mediaType": "text/html",
     "metadata": {
       "captureScope": "archived v1.1 leaderboard page",
@@ -81,9 +81,9 @@
     },
     "method": "DOM",
     "requestUrl": "https://agents-last-exam.org/leaderboard/v1.1",
-    "retrievedAt": "2026-12-31T14:30:47.649Z",
+    "retrievedAt": "2027-01-01T03:04:08.723Z",
     "schemaVersion": "evidence-record-v1",
-    "sha256": "sha256:4e791e698cb8dd43b30c2d57131fe8dfdd6b56f9d617e3e4c2f61bfd3627a038",
+    "sha256": "sha256:c7cfe226c8b3614e88a2ae01eff3103e4229147a83c3d4e0e6b64f85e5bb4ab1",
     "sourceId": "agents-last-exam"
   }
 ]
