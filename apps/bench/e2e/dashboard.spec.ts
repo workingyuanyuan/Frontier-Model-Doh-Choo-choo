@@ -35,7 +35,9 @@ test(
     const darkTheme = page.getByRole('button', { name: 'Dark theme' });
 
     await expect(themeGroup).toBeVisible();
-    await expect(lightTheme).toHaveAttribute('aria-pressed', 'true');
+    await expect(
+      page.getByRole('button', { name: 'Auto theme' }),
+    ).toHaveAttribute('aria-pressed', 'true');
     await expect(themeGroup.getByRole('button')).toHaveCount(3);
     await expect(lightTheme).toHaveText('');
     await expect(darkTheme).toHaveText('');
@@ -54,7 +56,7 @@ test(
       await page.evaluate(() => localStorage.getItem('fm-dcc-theme')),
     ).toBe('dark');
 
-    // Light is also the default, so only a restored dark theme proves the
+    // The device is light here, so only a restored dark theme proves the
     // choice was stored and read back.
     await page.reload();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
@@ -71,16 +73,13 @@ test(
 );
 
 test(
-  'the auto theme follows the device and survives a reload',
+  'the default auto theme follows the device until a theme is chosen',
   { tag: '@desktop' },
   async ({ page }) => {
     await page.emulateMedia({ colorScheme: 'dark' });
     await page.goto('/');
     const html = page.locator('html');
     const autoTheme = page.getByRole('button', { name: 'Auto theme' });
-    await expect(html).toHaveAttribute('data-theme', 'light');
-
-    await autoTheme.click();
     await expect(autoTheme).toHaveAttribute('aria-pressed', 'true');
     await expect(html).toHaveAttribute('data-theme', 'dark');
     await page.emulateMedia({ colorScheme: 'light' });
@@ -95,6 +94,12 @@ test(
     await page.getByRole('button', { name: 'Dark theme' }).click();
     await page.emulateMedia({ colorScheme: 'light' });
     await expect(html).toHaveAttribute('data-theme', 'dark');
+
+    // Choosing auto again is stored too.
+    await autoTheme.click();
+    await page.reload();
+    await expect(autoTheme).toHaveAttribute('aria-pressed', 'true');
+    await expect(html).toHaveAttribute('data-theme', 'light');
   },
 );
 

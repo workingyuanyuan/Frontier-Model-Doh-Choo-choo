@@ -58,7 +58,7 @@ export function VersionHeader({
   developerMode: boolean;
   onDeveloperModeChange: (enabled: boolean) => void;
 }) {
-  const [theme, setTheme] = useState<ThemeId>('light');
+  const [theme, setTheme] = useState<ThemeId>('auto');
 
   useLayoutEffect(() => {
     let storedTheme: string | null = null;
@@ -67,7 +67,7 @@ export function VersionHeader({
     } catch {
       // Storage may be unavailable in privacy-restricted contexts.
     }
-    const initialTheme = isThemeId(storedTheme) ? storedTheme : 'light';
+    const initialTheme = isThemeId(storedTheme) ? storedTheme : 'auto';
     applyTheme(initialTheme);
     setTheme(initialTheme);
   }, []);

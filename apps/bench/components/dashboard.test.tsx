@@ -62,7 +62,7 @@ describe('Dashboard Redesign', () => {
     expect(header).toContain('aria-label="Light theme"');
     expect(header).toContain('aria-label="Dark theme"');
     expect(header).toContain('aria-label="Auto theme"');
-    expect(header).toContain('aria-label="Light theme" aria-pressed="true"');
+    expect(header).toContain('aria-label="Auto theme" aria-pressed="true"');
     expect(header.indexOf('aria-label="Theme"')).toBeLessThan(
       header.indexOf('aria-label="Developer mode"'),
     );
