@@ -62,6 +62,7 @@
 | `terminal-bench`            | https://www.tbench.ai/leaderboard                       | ORGANIZER         | 2026-11-21 |
 | `semianalysis-gdpx`         | https://gdpx.semianalysis.com/                          | ORGANIZER         | 2026-12-22 |
 | `frontiercs`                | https://frontier-cs.org/                                | ORGANIZER         | 2026-12-23 |
+| `swe-marathon`              | https://www.swe-marathon.org/                           | ORGANIZER         | 2027-01-02 |
 | `openai-releases`           | https://openai.com/                                     | VENDOR            | 2026-10-02 |
 | `anthropic-releases`        | https://www.anthropic.com/                              | VENDOR            | 2026-10-02 |
 
@@ -127,6 +128,8 @@ benchmark index 動態枚舉每個榜單頁，再重新產生該目錄的五個�
 **`semianalysis-gdpx` 於 2026-12-22 納入白名單**（使用者決定）。`refresh-gdpx.ts` 取得 [GDPx](https://gdpx.semianalysis.com/) 頁面，依內容找出內嵌成績的 JS chunk，只解碼其中的 JSON、不執行程式，物化為 `gdpx` v1.0 與每題平均成本。來源只公布各夥伴題組的分數，總分依頁面說明的權重重算（11 個領域等權、領域內各夥伴等權），並與伺服器渲染的每一列核對。版本、權重說明、夥伴清單或 reasoning 標籤改變，模型缺任一題組，或畫面與資料的模型數不同時，擷取器停止等待審核。只測單一領域的 specialist 模型沒有總分，不物化。`Persistent` 依 §4.4 歸為 `persistent`；`Highest` 沒有指明檔位，effort 保持 null，依 §4.5 推測。
 
 **`frontiercs` 於 2026-12-23 納入白名單**（使用者決定）。`refresh-frontiercs.ts` 取得 [FrontierCS 2](https://frontier-cs.org/) 頁面與它載入的 `fcs2-data.js`，只解析其中的常數、不執行程式，將 Pass rate 物化為 `frontiercs-2`（主維度 Coding）。每個模型的通過率必須等於 48 題逐題結果的加總，方法說明、題數或資料格式改變時擷取器停止。頁面不標檔位，檔位取自[已審核清單](analysis/2026-12-23-frontiercs-2-efforts.json)（論文附錄、執行資料集與公開 trace）；不在清單的新模型以 `EXCLUDED` 保存，查明檔位後才計分，不用跨來源推測。FCI、Mean score 與估計成本保存為原始證據，不進入 ECO。
+
+**`swe-marathon` 於 2027-01-02 納入白名單**（使用者決定收錄）。`refresh-swe-marathon.ts` 取得 [SWE-Marathon](https://www.swe-marathon.org/#leaderboard) 頁面與它載入的程式檔，只解析其中的資料、不執行程式，將目前版本 v1.2 的 pass@1 物化為 `swe-marathon-1-2`（主維度 Coding，次要關聯 Agentic 與 Reasoning）。20 題、每題六次試跑，分數是各題通過率的平均；檔位與 harness 取自榜單。附有逐題紀錄的列必須等於重算結果；榜單另外加入、沒有逐題紀錄的列照公布值採用，並列在 validation report。頁面改版、題數、試跑次數、方法說明或資料格式改變，或某列出現未完成註記時，擷取器停止等待審核。已封存的 v1.0、v1.1 與未校準的 partial score 不物化。
 
 2026-12-23 使用者同時核准 AA `mlcr-aa`（模型頁的 `mlcrOverall`，Pass rate，主維度 Comprehension，INDEPENDENT，版本 unknown），並決定 Vals 三項測試改用新版計分：`code-migration-v1-1`、`finance-agent-v2-1`（slug `fabv2-1`）與 `emb-v1-1` 取代 Vals 已封存的 `code-migration`、`finance-agent-v2`、`emb`，舊版只保留為證據，見[審核紀錄](analysis/2026-12-23-vals-revisions-supersession.json)。維度與限制見 [維度映射](BENCHMARK_DIMENSION_MAPPING.md#2026-12-23-frontiercs-2-mlcr-aa-and-vals-revisions)。
 

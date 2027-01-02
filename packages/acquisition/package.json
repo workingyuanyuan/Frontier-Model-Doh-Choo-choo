@@ -20,6 +20,7 @@
     "materialize:scale-agentic-co": "tsx src/refresh-with-audit.ts scale-agentic-co src/refresh-scale-agentic-co.ts",
     "materialize:websitebench": "tsx src/refresh-with-audit.ts websitebench src/refresh-websitebench.ts",
     "materialize:frontiercs": "tsx src/refresh-with-audit.ts frontiercs src/refresh-frontiercs.ts",
+    "materialize:swe-marathon": "tsx src/refresh-with-audit.ts swe-marathon src/refresh-swe-marathon.ts",
     "materialize:maxxbench": "tsx src/refresh-with-audit.ts maxxbench src/refresh-maxxbench.ts",
     "materialize:biobasicsbench": "tsx src/process-source-command.ts biobasicsbench src/refresh-biobasicsbench.ts",
     "materialize:epoch": "tsx src/refresh-with-audit.ts epoch-ai src/refresh-epoch.ts",

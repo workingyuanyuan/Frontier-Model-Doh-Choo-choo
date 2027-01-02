@@ -240,8 +240,8 @@
         "candidateProfiles": [
           {
             "profileId": "anthropic-claude-fable-5-2-max",
-            "benchmarkCount": 48,
-            "organizationCount": 12,
+            "benchmarkCount": 49,
+            "organizationCount": 13,
             "aaScore": 61.8857992847575
           },
           {
@@ -279,11 +279,12 @@
           "scale",
           "semianalysis-gdpx",
           "surge",
+          "swe-marathon",
           "terminal-bench",
           "vals-ai",
           "zapier-automationbench"
         ],
-        "benchmarkCount": 48
+        "benchmarkCount": 49
       },
       {
         "rank": 3,
@@ -300,8 +301,8 @@
         "candidateProfiles": [
           {
             "profileId": "openai-gpt-6-3-astra-max",
-            "benchmarkCount": 56,
-            "organizationCount": 10,
+            "benchmarkCount": 57,
+            "organizationCount": 11,
             "aaScore": 61.4582919833131
           },
           {
@@ -337,11 +338,35 @@
           "livebench",
           "scale",
           "surge",
+          "swe-marathon",
           "terminal-bench",
           "vals-ai",
           "zapier-automationbench"
         ],
-        "benchmarkCount": 56
+        "benchmarkCount": 57
+      },
+      {
+        "rank": 4,
+        "modelId": "xai-grok-5-beta",
+        "profileId": "xai-grok-5-beta-max",
+        "score": 59.7771491570772,
+        "resultId": "artificial-analysis:xai-grok-5-beta-high-aa-index:intelligence-index-v5-1-1",
+        "evidenceIds": [
+          "sha256:9ba66431542247a934350f6fae42694eaabab185d3f993ca2cdddea7ca41251b"
+        ],
+        "aaWinningProfileId": "xai-grok-5-beta-high",
+        "representativeScore": 59.6375163284732,
+        "representativeResultId": "artificial-analysis:xai-grok-5-beta-max-aa-index:intelligence-index-v5-1-1",
+        "candidateProfiles": [
+          {
+            "profileId": "xai-grok-5-beta-max",
+            "benchmarkCount": 11,
+            "organizationCount": 2,
+            "aaScore": 59.6375163284732
+          }
+        ],
+        "organizations": ["semianalysis-gdpx", "swe-marathon"],
+        "benchmarkCount": 11
       },
       {
         "rank": 5,
@@ -358,8 +383,8 @@
         "candidateProfiles": [
           {
             "profileId": "google-gemini-4-neon-xhigh",
-            "benchmarkCount": 43,
-            "organizationCount": 9,
+            "benchmarkCount": 44,
+            "organizationCount": 10,
             "aaScore": 59.3904493611637
           },
           {
@@ -388,11 +413,12 @@
           "livebench",
           "scale",
           "semianalysis-gdpx",
+          "swe-marathon",
           "terminal-bench",
           "vals-ai",
           "zapier-automationbench"
         ],
-        "benchmarkCount": 43
+        "benchmarkCount": 44
       },
       {
         "rank": 6,
@@ -467,8 +493,8 @@
         "candidateProfiles": [
           {
             "profileId": "google-gemini-4-carbon-high",
-            "benchmarkCount": 60,
-            "organizationCount": 14,
+            "benchmarkCount": 61,
+            "organizationCount": 15,
             "aaScore": 55.3158529821156
           },
           {
@@ -496,11 +522,12 @@
           "scale",
           "semianalysis-gdpx",
           "surge",
+          "swe-marathon",
           "terminal-bench",
           "vals-ai",
           "zapier-automationbench"
         ],
-        "benchmarkCount": 60
+        "benchmarkCount": 61
       },
       {
         "rank": 8,
@@ -553,8 +580,8 @@
         "candidateProfiles": [
           {
             "profileId": "anthropic-claude-opus-5-5-max",
-            "benchmarkCount": 73,
-            "organizationCount": 15,
+            "benchmarkCount": 74,
+            "organizationCount": 16,
             "aaScore": 55.1326026904028
           },
           {
@@ -594,12 +621,13 @@
           "scale",
           "semianalysis-gdpx",
           "surge",
+          "swe-marathon",
           "terminal-bench",
           "vals-ai",
           "websitebench",
           "zapier-automationbench"
         ],
-        "benchmarkCount": 73
+        "benchmarkCount": 74
       },
       {
         "rank": 10,
@@ -616,8 +644,8 @@
         "candidateProfiles": [
           {
             "profileId": "openai-gpt-6-2-sol-max",
-            "benchmarkCount": 56,
-            "organizationCount": 12,
+            "benchmarkCount": 57,
+            "organizationCount": 13,
             "aaScore": 53.8089402758824
           },
           {
@@ -655,11 +683,12 @@
           "scale",
           "semianalysis-gdpx",
           "surge",
+          "swe-marathon",
           "terminal-bench",
           "vals-ai",
           "zapier-automationbench"
         ],
-        "benchmarkCount": 56
+        "benchmarkCount": 57
       },
       {
         "rank": 11,
@@ -676,8 +705,8 @@
         "candidateProfiles": [
           {
             "profileId": "anthropic-claude-sonnet-5-5-max",
-            "benchmarkCount": 63,
-            "organizationCount": 12,
+            "benchmarkCount": 64,
+            "organizationCount": 13,
             "aaScore": 52.2018477095094
           },
           {
@@ -715,11 +744,12 @@
           "scale",
           "semianalysis-gdpx",
           "surge",
+          "swe-marathon",
           "terminal-bench",
           "vals-ai",
           "zapier-automationbench"
         ],
-        "benchmarkCount": 63
+        "benchmarkCount": 64
       },
       {
         "rank": 12,
@@ -736,8 +766,8 @@
         "candidateProfiles": [
           {
             "profileId": "google-gemini-4-hydrogen-xhigh",
-            "benchmarkCount": 48,
-            "organizationCount": 9,
+            "benchmarkCount": 49,
+            "organizationCount": 10,
             "aaScore": 50.8867628376171
           },
           {
@@ -768,9 +798,10 @@
           "livebench",
           "scale",
           "surge",
+          "swe-marathon",
           "vals-ai"
         ],
-        "benchmarkCount": 48
+        "benchmarkCount": 49
       },
       {
         "rank": 13,
@@ -897,8 +928,8 @@
         "candidateProfiles": [
           {
             "profileId": "minimax-minimax-m4-max",
-            "benchmarkCount": 36,
-            "organizationCount": 5,
+            "benchmarkCount": 37,
+            "organizationCount": 6,
             "aaScore": 43.3937687997794
           }
         ],
@@ -907,9 +938,10 @@
           "frontiercs",
           "livebench",
           "semianalysis-gdpx",
+          "swe-marathon",
           "vals-ai"
         ],
-        "benchmarkCount": 36
+        "benchmarkCount": 37
       },
       {
         "rank": 17,
@@ -926,8 +958,8 @@
         "candidateProfiles": [
           {
             "profileId": "moonshot-kimi-k3-1-pro-max",
-            "benchmarkCount": 55,
-            "organizationCount": 11,
+            "benchmarkCount": 56,
+            "organizationCount": 12,
             "aaScore": 43.1575362954712
           }
         ],
@@ -940,11 +972,12 @@
           "scale",
           "semianalysis-gdpx",
           "surge",
+          "swe-marathon",
           "terminal-bench",
           "vals-ai",
           "zapier-automationbench"
         ],
-        "benchmarkCount": 55
+        "benchmarkCount": 56
       },
       {
         "rank": 19,
@@ -961,8 +994,8 @@
         "candidateProfiles": [
           {
             "profileId": "meta-muse-wonder-max",
-            "benchmarkCount": 54,
-            "organizationCount": 8,
+            "benchmarkCount": 55,
+            "organizationCount": 9,
             "aaScore": 40.3102676643246
           },
           {
@@ -980,9 +1013,10 @@
           "scale",
           "semianalysis-gdpx",
           "surge",
+          "swe-marathon",
           "vals-ai"
         ],
-        "benchmarkCount": 54
+        "benchmarkCount": 55
       },
       {
         "rank": 20,
@@ -1060,43 +1094,9 @@
           "vals-ai"
         ],
         "benchmarkCount": 47
-      },
-      {
-        "rank": 23,
-        "modelId": "meta-muse-ember-1-1",
-        "profileId": "meta-muse-ember-1-1-max",
-        "score": 37.3731626783421,
-        "resultId": "artificial-analysis:meta-muse-ember-1-1-max-aa-index:intelligence-index-v5-1-1",
-        "evidenceIds": [
-          "sha256:12a28d909a19d579138b48219bab4e28437a8382a0426a8491f693ddc02112aa"
-        ],
-        "aaWinningProfileId": "meta-muse-ember-1-1-max",
-        "representativeScore": 37.3731626783421,
-        "representativeResultId": "artificial-analysis:meta-muse-ember-1-1-max-aa-index:intelligence-index-v5-1-1",
-        "candidateProfiles": [
-          {
-            "profileId": "meta-muse-ember-1-1-max",
-            "benchmarkCount": 31,
-            "organizationCount": 3,
-            "aaScore": 37.3731626783421
-          }
-        ],
-        "organizations": ["epoch-ai", "livebench", "vals-ai"],
-        "benchmarkCount": 31
       }
     ],
     "skipped": [
-      {
-        "rank": 4,
-        "modelId": "xai-grok-5-beta",
-        "profileId": "xai-grok-5-beta-high",
-        "score": 59.7771491570772,
-        "resultId": "artificial-analysis:xai-grok-5-beta-high-aa-index:intelligence-index-v5-1-1",
-        "evidenceIds": [
-          "sha256:9ba66431542247a934350f6fae42694eaabab185d3f993ca2cdddea7ca41251b"
-        ],
-        "organizations": []
-      },
       {
         "rank": 18,
         "modelId": "inclusionai-ling-3-3-flash",
@@ -1105,17 +1105,6 @@
         "resultId": "artificial-analysis:inclusionai-ling-3-3-flash-aa-index:intelligence-index-v5-1-1",
         "evidenceIds": [
           "sha256:ca9022686cfea6b22b00abedeba6f9960a429c51f6b125680fa2afc6bd6ec61f"
-        ],
-        "organizations": []
-      },
-      {
-        "rank": 22,
-        "modelId": "subquadratic-subq-savant-1-5",
-        "profileId": "subquadratic-subq-savant-1-5-max",
-        "score": 37.5222702669219,
-        "resultId": "artificial-analysis:subquadratic-subq-savant-1-5-max-aa-index:intelligence-index-v5-1-1",
-        "evidenceIds": [
-          "sha256:e9653c06146e0e35f0294ab5b5beedc15f328d96d32dabbcce175ec384fb3a7f"
         ],
         "organizations": []
       }

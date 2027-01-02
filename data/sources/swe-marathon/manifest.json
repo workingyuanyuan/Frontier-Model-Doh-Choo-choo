@@ -1,0 +1,27 @@
+{
+  "accessMethods": ["DOM", "EMBEDDED_JSON"],
+  "baseUrl": "https://www.swe-marathon.org/",
+  "benchmarkIds": ["swe-marathon-1-2"],
+  "completeness": {
+    "expectedCountMethod": "Every row of the displayed v1.2 board is read; rows with published trials must equal the pass rate recomputed from them.",
+    "pagination": null,
+    "visibleComparisonRequired": true
+  },
+  "displayName": "SWE-Marathon",
+  "fallbackMethods": ["VISUAL"],
+  "fieldMapping": {
+    "leaderboard[].name": "model.rawName",
+    "leaderboard[].pass1": "rawScore",
+    "leaderboard[].reasoningEffort": "profile.effort",
+    "leaderboard[].scaffold": "profile.harness"
+  },
+  "lastVerifiedAt": "2027-01-02T10:32:07.906Z",
+  "notes": [
+    "pass@1 only; partial scores and token counts stay in raw evidence.",
+    "The importer stops when the site moves to another version, task count or trial count."
+  ],
+  "role": "ORGANIZER",
+  "schemaVersion": "source-manifest-v1",
+  "sourceId": "swe-marathon",
+  "targetUrls": ["https://www.swe-marathon.org/"]
+}

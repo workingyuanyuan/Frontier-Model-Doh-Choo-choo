@@ -1,0 +1,83 @@
+{
+  "catalog": null,
+  "checkedAt": "2027-01-02T10:32:10.814Z",
+  "evidence": null,
+  "schemaVersion": "source-monitor-state-v1",
+  "snapshot": {
+    "benchmarks": [
+      {
+        "id": "swe-marathon-1-2",
+        "includedRetainedRows": 0,
+        "includedRows": 19,
+        "metrics": ["pass-at-1:percent:true"],
+        "models": [
+          "anthropic-claude-fable-5-2",
+          "anthropic-claude-haiku-5-5",
+          "anthropic-claude-opus-5-5",
+          "anthropic-claude-sonnet-5-5",
+          "baidu-ernie-5-5-flash-preview",
+          "google-gemini-4-argon",
+          "google-gemini-4-carbon",
+          "google-gemini-4-hydrogen",
+          "google-gemini-4-neon",
+          "meta-muse-wonder",
+          "minimax-minimax-m4",
+          "moonshot-kimi-k3-1-pro",
+          "openai-gpt-6-1-sol",
+          "openai-gpt-6-2-astra",
+          "openai-gpt-6-2-sol",
+          "openai-gpt-6-3-astra",
+          "openai-gpt-6-astra",
+          "xai-grok-5-beta"
+        ],
+        "profiles": [
+          "[\"Baidu Ernie 5.5 Flash Preview\",\"high\",null,\"Claude Code\",true,null,6,null]",
+          "[\"Claude Fable 5.2\",\"max\",null,\"Claude Code\",true,null,6,null]",
+          "[\"Claude Haiku 5.5\",\"max\",null,\"Claude Code\",true,null,6,null]",
+          "[\"Claude Opus 5.5\",\"max\",null,\"Claude Code\",true,null,6,null]",
+          "[\"Claude Sonnet 5.5\",\"max\",null,\"Claude Code\",true,null,6,null]",
+          "[\"DeepSeek V4.1 Flash\",\"max\",null,\"Claude Code\",true,null,6,null]",
+          "[\"GPT-6 Astra\",\"max\",null,\"Codex\",true,null,6,null]",
+          "[\"GPT-6.1 Sol\",\"max\",null,\"Codex\",true,null,6,null]",
+          "[\"GPT-6.2 Astra\",\"max\",null,\"Codex\",true,null,6,null]",
+          "[\"GPT-6.2 Sol\",\"max\",null,\"Codex\",true,null,6,null]",
+          "[\"GPT-6.3 Astra\",\"max\",null,\"Codex\",true,null,6,null]",
+          "[\"Gemini 4 Argon\",\"high\",null,\"Antigravity CLI\",true,null,6,null]",
+          "[\"Gemini 4 Carbon\",\"high\",null,\"Antigravity CLI\",true,null,6,null]",
+          "[\"Gemini 4 Hydrogen\",\"xhigh\",null,\"Antigravity CLI\",true,null,6,null]",
+          "[\"Gemini 4 Neon\",\"xhigh\",null,\"Antigravity CLI\",true,null,6,null]",
+          "[\"Grok 5 Beta\",\"max\",null,\"Grok Build\",true,null,6,null]",
+          "[\"Kimi K3.1 Pro\",\"max\",null,\"Claude Code\",true,null,6,null]",
+          "[\"MiniMax M4\",\"max\",null,\"Claude Code\",true,null,null,null]",
+          "[\"Muse Wonder\",\"max\",null,\"Muse Code\",true,null,6,null]"
+        ],
+        "rawLabels": [
+          "Baidu Ernie 5.5 Flash Preview",
+          "Claude Fable 5.2",
+          "Claude Haiku 5.5",
+          "Claude Opus 5.5",
+          "Claude Sonnet 5.5",
+          "DeepSeek V4.1 Flash",
+          "GPT-6 Astra",
+          "GPT-6.1 Sol",
+          "GPT-6.2 Astra",
+          "GPT-6.2 Sol",
+          "GPT-6.3 Astra",
+          "Gemini 4 Argon",
+          "Gemini 4 Carbon",
+          "Gemini 4 Hydrogen",
+          "Gemini 4 Neon",
+          "Grok 5 Beta",
+          "Kimi K3.1 Pro",
+          "MiniMax M4",
+          "Muse Wonder"
+        ],
+        "rows": 19,
+        "sourceUrls": ["https://www.swe-marathon.org/#leaderboard"],
+        "versions": ["1.2"]
+      }
+    ],
+    "observedAt": "2027-01-02T10:32:07.906Z",
+    "sourceId": "swe-marathon"
+  }
+}

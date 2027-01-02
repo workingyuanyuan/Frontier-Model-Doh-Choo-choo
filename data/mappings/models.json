@@ -1406,7 +1406,11 @@
       "modelId": "baidu-ernie-5-5-flash-preview",
       "providerId": "baidu",
       "displayName": "ERNIE 5.5 Flash Preview",
-      "aliases": ["ERNIE-5.5-Flash-Preview", "baidu/ERNIE-5.5-Flash-Preview"],
+      "aliases": [
+        "ERNIE-5.5-Flash-Preview",
+        "baidu/ERNIE-5.5-Flash-Preview",
+        "Baidu Ernie 5.5 Flash Preview"
+      ],
       "releaseDate": "2026-11-11",
       "pricing": [],
       "profilePricing": {}

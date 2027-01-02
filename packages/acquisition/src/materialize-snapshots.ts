@@ -82,6 +82,10 @@ import {
   FRONTIERCS_PAGE_URL,
   materializeFrontierCs,
 } from './frontiercs-materializer.js';
+import {
+  SWE_MARATHON_PAGE_URL,
+  materializeSweMarathon,
+} from './swe-marathon-materializer.js';
 import { GDPX_PAGE_URL, materializeGdpx } from './gdpx-materializer.js';
 import {
   GBENCH_AGENTIC_API_URL,
@@ -241,6 +245,7 @@ function rebuildSnapshots(
       'scale-agentic-co',
       'websitebench',
       'frontiercs',
+      'swe-marathon',
       'biobasicsbench',
       'frontier-code',
       'frontier-swe',
@@ -684,6 +689,20 @@ function rebuildSnapshots(
                 observedAt: page.retrievedAt,
               },
             );
+            candidates = result.candidates;
+            materializedCosts = [];
+            customReportText = result.validationReport;
+          } else if (src.id === 'swe-marathon') {
+            const page = evidenceFor(SWE_MARATHON_PAGE_URL);
+            const data = evidenceList.find(
+              (record) => record.mediaType === 'text/javascript',
+            );
+            if (!data) throw new Error('Missing SWE-Marathon script');
+            const result = materializeSweMarathon(evidenceText(data), {
+              pageEvidenceId: page.id,
+              dataEvidenceId: data.id,
+              observedAt: page.retrievedAt,
+            });
             candidates = result.candidates;
             materializedCosts = [];
             customReportText = result.validationReport;
