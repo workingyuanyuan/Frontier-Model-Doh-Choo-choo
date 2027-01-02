@@ -1,0 +1,34 @@
+[
+  {
+    "artifactPath": "artifacts/sha256/62/62af88cc1cbf473b63ae7ac874ad7606a5a47774e94f0a9ebfbaf8b1b947cf74.html",
+    "byteLength": 4714,
+    "finalUrl": "https://www.swe-marathon.org/",
+    "id": "sha256:62af88cc1cbf473b63ae7ac874ad7606a5a47774e94f0a9ebfbaf8b1b947cf74",
+    "mediaType": "text/html",
+    "metadata": {
+      "captureScope": "SWE-Marathon page"
+    },
+    "method": "DOM",
+    "requestUrl": "https://www.swe-marathon.org/",
+    "retrievedAt": "2027-01-02T10:32:07.906Z",
+    "schemaVersion": "evidence-record-v1",
+    "sha256": "sha256:62af88cc1cbf473b63ae7ac874ad7606a5a47774e94f0a9ebfbaf8b1b947cf74",
+    "sourceId": "swe-marathon"
+  },
+  {
+    "artifactPath": "artifacts/sha256/0c/0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528.js",
+    "byteLength": 7407109,
+    "finalUrl": "https://www.swe-marathon.org/assets/index-DjPS0HkG.js",
+    "id": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+    "mediaType": "text/javascript",
+    "metadata": {
+      "captureScope": "application script with the leaderboard and trials"
+    },
+    "method": "EMBEDDED_JSON",
+    "requestUrl": "https://www.swe-marathon.org/assets/index-DjPS0HkG.js",
+    "retrievedAt": "2027-01-02T10:32:07.906Z",
+    "schemaVersion": "evidence-record-v1",
+    "sha256": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+    "sourceId": "swe-marathon"
+  }
+]

@@ -610,6 +610,16 @@ Catalog observations and stored score snapshots have separate dates. Snapshot-on
 | [View Riemann-bench benchmark](https://surgehq.ai/benchmarks/riemann-bench)                                 | yes                | scored            | riemann-bench             |                                                                                  |
 | [View sudo L7 benchmark](https://surgehq.ai/benchmarks/sudo-l7)                                             | no                 | unintegrated      | —                         |                                                                                  |
 
+## swe-marathon
+
+- Checked: 2027-01-02T10:32:10.814Z
+- Stored score snapshot: 2027-01-02T10:32:07.906Z
+- Scope: snapshot-only
+
+| Finding | Benchmark | Detail                                           |
+| ------- | --------- | ------------------------------------------------ |
+| None    | —         | No differences detected within the stated scope. |
+
 ## terminal-bench
 
 - Checked: 2027-01-01T02:56:51.170Z

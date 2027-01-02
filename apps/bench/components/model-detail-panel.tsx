@@ -98,6 +98,7 @@ const BENCHMARK_DISPLAY_NAMES: Record<string, string> = {
   'deeprsi-v1-1': 'DeepRSI v1.1 (site estimate)',
   'scale-agentic-co': 'Enterprise Atlas: Agentic Co',
   websitebench: 'WebsiteBench',
+  'swe-marathon-1-2': 'SWE-Marathon v1.2',
   'frontiercs-2': 'FrontierCS 2',
   'mlcr-aa': 'MLCR-AA',
   'code-migration-v1-1': 'Code Migration v1.1',
@@ -144,6 +145,8 @@ export const getSourceDisplayName = (sourceId: string): string => {
   switch (sourceId) {
     case 'websitebench':
       return 'WebsiteBench';
+    case 'swe-marathon':
+      return 'SWE-Marathon';
     case 'aa-deeprsi':
     case 'artificial-analysis':
       return 'AA';

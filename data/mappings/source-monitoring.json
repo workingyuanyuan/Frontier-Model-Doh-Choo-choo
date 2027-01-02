@@ -71,6 +71,9 @@
     },
     "websitebench": {
       "websitebench": "2026-12-26 user decision: score WebsiteBench official hidden test pass rate over 70 websites."
+    },
+    "swe-marathon": {
+      "swe-marathon-1-2": "2027-01-02 user decision: adopt SWE-Marathon. The agent chose the current v1.2 board, pass@1 over 20 tasks with six trials each, as swe-marathon-1-2; primary coding, secondary agentic and reasoning. Archived v1.0 and v1.1 boards and uncalibrated partial scores are not read."
     }
   }
 }

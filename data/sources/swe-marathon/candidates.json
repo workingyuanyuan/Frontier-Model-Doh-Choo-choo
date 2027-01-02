@@ -1,0 +1,1180 @@
+[
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "swe-marathon-1-2",
+    "benchmarkVersion": "1.2",
+    "evidenceIds": [
+      "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+      "sha256:62af88cc1cbf473b63ae7ac874ad7606a5a47774e94f0a9ebfbaf8b1b947cf74"
+    ],
+    "exclusionReason": null,
+    "id": "swe-marathon:swe-marathon-1-2:baidu-ernie-5-5-flash-preview-claude-code-high",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "pass-at-1",
+      "name": "Resolution rate (pass@1)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "baidu-ernie-5-5-flash-preview",
+      "profileId": "baidu-ernie-5-5-flash-preview-high",
+      "rawName": "Baidu Ernie 5.5 Flash Preview"
+    },
+    "normalizedScore": 25,
+    "observedAt": "2027-01-02T10:32:07.906Z",
+    "profile": {
+      "attempts": 6,
+      "contextWindowTokens": null,
+      "effort": "high",
+      "harness": "Claude Code",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"Baidu Ernie 5.5 Flash Preview\"].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"Baidu Ernie 5.5 Flash Preview\"].reasoningEffort",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"Baidu Ernie 5.5 Flash Preview\"].scaffold",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"Baidu Ernie 5.5 Flash Preview\"].pass1",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 25,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "swe-marathon",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://www.swe-marathon.org/#leaderboard"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "swe-marathon-1-2",
+    "benchmarkVersion": "1.2",
+    "evidenceIds": [
+      "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+      "sha256:62af88cc1cbf473b63ae7ac874ad7606a5a47774e94f0a9ebfbaf8b1b947cf74"
+    ],
+    "exclusionReason": null,
+    "id": "swe-marathon:swe-marathon-1-2:claude-fable-5-2-claude-code-max",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "pass-at-1",
+      "name": "Resolution rate (pass@1)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "anthropic-claude-fable-5-2",
+      "profileId": "anthropic-claude-fable-5-2-max",
+      "rawName": "Claude Fable 5.2"
+    },
+    "normalizedScore": 73.33333333333333,
+    "observedAt": "2027-01-02T10:32:07.906Z",
+    "profile": {
+      "attempts": 6,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Claude Code",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"Claude Fable 5.2\"].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"Claude Fable 5.2\"].reasoningEffort",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"Claude Fable 5.2\"].scaffold",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"Claude Fable 5.2\"].pass1",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 73.33333333333333,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "swe-marathon",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://www.swe-marathon.org/#leaderboard"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "swe-marathon-1-2",
+    "benchmarkVersion": "1.2",
+    "evidenceIds": [
+      "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+      "sha256:62af88cc1cbf473b63ae7ac874ad7606a5a47774e94f0a9ebfbaf8b1b947cf74"
+    ],
+    "exclusionReason": null,
+    "id": "swe-marathon:swe-marathon-1-2:claude-haiku-5-5-claude-code-max",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "pass-at-1",
+      "name": "Resolution rate (pass@1)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "anthropic-claude-haiku-5-5",
+      "profileId": "anthropic-claude-haiku-5-5-max",
+      "rawName": "Claude Haiku 5.5"
+    },
+    "normalizedScore": 43.33333333333333,
+    "observedAt": "2027-01-02T10:32:07.906Z",
+    "profile": {
+      "attempts": 6,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Claude Code",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"Claude Haiku 5.5\"].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"Claude Haiku 5.5\"].reasoningEffort",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"Claude Haiku 5.5\"].scaffold",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"Claude Haiku 5.5\"].pass1",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 43.33333333333333,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "swe-marathon",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://www.swe-marathon.org/#leaderboard"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "swe-marathon-1-2",
+    "benchmarkVersion": "1.2",
+    "evidenceIds": [
+      "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+      "sha256:62af88cc1cbf473b63ae7ac874ad7606a5a47774e94f0a9ebfbaf8b1b947cf74"
+    ],
+    "exclusionReason": null,
+    "id": "swe-marathon:swe-marathon-1-2:claude-opus-5-5-claude-code-max",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "pass-at-1",
+      "name": "Resolution rate (pass@1)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "anthropic-claude-opus-5-5",
+      "profileId": "anthropic-claude-opus-5-5-max",
+      "rawName": "Claude Opus 5.5"
+    },
+    "normalizedScore": 72.5,
+    "observedAt": "2027-01-02T10:32:07.906Z",
+    "profile": {
+      "attempts": 6,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Claude Code",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"Claude Opus 5.5\"].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"Claude Opus 5.5\"].reasoningEffort",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"Claude Opus 5.5\"].scaffold",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"Claude Opus 5.5\"].pass1",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 72.5,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "swe-marathon",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://www.swe-marathon.org/#leaderboard"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "swe-marathon-1-2",
+    "benchmarkVersion": "1.2",
+    "evidenceIds": [
+      "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+      "sha256:62af88cc1cbf473b63ae7ac874ad7606a5a47774e94f0a9ebfbaf8b1b947cf74"
+    ],
+    "exclusionReason": null,
+    "id": "swe-marathon:swe-marathon-1-2:claude-sonnet-5-5-claude-code-max",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "pass-at-1",
+      "name": "Resolution rate (pass@1)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "anthropic-claude-sonnet-5-5",
+      "profileId": "anthropic-claude-sonnet-5-5-max",
+      "rawName": "Claude Sonnet 5.5"
+    },
+    "normalizedScore": 62.5,
+    "observedAt": "2027-01-02T10:32:07.906Z",
+    "profile": {
+      "attempts": 6,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Claude Code",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"Claude Sonnet 5.5\"].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"Claude Sonnet 5.5\"].reasoningEffort",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"Claude Sonnet 5.5\"].scaffold",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"Claude Sonnet 5.5\"].pass1",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 62.5,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "swe-marathon",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://www.swe-marathon.org/#leaderboard"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "swe-marathon-1-2",
+    "benchmarkVersion": "1.2",
+    "evidenceIds": [
+      "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+      "sha256:62af88cc1cbf473b63ae7ac874ad7606a5a47774e94f0a9ebfbaf8b1b947cf74"
+    ],
+    "exclusionReason": null,
+    "id": "swe-marathon:swe-marathon-1-2:deepseek-v4-1-flash-claude-code-max",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "pass-at-1",
+      "name": "Resolution rate (pass@1)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": null,
+      "profileId": null,
+      "rawName": "DeepSeek V4.1 Flash"
+    },
+    "normalizedScore": 29.166666666666664,
+    "observedAt": "2027-01-02T10:32:07.906Z",
+    "profile": {
+      "attempts": 6,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Claude Code",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"DeepSeek V4.1 Flash\"].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"DeepSeek V4.1 Flash\"].reasoningEffort",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"DeepSeek V4.1 Flash\"].scaffold",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"DeepSeek V4.1 Flash\"].pass1",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 29.166666666666664,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "swe-marathon",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://www.swe-marathon.org/#leaderboard"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "swe-marathon-1-2",
+    "benchmarkVersion": "1.2",
+    "evidenceIds": [
+      "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+      "sha256:62af88cc1cbf473b63ae7ac874ad7606a5a47774e94f0a9ebfbaf8b1b947cf74"
+    ],
+    "exclusionReason": null,
+    "id": "swe-marathon:swe-marathon-1-2:gemini-4-argon-antigravity-cli-high",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "pass-at-1",
+      "name": "Resolution rate (pass@1)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "google-gemini-4-argon",
+      "profileId": "google-gemini-4-argon-high",
+      "rawName": "Gemini 4 Argon"
+    },
+    "normalizedScore": 48.33333333333333,
+    "observedAt": "2027-01-02T10:32:07.906Z",
+    "profile": {
+      "attempts": 6,
+      "contextWindowTokens": null,
+      "effort": "high",
+      "harness": "Antigravity CLI",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"Gemini 4 Argon\"].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"Gemini 4 Argon\"].reasoningEffort",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"Gemini 4 Argon\"].scaffold",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"Gemini 4 Argon\"].pass1",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 48.33333333333333,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "swe-marathon",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://www.swe-marathon.org/#leaderboard"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "swe-marathon-1-2",
+    "benchmarkVersion": "1.2",
+    "evidenceIds": [
+      "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+      "sha256:62af88cc1cbf473b63ae7ac874ad7606a5a47774e94f0a9ebfbaf8b1b947cf74"
+    ],
+    "exclusionReason": null,
+    "id": "swe-marathon:swe-marathon-1-2:gemini-4-carbon-antigravity-cli-high",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "pass-at-1",
+      "name": "Resolution rate (pass@1)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "google-gemini-4-carbon",
+      "profileId": "google-gemini-4-carbon-high",
+      "rawName": "Gemini 4 Carbon"
+    },
+    "normalizedScore": 55.83333333333333,
+    "observedAt": "2027-01-02T10:32:07.906Z",
+    "profile": {
+      "attempts": 6,
+      "contextWindowTokens": null,
+      "effort": "high",
+      "harness": "Antigravity CLI",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"Gemini 4 Carbon\"].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"Gemini 4 Carbon\"].reasoningEffort",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"Gemini 4 Carbon\"].scaffold",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"Gemini 4 Carbon\"].pass1",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 55.83333333333333,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "swe-marathon",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://www.swe-marathon.org/#leaderboard"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "swe-marathon-1-2",
+    "benchmarkVersion": "1.2",
+    "evidenceIds": [
+      "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+      "sha256:62af88cc1cbf473b63ae7ac874ad7606a5a47774e94f0a9ebfbaf8b1b947cf74"
+    ],
+    "exclusionReason": null,
+    "id": "swe-marathon:swe-marathon-1-2:gemini-4-hydrogen-antigravity-cli-xhigh",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "pass-at-1",
+      "name": "Resolution rate (pass@1)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "google-gemini-4-hydrogen",
+      "profileId": "google-gemini-4-hydrogen-xhigh",
+      "rawName": "Gemini 4 Hydrogen"
+    },
+    "normalizedScore": 46.66666666666667,
+    "observedAt": "2027-01-02T10:32:07.906Z",
+    "profile": {
+      "attempts": 6,
+      "contextWindowTokens": null,
+      "effort": "xhigh",
+      "harness": "Antigravity CLI",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"Gemini 4 Hydrogen\"].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"Gemini 4 Hydrogen\"].reasoningEffort",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"Gemini 4 Hydrogen\"].scaffold",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"Gemini 4 Hydrogen\"].pass1",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 46.66666666666667,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "swe-marathon",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://www.swe-marathon.org/#leaderboard"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "swe-marathon-1-2",
+    "benchmarkVersion": "1.2",
+    "evidenceIds": [
+      "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+      "sha256:62af88cc1cbf473b63ae7ac874ad7606a5a47774e94f0a9ebfbaf8b1b947cf74"
+    ],
+    "exclusionReason": null,
+    "id": "swe-marathon:swe-marathon-1-2:gemini-4-neon-antigravity-cli-xhigh",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "pass-at-1",
+      "name": "Resolution rate (pass@1)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "google-gemini-4-neon",
+      "profileId": "google-gemini-4-neon-xhigh",
+      "rawName": "Gemini 4 Neon"
+    },
+    "normalizedScore": 58.33333333333333,
+    "observedAt": "2027-01-02T10:32:07.906Z",
+    "profile": {
+      "attempts": 6,
+      "contextWindowTokens": null,
+      "effort": "xhigh",
+      "harness": "Antigravity CLI",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"Gemini 4 Neon\"].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"Gemini 4 Neon\"].reasoningEffort",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"Gemini 4 Neon\"].scaffold",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"Gemini 4 Neon\"].pass1",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 58.33333333333333,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "swe-marathon",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://www.swe-marathon.org/#leaderboard"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "swe-marathon-1-2",
+    "benchmarkVersion": "1.2",
+    "evidenceIds": [
+      "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+      "sha256:62af88cc1cbf473b63ae7ac874ad7606a5a47774e94f0a9ebfbaf8b1b947cf74"
+    ],
+    "exclusionReason": null,
+    "id": "swe-marathon:swe-marathon-1-2:gpt-6-1-sol-codex-max",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "pass-at-1",
+      "name": "Resolution rate (pass@1)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "openai-gpt-6-1-sol",
+      "profileId": "openai-gpt-6-1-sol-max",
+      "rawName": "GPT-6.1 Sol"
+    },
+    "normalizedScore": 56.66666666666667,
+    "observedAt": "2027-01-02T10:32:07.906Z",
+    "profile": {
+      "attempts": 6,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Codex",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"GPT-6.1 Sol\"].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"GPT-6.1 Sol\"].reasoningEffort",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"GPT-6.1 Sol\"].scaffold",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"GPT-6.1 Sol\"].pass1",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 56.66666666666667,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "swe-marathon",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://www.swe-marathon.org/#leaderboard"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "swe-marathon-1-2",
+    "benchmarkVersion": "1.2",
+    "evidenceIds": [
+      "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+      "sha256:62af88cc1cbf473b63ae7ac874ad7606a5a47774e94f0a9ebfbaf8b1b947cf74"
+    ],
+    "exclusionReason": null,
+    "id": "swe-marathon:swe-marathon-1-2:gpt-6-2-astra-codex-max",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "pass-at-1",
+      "name": "Resolution rate (pass@1)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "openai-gpt-6-2-astra",
+      "profileId": "openai-gpt-6-2-astra-max",
+      "rawName": "GPT-6.2 Astra"
+    },
+    "normalizedScore": 80.83333333333334,
+    "observedAt": "2027-01-02T10:32:07.906Z",
+    "profile": {
+      "attempts": 6,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Codex",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"GPT-6.2 Astra\"].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"GPT-6.2 Astra\"].reasoningEffort",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"GPT-6.2 Astra\"].scaffold",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"GPT-6.2 Astra\"].pass1",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 80.83333333333334,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "swe-marathon",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://www.swe-marathon.org/#leaderboard"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "swe-marathon-1-2",
+    "benchmarkVersion": "1.2",
+    "evidenceIds": [
+      "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+      "sha256:62af88cc1cbf473b63ae7ac874ad7606a5a47774e94f0a9ebfbaf8b1b947cf74"
+    ],
+    "exclusionReason": null,
+    "id": "swe-marathon:swe-marathon-1-2:gpt-6-2-sol-codex-max",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "pass-at-1",
+      "name": "Resolution rate (pass@1)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "openai-gpt-6-2-sol",
+      "profileId": "openai-gpt-6-2-sol-max",
+      "rawName": "GPT-6.2 Sol"
+    },
+    "normalizedScore": 69.16666666666667,
+    "observedAt": "2027-01-02T10:32:07.906Z",
+    "profile": {
+      "attempts": 6,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Codex",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"GPT-6.2 Sol\"].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"GPT-6.2 Sol\"].reasoningEffort",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"GPT-6.2 Sol\"].scaffold",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"GPT-6.2 Sol\"].pass1",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 69.16666666666667,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "swe-marathon",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://www.swe-marathon.org/#leaderboard"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "swe-marathon-1-2",
+    "benchmarkVersion": "1.2",
+    "evidenceIds": [
+      "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+      "sha256:62af88cc1cbf473b63ae7ac874ad7606a5a47774e94f0a9ebfbaf8b1b947cf74"
+    ],
+    "exclusionReason": null,
+    "id": "swe-marathon:swe-marathon-1-2:gpt-6-3-astra-codex-max",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "pass-at-1",
+      "name": "Resolution rate (pass@1)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "openai-gpt-6-3-astra",
+      "profileId": "openai-gpt-6-3-astra-max",
+      "rawName": "GPT-6.3 Astra"
+    },
+    "normalizedScore": 81.66666666666666,
+    "observedAt": "2027-01-02T10:32:07.906Z",
+    "profile": {
+      "attempts": 6,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Codex",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"GPT-6.3 Astra\"].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"GPT-6.3 Astra\"].reasoningEffort",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"GPT-6.3 Astra\"].scaffold",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"GPT-6.3 Astra\"].pass1",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 81.66666666666666,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "swe-marathon",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://www.swe-marathon.org/#leaderboard"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "swe-marathon-1-2",
+    "benchmarkVersion": "1.2",
+    "evidenceIds": [
+      "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+      "sha256:62af88cc1cbf473b63ae7ac874ad7606a5a47774e94f0a9ebfbaf8b1b947cf74"
+    ],
+    "exclusionReason": null,
+    "id": "swe-marathon:swe-marathon-1-2:gpt-6-astra-codex-max",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "pass-at-1",
+      "name": "Resolution rate (pass@1)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "openai-gpt-6-astra",
+      "profileId": "openai-gpt-6-astra-max",
+      "rawName": "GPT-6 Astra"
+    },
+    "normalizedScore": 57.5,
+    "observedAt": "2027-01-02T10:32:07.906Z",
+    "profile": {
+      "attempts": 6,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Codex",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"GPT-6 Astra\"].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"GPT-6 Astra\"].reasoningEffort",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"GPT-6 Astra\"].scaffold",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"GPT-6 Astra\"].pass1",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 57.5,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "swe-marathon",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://www.swe-marathon.org/#leaderboard"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "swe-marathon-1-2",
+    "benchmarkVersion": "1.2",
+    "evidenceIds": [
+      "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+      "sha256:62af88cc1cbf473b63ae7ac874ad7606a5a47774e94f0a9ebfbaf8b1b947cf74"
+    ],
+    "exclusionReason": null,
+    "id": "swe-marathon:swe-marathon-1-2:grok-5-beta-grok-build-max",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "pass-at-1",
+      "name": "Resolution rate (pass@1)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "xai-grok-5-beta",
+      "profileId": "xai-grok-5-beta-max",
+      "rawName": "Grok 5 Beta"
+    },
+    "normalizedScore": 85,
+    "observedAt": "2027-01-02T10:32:07.906Z",
+    "profile": {
+      "attempts": 6,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Grok Build",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"Grok 5 Beta\"].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"Grok 5 Beta\"].reasoningEffort",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"Grok 5 Beta\"].scaffold",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"Grok 5 Beta\"].pass1",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 85,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "swe-marathon",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://www.swe-marathon.org/#leaderboard"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "swe-marathon-1-2",
+    "benchmarkVersion": "1.2",
+    "evidenceIds": [
+      "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+      "sha256:62af88cc1cbf473b63ae7ac874ad7606a5a47774e94f0a9ebfbaf8b1b947cf74"
+    ],
+    "exclusionReason": null,
+    "id": "swe-marathon:swe-marathon-1-2:kimi-k3-1-pro-claude-code-max",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "pass-at-1",
+      "name": "Resolution rate (pass@1)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "moonshot-kimi-k3-1-pro",
+      "profileId": "moonshot-kimi-k3-1-pro-max",
+      "rawName": "Kimi K3.1 Pro"
+    },
+    "normalizedScore": 39.166666666666664,
+    "observedAt": "2027-01-02T10:32:07.906Z",
+    "profile": {
+      "attempts": 6,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Claude Code",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"Kimi K3.1 Pro\"].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"Kimi K3.1 Pro\"].reasoningEffort",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"Kimi K3.1 Pro\"].scaffold",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"Kimi K3.1 Pro\"].pass1",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 39.166666666666664,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "swe-marathon",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://www.swe-marathon.org/#leaderboard"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "swe-marathon-1-2",
+    "benchmarkVersion": "1.2",
+    "evidenceIds": [
+      "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+      "sha256:62af88cc1cbf473b63ae7ac874ad7606a5a47774e94f0a9ebfbaf8b1b947cf74"
+    ],
+    "exclusionReason": null,
+    "id": "swe-marathon:swe-marathon-1-2:minimax-m4-claude-code-max",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "pass-at-1",
+      "name": "Resolution rate (pass@1)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "minimax-minimax-m4",
+      "profileId": "minimax-minimax-m4-max",
+      "rawName": "MiniMax M4"
+    },
+    "normalizedScore": 44,
+    "observedAt": "2027-01-02T10:32:07.906Z",
+    "profile": {
+      "attempts": null,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Claude Code",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"MiniMax M4\"].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"MiniMax M4\"].reasoningEffort",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"MiniMax M4\"].scaffold",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"MiniMax M4\"].pass1",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 44,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "swe-marathon",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://www.swe-marathon.org/#leaderboard"
+  },
+  {
+    "acquisitionStatus": "FULL",
+    "benchmarkId": "swe-marathon-1-2",
+    "benchmarkVersion": "1.2",
+    "evidenceIds": [
+      "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+      "sha256:62af88cc1cbf473b63ae7ac874ad7606a5a47774e94f0a9ebfbaf8b1b947cf74"
+    ],
+    "exclusionReason": null,
+    "id": "swe-marathon:swe-marathon-1-2:muse-wonder-muse-code-max",
+    "inclusion": "INCLUDED",
+    "metric": {
+      "higherIsBetter": true,
+      "id": "pass-at-1",
+      "name": "Resolution rate (pass@1)",
+      "unit": "percent"
+    },
+    "model": {
+      "canonicalModelId": "meta-muse-wonder",
+      "profileId": "meta-muse-wonder-max",
+      "rawName": "Muse Wonder"
+    },
+    "normalizedScore": 30,
+    "observedAt": "2027-01-02T10:32:07.906Z",
+    "profile": {
+      "attempts": 6,
+      "contextWindowTokens": null,
+      "effort": "max",
+      "harness": "Muse Code",
+      "quantization": null,
+      "thinking": null,
+      "tools": true
+    },
+    "provenance": {
+      "model.rawName": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"Muse Wonder\"].name",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.effort": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"Muse Wonder\"].reasoningEffort",
+        "method": "EMBEDDED_JSON"
+      },
+      "profile.harness": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"Muse Wonder\"].scaffold",
+        "method": "EMBEDDED_JSON"
+      },
+      "rawScore": {
+        "evidenceId": "sha256:0c1b92a325060ec6549b5408f91302e55137c6dfb81f0a35b241454425e3c528",
+        "locator": "v1.2 leaderboard[name=\"Muse Wonder\"].pass1",
+        "method": "EMBEDDED_JSON"
+      }
+    },
+    "rawScore": 30,
+    "schemaVersion": "candidate-result-v1",
+    "sourceId": "swe-marathon",
+    "sourcePublishedAt": null,
+    "sourceRole": "ORGANIZER",
+    "sourceUrl": "https://www.swe-marathon.org/#leaderboard"
+  }
+]

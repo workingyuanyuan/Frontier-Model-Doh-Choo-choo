@@ -689,6 +689,11 @@
       "id": "websitebench",
       "primaryDimension": "coding",
       "secondaryDimensions": ["agentic", "comprehension"]
+    },
+    {
+      "id": "swe-marathon-1-2",
+      "primaryDimension": "coding",
+      "secondaryDimensions": ["agentic", "reasoning"]
     }
   ]
 }
